@@ -77,7 +77,7 @@ def _dem_kiem(debai, dap, chan_tri):
 
 
 TAT_CA_SA = ["B7_NB038_SA_A_01", "B8_TH040_SA_A_01", "B8_TH040_SA_B_01", "B8_TH041_SA_A_01", "B8_TH041_SA_B_01",
-             "B8_TH042_SA_A_01", "B9_TH043_SA_A_01", "B9_TH044_SA_A_01", "B9_TH046_SA_A_01", "B9_TH047_SA_A_01",
+             "B8_TH042_SA_A_01", "B9_TH043_SA_A_01", "B9_TH044_SA_A_01", "B10_TH052_SA_B_01", "B9_TH047_SA_A_01",
              "B10_NB049_SA_A_01", "B10_TH050_SA_A_01", "B11_NB057_SA_A_01", "B11_NB057_SA_A_02", "B11_TH057_SA_A_01",
              "B11_TH057_SA_A_02", "B11_TH057_SA_B_01", "B11_TH057_SA_B_02", "B11_TH059_SA_A_01"]
 
@@ -171,7 +171,7 @@ def _diem(debai, t):
 
 def test_th046_thang_hang():
     for s in range(SO_LAN):
-        debai, dap, _, _, _ = _bat("B9_TH046_SA_A_01", s)
+        debai, dap, _, _, _ = _bat("B10_TH052_SA_B_01", s)
         A, B, C = (_diem(debai, t) for t in "ABC")
         ab, ac = (B[0] - A[0], B[1] - A[1]), (C[0] - A[0], C[1] - A[1])
         k = so(dap)

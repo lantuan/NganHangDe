@@ -330,6 +330,36 @@
     "difficulty_rank": 2
   },
   {
+    "id": "L10_C4_B9_NB043",
+    "lop": 10,
+    "hoc_phan": "Hình học và Đo lường",
+    "chuong": "Vectơ",
+    "chuong_so": "4",
+    "bai": "Tích của một vectơ với một số",
+    "bai_so": "9",
+    "subsection": "Tích của một số với một vectơ",
+    "MucDo": "NB",
+    "verb": "Nhận biết được",
+    "content": "Nhận biết được định nghĩa tích của một số với một vectơ.",
+    "examples": [],
+    "scope": null,
+    "tags": [
+      "tich_so_voi_vecto",
+      "dinh_nghia"
+    ],
+    "difficulty_rank": 1,
+    "dang_luyen_tap_them": [
+      {
+        "mo_ta": "Nhận ra định nghĩa vectơ k.a: hướng (cùng hướng khi k > 0, ngược hướng khi k < 0), độ dài |k|.|a|, 0.a, vectơ đối - mức Nhận biết, ngoài YCCĐ",
+        "mapping_id": [
+          "L10_C4_B9_NB043_MC_A",
+          "L10_C4_B9_NB043_SA_A"
+        ]
+      }
+    ],
+    "ghi_chu_luyen_tap_them": "Mức NHẬN BIẾT của Bài 9 KHÔNG có trong yêu cầu cần đạt của Bộ (Bộ chỉ có Thông hiểu 043-048). Cô Lan thêm 19/11/2026 (mỗi bài phải có NB: MC chọn công thức đúng/sai, SA đếm). Mapping ghi \"ngoai_yccd\": true; khi vào đề, hệ thống cảnh báo để giáo viên quyết định giữ hay bỏ."
+  },
+  {
     "id": "L10_C4_B9_TH043",
     "lop": 10,
     "hoc_phan": "Hình học và Đo lường",
@@ -350,6 +380,36 @@
     "difficulty_rank": 2
   },
   {
+    "id": "L10_C4_B9_NB044",
+    "lop": 10,
+    "hoc_phan": "Hình học và Đo lường",
+    "chuong": "Vectơ",
+    "chuong_so": "4",
+    "bai": "Tích của một vectơ với một số",
+    "bai_so": "9",
+    "subsection": "Tích của một số với một vectơ",
+    "MucDo": "NB",
+    "verb": "Nhận biết được",
+    "content": "Nhận biết được các tính chất của phép nhân một số với một vectơ.",
+    "examples": [],
+    "scope": null,
+    "tags": [
+      "tich_so_voi_vecto",
+      "tinh_chat"
+    ],
+    "difficulty_rank": 1,
+    "dang_luyen_tap_them": [
+      {
+        "mo_ta": "Nhận ra tính chất của phép nhân một số với một vectơ, dạng chữ k, l (phân phối, kết hợp, 1.a, (-1).a) - mức Nhận biết, ngoài YCCĐ",
+        "mapping_id": [
+          "L10_C4_B9_NB044_MC_A",
+          "L10_C4_B9_NB044_SA_A"
+        ]
+      }
+    ],
+    "ghi_chu_luyen_tap_them": "Mức NHẬN BIẾT của Bài 9 KHÔNG có trong yêu cầu cần đạt của Bộ (Bộ chỉ có Thông hiểu 043-048). Cô Lan thêm 19/11/2026 (mỗi bài phải có NB: MC chọn công thức đúng/sai, SA đếm). Mapping ghi \"ngoai_yccd\": true; khi vào đề, hệ thống cảnh báo để giáo viên quyết định giữ hay bỏ."
+  },
+  {
     "id": "L10_C4_B9_TH044",
     "lop": 10,
     "hoc_phan": "Hình học và Đo lường",
@@ -368,6 +428,36 @@
       "tinh_chat_phep_nhan"
     ],
     "difficulty_rank": 2
+  },
+  {
+    "id": "L10_C4_B9_NB045",
+    "lop": 10,
+    "hoc_phan": "Hình học và Đo lường",
+    "chuong": "Vectơ",
+    "chuong_so": "4",
+    "bai": "Tích của một vectơ với một số",
+    "bai_so": "9",
+    "subsection": "Tích của một số với một vectơ",
+    "MucDo": "NB",
+    "verb": "Nhận biết được",
+    "content": "Nhận biết được điều kiện để hai vectơ cùng phương.",
+    "examples": [],
+    "scope": null,
+    "tags": [
+      "cung_phuong",
+      "tich_so_voi_vecto"
+    ],
+    "difficulty_rank": 1,
+    "dang_luyen_tap_them": [
+      {
+        "mo_ta": "Nhận ra điều kiện để hai vectơ cùng phương; với b = k.a: cùng phương, cùng hướng / ngược hướng theo dấu k, độ dài - mức Nhận biết, ngoài YCCĐ",
+        "mapping_id": [
+          "L10_C4_B9_NB045_MC_A",
+          "L10_C4_B9_NB045_SA_A"
+        ]
+      }
+    ],
+    "ghi_chu_luyen_tap_them": "Mức NHẬN BIẾT của Bài 9 KHÔNG có trong yêu cầu cần đạt của Bộ (Bộ chỉ có Thông hiểu 043-048). Cô Lan thêm 19/11/2026 (mỗi bài phải có NB: MC chọn công thức đúng/sai, SA đếm). Mapping ghi \"ngoai_yccd\": true; khi vào đề, hệ thống cảnh báo để giáo viên quyết định giữ hay bỏ."
   },
   {
     "id": "L10_C4_B9_TH045",
@@ -410,6 +500,36 @@
     "difficulty_rank": 2
   },
   {
+    "id": "L10_C4_B9_NB047",
+    "lop": 10,
+    "hoc_phan": "Hình học và Đo lường",
+    "chuong": "Vectơ",
+    "chuong_so": "4",
+    "bai": "Tích của một vectơ với một số",
+    "bai_so": "9",
+    "subsection": "Tích của một số với một vectơ",
+    "MucDo": "NB",
+    "verb": "Nhận biết được",
+    "content": "Nhận biết được hệ thức vectơ của trung điểm đoạn thẳng.",
+    "examples": [],
+    "scope": null,
+    "tags": [
+      "trung_diem",
+      "he_thuc_vecto"
+    ],
+    "difficulty_rank": 1,
+    "dang_luyen_tap_them": [
+      {
+        "mo_ta": "Nhận ra điều kiện cần và đủ (hệ thức vectơ) để I là trung điểm của đoạn thẳng - mức Nhận biết, ngoài YCCĐ",
+        "mapping_id": [
+          "L10_C4_B9_NB047_MC_A",
+          "L10_C4_B9_NB047_SA_A"
+        ]
+      }
+    ],
+    "ghi_chu_luyen_tap_them": "Mức NHẬN BIẾT của Bài 9 KHÔNG có trong yêu cầu cần đạt của Bộ (Bộ chỉ có Thông hiểu 043-048). Cô Lan thêm 19/11/2026 (mỗi bài phải có NB: MC chọn công thức đúng/sai, SA đếm). Mapping ghi \"ngoai_yccd\": true; khi vào đề, hệ thống cảnh báo để giáo viên quyết định giữ hay bỏ."
+  },
+  {
     "id": "L10_C4_B9_TH047",
     "lop": 10,
     "hoc_phan": "Hình học và Đo lường",
@@ -428,6 +548,36 @@
       "trung_diem_doan_thang"
     ],
     "difficulty_rank": 2
+  },
+  {
+    "id": "L10_C4_B9_NB048",
+    "lop": 10,
+    "hoc_phan": "Hình học và Đo lường",
+    "chuong": "Vectơ",
+    "chuong_so": "4",
+    "bai": "Tích của một vectơ với một số",
+    "bai_so": "9",
+    "subsection": "Tích của một số với một vectơ",
+    "MucDo": "NB",
+    "verb": "Nhận biết được",
+    "content": "Nhận biết được hệ thức vectơ của trọng tâm tam giác.",
+    "examples": [],
+    "scope": null,
+    "tags": [
+      "trong_tam",
+      "he_thuc_vecto"
+    ],
+    "difficulty_rank": 1,
+    "dang_luyen_tap_them": [
+      {
+        "mo_ta": "Nhận ra điều kiện cần và đủ (hệ thức vectơ) để G là trọng tâm tam giác - mức Nhận biết, ngoài YCCĐ",
+        "mapping_id": [
+          "L10_C4_B9_NB048_MC_A",
+          "L10_C4_B9_NB048_SA_A"
+        ]
+      }
+    ],
+    "ghi_chu_luyen_tap_them": "Mức NHẬN BIẾT của Bài 9 KHÔNG có trong yêu cầu cần đạt của Bộ (Bộ chỉ có Thông hiểu 043-048). Cô Lan thêm 19/11/2026 (mỗi bài phải có NB: MC chọn công thức đúng/sai, SA đếm). Mapping ghi \"ngoai_yccd\": true; khi vào đề, hệ thống cảnh báo để giáo viên quyết định giữ hay bỏ."
   },
   {
     "id": "L10_C4_B9_TH048",

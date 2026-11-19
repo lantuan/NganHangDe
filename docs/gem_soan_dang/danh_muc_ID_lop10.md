@@ -653,24 +653,48 @@ Tự sinh bằng scripts/xuat_tai_lieu_gem.py từ data/curriculum + data/mappin
     - `L10_C4_B8_TH042_SA_A` [Trả lời ngắn] Tính chất giao hoán, kết hợp của phép cộng vectơ - biến thể: _01
 ### Bài 9. Tích của một vectơ với một số
 
+- **L10_C4_B9_NB043** (Biết): Nhận biết được định nghĩa tích của một số với một vectơ.
+    - `L10_C4_B9_NB043_MC_A` [Trắc nghiệm nhiều lựa chọn] Nhận ra định nghĩa vectơ k.a: hướng (cùng hướng khi k > 0, ngược hướng khi k < 0), độ dài /k/./a/, 0.a, vectơ đối - mức Nhận biết, ngoài YCCĐ - biến thể: _01 (ngoài YCCĐ)
+    - `L10_C4_B9_NB043_SA_A` [Trả lời ngắn] Nhận ra định nghĩa vectơ k.a: hướng (cùng hướng khi k > 0, ngược hướng khi k < 0), độ dài /k/./a/, 0.a, vectơ đối - mức Nhận biết, ngoài YCCĐ - biến thể: _01 (ngoài YCCĐ)
 - **L10_C4_B9_TH043** (Hiểu): Thực hiện được phép toán tích của một số với một vectơ.
-    - `L10_C4_B9_TH043_MC_A` [Trắc nghiệm nhiều lựa chọn] Tích của một số với một vectơ - biến thể: _01
-    - `L10_C4_B9_TH043_SA_A` [Trả lời ngắn] Tích của một số với một vectơ - biến thể: _01
+    - `L10_C4_B9_TH043_MC_A` [Trắc nghiệm nhiều lựa chọn] Độ dài vectơ k.a với số cụ thể: biết /a/ tính /k.a/, hoặc biết b = k.a và /b/ tính /a/ - biến thể: _01
+    - `L10_C4_B9_TH043_MC_B` [Trắc nghiệm nhiều lựa chọn] Điểm chia đều đoạn thẳng (có hình): tìm k để vectơ này bằng k lần vectơ kia - biến thể: _01
+    - `L10_C4_B9_TH043_SA_A` [Trả lời ngắn] Độ dài vectơ k.a với số cụ thể: biết /a/ tính /k.a/, hoặc biết b = k.a và /b/ tính /a/ - biến thể: _01
+    - `L10_C4_B9_TH043_SA_B` [Trả lời ngắn] Điểm chia đều đoạn thẳng (có hình): tìm k để vectơ này bằng k lần vectơ kia - biến thể: _01
+- **L10_C4_B9_NB044** (Biết): Nhận biết được các tính chất của phép nhân một số với một vectơ.
+    - `L10_C4_B9_NB044_MC_A` [Trắc nghiệm nhiều lựa chọn] Nhận ra tính chất của phép nhân một số với một vectơ, dạng chữ k, l (phân phối, kết hợp, 1.a, (-1).a) - mức Nhận biết, ngoài YCCĐ - biến thể: _01 (ngoài YCCĐ)
+    - `L10_C4_B9_NB044_SA_A` [Trả lời ngắn] Nhận ra tính chất của phép nhân một số với một vectơ, dạng chữ k, l (phân phối, kết hợp, 1.a, (-1).a) - mức Nhận biết, ngoài YCCĐ - biến thể: _01 (ngoài YCCĐ)
 - **L10_C4_B9_TH044** (Hiểu): Mô tả được các tính chất của phép nhân một số với một vectơ.
-    - `L10_C4_B9_TH044_MC_A` [Trắc nghiệm nhiều lựa chọn] Tính chất của phép nhân một số với một vectơ - biến thể: _01
-    - `L10_C4_B9_TH044_SA_A` [Trả lời ngắn] Tính chất của phép nhân một số với một vectơ - biến thể: _01
+    - `L10_C4_B9_TH044_MC_A` [Trắc nghiệm nhiều lựa chọn] Tính chất của phép nhân một số với một vectơ với k, l là số cụ thể: chọn / đếm đẳng thức đúng - biến thể: _01
+    - `L10_C4_B9_TH044_MC_B` [Trắc nghiệm nhiều lựa chọn] Rút gọn biểu thức vectơ p(x.a + y.b) + r(x'.a + y'.b) về dạng m.a + n.b - biến thể: _01
+    - `L10_C4_B9_TH044_SA_A` [Trả lời ngắn] Tính chất của phép nhân một số với một vectơ với k, l là số cụ thể: chọn / đếm đẳng thức đúng - biến thể: _01
+    - `L10_C4_B9_TH044_SA_B` [Trả lời ngắn] Rút gọn biểu thức vectơ p(x.a + y.b) + r(x'.a + y'.b) về dạng m.a + n.b - biến thể: _01
+- **L10_C4_B9_NB045** (Biết): Nhận biết được điều kiện để hai vectơ cùng phương.
+    - `L10_C4_B9_NB045_MC_A` [Trắc nghiệm nhiều lựa chọn] Nhận ra điều kiện để hai vectơ cùng phương; với b = k.a: cùng phương, cùng hướng / ngược hướng theo dấu k, độ dài - mức Nhận biết, ngoài YCCĐ - biến thể: _01 (ngoài YCCĐ)
+    - `L10_C4_B9_NB045_SA_A` [Trả lời ngắn] Nhận ra điều kiện để hai vectơ cùng phương; với b = k.a: cùng phương, cùng hướng / ngược hướng theo dấu k, độ dài - mức Nhận biết, ngoài YCCĐ - biến thể: _01 (ngoài YCCĐ)
 - **L10_C4_B9_TH045** (Hiểu): Giải thích được điều kiện để hai vectơ cùng phương.
-    - `L10_C4_B9_TH045_MC_A` [Trắc nghiệm nhiều lựa chọn] Điều kiện để hai vectơ cùng phương - biến thể: _01
+    - `L10_C4_B9_TH045_MC_B` [Trắc nghiệm nhiều lựa chọn] Hai vectơ a, b không cùng phương: nhận ra vectơ cùng phương với u = p.a + q.b / tìm tham số để hai vectơ cùng phương - biến thể: _01
+    - `L10_C4_B9_TH045_SA_B` [Trả lời ngắn] Hai vectơ a, b không cùng phương: nhận ra vectơ cùng phương với u = p.a + q.b / tìm tham số để hai vectơ cùng phương - biến thể: _01
 - **L10_C4_B9_TH046** (Hiểu): Giải thích được điều kiện ba điểm thẳng hàng bằng vectơ.
-    - `L10_C4_B9_TH046_MC_A` [Trắc nghiệm nhiều lựa chọn] Chứng minh ba điểm thẳng hàng bằng vectơ - biến thể: _01
-    - `L10_C4_B9_TH046_SA_A` [Trả lời ngắn] Chứng minh ba điểm thẳng hàng bằng vectơ - biến thể: _01
+    - `L10_C4_B9_TH046_MC_B` [Trắc nghiệm nhiều lựa chọn] Ba điểm thẳng hàng từ đẳng thức vectơ (không dùng toạ độ): tìm k để AC = k.AB - biến thể: _01
+    - `L10_C4_B9_TH046_SA_B` [Trả lời ngắn] Ba điểm thẳng hàng từ đẳng thức vectơ (không dùng toạ độ): tìm k để AC = k.AB - biến thể: _01
     - `L10_C4_B9_TH046_TL_A` [Tự luận] Chứng minh ba điểm thẳng hàng - biến thể: _01
+- **L10_C4_B9_NB047** (Biết): Nhận biết được hệ thức vectơ của trung điểm đoạn thẳng.
+    - `L10_C4_B9_NB047_MC_A` [Trắc nghiệm nhiều lựa chọn] Nhận ra điều kiện cần và đủ (hệ thức vectơ) để I là trung điểm của đoạn thẳng - mức Nhận biết, ngoài YCCĐ - biến thể: _01 (ngoài YCCĐ)
+    - `L10_C4_B9_NB047_SA_A` [Trả lời ngắn] Nhận ra điều kiện cần và đủ (hệ thức vectơ) để I là trung điểm của đoạn thẳng - mức Nhận biết, ngoài YCCĐ - biến thể: _01 (ngoài YCCĐ)
 - **L10_C4_B9_TH047** (Hiểu): Xác định được trung điểm của đoạn thẳng bằng vectơ.
     - `L10_C4_B9_TH047_MC_A` [Trắc nghiệm nhiều lựa chọn] Đẳng thức vectơ về trung điểm đoạn thẳng - biến thể: _01
+    - `L10_C4_B9_TH047_MC_B` [Trắc nghiệm nhiều lựa chọn] Trung điểm đoạn thẳng: tìm số k trong hệ thức vectơ - biến thể: _01
     - `L10_C4_B9_TH047_SA_A` [Trả lời ngắn] Đẳng thức vectơ về trung điểm đoạn thẳng - biến thể: _01
+    - `L10_C4_B9_TH047_SA_B` [Trả lời ngắn] Trung điểm đoạn thẳng: tìm số k trong hệ thức vectơ - biến thể: _01
+- **L10_C4_B9_NB048** (Biết): Nhận biết được hệ thức vectơ của trọng tâm tam giác.
+    - `L10_C4_B9_NB048_MC_A` [Trắc nghiệm nhiều lựa chọn] Nhận ra điều kiện cần và đủ (hệ thức vectơ) để G là trọng tâm tam giác - mức Nhận biết, ngoài YCCĐ - biến thể: _01 (ngoài YCCĐ)
+    - `L10_C4_B9_NB048_SA_A` [Trả lời ngắn] Nhận ra điều kiện cần và đủ (hệ thức vectơ) để G là trọng tâm tam giác - mức Nhận biết, ngoài YCCĐ - biến thể: _01 (ngoài YCCĐ)
 - **L10_C4_B9_TH048** (Hiểu): Xác định được trọng tâm của tam giác bằng vectơ.
     - `L10_C4_B9_TH048_MC_A` [Trắc nghiệm nhiều lựa chọn] Đẳng thức vectơ về trọng tâm tam giác - biến thể: _01
+    - `L10_C4_B9_TH048_MC_B` [Trắc nghiệm nhiều lựa chọn] Trọng tâm tam giác: tìm số k trong hệ thức vectơ - biến thể: _01
     - `L10_C4_B9_TH048_SA_A` [Trả lời ngắn] Đẳng thức vectơ về trọng tâm tam giác - biến thể: _01
+    - `L10_C4_B9_TH048_SA_B` [Trả lời ngắn] Trọng tâm tam giác: tìm số k trong hệ thức vectơ - biến thể: _01
 ### Bài 10. Vectơ trong mặt phẳng toạ độ
 
 - **L10_C4_B10_NB049** (Biết): Nhận biết được toạ độ của vectơ đối với một hệ trục toạ độ.
@@ -686,7 +710,9 @@ Tự sinh bằng scripts/xuat_tai_lieu_gem.py từ data/curriculum + data/mappin
     - `L10_C4_B10_TH051_SA_A` [Trả lời ngắn] Tính độ dài vectơ từ toạ độ hai đầu mút - biến thể: _01
 - **L10_C4_B10_TH052** (Hiểu): Xác định được toạ độ của vectơ tổng, hiệu, tích của một số với một vectơ bằng toạ độ.
     - `L10_C4_B10_TH052_MC_A` [Trắc nghiệm nhiều lựa chọn] Toạ độ vectơ tổng, hiệu, tích với một số - biến thể: _01
+    - `L10_C4_B10_TH052_MC_B` [Trắc nghiệm nhiều lựa chọn] Ba điểm thẳng hàng theo toạ độ: tìm k để AB = k.AC - biến thể: _01
     - `L10_C4_B10_TH052_SA_A` [Trả lời ngắn] Toạ độ vectơ tổng, hiệu, tích với một số - biến thể: _01
+    - `L10_C4_B10_TH052_SA_B` [Trả lời ngắn] Ba điểm thẳng hàng theo toạ độ: tìm k để AB = k.AC - biến thể: _01
 - **L10_C4_B10_TH053** (Hiểu): Tính được tích vô hướng của hai vectơ bằng toạ độ.
     - `L10_C4_B10_TH053_MC_A` [Trắc nghiệm nhiều lựa chọn] Tính tích vô hướng hai vectơ bằng toạ độ - biến thể: _01
     - `L10_C4_B10_TH053_SA_A` [Trả lời ngắn] Tính tích vô hướng hai vectơ bằng toạ độ - biến thể: _01
@@ -1097,8 +1123,8 @@ Tự sinh bằng scripts/xuat_tai_lieu_gem.py từ data/curriculum + data/mappin
 
 ### Đúng/Sai (theo chương)
 
-- `L10_C9_TF_A` Biến cố và định nghĩa cổ điển của - biến thể: _01
-- `L10_C9_TF_B` Thực hành tính xác suất theo định - biến thể: _01
+- `L10_C9_TF_A` Gieo hai con xúc xắc: biến cố và xác suất theo định nghĩa cổ điển - biến thể: _01
+- `L10_C9_TF_B` Dãy nhị phân: xác suất theo định nghĩa cổ điển - biến thể: _01
 - `L10_C9_TF_C` Trò chơi quay bánh xe nhiều lần (vận dụng cao) - biến thể: _01
 - `L10_C9_TF_D` Trò chơi quay bánh xe nhiều lần - biến thể: _01
 - `L10_C9_TF_E` Chọn lọ dung dịch axit, bazơ, trung tính - biến thể: _01

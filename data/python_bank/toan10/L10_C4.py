@@ -546,8 +546,10 @@ def L10_C4_B8_TH042_MC_A_01(socau, dang=1):
 # BÀI 9. TÍCH CỦA MỘT VECTƠ VỚI MỘT SỐ
 # =====================================================================
 
-def L10_C4_B9_TH043_MC_A_01(socau, dang=1):
-    r"""Tích của một số với một vectơ - độ dài và hướng.
+def L10_C4_B9_NB043_MC_A_01(socau, dang=1):
+    r"""Tích của một số với một vectơ - độ dài và hướng (nhận biết định nghĩa). Mức NB, NGOÀI YCCĐ.
+
+    19/11/2026: đổi ID từ TH043_MC_A (co Lan chon) - bảng data/mapping/doi_id/L10_C4_20261119.json.
 
     CLAUDE THEM 28/09/2026 - co Lan kiem tra lai ID va mo ta.
     """
@@ -593,8 +595,10 @@ def L10_C4_B9_TH043_MC_A_01(socau, dang=1):
     return cauTN
 
 
-def L10_C4_B9_TH044_MC_A_01(socau, dang=1):
-    """Tính chất của phép nhân một số với một vectơ.
+def L10_C4_B9_NB044_MC_A_01(socau, dang=1):
+    """Tính chất của phép nhân một số với một vectơ (dạng chữ k, l - nhận biết). Mức NB, NGOÀI YCCĐ.
+
+    19/11/2026: đổi ID từ TH044_MC_A (co Lan chon) - bảng data/mapping/doi_id/L10_C4_20261119.json.
 
     CLAUDE THEM 28/09/2026 - co Lan kiem tra lai ID va mo ta.
     """
@@ -638,42 +642,54 @@ def L10_C4_B9_TH044_MC_A_01(socau, dang=1):
     return cauTN
 
 
-def L10_C4_B9_TH045_MC_A_01(socau, dang=1):
-    """Điều kiện để hai vectơ cùng phương.
+def L10_C4_B9_NB045_MC_A_01(socau, dang=1):
+    r"""Điều kiện để hai vectơ cùng phương - mức NB, NGOÀI YCCĐ.
 
-    CLAUDE THEM 28/09/2026 - co Lan kiem tra lai ID va mo ta.
+    Kiểu 1 (câu gốc 28/09/2026): "cùng phương khi và chỉ khi điều kiện nào"; kiểu 2: $\vec b = k\vec a$, chọn khẳng
+    định đúng từ kho chung với NB045_SA_A (cùng phương, cùng / ngược hướng, độ dài).
+
+    19/11/2026: đổi ID từ TH045_MC_A (câu nhận biết) - bảng data/mapping/doi_id/L10_C4_20261119.json; thêm kiểu 2 vì
+    bản cũ lần nào cũng ra cùng một đề. CLAUDE THEM 28/09/2026, sua 19/11/2026 - co Lan duyet lai.
     """
     a = r"\overrightarrow{a}"
     b = r"\overrightarrow{b}"
     kh = r"\overrightarrow{0}"
-    dung = (r"Tồn tại số thực $k$ sao cho $%s = k%s$" % (b, a))
-    nhieu = [r"Tồn tại số thực $k > 0$ sao cho $%s = k%s$" % (b, a),
-             r"$\left|%s\right| = \left|%s\right|$" % (a, b),
-             r"$%s + %s = %s$" % (a, b, kh),
-             r"Tồn tại số thực $k$ sao cho $%s = k%s$ và $k > 1$" % (b, a)]
-
     cauTN = ""
     for _ in range(socau):
-        debai = (r"Cho vectơ $%s \ne %s$ và vectơ $%s$ tuỳ ý. Hai vectơ $%s$ "
-                 r"và $%s$ cùng phương khi và chỉ khi điều kiện nào sau đây "
-                 r"được thoả mãn?" % (a, kh, b, a, b))
-        giai = (r"Điều kiện cùng phương: với $%s \ne %s$, hai vectơ $%s$ và "
-                r"$%s$ cùng phương khi và chỉ khi tồn tại số thực $k$ sao cho "
-                r"$%s = k%s$." % (a, kh, a, b, b, a) +
-                "\\\\\n"
-                r"Không được đòi $k > 0$: khi $k < 0$ hai vectơ ngược hướng "
-                r"nhưng \textbf{vẫn cùng phương}. Cũng không được đòi $k > 1$."
-                "\\\\\n"
-                r"Điều kiện $\left|%s\right| = \left|%s\right|$ chỉ nói về độ "
-                r"dài, không nói gì về phương; còn $%s + %s = %s$ là điều "
-                r"kiện để hai vectơ \textbf{đối nhau}, chặt hơn hẳn."
-                % (a, b, a, b, kh))
-        cauTN += MC_SA_answer_text(debai, dung, list(nhieu), giai, 0, 0, dang)
+        if random.random() < 0.3:
+            dung = (r"Tồn tại số thực $k$ sao cho $%s = k%s$" % (b, a))
+            nhieu = [r"Tồn tại số thực $k > 0$ sao cho $%s = k%s$" % (b, a),
+                     r"$\left|%s\right| = \left|%s\right|$" % (a, b),
+                     r"$%s + %s = %s$" % (a, b, kh),
+                     r"Tồn tại số thực $k$ sao cho $%s = k%s$ và $k > 1$" % (b, a)]
+            debai = (r"Cho vectơ $%s \ne %s$ và vectơ $%s$ tuỳ ý. Hai vectơ $%s$ "
+                     r"và $%s$ cùng phương khi và chỉ khi điều kiện nào sau đây "
+                     r"được thoả mãn?" % (a, kh, b, a, b))
+            giai = (r"Điều kiện cùng phương: với $%s \ne %s$, hai vectơ $%s$ và "
+                    r"$%s$ cùng phương khi và chỉ khi tồn tại số thực $k$ sao cho "
+                    r"$%s = k%s$." % (a, kh, a, b, b, a) +
+                    "\\\\\n"
+                    r"Không được đòi $k > 0$: khi $k < 0$ hai vectơ ngược hướng "
+                    r"nhưng \textbf{vẫn cùng phương}. Cũng không được đòi $k > 1$."
+                    "\\\\\n"
+                    r"Điều kiện $\left|%s\right| = \left|%s\right|$ chỉ nói về độ "
+                    r"dài, không nói gì về phương; còn $%s + %s = %s$ là điều "
+                    r"kiện để hai vectơ \textbf{đối nhau}, chặt hơn hẳn."
+                    % (a, b, a, b, kh))
+            cauTN += MC_SA_answer_text(debai, dung, list(nhieu), giai, 0, 0, dang)
+        else:
+            dung_ds, sai_ds = _b9_nb045_kho()
+            d, s3 = _b9_chon_mc(dung_ds, sai_ds)
+            debai = (r"Cho vectơ $%s \ne %s$ và vectơ $%s = k%s$ với $k$ là một số thực. Khẳng định nào sau đây "
+                     r"\textbf{đúng}?" % (a, kh, b, a))
+            cauTN += MC_SA_answer_text(debai, d[0], [x[0] for x in s3], _b9_giai_mc(d, s3), 0, 0, dang)
     return cauTN
 
+def L10_C4_B10_TH052_MC_B_01(socau, dang=1):
+    """Ba điểm thẳng hàng theo toạ độ: tìm k để AB = k.AC (toạ độ của tích một số với một vectơ - Bài 10).
 
-def L10_C4_B9_TH046_MC_A_01(socau, dang=1):
-    """Chứng minh ba điểm thẳng hàng bằng vectơ.
+    19/11/2026: chuyển từ L10_C4_B9_TH046_MC_A (dùng toạ độ, học sinh chưa học ở Bài 9; co Lan chon chuyen sang
+    Bai 10) - bảng data/mapping/doi_id/L10_C4_20261119.json. Thân hàm giữ nguyên.
 
     CLAUDE THEM 28/09/2026 - co Lan kiem tra lai ID va mo ta.
     """
@@ -899,52 +915,47 @@ def L10_C4_B9_TH048_MC_A_01(socau, dang=1):
     return cauTN
 
 
-def L10_C4_B9_TH048_SA_A_01(socau):
-    r"""Phân tích vectơ theo trọng tâm - trả lời ngắn.
+def L10_C4_B9_TH048_SA_A_01(socau, dang=2):
+    r"""Trả lời ngắn - bản trả lời ngắn của TH048_MC_A (cùng Dang: đẳng thức vectơ về trọng tâm tam giác): $G$ là
+    trọng tâm, $I$ là trung điểm cạnh đối, $M$ bất kì (câu dẫn chỉ nêu điểm có trong bốn đẳng thức); hỏi có bao nhiêu
+    đẳng thức đúng (sai). Chân trị TÍNH bằng toạ độ ngẫu nhiên.
 
-    CLAUDE THEM 28/09/2026 - co Lan kiem tra lai ID va mo ta.
-
-    Đáp số là SỐ NGUYÊN để câu trả lời ngắn chấm được bằng so khớp chuỗi.
+    19/11/2026 viết lại: bản cũ luôn ra đáp số 3 (chỉ hỏi $\vec{MA} + \vec{MB} + \vec{MC} = k\vec{MG}$), đoán được;
+    dạng "tìm k" nay là TH048_MC_B / SA_B. CLAUDE THEM 28/09/2026, viet lai 19/11/2026 - co Lan duyet lai.
     """
-    BO = [("ABC", "G", "M"), ("XYZ", "G", "M"), ("MNP", "G", "O")]
-    gt = []
-    while len(gt) < socau:
-        i = random.randrange(len(BO))
-        if i not in gt:
-            gt.append(i)
-        if len(gt) >= len(BO):
-            break
-
     cau = ""
-    for i in gt:
-        ten, G, M = BO[i]
-        A, B, C = ten
-        kq = 3
-        debai = (r"Cho tam giác $%s$ có trọng tâm $%s$ và $%s$ là một điểm "
-                 r"bất kì. Biết rằng $%s + %s + %s = k\,%s$ với mọi vị trí "
-                 r"của điểm $%s$. Tìm số $k$."
-                 % (ten, G, M, _vt(M, A), _vt(M, B), _vt(M, C),
-                    _vt(M, G), M))
-        giai = (r"Dùng quy tắc ba điểm, chen điểm $%s$ vào từng vectơ:" % G +
-                "\\\\\n"
-                r"$%s = %s + %s$; $%s = %s + %s$; $%s = %s + %s$."
-                % (_vt(M, A), _vt(M, G), _vt(G, A),
-                   _vt(M, B), _vt(M, G), _vt(G, B),
-                   _vt(M, C), _vt(M, G), _vt(G, C)) +
-                "\\\\\n"
-                r"Cộng ba đẳng thức: $%s + %s + %s = 3%s + \left(%s + %s + "
-                r"%s\right)$."
-                % (_vt(M, A), _vt(M, B), _vt(M, C), _vt(M, G),
-                   _vt(G, A), _vt(G, B), _vt(G, C)) +
-                "\\\\\n"
-                r"Vì $%s$ là trọng tâm nên $%s + %s + %s = "
-                r"\overrightarrow{0}$."
-                % (G, _vt(G, A), _vt(G, B), _vt(G, C)) +
-                "\\\\\n"
-                r"Vậy $%s + %s + %s = 3%s$, tức là $k = 3$."
-                % (_vt(M, A), _vt(M, B), _vt(M, C), _vt(M, G)))
-        nhieu = _ba_nhieu4(kq, [2, 1, -3, 6], buoc=lambda t: kq + 3 * t)
-        cau += MC_SA_answer_const(debai, kq, nhieu, giai, 0, 0, 2)
+    for _ in range(socau):
+        A, B, C, G, I, M = random.choice([("A", "B", "C", "G", "I", "M"), ("M", "N", "P", "G", "I", "O"),
+                                          ("D", "E", "F", "G", "K", "M"), ("X", "Y", "Z", "G", "M", "O")])
+        v, n = _b5_vt, _b5_nhan
+        tm = _b5_cong(v(M, A), v(M, B), v(M, C))
+        gbc = _b5_cong(v(G, B), v(G, C))
+        abc = _b5_cong(v(A, B), v(A, C))
+        cap = [(_b5_cong(v(G, A), v(G, B), v(G, C)), _B5_0), (tm, n(3, v(M, G))), (v(A, G), n(2, v(G, I))),
+               (v(G, A), n(-2, v(G, I))), (v(A, I), n(3, v(G, I))), (gbc, n(2, v(G, I))), (gbc, v(A, G)),
+               (abc, n(3, v(A, G))),
+               (_b5_cong(v(G, A), v(G, B)), v(G, C)), (tm, v(M, G)), (v(A, G), n(_Fr5(1, 3), v(A, I))),
+               (v(G, A), n(2, v(G, I))), (v(A, I), n(3, v(I, G))), (gbc, v(G, A)), (abc, n(2, v(A, G))),
+               (gbc, v(G, I))]
+
+        def rb(E):
+            E[I] = (E[B] + E[C]) / 2
+            E[G] = (E[A] + E[B] + E[C]) / 3
+        envs = _b5_env_diem([A, B, C, M], rb)
+        dung, sai = _c4s_phan_loai(cap, envs, [A, B, C, G, I, M])
+
+        def mo(cac, A=A, B=B, C=C, G=G, I=I, M=M):
+            s = r"Cho tam giác $%s%s%s$ có trọng tâm $%s$" % (A, B, C, G)
+            if _b9_co_diem(cac, I):
+                s += r", $%s$ là trung điểm của cạnh $%s%s$" % (I, B, C)
+            if _b9_co_diem(cac, M):
+                s += r" và $%s$ là một điểm bất kì" % M
+            return s + "."
+        giai_mo = (r"$%s$ là trọng tâm nên $%s + %s + %s = %s$ và $%s + %s + %s = 3%s$ với mọi điểm $%s$; $%s$ thuộc "
+                   r"trung tuyến $%s%s$ ($%s$ là trung điểm $%s%s$), nằm giữa $%s$, $%s$ và $%s%s = 2%s%s$.\\ "
+                   % (G, _vt(G, A), _vt(G, B), _vt(G, C), _B9_0, _vt(M, A), _vt(M, B), _vt(M, C), _vt(M, G), M, G,
+                      A, I, I, B, C, A, I, A, G, G, I))
+        cau += _b9_dem(mo, dung, sai, dang, giai_mo=giai_mo)
     return cau
 
 
@@ -4385,10 +4396,10 @@ def L10_C4_B9_TH044_SA_A_01(socau, dang=2):
 
 
 # ---------------------------------------------------------------------
-# TH046_SA_A: ba điểm thẳng hàng - tìm k để AB = k.AC (toạ độ)
+# B10_TH052_SA_B (trước 19/11/2026 là B9_TH046_SA_A): ba điểm thẳng hàng - tìm k để AB = k.AC (toạ độ)
 # ---------------------------------------------------------------------
-def L10_C4_B9_TH046_SA_A_01(socau, dang=2):
-    r"""Trả lời ngắn - bản trả lời ngắn của TH046_MC_A (cùng Dang): cho toạ độ ba điểm thẳng hàng, tìm số $k$ sao
+def L10_C4_B10_TH052_SA_B_01(socau, dang=2):
+    r"""Trả lời ngắn - bản trả lời ngắn của B10_TH052_MC_B (cùng Dang): cho toạ độ ba điểm thẳng hàng, tìm số $k$ sao
     cho $\overrightarrow{AB} = k\overrightarrow{AC}$ (từ đó suy ra ba điểm thẳng hàng). $k$ nguyên hoặc nửa nguyên.
 
     CLAUDE THEM 15/10/2026 - co Lan duyet lai.
@@ -7607,3 +7618,924 @@ def L10_C4_B7_TH039_SA_D_01(socau, dang=2):
         ly += r"\\ Vậy có $%d$ khẳng định đúng." % so_dung
         cau += MC_SA_answer_const(de, str(so_dung), [str(x) for x in (0, 1, 2, 3, 4) if x != so_dung], ly, 0, 0, dang)
     return cau
+
+
+# =====================================================================
+# BỔ SUNG 19/11/2026 - BÀI 9. TÍCH CỦA MỘT VECTƠ VỚI MỘT SỐ
+# Cô Lan duyệt kế hoạch 19/11/2026:
+#   - mức NB (NGOÀI YCCĐ - Bộ chỉ có TH 043-048) cho 043, 044, 045, 047, 048: MC chọn / SA đếm;
+#   - mức TH thêm chữ B cho 043-048, KHÔNG dùng toạ độ (toạ độ là Bài 10);
+#   - tự luận cô ra sau.
+# Chân trị của khẳng định và đáp số k đều do Python TÍNH bằng toạ độ ngẫu nhiên (DSL _Bt5), không gõ tay.
+# CLAUDE THEM 19/11/2026 - co Lan duyet lai.
+# =====================================================================
+
+_B9_A, _B9_B, _B9_0 = r"\overrightarrow{a}", r"\overrightarrow{b}", r"\overrightarrow{0}"
+
+
+def _b9_ps(k):
+    r"""Số hữu tỉ viết cho trắc nghiệm: số nguyên hoặc phân số \dfrac (dấu trừ đặt trước)."""
+    k = _Fr5(k)
+    if k.denominator == 1:
+        return str(k.numerator)
+    return ("-" if k < 0 else "") + r"\dfrac{%d}{%d}" % (abs(k.numerator), k.denominator)
+
+
+def _b9_so(k, dang):
+    """Đáp số k: trắc nghiệm (dang = 1) viết phân số; trả lời ngắn viết số thập phân dấu phẩy - None nếu không
+    viết đúng được trong 4 kí tự (vd 2/3)."""
+    k = _Fr5(k)
+    if dang == 1:
+        return _b9_ps(k)
+    s = _xx4(float(k), 2)
+    if len(s) > 4 or _Fr5(s.replace(",", ".")) != k:
+        return None
+    return s
+
+
+def _b9_nhieu_k(k, dang):
+    """Phương án nhiễu cho đáp số k: đổi dấu, nghịch đảo, lệch 1, gấp đôi, một nửa."""
+    k = _Fr5(k)
+    ung = [-k] + ([1 / k, -1 / k] if k else []) + [k + 1, k - 1, 2 * k, -2 * k, k / 2]
+    ds = _b9_so(k, dang)
+    ra = []
+    for u in ung:
+        s = _b9_so(u, dang)
+        if s is not None and s != ds and s not in ra:
+            ra.append(s)
+    return ra
+
+
+def _b9_ti_so(X, Y, envs):
+    """Số thực k để X = k.Y (X, Y là biểu thức _Bt5), tính trên các bộ toạ độ; None nếu không có."""
+    ks = []
+    for E in envs:
+        y = Y.f(E)
+        if abs(y) < 1e-9:
+            return None
+        q = X.f(E) / y
+        if abs(q.imag) > 1e-7:
+            return None
+        ks.append(q.real)
+    if max(ks) - min(ks) > 1e-7:
+        return None
+    return _Fr5(ks[0]).limit_denominator(60)
+
+
+def _b9_chon_mc(dung_ds, sai_ds):
+    """Trắc nghiệm: một mục đúng + ba mục sai, khoá đôi một khác nhau (mục: (tex, lí do, khoá)) để phương án này
+    không làm lộ phương án kia."""
+    for _ in range(300):
+        d = random.choice(dung_ds)
+        sai = [x for x in sai_ds if x[2] != d[2]]
+        random.shuffle(sai)
+        chon, khoa = [], {d[2]}
+        for x in sai:
+            if x[2] not in khoa:
+                chon.append(x)
+                khoa.add(x[2])
+            if len(chon) == 3:
+                return d, chon
+    raise ValueError("khong du phuong an sai khac khoa")
+
+
+def _b9_giai_mc(d, sai, nhan=("là khẳng định đúng", "là khẳng định sai")):
+    return (r"%s %s vì %s." % (d[0], nhan[0], d[1]) + r"\\ " +
+            r"\\ ".join(r"%s %s vì %s." % (x[0], nhan[1], x[1]) for x in sai))
+
+
+_B9_HOI_KD = (r"Trong các khẳng định sau, có bao nhiêu khẳng định \textbf{đúng}?",
+              r"Trong các khẳng định sau, có bao nhiêu khẳng định \textbf{sai}?",
+              "là khẳng định đúng", "là khẳng định sai", "khẳng định đúng", "khẳng định sai")
+
+
+def _b9_dem(mo, dung_ds, sai_ds, dang, hoi=_B9_HOI_KD, giai_mo="", hinh=0):
+    r"""Câu ĐẾM như _c4s_dem, thêm hai điều:
+    - mo có thể là HÀM (nhận LaTeX bốn mục đã chọn, trả câu dẫn) để câu dẫn chỉ nêu những điểm có mặt trong bốn mục
+      (cô Lan: không đưa dữ liệu không dùng vào câu dẫn);
+    - hoi = (hỏi số mục đúng, hỏi số mục sai, nhãn mục đúng, nhãn mục sai, tổng mục đúng, tổng mục sai) - để đếm
+      "điều kiện cần và đủ", "đẳng thức luôn đúng"... chứ không chỉ "khẳng định"."""
+    ds = _c4s_chon_bon(dung_ds, sai_ds)
+    t = sum(1 for _, d in ds if d)
+    hoi_dung = random.random() < 0.6
+    dap = t if hoi_dung else 4 - t
+    mo_tex = mo([x[0] for x, _ in ds]) if callable(mo) else mo
+    debai = (mo_tex + " " + (hoi[0] if hoi_dung else hoi[1]) + r"\\ "
+             + r"\\ ".join("%d. %s" % (i + 1, x[0]) for i, (x, _) in enumerate(ds)))
+    giai = giai_mo + r"\\ ".join(r"%d. %s %s vì %s." % (i + 1, x[0], hoi[2] if d else hoi[3], x[1])
+                                for i, (x, d) in enumerate(ds))
+    giai += r"\\ Vậy có $%d$ %s." % (dap, hoi[4] if hoi_dung else hoi[5])
+    nhieu = [str(x) for x in (4 - dap, dap + 1, dap - 1, 0, 4, 1, 2, 3) if x != dap and 0 <= x <= 4]
+    return MC_SA_answer_const(debai, str(dap), nhieu, giai, hinh, 0, dang)
+
+
+def _b9_co_diem(cac_tex, P):
+    """Điểm P có mặt (làm điểm đầu / điểm cuối của vectơ) trong các đoạn LaTeX không."""
+    mau = _re5.compile(r"\\overrightarrow\{(%s[A-Z]|[A-Z]%s)\}" % (P, P))
+    return any(mau.search(s) for s in cac_tex)
+
+
+# ---------------------------------------------------------------------
+# NB043: định nghĩa vectơ k.a (hướng, độ dài) - NGOÀI YCCĐ
+# ---------------------------------------------------------------------
+def _b9_nb043_kho():
+    """Kho khẳng định (tex, lí do, khoá) về định nghĩa tích của một số với một vectơ, với $\\vec a \\ne \\vec 0$.
+    Mục đúng và mục sai cùng khoá là hai cách nói về cùng một ý, không xuất hiện cùng nhau."""
+    a, o = _B9_A, _B9_0
+    p, q = random.sample([2, 3, 4, 5, 6], 2)
+    r = random.choice([2, 3, 4, 5])
+    s = random.choice([2, 3, 4])
+    dung = [
+        (r"Vectơ $%d%s$ cùng hướng với vectơ $%s$" % (p, a, a), r"$%d > 0$" % p, "duong"),
+        (r"Vectơ $-%d%s$ ngược hướng với vectơ $%s$" % (q, a, a), r"$-%d < 0$" % q, "am"),
+        (r"$\left|-%d%s\right| = %d\left|%s\right|$" % (r, a, r, a),
+         r"$\left|k%s\right| = \left|k\right|\cdot\left|%s\right|$ và $\left|-%d\right| = %d$" % (a, a, r, r), "do_dai"),
+        (r"$\left|\dfrac{1}{%d}%s\right| = \dfrac{1}{%d}\left|%s\right|$" % (s, a, s, a),
+         r"$\left|k%s\right| = \left|k\right|\cdot\left|%s\right|$ với $k = \dfrac{1}{%d}$" % (a, a, s), "phan"),
+        (r"$0%s = %s$" % (a, o), r"tích của số $0$ với mọi vectơ là vectơ-không", "khong"),
+        (r"Hai vectơ $%s$ và $-%d%s$ cùng phương" % (a, q, a),
+         r"hai vectơ này ngược hướng, mà hai vectơ ngược hướng thì cùng phương", "phuong"),
+        (r"$\left(-1\right)%s$ là vectơ đối của vectơ $%s$" % (a, a), r"$\left(-1\right)%s = -%s$" % (a, a), "doi"),
+    ]
+    sai = [
+        (r"Vectơ $-%d%s$ cùng hướng với vectơ $%s$" % (p, a, a), r"$-%d < 0$ nên hai vectơ ngược hướng" % p, "duong"),
+        (r"Vectơ $%d%s$ ngược hướng với vectơ $%s$" % (q, a, a), r"$%d > 0$ nên hai vectơ cùng hướng" % q, "am"),
+        (r"$\left|-%d%s\right| = -%d\left|%s\right|$" % (r, a, r, a),
+         r"độ dài không thể âm; đúng là $\left|-%d%s\right| = %d\left|%s\right|$" % (r, a, r, a), "do_dai"),
+        (r"$\left|\dfrac{1}{%d}%s\right| = %d\left|%s\right|$" % (s, a, s, a),
+         r"đúng là $\left|\dfrac{1}{%d}%s\right| = \dfrac{1}{%d}\left|%s\right|$" % (s, a, s, a), "phan"),
+        (r"Vectơ $%d%s$ có độ dài bằng độ dài vectơ $%s$" % (p, a, a),
+         r"$\left|%d%s\right| = %d\left|%s\right|$ và $\left|%s\right| \ne 0$" % (p, a, p, a, a), "bang"),
+        (r"Hai vectơ $%s$ và $-%d%s$ không cùng phương" % (a, q, a),
+         r"hai vectơ này ngược hướng, mà hai vectơ ngược hướng thì cùng phương", "phuong"),
+        (r"$\left(-1\right)%s = %s$" % (a, a), r"$\left(-1\right)%s = -%s$ và $-%s \ne %s$ (vì $%s \ne %s$)"
+         % (a, a, a, a, a, o), "doi"),
+    ]
+    return dung, sai
+
+
+def L10_C4_B9_NB043_SA_A_01(socau, dang=2):
+    r"""Trả lời ngắn - bản trả lời ngắn của NB043_MC_A (cùng Dang): định nghĩa vectơ $k\vec a$ (hướng, độ dài, $0\vec
+    a$, vectơ đối); bốn khẳng định, hỏi có bao nhiêu khẳng định đúng (sai). Mức NB, NGOÀI YCCĐ.
+
+    CLAUDE THEM 19/11/2026 - co Lan duyet lai.
+    """
+    a = _B9_A
+    cau = ""
+    for _ in range(socau):
+        dung, sai = _b9_nb043_kho()
+        mo = r"Cho vectơ $%s \ne %s$." % (a, _B9_0)
+        giai_mo = (r"Với $k \ne 0$: vectơ $k%s$ cùng hướng với $%s$ nếu $k > 0$, ngược hướng với $%s$ nếu $k < 0$ và "
+                   r"$\left|k%s\right| = \left|k\right|\cdot\left|%s\right|$; còn $0%s = %s$.\\ "
+                   % (a, a, a, a, a, a, _B9_0))
+        cau += _b9_dem(mo, dung, sai, dang, giai_mo=giai_mo)
+    return cau
+
+
+# ---------------------------------------------------------------------
+# NB044: tính chất phép nhân số với vectơ, dạng chữ k, l - NGOÀI YCCĐ
+# ---------------------------------------------------------------------
+def _b9_nb044_kho():
+    """Kho đẳng thức với chữ $k$, $l$; chân trị tính bằng ba bộ số ngẫu nhiên ($k$, $l$ thực; $\\vec a$, $\\vec b$
+    là số phức). Mỗi mục: (vế trái, vế phải, hàm trái, hàm phải, khoá, lí do khi đúng, lí do khi sai)."""
+    a, b, o = _B9_A, _B9_B, _B9_0
+    cap = [
+        (r"k\left(%s + %s\right)" % (a, b), r"k%s + k%s" % (a, b), lambda k, l, A, B: k * (A + B),
+         lambda k, l, A, B: k * A + k * B, "k(a+b)", "phép nhân số với vectơ phân phối đối với phép cộng vectơ", ""),
+        (r"k\left(%s + %s\right)" % (a, b), r"k%s + %s" % (a, b), lambda k, l, A, B: k * (A + B),
+         lambda k, l, A, B: k * A + B, "k(a+b)", "", r"đúng là $k\left(%s + %s\right) = k%s + k%s$" % (a, b, a, b)),
+        (r"k\left(%s - %s\right)" % (a, b), r"k%s - k%s" % (a, b), lambda k, l, A, B: k * (A - B),
+         lambda k, l, A, B: k * A - k * B, "k(a-b)", "phép nhân số với vectơ phân phối đối với phép trừ vectơ", ""),
+        (r"k\left(%s - %s\right)" % (a, b), r"k%s + k%s" % (a, b), lambda k, l, A, B: k * (A - B),
+         lambda k, l, A, B: k * A + k * B, "k(a-b)", "", r"đúng là $k\left(%s - %s\right) = k%s - k%s$" % (a, b, a, b)),
+        (r"\left(k + l\right)%s" % a, r"k%s + l%s" % (a, a), lambda k, l, A, B: (k + l) * A,
+         lambda k, l, A, B: k * A + l * A, "(k+l)a", "phép nhân số với vectơ phân phối đối với phép cộng số", ""),
+        (r"\left(k + l\right)%s" % a, r"\left(kl\right)%s" % a, lambda k, l, A, B: (k + l) * A,
+         lambda k, l, A, B: k * l * A, "(k+l)a", "", r"đúng là $\left(k + l\right)%s = k%s + l%s$" % (a, a, a)),
+        (r"\left(k - l\right)%s" % a, r"k%s - l%s" % (a, a), lambda k, l, A, B: (k - l) * A,
+         lambda k, l, A, B: k * A - l * A, "(k-l)a", "phép nhân số với vectơ phân phối đối với phép trừ số", ""),
+        (r"\left(k - l\right)%s" % a, r"k%s + l%s" % (a, a), lambda k, l, A, B: (k - l) * A,
+         lambda k, l, A, B: k * A + l * A, "(k-l)a", "", r"đúng là $\left(k - l\right)%s = k%s - l%s$" % (a, a, a)),
+        (r"k\left(l%s\right)" % a, r"\left(kl\right)%s" % a, lambda k, l, A, B: k * (l * A),
+         lambda k, l, A, B: k * l * A, "k(la)", "đây là tính chất kết hợp", ""),
+        (r"k\left(l%s\right)" % a, r"\left(k + l\right)%s" % a, lambda k, l, A, B: k * (l * A),
+         lambda k, l, A, B: (k + l) * A, "k(la)", "", r"đúng là $k\left(l%s\right) = \left(kl\right)%s$" % (a, a)),
+        (r"1%s" % a, a, lambda k, l, A, B: A, lambda k, l, A, B: A, "1a", r"$1\overrightarrow{a} = \overrightarrow{a}$ "
+         r"với mọi vectơ $\overrightarrow{a}$", ""),
+        (r"\left(-1\right)%s" % a, r"-%s" % a, lambda k, l, A, B: -A, lambda k, l, A, B: -A, "(-1)a",
+         r"$\left(-1\right)%s$ là vectơ đối của $%s$" % (a, a), ""),
+        (r"\left(-1\right)%s" % a, a, lambda k, l, A, B: -A, lambda k, l, A, B: A, "(-1)a", "",
+         r"$\left(-1\right)%s = -%s$, khác $%s$ khi $%s \ne %s$" % (a, a, a, a, o)),
+        (r"k%s" % o, o, lambda k, l, A, B: 0, lambda k, l, A, B: 0, "k0", r"$k%s = %s$ với mọi số thực $k$" % (o, o), ""),
+    ]
+    thu = [(random.uniform(-9, 9), random.uniform(-9, 9), complex(random.uniform(-9, 9), random.uniform(-9, 9)),
+            complex(random.uniform(-9, 9), random.uniform(-9, 9))) for _ in range(3)]
+    dung, sai = [], []
+    for tr, ph, ft, fp, khoa, ld_d, ld_s in cap:
+        bang = all(abs(ft(*x) - fp(*x)) < 1e-9 for x in thu)
+        (dung if bang else sai).append((r"$%s = %s$" % (tr, ph), ld_d if bang else ld_s, khoa))
+    return dung, sai
+
+
+def L10_C4_B9_NB044_SA_A_01(socau, dang=2):
+    r"""Trả lời ngắn - bản trả lời ngắn của NB044_MC_A (cùng Dang): tính chất của phép nhân một số với một vectơ,
+    dạng chữ $k$, $l$; bốn đẳng thức, hỏi có bao nhiêu đẳng thức luôn đúng (không phải luôn đúng). Chân trị tính
+    bằng ba bộ số ngẫu nhiên. Mức NB, NGOÀI YCCĐ.
+
+    CLAUDE THEM 19/11/2026 - co Lan duyet lai.
+    """
+    hoi = (r"Trong các đẳng thức sau, có bao nhiêu đẳng thức \textbf{luôn đúng}?",
+           r"Trong các đẳng thức sau, có bao nhiêu đẳng thức \textbf{không phải luôn đúng}?",
+           "luôn đúng", "không phải luôn đúng", "đẳng thức luôn đúng", "đẳng thức không phải luôn đúng")
+    cau = ""
+    for _ in range(socau):
+        dung, sai = _b9_nb044_kho()
+        mo = r"Cho hai vectơ $%s$, $%s$ và hai số thực $k$, $l$ tuỳ ý." % (_B9_A, _B9_B)
+        cau += _b9_dem(mo, dung, sai, dang, hoi)
+    return cau
+
+
+# ---------------------------------------------------------------------
+# NB045: điều kiện hai vectơ cùng phương, b = k.a - NGOÀI YCCĐ
+# ---------------------------------------------------------------------
+def _b9_nb045_kho():
+    """Kho khẳng định về $\\vec b = k\\vec a$ ($\\vec a \\ne \\vec 0$): cùng phương, cùng / ngược hướng, độ dài."""
+    a, b, o = _B9_A, _B9_B, _B9_0
+    p = random.choice([2, 3, 4, 5])
+    dl = "theo định nghĩa tích của một số với một vectơ"
+    dung = [
+        (r"Hai vectơ $%s$ và $%s$ cùng phương" % (a, b),
+         r"với $%s \ne %s$, hai vectơ $%s$, $%s$ cùng phương khi và chỉ khi có số $k$ để $%s = k%s$" % (a, o, a, b, b, a),
+         "phuong"),
+        (r"Nếu $k > 0$ thì $%s$ cùng hướng với $%s$" % (b, a), dl, "duong"),
+        (r"Nếu $k < 0$ thì $%s$ ngược hướng với $%s$" % (b, a), dl, "am"),
+        (r"$\left|%s\right| = \left|k\right|\cdot\left|%s\right|$" % (b, a), dl, "do_dai"),
+        (r"Nếu $k = -1$ thì $%s$ và $%s$ là hai vectơ đối nhau" % (a, b), r"khi đó $%s = -%s$" % (b, a), "doi"),
+        (r"Nếu $k = %d$ thì $\left|%s\right| = %d\left|%s\right|$" % (p, b, p, a),
+         r"$\left|%s\right| = \left|%d\right|\cdot\left|%s\right|$" % (b, p, a), "gap"),
+        (r"Nếu $k = 0$ thì $%s = %s$" % (b, o), r"$0%s = %s$" % (a, o), "khong"),
+    ]
+    sai = [
+        (r"Hai vectơ $%s$ và $%s$ chỉ cùng phương khi $k > 0$" % (a, b),
+         r"khi $k < 0$ hai vectơ ngược hướng nhưng vẫn cùng phương", "phuong"),
+        (r"Nếu $k > 0$ thì $%s$ ngược hướng với $%s$" % (b, a), r"$k > 0$ thì hai vectơ cùng hướng", "duong"),
+        (r"Nếu $k < 0$ thì $%s$ cùng hướng với $%s$" % (b, a), r"$k < 0$ thì hai vectơ ngược hướng", "am"),
+        (r"$\left|%s\right| = k\left|%s\right|$" % (b, a),
+         r"khi $k < 0$ vế phải âm; đúng là $\left|%s\right| = \left|k\right|\cdot\left|%s\right|$" % (b, a), "do_dai"),
+        (r"Nếu $k = -1$ thì $%s = %s$" % (b, a), r"khi đó $%s = -%s$, mà $%s \ne %s$" % (b, a, a, o), "doi"),
+        (r"Nếu $k = %d$ thì $\left|%s\right| = %d\left|%s\right|$" % (p, a, p, b),
+         r"đúng là $\left|%s\right| = %d\left|%s\right|$" % (b, p, a), "gap"),
+        (r"$\left|%s\right| = \left|%s\right|$ với mọi số thực $k$" % (b, a),
+         r"$\left|%s\right| = \left|k\right|\cdot\left|%s\right|$, chỉ bằng $\left|%s\right|$ khi $k = 1$ hoặc $k = -1$"
+         % (b, a, a), "bang"),
+    ]
+    return dung, sai
+
+
+def L10_C4_B9_NB045_SA_A_01(socau, dang=2):
+    r"""Trả lời ngắn - bản trả lời ngắn của NB045_MC_A (cùng Dang): $\vec a \ne \vec 0$, $\vec b = k\vec a$; bốn khẳng
+    định về cùng phương, cùng / ngược hướng, độ dài; hỏi có bao nhiêu khẳng định đúng (sai). Mức NB, NGOÀI YCCĐ.
+
+    CLAUDE THEM 19/11/2026 - co Lan duyet lai.
+    """
+    cau = ""
+    for _ in range(socau):
+        dung, sai = _b9_nb045_kho()
+        mo = r"Cho vectơ $%s \ne %s$ và vectơ $%s = k%s$ với $k$ là một số thực." % (_B9_A, _B9_0, _B9_B, _B9_A)
+        cau += _b9_dem(mo, dung, sai, dang)
+    return cau
+
+
+# ---------------------------------------------------------------------
+# NB047, NB048: điều kiện cần và đủ để I là trung điểm / G là trọng tâm - NGOÀI YCCĐ
+# ---------------------------------------------------------------------
+def _b9_la_cd(l, r, ten, phu, X, vi_tri):
+    """Đẳng thức l = r có phải ĐIỀU KIỆN CẦN VÀ ĐỦ để điểm X nằm ở vi_tri(E) không: đúng khi X ở vị trí ấy (mọi bộ
+    toạ độ của các điểm còn lại, kể cả điểm M bất kì) và sai khi X lấy ngẫu nhiên."""
+    def env(ngau_nhien):
+        ra = []
+        for _ in range(3):
+            E = {t: complex(random.uniform(-9, 9), random.uniform(-9, 9)) for t in ten}
+            phu(E)
+            E[X] = complex(random.uniform(-9, 9), random.uniform(-9, 9)) if ngau_nhien else vi_tri(E)
+            ra.append(E)
+        return ra
+    return _b5_bang(l, r, env(False)) and not _b5_bang(l, r, env(True))
+
+
+def _b9_kho_cd(kho, ten, phu, X, vi_tri, M, thu_cong):
+    """kho: [(l, r, kì vọng, lí do)] -> (đúng, sai) dạng (tex, lí do, khoá). Chân trị do _b9_la_cd TÍNH; lệch kì vọng
+    thì báo lỗi ngay (người viết hàm gõ sai). thu_cong: mục không phải đẳng thức vectơ (vd độ dài), chân trị cho sẵn."""
+    dung, sai = [], []
+    for l, r, kv, ld in kho:
+        tex = r"$%s = %s$" % (l.tex, r.tex)
+        if M in tex:
+            tex += r" với mọi điểm $%s$" % M
+        ok = _b9_la_cd(l, r, ten, phu, X, vi_tri)
+        if ok != kv:
+            raise ValueError("chan tri sai: %s" % tex)
+        (dung if ok else sai).append((tex, ld, l.tex))
+    for tex, kv, ld, khoa in thu_cong:
+        (dung if kv else sai).append((tex, ld, khoa))
+    return dung, sai
+
+
+def _b9_nb047_kho():
+    A, B, I, M = random.choice([("A", "B", "I", "M"), ("M", "N", "I", "O"), ("P", "Q", "K", "M"), ("E", "F", "I", "O")])
+    v = _b5_vt
+    AI, IB, IA, AB, MI = _vt(A, I), _vt(I, B), _vt(I, A), _vt(A, B), _vt(M, I)
+    kho = [
+        (_b5_cong(v(I, A), v(I, B)), _B5_0, True,
+         r"$%s$, $%s$ là hai vectơ đối nhau: $%s$ nằm giữa $%s$, $%s$ và $%s%s = %s%s$" % (IA, IB, I, A, B, I, A, I, B)),
+        (v(A, I), v(I, B), True, r"$%s$ nằm giữa $%s$, $%s$ (hai vectơ cùng hướng) và $%s%s = %s%s$" % (I, A, B, A, I, I, B)),
+        (v(A, B), _b5_nhan(2, v(A, I)), True, r"$%s$ thuộc tia $%s%s$ và $%s%s = \dfrac{1}{2}%s%s$" % (I, A, B, A, I, A, B)),
+        (v(I, B), _b5_nhan(_Fr5(1, 2), v(A, B)), True,
+         r"$%s$ thuộc đoạn $%s%s$ và $%s%s = \dfrac{1}{2}%s%s$" % (I, A, B, I, B, A, B)),
+        (_b5_cong(v(M, A), v(M, B)), _b5_nhan(2, v(M, I)), True,
+         r"lấy $%s$ trùng $%s$ được $%s + %s = %s$, tức là $%s$ là trung điểm; ngược lại, trung điểm thoả đẳng thức "
+         r"này với mọi điểm $%s$" % (M, I, IA, IB, _B9_0, I, M)),
+        (v(I, A), v(I, B), False, r"$%s = %s$ kéo theo $%s$ trùng $%s$, trái giả thiết" % (IA, IB, A, B)),
+        (_b5_cong(v(I, A), v(I, B)), v(A, B), False,
+         r"khi $%s$ là trung điểm thì $%s + %s = %s \ne %s$" % (I, IA, IB, _B9_0, AB)),
+        (v(A, B), _b5_nhan(2, v(I, A)), False,
+         r"đẳng thức này cho $%s = -\dfrac{1}{2}%s$: $%s$ nằm ngoài đoạn $%s%s$" % (AI, AB, I, A, B)),
+        (_b5_cong(v(M, A), v(M, B)), v(M, I), False,
+         r"khi $%s$ là trung điểm thì $%s + %s = 2%s$" % (I, _vt(M, A), _vt(M, B), MI)),
+        (_b5_tru(v(I, A), v(I, B)), _B5_0, False,
+         r"$%s - %s = %s \ne %s$ với mọi điểm $%s$" % (IA, IB, _vt(B, A), _B9_0, I)),
+    ]
+    thu_cong = [(r"$%s%s = %s%s$" % (I, A, I, B), False,
+                 r"mọi điểm thuộc đường trung trực của đoạn $%s%s$ đều có $%s%s = %s%s$" % (A, B, I, A, I, B), "do_dai")]
+    phu = lambda E: None
+    dung, sai = _b9_kho_cd(kho, [A, B, M], phu, I, lambda E: (E[A] + E[B]) / 2, M, thu_cong)
+    return (A, B, I, M), dung, sai
+
+
+def _b9_nb048_kho():
+    A, B, C, G, I, M = random.choice([("A", "B", "C", "G", "I", "M"), ("M", "N", "P", "G", "I", "O"),
+                                      ("D", "E", "F", "G", "K", "M"), ("A", "B", "C", "G", "M", "O")])
+    v = _b5_vt
+    AG, GI, AI, GA = _vt(A, G), _vt(G, I), _vt(A, I), _vt(G, A)
+    kho = [
+        (_b5_cong(v(G, A), v(G, B), v(G, C)), _B5_0, True, "đây là tính chất trọng tâm của tam giác"),
+        (_b5_cong(v(M, A), v(M, B), v(M, C)), _b5_nhan(3, v(M, G)), True,
+         r"lấy $%s$ trùng $%s$ được $%s + %s + %s = %s$; ngược lại, trọng tâm thoả đẳng thức này với mọi điểm $%s$"
+         % (M, G, GA, _vt(G, B), _vt(G, C), _B9_0, M)),
+        (v(A, G), _b5_nhan(_Fr5(2, 3), v(A, I)), True,
+         r"$%s$ thuộc trung tuyến $%s%s$ và $%s%s = \dfrac{2}{3}%s%s$" % (G, A, I, A, G, A, I)),
+        (v(G, A), _b5_nhan(-2, v(G, I)), True,
+         r"$%s$ nằm giữa $%s$, $%s$ (hai vectơ ngược hướng) và $%s%s = 2%s%s$, tức là $%s%s = \dfrac{2}{3}%s%s$"
+         % (G, A, I, G, A, G, I, A, G, A, I)),
+        (v(A, G), _b5_nhan(2, v(G, I)), True,
+         r"$%s$ nằm giữa $%s$, $%s$ và $%s%s = 2%s%s$, tức là $%s%s = \dfrac{2}{3}%s%s$" % (G, A, I, A, G, G, I, A, G, A, I)),
+        (v(A, I), _b5_nhan(3, v(G, I)), True,
+         r"$%s$ thuộc đoạn $%s%s$ và $%s%s = \dfrac{1}{3}%s%s$" % (G, A, I, G, I, A, I)),
+        (_b5_cong(v(G, A), v(G, B)), v(G, C), False,
+         r"khi $%s$ là trọng tâm thì $%s + %s = -%s$" % (G, GA, _vt(G, B), _vt(G, C))),
+        (v(A, G), _b5_nhan(_Fr5(1, 3), v(A, I)), False, r"trọng tâm có $%s = \dfrac{2}{3}%s$" % (AG, AI)),
+        (v(G, A), _b5_nhan(2, v(G, I)), False,
+         r"trọng tâm có $%s = -2%s$ (hai vectơ ngược hướng)" % (GA, GI)),
+        (_b5_cong(v(M, A), v(M, B), v(M, C)), v(M, G), False,
+         r"khi $%s$ là trọng tâm thì $%s + %s + %s = 3%s$" % (G, _vt(M, A), _vt(M, B), _vt(M, C), _vt(M, G))),
+        (v(A, I), _b5_nhan(3, v(I, G)), False, r"trọng tâm có $%s = 3%s$ (cùng hướng $%s$)" % (AI, GI, AI)),
+        (v(A, G), _b5_nhan(_Fr5(2, 3), v(A, B)), False,
+         r"điểm thoả đẳng thức này nằm trên cạnh $%s%s$, không phải trọng tâm" % (A, B)),
+    ]
+    thu_cong = [(r"$%s%s = %s%s = %s%s$" % (G, A, G, B, G, C), False,
+                 r"điểm cách đều ba đỉnh là tâm đường tròn ngoại tiếp, nói chung không phải trọng tâm", "do_dai")]
+
+    def phu(E):
+        E[I] = (E[B] + E[C]) / 2
+    dung, sai = _b9_kho_cd(kho, [A, B, C, M], phu, G, lambda E: (E[A] + E[B] + E[C]) / 3, M, thu_cong)
+    return (A, B, C, G, I, M), dung, sai
+
+
+def L10_C4_B9_NB047_MC_A_01(socau, dang=1):
+    r"""Trắc nghiệm - điều kiện cần và đủ (hệ thức vectơ) để $I$ là trung điểm của đoạn $AB$; nhiễu: $\vec{IA} =
+    \vec{IB}$, $IA = IB$ (chỉ độ dài), sai hệ số, sai hướng. Chân trị TÍNH bằng toạ độ. Mức NB, NGOÀI YCCĐ.
+
+    CLAUDE THEM 19/11/2026 - co Lan duyet lai.
+    """
+    cau = ""
+    for _ in range(socau):
+        (A, B, I, M), dung, sai = _b9_nb047_kho()
+        d, s3 = _b9_chon_mc(dung, sai)
+        debai = (r"Cho hai điểm phân biệt $%s$, $%s$. Điều kiện cần và đủ để điểm $%s$ là trung điểm của đoạn thẳng "
+                 r"$%s%s$ là" % (A, B, I, A, B))
+        giai = _b9_giai_mc(d, s3, ("là điều kiện cần và đủ", "không là điều kiện cần và đủ"))
+        cau += MC_SA_answer_text(debai, d[0], [x[0] for x in s3], giai, 0, 0, dang)
+    return cau
+
+
+def L10_C4_B9_NB047_SA_A_01(socau, dang=2):
+    r"""Trả lời ngắn - bản trả lời ngắn của NB047_MC_A (cùng Dang): bốn điều kiện, hỏi có bao nhiêu điều kiện là
+    (không là) điều kiện cần và đủ để $I$ là trung điểm của $AB$. Mức NB, NGOÀI YCCĐ.
+
+    CLAUDE THEM 19/11/2026 - co Lan duyet lai.
+    """
+    cau = ""
+    for _ in range(socau):
+        (A, B, I, M), dung, sai = _b9_nb047_kho()
+        doan = "$%s%s$" % (A, B)
+        hoi = (r"Trong các điều kiện sau, có bao nhiêu điều kiện \textbf{là} điều kiện cần và đủ để $%s$ là trung điểm "
+               r"của đoạn thẳng %s?" % (I, doan),
+               r"Trong các điều kiện sau, có bao nhiêu điều kiện \textbf{không là} điều kiện cần và đủ để $%s$ là "
+               r"trung điểm của đoạn thẳng %s?" % (I, doan),
+               "là điều kiện cần và đủ", "không là điều kiện cần và đủ",
+               "điều kiện là điều kiện cần và đủ", "điều kiện không là điều kiện cần và đủ")
+        mo = r"Cho hai điểm phân biệt $%s$, $%s$ và một điểm $%s$." % (A, B, I)
+        cau += _b9_dem(mo, dung, sai, dang, hoi)
+    return cau
+
+
+def _b9_mo_tam_giac(ten, I, cac_tex, them=""):
+    """Câu dẫn tam giác: chỉ nêu trung điểm I của cạnh đối khi I có mặt trong các mục."""
+    A, B, C = ten
+    mo = r"Cho tam giác $%s%s%s$%s" % (A, B, C, them)
+    if _b9_co_diem(cac_tex, I):
+        mo += r", $%s$ là trung điểm của cạnh $%s%s$" % (I, B, C)
+    return mo + "."
+
+
+def L10_C4_B9_NB048_MC_A_01(socau, dang=1):
+    r"""Trắc nghiệm - điều kiện cần và đủ (hệ thức vectơ) để $G$ là trọng tâm tam giác $ABC$ ($I$ là trung điểm $BC$);
+    nhiễu: sai hệ số, sai hướng, $GA = GB = GC$ (tâm ngoại tiếp). Chân trị TÍNH bằng toạ độ. Mức NB, NGOÀI YCCĐ.
+
+    CLAUDE THEM 19/11/2026 - co Lan duyet lai.
+    """
+    cau = ""
+    for _ in range(socau):
+        (A, B, C, G, I, M), dung, sai = _b9_nb048_kho()
+        d, s3 = _b9_chon_mc(dung, sai)
+        debai = (_b9_mo_tam_giac((A, B, C), I, [d[0]] + [x[0] for x in s3]) +
+                 r" Điều kiện cần và đủ để điểm $%s$ là trọng tâm của tam giác $%s%s%s$ là" % (G, A, B, C))
+        giai = _b9_giai_mc(d, s3, ("là điều kiện cần và đủ", "không là điều kiện cần và đủ"))
+        cau += MC_SA_answer_text(debai, d[0], [x[0] for x in s3], giai, 0, 0, dang)
+    return cau
+
+
+def L10_C4_B9_NB048_SA_A_01(socau, dang=2):
+    r"""Trả lời ngắn - bản trả lời ngắn của NB048_MC_A (cùng Dang): bốn điều kiện, hỏi có bao nhiêu điều kiện là
+    (không là) điều kiện cần và đủ để $G$ là trọng tâm tam giác. Mức NB, NGOÀI YCCĐ.
+
+    CLAUDE THEM 19/11/2026 - co Lan duyet lai.
+    """
+    cau = ""
+    for _ in range(socau):
+        (A, B, C, G, I, M), dung, sai = _b9_nb048_kho()
+        tg = "$%s%s%s$" % (A, B, C)
+        hoi = (r"Trong các điều kiện sau, có bao nhiêu điều kiện \textbf{là} điều kiện cần và đủ để điểm $%s$ là trọng "
+               r"tâm của tam giác %s?" % (G, tg),
+               r"Trong các điều kiện sau, có bao nhiêu điều kiện \textbf{không là} điều kiện cần và đủ để điểm $%s$ là "
+               r"trọng tâm của tam giác %s?" % (G, tg),
+               "là điều kiện cần và đủ", "không là điều kiện cần và đủ",
+               "điều kiện là điều kiện cần và đủ", "điều kiện không là điều kiện cần và đủ")
+        mo = lambda cac, A=A, B=B, C=C, I=I: _b9_mo_tam_giac((A, B, C), I, cac)
+        cau += _b9_dem(mo, dung, sai, dang, hoi)
+    return cau
+
+
+# ---------------------------------------------------------------------
+# TH043_MC_A (mới, bản trắc nghiệm của TH043_SA_A) - độ dài vectơ k.a với số cụ thể
+# ---------------------------------------------------------------------
+def L10_C4_B9_TH043_MC_A_01(socau, dang=1):
+    r"""Trắc nghiệm - bản trắc nghiệm của TH043_SA_A (cùng Dang): biết $\left|\vec a\right|$ tính độ dài $k\vec a$,
+    hoặc biết $\vec b = k\vec a$ và $\left|\vec b\right|$ tính $\left|\vec a\right|$. Dùng chung thân hàm
+    TH043_SA_A_01 với dang = 1 (câu dẫn, đáp số, nhiễu như nhau; nhiễu luôn dương vì là độ dài).
+
+    19/11/2026: ID TH043_MC_A cũ (câu nhận biết định nghĩa) đã đổi thành NB043_MC_A (bảng
+    data/mapping/doi_id/L10_C4_20261119.json). CLAUDE THEM 19/11/2026 - co Lan duyet lai.
+    """
+    return L10_C4_B9_TH043_SA_A_01(socau, dang)
+
+
+# ---------------------------------------------------------------------
+# TH043_MC_B / SA_B: điểm chia đều đoạn thẳng (có hình) - tìm k
+# ---------------------------------------------------------------------
+def _b9_hinh_chia(ten):
+    """Đoạn thẳng với các điểm chia đều, chỉ ghi tên điểm."""
+    s = "\\begin{tikzpicture}[thick,scale=0.9]\n\\draw (0,0) -- (%s,0);\n" % _toa(1.3 * (len(ten) - 1))
+    for i, t in enumerate(ten):
+        s += "\\fill[black] (%s,0) circle[radius=1.4pt] node[below]{\\footnotesize $%s$};\n" % (_toa(1.3 * i), t)
+    return s + "\\end{tikzpicture}"
+
+
+def L10_C4_B9_TH043_MC_B_01(socau, dang=1):
+    r"""Trắc nghiệm (dang = 1) / trả lời ngắn (dang = 2, gọi từ SA_B) - đoạn $AB$ chia thành $n$ đoạn bằng nhau
+    ($n = 3..6$) bởi các điểm cho trên hình; tìm $k$ để $\vec{XY} = k\vec{ZT}$ (đếm số đoạn nhỏ, xét cùng / ngược
+    hướng). Trả lời ngắn chỉ lấy $k$ viết được trong 4 kí tự.
+
+    CLAUDE THEM 19/11/2026 - co Lan duyet lai.
+    """
+    cau = ""
+    so = 0
+    while so < socau:
+        n = random.randint(3, 6)
+        dau, cuoi, giua = random.choice([("A", "B", "MNPQR"), ("C", "D", "EFGHK"), ("M", "N", "PQRST")])
+        ten = [dau] + list(giua[:n - 1]) + [cuoi]
+        x, y = random.sample(range(n + 1), 2)
+        z, t = random.sample(range(n + 1), 2)
+        k = _Fr5(y - x, t - z)
+        if (x, y) == (z, t) or k == 1 or _b9_so(k, dang) is None:
+            continue
+        so += 1
+        X, Y, Z, T = ten[x], ten[y], ten[z], ten[t]
+        bang = " = ".join("%s%s" % (ten[i], ten[i + 1]) for i in range(n))
+        diem = ", ".join("$%s$" % c for c in ten[1:-1])
+        debai = (r"Trên đoạn thẳng $%s%s$ lấy các điểm %s sao cho $%s$ (như hình vẽ). Tìm số thực $k$ sao cho "
+                 r"$%s = k%s$." % (dau, cuoi, diem, bang, _vt(X, Y), _vt(Z, T)))
+        huong = "cùng hướng" if k > 0 else "ngược hướng"
+        dd = lambda c: "d" if c == 1 else "%dd" % c
+        giai = (r"Gọi $d$ là độ dài mỗi đoạn nhỏ ($%s = d$). Khi đó $%s%s = %s$ và $%s%s = %s$."
+                % (bang, X, Y, dd(abs(y - x)), Z, T, dd(abs(t - z))) + r"\\ " +
+                r"Hai vectơ $%s$ và $%s$ %s nên $%s = %s%s$, tức là $k = %s$."
+                % (_vt(X, Y), _vt(Z, T), huong, _vt(X, Y), _he5(k), _vt(Z, T), _b9_so(k, dang)))
+        cau += MC_SA_answer_const(debai, _b9_so(k, dang), _b9_nhieu_k(k, dang), giai, _b9_hinh_chia(ten), 0, dang)
+    return cau
+
+
+def L10_C4_B9_TH043_SA_B_01(socau, dang=2):
+    r"""Trả lời ngắn - bản trả lời ngắn của TH043_MC_B (cùng Dang, gọi lại hàm MC với dang = 2).
+
+    CLAUDE THEM 19/11/2026 - co Lan duyet lai.
+    """
+    return L10_C4_B9_TH043_MC_B_01(socau, dang)
+
+
+# ---------------------------------------------------------------------
+# TH044_MC_A (mới, bản trắc nghiệm của TH044_SA_A) - tính chất với k, l là số cụ thể
+# ---------------------------------------------------------------------
+def _b9_th044_kho():
+    """Như kho của TH044_SA_A: k, l là số cụ thể; chân trị TÍNH bằng ba bộ vectơ ngẫu nhiên."""
+    k, l = random.sample([2, 3, 4, 5, -2, -3], 2)
+    while k + l == 0:
+        k, l = random.sample([2, 3, 4, 5, -2, -3], 2)
+    a, b = _b5_tu("a"), _b5_tu("b")
+    n = _b5_nhan
+    kl_tex = r"\left(%d %s %d\right)" % (k, "+" if l > 0 else "-", abs(l))
+    cap = [(n(k, _b5_cong(a, b)), _b5_cong(n(k, a), n(k, b))), (n(k, _b5_tru(a, b)), _b5_cong(n(k, a), n(-k, b))),
+           (n(k + l, a, kl_tex), _b5_cong(n(k, a), n(l, a))), (n(k, n(l, a)), n(k * l, a)),
+           (n(-k, _b5_tru(a, b)), _b5_cong(n(-k, a), n(k, b))),
+           (n(k, _b5_cong(a, b)), _b5_cong(n(k, a), b)), (n(k, _b5_tru(a, b)), _b5_cong(n(k, a), n(k, b))),
+           (n(k, _b5_tru(a, b)), _b5_tru(n(k, a), b)), (n(k, n(l, a)), n(k + l, a)),
+           (n(k + l, a, kl_tex), n(k * l, a)), (n(-k, _b5_tru(a, b)), _b5_tru(n(-k, a), n(k, b)))]
+    envs = [{t: complex(random.uniform(-9, 9), random.uniform(-9, 9)) for t in "ab"} for _ in range(3)]
+    dung, sai = [], []
+    for x, y in cap:
+        (dung if _b5_bang(x, y, envs) else sai).append((r"$%s = %s$" % (x.tex, y.tex), _b5_ly_tu(x, y, envs, "ab"), x.tex))
+    return dung, sai
+
+
+def L10_C4_B9_TH044_MC_A_01(socau, dang=1):
+    r"""Trắc nghiệm - bản trắc nghiệm của TH044_SA_A (cùng Dang): với hai số cụ thể $k$, $l$ và hai vectơ tuỳ ý, chọn
+    đẳng thức đúng (phân phối với cộng vectơ, với cộng số, kết hợp); nhiễu bỏ sót hệ số, sai dấu, nhầm cộng số thành
+    nhân số. Chân trị tính bằng ba bộ vectơ ngẫu nhiên.
+
+    19/11/2026: ID TH044_MC_A cũ (dạng chữ k, l - nhận biết) đã đổi thành NB044_MC_A. CLAUDE THEM 19/11/2026 - co Lan
+    duyet lai.
+    """
+    cau = ""
+    for _ in range(socau):
+        dung, sai = _b9_th044_kho()
+        d, s3 = _b9_chon_mc(dung, sai)
+        debai = (r"Cho hai vectơ $%s$, $%s$ tuỳ ý. Đẳng thức nào sau đây \textbf{đúng}?" % (_B9_A, _B9_B))
+        giai = _b9_giai_mc(d, s3, ("đúng", "sai"))
+        cau += MC_SA_answer_text(debai, d[0], [x[0] for x in s3], giai, 0, 0, dang)
+    return cau
+
+
+# ---------------------------------------------------------------------
+# TH044_MC_B / SA_B: rút gọn biểu thức về dạng m.a + n.b
+# ---------------------------------------------------------------------
+def _b9_viet_hang(ds):
+    """Viết tổng c1.v1 + c2.v2 + ... theo thứ tự, giữ nguyên từng hạng tử (dùng trong lời giải khai triển)."""
+    ra = ""
+    for i, (c, vt) in enumerate(ds):
+        if c == 0:
+            continue
+        hs = "" if abs(c) == 1 else str(abs(c))
+        if not ra:
+            ra = ("-" if c < 0 else "") + hs + vt
+        else:
+            ra += (" - " if c < 0 else " + ") + hs + vt
+    return ra or _B9_0
+
+
+def _b9_th044b_de():
+    while True:
+        p = random.choice([2, 3, 4, -2, -3])
+        r = random.choice([2, 3, 4, -2, -3, -4])
+        x1, y1, x2, y2 = [random.choice([1, 2, 3, -1, -2, -3]) for _ in range(4)]
+        m, n = p * x1 + r * x2, p * y1 + r * y2
+        if m and n and abs(m) <= 20 and abs(n) <= 20:
+            break
+    a, b = _B9_A, _B9_B
+    u = r"%d\left(%s\right) %s %d\left(%s\right)" % (p, _bt_ij(x1, y1, a, b), "+" if r > 0 else "-", abs(r),
+                                                     _bt_ij(x2, y2, a, b))
+    hang = _b9_viet_hang([(p * x1, a), (p * y1, b), (r * x2, a), (r * y2, b)])
+    giai = r"$\overrightarrow{u} = %s = %s$." % (hang, _bt_ij(m, n, a, b))
+    return (p, r, x1, y1, x2, y2, m, n), u, giai
+
+
+def L10_C4_B9_TH044_MC_B_01(socau, dang=1):
+    r"""Trắc nghiệm - rút gọn $\vec u = p(x_1\vec a + y_1\vec b) + r(x_2\vec a + y_2\vec b)$ về dạng $m\vec a + n\vec
+    b$; nhiễu: quên nhân hệ số vào số hạng thứ hai trong ngoặc, sai dấu khi nhân số âm, đổi chỗ hệ số.
+
+    CLAUDE THEM 19/11/2026 - co Lan duyet lai.
+    """
+    a, b = _B9_A, _B9_B
+    cau = ""
+    for _ in range(socau):
+        (p, r, x1, y1, x2, y2, m, n), u, giai = _b9_th044b_de()
+        dung = _bt_ij(m, n, a, b)
+        ung = [(p * x1 + r * x2, y1 + r * y2), (p * x1 - r * x2, p * y1 - r * y2), (n, m), (m, -n), (-m, n),
+               (p * x1 + x2, p * y1 + y2)]
+        nhieu = []
+        for c in ung:
+            s = _bt_ij(c[0], c[1], a, b)
+            if c != (m, n) and s not in nhieu:
+                nhieu.append(s)
+        debai = (r"Cho hai vectơ $%s$, $%s$ và vectơ $\overrightarrow{u} = %s$. Khẳng định nào sau đây \textbf{đúng}?"
+                 % (a, b, u))
+        cau += MC_SA_answer_text(debai, r"$\overrightarrow{u} = %s$" % dung,
+                                 [r"$\overrightarrow{u} = %s$" % s for s in nhieu], giai, 0, 0, dang)
+    return cau
+
+
+def L10_C4_B9_TH044_SA_B_01(socau, dang=2):
+    r"""Trả lời ngắn - bản trả lời ngắn của TH044_MC_B (cùng Dang): $\vec a$, $\vec b$ không cùng phương (để $m$, $n$
+    xác định duy nhất); rút gọn $\vec u = m\vec a + n\vec b$ rồi tính $m + n$, $m - n$ hoặc $mn$.
+
+    CLAUDE THEM 19/11/2026 - co Lan duyet lai.
+    """
+    a, b = _B9_A, _B9_B
+    cau = ""
+    so = 0
+    while so < socau:
+        (p, r, x1, y1, x2, y2, m, n), u, giai = _b9_th044b_de()
+        hoi, dap = random.choice([("m + n", m + n), ("m - n", m - n), ("mn", m * n)])
+        if len(str(dap)) > 4:
+            continue
+        so += 1
+        debai = (r"Cho hai vectơ $%s$, $%s$ không cùng phương và vectơ $\overrightarrow{u} = %s$. Biết "
+                 r"$\overrightarrow{u} = m%s + n%s$ với $m$, $n$ là các số thực. Tính $%s$."
+                 % (a, b, u, a, b, hoi))
+        giai2 = giai + r"\\ Suy ra $m = %d$, $n = %d$ nên $%s = %d$." % (m, n, hoi, dap)
+        nhieu = [str(x) for x in (dap + 1, dap - 1, -dap, m - n if hoi != "m - n" else m + n, dap + 2)]
+        cau += MC_SA_answer_const(debai, str(dap), nhieu, giai2, 0, 0, dang)
+    return cau
+
+
+# ---------------------------------------------------------------------
+# TH045_MC_B / SA_B: a, b không cùng phương - vectơ cùng phương với u = p.a + q.b
+# ---------------------------------------------------------------------
+def L10_C4_B9_TH045_MC_B_01(socau, dang=1):
+    r"""Trắc nghiệm - $\vec a$, $\vec b$ không cùng phương, $\vec u = p\vec a + q\vec b$; chọn vectơ cùng phương với
+    $\vec u$ (đáp án $t\vec u$); nhiễu không cùng phương: đổi dấu một hệ số, đổi chỗ hệ số, chỉ nhân một hệ số.
+
+    CLAUDE THEM 19/11/2026 - co Lan duyet lai.
+    """
+    a, b = _B9_A, _B9_B
+    cau = ""
+    for _ in range(socau):
+        while True:
+            p, q = random.choice([1, 2, 3, -1, -2, -3, 4]), random.choice([1, 2, 3, -1, -2, -3, -4])
+            if abs(p) != abs(q):
+                break
+        t = random.choice([2, 3, -2, -3, -1])
+        dung = (t * p, t * q)
+        ung = [(t * p, -t * q), (t * q, t * p), (t * p, q), (p, t * q), (-t * p, t * q), (t * p + t, t * q)]
+        nhieu = []
+        for c in ung:
+            if c[0] * q - c[1] * p != 0 and _bt_ij(*c, a, b) not in nhieu:
+                nhieu.append(_bt_ij(*c, a, b))
+        u = _bt_ij(p, q, a, b)
+        debai = (r"Cho hai vectơ $%s$, $%s$ không cùng phương và $\overrightarrow{u} = %s$. Vectơ nào sau đây cùng "
+                 r"phương với vectơ $\overrightarrow{u}$?" % (a, b, u))
+        giai = (r"$%s = %d\left(%s\right) = %d\overrightarrow{u}$ nên vectơ này cùng phương với $\overrightarrow{u}$."
+                % (_bt_ij(*dung, a, b), t, u, t) + r"\\ " +
+                r"Với các vectơ còn lại, hai hệ số của $%s$ và $%s$ không tỉ lệ với $%d$ và $%d$; vì $%s$, $%s$ không "
+                r"cùng phương nên chúng không viết được thành $t\overrightarrow{u}$, tức là không cùng phương với "
+                r"$\overrightarrow{u}$." % (a, b, p, q, a, b))
+        cau += MC_SA_answer_text(debai, "$%s$" % _bt_ij(*dung, a, b), ["$%s$" % s for s in nhieu], giai, 0, 0, dang)
+    return cau
+
+
+def L10_C4_B9_TH045_SA_B_01(socau, dang=2):
+    r"""Trả lời ngắn - bản trả lời ngắn của TH045_MC_B (cùng Dang): $\vec a$, $\vec b$ không cùng phương; tìm $m$ để
+    $\vec u = p\vec a + q\vec b$ và $\vec v$ (một hệ số là $m$, hệ số kia cho sẵn) cùng phương.
+
+    CLAUDE THEM 19/11/2026 - co Lan duyet lai.
+    """
+    a, b = _B9_A, _B9_B
+    cau = ""
+    for _ in range(socau):
+        while True:
+            p, q = random.choice([1, 2, 3, -1, -2, -3, 4]), random.choice([1, 2, 3, -1, -2, -3, -4])
+            if abs(p) != abs(q):
+                break
+        t = random.choice([2, 3, -2, -3, 4, -4])
+        u = _bt_ij(p, q, a, b)
+        if random.random() < 0.5:
+            dap, biet = t * p, t * q
+            v = r"m%s %s %s" % (a, "+" if biet > 0 else "-", _bt_ij(abs(biet), 0, b, a))
+            so_sanh = r"so sánh hệ số của $%s$: $%d = %d t$ nên $t = %d$" % (b, biet, q, t)
+            ket = r"$m = %d\cdot\left(%d\right) = %d$" % (t, p, dap)
+        else:
+            dap, biet = t * q, t * p
+            v = r"%s + m%s" % (_bt_ij(biet, 0, a, b), b)
+            so_sanh = r"so sánh hệ số của $%s$: $%d = %d t$ nên $t = %d$" % (a, biet, p, t)
+            ket = r"$m = %d\cdot\left(%d\right) = %d$" % (t, q, dap)
+        debai = (r"Cho hai vectơ $%s$, $%s$ không cùng phương. Tìm số thực $m$ để hai vectơ $\overrightarrow{u} = %s$ "
+                 r"và $\overrightarrow{v} = %s$ cùng phương." % (a, b, u, v))
+        giai = (r"Vì $%s$, $%s$ không cùng phương nên $\overrightarrow{u} \ne %s$; $\overrightarrow{v}$ cùng phương với "
+                r"$\overrightarrow{u}$ khi và chỉ khi có số $t$ để $\overrightarrow{v} = t\overrightarrow{u} = "
+                r"t\left(%s\right)$." % (a, b, _B9_0, u) + r"\\ " +
+                r"Vì $%s$, $%s$ không cùng phương nên hệ số tương ứng bằng nhau; %s, suy ra %s." % (a, b, so_sanh, ket))
+        nhieu = [str(x) for x in (-dap, dap + 1, dap - 1, t, -t, 2 * dap)]
+        cau += MC_SA_answer_const(debai, str(dap), nhieu, giai, 0, 0, dang)
+    return cau
+
+
+# ---------------------------------------------------------------------
+# TH046_MC_B / SA_B: ba điểm thẳng hàng từ đẳng thức vectơ (không dùng toạ độ)
+# ---------------------------------------------------------------------
+def L10_C4_B9_TH046_MC_B_01(socau, dang=1):
+    r"""Trắc nghiệm (dang = 1) / trả lời ngắn (dang = 2, gọi từ SA_B) - ba điểm thẳng hàng, KHÔNG dùng toạ độ:
+    kiểu 1: $\vec{AB} = p\vec a + q\vec b$, $\vec{AC} = tp\vec a + tq\vec b$ ($\vec a$, $\vec b$ không cùng phương);
+    kiểu 2: ba điểm phân biệt thoả $x\vec{AB} + y\vec{AC} = \vec 0$. Tìm $k$ để $\vec{AC} = k\vec{AB}$ (hoặc
+    $\vec{AB} = k\vec{AC}$), suy ra ba điểm thẳng hàng.
+
+    19/11/2026: TH046_MC_A / SA_A cũ (dùng toạ độ - kiến thức Bài 10) đã chuyển thành L10_C4_B10_TH052_MC_B / SA_B.
+    CLAUDE THEM 19/11/2026 - co Lan duyet lai.
+    """
+    a, b = _B9_A, _B9_B
+    cau = ""
+    so = 0
+    while so < socau:
+        A, B, C = random.choice([("A", "B", "C"), ("M", "N", "P"), ("D", "E", "F")])
+        AB, AC = _vt(A, B), _vt(A, C)
+        if random.random() < 0.5:
+            p, q = random.choice([1, 2, 3, -1, -2, 4]), random.choice([1, 2, 3, -1, -2, -3])
+            t = random.choice([2, 3, -2, -3, 4, _Fr5(1, 2), _Fr5(-1, 2), _Fr5(3, 2)])
+            if (t * p).denominator != 1 or (t * q).denominator != 1:
+                continue
+            nguoc = random.random() < 0.4          # hỏi AB = k.AC thay vì AC = k.AB
+            k = 1 / t if nguoc else t
+            X, Y = (AB, AC) if nguoc else (AC, AB)
+            if _b9_so(k, dang) is None:
+                continue
+            debai = (r"Cho hai vectơ $%s$, $%s$ không cùng phương và ba điểm $%s$, $%s$, $%s$ thoả mãn $%s = %s$, "
+                     r"$%s = %s$. Tìm số thực $k$ sao cho $%s = k%s$."
+                     % (a, b, A, B, C, AB, _bt_ij(p, q, a, b), AC, _bt_ij(int(t * p), int(t * q), a, b), X, Y))
+            giai = (r"Ta có $%s = %s = %s\left(%s\right) = %s%s$." % (AC, _bt_ij(int(t * p), int(t * q), a, b),
+                                                                    _b9_ps(t), _bt_ij(p, q, a, b), _he5(t), AB))
+            if nguoc:
+                giai += r" Suy ra $%s = %s%s$." % (AB, _he5(k), AC)
+        else:
+            x = random.choice([1, 2, 3, 4, -2, -3])
+            y = random.choice([1, 2, 3, 4, -1, -2, -3, -4, 6])
+            if x + y == 0:
+                continue
+            nguoc = random.random() < 0.5          # hỏi AC = k.AB
+            k = _Fr5(-x, y) if nguoc else _Fr5(-y, x)
+            X, Y = (AC, AB) if nguoc else (AB, AC)
+            if _b9_so(k, dang) is None:
+                continue
+            debai = (r"Cho ba điểm phân biệt $%s$, $%s$, $%s$ thoả mãn $%s = %s$. Tìm số thực $k$ sao cho $%s = k%s$."
+                     % (A, B, C, _bt_ij(x, y, AB, AC), _B9_0, X, Y))
+            if nguoc:
+                giai = r"Từ $%s = %s$ suy ra $%s%s = %s%s$, do đó $%s = %s%s$." % (
+                    _bt_ij(x, y, AB, AC), _B9_0, _he5(y), AC, _he5(-x), AB, AC, _he5(k), AB)
+            else:
+                giai = r"Từ $%s = %s$ suy ra $%s%s = %s%s$, do đó $%s = %s%s$." % (
+                    _bt_ij(x, y, AB, AC), _B9_0, _he5(x), AB, _he5(-y), AC, AB, _he5(k), AC)
+        so += 1
+        giai += (r"\\ Vậy $k = %s$. Hai vectơ $%s$, $%s$ cùng phương và có chung điểm đầu $%s$ nên ba điểm $%s$, $%s$, "
+                 r"$%s$ thẳng hàng." % (_b9_so(k, dang), AB, AC, A, A, B, C))
+        cau += MC_SA_answer_const(debai, _b9_so(k, dang), _b9_nhieu_k(k, dang), giai, 0, 0, dang)
+    return cau
+
+
+def L10_C4_B9_TH046_SA_B_01(socau, dang=2):
+    r"""Trả lời ngắn - bản trả lời ngắn của TH046_MC_B (cùng Dang, gọi lại hàm MC với dang = 2).
+
+    CLAUDE THEM 19/11/2026 - co Lan duyet lai.
+    """
+    return L10_C4_B9_TH046_MC_B_01(socau, dang)
+
+
+# ---------------------------------------------------------------------
+# TH047_MC_B / SA_B, TH048_MC_B / SA_B: tìm số k trong hệ thức vectơ (trung điểm, trọng tâm)
+# ---------------------------------------------------------------------
+def _b9_giai_thang_hang(X, Y, k, nen):
+    """Lời giải cho X = k.Y khi X, Y là hai vectơ cùng nằm trên một đường thẳng: hướng + tỉ số độ dài."""
+    huong = "cùng hướng" if k > 0 else "ngược hướng"
+    tl = (r"\left|%s\right| = \left|%s\right|" % (X, Y) if abs(k) == 1 else
+          r"\left|%s\right| = %s\left|%s\right|" % (X, _b9_ps(abs(k)), Y))
+    return nen + r"\\ " + r"Hai vectơ $%s$ và $%s$ %s và $%s$ nên $%s = %s%s$." % (X, Y, huong, tl, X, _he5(k), Y)
+
+
+def L10_C4_B9_TH047_MC_B_01(socau, dang=1):
+    r"""Trắc nghiệm (dang = 1) / trả lời ngắn (dang = 2, gọi từ SA_B) - $I$ là trung điểm của $AB$ ($M$ bất kì, chỉ
+    nêu khi dùng); tìm $k$ trong $\vec{AB} = k\vec{AI}$, $\vec{IA} = k\vec{AB}$, $\vec{MA} + \vec{MB} = k\vec{MI}$...
+    $k$ TÍNH bằng toạ độ ngẫu nhiên.
+
+    CLAUDE THEM 19/11/2026 - co Lan duyet lai.
+    """
+    cau = ""
+    for _ in range(socau):
+        A, B, I, M = random.choice([("A", "B", "I", "M"), ("M", "N", "I", "O"), ("P", "Q", "K", "M"), ("E", "F", "I", "O"),
+                                    ("C", "D", "O", "M"), ("H", "K", "J", "N"), ("X", "Y", "I", "M")])
+        v = _b5_vt
+        tong = _b5_cong(v(M, A), v(M, B))
+        kho = [(v(A, B), v(A, I)), (v(A, B), v(I, A)), (v(A, I), v(A, B)), (v(I, A), v(A, B)), (v(I, B), v(A, B)),
+               (v(B, A), v(B, I)), (v(B, A), v(I, B)), (v(I, A), v(I, B)), (v(B, I), v(B, A)), (v(I, B), v(B, A)),
+               (tong, v(M, I)), (tong, v(I, M))]
+        X, Y = random.choice(kho)
+
+        def rb(E):
+            E[I] = (E[A] + E[B]) / 2
+        k = _b9_ti_so(X, Y, _b5_env_diem([A, B, M], rb))
+        co_M = M in X.tex + Y.tex
+        debai = (r"Cho $%s$ là trung điểm của đoạn thẳng $%s%s$%s. Tìm số thực $k$ sao cho $%s = k%s$."
+                 % (I, A, B, r" và $%s$ là một điểm bất kì" % M if co_M else "", X.tex, Y.tex))
+        if co_M:
+            giai = (r"Vì $%s$ là trung điểm của $%s%s$ nên với mọi điểm $%s$: $%s = 2%s = -2%s$."
+                    % (I, A, B, M, X.tex, _vt(M, I), _vt(I, M)) + r"\\ Vậy $%s = %s%s$." % (X.tex, _he5(k), Y.tex))
+        else:
+            giai = _b9_giai_thang_hang(X.tex, Y.tex, k, r"Vì $%s$ là trung điểm của $%s%s$ nên $%s%s = %s%s = "
+                                       r"\dfrac{1}{2}%s%s$." % (I, A, B, A, I, I, B, A, B))
+        giai += r"\\ Vậy $k = %s$." % _b9_so(k, dang)
+        cau += MC_SA_answer_const(debai, _b9_so(k, dang), _b9_nhieu_k(k, dang), giai, 0, 0, dang)
+    return cau
+
+
+def L10_C4_B9_TH047_SA_B_01(socau, dang=2):
+    r"""Trả lời ngắn - bản trả lời ngắn của TH047_MC_B (cùng Dang, gọi lại hàm MC với dang = 2).
+
+    CLAUDE THEM 19/11/2026 - co Lan duyet lai.
+    """
+    return L10_C4_B9_TH047_MC_B_01(socau, dang)
+
+
+def L10_C4_B9_TH048_MC_B_01(socau, dang=1):
+    r"""Trắc nghiệm (dang = 1) / trả lời ngắn (dang = 2, gọi từ SA_B) - $G$ là trọng tâm tam giác $ABC$, $I$ là trung
+    điểm $BC$, $M$ bất kì (chỉ nêu điểm có dùng); tìm $k$ trong $\vec{GA} = k\vec{GI}$, $\vec{AI} = k\vec{GI}$,
+    $\vec{MA} + \vec{MB} + \vec{MC} = k\vec{MG}$, $\vec{GB} + \vec{GC} = k\vec{AG}$... $k$ TÍNH bằng toạ độ; trả
+    lời ngắn bỏ $k$ không viết được trong 4 kí tự (vd $\frac{2}{3}$).
+
+    CLAUDE THEM 19/11/2026 - co Lan duyet lai.
+    """
+    cau = ""
+    so = 0
+    while so < socau:
+        A, B, C, G, I, M = random.choice([("A", "B", "C", "G", "I", "M"), ("M", "N", "P", "G", "I", "O"),
+                                          ("D", "E", "F", "G", "K", "M")])
+        v = _b5_vt
+        tm = _b5_cong(v(M, A), v(M, B), v(M, C))
+        gbc = _b5_cong(v(G, B), v(G, C))
+        abc = _b5_cong(v(A, B), v(A, C))
+        kho = [(v(A, G), v(A, I)), (v(G, I), v(A, I)), (v(A, I), v(A, G)), (v(G, A), v(G, I)), (v(A, G), v(G, I)),
+               (v(A, I), v(G, I)), (v(A, I), v(I, G)), (v(G, I), v(G, A)), (v(I, G), v(I, A)),
+               (tm, v(M, G)), (tm, v(G, M)), (gbc, v(G, I)), (gbc, v(A, G)), (gbc, v(G, A)), (abc, v(A, G)),
+               (abc, v(A, I))]
+        X, Y = random.choice(kho)
+
+        def rb(E):
+            E[I] = (E[B] + E[C]) / 2
+            E[G] = (E[A] + E[B] + E[C]) / 3
+        k = _b9_ti_so(X, Y, _b5_env_diem([A, B, C, M], rb))
+        if k is None or _b9_so(k, dang) is None:
+            continue
+        so += 1
+        co_M = M in X.tex + Y.tex
+        co_I = _b9_co_diem([X.tex, Y.tex], I)
+        debai = (r"Cho tam giác $%s%s%s$ có trọng tâm $%s$%s%s. Tìm số thực $k$ sao cho $%s = k%s$."
+                 % (A, B, C, G, r", $%s$ là trung điểm của cạnh $%s%s$" % (I, B, C) if co_I else "",
+                    r" và $%s$ là một điểm bất kì" % M if co_M else "", X.tex, Y.tex))
+        trung_tuyen = (r"Trọng tâm $%s$ thuộc trung tuyến $%s%s$, nằm giữa $%s$ và $%s$, với $%s%s = \dfrac{2}{3}%s%s$, "
+                       r"$%s%s = \dfrac{1}{3}%s%s$." % (G, A, I, A, I, A, G, A, I, G, I, A, I))
+        if X is tm:
+            giai = (r"Với mọi điểm $%s$: $%s = 3%s = -3%s$ (tính chất trọng tâm)." % (M, tm.tex, _vt(M, G), _vt(G, M)))
+        elif X is gbc:
+            giai = (r"$%s$ là trung điểm của $%s%s$ nên $%s = 2%s$; lại có $%s = 2%s$ (vì $%s%s = 2%s%s$, $%s$ nằm "
+                    r"giữa $%s$, $%s$)." % (I, B, C, gbc.tex, _vt(G, I), _vt(A, G), _vt(G, I), A, G, G, I, G, A, I))
+        elif X is abc:
+            giai = (r"$%s$ là trung điểm của $%s%s$ nên $%s = 2%s$; lại có $%s = \dfrac{3}{2}%s$ nên $%s = 3%s$."
+                    % (I, B, C, abc.tex, _vt(A, I), _vt(A, I), _vt(A, G), abc.tex, _vt(A, G)))
+        else:
+            giai = _b9_giai_thang_hang(X.tex, Y.tex, k, trung_tuyen)
+        if X.loai != "don":
+            giai += r"\\ Do đó $%s = %s%s$." % (X.tex, _he5(k), Y.tex)
+        giai += r"\\ Vậy $k = %s$." % _b9_so(k, dang)
+        cau += MC_SA_answer_const(debai, _b9_so(k, dang), _b9_nhieu_k(k, dang), giai, 0, 0, dang)
+    return cau
+
+
+def L10_C4_B9_TH048_SA_B_01(socau, dang=2):
+    r"""Trả lời ngắn - bản trả lời ngắn của TH048_MC_B (cùng Dang, gọi lại hàm MC với dang = 2).
+
+    CLAUDE THEM 19/11/2026 - co Lan duyet lai.
+    """
+    return L10_C4_B9_TH048_MC_B_01(socau, dang)

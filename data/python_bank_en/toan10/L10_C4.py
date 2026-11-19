@@ -547,7 +547,7 @@ def L10_C4_B8_TH042_MC_A_01(socau, dang=1):
 # BÀI 9. TÍCH CỦA MỘT VECTƠ VỚI MỘT SỐ
 # =====================================================================
 
-def L10_C4_B9_TH043_MC_A_01(socau, dang=1):
+def L10_C4_B9_NB043_MC_A_01(socau, dang=1):
     r"""Tích của một số với một vectơ - độ dài và hướng.
 
     CLAUDE THEM 28/09/2026 - co Lan kiem tra lai ID va mo ta.
@@ -594,7 +594,7 @@ def L10_C4_B9_TH043_MC_A_01(socau, dang=1):
     return cauTN
 
 
-def L10_C4_B9_TH044_MC_A_01(socau, dang=1):
+def L10_C4_B9_NB044_MC_A_01(socau, dang=1):
     """Tính chất của phép nhân một số với một vectơ.
 
     CLAUDE THEM 28/09/2026 - co Lan kiem tra lai ID va mo ta.
@@ -639,7 +639,7 @@ def L10_C4_B9_TH044_MC_A_01(socau, dang=1):
     return cauTN
 
 
-def L10_C4_B9_TH045_MC_A_01(socau, dang=1):
+def L10_C4_B9_NB045_MC_A_01(socau, dang=1):
     """Điều kiện để hai vectơ cùng phương.
 
     CLAUDE THEM 28/09/2026 - co Lan kiem tra lai ID va mo ta.
@@ -675,7 +675,7 @@ def L10_C4_B9_TH045_MC_A_01(socau, dang=1):
     return cauTN
 
 
-def L10_C4_B9_TH046_MC_A_01(socau, dang=1):
+def L10_C4_B10_TH052_MC_B_01(socau, dang=1):
     """Chứng minh ba điểm thẳng hàng bằng vectơ.
 
     CLAUDE THEM 28/09/2026 - co Lan kiem tra lai ID va mo ta.
@@ -4392,7 +4392,7 @@ def L10_C4_B9_TH044_SA_A_01(socau, dang=2):
 # ---------------------------------------------------------------------
 # TH046_SA_A: ba điểm thẳng hàng - tìm k để AB = k.AC (toạ độ)
 # ---------------------------------------------------------------------
-def L10_C4_B9_TH046_SA_A_01(socau, dang=2):
+def L10_C4_B10_TH052_SA_B_01(socau, dang=2):
     r"""Trả lời ngắn - bản trả lời ngắn của TH046_MC_A (cùng Dang): cho toạ độ ba điểm thẳng hàng, tìm số $k$ sao
     cho $\overrightarrow{AB} = k\overrightarrow{AC}$ (từ đó suy ra ba điểm thẳng hàng). $k$ nguyên hoặc nửa nguyên.
 

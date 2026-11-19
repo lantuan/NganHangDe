@@ -10769,3 +10769,17 @@ Cô Lan góp ý: câu "cho sin A = 24/25, góc A nhọn, hỏi dấu của sin A
 - `tro_chuyen_service.LENH_TRO_CHUYEN` / `_EN`: bỏ gợi ý "hỏi kiểu tập rỗng là gì"; thêm quy tắc muốn học lý thuyết thì hướng về làm đề -> nộp -> bấm hỏi câu, KHÔNG nói "chưa hỏi đáp lý thuyết được".
 - Test thêm trong `tests/test_pham_vi_chat.py`.
 
+
+## 2026-11-19 - Lớp 10 Chương 4, Bài 9 (Tích của một vectơ với một số): NB ngoài YCCĐ, TH chữ B, đổi ID
+- Cô Lan: "kiểm tra lại YCCĐ, mapping và hàm python đang có; bắt đầu ra đề với bài 9". Cô duyệt kế hoạch ID; chọn đổi ba câu nhận biết sang NB, chuyển câu toạ độ sang Bài 10; tự luận cô ra sau (chưa làm).
+- Kiểm tra trước khi làm: Bài 9 chỉ có YCCĐ mức TH (043-048), không thêm VD. Lỗi tìm thấy: `TH048_SA_A_01` luôn ra 3 (3 đề khác nhau); `TH045_MC_A_01` đề cố định; `TH046_MC_A/SA_A/TL_A` dùng toạ độ (kiến thức Bài 10); `TH046_TL_A` một đơn vị kiến thức, ID theo bài (sai quy tắc tự luận - để cô xử lý khi ra tự luận); `TH043/044/045_MC_A` thực chất là câu nhận biết.
+- Đổi ID (bảng `data/mapping/doi_id/L10_C4_20261119.json`): `B9_TH043_MC_A -> B9_NB043_MC_A`, `B9_TH044_MC_A -> B9_NB044_MC_A`, `B9_TH045_MC_A -> B9_NB045_MC_A`, `B9_TH046_MC_A -> B10_TH052_MC_B`, `B9_TH046_SA_A -> B10_TH052_SA_B` (Dang "Ba điểm thẳng hàng theo toạ độ"). Đề đã lưu dùng ID cũ sinh lại khác.
+- Curriculum: thêm `L10_C4_B9_NB043, NB044, NB045, NB047, NB048` (NGOÀI YCCĐ, `dang_luyen_tap_them`), Mapping ghi `ngoai_yccd: true`, ghi_chu "LUYEN TAP THEM ...".
+- Hàm mới (đều CLAUDE THEM 19/11/2026, chân trị / đáp số TÍNH bằng toạ độ ngẫu nhiên):
+  - NB: `NB043_SA_A` (định nghĩa k.a), `NB044_SA_A` (tính chất dạng chữ k, l - "luôn đúng"), `NB045_SA_A` + viết lại `NB045_MC_A` (b = k.a: cùng phương, hướng, độ dài; kho ≥ 7 đúng / 7 sai, giữ câu "khi và chỉ khi" cũ làm một kiểu), `NB047_MC_A/SA_A`, `NB048_MC_A/SA_A` (điều kiện cần và đủ để I là trung điểm / G là trọng tâm; nhiễu IA = IB chỉ độ dài, GA = GB = GC).
+  - TH: `TH043_MC_A` (bản MC của SA_A - độ dài k.a số cụ thể), `TH044_MC_A` (bản MC của SA_A - k, l số cụ thể), `TH043_MC_B/SA_B` (điểm chia đều đoạn thẳng, có hình, tìm k), `TH044_MC_B/SA_B` (rút gọn về m.a + n.b; SA hỏi m + n, m − n, mn), `TH045_MC_B/SA_B` (a, b không cùng phương: vectơ cùng phương với u / tìm m), `TH046_MC_B/SA_B` (ba điểm thẳng hàng không toạ độ: AB, AC theo a, b hoặc x.AB + y.AC = 0), `TH047_MC_B/SA_B`, `TH048_MC_B/SA_B` (tìm k trong hệ thức trung điểm / trọng tâm).
+  - Viết lại `TH048_SA_A_01`: câu đếm đẳng thức đúng/sai về trọng tâm (cùng dạng với MC_A).
+  - Câu dẫn chỉ nêu điểm có dùng (M bất kì, trung điểm I) - helper `_b9_dem` nhận câu dẫn là hàm của bốn mục đã chọn.
+- Bộ kiểm MC/SA: C4 "chỉ MC" 4 -> 3 (`tests/id_mc_sa_ton_dong.json` làm mới). `docs/gem_soan_dang/danh_muc_ID_lop10.md` xuất lại.
+- Test: `tests/test_l10_c4_b9_bo_sung.py` (tính lại độc lập từ văn bản đề bằng `tests/_tinh_tex.py`); `tests/test_l10_c4_sa_bo_sung.py` đổi tên hàm `B10_TH052_SA_B_01`.
+- CHƯA làm: bản tiếng Anh các hàm mới (cô tự dịch: `python3 scripts/dich_ngan_hang.py dich data/python_bank/toan10/L10_C4.py` sau khi bổ sung `data/i18n/bank/en_L10_C4.json`; còn 168 đoạn) - đến lúc đó `tests/test_ngan_hang_anh.py` [L10_C4] báo lệch. Tự luận Bài 9.

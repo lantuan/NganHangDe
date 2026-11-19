@@ -541,55 +541,158 @@
     "ghi_chu": "CLAUDE THEM 15/10/2026 - ban tra loi ngan cung dang voi MC_A (cung chu, cung Dang); dem dang thuc dung/sai, tinh chat phep cong; co Lan duyet lai"
   },
   {
+    "id": "L10_C4_B9_NB043_MC_A",
+    "content": "Nhận biết được định nghĩa tích của một số với một vectơ.",
+    "Loai": "Trắc nghiệm nhiều lựa chọn",
+    "Dang": "Nhận ra định nghĩa vectơ k.a: hướng (cùng hướng khi k > 0, ngược hướng khi k < 0), độ dài |k|.|a|, 0.a, vectơ đối - mức Nhận biết, ngoài YCCĐ",
+    "ghi_chu": "LUYEN TAP THEM - MUC NHAN BIET CUA BAI 9 KHONG CO TRONG YCCD CUA BO (Bo chi co Thong hieu 043-048); co Lan yeu cau them NB 19/11/2026; doi ID tu L10_C4_B9_TH043_MC_A 19/11/2026 (bang doi data/mapping/doi_id/L10_C4_20261119.json), co Lan chon",
+    "ngoai_yccd": true
+  },
+  {
+    "id": "L10_C4_B9_NB043_SA_A",
+    "content": "Nhận biết được định nghĩa tích của một số với một vectơ.",
+    "Loai": "Trả lời ngắn",
+    "Dang": "Nhận ra định nghĩa vectơ k.a: hướng (cùng hướng khi k > 0, ngược hướng khi k < 0), độ dài |k|.|a|, 0.a, vectơ đối - mức Nhận biết, ngoài YCCĐ",
+    "ghi_chu": "LUYEN TAP THEM - MUC NHAN BIET CUA BAI 9 KHONG CO TRONG YCCD CUA BO (Bo chi co Thong hieu 043-048); co Lan yeu cau them NB 19/11/2026; CLAUDE THEM 19/11/2026 - co Lan duyet lai",
+    "ngoai_yccd": true
+  },
+  {
     "id": "L10_C4_B9_TH043_MC_A",
     "content": "Thực hiện được phép toán tích của một số với một vectơ.",
     "Loai": "Trắc nghiệm nhiều lựa chọn",
-    "Dang": "Tích của một số với một vectơ"
+    "Dang": "Độ dài vectơ k.a với số cụ thể: biết |a| tính |k.a|, hoặc biết b = k.a và |b| tính |a|",
+    "ghi_chu": "CLAUDE THEM 19/11/2026 - ban trac nghiem cung Dang voi SA_A (ID cu TH043_MC_A da doi thanh NB043_MC_A); co Lan duyet lai"
   },
   {
     "id": "L10_C4_B9_TH043_SA_A",
     "content": "Thực hiện được phép toán tích của một số với một vectơ.",
     "Loai": "Trả lời ngắn",
-    "Dang": "Tích của một số với một vectơ",
+    "Dang": "Độ dài vectơ k.a với số cụ thể: biết |a| tính |k.a|, hoặc biết b = k.a và |b| tính |a|",
     "ghi_chu": "CLAUDE THEM 15/10/2026 - ban tra loi ngan cung dang voi MC_A (cung chu, cung Dang); do dai vecto k.a; co Lan duyet lai"
+  },
+  {
+    "id": "L10_C4_B9_TH043_MC_B",
+    "content": "Thực hiện được phép toán tích của một số với một vectơ.",
+    "Loai": "Trắc nghiệm nhiều lựa chọn",
+    "Dang": "Điểm chia đều đoạn thẳng (có hình): tìm k để vectơ này bằng k lần vectơ kia",
+    "ghi_chu": "CLAUDE THEM 19/11/2026 - co Lan duyet lai"
+  },
+  {
+    "id": "L10_C4_B9_TH043_SA_B",
+    "content": "Thực hiện được phép toán tích của một số với một vectơ.",
+    "Loai": "Trả lời ngắn",
+    "Dang": "Điểm chia đều đoạn thẳng (có hình): tìm k để vectơ này bằng k lần vectơ kia",
+    "ghi_chu": "CLAUDE THEM 19/11/2026 - ban tra loi ngan cung Dang voi MC_B; co Lan duyet lai"
+  },
+  {
+    "id": "L10_C4_B9_NB044_MC_A",
+    "content": "Nhận biết được các tính chất của phép nhân một số với một vectơ.",
+    "Loai": "Trắc nghiệm nhiều lựa chọn",
+    "Dang": "Nhận ra tính chất của phép nhân một số với một vectơ, dạng chữ k, l (phân phối, kết hợp, 1.a, (-1).a) - mức Nhận biết, ngoài YCCĐ",
+    "ghi_chu": "LUYEN TAP THEM - MUC NHAN BIET CUA BAI 9 KHONG CO TRONG YCCD CUA BO (Bo chi co Thong hieu 043-048); co Lan yeu cau them NB 19/11/2026; doi ID tu L10_C4_B9_TH044_MC_A 19/11/2026 (bang doi data/mapping/doi_id/L10_C4_20261119.json), co Lan chon",
+    "ngoai_yccd": true
+  },
+  {
+    "id": "L10_C4_B9_NB044_SA_A",
+    "content": "Nhận biết được các tính chất của phép nhân một số với một vectơ.",
+    "Loai": "Trả lời ngắn",
+    "Dang": "Nhận ra tính chất của phép nhân một số với một vectơ, dạng chữ k, l (phân phối, kết hợp, 1.a, (-1).a) - mức Nhận biết, ngoài YCCĐ",
+    "ghi_chu": "LUYEN TAP THEM - MUC NHAN BIET CUA BAI 9 KHONG CO TRONG YCCD CUA BO (Bo chi co Thong hieu 043-048); co Lan yeu cau them NB 19/11/2026; CLAUDE THEM 19/11/2026 - co Lan duyet lai",
+    "ngoai_yccd": true
   },
   {
     "id": "L10_C4_B9_TH044_MC_A",
     "content": "Mô tả được các tính chất của phép nhân một số với một vectơ.",
     "Loai": "Trắc nghiệm nhiều lựa chọn",
-    "Dang": "Tính chất của phép nhân một số với một vectơ"
+    "Dang": "Tính chất của phép nhân một số với một vectơ với k, l là số cụ thể: chọn / đếm đẳng thức đúng",
+    "ghi_chu": "CLAUDE THEM 19/11/2026 - ban trac nghiem cung Dang voi SA_A (ID cu TH044_MC_A da doi thanh NB044_MC_A); co Lan duyet lai"
   },
   {
     "id": "L10_C4_B9_TH044_SA_A",
     "content": "Mô tả được các tính chất của phép nhân một số với một vectơ.",
     "Loai": "Trả lời ngắn",
-    "Dang": "Tính chất của phép nhân một số với một vectơ",
+    "Dang": "Tính chất của phép nhân một số với một vectơ với k, l là số cụ thể: chọn / đếm đẳng thức đúng",
     "ghi_chu": "CLAUDE THEM 15/10/2026 - ban tra loi ngan cung dang voi MC_A (cung chu, cung Dang); dem dang thuc dung/sai, k va l la so cu the; co Lan duyet lai"
   },
   {
-    "id": "L10_C4_B9_TH045_MC_A",
+    "id": "L10_C4_B9_TH044_MC_B",
+    "content": "Mô tả được các tính chất của phép nhân một số với một vectơ.",
+    "Loai": "Trắc nghiệm nhiều lựa chọn",
+    "Dang": "Rút gọn biểu thức vectơ p(x.a + y.b) + r(x'.a + y'.b) về dạng m.a + n.b",
+    "ghi_chu": "CLAUDE THEM 19/11/2026 - co Lan duyet lai"
+  },
+  {
+    "id": "L10_C4_B9_TH044_SA_B",
+    "content": "Mô tả được các tính chất của phép nhân một số với một vectơ.",
+    "Loai": "Trả lời ngắn",
+    "Dang": "Rút gọn biểu thức vectơ p(x.a + y.b) + r(x'.a + y'.b) về dạng m.a + n.b",
+    "ghi_chu": "CLAUDE THEM 19/11/2026 - ban tra loi ngan cung Dang voi MC_B: a, b khong cung phuong, tinh m + n, m - n hoac mn; co Lan duyet lai"
+  },
+  {
+    "id": "L10_C4_B9_NB045_MC_A",
+    "content": "Nhận biết được điều kiện để hai vectơ cùng phương.",
+    "Loai": "Trắc nghiệm nhiều lựa chọn",
+    "Dang": "Nhận ra điều kiện để hai vectơ cùng phương; với b = k.a: cùng phương, cùng hướng / ngược hướng theo dấu k, độ dài - mức Nhận biết, ngoài YCCĐ",
+    "ghi_chu": "LUYEN TAP THEM - MUC NHAN BIET CUA BAI 9 KHONG CO TRONG YCCD CUA BO (Bo chi co Thong hieu 043-048); co Lan yeu cau them NB 19/11/2026; doi ID tu L10_C4_B9_TH045_MC_A 19/11/2026 (bang doi data/mapping/doi_id/L10_C4_20261119.json), co Lan chon",
+    "ngoai_yccd": true
+  },
+  {
+    "id": "L10_C4_B9_NB045_SA_A",
+    "content": "Nhận biết được điều kiện để hai vectơ cùng phương.",
+    "Loai": "Trả lời ngắn",
+    "Dang": "Nhận ra điều kiện để hai vectơ cùng phương; với b = k.a: cùng phương, cùng hướng / ngược hướng theo dấu k, độ dài - mức Nhận biết, ngoài YCCĐ",
+    "ghi_chu": "LUYEN TAP THEM - MUC NHAN BIET CUA BAI 9 KHONG CO TRONG YCCD CUA BO (Bo chi co Thong hieu 043-048); co Lan yeu cau them NB 19/11/2026; CLAUDE THEM 19/11/2026 - co Lan duyet lai",
+    "ngoai_yccd": true
+  },
+  {
+    "id": "L10_C4_B9_TH045_MC_B",
     "content": "Giải thích được điều kiện để hai vectơ cùng phương.",
     "Loai": "Trắc nghiệm nhiều lựa chọn",
-    "Dang": "Điều kiện để hai vectơ cùng phương"
+    "Dang": "Hai vectơ a, b không cùng phương: nhận ra vectơ cùng phương với u = p.a + q.b / tìm tham số để hai vectơ cùng phương",
+    "ghi_chu": "CLAUDE THEM 19/11/2026 - co Lan duyet lai"
   },
   {
-    "id": "L10_C4_B9_TH046_MC_A",
-    "content": "Giải thích được điều kiện ba điểm thẳng hàng bằng vectơ.",
-    "Loai": "Trắc nghiệm nhiều lựa chọn",
-    "Dang": "Chứng minh ba điểm thẳng hàng bằng vectơ"
-  },
-  {
-    "id": "L10_C4_B9_TH046_SA_A",
-    "content": "Giải thích được điều kiện ba điểm thẳng hàng bằng vectơ.",
+    "id": "L10_C4_B9_TH045_SA_B",
+    "content": "Giải thích được điều kiện để hai vectơ cùng phương.",
     "Loai": "Trả lời ngắn",
-    "Dang": "Chứng minh ba điểm thẳng hàng bằng vectơ",
-    "ghi_chu": "CLAUDE THEM 15/10/2026 - ban tra loi ngan cung dang voi MC_A (cung chu, cung Dang); tim k de AB = k.AC theo toa do; co Lan duyet lai"
+    "Dang": "Hai vectơ a, b không cùng phương: nhận ra vectơ cùng phương với u = p.a + q.b / tìm tham số để hai vectơ cùng phương",
+    "ghi_chu": "CLAUDE THEM 19/11/2026 - ban tra loi ngan cung Dang voi MC_B: tim m; co Lan duyet lai"
   },
   {
     "id": "L10_C4_B9_TH046_TL_A",
     "content": "Giải thích được điều kiện ba điểm thẳng hàng bằng vectơ.",
     "Loai": "Tự luận",
     "Dang": "Chứng minh ba điểm thẳng hàng"
+  },
+  {
+    "id": "L10_C4_B9_TH046_MC_B",
+    "content": "Giải thích được điều kiện ba điểm thẳng hàng bằng vectơ.",
+    "Loai": "Trắc nghiệm nhiều lựa chọn",
+    "Dang": "Ba điểm thẳng hàng từ đẳng thức vectơ (không dùng toạ độ): tìm k để AC = k.AB",
+    "ghi_chu": "CLAUDE THEM 19/11/2026 - thay cho TH046_MC_A cu dung toa do (da chuyen sang B10_TH052_MC_B); co Lan duyet lai"
+  },
+  {
+    "id": "L10_C4_B9_TH046_SA_B",
+    "content": "Giải thích được điều kiện ba điểm thẳng hàng bằng vectơ.",
+    "Loai": "Trả lời ngắn",
+    "Dang": "Ba điểm thẳng hàng từ đẳng thức vectơ (không dùng toạ độ): tìm k để AC = k.AB",
+    "ghi_chu": "CLAUDE THEM 19/11/2026 - ban tra loi ngan cung Dang voi MC_B; co Lan duyet lai"
+  },
+  {
+    "id": "L10_C4_B9_NB047_MC_A",
+    "content": "Nhận biết được hệ thức vectơ của trung điểm đoạn thẳng.",
+    "Loai": "Trắc nghiệm nhiều lựa chọn",
+    "Dang": "Nhận ra điều kiện cần và đủ (hệ thức vectơ) để I là trung điểm của đoạn thẳng - mức Nhận biết, ngoài YCCĐ",
+    "ghi_chu": "LUYEN TAP THEM - MUC NHAN BIET CUA BAI 9 KHONG CO TRONG YCCD CUA BO (Bo chi co Thong hieu 043-048); co Lan yeu cau them NB 19/11/2026; CLAUDE THEM 19/11/2026 - co Lan duyet lai",
+    "ngoai_yccd": true
+  },
+  {
+    "id": "L10_C4_B9_NB047_SA_A",
+    "content": "Nhận biết được hệ thức vectơ của trung điểm đoạn thẳng.",
+    "Loai": "Trả lời ngắn",
+    "Dang": "Nhận ra điều kiện cần và đủ (hệ thức vectơ) để I là trung điểm của đoạn thẳng - mức Nhận biết, ngoài YCCĐ",
+    "ghi_chu": "LUYEN TAP THEM - MUC NHAN BIET CUA BAI 9 KHONG CO TRONG YCCD CUA BO (Bo chi co Thong hieu 043-048); co Lan yeu cau them NB 19/11/2026; CLAUDE THEM 19/11/2026 - co Lan duyet lai",
+    "ngoai_yccd": true
   },
   {
     "id": "L10_C4_B9_TH047_MC_A",
@@ -605,6 +708,36 @@
     "ghi_chu": "CLAUDE THEM 15/10/2026 - ban tra loi ngan cung dang voi MC_A (cung chu, cung Dang); dem dang thuc dung/sai ve trung diem; co Lan duyet lai"
   },
   {
+    "id": "L10_C4_B9_TH047_MC_B",
+    "content": "Xác định được trung điểm của đoạn thẳng bằng vectơ.",
+    "Loai": "Trắc nghiệm nhiều lựa chọn",
+    "Dang": "Trung điểm đoạn thẳng: tìm số k trong hệ thức vectơ",
+    "ghi_chu": "CLAUDE THEM 19/11/2026 - co Lan duyet lai"
+  },
+  {
+    "id": "L10_C4_B9_TH047_SA_B",
+    "content": "Xác định được trung điểm của đoạn thẳng bằng vectơ.",
+    "Loai": "Trả lời ngắn",
+    "Dang": "Trung điểm đoạn thẳng: tìm số k trong hệ thức vectơ",
+    "ghi_chu": "CLAUDE THEM 19/11/2026 - ban tra loi ngan cung Dang voi MC_B; co Lan duyet lai"
+  },
+  {
+    "id": "L10_C4_B9_NB048_MC_A",
+    "content": "Nhận biết được hệ thức vectơ của trọng tâm tam giác.",
+    "Loai": "Trắc nghiệm nhiều lựa chọn",
+    "Dang": "Nhận ra điều kiện cần và đủ (hệ thức vectơ) để G là trọng tâm tam giác - mức Nhận biết, ngoài YCCĐ",
+    "ghi_chu": "LUYEN TAP THEM - MUC NHAN BIET CUA BAI 9 KHONG CO TRONG YCCD CUA BO (Bo chi co Thong hieu 043-048); co Lan yeu cau them NB 19/11/2026; CLAUDE THEM 19/11/2026 - co Lan duyet lai",
+    "ngoai_yccd": true
+  },
+  {
+    "id": "L10_C4_B9_NB048_SA_A",
+    "content": "Nhận biết được hệ thức vectơ của trọng tâm tam giác.",
+    "Loai": "Trả lời ngắn",
+    "Dang": "Nhận ra điều kiện cần và đủ (hệ thức vectơ) để G là trọng tâm tam giác - mức Nhận biết, ngoài YCCĐ",
+    "ghi_chu": "LUYEN TAP THEM - MUC NHAN BIET CUA BAI 9 KHONG CO TRONG YCCD CUA BO (Bo chi co Thong hieu 043-048); co Lan yeu cau them NB 19/11/2026; CLAUDE THEM 19/11/2026 - co Lan duyet lai",
+    "ngoai_yccd": true
+  },
+  {
     "id": "L10_C4_B9_TH048_MC_A",
     "content": "Xác định được trọng tâm của tam giác bằng vectơ.",
     "Loai": "Trắc nghiệm nhiều lựa chọn",
@@ -615,7 +748,21 @@
     "content": "Xác định được trọng tâm của tam giác bằng vectơ.",
     "Loai": "Trả lời ngắn",
     "Dang": "Đẳng thức vectơ về trọng tâm tam giác",
-    "ghi_chu": "15/10/2026 ghep cung Dang voi MC_A (cung dang, theo co Lan: ghep cac dang da thay giong)"
+    "ghi_chu": "19/11/2026 viet lai thanh cau dem dang thuc dung/sai ve trong tam (cung dang voi MC_A); ban cu luon ra 3 - dang tim k nay la TH048_MC_B/SA_B; co Lan duyet lai"
+  },
+  {
+    "id": "L10_C4_B9_TH048_MC_B",
+    "content": "Xác định được trọng tâm của tam giác bằng vectơ.",
+    "Loai": "Trắc nghiệm nhiều lựa chọn",
+    "Dang": "Trọng tâm tam giác: tìm số k trong hệ thức vectơ",
+    "ghi_chu": "CLAUDE THEM 19/11/2026 - co Lan duyet lai"
+  },
+  {
+    "id": "L10_C4_B9_TH048_SA_B",
+    "content": "Xác định được trọng tâm của tam giác bằng vectơ.",
+    "Loai": "Trả lời ngắn",
+    "Dang": "Trọng tâm tam giác: tìm số k trong hệ thức vectơ",
+    "ghi_chu": "CLAUDE THEM 19/11/2026 - ban tra loi ngan cung Dang voi MC_B (thay cho dang tim k cua TH048_SA_A cu); co Lan duyet lai"
   },
   {
     "id": "L10_C4_B10_NB049_MC_A",
@@ -681,6 +828,20 @@
     "Loai": "Trả lời ngắn",
     "Dang": "Toạ độ vectơ tổng, hiệu, tích với một số",
     "ghi_chu": "15/10/2026 ghep cung Dang voi MC_A (cung dang, theo co Lan: ghep cac dang da thay giong)"
+  },
+  {
+    "id": "L10_C4_B10_TH052_MC_B",
+    "content": "Xác định được toạ độ của vectơ tổng, hiệu, tích của một số với một vectơ bằng toạ độ.",
+    "Loai": "Trắc nghiệm nhiều lựa chọn",
+    "Dang": "Ba điểm thẳng hàng theo toạ độ: tìm k để AB = k.AC",
+    "ghi_chu": "19/11/2026 chuyen tu L10_C4_B9_TH046_MC_A (dung toa do - kien thuc Bai 10), co Lan chon; bang doi data/mapping/doi_id/L10_C4_20261119.json"
+  },
+  {
+    "id": "L10_C4_B10_TH052_SA_B",
+    "content": "Xác định được toạ độ của vectơ tổng, hiệu, tích của một số với một vectơ bằng toạ độ.",
+    "Loai": "Trả lời ngắn",
+    "Dang": "Ba điểm thẳng hàng theo toạ độ: tìm k để AB = k.AC",
+    "ghi_chu": "19/11/2026 chuyen tu L10_C4_B9_TH046_SA_A (dung toa do - kien thuc Bai 10), co Lan chon; bang doi data/mapping/doi_id/L10_C4_20261119.json"
   },
   {
     "id": "L10_C4_B10_TH053_MC_A",
