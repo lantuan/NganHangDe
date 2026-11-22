@@ -134,6 +134,34 @@
     "ghi_chu": "CLAUDE THEM 15/10/2026 - ban tra loi ngan cung dang voi MC_A (cung chu, cung Dang); dem dang thuc vecto bang nhau dung/sai tren hinh; co Lan duyet lai"
   },
   {
+    "id": "L10_C4_B7_NB038_MC_E",
+    "content": "Nhận biết được hai vectơ bằng nhau, vectơ-không.",
+    "Loai": "Trắc nghiệm nhiều lựa chọn",
+    "Dang": "Đếm vectơ-không / số vectơ (kể cả vectơ-không) có điểm đầu, điểm cuối là các đỉnh của hình hoặc các điểm cho trước",
+    "ghi_chu": "CLAUDE THEM 22/11/2026 - theo ngan hang de co dinh (NganHangDe_CoDinh, cau NB038_MC_E_CD001); co Lan duyet lai"
+  },
+  {
+    "id": "L10_C4_B7_NB038_SA_E",
+    "content": "Nhận biết được hai vectơ bằng nhau, vectơ-không.",
+    "Loai": "Trả lời ngắn",
+    "Dang": "Đếm vectơ-không / số vectơ (kể cả vectơ-không) có điểm đầu, điểm cuối là các đỉnh của hình hoặc các điểm cho trước",
+    "ghi_chu": "CLAUDE THEM 22/11/2026 - theo ngan hang de co dinh (NganHangDe_CoDinh, cau NB038_MC_E_CD001); co Lan duyet lai"
+  },
+  {
+    "id": "L10_C4_B7_NB038_MC_F",
+    "content": "Nhận biết được hai vectơ bằng nhau, vectơ-không.",
+    "Loai": "Trắc nghiệm nhiều lựa chọn",
+    "Dang": "Tứ giác có hai vectơ bằng nhau (là hình bình hành): chọn / đếm khẳng định luôn đúng; thêm điều kiện độ dài thì nhận dạng hình (thoi, chữ nhật, vuông)",
+    "ghi_chu": "CLAUDE THEM 22/11/2026 - theo ngan hang de co dinh (NganHangDe_CoDinh, cau NB038_MC_F_CD001-CD004); co Lan duyet lai"
+  },
+  {
+    "id": "L10_C4_B7_NB038_SA_F",
+    "content": "Nhận biết được hai vectơ bằng nhau, vectơ-không.",
+    "Loai": "Trả lời ngắn",
+    "Dang": "Tứ giác có hai vectơ bằng nhau (là hình bình hành): chọn / đếm khẳng định luôn đúng; thêm điều kiện độ dài thì nhận dạng hình (thoi, chữ nhật, vuông)",
+    "ghi_chu": "CLAUDE THEM 22/11/2026 - theo ngan hang de co dinh (NganHangDe_CoDinh, cau NB038_MC_F_CD001-CD004); co Lan duyet lai"
+  },
+  {
     "id": "L10_C4_NB037_NB038_TL_A",
     "content": "Nhận biết được định nghĩa vectơ, độ dài vectơ, hai vectơ cùng phương, hai vectơ cùng hướng. | Nhận biết được hai vectơ bằng nhau, vectơ-không.",
     "Loai": "Tự luận",
@@ -480,6 +508,20 @@
     "ghi_chu": "CLAUDE THEM 17/10/2026 - co Lan: muc NB khai niem tong, hieu vecto (duoi YCCD TH cua Bo, khong phai ngoai YCCD); co Lan duyet ke hoach; ban tra loi ngan cung Dang voi MC_B: dem so khang dinh dung"
   },
   {
+    "id": "L10_C4_B8_NB041_MC_C",
+    "content": "Nhận biết được vectơ đối, hiệu hai vectơ, quy tắc trừ.",
+    "Loai": "Trắc nghiệm nhiều lựa chọn",
+    "Dang": "Tìm / đếm vectơ đối của một vectơ cho trước trong hình (có hình)",
+    "ghi_chu": "CLAUDE THEM 22/11/2026 - theo ngan hang de co dinh (NganHangDe_CoDinh, cau NB041_MC_C_CD001-CD002); co Lan duyet lai"
+  },
+  {
+    "id": "L10_C4_B8_NB041_SA_C",
+    "content": "Nhận biết được vectơ đối, hiệu hai vectơ, quy tắc trừ.",
+    "Loai": "Trả lời ngắn",
+    "Dang": "Tìm / đếm vectơ đối của một vectơ cho trước trong hình (có hình)",
+    "ghi_chu": "CLAUDE THEM 22/11/2026 - theo ngan hang de co dinh (NganHangDe_CoDinh, cau NB041_MC_C_CD001-CD002); co Lan duyet lai"
+  },
+  {
     "id": "L10_C4_B8_TH041_MC_A",
     "content": "Thực hiện được các phép toán hiệu hai vectơ.",
     "Loai": "Trắc nghiệm nhiều lựa chọn",
@@ -585,6 +627,34 @@
     "ghi_chu": "CLAUDE THEM 19/11/2026 - ban tra loi ngan cung Dang voi MC_B; co Lan duyet lai"
   },
   {
+    "id": "L10_C4_B9_TH043_MC_C",
+    "content": "Thực hiện được phép toán tích của một số với một vectơ.",
+    "Loai": "Trắc nghiệm nhiều lựa chọn",
+    "Dang": "Xác định điểm M thoả đẳng thức vectơ có hệ số (x.MA + y.MB = 0; trong tam giác x.MA + x.MB + y.MC = 0): vị trí của M, độ dài AM",
+    "ghi_chu": "CLAUDE THEM 22/11/2026 - theo ngan hang de co dinh (NganHangDe_CoDinh, cau TH043_MC_C_CD001); co Lan duyet lai"
+  },
+  {
+    "id": "L10_C4_B9_TH043_SA_C",
+    "content": "Thực hiện được phép toán tích của một số với một vectơ.",
+    "Loai": "Trả lời ngắn",
+    "Dang": "Xác định điểm M thoả đẳng thức vectơ có hệ số (x.MA + y.MB = 0; trong tam giác x.MA + x.MB + y.MC = 0): vị trí của M, độ dài AM",
+    "ghi_chu": "CLAUDE THEM 22/11/2026 - theo ngan hang de co dinh (NganHangDe_CoDinh, cau TH043_MC_C_CD001); co Lan duyet lai"
+  },
+  {
+    "id": "L10_C4_B9_TH043_MC_D",
+    "content": "Thực hiện được phép toán tích của một số với một vectơ.",
+    "Loai": "Trắc nghiệm nhiều lựa chọn",
+    "Dang": "Độ dài vectơ h.u + k.v với u vuông góc v (hình vuông cạnh a, hình chữ nhật, tam giác vuông): dựng hình chữ nhật, định lí Pythagore",
+    "ghi_chu": "CLAUDE THEM 22/11/2026 - theo ngan hang de co dinh (NganHangDe_CoDinh, cau TH043_MC_B_CD001-CD003, SA_B_CD001 (chu B o ngan hang co dinh)); co Lan duyet lai"
+  },
+  {
+    "id": "L10_C4_B9_TH043_SA_D",
+    "content": "Thực hiện được phép toán tích của một số với một vectơ.",
+    "Loai": "Trả lời ngắn",
+    "Dang": "Độ dài vectơ h.u + k.v với u vuông góc v (hình vuông cạnh a, hình chữ nhật, tam giác vuông): dựng hình chữ nhật, định lí Pythagore",
+    "ghi_chu": "CLAUDE THEM 22/11/2026 - theo ngan hang de co dinh (NganHangDe_CoDinh, cau TH043_MC_B_CD001-CD003, SA_B_CD001 (chu B o ngan hang co dinh)); co Lan duyet lai"
+  },
+  {
     "id": "L10_C4_B9_NB044_MC_A",
     "content": "Nhận biết được các tính chất của phép nhân một số với một vectơ.",
     "Loai": "Trắc nghiệm nhiều lựa chọn",
@@ -668,15 +738,15 @@
     "id": "L10_C4_B9_TH046_MC_B",
     "content": "Giải thích được điều kiện ba điểm thẳng hàng bằng vectơ.",
     "Loai": "Trắc nghiệm nhiều lựa chọn",
-    "Dang": "Ba điểm thẳng hàng từ đẳng thức vectơ (không dùng toạ độ): tìm k để AC = k.AB",
-    "ghi_chu": "CLAUDE THEM 19/11/2026 - thay cho TH046_MC_A cu dung toa do (da chuyen sang B10_TH052_MC_B); co Lan duyet lai"
+    "Dang": "Ba điểm thẳng hàng từ đẳng thức vectơ (không dùng toạ độ): tìm k để AC = k.AB (_01); tìm tham số m để ba điểm thẳng hàng (_02)",
+    "ghi_chu": "CLAUDE THEM 19/11/2026 - thay cho TH046_MC_A cu dung toa do (da chuyen sang B10_TH052_MC_B); co Lan duyet lai; 22/11/2026 them bien the _02 (tim tham so m, theo ngan hang co dinh TH046_MC_A/SA_A) - co Lan duyet lai"
   },
   {
     "id": "L10_C4_B9_TH046_SA_B",
     "content": "Giải thích được điều kiện ba điểm thẳng hàng bằng vectơ.",
     "Loai": "Trả lời ngắn",
-    "Dang": "Ba điểm thẳng hàng từ đẳng thức vectơ (không dùng toạ độ): tìm k để AC = k.AB",
-    "ghi_chu": "CLAUDE THEM 19/11/2026 - ban tra loi ngan cung Dang voi MC_B; co Lan duyet lai"
+    "Dang": "Ba điểm thẳng hàng từ đẳng thức vectơ (không dùng toạ độ): tìm k để AC = k.AB (_01); tìm tham số m để ba điểm thẳng hàng (_02)",
+    "ghi_chu": "CLAUDE THEM 19/11/2026 - ban tra loi ngan cung Dang voi MC_B; co Lan duyet lai; 22/11/2026 them bien the _02 (tim tham so m, theo ngan hang co dinh TH046_MC_A/SA_A) - co Lan duyet lai"
   },
   {
     "id": "L10_C4_B9_NB047_MC_A",
@@ -844,6 +914,34 @@
     "ghi_chu": "19/11/2026 chuyen tu L10_C4_B9_TH046_SA_A (dung toa do - kien thuc Bai 10), co Lan chon; bang doi data/mapping/doi_id/L10_C4_20261119.json"
   },
   {
+    "id": "L10_C4_B10_TH052_MC_C",
+    "content": "Xác định được toạ độ của vectơ tổng, hiệu, tích của một số với một vectơ bằng toạ độ.",
+    "Loai": "Trắc nghiệm nhiều lựa chọn",
+    "Dang": "Hai vectơ cùng phương / bằng nhau bằng toạ độ: tìm tham số",
+    "ghi_chu": "CLAUDE THEM 22/11/2026 - theo ngan hang de co dinh (NganHangDe_CoDinh, cau TH052_MC_C, SA_C); co Lan duyet lai"
+  },
+  {
+    "id": "L10_C4_B10_TH052_SA_C",
+    "content": "Xác định được toạ độ của vectơ tổng, hiệu, tích của một số với một vectơ bằng toạ độ.",
+    "Loai": "Trả lời ngắn",
+    "Dang": "Hai vectơ cùng phương / bằng nhau bằng toạ độ: tìm tham số",
+    "ghi_chu": "CLAUDE THEM 22/11/2026 - theo ngan hang de co dinh (NganHangDe_CoDinh, cau TH052_MC_C, SA_C); co Lan duyet lai"
+  },
+  {
+    "id": "L10_C4_B10_TH052_MC_D",
+    "content": "Xác định được toạ độ của vectơ tổng, hiệu, tích của một số với một vectơ bằng toạ độ.",
+    "Loai": "Trắc nghiệm nhiều lựa chọn",
+    "Dang": "Phân tích một vectơ theo hai vectơ không cùng phương bằng toạ độ: c = x.a + y.b",
+    "ghi_chu": "CLAUDE THEM 22/11/2026 - theo ngan hang de co dinh (NganHangDe_CoDinh, cau TH052_MC_D, SA_D); co Lan duyet lai"
+  },
+  {
+    "id": "L10_C4_B10_TH052_SA_D",
+    "content": "Xác định được toạ độ của vectơ tổng, hiệu, tích của một số với một vectơ bằng toạ độ.",
+    "Loai": "Trả lời ngắn",
+    "Dang": "Phân tích một vectơ theo hai vectơ không cùng phương bằng toạ độ: c = x.a + y.b",
+    "ghi_chu": "CLAUDE THEM 22/11/2026 - theo ngan hang de co dinh (NganHangDe_CoDinh, cau TH052_MC_D, SA_D); co Lan duyet lai"
+  },
+  {
     "id": "L10_C4_B10_TH053_MC_A",
     "content": "Tính được tích vô hướng của hai vectơ bằng toạ độ.",
     "Loai": "Trắc nghiệm nhiều lựa chọn",
@@ -855,6 +953,20 @@
     "Loai": "Trả lời ngắn",
     "Dang": "Tính tích vô hướng hai vectơ bằng toạ độ",
     "ghi_chu": "15/10/2026 ghep cung Dang voi MC_A (cung dang, theo co Lan: ghep cac dang da thay giong)"
+  },
+  {
+    "id": "L10_C4_B10_TH053_MC_B",
+    "content": "Tính được tích vô hướng của hai vectơ bằng toạ độ.",
+    "Loai": "Trắc nghiệm nhiều lựa chọn",
+    "Dang": "Góc giữa hai vectơ (45, 90, 135, 180 độ), hai vectơ vuông góc bằng toạ độ: tìm tham số",
+    "ghi_chu": "CLAUDE THEM 22/11/2026 - theo ngan hang de co dinh (NganHangDe_CoDinh, cau TH053_MC_B_CD001-CD003); co Lan duyet lai"
+  },
+  {
+    "id": "L10_C4_B10_TH053_SA_B",
+    "content": "Tính được tích vô hướng của hai vectơ bằng toạ độ.",
+    "Loai": "Trả lời ngắn",
+    "Dang": "Góc giữa hai vectơ (45, 90, 135, 180 độ), hai vectơ vuông góc bằng toạ độ: tìm tham số",
+    "ghi_chu": "CLAUDE THEM 22/11/2026 - theo ngan hang de co dinh (NganHangDe_CoDinh, cau TH053_MC_B_CD001-CD003); co Lan duyet lai"
   },
   {
     "id": "L10_C4_B10_VD054_MC_A",
@@ -881,6 +993,31 @@
     "Loai": "Trắc nghiệm nhiều lựa chọn",
     "Dang": "Độ dài trung tuyến theo toạ độ",
     "ghi_chu": "CLAUDE THEM 15/10/2026 - ban trac nghiem cung dang voi SA_B (cung chu, cung Dang); goi lai ham SA_B voi dang=1; co Lan duyet lai"
+  },
+  {
+    "id": "L10_C4_B10_VD054_MC_C",
+    "content": "Vận dụng được biểu thức toạ độ của các phép toán vectơ vào giải một số bài toán hình học phẳng.",
+    "Loai": "Trắc nghiệm nhiều lựa chọn",
+    "Dang": "Điểm M trên trục Ox làm MA + MB (đối xứng, hai vectơ cùng phương) hoặc |MA + MB| (trung điểm, hình chiếu) nhỏ nhất - luyện tập thêm",
+    "ngoai_yccd": true,
+    "muc_do_dang": "VDC",
+    "ghi_chu": "LUYEN TAP THEM - vuot YCCD cua Bo; CLAUDE THEM 22/11/2026 - theo ngan hang de co dinh (NganHangDe_CoDinh, cau VD054_MC_C, SA_C); co Lan duyet lai"
+  },
+  {
+    "id": "L10_C4_B10_VD054_SA_C",
+    "content": "Vận dụng được biểu thức toạ độ của các phép toán vectơ vào giải một số bài toán hình học phẳng.",
+    "Loai": "Trả lời ngắn",
+    "Dang": "Điểm M trên trục Ox làm MA + MB (đối xứng, hai vectơ cùng phương) hoặc |MA + MB| (trung điểm, hình chiếu) nhỏ nhất - luyện tập thêm",
+    "ngoai_yccd": true,
+    "muc_do_dang": "VDC",
+    "ghi_chu": "LUYEN TAP THEM - vuot YCCD cua Bo; CLAUDE THEM 22/11/2026 - theo ngan hang de co dinh (NganHangDe_CoDinh, cau VD054_MC_C, SA_C); co Lan duyet lai"
+  },
+  {
+    "id": "L10_C4_B10_VD054_SA_A",
+    "content": "Vận dụng được biểu thức toạ độ của các phép toán vectơ vào giải một số bài toán hình học phẳng.",
+    "Loai": "Trả lời ngắn",
+    "Dang": "Bài toán hình học phẳng giải bằng toạ độ",
+    "ghi_chu": "CLAUDE THEM 22/11/2026 - ban tra loi ngan cung Dang voi MC_A (tam giac vuong tai A xac dinh bang toa do, tinh dien tich); co Lan duyet lai"
   },
   {
     "id": "L10_C4_B10_VD055_MC_A",
@@ -1079,6 +1216,60 @@
     "ghi_chu": "CLAUDE THEM 24/10/2026 - keo phao Dien Bien Phu, co Lan chon dang (cong khi ha phao); co Lan duyet lai"
   },
   {
+    "id": "L10_C4_B11_VD060_MC_E",
+    "content": "Sử dụng được vectơ và các phép toán trên vectơ để giải thích một số hiện tượng có liên quan đến Vật lí và Hoá học.",
+    "Loai": "Trắc nghiệm nhiều lựa chọn",
+    "Dang": "Công của lực A = F.d = |F|.|d|.cos(F, d) trong bối cảnh thực tế: tính công, tính quãng đường, tổng công của hai lực",
+    "muc_do_dang": "VD",
+    "boi_canh": [
+      "keo_kien_hang",
+      "xe_goong",
+      "keo_vali",
+      "cay_ruong",
+      "tau_keo_sa_lan",
+      "xe_truot_tuyet"
+    ],
+    "ghi_chu": "CLAUDE THEM 22/11/2026 - theo ngan hang de co dinh (NganHangDe_CoDinh, cau VD060_MC_E_CD001, SA_E_CD001-CD003); co Lan duyet lai"
+  },
+  {
+    "id": "L10_C4_B11_VD060_SA_E",
+    "content": "Sử dụng được vectơ và các phép toán trên vectơ để giải thích một số hiện tượng có liên quan đến Vật lí và Hoá học.",
+    "Loai": "Trả lời ngắn",
+    "Dang": "Công của lực A = F.d = |F|.|d|.cos(F, d) trong bối cảnh thực tế: tính công, tính quãng đường, tổng công của hai lực",
+    "muc_do_dang": "VD",
+    "boi_canh": [
+      "keo_kien_hang",
+      "xe_goong",
+      "keo_vali",
+      "cay_ruong",
+      "tau_keo_sa_lan",
+      "xe_truot_tuyet"
+    ],
+    "ghi_chu": "CLAUDE THEM 22/11/2026 - theo ngan hang de co dinh (NganHangDe_CoDinh, cau VD060_MC_E_CD001, SA_E_CD001-CD003); co Lan duyet lai"
+  },
+  {
+    "id": "L10_C4_B11_VD060_MC_F",
+    "content": "Sử dụng được vectơ và các phép toán trên vectơ để giải thích một số hiện tượng có liên quan đến Vật lí và Hoá học.",
+    "Loai": "Trắc nghiệm nhiều lựa chọn",
+    "Dang": "Vectơ trong Hoá học: tổng hợp vectơ phân cực của phân tử AB2 hình chữ V (bình phương vô hướng), AB3 phẳng; số liệu giả sử",
+    "muc_do_dang": "VD",
+    "boi_canh": [
+      "phan_cuc_phan_tu"
+    ],
+    "ghi_chu": "CLAUDE THEM 22/11/2026 - theo ngan hang de co dinh (NganHangDe_CoDinh, cau VD060_SA_F_CD001); co Lan duyet lai"
+  },
+  {
+    "id": "L10_C4_B11_VD060_SA_F",
+    "content": "Sử dụng được vectơ và các phép toán trên vectơ để giải thích một số hiện tượng có liên quan đến Vật lí và Hoá học.",
+    "Loai": "Trả lời ngắn",
+    "Dang": "Vectơ trong Hoá học: tổng hợp vectơ phân cực của phân tử AB2 hình chữ V (bình phương vô hướng), AB3 phẳng; số liệu giả sử",
+    "muc_do_dang": "VD",
+    "boi_canh": [
+      "phan_cuc_phan_tu"
+    ],
+    "ghi_chu": "CLAUDE THEM 22/11/2026 - theo ngan hang de co dinh (NganHangDe_CoDinh, cau VD060_SA_F_CD001); co Lan duyet lai"
+  },
+  {
     "id": "L10_C4_B11_VD061_MC_A",
     "content": "Vận dụng được kiến thức về vectơ vào giải một số bài toán hình học và một số bài toán có nội dung thực tiễn.",
     "Loai": "Trắc nghiệm nhiều lựa chọn",
@@ -1096,6 +1287,58 @@
     "Loai": "Trả lời ngắn",
     "Dang": "Phân tích một vectơ theo hai vectơ không cùng phương",
     "ghi_chu": "CLAUDE THEM 28/09/2026 - co Lan kiem tra lai ID va mo ta; 15/10/2026 ghep cung Dang voi MC_A (cung dang, theo co Lan: ghep cac dang da thay giong)"
+  },
+  {
+    "id": "L10_C4_B11_VD061_MC_B",
+    "content": "Vận dụng được kiến thức về vectơ vào giải một số bài toán hình học và một số bài toán có nội dung thực tiễn.",
+    "Loai": "Trắc nghiệm nhiều lựa chọn",
+    "Dang": "Đẳng thức vectơ mức vận dụng: trọng tâm, trực tâm, tâm đường tròn ngoại tiếp (hệ thức Euler); hình chiếu của một điểm trong tam giác đều",
+    "muc_do_dang": "VDC",
+    "ghi_chu": "CLAUDE THEM 22/11/2026 - theo ngan hang de co dinh (NganHangDe_CoDinh, cau VD061_MC_B_CD001-CD002); co Lan duyet lai"
+  },
+  {
+    "id": "L10_C4_B11_VD061_SA_B",
+    "content": "Vận dụng được kiến thức về vectơ vào giải một số bài toán hình học và một số bài toán có nội dung thực tiễn.",
+    "Loai": "Trả lời ngắn",
+    "Dang": "Đẳng thức vectơ mức vận dụng: trọng tâm, trực tâm, tâm đường tròn ngoại tiếp (hệ thức Euler); hình chiếu của một điểm trong tam giác đều",
+    "muc_do_dang": "VDC",
+    "ghi_chu": "CLAUDE THEM 22/11/2026 - theo ngan hang de co dinh (NganHangDe_CoDinh, cau VD061_MC_B_CD001-CD002); co Lan duyet lai"
+  },
+  {
+    "id": "L10_C4_B11_VD061_MC_C",
+    "content": "Vận dụng được kiến thức về vectơ vào giải một số bài toán hình học và một số bài toán có nội dung thực tiễn.",
+    "Loai": "Trắc nghiệm nhiều lựa chọn",
+    "Dang": "Tập hợp điểm M thoả MA^2 + MB^2 = k hoặc MA.MB = k (vectơ): đường tròn tâm là trung điểm AB - luyện tập thêm",
+    "ngoai_yccd": true,
+    "muc_do_dang": "VDC",
+    "ghi_chu": "LUYEN TAP THEM - vuot YCCD cua Bo; CLAUDE THEM 22/11/2026 - theo ngan hang de co dinh (NganHangDe_CoDinh, cau VD061_MC_C, SA_C); co Lan duyet lai"
+  },
+  {
+    "id": "L10_C4_B11_VD061_SA_C",
+    "content": "Vận dụng được kiến thức về vectơ vào giải một số bài toán hình học và một số bài toán có nội dung thực tiễn.",
+    "Loai": "Trả lời ngắn",
+    "Dang": "Tập hợp điểm M thoả MA^2 + MB^2 = k hoặc MA.MB = k (vectơ): đường tròn tâm là trung điểm AB - luyện tập thêm",
+    "ngoai_yccd": true,
+    "muc_do_dang": "VDC",
+    "ghi_chu": "LUYEN TAP THEM - vuot YCCD cua Bo; CLAUDE THEM 22/11/2026 - theo ngan hang de co dinh (NganHangDe_CoDinh, cau VD061_MC_C, SA_C); co Lan duyet lai"
+  },
+  {
+    "id": "L10_C4_B11_VD061_MC_D",
+    "content": "Vận dụng được kiến thức về vectơ vào giải một số bài toán hình học và một số bài toán có nội dung thực tiễn.",
+    "Loai": "Trắc nghiệm nhiều lựa chọn",
+    "Dang": "Giá trị nhỏ nhất của MA^2 + MB^2 hoặc |x.MA + y.MB| (x khác y) khi M thuộc trục Ox (trung điểm, điểm tỉ cự) - luyện tập thêm",
+    "ngoai_yccd": true,
+    "muc_do_dang": "VDC",
+    "ghi_chu": "LUYEN TAP THEM - vuot YCCD cua Bo; CLAUDE THEM 22/11/2026 - theo ngan hang de co dinh (NganHangDe_CoDinh, cau VD061_SA_D_CD001-CD002); co Lan duyet lai"
+  },
+  {
+    "id": "L10_C4_B11_VD061_SA_D",
+    "content": "Vận dụng được kiến thức về vectơ vào giải một số bài toán hình học và một số bài toán có nội dung thực tiễn.",
+    "Loai": "Trả lời ngắn",
+    "Dang": "Giá trị nhỏ nhất của MA^2 + MB^2 hoặc |x.MA + y.MB| (x khác y) khi M thuộc trục Ox (trung điểm, điểm tỉ cự) - luyện tập thêm",
+    "ngoai_yccd": true,
+    "muc_do_dang": "VDC",
+    "ghi_chu": "LUYEN TAP THEM - vuot YCCD cua Bo; CLAUDE THEM 22/11/2026 - theo ngan hang de co dinh (NganHangDe_CoDinh, cau VD061_SA_D_CD001-CD002); co Lan duyet lai"
   },
   {
     "id": "L10_C4_TF_A",

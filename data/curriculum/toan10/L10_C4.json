@@ -730,7 +730,17 @@
       "trung_diem",
       "trong_tam"
     ],
-    "difficulty_rank": 2
+    "difficulty_rank": 2,
+    "dang_luyen_tap_them": [
+      {
+        "mo_ta": "Điểm M trên trục Ox làm MA + MB (đối xứng, hai vectơ cùng phương) hoặc |MA + MB| (trung điểm, hình chiếu) nhỏ nhất - luyện tập thêm",
+        "mapping_id": [
+          "L10_C4_B10_VD054_MC_C",
+          "L10_C4_B10_VD054_SA_C"
+        ]
+      }
+    ],
+    "ghi_chu_luyen_tap_them": "Các dạng trong dang_luyen_tap_them là LUYỆN TẬP THÊM, không có trong yêu cầu cần đạt của Bộ. Mapping ghi \"ngoai_yccd\": true; khi vào đề, hệ thống cảnh báo để giáo viên quyết định giữ hay bỏ."
   },
   {
     "id": "L10_C4_B10_VD055",
@@ -899,6 +909,23 @@
       "hop_luc",
       "tinh_cong"
     ],
-    "difficulty_rank": 3
+    "difficulty_rank": 3,
+    "dang_luyen_tap_them": [
+      {
+        "mo_ta": "Tập hợp điểm M thoả MA^2 + MB^2 = k hoặc MA.MB = k (vectơ): đường tròn tâm là trung điểm AB - luyện tập thêm",
+        "mapping_id": [
+          "L10_C4_B11_VD061_MC_C",
+          "L10_C4_B11_VD061_SA_C"
+        ]
+      },
+      {
+        "mo_ta": "Giá trị nhỏ nhất của MA^2 + MB^2 hoặc |x.MA + y.MB| (x khác y) khi M thuộc trục Ox (trung điểm, điểm tỉ cự) - luyện tập thêm",
+        "mapping_id": [
+          "L10_C4_B11_VD061_MC_D",
+          "L10_C4_B11_VD061_SA_D"
+        ]
+      }
+    ],
+    "ghi_chu_luyen_tap_them": "Các dạng trong dang_luyen_tap_them là LUYỆN TẬP THÊM, không có trong yêu cầu cần đạt của Bộ. Mapping ghi \"ngoai_yccd\": true; khi vào đề, hệ thống cảnh báo để giáo viên quyết định giữ hay bỏ."
   }
 ]
