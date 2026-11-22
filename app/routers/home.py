@@ -36,3 +36,14 @@ def home(request: Request):
             "user_display_name": ten_hien_thi,
         },
     )
+
+@router.get("/huong-dan", response_class=HTMLResponse)
+def huong_dan(request: Request):
+    # Trang Huong dan su dung (co Lan 22/11/2026): CONG KHAI, khong bat dang nhap - nguoi moi doc truoc khi dang ky.
+    # Noi dung dong bo voi docs/30_HUONG_DAN_SU_DUNG.md; anh o app/static/images/huong_dan/.
+    user = get_current_user(request)
+    return templates.TemplateResponse(
+        request=request,
+        name="huong_dan.html",
+        context={"da_dang_nhap": user is not None},
+    )

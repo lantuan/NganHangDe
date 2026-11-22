@@ -177,6 +177,9 @@
 <nav class="hidden md:flex items-center gap-8">
 <a class="font-body-md text-body-md text-primary font-bold border-b-2 border-primary" href="/">Trang chủ</a>
 <a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#gioi-thieu">Giới thiệu</a>
+{# Tab Huong dan (22/11/2026): chi hien tu man hinh rong (xl) - hep hon thi nut Viet/Anh tu dong de len menu; man hep da co
+   nut "Huong dan su dung" giua trang va lien ket o chan trang. #}
+<a class="hidden xl:inline font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="/huong-dan">Hướng dẫn</a>
 </nav>
 <div class="flex flex-wrap items-center gap-2 sm:gap-3">
 {% if da_dang_nhap %}
@@ -247,6 +250,7 @@
 </button>
 {% endif %}
 <a href="#gioi-thieu" class="px-8 py-4 bg-surface-container-low text-primary border border-outline-variant/30 rounded-xl font-label-md hover:bg-surface-container-high transition-all text-lg inline-block text-center">Giới thiệu chi tiết</a>
+<a href="/huong-dan" class="px-8 py-4 bg-surface-container-low text-primary border border-outline-variant/30 rounded-xl font-label-md hover:bg-surface-container-high transition-all text-lg inline-block text-center">Hướng dẫn sử dụng</a>
 </div>
 </div>
 </section>
@@ -419,6 +423,7 @@
 </div>
 <nav class="flex flex-wrap justify-center gap-8">
 <a class="font-body-md text-on-surface-variant hover:text-primary transition-colors" href="https://thptchuyenhungvuong.gialai.edu.vn" target="_blank" rel="noopener noreferrer">THPT Chuyên Hùng Vương Gia Lai</a>
+<a class="font-body-md text-on-surface-variant hover:text-primary transition-colors" href="/huong-dan">Hướng dẫn sử dụng</a>
 <a class="font-body-md text-on-surface-variant hover:text-primary transition-colors" href="#lien-he">Liên hệ</a>
 </nav>
 </div>

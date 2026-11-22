@@ -209,3 +209,12 @@ học sinh, phân tích học tập (CHV_Analyzer), nút "Luyện tập ngay".
 - Tắt khẩn cấp: `TAT_PWA=1` trong `.env` -> `/sw.js` tự gỡ trên máy đã cài.
 - `lam_bai.html`: `luuNhapBaiLam` / `khoiPhucBaiLam` / `xoaNhapBaiLam` (localStorage, theo đề + tài khoản), `choMangRoiNop` (mất mạng lúc nộp -> chờ sự kiện `online` rồi tự nộp).
 - Nút "← Quay lại" (`#chv-lui`, trong cụm nút Việt/Anh của `i18n_service.NUT_CHUYEN`): chỉ hiện khi chạy như ứng dụng đã cài.
+
+
+===============================================================================
+
+# Cập nhật 2026-11-22 — Trang Hướng dẫn sử dụng
+
+- `GET /huong-dan` (công khai) → `app/templates/huong_dan.html`. Nội dung đồng bộ với `docs/30_HUONG_DAN_SU_DUNG.md`; ảnh `app/static/images/huong_dan/`.
+- Lối vào: tab ở trang chủ (từ xl), nút ở phần đầu trang chủ, chân trang chủ; tab "Hướng dẫn" trong menu khu giáo viên; mục "Hướng dẫn sử dụng" ở thanh bên trang Chat.
+- Sửa nội dung: giữ mỗi đoạn chữ trên một dòng, không dùng dấu nháy thẳng trong chữ hiển thị, chạy `python3 scripts/i18n_trich_chuoi.py --chua-dich` rồi dịch vào `data/i18n/en_ui.json`.

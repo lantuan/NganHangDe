@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+{# Trang HUONG DAN SU DUNG (co Lan 22/11/2026): noi dung lay tu "Huong dan su dung Ngan Hang De AI-1.docx" (ban moi nhat),
+   dong bo voi docs/30_HUONG_DAN_SU_DUNG.md. Trang CONG KHAI (khong can dang nhap) de nguoi moi doc truoc khi dang ky.
+   KHONG ghi ma moi giao vien o day (xem docs/21).
+   LUU Y I18N: moi doan chu Viet phai nam tren MOT dong (bo dich cat doan o dau xuong dong) va co trong
+   data/i18n/en_ui.json; khong dung dau nhay ' " trong chu hien thi (dung “ ”). Anh: app/static/images/huong_dan/. #}
+<html class="light" lang="vi">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Hướng dẫn sử dụng - Ngân Hàng Đề AI</title>
+<meta name="description" content="Hướng dẫn sử dụng Ngân Hàng Đề AI dành cho học sinh và giáo viên."/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+<script>
+  tailwind.config = { theme: { extend: {
+    colors: { primary: "#0058bc", "primary-soft": "#d8e2ff", ink: "#191c1e", muted: "#414755", line: "#e1e4ec", page: "#f8f9fb" },
+    fontFamily: { sans: ["Be Vietnam Pro", "system-ui", "sans-serif"] } } } };
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  html, body { overflow-x: clip; }
+  body { background: #f8f9fb; color: #191c1e; }
+  .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; vertical-align: middle; }
+  .hd-noi-dung section { scroll-margin-top: 96px; }
+  .hd-noi-dung h2 { font-size: 1.6rem; font-weight: 700; margin: 0 0 1rem; display: flex; align-items: center; gap: .6rem; }
+  .hd-noi-dung h3 { font-size: 1.2rem; font-weight: 700; margin: 2rem 0 .75rem; scroll-margin-top: 96px; }
+  .hd-noi-dung h4 { font-weight: 700; margin: 1.25rem 0 .5rem; }
+  .hd-noi-dung p, .hd-noi-dung li { line-height: 1.75; color: #2b2f36; }
+  .hd-noi-dung p { margin: .5rem 0; }
+  .hd-noi-dung ul { list-style: disc; padding-left: 1.4rem; margin: .5rem 0; }
+  .hd-noi-dung ul li { margin: .3rem 0; }
+  .hd-noi-dung b, .hd-noi-dung strong { color: #191c1e; font-weight: 600; }
+  .hd-noi-dung code { background: #eef1f6; border-radius: 6px; padding: 1px 6px; font-size: .9em; }
+  /* Danh sach buoc co so tron */
+  ol.buoc { counter-reset: buoc; list-style: none; padding: 0; margin: .75rem 0; }
+  ol.buoc > li { counter-increment: buoc; position: relative; padding-left: 2.6rem; margin: .7rem 0; }
+  ol.buoc > li::before { content: counter(buoc); position: absolute; left: 0; top: .15rem; width: 1.8rem; height: 1.8rem;
+    border-radius: 9999px; background: #0058bc; color: #fff; font-weight: 700; font-size: .85rem; display: flex; align-items: center; justify-content: center; }
+  /* Hop chu thich */
+  .hop { border-radius: 14px; padding: .9rem 1.1rem; margin: 1rem 0; display: flex; gap: .75rem; align-items: flex-start; border: 1px solid; }
+  .hop .material-symbols-outlined { margin-top: .15rem; }
+  .hop-tin { background: #eef4ff; border-color: #c9dbff; }
+  .hop-tin > .material-symbols-outlined { color: #0058bc; }
+  .hop-canh { background: #fff6e8; border-color: #ffd9a3; }
+  .hop-canh > .material-symbols-outlined { color: #ac6300; }
+  .hop p { margin: .2rem 0; }
+  /* Anh minh hoa */
+  figure.anh { margin: 1.25rem 0; }
+  figure.anh img { width: 100%; height: auto; border-radius: 14px; border: 1px solid #e1e4ec; box-shadow: 0 8px 24px -12px rgba(0,40,100,.25); cursor: zoom-in; background: #fff; }
+  figure.anh figcaption { font-size: .85rem; color: #6b7280; text-align: center; margin-top: .5rem; }
+  /* Bang */
+  .bang { overflow-x: auto; margin: 1rem 0; border: 1px solid #e1e4ec; border-radius: 14px; background: #fff; }
+  .bang table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+  .bang th { background: #f1f4f9; text-align: left; font-weight: 600; padding: .65rem .9rem; border-bottom: 1px solid #e1e4ec; white-space: nowrap; }
+  .bang td { padding: .65rem .9rem; border-bottom: 1px solid #eef0f4; vertical-align: top; line-height: 1.6; }
+  .bang tr:last-child td { border-bottom: 0; }
+  /* Muc luc */
+  .muc-luc a { display: block; padding: .35rem .75rem; border-radius: 8px; color: #414755; font-size: .92rem; border-left: 2px solid transparent; }
+  .muc-luc a:hover { background: #eef1f6; color: #0058bc; }
+  .muc-luc a.cap2 { padding-left: 1.6rem; font-size: .86rem; }
+  .muc-luc a.dang-xem { color: #0058bc; font-weight: 600; background: #eef4ff; border-left-color: #0058bc; }
+  /* Hoi dap */
+  details.hoi { background: #fff; border: 1px solid #e1e4ec; border-radius: 12px; margin: .5rem 0; }
+  details.hoi summary { cursor: pointer; padding: .85rem 1rem; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
+  details.hoi summary::-webkit-details-marker { display: none; }
+  details.hoi summary::after { content: "expand_more"; font-family: 'Material Symbols Outlined'; color: #717786; transition: transform .2s; }
+  details.hoi[open] summary::after { transform: rotate(180deg); }
+  details.hoi > div { padding: 0 1rem .9rem; color: #2b2f36; line-height: 1.7; }
+  .an-tim { display: none !important; }
+  mark.tim { background: #fff2a8; padding: 0 2px; border-radius: 3px; }
+</style>
+</head>
+<body class="font-sans min-h-screen flex flex-col" data-chv-lang="duoi">
+
+<!-- Thanh dau trang: cung kieu trang chu, them tab Huong dan su dung -->
+<header class="sticky top-0 z-50 bg-white/85 backdrop-blur border-b border-line">
+<div class="max-w-[1200px] mx-auto px-4 md:px-10 flex flex-wrap justify-between items-center gap-x-3 gap-y-2 py-2 md:h-20">
+<a href="/" class="flex items-center gap-2 no-underline">
+<span class="material-symbols-outlined text-primary text-3xl" style="font-variation-settings: 'FILL' 1;">architecture</span>
+<span class="text-xl sm:text-2xl font-bold text-primary tracking-tight whitespace-nowrap">Ngân Hàng Đề AI</span>
+</a>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-muted hover:text-primary transition-colors" href="/">Trang chủ</a>
+<a class="text-muted hover:text-primary transition-colors" href="/#gioi-thieu">Giới thiệu</a>
+<a class="text-primary font-bold border-b-2 border-primary" href="/huong-dan">Hướng dẫn sử dụng</a>
+</nav>
+<div class="flex items-center gap-2 sm:gap-3">
+{% if da_dang_nhap %}
+<a href="/chat" class="px-4 sm:px-6 py-2 whitespace-nowrap bg-primary text-white rounded-lg font-semibold">Vào Chat</a>
+{% else %}
+<a href="/register" class="px-3 sm:px-6 py-2 whitespace-nowrap bg-primary text-white rounded-lg font-semibold">Đăng ký</a>
+<a href="/login" class="px-3 sm:px-6 py-2 whitespace-nowrap bg-primary text-white rounded-lg font-semibold">Đăng nhập</a>
+{% endif %}
+</div>
+</div>
+</header>
+
+<!-- Phan dau: tieu de, o tim kiem, loi tat -->
+<section class="bg-gradient-to-b from-[#e9f0ff] to-page border-b border-line">
+<div class="max-w-[1200px] mx-auto px-4 md:px-10 pt-12 md:pt-10 pb-10">
+<nav class="text-sm text-muted mb-4 flex items-center gap-1"><a href="/" class="hover:text-primary">Trang chủ</a><span class="material-symbols-outlined text-base">chevron_right</span><span class="text-ink font-medium">Hướng dẫn sử dụng</span></nav>
+<h1 class="text-3xl sm:text-4xl font-bold mb-3">Hướng dẫn sử dụng Ngân Hàng Đề AI</h1>
+<p class="text-muted text-lg max-w-2xl mb-6">Cách đăng nhập, tạo đề, làm bài, hỏi gia sư AI và cài ứng dụng, dành cho học sinh và giáo viên.</p>
+<div class="relative max-w-xl">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-muted">search</span>
+<input id="o-tim" type="search" autocomplete="off" placeholder="Tìm trong hướng dẫn, ví dụ: tải đề, quên mật khẩu" class="w-full pl-11 pr-4 py-3 rounded-xl border border-line bg-white shadow-sm focus:border-primary focus:ring-primary"/>
+</div>
+<p id="ket-qua-tim" class="text-sm text-muted mt-2 hidden" data-don-vi="mục khớp"></p>
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-6">
+<a href="#hoc-sinh" class="bg-white border border-line rounded-xl p-4 hover:border-primary hover:shadow-md transition"><span class="material-symbols-outlined text-primary">school</span><p class="font-semibold mt-1">Dành cho học sinh</p><p class="text-sm text-muted">Tạo đề, làm bài, hỏi AI</p></a>
+<a href="#giao-vien" class="bg-white border border-line rounded-xl p-4 hover:border-primary hover:shadow-md transition"><span class="material-symbols-outlined text-primary">co_present</span><p class="font-semibold mt-1">Dành cho giáo viên</p><p class="text-sm text-muted">Ra đề nhiều mã, giao bài</p></a>
+<a href="#cai-ung-dung" class="bg-white border border-line rounded-xl p-4 hover:border-primary hover:shadow-md transition"><span class="material-symbols-outlined text-primary">install_mobile</span><p class="font-semibold mt-1">Cài ứng dụng</p><p class="text-sm text-muted">Android, iPhone, máy tính</p></a>
+<a href="#hoi-dap" class="bg-white border border-line rounded-xl p-4 hover:border-primary hover:shadow-md transition"><span class="material-symbols-outlined text-primary">help</span><p class="font-semibold mt-1">Câu hỏi thường gặp</p><p class="text-sm text-muted">Lỗi hay gặp và cách xử lý</p></a>
+</div>
+</div>
+</section>
+
+<div class="max-w-[1200px] w-full mx-auto px-4 md:px-10 py-8 lg:grid lg:grid-cols-[250px_1fr] lg:gap-10 flex-grow">
+
+<!-- Muc luc: cot trai tren may tinh, hop gap tren dien thoai -->
+<aside class="lg:sticky lg:top-24 lg:self-start lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto mb-6 lg:mb-0">
+<details id="hop-muc-luc" class="lg:hidden bg-white border border-line rounded-xl">
+<summary class="px-4 py-3 font-semibold cursor-pointer flex items-center gap-2"><span class="material-symbols-outlined">toc</span>Mục lục</summary>
+<div class="muc-luc px-2 pb-3" data-muc-luc></div>
+</details>
+<div class="hidden lg:block">
+<p class="text-xs uppercase tracking-widest text-muted font-semibold px-3 mb-2">Trong trang này</p>
+<nav class="muc-luc" id="muc-luc-chinh">
+<a href="#gioi-thieu">1. Giới thiệu</a>
+<a href="#dang-nhap">2. Truy cập và đăng nhập</a>
+<a href="#giao-vien">3. Dành cho giáo viên</a>
+<a class="cap2" href="#gv-ra-de">3.1. Ra đề kiểm tra</a>
+<a class="cap2" href="#gv-tai-de">3.2. Tải đề</a>
+<a class="cap2" href="#gv-lop">3.3. Giao bài và theo dõi lớp</a>
+<a class="cap2" href="#gv-gia-su">3.4. Kiểm tra hỏi đáp của AI</a>
+<a class="cap2" href="#gv-gui-dang">3.5. Gửi dạng toán</a>
+<a class="cap2" href="#gv-chat">3.6. Chat AI</a>
+<a href="#hoc-sinh">4. Dành cho học sinh</a>
+<a class="cap2" href="#hs-tao-de">4.1. Tạo đề</a>
+<a class="cap2" href="#hs-lam-bai">4.2. Làm bài và xem kết quả</a>
+<a class="cap2" href="#hs-hoi-ai">4.3. Hỏi gia sư AI và luyện tiếp</a>
+<a href="#cai-ung-dung">5. Cài ứng dụng</a>
+<a class="cap2" href="#app-android">5.1. Điện thoại Android</a>
+<a class="cap2" href="#app-iphone">5.2. iPhone, iPad</a>
+<a class="cap2" href="#app-may-tinh">5.3. Máy tính</a>
+<a class="cap2" href="#app-mat-mang">5.4. Khi mạng yếu hoặc mất mạng</a>
+<a href="#hoi-dap">6. Câu hỏi thường gặp</a>
+</nav>
+</div>
+</aside>
+
+<main class="hd-noi-dung min-w-0 max-w-3xl">
+<p id="khong-thay" class="hop hop-canh" style="display:none"><span class="material-symbols-outlined">search_off</span><span>Không tìm thấy nội dung phù hợp. Thử từ khác hoặc xoá ô tìm kiếm.</span></p>
+
+<!-- ============ 1. GIOI THIEU ============ -->
+<section id="gioi-thieu" class="mb-14" data-tim>
+<h2><span class="material-symbols-outlined text-primary">info</span>1. Giới thiệu</h2>
+<p>Ngân Hàng Đề AI là website luyện đề và ra đề Toán THPT. Đề, đáp án và lời giải được sinh bằng Python từ ngân hàng câu hỏi do giáo viên biên soạn; AI chỉ hiểu yêu cầu, giảng lại lời giải và không tự tính đáp án.</p>
+<ul>
+<li><b>Tác giả:</b> cô Mai Hà Lan, Trường THPT Chuyên Hùng Vương, tỉnh Gia Lai.</li>
+<li><b>Đối tượng:</b> học sinh luyện đề, làm bài trực tuyến; giáo viên ra đề nhiều mã, tải file, giao bài qua Google Classroom.</li>
+<li><b>Song ngữ:</b> nút Tiếng Việt | English ở góc phải trên. Ngân hàng tiếng Anh hiện có Lớp 10, Chương 1–4.</li>
+</ul>
+<div class="bang"><table>
+<thead><tr><th>Nội dung ngân hàng (22/10/2026)</th><th>Số lượng</th></tr></thead>
+<tbody>
+<tr><td>Dạng câu đã có hàm sinh</td><td>1.113 / 1.204 dạng khai báo</td></tr>
+<tr><td>Lớp 10 · Lớp 11</td><td>đủ 100% dạng</td></tr>
+<tr><td>Lớp 12</td><td>24 / 115 dạng, đang bổ sung</td></tr>
+<tr><td>Yêu cầu cần đạt (YCCĐ) bám theo</td><td>382</td></tr>
+<tr><td>Loại câu</td><td>Trắc nghiệm, Đúng/Sai, Trả lời ngắn, Tự luận</td></tr>
+</tbody></table></div>
+<div class="hop hop-canh"><span class="material-symbols-outlined">lightbulb</span><div>
+<p><b>Khuyến nghị khi tạo đề.</b> Ngân hàng đề hiện chưa đủ lớn, số lượng câu hỏi còn hạn chế. Để có trải nghiệm tốt nhất, nên tạo đề:</p>
+<ul>
+<li><b>Lớp 10.</b></li>
+<li>Loại bài kiểm tra <b>Kiểm tra thường xuyên</b>: chọn Chương 1, 2 hoặc 3.</li>
+<li>Hoặc loại bài kiểm tra <b>Giữa kỳ 1</b>.</li>
+</ul>
+</div></div>
+<figure class="anh"><img src="/static/images/huong_dan/01_trang_chu.webp" alt="Trang chủ Ngân Hàng Đề AI" loading="lazy" width="1400" height="798"/><figcaption>Trang chủ nganhangdechv.tech</figcaption></figure>
+</section>
+
+<!-- ============ 2. DANG NHAP ============ -->
+<section id="dang-nhap" class="mb-14" data-tim>
+<h2><span class="material-symbols-outlined text-primary">login</span>2. Truy cập và đăng nhập</h2>
+<div class="flex flex-col sm:flex-row gap-5 items-start">
+<div class="flex-1">
+<p>Mở trình duyệt (máy tính hoặc điện thoại) và vào <a class="text-primary font-semibold underline" href="https://nganhangdechv.tech/">nganhangdechv.tech</a>.</p>
+<p>Mọi tính năng đều cần đăng nhập. Có thể cài web thành ứng dụng trên điện thoại hoặc máy tính (xem <a class="text-primary underline" href="#cai-ung-dung">mục 5</a>).</p>
+</div>
+<figure class="text-center shrink-0"><img src="/static/images/huong_dan/qr_web.png" alt="Mã QR mở nganhangdechv.tech" width="120" height="120" class="mx-auto rounded-lg border border-line bg-white p-1"/><figcaption class="text-xs text-muted mt-1">Quét để mở trên điện thoại</figcaption></figure>
+</div>
+<div class="grid md:grid-cols-2 gap-4 mt-4">
+<div class="bg-white border border-line rounded-xl p-4">
+<h4 class="flex items-center gap-2 !mt-0"><span class="material-symbols-outlined text-primary">school</span>Học sinh</h4>
+<ol class="buoc">
+<li>Bấm <b>Đăng ký</b> → chọn <b>Học sinh</b>, điền họ tên, email, mật khẩu; hoặc bấm <b>Đăng ký bằng Google</b>.</li>
+<li>Lần đầu vào, chọn <b>lớp Toán</b> em đang học. Chọn nhầm thì quay lại trang Chọn lớp để đổi.</li>
+<li>Nếu lớp đã nối Google Classroom, trang tiếp theo hiện <b>mã lớp</b>: mở Classroom bằng đúng tài khoản Google của em → bấm <b>+</b> → <b>Tham gia lớp học</b> → nhập mã. Bước này có thể bỏ qua.</li>
+</ol>
+</div>
+<div class="bg-white border border-line rounded-xl p-4">
+<h4 class="flex items-center gap-2 !mt-0"><span class="material-symbols-outlined text-primary">co_present</span>Giáo viên</h4>
+<ol class="buoc">
+<li>Bấm <b>Đăng ký</b> → chọn <b>Giáo viên</b>. Nên dùng đúng Gmail đang dùng cho Google Classroom.</li>
+<li>Nhập <b>mã mời giáo viên</b> do quản trị cấp (xin mã qua email <a class="text-primary underline" href="mailto:nganhangdetoanchv@gmail.com">nganhangdetoanchv@gmail.com</a>).</li>
+<li>Đăng nhập xong, hệ thống mở <b>Khu làm việc giáo viên</b> (đường dẫn <code>/gv</code>).</li>
+</ol>
+</div>
+</div>
+<div class="hop hop-tin"><span class="material-symbols-outlined">key</span><p><b>Quên mật khẩu:</b> bấm <b>Quên mật khẩu?</b> ở trang Đăng nhập. Tích <b>Ghi nhớ đăng nhập</b> để giữ đăng nhập 7 ngày trên máy đó.</p></div>
+<figure class="anh"><img src="/static/images/huong_dan/02_dang_ky.webp" alt="Trang tạo tài khoản, chọn Học sinh hoặc Giáo viên" loading="lazy" width="1400" height="768"/><figcaption>Trang tạo tài khoản: chọn Học sinh hoặc Giáo viên</figcaption></figure>
+</section>
+
+<!-- ============ 3. GIAO VIEN ============ -->
+<section id="giao-vien" class="mb-14" data-tim>
+<h2><span class="material-symbols-outlined text-primary">co_present</span>3. Dành cho giáo viên</h2>
+<p>Khu giáo viên có thanh điều hướng: <b>Trang chính · Ra đề · Đề đã tạo · Lớp · Thống kê · Gia sư AI · Gửi dạng · Chat AI</b>. Nút Việt/Anh nằm dưới thanh tài khoản.</p>
+</section>
+
+<section id="gv-ra-de" class="mb-12" data-tim>
+<h3>3.1. Ra đề kiểm tra (mục Ra đề)</h3>
+<ol class="buoc">
+<li>Nhập <b>Tiêu đề đề thi</b>, chọn <b>Lớp</b> và <b>Số mã đề</b>. Nhiều mã đề cùng cấu trúc, cùng đơn vị kiến thức, chỉ khác số liệu.</li>
+<li>Chọn <b>Loại bài kiểm tra</b> (thường xuyên, giữa kì, cuối kì). Kiểm tra thường xuyên thì chọn thêm <b>Chương</b>; chương chưa có ngân hàng sẽ được ghi chú.</li>
+<li>Chọn <b>Phạm vi câu hỏi</b>: chỉ theo YCCĐ của Bộ, hoặc cho thêm câu luyện tập (câu ngoài YCCĐ vào đề sẽ được ghi chú để thầy/cô giữ hoặc thay).</li>
+<li>Ma trận mức độ (chọn một trong ba cách):
+<ul>
+<li>Không tích gì: dùng bảng ma trận mặc định của loại bài kiểm tra.</li>
+<li><b>Tự đặt ma trận mức độ</b>: nhập số câu và tỉ lệ NB / TH / VD / VDC cho trắc nghiệm, trả lời ngắn, tự luận; mỗi hàng phải đủ 100%. Câu Đúng/Sai giữ cấu trúc 4 ý.</li>
+<li><b>Đặt số câu cụ thể theo bài</b>: điền bảng giống ma trận đề của Bộ; số nhỏ dưới mỗi ô là số hàm sinh câu có sẵn, ô gạch ngang là chưa có. Tỉ lệ % điểm tự tính.</li>
+</ul></li>
+<li>Tùy chọn: <b>Chế độ nháp</b> (thiếu câu thì chèn dòng [THIẾU CÂU HỎI] thay vì báo lỗi) và <b>Tạo kèm đề tiếng Anh tương ứng</b> (cùng câu, cùng số liệu, cùng thứ tự).</li>
+<li>Bấm <b>Tạo đề</b> một lần và chờ khoảng 30–60 giây cho mỗi mã đề (hệ thống biên dịch LaTeX ra PDF). Không bấm lại nhiều lần.</li>
+</ol>
+<figure class="anh"><img src="/static/images/huong_dan/03_ra_de.webp" alt="Mục Ra đề: bảng đặt số câu theo bài" loading="lazy" width="1400" height="824"/><figcaption>Mục Ra đề: bảng đặt số câu cụ thể theo bài</figcaption></figure>
+</section>
+
+<section id="gv-tai-de" class="mb-12" data-tim>
+<h3>3.2. Tải đề (mục Đề đã tạo)</h3>
+<p>Mỗi đề có các liên kết tải: <b>PDF đề · PDF lời giải · Word đề · Word lời giải · .tex</b>. Đề có tích tiếng Anh thì có thêm hàng <i>Tiếng Anh</i> cùng 5 loại tệp.</p>
+<ul>
+<li>Tích <b>Tải kèm bản tiếng Anh</b> để nhận một tệp .zip có cả bản Việt và bản Anh.</li>
+<li>Tệp .tex tải về là bản có lời giải; muốn bản đề thì đổi <code>[loigiai]</code> thành <code>[dethi]</code> ở dòng <code>usepackage{ex_test}</code>.</li>
+</ul>
+<div class="hop hop-canh"><span class="material-symbols-outlined">schedule</span><p>Tệp PDF và Word được dọn sau 10 ngày, .tex sau 1 ngày: cần giữ lâu thì tải về máy.</p></div>
+<figure class="anh"><img src="/static/images/huong_dan/04_de_da_tao.webp" alt="Mục Đề đã tạo với các liên kết tải" loading="lazy" width="1400" height="825"/><figcaption>Mục Đề đã tạo: tải PDF, Word, .tex</figcaption></figure>
+</section>
+
+<section id="gv-lop" class="mb-12" data-tim>
+<h3>3.3. Giao bài và theo dõi lớp</h3>
+<ul>
+<li><b>Lớp</b>: bấm <b>Lấy mã</b> để nhận mã lớp Google Classroom phát cho học sinh; <b>Mở lớp</b> để vào thẳng lớp trên Classroom. Tài khoản chưa kết nối Classroom thì bấm <b>Kết nối ngay</b> ở Trang chính.</li>
+<li>Khi học sinh nộp bài trên web, đề, lời giải và điểm tự đăng lên Google Classroom của lớp.</li>
+<li><b>Thống kê</b>: điểm trung bình và những chương, bài học sinh hay sai, lọc theo khối, lớp, từng em (đang phát triển).</li>
+<li><b>Gia sư AI</b>: nhật kí mọi lượt học sinh hỏi AI, đặt cạnh đáp án Python để thầy/cô đối chiếu xem AI có nói lệch không. Mặc định 20 lượt/em/ngày; có thể nâng riêng cho một em trong ngày. Cách kiểm tra: xem <a class="text-primary underline" href="#gv-gia-su">mục 3.4</a>.</li>
+</ul>
+</section>
+
+<section id="gv-gia-su" class="mb-12" data-tim>
+<h3>3.4. Kiểm tra hỏi đáp của AI (mục Gia sư AI)</h3>
+<p>Mỗi lần học sinh bấm <b>💬 Hỏi thầy/cô AI về câu này</b>, câu hỏi của em và câu trả lời của AI được lưu <b>nguyên văn</b>, kèm <b>đáp án chuẩn do Python tính sẵn</b>. Thầy/cô bấm <b>Gia sư AI</b> trên thanh điều hướng để xem 200 lượt hỏi mới nhất, đối chiếu xem AI có giảng lệch không.</p>
+<figure class="anh"><img src="/static/images/huong_dan/05_gia_su_ai.webp" alt="Mục Gia sư AI: nhật kí hỏi đáp" loading="lazy" width="1400" height="833"/><figcaption>Mục Gia sư AI: nhật kí hỏi đáp (tên học sinh đã được che)</figcaption></figure>
+<div class="bang"><table>
+<thead><tr><th>Cột</th><th>Ý nghĩa, cách dùng</th></tr></thead>
+<tbody>
+<tr><td><b>Thời điểm</b></td><td>Lúc em hỏi.</td></tr>
+<tr><td><b>Học sinh</b></td><td>Họ tên và lớp. Bấm tên em để chỉ xem các lượt của em đó; bấm <b>Xem tất cả →</b> để bỏ lọc.</td></tr>
+<tr><td><b>Câu</b></td><td>Số câu trong đề và <b>mã dạng</b> (ví dụ <code>L10_C1_B2_VD020_SA_A</code>), cho biết câu sinh từ dạng nào trong ngân hàng.</td></tr>
+<tr><td><b>Em hỏi</b></td><td>Nguyên văn câu em gõ (ví dụ “Giảng lại”).</td></tr>
+<tr><td><b>AI trả lời</b></td><td>Nguyên văn câu trả lời. Nếu AI không trả lời, ô này ghi lí do: từ chối vì hỏi ngoài câu đang xem, em đã hết lượt, chưa bật AI, hoặc lỗi gọi mô hình. Các trường hợp đó em vẫn xem được lời giải chuẩn.</td></tr>
+<tr><td><b>Đáp án Python</b></td><td>Đáp án chuẩn của câu. Dòng nhỏ <b>✓ có nhắc lại đáp án chuẩn</b>: câu trả lời của AI có nêu đúng đáp án này. <b>— không nhắc đáp án</b>: bình thường nếu em chỉ hỏi về một bước.</td></tr>
+<tr><td><b>Lượt</b></td><td>Số lượt hỏi của em trong ngày (mặc định 20). Nhập số mới rồi bấm <b>Đặt</b> để nâng hoặc giảm; chỉ có hiệu lực trong hôm nay.</td></tr>
+</tbody></table></div>
+<h4>Cách kiểm tra một lượt hỏi đáp</h4>
+<ol class="buoc">
+<li>Đọc cột <b>AI trả lời</b> cạnh cột <b>Đáp án Python</b>: kết luận cuối của AI phải trùng đáp án Python.</li>
+<li>Soát các bước: số liệu AI dùng phải đúng số liệu của câu đó (ví dụ: 35 học sinh, 14 em không tham gia, nên n(A ∪ B) = 21) và cách làm phải trong chương trình đã học.</li>
+<li>Nếu AI giảng sai: nhắc em đối chiếu <b>lời giải chuẩn</b> (luôn hiện ngay cạnh câu trả lời của AI trên trang của em), và gửi <b>mã dạng</b> ở cột Câu cho quản trị (nganhangdetoanchv@gmail.com) để xem lại.</li>
+<li>Thấy một em hỏi nhiều lần về cùng một câu hoặc một dạng: bấm tên em để xem hết các lượt, biết em đang vướng ở đâu.</li>
+</ol>
+<div class="hop hop-tin"><span class="material-symbols-outlined">power</span><div>
+<p><b>Nút 🔌 Kiểm tra kết nối n8n</b>: gửi một phép thử sang AI, không tốn lượt hỏi của học sinh nào. Kết quả <b>✅ Hoạt động đúng</b> là gia sư AI đang chạy.</p>
+<p>Nếu báo một trong ba lỗi <b>❌ Không gọi được webhook</b>, <b>❌ n8n chưa nạp câu lệnh hệ thống</b>, <b>⚠️ Chưa bật AI</b> thì học sinh tạm thời chỉ xem được lời giải chuẩn; báo quản trị.</p>
+</div></div>
+<p class="text-sm text-muted">Trong nhật kí, công thức hiện ở dạng mã LaTeX (có dấu đô la bao quanh), đó là chữ AI gửi về, không phải lỗi.</p>
+</section>
+
+<section id="gv-gui-dang" class="mb-12" data-tim>
+<h3>3.5. Gửi dạng toán vào ngân hàng chung (mục Gửi dạng)</h3>
+<p>Thầy/cô có bài toán hay muốn đưa vào ngân hàng chung: nhờ <b>Gem Soạn dạng</b> (trợ lí Gemini do quản trị chia sẻ) viết thành hàm Python đúng chuẩn ngân hàng, rồi gửi lên web. Quản trị chạy thử, duyệt rồi mới đưa vào ngân hàng; sau đó câu được Python tự sinh với số liệu mới mỗi lần ra đề. Web không chạy code thầy/cô gửi và không tốn lượt AI nào của web.</p>
+<h4>Bước 1. Nhờ Gem viết code</h4>
+<ol class="buoc">
+<li>Mở <b>Gem Soạn dạng</b> bằng đường liên kết quản trị gửi (hoặc nút <b>Mở Gem Soạn dạng</b> ở trang Gửi dạng, nếu có). Cần đăng nhập tài khoản Google.</li>
+<li>Dán đề bài (gõ chữ hoặc ảnh chụp), ghi rõ lớp và bài nếu Gem hỏi. Mỗi lần một bài toán.</li>
+<li>Gem trả về hai phần: <b>PHIẾU GỬI DUYỆT</b> (tên hàm, đơn vị kiến thức, dạng mới hay biến thể, bối cảnh, có ngoài yêu cầu cần đạt không) và <b>code Python</b>. Thường có cả bản trắc nghiệm (MC) và trả lời ngắn (SA) của cùng dạng.</li>
+<li>Đọc phiếu: đơn vị kiến thức phải đúng bài, đúng mức độ. Thấy chưa đúng thì nói lại với Gem (ví dụ “bài này thuộc Bài 6, mức Hiểu”) để Gem sửa.</li>
+</ol>
+<h4>Bước 2. Gửi lên web</h4>
+<ol class="buoc">
+<li>Đăng nhập tài khoản giáo viên, bấm <b>Gửi dạng</b> trên thanh điều hướng.</li>
+<li>Chép phiếu vào ô 1, code vào ô 2 (bắt buộc), đề gốc vào ô 3 (không bắt buộc), rồi bấm <b>Gửi duyệt</b>.</li>
+<li>Gửi được: trang báo <b>✅ Đã gửi bài … Bài đang chờ duyệt</b>. Web chưa nhận: trang hiện <b>❌ Code chưa đúng chuẩn ngân hàng</b> kèm danh sách lỗi (ví dụ tên hàm sai chuẩn ID, thiếu socau, gọi hàm sai tham số). Thầy/cô <b>chép nguyên các dòng lỗi gửi lại Gem</b>, Gem sửa xong thì dán code mới và gửi lại; nội dung đã dán vẫn giữ nguyên trên trang.</li>
+</ol>
+<h4>Bước 3. Theo dõi kết quả</h4>
+<div class="bang"><table>
+<thead><tr><th>Trạng thái</th><th>Nghĩa là</th></tr></thead>
+<tbody>
+<tr><td><span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-sm font-semibold">Chờ duyệt</span></td><td>Quản trị chưa xem. Không cần gửi lại.</td></tr>
+<tr><td><span class="px-2 py-0.5 rounded-full bg-green-100 text-green-800 text-sm font-semibold">Đã duyệt</span></td><td>Bài đã vào ngân hàng chung. Lời nhắn thường ghi mã ID cuối cùng của câu.</td></tr>
+<tr><td><span class="px-2 py-0.5 rounded-full bg-red-100 text-red-800 text-sm font-semibold">Trả lại</span></td><td>Chưa dùng được. Đọc <b>lời nhắn của người duyệt</b>, đưa lời nhắn đó cho Gem sửa, rồi gửi bài mới.</td></tr>
+</tbody></table></div>
+<p>Bảng <b>Bài thầy/cô đã gửi</b> ở cuối trang Gửi dạng ghi lúc gửi, các hàm, trạng thái và lời nhắn của từng bài. Mỗi thầy/cô gửi tối đa 30 bài mỗi ngày.</p>
+</section>
+
+<section id="gv-chat" class="mb-14" data-tim>
+<h3>3.6. Chat AI</h3>
+<p>Giáo viên cũng có thể tạo đề, chat với AI (giống tính năng của học sinh, xem <a class="text-primary underline" href="#hoc-sinh">phần 4</a>).</p>
+<p>Để quay trở lại <b>Khu giáo viên</b>, bấm <b>Khu giáo viên</b> ở góc dưới bên trái.</p>
+<figure class="anh"><img src="/static/images/huong_dan/06_chat_ai_giao_vien.webp" alt="Trang Chat AI của giáo viên" loading="lazy" width="1400" height="829"/><figcaption>Trang Chat AI: nút Khu giáo viên ở góc dưới bên trái</figcaption></figure>
+</section>
+
+<!-- ============ 4. HOC SINH ============ -->
+<section id="hoc-sinh" class="mb-10" data-tim>
+<h2><span class="material-symbols-outlined text-primary">school</span>4. Dành cho học sinh</h2>
+<p>Học sinh làm mọi việc trong trang <b>Chat AI</b>: tạo đề, làm bài trên web, xem điểm và lời giải ngay, hỏi lại câu chưa hiểu, rồi luyện tiếp đề cùng cấu trúc.</p>
+<figure class="anh"><img src="/static/images/huong_dan/07_vong_hoc.webp" alt="Vòng học của học sinh: tạo đề, làm bài, nộp bài, xem lời giải" loading="lazy" width="1344" height="400"/><figcaption>Vòng học của học sinh: 4 bước, rồi quay lại với đề mới</figcaption></figure>
+</section>
+
+<section id="hs-tao-de" class="mb-12" data-tim>
+<h3>4.1. Tạo đề</h3>
+<ol class="buoc">
+<li>Bấm <b>📝 Tạo đề mới</b>, chọn <b>Lớp</b>, <b>Loại kiểm tra</b>, <b>Chương</b>; <b>Số câu</b> để trống là theo chuẩn.</li>
+<li>Hoặc gõ yêu cầu bình thường, ví dụ: <i>“Cho em đề 15 phút chương 2 lớp 10”</i>. AI hiểu yêu cầu và lấy đề từ ngân hàng, không tự nghĩ ra đề.</li>
+<li>Mức luyện tập do em tự chọn: <b>Đúng chương trình</b> / <b>Nâng cao thêm</b>.</li>
+<li>Muốn có bản tiếng Anh thì tích <b>Kèm bản tiếng Anh</b> trước khi tạo (hiện có Lớp 10, Chương 1–4).</li>
+<li>Đề tạo xong có nút <b>📄 Tải file</b> (PDF) và liên kết <b>Làm bài trực tiếp trên web</b>.</li>
+</ol>
+<figure class="anh"><img src="/static/images/huong_dan/08_tao_de_chat.webp" alt="Tạo đề trong trang Chat AI" loading="lazy" width="1400" height="827"/><figcaption>Tạo đề bằng biểu mẫu hoặc gõ yêu cầu</figcaption></figure>
+</section>
+
+<section id="hs-lam-bai" class="mb-12" data-tim>
+<h3>4.2. Làm bài và xem kết quả</h3>
+<ol class="buoc">
+<li>Bấm <b>Làm bài trực tiếp trên web</b>, làm các câu trắc nghiệm, Đúng/Sai, trả lời ngắn.</li>
+<li>Bấm <b>Nộp bài</b>: có điểm ngay, kèm đáp án và <b>lời giải chuẩn của thầy/cô</b> từng câu.</li>
+<li>Phần tự luận (nếu có) em làm ra giấy và nộp cho thầy/cô như bình thường.</li>
+<li>Nếu lớp đã nối Classroom, đề, bài giải và điểm tự đăng lên Google Classroom của em.</li>
+<li>Bài đang làm <b>tự lưu trong máy</b>; mất mạng lúc nộp thì có mạng lại sẽ tự nộp (xem <a class="text-primary underline" href="#app-mat-mang">mục 5.4</a>).</li>
+</ol>
+<figure class="anh"><img src="/static/images/huong_dan/09_ket_qua.webp" alt="Trang kết quả sau khi nộp bài" loading="lazy" width="1400" height="826"/><figcaption>Kết quả hiện ngay sau khi nộp bài</figcaption></figure>
+</section>
+
+<section id="hs-hoi-ai" class="mb-14" data-tim>
+<h3>4.3. Hỏi gia sư AI và luyện tiếp</h3>
+<ul>
+<li>Câu nào chưa hiểu, bấm <b>💬 Hỏi thầy/cô AI về câu này</b> và gõ câu hỏi. AI chỉ giảng lại theo đáp án và lời giải có sẵn; lời giải chuẩn luôn hiện ngay bên cạnh để em đối chiếu.</li>
+<li>Với các chương Lớp 10 đã học, mục <b>📚 Tài liệu lí thuyết thầy/cô đã dùng</b> chỉ đúng chỗ cần học lại.</li>
+<li>Mỗi em có 20 lượt hỏi mỗi ngày.</li>
+<li>Bấm <b>🔄 Làm đề khác cùng cấu trúc</b> để có đề mới cùng dạng, khác số liệu.</li>
+<li>Bấm <b>💬 Hỏi lại đề cũ</b> để mở lại đề đã làm; gõ <i>“cho tôi lời giải”</i> để nhận file lời giải của đề vừa tạo.</li>
+</ul>
+<div class="grid sm:grid-cols-2 gap-4">
+<figure class="anh !my-2"><img src="/static/images/huong_dan/10_hoi_gia_su.webp" alt="Hỏi gia sư AI về một câu" loading="lazy" width="1400" height="823"/><figcaption>Hỏi gia sư AI, lời giải chuẩn hiện bên cạnh</figcaption></figure>
+<figure class="anh !my-2"><img src="/static/images/huong_dan/11_lam_de_khac.webp" alt="Nút Làm đề khác cùng cấu trúc" loading="lazy" width="1400" height="826"/><figcaption>Làm đề khác cùng cấu trúc</figcaption></figure>
+</div>
+</section>
+
+<!-- ============ 5. CAI UNG DUNG ============ -->
+<section id="cai-ung-dung" class="mb-8" data-tim>
+<h2><span class="material-symbols-outlined text-primary">install_mobile</span>5. Cài ứng dụng trên điện thoại và máy tính</h2>
+<p>Ngân Hàng Đề AI cài được như một ứng dụng, <b>không cần vào CH Play hay App Store</b>. Sau khi cài, màn hình có biểu tượng <b>Đề AI</b>; bấm vào là mở toàn màn hình, vào thẳng trang Chat AI. Ứng dụng luôn là bản mới nhất của website, không phải cập nhật.</p>
+</section>
+<div class="grid md:grid-cols-3 gap-4 mb-10">
+<section id="app-android" class="bg-white border border-line rounded-xl p-4" data-tim>
+<h3 class="!mt-0 flex items-center gap-2"><span class="material-symbols-outlined text-green-600">android</span>5.1. Android (Chrome)</h3>
+<ol class="buoc">
+<li>Mở <b>Chrome</b>, vào <b>nganhangdechv.tech</b> và đăng nhập.</li>
+<li>Bấm dấu <b>⋮</b> ở góc trên bên phải → chọn <b>Cài đặt ứng dụng</b> (máy cũ ghi <b>Thêm vào màn hình chính</b>).</li>
+<li>Bấm <b>Cài đặt</b>. Biểu tượng <b>Đề AI</b> hiện trên màn hình chính.</li>
+</ol>
+</section>
+<section id="app-iphone" class="bg-white border border-line rounded-xl p-4" data-tim>
+<h3 class="!mt-0 flex items-center gap-2"><span class="material-symbols-outlined">phone_iphone</span>5.2. iPhone, iPad (Safari)</h3>
+<ol class="buoc">
+<li>Mở <b>Safari</b>, vào <b>nganhangdechv.tech</b>. Chrome trên iPhone không cài được.</li>
+<li>Bấm nút <b>Chia sẻ</b> (ô vuông có mũi tên lên, ở cạnh dưới màn hình).</li>
+<li>Kéo xuống, chọn <b>Thêm vào MH chính</b> → bấm <b>Thêm</b>.</li>
+</ol>
+</section>
+<section id="app-may-tinh" class="bg-white border border-line rounded-xl p-4" data-tim>
+<h3 class="!mt-0 flex items-center gap-2"><span class="material-symbols-outlined">computer</span>5.3. Máy tính</h3>
+<ol class="buoc">
+<li>Mở <b>nganhangdechv.tech</b> bằng Chrome hoặc Edge.</li>
+<li>Bấm biểu tượng <b>màn hình có mũi tên</b> ở cuối thanh địa chỉ → <b>Cài đặt</b>. Nếu không thấy: bấm <b>⋮</b> → <b>Truyền, lưu và chia sẻ</b> → <b>Cài đặt trang dưới dạng ứng dụng</b>.</li>
+<li>Ứng dụng mở thành cửa sổ riêng, có biểu tượng trên thanh tác vụ (Windows) hoặc Dock (Mac). Với Safari trên Mac: menu <b>Tệp</b> → <b>Thêm vào Dock</b>.</li>
+</ol>
+</section>
+</div>
+<section id="app-mat-mang" class="mb-14" data-tim>
+<h3>5.4. Khi mạng yếu hoặc mất mạng</h3>
+<ul>
+<li><b>Bài đang làm tự lưu trong máy</b> sau mỗi lần chọn hoặc gõ đáp án. Lỡ tải lại trang, tắt trình duyệt, mở lại vẫn còn bài, trang báo <b>💾 Đã khôi phục bài em đang làm dở</b>.</li>
+<li><b>Mất mạng lúc bấm Nộp bài</b>: bài được giữ lại, trang báo <b>📶 Mất mạng … có mạng lại sẽ tự nộp</b>. Em không cần làm lại, chỉ cần <b>không đóng trang</b>; có mạng là bài tự nộp và hiện điểm.</li>
+<li>Đề đã mở khi có mạng thì lúc mất mạng vẫn mở lại được. Trang khác hiện thông báo <b>Mất kết nối</b> kèm nút <b>Thử lại</b>.</li>
+<li>Vẫn cần mạng: lần đầu mở một đề, chấm điểm, chat, tạo đề, hỏi gia sư AI, tải file.</li>
+</ul>
+</section>
+
+<!-- ============ 6. HOI DAP ============ -->
+<section id="hoi-dap" class="mb-10">
+<h2><span class="material-symbols-outlined text-primary">help</span>6. Lưu ý và câu hỏi thường gặp</h2>
+<details class="hoi" data-tim><summary>Ra đề Lớp 12 báo thiếu câu</summary><div>Lớp 12 mới có 24/115 dạng. Bật <b>Chế độ nháp</b> để vẫn ra đề với dòng [THIẾU CÂU HỎI], hoặc giảm số câu ô đó.</div></details>
+<details class="hoi" data-tim><summary>Đề tiếng Anh có dòng [MISSING]</summary><div>Chương đó chưa có bản tiếng Anh (hiện có Lớp 10, Chương 1–4).</div></details>
+<details class="hoi" data-tim><summary>Trang đang ở English mà đề vẫn hiện tiếng Việt</summary><div>Đề đó không tích Kèm bản tiếng Anh khi tạo. Tạo đề mới có tích, hoặc bấm Làm đề khác và tích ô này.</div></details>
+<details class="hoi" data-tim><summary>Hết lượt hỏi gia sư AI</summary><div>Em vẫn xem được lời giải chuẩn; lượt được cấp lại ngày hôm sau.</div></details>
+<details class="hoi" data-tim><summary>AI từ chối trả lời</summary><div>Câu hỏi nằm ngoài câu đang xem. Hỏi đúng về câu đó hoặc bước giải trong câu đó.</div></details>
+<details class="hoi" data-tim><summary>Không tải được file đề cũ</summary><div>File được dọn sau 10 ngày (.tex sau 1 ngày). Tạo lại đề hoặc tải về máy ngay sau khi tạo.</div></details>
+<details class="hoi" data-tim><summary>Chọn nhầm vai trò Học sinh / Giáo viên</summary><div>Vai trò chọn một lần; báo giáo viên phụ trách để đổi lại.</div></details>
+<details class="hoi" data-tim><summary>Không thấy mục Cài đặt ứng dụng</summary><div>Tải lại trang 1–2 lần. iPhone phải dùng <b>Safari</b>. Mở link trong Zalo, Facebook, Messenger thì không cài được: mở bằng Chrome hoặc Safari.</div></details>
+<details class="hoi" data-tim><summary>Mất mạng khi đang làm bài</summary><div>Cứ làm tiếp và bấm <b>Nộp bài</b>: bài lưu trong máy, có mạng lại sẽ tự nộp. Không đóng trang cho đến khi hiện điểm.</div></details>
+<details class="hoi" data-tim><summary>Gửi dạng báo Code chưa đúng chuẩn ngân hàng</summary><div>Chép nguyên các dòng lỗi trên trang gửi lại <b>Gem Soạn dạng</b>, Gem sửa xong thì dán code mới và bấm lại <b>Gửi duyệt</b>.</div></details>
+<details class="hoi" data-tim><summary>Bài gửi bị Trả lại</summary><div>Đọc lời nhắn của người duyệt ở bảng cuối trang Gửi dạng, nhờ Gem sửa theo lời nhắn rồi gửi bài mới.</div></details>
+<p class="text-sm text-muted mt-4">Mục <b>Đánh giá học lực</b> và ra đề theo năng lực đang xây dựng, chưa dùng được.</p>
+</section>
+
+<div class="bg-primary text-white rounded-2xl p-6 flex flex-col sm:flex-row gap-4 sm:items-center justify-between">
+<div><p class="font-bold text-lg">Cần hỗ trợ thêm?</p><p class="opacity-90">Cô Mai Hà Lan · nganhangdetoanchv@gmail.com</p></div>
+<a href="mailto:nganhangdetoanchv@gmail.com" class="bg-white text-primary font-semibold px-5 py-2.5 rounded-lg text-center">Gửi email</a>
+</div>
+</main>
+</div>
+
+<footer class="bg-white border-t border-line mt-10">
+<div class="max-w-[1200px] mx-auto px-4 md:px-10 py-6 flex flex-col sm:flex-row justify-between gap-2 text-sm text-muted">
+<span>Ngân Hàng Đề AI · THPT Chuyên Hùng Vương Gia Lai</span>
+<span><a href="/" class="hover:text-primary">Trang chủ</a> · <a href="#" class="hover:text-primary">Lên đầu trang</a></span>
+</div>
+</footer>
+
+<!-- Nut len dau trang -->
+<button id="nut-len" type="button" aria-label="Lên đầu trang" class="hidden fixed bottom-5 right-5 z-40 w-11 h-11 rounded-full bg-primary text-white shadow-lg items-center justify-center"><span class="material-symbols-outlined">arrow_upward</span></button>
+
+<!-- Hop xem anh phong to -->
+<div id="hop-anh" class="hidden fixed inset-0 z-[100] bg-black/80 items-center justify-center p-4 cursor-zoom-out" role="dialog" aria-modal="true">
+<img id="hop-anh-img" alt="" class="max-w-full max-h-full rounded-lg shadow-2xl"/>
+</div>
+
+<script>
+(function () {
+  /* Muc luc tren dien thoai: chep tu muc luc chinh; bam mot muc thi gap lai */
+  var chinh = document.getElementById("muc-luc-chinh");
+  document.querySelectorAll("[data-muc-luc]").forEach(function (o) { o.innerHTML = chinh.innerHTML; });
+  document.querySelectorAll("#hop-muc-luc a").forEach(function (a) {
+    a.addEventListener("click", function () { document.getElementById("hop-muc-luc").open = false; });
+  });
+
+  /* To dam muc dang xem trong muc luc */
+  var lienKet = Array.prototype.slice.call(document.querySelectorAll(".muc-luc a"));
+  var phan = lienKet.map(function (a) { return document.querySelector(a.getAttribute("href")); }).filter(Boolean);
+  function toDam() {
+    var y = window.scrollY + 120, id = phan.length ? phan[0].id : "";
+    phan.forEach(function (s) { if (s.offsetTop <= y) id = s.id; });
+    lienKet.forEach(function (a) { a.classList.toggle("dang-xem", a.getAttribute("href") === "#" + id); });
+    document.getElementById("nut-len").style.display = window.scrollY > 600 ? "flex" : "none";
+  }
+  window.addEventListener("scroll", toDam, { passive: true });
+  toDam();
+  document.getElementById("nut-len").addEventListener("click", function () { window.scrollTo({ top: 0 }); });
+
+  /* Phong to anh */
+  var hop = document.getElementById("hop-anh"), hopImg = document.getElementById("hop-anh-img");
+  document.querySelectorAll("figure.anh img").forEach(function (img) {
+    img.addEventListener("click", function () { hopImg.src = img.src; hopImg.alt = img.alt; hop.classList.remove("hidden"); hop.classList.add("flex"); });
+  });
+  function dongAnh() { hop.classList.add("hidden"); hop.classList.remove("flex"); }
+  hop.addEventListener("click", dongAnh);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") dongAnh(); });
+
+  /* Tim kiem: khong phan biet dau, an cac phan khong khop, mo cau hoi khop */
+  var DAU = new RegExp("[" + String.fromCharCode(768) + "-" + String.fromCharCode(879) + "]", "g"), D_THUONG = new RegExp(String.fromCharCode(273), "g"), D_HOA = new RegExp(String.fromCharCode(272), "g");
+  function boDau(s) { return s.normalize("NFD").replace(DAU, "").replace(D_THUONG, "d").replace(D_HOA, "D").toLowerCase(); }
+  var khoi = Array.prototype.slice.call(document.querySelectorAll("[data-tim]"));
+  var o = document.getElementById("o-tim"), kq = document.getElementById("ket-qua-tim"), khongThay = document.getElementById("khong-thay");
+  o.addEventListener("input", function () {
+    var q = boDau(o.value.trim()), dem = 0;
+    khoi.forEach(function (k) {
+      var khop = !q || boDau(k.textContent).indexOf(q) >= 0;
+      k.classList.toggle("an-tim", !khop);
+      if (k.tagName === "DETAILS") k.open = !!q && khop;
+      if (khop) dem++;
+    });
+    document.getElementById("hoi-dap").classList.toggle("an-tim", !!q && !document.querySelector("#hoi-dap details:not(.an-tim)"));
+    kq.classList.toggle("hidden", !q);
+    kq.textContent = q ? dem + " " + kq.dataset.donVi : "";
+    khongThay.style.display = q && dem === 0 ? "flex" : "none";
+  });
+})();
+</script>
+</body>
+</html>

@@ -10783,3 +10783,13 @@ Cô Lan góp ý: câu "cho sin A = 24/25, góc A nhọn, hỏi dấu của sin A
 - Bộ kiểm MC/SA: C4 "chỉ MC" 4 -> 3 (`tests/id_mc_sa_ton_dong.json` làm mới). `docs/gem_soan_dang/danh_muc_ID_lop10.md` xuất lại.
 - Test: `tests/test_l10_c4_b9_bo_sung.py` (tính lại độc lập từ văn bản đề bằng `tests/_tinh_tex.py`); `tests/test_l10_c4_sa_bo_sung.py` đổi tên hàm `B10_TH052_SA_B_01`.
 - CHƯA làm: bản tiếng Anh các hàm mới (cô tự dịch: `python3 scripts/dich_ngan_hang.py dich data/python_bank/toan10/L10_C4.py` sau khi bổ sung `data/i18n/bank/en_L10_C4.json`; còn 168 đoạn) - đến lúc đó `tests/test_ngan_hang_anh.py` [L10_C4] báo lệch. Tự luận Bài 9.
+
+## 2026-11-22 - Trang Hướng dẫn sử dụng trên web (`/huong-dan`)
+- Cô Lan: "kiểm tra hướng dẫn sử dụng ... rồi đẩy lên web ngân hàng đề, để ở tab hướng dẫn sử dụng, làm như các web trên mạng". Nguồn: `Hướng dẫn sử dụng Ngân Hàng Đề AI-1.docx` (bản mới hơn bản không số: thêm khuyến nghị tạo đề Lớp 10 / KT thường xuyên Chương 1-3 / Giữa kỳ 1, mục 3.6 quay về Khu giáo viên, ảnh mới).
+- Trang mới `app/templates/huong_dan.html`, route `GET /huong-dan` trong `app/routers/home.py`: CÔNG KHAI (không cần đăng nhập). Kiểu trang tài liệu: mục lục dính bên trái (tô đậm mục đang xem; điện thoại là hộp gập), ô tìm kiếm không phân biệt dấu, thẻ lối tắt (học sinh / giáo viên / cài ứng dụng / hỏi đáp), các bước đánh số, hộp lưu ý, bảng, ảnh bấm để phóng to, hỏi đáp dạng gập mở, nút lên đầu trang. Nút Việt/Anh đặt dưới thanh đầu trang (`data-chv-lang="duoi"`).
+- Tab/lối vào: trang chủ (tab "Hướng dẫn" từ màn hình xl, nút "Hướng dẫn sử dụng" cạnh "Giới thiệu chi tiết", liên kết chân trang), khu giáo viên (`_base_gv.html`, mở thẳng phần giáo viên), thanh bên trang Chat (mọi tài khoản).
+- KHÔNG ghi mã mời giáo viên trên trang (docx có ghi) - chỉ ghi "xin mã qua email". Ảnh 05 (Gia sư AI) đã làm mờ tên học sinh thật.
+- Ảnh: 11 ảnh + mã QR từ docx, nén WebP rộng tối đa 1400 px (~580 KB tổng, docx gốc 4,4 MB) ở `app/static/images/huong_dan/`, bản sao ở `docs/hinh_huong_dan/`.
+- Song ngữ: 337 đoạn mới dịch vào `data/i18n/en_ui.json`. Mỗi đoạn chữ Việt trong template nằm trên một dòng, không dùng dấu nháy thẳng (bộ dịch cắt đoạn ở đó). `tests/test_i18n.py` qua.
+- Ghi chú bộ trích chuỗi: `scripts/i18n_trich_chuoi.py` bỏ qua cả thanh menu `_base_gv.html` (chú thích Jinja dòng 1 chứa "/gv/*" bị regex "/* ... */" nuốt) - chữ mới ở menu khu giáo viên phải tự thêm vào `en_ui.json` (đã thêm "Hướng dẫn").
+- `docs/30_HUONG_DAN_SU_DUNG.md` viết lại theo docx-1 (đủ mục 3.5 Gửi dạng, 3.6 Chat AI, 5 Cài ứng dụng), ảnh đổi tên theo bản web.

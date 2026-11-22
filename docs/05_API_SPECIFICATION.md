@@ -624,3 +624,10 @@ Làm vậy để giao diện in thẳng câu đó vào khung hội thoại thay 
 và để học sinh hết lượt **vẫn còn lời giải của cô mà đọc**.
 
 Chỉ có **401** là mã lỗi thật: chưa đăng nhập.
+
+
+===============================================================================
+
+# Cập nhật 2026-11-22 — Trang Hướng dẫn sử dụng
+
+GET /huong-dan   — trang hướng dẫn sử dụng, CÔNG KHAI (không cần đăng nhập); đã đăng nhập thì nút góc phải là "Vào Chat"
