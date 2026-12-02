@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "mo_ta": "Bảng mã lỗi theo ĐƠN VỊ KIẾN THỨC (docs/31). Mã đầy đủ = <mã năng lực CÓ mức>.<NN>, vd L10_C4_B7_TH037.01. NN đếm riêng từng đơn vị (01,02,...); 00 = sai chưa xác định; 99 = bỏ trống. CLAUDE THEM 02/12/2026 - cô Lan duyệt lại nội dung từng mã.",
+    "mo_ta": "Bảng mã lỗi theo ĐƠN VỊ KIẾN THỨC (docs/31). Mã đầy đủ = <mã năng lực CÓ mức>.<NN>, vd L10_C4_B7_TH037.01. NN đếm riêng từng đơn vị (01,02,...); 00 = sai chưa xác định; 99 = bỏ trống. CLAUDE THEM 02/12/2026 - cô Lan duyệt lại nội dung từng mã. 98 = đọc đề chưa kĩ (mã chung, dùng cho mọi đơn vị).",
     "loai": {
       "KN": "khái niệm",
       "CT": "công thức",
@@ -12,7 +12,16 @@
     },
     "ma_chung": {
       "00": "Sai, chưa xác định nguyên nhân",
-      "99": "Bỏ trống, không làm"
+      "99": "Bỏ trống, không làm",
+      "98": {
+        "ten": "Đọc đề chưa kĩ (nhầm yêu cầu của đề)",
+        "mo_ta": "Học sinh chọn một khẳng định ĐÚNG khi đề hỏi khẳng định SAI (hoặc không đúng). Lỗi đọc yêu cầu, không gắn với một đơn vị kiến thức cụ thể.",
+        "vi_du_sai": "Đề hỏi 'khẳng định nào SAI' nhưng chọn khẳng định đúng.",
+        "nang_luc": "Giao tiếp toán học - đọc hiểu thông tin toán học trong văn bản viết (Chương trình môn Toán 2018, cấp THPT)",
+        "pham_chat": "Trách nhiệm",
+        "cach_sua": "Gạch chân từ khoá của yêu cầu (đúng / sai / không / khác vectơ đã cho) trước khi chọn đáp án; đọc lại yêu cầu sau khi chọn.",
+        "ghi_chu": "Không tính là hổng kiến thức của đơn vị; chỉ gán khi chắc chắn (chọn khẳng định đúng trong câu hỏi 'sai')."
+      }
     }
   },
   "L10_C4_B7_037": {
@@ -88,6 +97,896 @@
         ],
         "ngoai_yccd": true,
         "ten_cu": "LAY_CANH_LAM_DAP_SO"
+      }
+    }
+  },
+  "L10_C4_B7_038": {
+    "trang_thai": "da_ma_hoa",
+    "ten_don_vi": "Đơn vị 038 (Bài 7, Chương 4 lớp 10) - hai vectơ bằng nhau, vectơ-không",
+    "ma_nang_luc": [
+      "L10_C4_B7_NB038"
+    ],
+    "ma": {
+      "01": {
+        "loai": "KN",
+        "ten": "Coi hai vectơ cùng độ dài nhưng ngược hướng là bằng nhau",
+        "mo_ta": "Chọn đẳng thức giữa hai vectơ cùng độ dài, ngược hướng (hoặc AB = BA).",
+        "vi_du_sai": "Hình chữ nhật ABCD: vectơ AB = vectơ CD.",
+        "nguyen_nhan": "Chưa gắn 'bằng nhau' với điều kiện cùng hướng; nhầm vectơ bằng nhau với vectơ đối nhau.",
+        "cach_sua": "Nhắc: hai vectơ bằng nhau khi cùng hướng và cùng độ dài. Đặt hai mũi tên cạnh nhau, kiểm hướng trước rồi mới so độ dài.",
+        "bai_bo_tro": [
+          "L10_C4_B7_NB038_MC_A",
+          "L10_C4_B7_NB038_SA_A",
+          "L10_C4_B7_NB038_MC_C"
+        ],
+        "ngoai_yccd": false
+      },
+      "02": {
+        "loai": "KN",
+        "ten": "Chỉ so độ dài: cùng độ dài nhưng không cùng phương mà coi là bằng nhau",
+        "mo_ta": "Chọn đẳng thức giữa hai vectơ có độ dài bằng nhau nhưng không cùng phương (hoặc cho rằng AB = CD khi AB = CD).",
+        "vi_du_sai": "Hình vuông ABCD: vectơ AB = vectơ BC vì AB = BC.",
+        "nguyen_nhan": "Đồng nhất độ dài đoạn thẳng với vectơ.",
+        "cach_sua": "Hai vectơ bằng nhau phải cùng phương, cùng hướng, cùng độ dài. Kiểm hai vectơ có song song không trước.",
+        "bai_bo_tro": [
+          "L10_C4_B7_NB038_MC_A",
+          "L10_C4_B7_NB038_SA_A",
+          "L10_C4_B7_NB038_MC_C"
+        ],
+        "ngoai_yccd": false
+      },
+      "03": {
+        "loai": "KN",
+        "ten": "Chỉ xét hướng: cùng hướng nhưng khác độ dài mà coi là bằng nhau",
+        "mo_ta": "Chọn đẳng thức giữa hai vectơ cùng hướng (cùng phương) nhưng độ dài khác nhau.",
+        "vi_du_sai": "M là trung điểm AB: vectơ AM = vectơ AB.",
+        "nguyen_nhan": "Bỏ qua điều kiện cùng độ dài.",
+        "cach_sua": "Nhắc: cùng hướng chưa đủ, còn phải cùng độ dài. So hai đoạn trên hình (một nửa, gấp đôi).",
+        "bai_bo_tro": [
+          "L10_C4_B7_NB038_MC_A",
+          "L10_C4_B7_NB038_SA_A",
+          "L10_C4_B7_NB038_MC_C"
+        ],
+        "ngoai_yccd": false
+      },
+      "04": {
+        "loai": "KN",
+        "ten": "Sai tính chất của vectơ-không",
+        "mo_ta": "Chọn khẳng định sai về vectơ-không (độ dài khác 0, không cùng phương với vectơ nào).",
+        "vi_du_sai": "Độ dài của vectơ-không bằng 1.",
+        "nguyen_nhan": "Chưa nắm định nghĩa và quy ước về vectơ-không trong SGK.",
+        "cach_sua": "Vectơ-không có điểm đầu trùng điểm cuối, độ dài bằng 0, cùng phương và cùng hướng với mọi vectơ; mọi vectơ-không bằng nhau.",
+        "bai_bo_tro": [
+          "L10_C4_B7_NB038_MC_C"
+        ],
+        "ngoai_yccd": false
+      },
+      "05": {
+        "loai": "TT",
+        "ten": "Đếm vectơ bằng vectơ cho trước nhưng lại đếm theo quan hệ khác",
+        "mo_ta": "Đáp số bằng số vectơ cùng phương, cùng hướng hoặc ngược hướng với vectơ đã cho, không phải số vectơ bằng nó.",
+        "vi_du_sai": "Đề hỏi số vectơ bằng AB nhưng đếm cả các vectơ cùng phương với AB.",
+        "nguyen_nhan": "Không phân biệt 'bằng', 'cùng hướng', 'cùng phương' khi đếm.",
+        "cach_sua": "Lập bảng ba cột: cùng phương, cùng hướng, bằng nhau; chỉ giữ vectơ thoả cả hướng và độ dài.",
+        "bai_bo_tro": [
+          "L10_C4_B7_NB038_MC_B",
+          "L10_C4_B7_NB038_SA_B"
+        ],
+        "ngoai_yccd": false
+      },
+      "06": {
+        "loai": "TT",
+        "ten": "Đếm cả chính vectơ đã cho",
+        "mo_ta": "Đáp số lớn hơn đáp án đúng 1 vì tính cả vectơ đã cho (đề nói 'khác vectơ đã cho').",
+        "vi_du_sai": "Có 2 vectơ khác AB bằng AB nhưng chọn 3.",
+        "nguyen_nhan": "Đọc lướt điều kiện 'khác vectơ đã cho'.",
+        "cach_sua": "Gạch chân 'khác vectơ đã cho' trong đề; liệt kê các vectơ rồi loại vectơ đã cho trước khi đếm.",
+        "bai_bo_tro": [
+          "L10_C4_B7_NB038_MC_B",
+          "L10_C4_B7_NB038_SA_B"
+        ],
+        "ngoai_yccd": false
+      },
+      "07": {
+        "loai": "DC",
+        "ten": "Nhầm phạm vi khi đếm vectơ-không",
+        "mo_ta": "Quên hoặc thêm vectơ-không khi đếm vectơ có điểm đầu, điểm cuối là các điểm cho trước.",
+        "vi_du_sai": "Đề hỏi tổng số vectơ kể cả vectơ-không của 5 điểm: chọn 20 thay vì 25.",
+        "nguyen_nhan": "Không xác định rõ đề đếm vectơ-không hay mọi vectơ.",
+        "cach_sua": "Mỗi điểm cho đúng một vectơ-không; mọi vectơ có điểm đầu, điểm cuối thuộc n điểm là n x n (kể cả vectơ-không).",
+        "bai_bo_tro": [
+          "L10_C4_B7_NB038_MC_E",
+          "L10_C4_B7_NB038_SA_E"
+        ],
+        "ngoai_yccd": false
+      },
+      "08": {
+        "loai": "TD",
+        "ten": "Đếm không phân biệt hướng",
+        "mo_ta": "Coi vectơ AB và BA là một, đáp số n(n-1)/2 thay vì n(n-1) hoặc n².",
+        "vi_du_sai": "Có 4 điểm: chọn 6 thay vì 12 vectơ khác vectơ-không.",
+        "nguyen_nhan": "Nhầm đếm vectơ với đếm đoạn thẳng.",
+        "cach_sua": "Vectơ có hướng nên AB và BA là hai vectơ khác nhau: chọn điểm đầu trước, rồi điểm cuối.",
+        "bai_bo_tro": [
+          "L10_C4_B7_NB038_MC_E",
+          "L10_C4_B7_NB038_SA_E"
+        ],
+        "ngoai_yccd": false
+      },
+      "09": {
+        "loai": "TT",
+        "ten": "Suy luận sai về hình/điểm từ đẳng thức vectơ bằng nhau",
+        "mo_ta": "Từ AB = CD kết luận ABCD là hình bình hành (sai thứ tự đỉnh), nhầm với trung điểm, hoặc cho rằng AB = AC thì B khác C.",
+        "vi_du_sai": "AB = DC nhưng chọn 'ABDC là hình bình hành' sai thứ tự, hoặc 'D là trung điểm của AC'.",
+        "nguyen_nhan": "Chưa nắm: AB = DC thì ABCD (đi theo thứ tự A, B, C, D) là hình bình hành.",
+        "cach_sua": "Vẽ hình, đọc đẳng thức theo thứ tự đỉnh: AB = DC nghĩa là AB // DC, AB = DC và cùng hướng nên ABCD là hình bình hành.",
+        "bai_bo_tro": [
+          "L10_C4_B7_NB038_MC_D",
+          "L10_C4_B7_NB038_MC_C"
+        ],
+        "ngoai_yccd": false
+      },
+      "10": {
+        "loai": "KN",
+        "ten": "Gán tính chất hình đặc biệt cho hình bình hành",
+        "mo_ta": "Từ hai vectơ bằng nhau kết luận hai đường chéo bằng nhau, bốn cạnh bằng nhau hoặc có góc vuông.",
+        "vi_du_sai": "ABCD có AB = DC: kết luận AC = BD.",
+        "nguyen_nhan": "Nhầm hình bình hành với hình chữ nhật, hình thoi.",
+        "cach_sua": "Hình bình hành chỉ có cạnh đối song song, bằng nhau; hai đường chéo bằng nhau mới là hình chữ nhật.",
+        "bai_bo_tro": [
+          "L10_C4_B7_NB038_MC_F",
+          "L10_C4_B7_NB038_SA_F"
+        ],
+        "ngoai_yccd": false
+      },
+      "11": {
+        "loai": "DK",
+        "ten": "Bỏ sót điều kiện bổ sung của hình đặc biệt",
+        "mo_ta": "Đề cho thêm điều kiện (hai cạnh kề bằng nhau, hai đường chéo bằng nhau) nhưng vẫn kết luận 'hình bình hành'.",
+        "vi_du_sai": "ABCD có AB = DC và AC = BD: chọn 'hình bình hành' thay vì 'hình chữ nhật'.",
+        "nguyen_nhan": "Dừng ở kết luận đầu tiên, không dùng hết dữ kiện.",
+        "cach_sua": "Mỗi dữ kiện thêm dẫn tới một hình đặc biệt: cạnh kề bằng nhau là thoi, đường chéo bằng nhau là chữ nhật, cả hai là vuông.",
+        "bai_bo_tro": [
+          "L10_C4_B7_NB038_MC_F"
+        ],
+        "ngoai_yccd": false
+      }
+    }
+  },
+  "L10_C4_B7_039": {
+    "trang_thai": "da_ma_hoa",
+    "ten_don_vi": "Đơn vị 039 (Bài 7, Chương 4 lớp 10) - biểu diễn đại lượng thực tiễn bằng vectơ",
+    "ma_nang_luc": [
+      "L10_C4_B7_TH039",
+      "L10_C4_B7_VD039"
+    ],
+    "ma": {
+      "01": {
+        "loai": "KN",
+        "ten": "Coi đại lượng vô hướng là đại lượng vectơ",
+        "mo_ta": "Chọn nhiệt độ, khối lượng, thời gian hoặc diện tích khi đề hỏi đại lượng vectơ.",
+        "vi_du_sai": "Chọn 'Khối lượng của một bao gạo' là đại lượng vectơ.",
+        "nguyen_nhan": "Chưa phân biệt đại lượng cần hướng với đại lượng chỉ cần số đo.",
+        "cach_sua": "Hỏi: muốn mô tả đầy đủ có cần nói rõ hướng không? Vận tốc, lực, độ dịch chuyển cần hướng; nhiệt độ, khối lượng, thời gian, diện tích thì không.",
+        "bai_bo_tro": [
+          "L10_C4_B7_TH039_MC_A"
+        ],
+        "ngoai_yccd": false
+      },
+      "02": {
+        "loai": "KN",
+        "ten": "Nhầm chiều (xuôi/ngược dòng, đông/tây, cùng/ngược hướng)",
+        "mo_ta": "Chọn cặp vectơ/khẳng định sai chiều: ngược hướng nhưng cho là cùng hướng, hoặc ngược lại.",
+        "vi_du_sai": "Thuyền đi ngược dòng nhưng cho vận tốc của nó cùng hướng với vận tốc dòng nước.",
+        "nguyen_nhan": "Đọc chiều mũi tên hoặc bối cảnh (xuôi, ngược) không chính xác.",
+        "cach_sua": "Xác định chiều mỗi vectơ bằng điểm đầu và mũi tên; đối chiếu với hướng la bàn hoặc chiều dòng chảy trước khi so sánh.",
+        "bai_bo_tro": [
+          "L10_C4_B7_TH039_MC_B",
+          "L10_C4_B7_TH039_MC_C",
+          "L10_C4_B7_TH039_MC_D",
+          "L10_C4_B7_TH039_SA_B"
+        ],
+        "ngoai_yccd": false
+      },
+      "03": {
+        "loai": "KN",
+        "ten": "Chỉ xét độ lớn, bỏ qua hướng",
+        "mo_ta": "Cho hai vectơ cùng độ lớn nhưng ngược hướng là bằng nhau.",
+        "vi_du_sai": "Thuyền A xuôi dòng, thuyền B ngược dòng, cùng 15 km/h: cho rằng hai vận tốc bằng nhau.",
+        "nguyen_nhan": "Đồng nhất vectơ với số đo độ lớn.",
+        "cach_sua": "Hai vectơ bằng nhau cần cả cùng hướng và cùng độ lớn; ngược hướng thì là hai vectơ đối nhau.",
+        "bai_bo_tro": [
+          "L10_C4_B7_TH039_MC_B",
+          "L10_C4_B7_TH039_MC_D",
+          "L10_C4_B7_TH039_SA_B"
+        ],
+        "ngoai_yccd": false
+      },
+      "04": {
+        "loai": "KN",
+        "ten": "Chỉ xét hướng, bỏ qua độ lớn",
+        "mo_ta": "Cho hai vectơ cùng hướng nhưng khác độ lớn là bằng nhau.",
+        "vi_du_sai": "Hai xe cùng chạy về phía bắc với 60 km/h và 80 km/h: cho rằng hai vận tốc bằng nhau.",
+        "nguyen_nhan": "Chưa chú ý điều kiện cùng độ dài trong định nghĩa vectơ bằng nhau.",
+        "cach_sua": "Cùng hướng chỉ đủ để nói hai vectơ cùng hướng; muốn bằng nhau phải kiểm thêm độ dài (số ô trên lưới, số km/h).",
+        "bai_bo_tro": [
+          "L10_C4_B7_TH039_MC_B",
+          "L10_C4_B7_TH039_MC_D",
+          "L10_C4_B7_TH039_SA_B"
+        ],
+        "ngoai_yccd": false
+      },
+      "05": {
+        "loai": "KN",
+        "ten": "Nhầm phương của hai vectơ",
+        "mo_ta": "Coi hai vectơ cùng nằm trên một đường thẳng là không cùng phương, hoặc chọn vectơ vuông góc.",
+        "vi_du_sai": "Hai xe chạy trên cùng một đường thẳng: chọn 'hai vận tốc không cùng phương'.",
+        "nguyen_nhan": "Chưa gắn 'cùng phương' với 'cùng giá hoặc song song'.",
+        "cach_sua": "Cùng phương nghĩa là giá của hai vectơ trùng hoặc song song; đi cùng một đường thẳng (kể cả ngược chiều) thì cùng phương.",
+        "bai_bo_tro": [
+          "L10_C4_B7_TH039_MC_B",
+          "L10_C4_B7_TH039_MC_C",
+          "L10_C4_B7_TH039_MC_D"
+        ],
+        "ngoai_yccd": false
+      },
+      "06": {
+        "loai": "DC",
+        "ten": "Đọc sai độ dài vectơ trên lưới",
+        "mo_ta": "Đọc lệch số ô vuông, chọn vectơ đúng hướng nhưng sai độ lớn.",
+        "vi_du_sai": "Mũi tên dài 3 ô, mỗi ô ứng 10 km/h: chọn mũi tên dài 4 ô.",
+        "nguyen_nhan": "Đếm ô không cẩn thận hoặc dùng sai điểm đầu - điểm cuối.",
+        "cach_sua": "Đếm số ô từ điểm đầu đến mũi tên, đối chiếu với tỉ lệ ghi trong đề.",
+        "bai_bo_tro": [
+          "L10_C4_B7_TH039_MC_C",
+          "L10_C4_B7_TH039_SA_C"
+        ],
+        "ngoai_yccd": false
+      },
+      "07": {
+        "loai": "DC",
+        "ten": "Quên nhân tỉ lệ của ô vuông",
+        "mo_ta": "Đáp số bằng số ô (k) thay vì k nhân 10 km/h.",
+        "vi_du_sai": "Mũi tên dài 3 ô, mỗi ô 10 km/h: trả lời 3 km/h.",
+        "nguyen_nhan": "Không dùng thông tin tỉ lệ trong đề.",
+        "cach_sua": "Tốc độ = số ô x tỉ lệ một ô (10 km/h).",
+        "bai_bo_tro": [
+          "L10_C4_B7_TH039_SA_C"
+        ],
+        "ngoai_yccd": false
+      },
+      "08": {
+        "loai": "TD",
+        "ten": "Quên căn 2 khi vectơ nằm trên đường chéo ô",
+        "mo_ta": "Với hướng đông bắc, tây nam, ... chọn 10k thay vì 10k căn 2 (làm tròn).",
+        "vi_du_sai": "Vectơ chéo 2 ô: trả lời 20 thay vì 28.",
+        "nguyen_nhan": "Coi đường chéo ô vuông bằng cạnh ô.",
+        "cach_sua": "Đường chéo hình vuông cạnh k ô dài k căn 2 ô (Pythagore), rồi nhân tỉ lệ.",
+        "bai_bo_tro": [
+          "L10_C4_B7_TH039_SA_C"
+        ],
+        "ngoai_yccd": false
+      },
+      "09": {
+        "loai": "DC",
+        "ten": "Không đổi hướng khi hỏi vị trí A so với B",
+        "mo_ta": "Giữ nguyên hướng của vectơ AB khi cần hướng của vectơ BA.",
+        "vi_du_sai": "Từ A đi theo hướng N20°E đến B, hỏi A ở hướng nào so với B: trả lời N20°E.",
+        "nguyen_nhan": "Quên vectơ BA ngược hướng với AB.",
+        "cach_sua": "Đổi N thành S và E thành W, giữ nguyên góc: hướng của BA là S20°W.",
+        "bai_bo_tro": [
+          "L10_C4_B7_VD039_MC_A"
+        ],
+        "ngoai_yccd": true
+      },
+      "10": {
+        "loai": "DC",
+        "ten": "Đổi hướng chưa đủ (đổi một chữ cái)",
+        "mo_ta": "Chỉ đổi N thành S mà không đổi E thành W (hoặc ngược lại).",
+        "vi_du_sai": "Hướng của AB là N20°E, trả lời hướng của BA là S20°E.",
+        "nguyen_nhan": "Nhớ nửa quy tắc đổi hướng.",
+        "cach_sua": "Vectơ ngược hướng thì cả hai chữ cái đều đổi: N-S và E-W.",
+        "bai_bo_tro": [
+          "L10_C4_B7_VD039_MC_A"
+        ],
+        "ngoai_yccd": true
+      },
+      "11": {
+        "loai": "TD",
+        "ten": "Nhầm góc với góc phụ",
+        "mo_ta": "Lấy 90° trừ góc đã cho làm góc của hướng.",
+        "vi_du_sai": "Góc 20° nhưng viết 70°.",
+        "nguyen_nhan": "Nhầm góc đo từ phương bắc-nam với góc đo từ phương đông-tây.",
+        "cach_sua": "Theo cách ghi N alpha E: alpha là góc đo từ hướng bắc về phía đông; giữ nguyên alpha khi đổi chiều.",
+        "bai_bo_tro": [
+          "L10_C4_B7_VD039_MC_A"
+        ],
+        "ngoai_yccd": true
+      },
+      "12": {
+        "loai": "CT",
+        "ten": "Sai công thức quãng đường s = v.t",
+        "mo_ta": "Lấy vận tốc làm quãng đường, hoặc v + t, hoặc gấp đôi, một nửa.",
+        "vi_du_sai": "v = 20 km/h, t = 2 giờ: trả lời 20 km.",
+        "nguyen_nhan": "Chưa gắn độ dài vectơ độ dời với quãng đường vật đi được.",
+        "cach_sua": "Vật chuyển động đều: độ dài vectơ độ dời = v.t (đổi thời gian ra giờ nếu đề cho phút).",
+        "bai_bo_tro": [
+          "L10_C4_B7_VD039_MC_A",
+          "L10_C4_B7_VD039_SA_A"
+        ],
+        "ngoai_yccd": true
+      },
+      "13": {
+        "loai": "CT",
+        "ten": "Đảo ngược tỉ số trọng lượng riêng",
+        "mo_ta": "Chọn F/P thay vì P/F (hoặc ngược lại so với đề hỏi).",
+        "vi_du_sai": "P dài 3 ô, F dài 2 ô: trả lời d_A : d_l = 2/3.",
+        "nguyen_nhan": "Nhầm tử và mẫu khi lập tỉ số các độ lớn lực.",
+        "cach_sua": "Vật chìm hoàn toàn: |F| = d_l.V, |P| = d_A.V nên d_A : d_l = |P| : |F|; đọc đúng thứ tự tử, mẫu trong đề.",
+        "bai_bo_tro": [
+          "L10_C4_B7_VD039_MC_B",
+          "L10_C4_B7_VD039_SA_B"
+        ],
+        "ngoai_yccd": true
+      },
+      "14": {
+        "loai": "CT",
+        "ten": "Lập tỉ số bằng tổng hoặc hiệu độ dài",
+        "mo_ta": "Chọn (P+F)/F, |P-F|/F hoặc P/(P+F) thay cho P/F.",
+        "vi_du_sai": "P = 3 ô, F = 2 ô: trả lời 5/2.",
+        "nguyen_nhan": "Không nhận ra tỉ số của hai độ lớn là phép chia, không phải cộng trừ.",
+        "cach_sua": "Tỉ số hai độ lớn là thương của hai số đo (số ô).",
+        "bai_bo_tro": [
+          "L10_C4_B7_VD039_MC_B",
+          "L10_C4_B7_VD039_SA_B"
+        ],
+        "ngoai_yccd": true
+      },
+      "15": {
+        "loai": "KN",
+        "ten": "Nhầm quan hệ lực đẩy - trọng lực với trạng thái của vật",
+        "mo_ta": "Chọn hình sai quan hệ độ dài của F và P so với tình huống chìm, lơ lửng, nổi.",
+        "vi_du_sai": "Vật nổi lên nhưng chọn hình có P dài hơn F.",
+        "nguyen_nhan": "Chưa gắn chuyển động của vật với hợp lực.",
+        "cach_sua": "Chìm: P > F; lơ lửng: P = F; nổi lên: F > P.",
+        "bai_bo_tro": [
+          "L10_C4_B7_VD039_MC_B"
+        ],
+        "ngoai_yccd": true
+      },
+      "16": {
+        "loai": "KN",
+        "ten": "Vẽ lực đẩy Archimedes xiên",
+        "mo_ta": "Chọn hình có vectơ lực đẩy không thẳng đứng hoặc không ngược hướng trọng lực.",
+        "vi_du_sai": "Chọn hình có F nghiêng 60° so với phương thẳng đứng.",
+        "nguyen_nhan": "Chưa biết lực đẩy Archimedes hướng thẳng đứng lên trên.",
+        "cach_sua": "Lực đẩy thẳng đứng hướng lên, trọng lực thẳng đứng hướng xuống: hai vectơ ngược hướng, cùng giá.",
+        "bai_bo_tro": [
+          "L10_C4_B7_VD039_MC_B"
+        ],
+        "ngoai_yccd": true
+      }
+    }
+  },
+  "L10_C4_B8_040": {
+    "trang_thai": "da_ma_hoa",
+    "ten_don_vi": "Đơn vị 040 (Bài 8, Chương 4 lớp 10) - tổng của hai vectơ",
+    "ma_nang_luc": [
+      "L10_C4_B8_NB040",
+      "L10_C4_B8_TH040",
+      "L10_C4_B8_VD040"
+    ],
+    "ma": {
+      "01": {
+        "loai": "TT",
+        "ten": "Cộng hai vectơ không nối tiếp theo quy tắc ba điểm",
+        "mo_ta": "Dùng hai vectơ chung điểm đầu hoặc chung điểm cuối rồi cộng như quy tắc ba điểm.",
+        "vi_du_sai": "XY + XZ = YZ hoặc XY + ZY = XZ.",
+        "nguyen_nhan": "Chưa nắm: điểm cuối của vectơ thứ nhất phải trùng điểm đầu của vectơ thứ hai.",
+        "cach_sua": "Viết XY + YZ = XZ: điểm giữa Y xuất hiện hai lần, vectơ kết quả đi từ điểm đầu X đến điểm cuối Z.",
+        "bai_bo_tro": [
+          "L10_C4_B8_TH040_MC_A",
+          "L10_C4_B8_TH040_SA_A",
+          "L10_C4_B8_NB040_MC_B"
+        ],
+        "ngoai_yccd": false
+      },
+      "02": {
+        "loai": "TT",
+        "ten": "Kết quả của tổng bị đảo chiều",
+        "mo_ta": "Chọn vectơ đối của kết quả đúng.",
+        "vi_du_sai": "XY + YZ = ZX (đúng là XZ); AB + AD = CA (đúng là AC).",
+        "nguyen_nhan": "Nhầm thứ tự điểm đầu, điểm cuối của vectơ kết quả.",
+        "cach_sua": "Kết quả luôn bắt đầu từ điểm đầu của vectơ thứ nhất, kết thúc ở điểm cuối của vectơ thứ hai (quy tắc ba điểm).",
+        "bai_bo_tro": [
+          "L10_C4_B8_TH040_MC_A",
+          "L10_C4_B8_TH040_MC_B",
+          "L10_C4_B8_NB040_MC_A"
+        ],
+        "ngoai_yccd": false
+      },
+      "03": {
+        "loai": "CT",
+        "ten": "Quy tắc hình bình hành: lấy đường chéo kia",
+        "mo_ta": "Chọn vectơ đường chéo không xuất phát từ đỉnh chung của hai vectơ cạnh.",
+        "vi_du_sai": "ABCD là hình bình hành, AB + AD = BD (đúng là AC).",
+        "nguyen_nhan": "Nhầm hai đường chéo của hình bình hành.",
+        "cach_sua": "Tổng hai vectơ cạnh cùng xuất phát từ đỉnh A là đường chéo cũng xuất phát từ A.",
+        "bai_bo_tro": [
+          "L10_C4_B8_TH040_MC_B",
+          "L10_C4_B8_TH040_SA_B"
+        ],
+        "ngoai_yccd": false
+      },
+      "04": {
+        "loai": "CT",
+        "ten": "Quy tắc hình bình hành: lấy một vectơ cạnh làm kết quả",
+        "mo_ta": "Chọn một trong hai vectơ cạnh (hoặc vectơ cạnh khác) thay cho đường chéo.",
+        "vi_du_sai": "AB + AD = AB.",
+        "nguyen_nhan": "Chưa thực hiện phép cộng, chỉ chọn vectơ quen mắt.",
+        "cach_sua": "Vẽ hình bình hành, đường chéo từ đỉnh chung mới là tổng.",
+        "bai_bo_tro": [
+          "L10_C4_B8_TH040_MC_B"
+        ],
+        "ngoai_yccd": false
+      },
+      "05": {
+        "loai": "TT",
+        "ten": "Áp quy tắc hình bình hành cho hai vectơ không chung điểm đầu",
+        "mo_ta": "Dùng hai vectơ cạnh ở hai đỉnh khác nhau rồi cho kết quả là đường chéo.",
+        "vi_du_sai": "AB + CD = AC.",
+        "nguyen_nhan": "Chưa kiểm hai vectơ có chung điểm đầu hay không.",
+        "cach_sua": "Quy tắc hình bình hành chỉ dùng cho hai vectơ chung điểm đầu; nếu không, đưa về chung điểm đầu hoặc dùng quy tắc ba điểm.",
+        "bai_bo_tro": [
+          "L10_C4_B8_TH040_MC_B",
+          "L10_C4_B8_TH040_SA_B"
+        ],
+        "ngoai_yccd": false
+      },
+      "06": {
+        "loai": "KN",
+        "ten": "Cộng hai vectơ đối hoặc ngược hướng: ra vectơ-không hoặc ngược hướng",
+        "mo_ta": "Cho tổng hai vectơ khác nhau bằng vectơ-không, hoặc ra vectơ ngược hướng với kết quả đúng.",
+        "vi_du_sai": "AB + AD = vectơ-không (hai vectơ cạnh kề).",
+        "nguyen_nhan": "Nhầm vectơ đối với vectơ khác; nhầm chiều kết quả.",
+        "cach_sua": "Chỉ hai vectơ đối nhau (cùng độ dài, ngược hướng) mới có tổng bằng vectơ-không.",
+        "bai_bo_tro": [
+          "L10_C4_B8_TH040_MC_B"
+        ],
+        "ngoai_yccd": false
+      },
+      "07": {
+        "loai": "CT",
+        "ten": "Cho rằng độ dài của tổng bằng tổng các độ dài",
+        "mo_ta": "Chọn |u| + |v| (hoặc p + q với hợp lực) làm độ dài vectơ tổng.",
+        "vi_du_sai": "AB = 3, AD = 4: |AB + AD| = 7.",
+        "nguyen_nhan": "Nhớ nhầm bất đẳng thức tam giác thành đẳng thức; chỉ đúng khi hai vectơ cùng hướng.",
+        "cach_sua": "Đưa tổng về một vectơ (đường chéo) rồi tính độ dài bằng Pythagore hoặc định lí côsin.",
+        "bai_bo_tro": [
+          "L10_C4_B8_TH040_MC_C",
+          "L10_C4_B8_TH040_SA_C",
+          "L10_C4_B8_VD040_MC_B",
+          "L10_C4_B8_VD040_SA_B",
+          "L10_C4_B8_NB040_MC_B"
+        ],
+        "ngoai_yccd": false
+      },
+      "08": {
+        "loai": "CT",
+        "ten": "Cho rằng độ dài của tổng bằng hiệu các độ dài",
+        "mo_ta": "Chọn ||u| - |v|| (hoặc |p - q|) làm độ dài vectơ tổng.",
+        "vi_du_sai": "AB = 3, AD = 4: |AB + AD| = 1.",
+        "nguyen_nhan": "Chỉ đúng khi hai vectơ ngược hướng.",
+        "cach_sua": "Xác định góc giữa hai vectơ rồi dùng quy tắc hình bình hành và định lí côsin.",
+        "bai_bo_tro": [
+          "L10_C4_B8_TH040_MC_C",
+          "L10_C4_B8_TH040_SA_C",
+          "L10_C4_B8_VD040_MC_B",
+          "L10_C4_B8_VD040_SA_B"
+        ],
+        "ngoai_yccd": false
+      },
+      "09": {
+        "loai": "TD",
+        "ten": "Lấy sai đoạn hoặc sai hệ số khi quy về một vectơ",
+        "mo_ta": "Chọn độ dài đoạn khác trong hình, hoặc gấp đôi, một nửa, nhân căn 2, căn 3 so với đáp án.",
+        "vi_du_sai": "AC = a căn 2 nhưng chọn 2a hoặc a căn 3.",
+        "nguyen_nhan": "Quy tổng về sai vectơ hoặc nhầm công thức đường chéo, đường cao.",
+        "cach_sua": "Viết rõ tổng bằng vectơ nào (đường chéo AC, đoạn nối trung điểm...), rồi tính độ dài của đúng vectơ đó.",
+        "bai_bo_tro": [
+          "L10_C4_B8_TH040_MC_C",
+          "L10_C4_B8_TH040_SA_C"
+        ],
+        "ngoai_yccd": false
+      },
+      "10": {
+        "loai": "DK",
+        "ten": "Nhầm góc giữa hai lực với góc trong hình bình hành",
+        "mo_ta": "Dùng cos g với dấu sai khi tính độ lớn hợp lực (nhầm góc g giữa hai lực với góc 180° - g của tam giác).",
+        "vi_du_sai": "Góc giữa hai lực 120° nhưng tính R² = p² + q² - 2pq.cos 120° (đó là bình phương độ dài hiệu hai lực).",
+        "nguyen_nhan": "Quên rằng góc ở đỉnh đối diện với hợp lực trong tam giác bù với góc giữa hai lực.",
+        "cach_sua": "Dựng hình bình hành, xét tam giác có góc 180° - g, áp dụng định lí côsin; hoặc dùng công thức |F1+F2|² = p² + q² + 2pq.cos g.",
+        "bai_bo_tro": [
+          "L10_C4_B8_VD040_MC_B",
+          "L10_C4_B8_VD040_SA_B"
+        ],
+        "ngoai_yccd": true
+      },
+      "11": {
+        "loai": "KN",
+        "ten": "Coi hai lực vuông góc bất kể góc",
+        "mo_ta": "Dùng căn(p² + q²) cho hợp lực của hai lực không vuông góc.",
+        "vi_du_sai": "Hai lực 3 N và 4 N hợp nhau góc 60° nhưng trả lời 5 N.",
+        "nguyen_nhan": "Áp Pythagore khi chưa có góc vuông.",
+        "cach_sua": "Chỉ khi góc giữa hai lực bằng 90° thì độ lớn hợp lực bằng căn(p² + q²); các trường hợp khác dùng định lí côsin.",
+        "bai_bo_tro": [
+          "L10_C4_B8_VD040_MC_B",
+          "L10_C4_B8_VD040_SA_B"
+        ],
+        "ngoai_yccd": true
+      },
+      "12": {
+        "loai": "TD",
+        "ten": "Quên lấy căn bậc hai",
+        "mo_ta": "Trả lời bình phương độ lớn hợp lực thay vì độ lớn.",
+        "vi_du_sai": "R² = 37 nhưng ghi hợp lực là 37 N.",
+        "nguyen_nhan": "Dừng ở kết quả định lí côsin.",
+        "cach_sua": "Định lí côsin cho bình phương cạnh: lấy căn bậc hai để có độ lớn.",
+        "bai_bo_tro": [
+          "L10_C4_B8_VD040_MC_B",
+          "L10_C4_B8_VD040_SA_B"
+        ],
+        "ngoai_yccd": true
+      },
+      "13": {
+        "loai": "CT",
+        "ten": "Phân tích trọng lực trên dốc: nhầm sin với cos",
+        "mo_ta": "Dùng P.cos(alpha) thay cho P.sin(alpha) (hoặc ngược lại) khi tìm lực kéo hoặc phản lực.",
+        "vi_du_sai": "Dốc 30°, P = 22148 N: lực kéo tối thiểu tính bằng P.cos 30°.",
+        "nguyen_nhan": "Nhầm thành phần song song với thành phần vuông góc mặt dốc.",
+        "cach_sua": "Vẽ hình: thành phần theo mặt dốc là P.sin(alpha), thành phần vuông góc mặt dốc là P.cos(alpha).",
+        "bai_bo_tro": [
+          "L10_C4_B8_VD040_MC_C",
+          "L10_C4_B8_VD040_SA_C",
+          "L10_C4_B8_VD040_MC_D",
+          "L10_C4_B8_VD040_MC_E"
+        ],
+        "ngoai_yccd": true
+      },
+      "14": {
+        "loai": "CT",
+        "ten": "Dùng cả trọng lực hoặc P.tan(alpha) làm lực kéo",
+        "mo_ta": "Bỏ phân tích theo góc dốc: lấy P hoặc P.tan(alpha).",
+        "vi_du_sai": "Lực kéo tối thiểu bằng 22148 N (cả trọng lượng pháo).",
+        "nguyen_nhan": "Chưa phân tích trọng lực thành hai thành phần.",
+        "cach_sua": "Cân bằng lực trên mặt dốc: F + P + w = 0, suy ra |F| = P.sin(alpha).",
+        "bai_bo_tro": [
+          "L10_C4_B8_VD040_MC_C",
+          "L10_C4_B8_VD040_SA_C",
+          "L10_C4_B8_VD040_MC_D",
+          "L10_C4_B8_VD040_MC_E"
+        ],
+        "ngoai_yccd": true
+      },
+      "15": {
+        "loai": "TD",
+        "ten": "Làm tròn sai số người hoặc số dây",
+        "mo_ta": "Chọn n - 1 hoặc n + 1 thay vì số nguyên nhỏ nhất thoả k.f >= F.",
+        "vi_du_sai": "Cần k >= 29,3: chọn 29 người.",
+        "nguyen_nhan": "Làm tròn xuống hoặc làm tròn sai.",
+        "cach_sua": "Số người phải đủ kéo: lấy số nguyên nhỏ nhất lớn hơn hoặc bằng thương (làm tròn lên).",
+        "bai_bo_tro": [
+          "L10_C4_B8_VD040_MC_C",
+          "L10_C4_B8_VD040_SA_C",
+          "L10_C4_B8_VD040_MC_D",
+          "L10_C4_B8_VD040_MC_E"
+        ],
+        "ngoai_yccd": true
+      },
+      "16": {
+        "loai": "TD",
+        "ten": "Sai giá trị lượng giác của góc dốc (gấp đôi hoặc một nửa)",
+        "mo_ta": "Kết quả gấp đôi hoặc một nửa đáp án.",
+        "vi_du_sai": "sin 30° = 1/2 nhưng tính ra 2P.",
+        "nguyen_nhan": "Nhầm giá trị sin của góc đặc biệt.",
+        "cach_sua": "Nhớ bảng giá trị lượng giác: sin 30° = 1/2, cos 30° = căn 3 / 2; kiểm lực kéo nhỏ hơn trọng lực.",
+        "bai_bo_tro": [
+          "L10_C4_B8_VD040_MC_C",
+          "L10_C4_B8_VD040_SA_C"
+        ],
+        "ngoai_yccd": true
+      },
+      "17": {
+        "loai": "TT",
+        "ten": "Quên trừ số người ban đầu",
+        "mo_ta": "Đáp số là tổng số người cần, không phải số người cần bổ sung.",
+        "vi_du_sai": "Cần 59 người, đã có 30 người: trả lời 59 thay vì 29.",
+        "nguyen_nhan": "Đọc lướt 'bổ sung'.",
+        "cach_sua": "Số cần bổ sung = số cần tối thiểu - số đã có.",
+        "bai_bo_tro": [
+          "L10_C4_B8_VD040_MC_D",
+          "L10_C4_B8_VD040_MC_E"
+        ],
+        "ngoai_yccd": true
+      },
+      "18": {
+        "loai": "KN",
+        "ten": "Nhầm tên quy tắc hoặc định nghĩa tổng hai vectơ",
+        "mo_ta": "Chọn sai tên quy tắc (ba điểm, hình bình hành, trừ, giao hoán) hoặc sai định nghĩa tổng.",
+        "vi_du_sai": "AB + AD = AC gọi là quy tắc ba điểm.",
+        "nguyen_nhan": "Chưa phân biệt các quy tắc cộng vectơ.",
+        "cach_sua": "Quy tắc ba điểm: nối tiếp đầu cuối (XY + YZ = XZ). Quy tắc hình bình hành: hai vectơ chung điểm đầu (AB + AD = AC).",
+        "bai_bo_tro": [
+          "L10_C4_B8_NB040_MC_A"
+        ],
+        "ngoai_yccd": false
+      }
+    }
+  },
+  "L10_C4_B8_041": {
+    "trang_thai": "da_ma_hoa",
+    "ten_don_vi": "Đơn vị 041 (Bài 8, Chương 4 lớp 10) - vectơ đối, hiệu của hai vectơ",
+    "ma_nang_luc": [
+      "L10_C4_B8_NB041",
+      "L10_C4_B8_TH041"
+    ],
+    "ma": {
+      "01": {
+        "loai": "CT",
+        "ten": "Quy tắc trừ bị đảo chiều",
+        "mo_ta": "Chọn vectơ ngược chiều với kết quả đúng của hiệu hai vectơ chung điểm đầu.",
+        "vi_du_sai": "OX - OY = XY (đúng là YX).",
+        "nguyen_nhan": "Nhớ nhầm chiều của vectơ nối hai điểm cuối.",
+        "cach_sua": "Hai vectơ chung điểm đầu O: OX - OY = YX, đi từ điểm cuối của vectơ bị trừ đến điểm cuối của vectơ đứng trước.",
+        "bai_bo_tro": [
+          "L10_C4_B8_TH041_MC_A",
+          "L10_C4_B8_TH041_SA_A",
+          "L10_C4_B8_NB041_MC_A",
+          "L10_C4_B8_NB041_MC_B"
+        ],
+        "ngoai_yccd": false
+      },
+      "02": {
+        "loai": "CT",
+        "ten": "Bỏ phép trừ: lấy một trong hai vectơ làm kết quả",
+        "mo_ta": "Chọn OX hoặc OY thay cho kết quả của OX - OY.",
+        "vi_du_sai": "OX - OY = OX.",
+        "nguyen_nhan": "Không thực hiện phép trừ.",
+        "cach_sua": "Viết OX - OY = OX + YO = YX (cộng với vectơ đối), rồi dùng quy tắc ba điểm.",
+        "bai_bo_tro": [
+          "L10_C4_B8_TH041_MC_A"
+        ],
+        "ngoai_yccd": false
+      },
+      "03": {
+        "loai": "KN",
+        "ten": "Cho rằng hiệu hai vectơ chung điểm đầu bằng vectơ-không",
+        "mo_ta": "Chọn vectơ-không là kết quả của OX - OY.",
+        "vi_du_sai": "OX - OY = vectơ-không.",
+        "nguyen_nhan": "Nhầm với trường hợp hai vectơ bằng nhau.",
+        "cach_sua": "Hiệu bằng vectơ-không chỉ khi hai vectơ bằng nhau (X trùng Y).",
+        "bai_bo_tro": [
+          "L10_C4_B8_TH041_MC_A"
+        ],
+        "ngoai_yccd": false
+      },
+      "04": {
+        "loai": "KN",
+        "ten": "Nhầm vectơ đối với vectơ bằng nhau hoặc cùng hướng",
+        "mo_ta": "Cho vectơ đối của XY là XY, hai vectơ đối nhau cùng hướng, hoặc chỉ cần cùng độ dài là đối nhau.",
+        "vi_du_sai": "Vectơ đối của XY là XY.",
+        "nguyen_nhan": "Chưa nắm vectơ đối ngược hướng, cùng độ dài.",
+        "cach_sua": "Vectơ đối của XY là YX: cùng độ dài, ngược hướng, tổng bằng vectơ-không.",
+        "bai_bo_tro": [
+          "L10_C4_B8_NB041_MC_A",
+          "L10_C4_B8_NB041_MC_B",
+          "L10_C4_B8_NB041_MC_C",
+          "L10_C4_B8_TH041_SA_B"
+        ],
+        "ngoai_yccd": false
+      },
+      "05": {
+        "loai": "KN",
+        "ten": "Coi hai vectơ cùng độ dài nhưng không cùng phương là đối nhau",
+        "mo_ta": "Chọn hai vectơ cùng độ dài (OA và OB trong hình vuông) có tổng bằng vectơ-không.",
+        "vi_du_sai": "Hình vuông tâm O: OA + OB = vectơ-không.",
+        "nguyen_nhan": "Chỉ so độ dài.",
+        "cach_sua": "Hai vectơ đối nhau phải ngược hướng, tức nằm trên cùng một đường thẳng (như OA và OC).",
+        "bai_bo_tro": [
+          "L10_C4_B8_TH041_MC_B",
+          "L10_C4_B8_TH041_SA_B"
+        ],
+        "ngoai_yccd": false
+      },
+      "06": {
+        "loai": "TT",
+        "ten": "Viết vectơ đối sai chiều: AO + OC = vectơ-không",
+        "mo_ta": "Chọn tổng của hai vectơ nối tiếp làm vectơ-không.",
+        "vi_du_sai": "AO + OC = vectơ-không (thực tế bằng AC).",
+        "nguyen_nhan": "Nhầm AO với OA.",
+        "cach_sua": "OA và OC đối nhau (cùng xuất phát từ O); AO + OC = AC theo quy tắc ba điểm.",
+        "bai_bo_tro": [
+          "L10_C4_B8_TH041_MC_B",
+          "L10_C4_B8_TH041_SA_B"
+        ],
+        "ngoai_yccd": false
+      },
+      "07": {
+        "loai": "KN",
+        "ten": "Sai về vectơ đối của vectơ-không",
+        "mo_ta": "Cho rằng vectơ-không không có vectơ đối.",
+        "vi_du_sai": "Vectơ-không không có vectơ đối.",
+        "nguyen_nhan": "Chưa nắm quy ước: vectơ đối của vectơ-không là vectơ-không.",
+        "cach_sua": "Vectơ-không cộng với chính nó bằng vectơ-không nên vectơ đối của vectơ-không là chính nó.",
+        "bai_bo_tro": [
+          "L10_C4_B8_NB041_MC_A",
+          "L10_C4_B8_NB041_MC_B"
+        ],
+        "ngoai_yccd": false
+      },
+      "08": {
+        "loai": "CT",
+        "ten": "Cho rằng a - b = b - a",
+        "mo_ta": "Coi phép trừ vectơ có tính chất giao hoán.",
+        "vi_du_sai": "AB - AC = AC - AB.",
+        "nguyen_nhan": "Áp tính chất giao hoán của phép cộng cho phép trừ.",
+        "cach_sua": "a - b và b - a là hai vectơ đối nhau, không bằng nhau.",
+        "bai_bo_tro": [
+          "L10_C4_B8_NB041_MC_B",
+          "L10_C4_B8_TH041_MC_A"
+        ],
+        "ngoai_yccd": false
+      },
+      "09": {
+        "loai": "CT",
+        "ten": "Hiệu bằng tổng (sai dấu)",
+        "mo_ta": "Cho a - b = a + b hoặc chọn b + (-a) cho a - b.",
+        "vi_du_sai": "a - b = b + (-a).",
+        "nguyen_nhan": "Nhầm dấu khi cộng với vectơ đối.",
+        "cach_sua": "Định nghĩa: a - b = a + (-b), trong đó -b là vectơ đối của b.",
+        "bai_bo_tro": [
+          "L10_C4_B8_NB041_MC_A"
+        ],
+        "ngoai_yccd": false
+      },
+      "10": {
+        "loai": "CT",
+        "ten": "Cho rằng độ dài của hiệu bằng tổng hoặc hiệu các độ dài",
+        "mo_ta": "Chọn |u| + |v| hoặc ||u| - |v|| làm độ dài của u - v.",
+        "vi_du_sai": "AB = 3, AD = 4: |AB - AD| = 7.",
+        "nguyen_nhan": "Cộng, trừ độ dài thay cho tính độ dài của vectơ hiệu.",
+        "cach_sua": "Đưa hiệu về một vectơ (quy tắc trừ), rồi tính độ dài vectơ đó bằng Pythagore.",
+        "bai_bo_tro": [
+          "L10_C4_B8_TH041_MC_C",
+          "L10_C4_B8_TH041_SA_C"
+        ],
+        "ngoai_yccd": false
+      },
+      "11": {
+        "loai": "TT",
+        "ten": "Nhầm hiệu với tổng khi quy về vectơ trong hình",
+        "mo_ta": "Chọn độ dài đường chéo kia (độ dài của tổng) thay cho độ dài của hiệu.",
+        "vi_du_sai": "Hình chữ nhật: |AB - AD| lấy bằng AC.",
+        "nguyen_nhan": "Vẽ tổng thay vì hiệu.",
+        "cach_sua": "AB - AD = DB (chung điểm đầu A), không phải AC.",
+        "bai_bo_tro": [
+          "L10_C4_B8_TH041_MC_C",
+          "L10_C4_B8_TH041_SA_C"
+        ],
+        "ngoai_yccd": false
+      },
+      "12": {
+        "loai": "TD",
+        "ten": "Sai hệ số khi quy về một vectơ",
+        "mo_ta": "Chọn gấp đôi, một nửa, nhân căn 2 hoặc căn 3 so với đáp án.",
+        "vi_du_sai": "Đáp án a căn 2 nhưng chọn 2a.",
+        "nguyen_nhan": "Nhầm công thức đường chéo, đường cao.",
+        "cach_sua": "Viết rõ hiệu bằng vectơ nào rồi tính độ dài của đúng vectơ đó.",
+        "bai_bo_tro": [
+          "L10_C4_B8_TH041_MC_C",
+          "L10_C4_B8_TH041_SA_C"
+        ],
+        "ngoai_yccd": false
+      }
+    }
+  },
+  "L10_C4_B8_042": {
+    "trang_thai": "da_ma_hoa",
+    "ten_don_vi": "Đơn vị 042 (Bài 8, Chương 4 lớp 10) - tính chất của phép cộng vectơ",
+    "ma_nang_luc": [
+      "L10_C4_B8_NB042",
+      "L10_C4_B8_TH042"
+    ],
+    "ma": {
+      "01": {
+        "loai": "KN",
+        "ten": "Nhầm tên tính chất giao hoán với kết hợp",
+        "mo_ta": "Gọi a + b = b + a là kết hợp, hoặc (a + b) + c = a + (b + c) là giao hoán.",
+        "vi_du_sai": "(a + b) + c = a + (b + c) là tính chất giao hoán.",
+        "nguyen_nhan": "Chưa phân biệt đổi chỗ với đổi cách nhóm.",
+        "cach_sua": "Giao hoán: đổi chỗ hai số hạng. Kết hợp: đổi cách nhóm ba số hạng.",
+        "bai_bo_tro": [
+          "L10_C4_B8_NB042_MC_A"
+        ],
+        "ngoai_yccd": false
+      },
+      "02": {
+        "loai": "KN",
+        "ten": "Nhầm tên tính chất vectơ-không hoặc quy tắc ba điểm",
+        "mo_ta": "Gọi a + 0 = a là quy tắc ba điểm hoặc tính chất khác.",
+        "vi_du_sai": "a + 0 = a là tính chất giao hoán.",
+        "nguyen_nhan": "Chưa nhớ tên các tính chất.",
+        "cach_sua": "a + 0 = 0 + a = a: tính chất của vectơ-không. XY + YZ = XZ: quy tắc ba điểm.",
+        "bai_bo_tro": [
+          "L10_C4_B8_NB042_MC_A"
+        ],
+        "ngoai_yccd": false
+      },
+      "03": {
+        "loai": "CT",
+        "ten": "Giao hoán sai dấu",
+        "mo_ta": "Cho a + b = b - a hoặc a - b = b - a.",
+        "vi_du_sai": "a + b = b - a.",
+        "nguyen_nhan": "Áp giao hoán cho phép trừ hoặc đổi dấu tuỳ tiện.",
+        "cach_sua": "Phép cộng giao hoán: a + b = b + a. Phép trừ không giao hoán: a - b = -(b - a).",
+        "bai_bo_tro": [
+          "L10_C4_B8_NB042_MC_A",
+          "L10_C4_B8_TH042_MC_A",
+          "L10_C4_B8_TH042_SA_A"
+        ],
+        "ngoai_yccd": false
+      },
+      "04": {
+        "loai": "CT",
+        "ten": "Kết hợp sai dấu",
+        "mo_ta": "Cho (a + b) + c = a + (b - c).",
+        "vi_du_sai": "(a + b) + c = a + (b - c).",
+        "nguyen_nhan": "Đổi dấu một số hạng khi đổi nhóm.",
+        "cach_sua": "Kết hợp: (a + b) + c = a + (b + c), không đổi dấu số hạng nào.",
+        "bai_bo_tro": [
+          "L10_C4_B8_NB042_MC_A",
+          "L10_C4_B8_TH042_MC_A",
+          "L10_C4_B8_TH042_SA_A"
+        ],
+        "ngoai_yccd": false
+      },
+      "05": {
+        "loai": "CT",
+        "ten": "Cho rằng a + vectơ-không = vectơ-không",
+        "mo_ta": "Coi vectơ-không 'nuốt' vectơ khác trong phép cộng.",
+        "vi_du_sai": "a + 0 = 0.",
+        "nguyen_nhan": "Nhầm với phép nhân với 0.",
+        "cach_sua": "Vectơ-không là phần tử trung hoà của phép cộng: a + 0 = a.",
+        "bai_bo_tro": [
+          "L10_C4_B8_NB042_MC_A",
+          "L10_C4_B8_TH042_MC_A",
+          "L10_C4_B8_TH042_SA_A"
+        ],
+        "ngoai_yccd": false
+      },
+      "06": {
+        "loai": "TD",
+        "ten": "Phá ngoặc sai dấu",
+        "mo_ta": "Cho a - (b + c) = (a - b) + c.",
+        "vi_du_sai": "a - (b + c) = (a - b) + c.",
+        "nguyen_nhan": "Quên đổi dấu số hạng thứ hai khi bỏ ngoặc có dấu trừ.",
+        "cach_sua": "a - (b + c) = a - b - c = (a - b) - c.",
+        "bai_bo_tro": [
+          "L10_C4_B8_TH042_SA_A"
+        ],
+        "ngoai_yccd": false
+      },
+      "07": {
+        "loai": "TD",
+        "ten": "Rút gọn sai với vectơ đối",
+        "mo_ta": "Cho a + (b - a) = a.",
+        "vi_du_sai": "a + (b - a) = a.",
+        "nguyen_nhan": "Không rút gọn a với -a.",
+        "cach_sua": "a + (b - a) = a + b + (-a) = b (a và -a triệt tiêu).",
+        "bai_bo_tro": [
+          "L10_C4_B8_TH042_SA_A"
+        ],
+        "ngoai_yccd": false
       }
     }
   }

@@ -10842,3 +10842,14 @@ CLAUDE THEM 02/12/2026 — cô Lan duyệt lại. Cô đã chốt: ngưỡng Y�
 - CẦN LÀM Ở NGOÀI CODE: chạy `sql/25_phan_tich_luot.sql` trên Supabase; KHÔNG cần tạo workflow n8n mới: "Hỏi thêm" dùng lại webhook gia sư `N8N_WEBHOOK_GIA_SU` (nhánh CHV_GiaSu nhận `cau_hoi` + `lenh_he_thong`); `N8N_WEBHOOK_DIEN_DAT` chỉ dùng nếu muốn tách riêng.
 - Test: `tests/test_ma_loi.py` (71), `tests/test_phan_tich.py` (11).
 - Toàn bộ test: 9808+ đạt; 4 lỗi có sẵn trên bản gốc (test_ma_tran_bai::test_kiem_tra_bao_dung_o_lech, test_xuat_word::test_cau_hong..., 2 test bản Anh L10_C4). `tests/test_l10_c4_tf_c.py` được sửa để bỏ macro ẩn trước khi so nội dung ý.
+
+## 2026-12-02 (đêm) — Mã lỗi L10_C4: đơn vị 038–042 + mã chung `.98` "Đọc đề chưa kĩ"
+
+CLAUDE THEM 02/12/2026 — cô Lan duyệt lại (bảng mã đã được cô duyệt: `nhap/de_xuat_ma_loi_L10_C4_038_042.md`).
+- **`data/ma_loi/L10_C4.json`**: thêm đơn vị 038 (11 mã), 039 (16), 040 (18), 041 (12), 042 (7); NN dùng chung các mức trong một đơn vị. `_meta.ma_chung["98"]` = "Đọc đề chưa kĩ" (năng lực giao tiếp toán học, phẩm chất trách nhiệm).
+- **`data/python_bank/toan10/L10_C4.py`** (chỉ thêm khoá vào phương án nhiễu, KHÔNG đổi nội dung toán): 038 (MC_A_01/02, B, C, D, E, F + SA_B/E), 039 (TH_A/B/C/D, SA_C, VD_A/B), 040–042 (TH_A/B/C, NB_A/B/C, VD040_B/C/D/E, các biến thể Điện Biên Phủ `_dbp_*`). Sửa `_MC_khong_cham` (không còn làm mất khoá), thêm `_lk`, `_bo_cham_giu_loi`, `_c4_nhieu_so_k`; `_c4_mc_kho(..., khoa, ma98)`. Câu "chọn khẳng định SAI" gắn `.98` cho các khẳng định đúng (chỉ từ 038). Câu trả lời ngắn dạng "đếm số khẳng định đúng", tập hợp điểm (VD040_A) và hai nhiễu `_dbp_03` ngoài bảng mã để `.00`.
+- **`phan_tich_service.py`**: xử lý `.98` (xem docs/31): tính sai nhưng không vào tỉ lệ đơn vị / lỗi hay gặp; `thoi_quen_au()`; `tra_ma_loi` hiểu mã chung; lớp có `hs_thoi_quen_au` + dòng gợi ý cho GVBM.
+- `scripts/bao_cao_khoa_loi.py`: so khoá theo giá trị số, nhận mã chung 98. `data/ma_loi/bao_cao_L10_C4.txt` làm lại: 64/192 hàm có khoá.
+- Test: `tests/test_ma_loi.py::test_khoa_loi_038_042_deu_co_trong_bang_json` (chạy 12 seed mỗi hàm 038–042, mọi khoá có trong bảng hoặc là 98), `tests/test_phan_tich.py` thêm 4 test `.98`.
+- Toàn bộ test (chạy máy phụ, python 3.10): chỉ còn các lỗi đã có sẵn trên bản gốc (test_ma_tran_bai, test_xuat_word, test_ngan_hang_anh ×6 gồm bản Anh L10_C4, test_i18n, test_template phan_tich.html do jinja cũ); `test_l10_c2_tinh_huong_kb[3]` chập chờn do ngẫu nhiên, không liên quan.
+- CHƯA làm: khoá cho các hàm còn lại của L10_C4 (đơn vị 043 trở đi, NB049…); bản tiếng Anh của khoá lỗi; E–G của docs/31.

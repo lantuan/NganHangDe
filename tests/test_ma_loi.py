@@ -148,3 +148,28 @@ def test_y_dung_y_sai_chan_sai_khuon():
               lambda: mt.y_sai("L10_C4_TF_A", 1, "{x}"), lambda: mt.y_sai("L10_C4_B7_TH037", 99, "{x}")):
         with pytest.raises(mt.CauHongError):
             f()
+
+
+# ---------------------------------------------------------------- đơn vị 038-042 (02/12/2026): khóa dùng có trong bảng JSON
+def test_khoa_loi_038_042_deu_co_trong_bang_json():
+    import importlib.util
+    sp = importlib.util.spec_from_file_location("L10_C4_ml", GOC / "data" / "python_bank" / "toan10" / "L10_C4.py")
+    m = importlib.util.module_from_spec(sp)
+    sp.loader.exec_module(m)
+    bang = json.loads((GOC / "data" / "ma_loi" / "L10_C4.json").read_text(encoding="utf-8"))
+    assert "98" in bang["_meta"]["ma_chung"]
+    so_ham_co_ma, thieu = 0, []
+    for ten in sorted(dir(m)):
+        mm = re.match(r"^L10_C4_(B\d+)_(?:NB|TH|VD)(\d+)_(?:MC|SA)_", ten)
+        if not mm or mm.group(2) not in ("038", "039", "040", "041", "042"):
+            continue
+        ma = set(bang.get("L10_C4_%s_%s" % (mm.group(1), mm.group(2)), {}).get("ma", {}))
+        dung = set()
+        for seed in range(12):
+            random.seed(seed)
+            t = getattr(m, ten)(1)
+            dung |= set(re.findall(r"\\khoaloi\{([^}]*)\}", t)) | set(re.findall(r"\\khoaloiSA\{[^}]*\}\{([^}]*)\}", t))
+        so_ham_co_ma += bool(dung)
+        thieu += [(ten, k) for k in dung if k.split(".")[-1] not in ma and k.split(".")[-1] != "98"]
+    assert not thieu, thieu
+    assert so_ham_co_ma >= 40          # phần lớn các hàm MC/SA của 038-042 đã gắn mã

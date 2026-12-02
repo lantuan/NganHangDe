@@ -19,6 +19,13 @@ NGUONG_YEU = 0.5
 NGUONG_VUNG = 0.75
 TOI_THIEU_SU_KIEN = 3
 HE_SO_CU = 0.7          # lần làm càng cũ càng ít trọng số: 1, 0.7, 0.49, ...
+# Mã lỗi chung .98 "Đọc đề chưa kĩ" (CLAUDE THEM 02/12/2026 - cô Lan duyệt lại; docs/31): không thuộc đơn vị kiến thức nào
+# mà thuộc năng lực giao tiếp toán học / phẩm chất trách nhiệm. Tính SAI khi chấm, nhưng KHÔNG tính vào tỉ lệ đúng của đơn vị
+# (không làm đơn vị bị xếp Yếu / Cần củng cố) và không vào "lỗi hay gặp"; báo riêng là "thói quen ẩu".
+MA_DOC_DE = "98"
+NGUONG_AU_SO_CAU_MOT_BAI = 2       # >= 2 câu .98 trong MỘT lần làm bài
+NGUONG_AU_TY_LE_SAI = 1 / 3        # hoặc .98 chiếm >= 1/3 số câu sai
+GOI_Y_DOC_DE = "Đọc kĩ yêu cầu của đề, gạch chân các từ khoá (đúng / sai / không / khác vectơ đã cho) trước khi chọn đáp án."
 TY_LE_LUYEN_TAP = {"yeu": 0.60, "can_cung_co": 0.25, "vung": 0.15}
 MUC_THU_TU = ["NB", "TH", "VD", "VDC"]
 
@@ -38,6 +45,12 @@ def tach_ma_loi(ma_loi: str | None) -> tuple[str, str] | None:
         return None
     mnl, nn = ma_loi.rsplit(".", 1)
     return mnl, nn
+
+
+def _la_doc_de(ma_loi: str | None) -> bool:
+    """Mã lỗi kết thúc bằng .98 (đọc đề chưa kĩ)."""
+    t = tach_ma_loi(ma_loi)
+    return bool(t) and t[1] == MA_DOC_DE
 
 
 def tach_su_kien(chi_tiet: list[dict] | None, lan_lam: int = 0, thoi_gian: str | None = None) -> list[dict]:
@@ -67,6 +80,7 @@ def tach_su_kien(chi_tiet: list[dict] | None, lan_lam: int = 0, thoi_gian: str |
             kq.append({
                 "don_vi": t[0], "muc": t[1], "ma_nang_luc": mnl, "dung": bool(dung),
                 "ma_loi": None if dung else ma_loi, "ngoai_yccd": bool(c.get("ngoai_yccd")),
+                "doc_de": (not dung) and _la_doc_de(ma_loi),
                 "lan_lam": lan_lam, "thoi_gian": thoi_gian,
             })
     return kq
@@ -93,6 +107,15 @@ def _bang_ma_loi_chuong(chuong: str) -> dict:
     return {k: v for k, v in d.items() if not k.startswith("_")}
 
 
+@lru_cache(maxsize=None)
+def _ma_chung_chuong(chuong: str) -> dict:
+    """data/ma_loi/<chương>.json -> _meta.ma_chung ({'98': {...}}); chưa có file thì {}."""
+    p = GOC / "data" / "ma_loi" / f"{chuong}.json"
+    if not p.exists():
+        return {}
+    return (json.loads(p.read_text(encoding="utf-8")).get("_meta") or {}).get("ma_chung") or {}
+
+
 def tra_ma_loi(ma_loi_day_du: str) -> dict | None:
     """'L10_C4_B7_TH037.01' -> mục trong bảng mã lỗi (ten, cach_sua, ...) hoặc None (chưa mã hoá/00/99)."""
     t = tach_ma_loi(ma_loi_day_du)
@@ -100,6 +123,8 @@ def tra_ma_loi(ma_loi_day_du: str) -> dict | None:
     if not n:
         return None
     chuong = "_".join(n[0].split("_")[:2])
+    if t[1] == MA_DOC_DE:                      # mã chung, không nằm trong bảng của đơn vị nào
+        return _ma_chung_chuong(chuong).get(MA_DOC_DE)
     return ((_bang_ma_loi_chuong(chuong).get(n[0]) or {}).get("ma") or {}).get(t[1])
 
 
@@ -133,7 +158,7 @@ def phan_tich_hoc_sinh(su_kien: list[dict]) -> dict:
     thu_tu = {"yeu": 0, "can_cung_co": 1, "vung": 2, "chua_du_du_lieu": 3}
     kq = []
     for dv, ds in theo_dv.items():
-        chinh = [e for e in ds if not e["ngoai_yccd"]]
+        chinh = [e for e in ds if not e["ngoai_yccd"] and not e.get("doc_de")]     # .98 không tính vào đơn vị
         ti_le, n = _gop(chinh)
         nhom = _phan_loai(ti_le, n)
         theo_muc, muc_sai = {}, None
@@ -144,7 +169,7 @@ def phan_tich_hoc_sinh(su_kien: list[dict]) -> dict:
                 theo_muc[m] = {"ti_le": round(tl, 3), "so_su_kien": nm}
                 if muc_sai is None and tl < NGUONG_VUNG:
                     muc_sai = m
-        dem = Counter(e["ma_loi"] for e in ds if e["ma_loi"])
+        dem = Counter(e["ma_loi"] for e in ds if e["ma_loi"] and not e.get("doc_de"))
         ma_hay = []
         for ma, so in dem.most_common(3):
             mo_ta = tra_ma_loi(ma) or {}
@@ -152,11 +177,23 @@ def phan_tich_hoc_sinh(su_kien: list[dict]) -> dict:
         kq.append({
             "don_vi": dv, "nhom": nhom, "ti_le": None if ti_le is None else round(ti_le, 3), "so_su_kien": n,
             "theo_muc": theo_muc, "muc_thap_nhat_con_sai": muc_sai, "ma_loi_hay_gap": ma_hay,
-            "chi_ngoai_yccd": not chinh and bool(ds),
+            "chi_ngoai_yccd": bool(ds) and all(e["ngoai_yccd"] for e in ds),
         })
     kq.sort(key=lambda x: (thu_tu[x["nhom"]], x["ti_le"] if x["ti_le"] is not None else 2, x["don_vi"]))
     tong_dung = sum(1 for e in su_kien if e["dung"])
-    return {"don_vi": kq, "tong": {"so_su_kien": len(su_kien), "so_dung": tong_dung}}
+    return {"don_vi": kq, "tong": {"so_su_kien": len(su_kien), "so_dung": tong_dung}, "doc_de": thoi_quen_au(su_kien)}
+
+
+def thoi_quen_au(su_kien: list[dict]) -> dict:
+    """
+    Thói quen ẩu (đọc đề chưa kĩ, mã .98): có khi >= 2 câu .98 trong MỘT lần làm bài, hoặc .98 chiếm >= 1/3 số câu sai.
+    Trả {so_cau, so_cau_sai, co_thoi_quen_au, goi_y}. Không ảnh hưởng nhóm Yếu / Cần củng cố / Vững của các đơn vị.
+    """
+    sai = [e for e in su_kien if not e["dung"]]
+    au = [e for e in sai if e.get("doc_de")]
+    theo_lan = Counter(e["lan_lam"] for e in au)
+    co = bool(au) and (max(theo_lan.values()) >= NGUONG_AU_SO_CAU_MOT_BAI or len(au) >= NGUONG_AU_TY_LE_SAI * len(sai))
+    return {"so_cau": len(au), "so_cau_sai": len(sai), "co_thoi_quen_au": co, "goi_y": GOI_Y_DOC_DE if co else None}
 
 
 def thong_ke_lop(phan_tich_theo_hs: dict[str, dict], ten_hs: dict[str, str] | None = None) -> dict:
@@ -191,7 +228,9 @@ def thong_ke_lop(phan_tich_theo_hs: dict[str, dict], ten_hs: dict[str, str] | No
             "ma_loi_pho_bien": ma_pb, "hs_can_chu_y": sorted(ten_hs.get(s, s) for s in g["yeu"]),
         })
     kq.sort(key=lambda x: (-x["ti_le_hs_yeu"], x["ti_le_dung_tb"], x["don_vi"]))
-    return {"don_vi": kq, "so_hs": len(phan_tich_theo_hs)}
+    au = sorted(ten_hs.get(sid, sid) for sid, pt in phan_tich_theo_hs.items()
+                if (pt.get("doc_de") or {}).get("co_thoi_quen_au"))
+    return {"don_vi": kq, "so_hs": len(phan_tich_theo_hs), "hs_thoi_quen_au": au}
 
 
 def goi_y_giao_vien(tk_lop: dict, so_trong_tam: int = 3) -> list[str]:
@@ -209,6 +248,10 @@ def goi_y_giao_vien(tk_lop: dict, so_trong_tam: int = 3) -> list[str]:
             else:
                 dong += " Chưa có bảng mã lỗi chi tiết cho đơn vị này; nên ôn lại cả đơn vị."
         kq.append(dong)
+    au = tk_lop.get("hs_thoi_quen_au") or []
+    if au:
+        kq.append(f"Thói quen ẩu (đọc đề chưa kĩ): {len(au)} học sinh ({', '.join(au[:8])}). "
+                  f"Nhắc cả lớp: {GOI_Y_DOC_DE}")
     return kq
 
 

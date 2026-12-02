@@ -35,3 +35,9 @@ Phát triển Ngân hàng đề để ĐÁNH GIÁ LỖI SAI của học sinh sau
 1. Gửi cô đề xuất ngắn: định dạng khóa lỗi trong LaTeX, cấu trúc data/ma_loi, thay đổi chi_tiet_bai_lam, bảng mã lỗi mẫu cho L10_C4.
 2. CHỜ CÔ DUYỆT.
 3. Làm theo thứ tự: A → B → C → D (L10_C4) → E → F → G (phần ẩn danh khi xuất để sau).
+
+## Mã lỗi chung `.98` — "Đọc đề chưa kĩ" (CLAUDE THEM 02/12/2026 — cô Lan duyệt lại)
+- Gặp khi câu hỏi yêu cầu chọn khẳng định SAI / "không" mà học sinh chọn nhầm một khẳng định ĐÚNG (nhiễu của câu là khẳng định đúng). Chỉ gắn từ đơn vị 038 trở đi (037 giữ nguyên).
+- KHÔNG thuộc đơn vị kiến thức nào: thuộc năng lực giao tiếp toán học (đọc hiểu thông tin toán học trong văn bản viết, Chương trình môn Toán 2018, cấp THPT) và phẩm chất trách nhiệm (Thông tư 32/2018/TT-BGDĐT). Lưu ở `data/ma_loi/<chương>.json` → `_meta.ma_chung["98"]`; mã đầy đủ vẫn là `<mã năng lực>.98` để biết sai ở câu nào.
+- Phân tích (`phan_tich_service.py`): vẫn tính SAI khi chấm; KHÔNG tính vào tỉ lệ đúng của đơn vị (không làm đơn vị thành Yếu / Cần củng cố) và không vào "lỗi hay gặp" của đơn vị. Báo riêng "thói quen ẩu" (`phan_tich_hoc_sinh()["doc_de"]`, `thong_ke_lop()["hs_thoi_quen_au"]`, một dòng trong `goi_y_giao_vien`) khi có ≥ 2 câu `.98` trong MỘT lần làm bài, hoặc `.98` ≥ 1/3 số câu sai. Gợi ý: đọc kĩ yêu cầu, gạch chân từ khoá đúng / sai / không / khác vectơ đã cho.
+- Câu trả lời ngắn "đếm số khẳng định đúng" cho `.00` (không có phương án nhiễu mang nghĩa).

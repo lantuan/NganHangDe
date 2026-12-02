@@ -131,3 +131,50 @@ def test_hoc_sinh_khong_xem_duoc_thong_ke_lop(monkeypatch):
     with pytest.raises(R.HTTPException) as e:
         R.hoi_them_endpoint(None, R.HoiThemRequest(pham_vi="lop"))
     assert e.value.status_code == 403
+
+
+# ---------------------------------------------------------------- mã lỗi chung .98 (đọc đề chưa kĩ) - 02/12/2026
+def _ev(don_vi_mnl, dung, ma_loi=None, lan=0):
+    e = PT.tach_su_kien([mc(don_vi_mnl, dung, ma_loi)], lan_lam=lan)[0]
+    return e
+
+
+def test_tra_ma_loi_98_la_ma_chung_khong_thuoc_don_vi():
+    t = PT.tra_ma_loi("L10_C4_B8_TH040.98")
+    assert t and t["ten"].startswith("Đọc đề chưa kĩ") and "Trách nhiệm" in t["pham_chat"]
+    assert PT.tra_ma_loi("L10_C4_B7_NB038.98") == t              # cùng một mã chung cho mọi đơn vị
+
+
+def test_98_tinh_sai_nhung_khong_keo_don_vi_xuong_yeu_va_khong_vao_loi_hay_gap():
+    mnl = "L10_C4_B8_TH040"
+    ev = [_ev(mnl, True) for _ in range(3)] + [_ev(mnl, False, mnl + ".98") for _ in range(3)]
+    assert all(e["doc_de"] for e in ev[3:]) and not any(e["doc_de"] for e in ev[:3])
+    pt = PT.phan_tich_hoc_sinh(ev)
+    d = pt["don_vi"][0]
+    assert d["nhom"] == "vung" and d["ti_le"] == 1.0 and d["so_su_kien"] == 3 and d["ma_loi_hay_gap"] == []
+    assert pt["tong"] == {"so_su_kien": 6, "so_dung": 3}          # vẫn là 3 câu sai khi chấm
+    assert pt["doc_de"]["so_cau"] == 3 and pt["doc_de"]["co_thoi_quen_au"] is True
+    assert "gạch chân" in pt["doc_de"]["goi_y"]
+
+
+def test_thoi_quen_au_nguong():
+    mnl = "L10_C4_B7_NB038"
+    sai_khac = [_ev(mnl, False, mnl + ".01", lan=0) for _ in range(5)]
+    # 1 câu .98 giữa 5 câu sai khác: chưa là thói quen
+    assert PT.thoi_quen_au(sai_khac + [_ev(mnl, False, mnl + ".98")])["co_thoi_quen_au"] is False
+    # 2 câu .98 trong CÙNG một lần làm
+    assert PT.thoi_quen_au(sai_khac + [_ev(mnl, False, mnl + ".98") for _ in range(2)])["co_thoi_quen_au"] is True
+    # mỗi lần 1 câu nhưng .98 chiếm >= 1/3 số câu sai
+    hai = [_ev(mnl, False, mnl + ".98", lan=0), _ev(mnl, False, mnl + ".98", lan=1)] + \
+          [_ev(mnl, False, mnl + ".01", lan=0) for _ in range(4)]
+    assert PT.thoi_quen_au(hai)["co_thoi_quen_au"] is True
+    assert PT.thoi_quen_au([_ev(mnl, True)])["co_thoi_quen_au"] is False
+
+
+def test_lop_bao_rieng_hoc_sinh_thoi_quen_au():
+    mnl = "L10_C4_B8_TH040"
+    au = PT.phan_tich_hoc_sinh([_ev(mnl, True) for _ in range(3)] + [_ev(mnl, False, mnl + ".98") for _ in range(2)])
+    khong = PT.phan_tich_hoc_sinh([_ev(mnl, True) for _ in range(3)])
+    tk = PT.thong_ke_lop({"s1": au, "s2": khong}, {"s1": "An", "s2": "Bình"})
+    assert tk["hs_thoi_quen_au"] == ["An"]
+    assert any("Thói quen ẩu" in x and "An" in x for x in PT.goi_y_giao_vien(tk))

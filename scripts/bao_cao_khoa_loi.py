@@ -56,7 +56,13 @@ def main(chuong: str):
     print(f"{chuong}: {len(loai_ham)} hàm MC/SA/TF - CÓ khóa lỗi: {len(co)}, CHƯA: {len(chua)}")
     if co:
         print("  Có khóa:", ", ".join(sorted(co)))
-    thieu = sorted(k for k in khoa_trong_ma if k not in da_khai_bao )
+    # CLAUDE THEM 02/12/2026: khóa số 1..98 so theo giá trị (mã đơn vị ghi "01"); 98 là mã chung trong _meta.ma_chung
+    chung = set()
+    if bang.exists():
+        chung = set(((json.loads(bang.read_text(encoding="utf-8")).get("_meta") or {}).get("ma_chung") or {}))
+    khai = {int(x) for x in da_khai_bao if x.isdigit()} | {int(x) for x in chung if x.isdigit()}
+    thieu = sorted((k for k in khoa_trong_ma if (int(k) not in khai if k.isdigit() else k not in da_khai_bao)),
+                   key=lambda x: (not x.isdigit(), int(x) if x.isdigit() else 0, x))
     if thieu and da_khai_bao:
         print("  Khóa dùng trong mã nhưng chưa có trong data/ma_loi:", ", ".join(thieu))
     print("  CHƯA có khóa:")
