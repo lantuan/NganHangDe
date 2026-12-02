@@ -59,7 +59,7 @@
     "chuong_so": 2,
     "chuong": "Bất phương trình và hệ bất phương trình bậc nhất hai ẩn",
     "bai_so": 3,
-    "bai": "Bất phương trình bậc nhất 2 ẩn",
+    "bai": "Bất phương trình bậc nhất hai ẩn",
     "lesson_type": "theory",
     "is_continuation": false,
     "boundary_after": null,
@@ -68,7 +68,7 @@
       "bat_phuong_trinh_bac_nhat_hai_an",
       "mien_nghiem"
     ],
-    "raw_text": "Bài 3. Bất phương trình bậc nhất 2 ẩn"
+    "raw_text": "Bài 3. Bất phương trình bậc nhất hai ẩn"
   },
   {
     "id": "L10_C2_B4",
@@ -262,7 +262,7 @@
     "tuan_ket_thuc": 13,
     "tiet": "38-39",
     "chuong_so": 5,
-    "chuong": "Các số đặc trưng đo xu thế trung tâm và đo mức độ phân tán của mẫu số liệu không ghép nhóm",
+    "chuong": "Các số đặc trưng của mẫu số liệu không ghép nhóm",
     "bai_so": 12,
     "bai": "Số gần đúng và sai số",
     "lesson_type": "theory",
@@ -285,7 +285,7 @@
     "tuan_ket_thuc": 14,
     "tiet": "40-41",
     "chuong_so": 5,
-    "chuong": "Các số đặc trưng đo xu thế trung tâm và đo mức độ phân tán của mẫu số liệu không ghép nhóm",
+    "chuong": "Các số đặc trưng của mẫu số liệu không ghép nhóm",
     "bai_so": 13,
     "bai": "Các số đặc trưng đo xu thế trung tâm",
     "lesson_type": "theory",
@@ -308,7 +308,7 @@
     "tuan_ket_thuc": 15,
     "tiet": "42, 43-44",
     "chuong_so": 5,
-    "chuong": "Các số đặc trưng đo xu thế trung tâm và đo mức độ phân tán của mẫu số liệu không ghép nhóm",
+    "chuong": "Các số đặc trưng của mẫu số liệu không ghép nhóm",
     "bai_so": 14,
     "bai": "Các số đặc trưng đo độ phân tán",
     "lesson_type": "theory",
@@ -536,7 +536,7 @@
     "chuong_so": 8,
     "chuong": "Đại số tổ hợp",
     "bai_so": 24,
-    "bai": "Hoán vị, chỉnh hợp, tổ hợp",
+    "bai": "Hoán vị, chỉnh hợp và tổ hợp",
     "lesson_type": "theory",
     "is_continuation": false,
     "boundary_after": null,
@@ -546,7 +546,7 @@
       "chinh_hop",
       "to_hop"
     ],
-    "raw_text": "Bài 24. Hoán vị, chỉnh hợp, tổ hợp"
+    "raw_text": "Bài 24. Hoán vị, chỉnh hợp và tổ hợp"
   },
   {
     "id": "L10_C8_B25",

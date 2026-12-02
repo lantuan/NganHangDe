@@ -1,0 +1,27 @@
+[
+ {
+  "tim": "\"Song song\"",
+  "thay": "\"Parallel\"",
+  "tat_ca": true
+ },
+ {
+  "tim": "\"elip\"",
+  "thay": "\"ellipse\"",
+  "tat_ca": true
+ },
+ {
+  "tim": "\"hypebol\"",
+  "thay": "\"hyperbola\"",
+  "tat_ca": true
+ },
+ {
+  "tim": "\"parabol\"",
+  "thay": "\"parabola\"",
+  "tat_ca": true
+ },
+ {
+  "tim": "DAU_THAP_PHAN = \",\"",
+  "thay": "DAU_THAP_PHAN = \".\"",
+  "so_lan": 1
+ }
+]

@@ -3,7 +3,7 @@
  "Các quy tắc tính xác suất": "Probability Rules",
  "Các số đặc trưng đo mức độ phân tán của mẫu số liệu ghép nhóm": "Measures of Spread for Grouped Data",
  "Các số đặc trưng đo xu thế trung tâm của mẫu số liệu ghép nhóm": "Measures of Center for Grouped Data",
- "Các số đặc trưng đo xu thế trung tâm và đo mức độ phân tán của mẫu số liệu không ghép nhóm": "Measures of Center and Spread for Ungrouped Data",
+ "Các số đặc trưng của mẫu số liệu không ghép nhóm": "Measures of Center and Spread for Ungrouped Data",
  "Dãy số. Cấp số cộng và cấp số nhân": "Sequences: Arithmetic and Geometric Progressions",
  "Giới hạn. Hàm số liên tục": "Limits and Continuity",
  "Hàm số lượng giác và phương trình lượng giác": "Trigonometric Functions and Equations",
@@ -22,5 +22,5 @@
  "Xác suất có điều kiện": "Conditional Probability",
  "Đại số tổ hợp": "Combinatorics",
  "Đạo hàm": "Derivatives",
- "Ứng dụng đạo hàm để khảo sát và vẽ đồ thị của hàm số": "Applications of Derivatives: Analyzing and Graphing Functions"
+ "Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số": "Applications of Derivatives: Analyzing and Graphing Functions"
 }

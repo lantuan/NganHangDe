@@ -1,0 +1,47 @@
+[
+ {
+  "tim": "'ba'",
+  "thay": "'three'",
+  "tat_ca": true
+ },
+ {
+  "tim": "'hai'",
+  "thay": "'two'",
+  "tat_ca": true
+ },
+ {
+  "tim": ".replace(\".\", \",\")",
+  "thay": ".replace(\".\", \".\")",
+  "tat_ca": true
+ },
+ {
+  "tim": ".replace('.', ',')",
+  "thay": ".replace('.', '.')",
+  "tat_ca": true
+ },
+ {
+  "tim": "lang='vi'",
+  "thay": "lang='en'",
+  "tat_ca": true
+ },
+ {
+  "tim": "lang=\"vi\"",
+  "thay": "lang=\"en\"",
+  "tat_ca": true
+ },
+ {
+  "tim": "\"Sai. \"",
+  "thay": "\"False. \"",
+  "tat_ca": true
+ },
+ {
+  "tim": "CHU = {2: \"hai\", 3: \"ba\"}",
+  "thay": "CHU = {2: \"two\", 3: \"three\"}",
+  "so_lan": 1
+ },
+ {
+  "tim": "\"\"\"Bộ số này không tạo đủ phát biểu sai khác phát biểu đúng - chọn bộ số khác.\"\"\"",
+  "thay": "\"\"\"This set of numbers cannot produce enough distinct false statements - choose another set.\"\"\"",
+  "so_lan": 1
+ }
+]

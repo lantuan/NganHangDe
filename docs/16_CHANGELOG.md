@@ -10804,3 +10804,17 @@ Cô Lan góp ý: câu "cho sin A = 24/25, góc A nhọn, hỏi dấu của sin A
 - Test `tests/test_l10_c4_bo_sung_22_11.py` (24 test, 150 bộ số mỗi hàm): tính lại đáp số độc lập từ văn bản đề (toạ độ đọc từ hình TikZ, giải điểm từ đẳng thức vectơ, tìm cực tiểu bằng số, kiểm hệ thức Euler trên tam giác ngẫu nhiên).
 - Ngân hàng đề cố định (thư mục riêng NganHangDe_CoDinh, không thuộc web): C4 đổi ID 8 câu (TH043_MC_B/SA_B -> TH043_MC_D/SA_D; TH046_MC_A/SA_A -> TH046_MC_B/SA_B), làm mới `co_trong_mapping` (C4 còn 79 câu chưa có Python: 78 tự luận + TH039_SA_A cô đã duyệt chỉ làm MC), dựng lại ChonDe_L10_C4.html và ChonDe_NganHangCoDinh.html.
 - CHƯA làm: tự luận (cô ra sau); C5 (2 bản SA), C6 (6 bản SA); bản tiếng Anh các hàm mới.
+
+---
+
+## 2026-12-01 — Chuẩn hoá tên chương/bài theo SGK KNTT
+
+Sửa 7 tên chương/bài cho khớp sách giáo khoa "Kết nối tri thức với cuộc sống"
+(L10 B3, B5, B24, chương 5; L11 B21; L12 chương 1, B2). Áp dụng đồng bộ ở
+curriculum, ppct, mapping (content/Dang), i18n (khoá tiếng Việt), ly_thuyet/anh_xa.
+YCCĐ giữ nguyên theo CT GDPT 2018.
+
+## 2026-12-01 — Ngân hàng tiếng Anh Lớp 10 Chương 5–9
+
+Dịch L10_C5..C9 bằng `scripts/dich_ngan_hang.py` (từ điển `data/i18n/bank/en_L10_C5..C9.json`, patch cho
+chuỗi không dấu phụ thuộc logic, dấu thập phân "."). `kiem_tuong_duong` 0 lệch. Test "chương chưa dịch" đổi sang Lớp 11 Chương 1.

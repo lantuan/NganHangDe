@@ -369,13 +369,13 @@
     "chuong_so": 6,
     "chuong": "Hàm số mũ và hàm số lôgarit",
     "bai_so": 21,
-    "bai": "PT, BPT mũ và lôgarit",
+    "bai": "Phương trình, bất phương trình mũ và lôgarit",
     "lesson_type": "theory",
     "is_continuation": false,
     "boundary_after": null,
     "exclude_from_exam": false,
     "keywords": [],
-    "raw_text": "Bài 21. PT, BPT mũ và lôgarit"
+    "raw_text": "Bài 21. Phương trình, bất phương trình mũ và lôgarit"
   },
   {
     "id": "L11_C7_B22",

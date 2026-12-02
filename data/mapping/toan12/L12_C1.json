@@ -121,13 +121,13 @@
   },
   {
     "id": "L12_C1_TF_A",
-    "content": "Ứng dụng đạo hàm để khảo sát và vẽ đồ thị của hàm số",
+    "content": "Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số",
     "Loai": "Đúng sai",
-    "Dang": "Tính đơn điệu và cực trị của hàm s; GTLN-GTNN của hàm số; Đường tiệm cận của đồ thị hàm số"
+    "Dang": "Tính đơn điệu và cực trị của hàm s; Giá trị lớn nhất và giá trị nhỏ nhất của hàm số; Đường tiệm cận của đồ thị hàm số"
   },
   {
     "id": "L12_C1_TF_B",
-    "content": "Ứng dụng đạo hàm để khảo sát và vẽ đồ thị của hàm số",
+    "content": "Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số",
     "Loai": "Đúng sai",
     "Dang": "Khảo sát sự biến thiên và vẽ đồ th; Ứng dụng đạo hàm để giải quyết một"
   }

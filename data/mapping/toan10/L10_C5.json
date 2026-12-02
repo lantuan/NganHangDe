@@ -299,13 +299,13 @@
   },
   {
     "id": "L10_C5_TF_A",
-    "content": "Các số đặc trưng đo xu thế trung tâm và đo mức độ phân tán của mẫu số liệu không ghép nhóm",
+    "content": "Các số đặc trưng của mẫu số liệu không ghép nhóm",
     "Loai": "Đúng sai",
     "Dang": "Số gần đúng và sai số; Các số đặc trưng đo xu thế trung t"
   },
   {
     "id": "L10_C5_TF_B",
-    "content": "Các số đặc trưng đo xu thế trung tâm và đo mức độ phân tán của mẫu số liệu không ghép nhóm",
+    "content": "Các số đặc trưng của mẫu số liệu không ghép nhóm",
     "Loai": "Đúng sai",
     "Dang": "Các số đặc trưng đo độ phân tán"
   }

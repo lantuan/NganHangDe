@@ -122,7 +122,7 @@ def test_chuong_chua_dich_thanh_dong_thieu_tieng_anh(monkeypatch):
     """Chương chưa có bản Anh: đề tiếng Anh hiện dòng [MISSING ...], đề tiếng Việt vẫn bình thường."""
     import app.services.exam_assembler_service as A
     monkeypatch.setattr(A, "compile_pdf", lambda tex, lang="vi": Path(tex).with_suffix(".pdf"))
-    kq = A.generate_exam_pdf_auto(10, "ĐỀ", "teacher", "HeSo1", pham_vi_chuong="5",
+    kq = A.generate_exam_pdf_auto(11, "ĐỀ", "teacher", "HeSo1", pham_vi_chuong="1",
                                   socau_ma_de=1, kem_tieng_anh=True, tieu_de_en="QUIZ")
     en_tex = Path(kq["tieng_anh"]["tex_path"]).read_text(encoding="utf-8")
     assert "MISSING IN PYTHON" in en_tex
@@ -164,7 +164,7 @@ def test_trang_lam_bai_chuong_chua_dich_roi_ve_tieng_viet(monkeypatch):
     from app.services import history_service
     from app.main import app
     monkeypatch.setattr(A, "compile_pdf", lambda tex, lang="vi": Path(tex).with_suffix(".pdf"))
-    kq = A.generate_exam_pdf_auto(10, "ĐỀ", "student", "HeSo1", pham_vi_chuong="9", dapan_tieng_anh=True)
+    kq = A.generate_exam_pdf_auto(11, "ĐỀ", "student", "HeSo1", pham_vi_chuong="1", dapan_tieng_anh=True)
     assert "dapan_en_path" not in kq
     de = {"id": "de-thu", "files": {"dapan_json": kq["dap_an_json_path"]}}
     monkeypatch.setattr(history_service, "lay_de_theo_id", lambda de_id: de)

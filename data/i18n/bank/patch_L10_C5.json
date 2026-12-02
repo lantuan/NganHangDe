@@ -1,0 +1,17 @@
+[
+ {
+  "tim": "(\"Class\", \"Nam\", \"Female\", \"Enrollment\")",
+  "thay": "(\"Class\", \"Male\", \"Female\", \"Enrollment\")",
+  "so_lan": 1
+ },
+ {
+  "tim": "else \"ba\", thu)",
+  "thay": "else \"third\", thu)",
+  "so_lan": 1
+ },
+ {
+  "tim": "DAU_THAP_PHAN = \",\"",
+  "thay": "DAU_THAP_PHAN = \".\"",
+  "so_lan": 1
+ }
+]

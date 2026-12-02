@@ -26,7 +26,7 @@
       ]
     },
     "L10_C2_B3": {
-      "ten_bai": "Bất phương trình bậc nhất 2 ẩn",
+      "ten_bai": "Bất phương trình bậc nhất hai ẩn",
       "tep": [
         "0D2-CD1.tex"
       ]
@@ -38,7 +38,7 @@
       ]
     },
     "L10_C3_B5": {
-      "ten_bai": "Giá trị lượng giác của một góc từ 0 đến 180",
+      "ten_bai": "Giá trị lượng giác của một góc từ 0° đến 180°",
       "tep": [
         "0H3-CD1.tex"
       ]
@@ -160,7 +160,7 @@
       ]
     },
     "L10_C8_B24": {
-      "ten_bai": "Hoán vị, chỉnh hợp, tổ hợp",
+      "ten_bai": "Hoán vị, chỉnh hợp và tổ hợp",
       "tep": [
         "0D8-B2.tex"
       ]
