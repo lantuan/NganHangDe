@@ -10818,3 +10818,27 @@ YCCĐ giữ nguyên theo CT GDPT 2018.
 
 Dịch L10_C5..C9 bằng `scripts/dich_ngan_hang.py` (từ điển `data/i18n/bank/en_L10_C5..C9.json`, patch cho
 chuỗi không dấu phụ thuộc logic, dấu thập phân "."). `kiem_tuong_duong` 0 lệch. Test "chương chưa dịch" đổi sang Lớp 11 Chương 1.
+
+## 2026-12-02 — Mã lỗi theo ID Python (docs/31, bước A–D, L10_C4 đợt đầu)
+
+CLAUDE THEM 02/12/2026 — cô Lan duyệt lại. Mã lỗi đầy đủ `<mã năng lực>.<KHÓA>` (vd `L10_C4_B7_TH037.CONG_HAI_CANH`), khóa đi theo CHÍNH phương án nhiễu.
+- **A. `math_type.py`**: `loi(khoa, giá_trị)` (str kèm khóa) hoặc cặp `(giá_trị, khóa)` trong danh sách nhiễu; `gan_loi(khoa, "{ý sai}")` cho Đúng/Sai. `_chon_ba_nhieu` bỏ trùng giữ cái có khóa, số lần gọi random không đổi. Khóa ghi bằng macro RỖNG `\khoaloi{K}` (MC, TF) và `\khoaloiSA{giá trị}{K}` (trả lời ngắn); `ex_test.sty` (+ bản `_en`) định nghĩa rỗng; `word_service` bỏ macro. Khóa sai khuôn (không HOA, có dấu, KHAC/BO_TRONG) -> `CauHongError`. Câu cũ không khóa chạy y hệt (so 378 đầu ra L10_C4 trước/sau: chỉ 2 hàm đã gắn khóa khác, và chỉ khác macro).
+- **B. `answer_parser_service`**: `trich_dap_an_choice/tf` trả thêm `ma_loi` (theo chữ SAU KHI XÁO), `trich_dap_an` SA trả `ma_loi_sa`; `xac_dinh_ma_loi_sa` (trùng nhiễu -> khóa, không trùng -> KHAC, bỏ trống -> BO_TRONG; hiểu `\dfrac{a}{b}` = `a/b`). Macro không lọt vào đề bài/phương án hiển thị.
+- **C. Chấm bài** (`exam.py`, `ma_loi_service.py`): mỗi phần tử `chi_tiet_bai_lam` thêm `generator_id`, `ma_nang_luc`, `lua_chon`, `ma_loi` (MC/SA: chuỗi hoặc None; TF: {ý: mã} cho từng ý sai), `ngoai_yccd`; tệp đáp án của đề ghi thêm `ma_nang_luc`, `ngoai_yccd`. Không đổi trường cũ. Chấm bằng ảnh chưa ghi mã lỗi.
+- **D. L10_C4**: `data/ma_loi/L10_C4.json` (mã TH037: CONG_HAI_CANH, TRU_THAY_CONG, CHIA_DOI_THUA, QUEN_CHIA_DOI, LAY_CANH_LAM_DAP_SO + KHAC, BO_TRONG); gắn khóa cho `_c4_do_dai` (nhánh hình chữ nhật, hình vuông) -> `L10_C4_B7_TH037_MC_A_01`, `L10_C4_B7_TH037_SA_A_01`. `scripts/bao_cao_khoa_loi.py L10_C4` liệt kê hàm chưa có khóa (`data/ma_loi/bao_cao_L10_C4.txt`: 190/192 hàm MC/SA/TF còn chưa có; chưa gắn khóa thì ra `.KHAC`).
+- Test `tests/test_ma_loi.py` (69 test). Toàn bộ test: 9806 đạt; 3 lỗi có sẵn trên bản gốc (test_ma_tran_bai::test_kiem_tra_bao_dung_o_lech, 2 test bản Anh L10_C4 — thiếu hàm/đoạn chưa dịch), không do thay đổi này.
+- CHƯA làm: E (thống kê giáo viên), F (học sinh xem lỗi sau nộp), G (xuất .docx); khóa cho các hàm còn lại của C4; bản tiếng Anh của khóa lỗi.
+
+## 2026-12-02 (tối) — Mã lỗi số theo đơn vị + phân tích sau chấm + "Hỏi thêm" + "Luyện tập tiếp"
+
+CLAUDE THEM 02/12/2026 — cô Lan duyệt lại. Cô đã chốt: ngưỡng Yếu <50% / Cần củng cố 50–75% / Vững ≥75% (mỗi đơn vị ≥3 câu); luyện tập 60/25/15; lần đầu luôn bằng QUY TẮC CỐ ĐỊNH, AI chỉ khi bấm "Hỏi thêm"; khoá số lần hỏi AI và số lần ra đề của GV và HS.
+- **Mã lỗi SỐ**: `loi(1, "$7$")` / `("$7$", 1)`; mã đầy đủ `<mã năng lực CÓ mức>.<NN>` (vd `L10_C4_B7_TH037.01`), NN đếm riêng từng đơn vị; `.00` sai chưa xác định, `.99` bỏ trống. `data/ma_loi/L10_C4.json` đổi sang cấu trúc theo đơn vị (`L10_C4_B7_037` → `ma` → `01..05`).
+- **TF theo ý**: `y_dung(mã_nl, "{\True ..}")` / `y_sai(mã_nl, NN, "{..}")` — mỗi ý mang đơn vị + mức riêng (mức do người viết hàm khai báo, đơn vị phải có thật). Đáp án lưu thêm `don_vi_y`; `chi_tiet_bai_lam` TF thêm `don_vi_y`, `ket_qua_y`. Đã gắn cho `L10_C4_TF_A/B/C_01` (đề xuất, cô duyệt lại).
+- **`phan_tich_service.py`** (quy tắc cố định): tách sự kiện (TF theo ý), phân tích học sinh (đơn vị × mức, trọng số lần gần nhất), thống kê lớp, gợi ý GVBM, kế hoạch luyện tập.
+- **`han_muc_service.py` + `sql/25_phan_tich_luot.sql`**: khoá lượt/ngày (`hoi_ai` HS 3, GV 5; `luyen_tap` HS 3, GV 10 — đổi bằng biến môi trường `HOI_AI_*`, `LUYEN_TAP_*`). Không đọc được bảng → KHÔNG gọi AI.
+- **Routes** (`routers/phan_tich.py`): `GET /api/phan-tich/hoc-sinh`, `GET /gv/phan-tich` (+ `/data`), `POST /api/phan-tich/hoi-them` (webhook n8n `N8N_WEBHOOK_DIEN_DAT`, chỉ trừ lượt khi AI trả lời thành công), `POST /api/luyen-tap-tiep` (`luyen_tap_service` chọn câu MC/SA theo đơn vị/mức/mã lỗi, tránh dạng vừa làm; `generate_exam_tu_danh_sach`).
+- **Giao diện**: khung "Em cần ôn thêm phần nào?" + 2 nút ở `lam_bai.html`; trang `teacher/phan_tich.html` + liên kết trong `_base_gv.html`.
+- Lưu ý: `app/templates/teacher/thong_ke.html` trên GitHub chỉ còn 268 byte (mất hết thẻ HTML) — trang `/gv/thong-ke` cũ đang hỏng, chưa sửa.
+- CẦN LÀM Ở NGOÀI CODE: chạy `sql/25_phan_tich_luot.sql` trên Supabase; KHÔNG cần tạo workflow n8n mới: "Hỏi thêm" dùng lại webhook gia sư `N8N_WEBHOOK_GIA_SU` (nhánh CHV_GiaSu nhận `cau_hoi` + `lenh_he_thong`); `N8N_WEBHOOK_DIEN_DAT` chỉ dùng nếu muốn tách riêng.
+- Test: `tests/test_ma_loi.py` (71), `tests/test_phan_tich.py` (11).
+- Toàn bộ test: 9808+ đạt; 4 lỗi có sẵn trên bản gốc (test_ma_tran_bai::test_kiem_tra_bao_dung_o_lech, test_xuat_word::test_cau_hong..., 2 test bản Anh L10_C4). `tests/test_l10_c4_tf_c.py` được sửa để bỏ macro ẩn trước khi so nội dung ý.

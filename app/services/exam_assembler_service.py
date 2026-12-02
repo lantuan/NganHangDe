@@ -31,6 +31,7 @@ from app.services.question_selector_service import (
 from app.services.exam_blueprint_service import build_blueprint, BlueprintError
 from app.services.hinh_ve_service import dich_hinh_trong_khoi
 from app.services.mapping_service import tim_dang_ngoai_yccd
+from app.services.ma_loi_service import ma_nang_luc_tu_id
 from app.services.generator_service import (
     call_generator, GeneratorNotFoundError, LoaiCauSaiError, CauHongError,
     chup_trang_thai_xoay, khoi_phuc_trang_thai_xoay, dat_hat_giong, KHOA_SINH,
@@ -423,6 +424,9 @@ def _sinh_cac_ma_de(lop, role, danh_sach_id, so_ma_de, cho_phep_thieu, lang, see
                 ban_ghi = {
                     "so_thu_tu": so_thu_tu,
                     "generator_id": ket_qua["generator_id"],
+                    # docs/31 (02/12/2026): de cham bai ghi duoc ma nang luc + dang ngoai YCCD vao chi_tiet_bai_lam
+                    "ma_nang_luc": ma_nang_luc_tu_id(ket_qua["generator_id"]),
+                    "ngoai_yccd": bool(dong_lt),
                     **dap_an,
                 }
                 if so_ma_de > 1:
@@ -767,3 +771,15 @@ def generate_exam_pdf_auto(
         ket_qua.pop("tieng_anh", None)              # chỉ có đáp án, không có PDF tiếng Anh
     ket_qua["blueprint"] = blueprint
     return ket_qua
+
+
+
+def generate_exam_tu_danh_sach(lop: int, tieu_de: str, role: str, danh_sach_id: list[dict],
+                               kem_tieng_anh: bool = False, bien_dich_ngay: bool = False) -> dict:
+    """Sinh đề từ DANH SÁCH CÂU ĐÃ CHỌN SẴN (vd "Luyện tập tiếp": câu chọn theo phổ kiến thức sai của học sinh, xem
+    luyen_tap_service). Cùng đường sinh/ghép với generate_exam_pdf_auto nhưng bỏ bước dựng blueprint."""
+    kq = _sinh_kem_tieng_anh(lop, tieu_de, role, danh_sach_id, None, False, kem_tieng_anh,
+                             chi_dap_an_en=kem_tieng_anh, bien_dich_ngay=bien_dich_ngay)
+    if kem_tieng_anh:
+        kq.pop("tieng_anh", None)
+    return kq

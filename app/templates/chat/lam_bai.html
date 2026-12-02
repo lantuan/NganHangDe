@@ -938,8 +938,71 @@ function veKetQua(ketQua) {
         '🔄 Làm đề khác cùng cấu trúc</button>';
     html += '<div id="loi-de-khac" class="ghi-chu-tl" style="display:none;margin-top:10px;"></div>';
 
+    html += '<div id="phan-tich-hs" style="margin-top:18px;"></div>';
     main.innerHTML = html;
     if (window.MathJax && MathJax.typesetPromise) { MathJax.typesetPromise([main]); }   // mất mạng chưa tải được MathJax: vẫn hiện đề
+    taiPhanTichHs(ketQua);
+}
+
+// ---- Phan tich sau cham bai (docs/31, buoc 4-5): quy tac co dinh, khong AI. "Hoi them" va "Luyen tap tiep" co han muc/ngay.
+function _chuongTuKetQua(ketQua) {
+    const dem = {};
+    (ketQua.chi_tiet || []).forEach(c => {
+        const m = /^(L\d+_C\d+)_/.exec(c.ma_nang_luc || '');
+        if (m) dem[m[1]] = (dem[m[1]] || 0) + 1;
+    });
+    const ds = Object.keys(dem).sort((a, b) => dem[b] - dem[a]);
+    return ds.length ? ds[0] : null;
+}
+function _thoat(s) { const d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }
+async function taiPhanTichHs(ketQua) {
+    const o = document.getElementById('phan-tich-hs');
+    const chuong = _chuongTuKetQua(ketQua);
+    if (!o || !chuong) return;
+    try {
+        const res = await fetch('/api/phan-tich/hoc-sinh?chuong=' + encodeURIComponent(chuong));
+        if (!res.ok) return;
+        const d = await res.json();
+        const NHOM = {yeu: 'Yếu', can_cung_co: 'Cần củng cố', vung: 'Vững'};
+        let h = '<h3 style="margin:0 0 6px;">Em cần ôn thêm phần nào?</h3>';
+        const ds = d.phan_tich.don_vi.filter(x => NHOM[x.nhom]);
+        if (!ds.length) h += '<div class="ghi-chu-tl">Chưa đủ dữ liệu (mỗi đơn vị kiến thức cần ít nhất 3 câu) để kết luận.</div>';
+        ds.forEach(x => {
+            h += '<div style="margin:4px 0;">• <strong>' + _thoat(x.don_vi) + '</strong> - ' + NHOM[x.nhom] + ' (đúng ' + Math.round(x.ti_le * 100) + '%)';
+            (x.ma_loi_hay_gap || []).filter(m => m.ten).slice(0, 1).forEach(m => {
+                h += '<br><span style="color:#475569">Hay mắc lỗi: ' + _thoat(m.ten) + '. Cách sửa: ' + _thoat(m.cach_sua || '') + '</span>';
+            });
+            h += '</div>';
+        });
+        h += '<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">' +
+            '<button class="nut-nop" id="nut-luyen-tap" onclick="luyenTapTiep(\'' + chuong + '\')">📚 Luyện tập tiếp (còn ' + d.luot_luyen_tap.con_lai + ' lần hôm nay)</button>' +
+            '<button class="nut-nop" id="nut-hoi-them" style="background:#64748b" onclick="hoiThemNhanXet(\'' + chuong + '\')">❓ Hỏi thêm (AI giải thích lại, còn ' + d.luot_hoi_ai.con_lai + ' lượt)</button></div>' +
+            '<div id="tra-loi-hoi-them" class="ghi-chu-tl" style="margin-top:8px;white-space:pre-wrap;"></div>';
+        o.innerHTML = h;
+    } catch (e) { /* khong co phan tich cung khong lam hong trang ket qua */ }
+}
+async function hoiThemNhanXet(chuong) {
+    const nut = document.getElementById('nut-hoi-them'), o = document.getElementById('tra-loi-hoi-them');
+    nut.disabled = true; o.textContent = 'Đang nhờ AI giải thích lại...';
+    try {
+        const res = await fetch('/api/phan-tich/hoi-them', {method: 'POST', headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({pham_vi: 'hoc_sinh', chuong: chuong})});
+        const d = await res.json().catch(() => ({}));
+        o.textContent = d.success ? d.tra_loi : (d.message || d.detail || 'Chưa hỏi được, em thử lại sau nhé.');
+    } catch (e) { o.textContent = 'Lỗi kết nối, em thử lại sau nhé.'; }
+    nut.disabled = false;
+}
+async function luyenTapTiep(chuong) {
+    const nut = document.getElementById('nut-luyen-tap'), o = document.getElementById('tra-loi-hoi-them');
+    nut.disabled = true; nut.textContent = 'Đang tạo đề luyện tập...';
+    try {
+        const res = await fetch('/api/luyen-tap-tiep', {method: 'POST', headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({chuong: chuong})});
+        const d = await res.json().catch(() => ({}));
+        if (d.success && d.url_lam_bai) { window.location.href = d.url_lam_bai + window.location.search; return; }
+        o.textContent = d.message || d.detail || 'Chưa tạo được đề, em thử lại sau nhé.';
+    } catch (e) { o.textContent = 'Lỗi kết nối, em thử lại sau nhé.'; }
+    nut.disabled = false; nut.textContent = '📚 Luyện tập tiếp';
 }
 
 // Sinh 1 de MOI cung cau truc voi de vua lam roi chuyen thang sang

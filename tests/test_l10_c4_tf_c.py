@@ -82,6 +82,7 @@ def test_moi_phat_bieu_dung_chan_tri():
             loai.add("hbh" if "bình hành" in debai else "tam_giac")
         assert len(ds) == 4
         for k, y in enumerate(ds):
+            y = [(re.sub(r"\\khoaloi\{[^}]*\} ?", "", t), g) for t, g in y]     # bỏ macro ẩn mã lỗi/đơn vị (docs/31)
             dung = [t for t, _ in y if r"\True" in t]
             sai = [t for t, _ in y if r"\True" not in t]
             assert len(set(dung)) >= 3 and len(set(sai)) >= 3, (s, k)

@@ -1,0 +1,243 @@
+"""
+Phân tích sau chấm bài + "Hỏi thêm AI" + "Luyện tập tiếp" (docs/31, bước 4-5) - CLAUDE THEM 02/12/2026, cô Lan duyệt lại.
+
+Lần đầu luôn là QUY TẮC CỐ ĐỊNH (phan_tich_service, không AI). Chỉ khi bấm "Hỏi thêm" mới gọi AI diễn đạt lại, và mỗi lần
+bấm bị KHOÁ theo hạn mức ngày (han_muc_service). Văn bản gốc để AI diễn đạt do SERVER dựng lại, không nhận từ trình duyệt.
+Hàm khai báo `def` (không `async def`) để FastAPI chạy trong thread pool (xem docs v2.56).
+"""
+import httpx
+from fastapi import APIRouter, HTTPException, Request
+from fastapi.responses import HTMLResponse
+from fastapi.templating import Jinja2Templates
+from pydantic import BaseModel
+
+from app.core import config
+from app.core.lop_config import DANH_SACH_LOP
+from app.core.deps import get_current_user, yeu_cau_giao_vien
+from app.services import han_muc_service, history_service, luyen_tap_service, phan_tich_service, profile_service
+from app.services.exam_assembler_service import AssembleError, generate_exam_tu_danh_sach
+
+router = APIRouter()
+templates = Jinja2Templates(directory="app/templates")
+
+
+def _chuong_hop_le(chuong: str | None) -> str | None:
+    import re
+    if chuong is None or chuong == "":
+        return None
+    if not re.fullmatch(r"L\d+_C\d+", chuong):
+        raise HTTPException(400, "Chương phải có dạng L10_C4.")
+    return chuong
+
+
+def _loc_chuong(pt: dict, chuong: str | None) -> dict:
+    if not chuong:
+        return pt
+    return {**pt, "don_vi": [d for d in pt["don_vi"] if d["don_vi"].startswith(chuong + "_")]}
+
+
+def _phan_tich_cua_hoc_sinh(student_id: str, chuong: str | None) -> dict:
+    ls = history_service.lay_lich_su_hoc_sinh(student_id)
+    return _loc_chuong(phan_tich_service.phan_tich_hoc_sinh(phan_tich_service.su_kien_tu_lich_su(ls)), chuong)
+
+
+def _van_ban_hoc_sinh(pt: dict) -> str:
+    """Văn bản quy tắc cố định cho học sinh: đơn vị yếu + cách sửa."""
+    dong = []
+    for d in [x for x in pt["don_vi"] if x["nhom"] in ("yeu", "can_cung_co")][:5]:
+        ten = "yếu" if d["nhom"] == "yeu" else "cần củng cố"
+        s = f"Đơn vị {d['don_vi']} ({ten}, đúng {round(d['ti_le'] * 100)}%)."
+        if d["ma_loi_hay_gap"] and d["ma_loi_hay_gap"][0]["ten"]:
+            m = d["ma_loi_hay_gap"][0]
+            s += f" Em hay mắc lỗi: {m['ten']}."
+            if m["cach_sua"]:
+                s += f" Cách sửa: {m['cach_sua']}"
+        dong.append(s)
+    return "\n".join(dong) or "Chưa có đơn vị kiến thức nào ở mức yếu hoặc cần củng cố."
+
+
+def _thong_ke_lop(khoi, lop, chuong) -> tuple[dict, list[str]]:
+    rows = history_service.lay_thong_ke_nang_luc(khoi=khoi, lop=lop)      # mới nhất trước
+    theo_hs: dict[str, list[dict]] = {}
+    ten: dict[str, str] = {}
+    for r in rows:
+        theo_hs.setdefault(r["student_id"], []).append(r)
+        ten[r["student_id"]] = r["ho_ten"]
+    pt_hs = {sid: _loc_chuong(phan_tich_service.phan_tich_hoc_sinh(phan_tich_service.su_kien_tu_lich_su(ls)), chuong)
+             for sid, ls in theo_hs.items()}
+    tk = phan_tich_service.thong_ke_lop(pt_hs, ten)
+    return tk, phan_tich_service.goi_y_giao_vien(tk)
+
+
+@router.get("/api/phan-tich/hoc-sinh")
+def phan_tich_hoc_sinh_endpoint(request: Request, chuong: str | None = None):
+    user = get_current_user(request)
+    if user is None:
+        raise HTTPException(401, "Em cần đăng nhập.")
+    chuong = _chuong_hop_le(chuong)
+    pt = _phan_tich_cua_hoc_sinh(user.id, chuong)
+    la_gv = profile_service.la_giao_vien(user.id)
+    return {"success": True, "phan_tich": pt, "nhan_xet": _van_ban_hoc_sinh(pt),
+            "luot_hoi_ai": han_muc_service.lay_luot(user.id, "hoi_ai", la_gv),
+            "luot_luyen_tap": han_muc_service.lay_luot(user.id, "luyen_tap", la_gv)}
+
+
+@router.get("/gv/phan-tich", response_class=HTMLResponse)
+def phan_tich_lop_page(request: Request):
+    user = get_current_user(request)
+    chan = yeu_cau_giao_vien(request, user)
+    if chan is not None:
+        return chan
+    return templates.TemplateResponse(request=request, name="teacher/phan_tich.html",
+                                      context={"danh_sach_lop": DANH_SACH_LOP})
+
+
+@router.get("/gv/phan-tich/data")
+def phan_tich_lop_endpoint(request: Request, khoi: str | None = None, lop: str | None = None, chuong: str | None = None):
+    user = get_current_user(request)
+    chan = yeu_cau_giao_vien(request, user)
+    if chan is not None:
+        return chan
+    chuong = _chuong_hop_le(chuong)
+    tk, goi_y = _thong_ke_lop(khoi, lop, chuong)
+    return {"success": True, "thong_ke": tk, "goi_y": goi_y,
+            "luot_hoi_ai": han_muc_service.lay_luot(user.id, "hoi_ai", True)}
+
+
+class HoiThemRequest(BaseModel):
+    pham_vi: str                       # "hoc_sinh" | "lop"
+    chuong: str | None = None
+    khoi: str | None = None
+    lop: str | None = None
+
+
+_LENH_DIEN_DAT = {
+    "hoc_sinh": ("Bạn là thầy/cô dạy Toán THPT ở Việt Nam. Dưới đây là nhận xét TỰ ĐỘNG về phần kiến thức học sinh còn yếu. "
+                 "Hãy diễn đạt lại bằng tiếng Việt thật dễ hiểu, thân thiện, ngắn gọn (tối đa 8 câu), giải thích vì sao hay sai và cách sửa. "
+                 "KHÔNG thêm số liệu, tên đơn vị kiến thức hay kết luận mới ngoài văn bản được đưa."),
+    "giao_vien": ("Bạn là tổ trưởng chuyên môn Toán THPT ở Việt Nam. Dưới đây là thống kê TỰ ĐỘNG về kiến thức yếu của một lớp. "
+                  "Hãy diễn đạt lại thành đề xuất ngắn gọn, thực tế cho giáo viên bộ môn (tối đa 10 câu): trọng tâm cần bổ trợ và cách dạy bù. "
+                  "KHÔNG thêm số liệu hay kết luận mới ngoài văn bản được đưa."),
+}
+
+
+def _goi_dien_dat(doi_tuong: str, van_ban_goc: str) -> str:
+    """Nhờ AI diễn đạt lại nhận xét. Dùng lại webhook n8n sẵn có (N8N_WEBHOOK_DIEN_DAT, thiếu thì dùng N8N_WEBHOOK_GIA_SU:
+    nhánh CHV_GiaSu nhận cau_hoi + lenh_he_thong). Lỗi -> HTTPException 502 (không trừ lượt)."""
+    url = config.N8N_WEBHOOK_DIEN_DAT or config.N8N_WEBHOOK_GIA_SU
+    if not url:
+        raise HTTPException(503, "Chưa cấu hình webhook n8n (N8N_WEBHOOK_GIA_SU) nên chưa dùng được 'Hỏi thêm'.")
+    try:
+        r = httpx.post(url, json={"cau_hoi": van_ban_goc, "lenh_he_thong": _LENH_DIEN_DAT[doi_tuong],
+                                  "lich_su": [], "loai": "dien_dat"}, timeout=60.0)
+        r.raise_for_status()
+        try:
+            d = r.json()
+        except Exception:
+            return r.text.strip()
+        if isinstance(d, list) and d:
+            d = d[0]
+        if isinstance(d, dict):
+            for khoa in ("tra_loi", "output", "text", "message", "answer"):
+                if d.get(khoa):
+                    return str(d[khoa]).strip()
+        return str(d).strip()
+    except Exception as e:
+        print("LOI GOI N8N DIEN DAT:", e)
+        raise HTTPException(502, "AI đang bận, chưa diễn đạt lại được. Lượt hỏi của bạn không bị trừ.")
+
+
+@router.post("/api/phan-tich/hoi-them")
+def hoi_them_endpoint(request: Request, payload: HoiThemRequest):
+    user = get_current_user(request)
+    if user is None:
+        raise HTTPException(401, "Cần đăng nhập.")
+    la_gv = profile_service.la_giao_vien(user.id)
+    chuong = _chuong_hop_le(payload.chuong)
+    if payload.pham_vi == "lop":
+        if not la_gv:
+            raise HTTPException(403, "Chỉ giáo viên xem được thống kê lớp.")
+        _, goi_y = _thong_ke_lop(payload.khoi, payload.lop, chuong)
+        van_ban, doi_tuong = "\n".join(goi_y), "giao_vien"
+    elif payload.pham_vi == "hoc_sinh":
+        van_ban, doi_tuong = _van_ban_hoc_sinh(_phan_tich_cua_hoc_sinh(user.id, chuong)), "hoc_sinh"
+    else:
+        raise HTTPException(400, "pham_vi phải là 'hoc_sinh' hoặc 'lop'.")
+    if not van_ban.strip():
+        return {"success": False, "message": "Chưa có nội dung để diễn đạt lại."}
+    ok, t = han_muc_service.duoc_phep(user.id, "hoi_ai", la_gv)
+    if not ok:
+        return {"success": False, "message": f"Hôm nay đã dùng hết {t['gioi_han']} lượt 'Hỏi thêm'. Mai thử lại nhé.", "luot": t}
+    tra_loi = _goi_dien_dat(doi_tuong, van_ban)
+    han_muc_service.tru_luot(user.id, "hoi_ai", la_gv)
+    return {"success": True, "tra_loi": tra_loi, "luot": han_muc_service.lay_luot(user.id, "hoi_ai", la_gv)}
+
+
+class LuyenTapRequest(BaseModel):
+    chuong: str                        # vd "L10_C4": luyện tập trong CHÍNH chương vừa kiểm tra
+    so_cau: int | None = None
+
+
+@router.post("/api/luyen-tap-tiep")
+def luyen_tap_tiep_endpoint(request: Request, payload: LuyenTapRequest):
+    """Học sinh bấm "Luyện tập tiếp": đề từ phổ kiến thức sai trong chương. Quy tắc cố định, KHÔNG gọi AI; chỉ bị
+    khoá số lần/ngày. Trả {de_id, url_lam_bai}; trang làm bài/chấm dùng lại luồng sẵn có."""
+    import re as _re
+    import uuid
+    user = get_current_user(request)
+    if user is None:
+        raise HTTPException(401, "Em cần đăng nhập.")
+    chuong = _chuong_hop_le(payload.chuong)
+    if not chuong:
+        raise HTTPException(400, "Cần nêu chương, vd L10_C4.")
+    lop, chuong_so = (int(x) for x in _re.fullmatch(r"L(\d+)_C(\d+)", chuong).groups())
+    if lop not in (10, 11, 12):
+        raise HTTPException(400, "Lớp phải là 10, 11 hoặc 12.")
+    so_cau = payload.so_cau or config.LUYEN_TAP_SO_CAU_MAC_DINH
+    if not 3 <= so_cau <= 30:
+        raise HTTPException(400, "Số câu luyện tập từ 3 đến 30.")
+
+    la_gv = profile_service.la_giao_vien(user.id)
+    ok, t = han_muc_service.duoc_phep(user.id, "luyen_tap", la_gv)
+    if not ok:
+        return {"success": False, "message": f"Hôm nay đã luyện tập hết {t['gioi_han']} lần. Mai em luyện tiếp nhé.", "luot": t}
+
+    ls = history_service.lay_lich_su_hoc_sinh(user.id)
+    pt = _loc_chuong(phan_tich_service.phan_tich_hoc_sinh(phan_tich_service.su_kien_tu_lich_su(ls)), chuong)
+    ke_hoach = phan_tich_service.ke_hoach_luyen_tap(pt, so_cau, chuong)
+    if not ke_hoach:
+        return {"success": False, "message": "Em chưa có bài kiểm tra nào trong chương này nên chưa xác định được phần cần luyện. "
+                                             "Hãy làm một đề kiểm tra chương trước nhé."}
+    # Các dạng đã làm ở 3 lần gần nhất -> tránh lặp: question_id có đuôi _NN (số hàm), bỏ đi còn mapping id.
+    da_lam = set()
+    for r in ls[:3]:
+        for c in r.get("chi_tiet_bai_lam") or []:
+            q = c.get("generator_id") or c.get("question_id") or ""
+            da_lam.add(_re.sub(r"_\d{2}$", "", q))
+    ds = luyen_tap_service.chon_cau_luyen_tap(lop, chuong_so, ke_hoach, da_lam)
+    if len(ds) < 3:
+        return {"success": False, "message": "Ngân hàng chưa đủ câu cho phần em cần luyện trong chương này."}
+    try:
+        result = generate_exam_tu_danh_sach(lop, f"Luyện tập tiếp - chương {chuong_so}", "student", ds)
+    except AssembleError as e:
+        raise HTTPException(400, detail=str(e))
+    de_id = history_service.luu_de_da_sinh(
+        user_id=user.id, conversation_id=str(uuid.uuid4()), lop=lop, role="student",
+        loai_he_so="LuyenTap", ki_thi=None, pham_vi_chuong=str(chuong_so),
+        blueprint={"tieu_de": f"Luyện tập tiếp - chương {chuong_so}", "luyen_tap_tiep": True, "ke_hoach": ke_hoach,
+                   "cho_phep_thieu": True, "canh_bao_ngoai_yccd": result.get("canh_bao_ngoai_yccd") or []},
+    )
+    if not de_id:
+        raise HTTPException(500, "Đã sinh được đề nhưng chưa lưu được. Em thử lại nhé.")
+    history_service.luu_file_de(de_id, "de", result["pdf_path"])
+    history_service.luu_file_de(de_id, "tex", result["tex_path"])
+    if result.get("pdf_loigiai_path"):
+        history_service.luu_file_de(de_id, "loigiai", result["pdf_loigiai_path"])
+    if result.get("dap_an_json_path"):
+        history_service.luu_file_de(de_id, "dapan_json", result["dap_an_json_path"])
+    if result.get("cho_bien_dich"):
+        from app.routers.exam import _bien_dich_nen_de_hoc_sinh
+        _bien_dich_nen_de_hoc_sinh(result["tex_path"])
+    han_muc_service.tru_luot(user.id, "luyen_tap", la_gv)
+    return {"success": True, "de_id": de_id, "url_lam_bai": f"/lam-bai/{de_id}", "ke_hoach": ke_hoach,
+            "so_cau_da_sinh": result.get("so_cau_da_sinh"), "luot": han_muc_service.lay_luot(user.id, "luyen_tap", la_gv)}

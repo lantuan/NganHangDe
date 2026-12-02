@@ -2442,6 +2442,9 @@ def L10_C4_TF_A_01(socau, socot=1):
 
     CLAUDE THEM 28/09/2026 - co Lan kiem tra lai ID va mo ta.
     """
+    # Đơn vị + mức từng ý (CLAUDE GAN 02/12/2026 - cô Lan duyệt). Đơn vị phải có thật; mức do người viết hàm khai báo.
+    # Đơn vị chưa mã hoá lỗi -> mọi ý sai ghi .00 (số 0 trong y_sai).
+    MA_A, MA_B, MA_C, MA_D = ("L10_C4_B7_NB038", "L10_C4_B8_TH040", "L10_C4_B8_VD040", "L10_C4_B8_VDC040")
     BO_TEN = ["ABCD", "MNPQ"]
     gt = []
     while len(gt) < socau:
@@ -2471,40 +2474,40 @@ def L10_C4_TF_A_01(socau, socot=1):
         ds_abcd = (
             # a) NB - nhắc lại một tính chất
             [
-                (r"{\True $%s = %s$}" % (_vt(A, B), _vt(D, C)),
+                (y_dung(MA_A, r"{\True $%s = %s$}" % (_vt(A, B), _vt(D, C))),
                  r"Đúng. Trong hình bình hành, $%s$ song song và bằng $%s$, "
                  r"lại cùng hướng, nên hai vectơ bằng nhau."
                  % (A + B, D + C)),
-                (r"{$%s = %s$}" % (_vt(A, B), _vt(C, D)),
+                (y_sai(MA_A, 0, r"{$%s = %s$}" % (_vt(A, B), _vt(C, D))),
                  r"Sai. $%s$ và $%s$ cùng độ dài nhưng \textbf{ngược hướng}, "
                  r"chúng là hai vectơ đối nhau." % (_vt(A, B), _vt(C, D))),
             ],
             # b) TH - thay vào đúng một quy tắc
             [
-                (r"{\True $%s + %s = %s$}" % (_vt(A, B), _vt(A, D), _vt(A, C)),
+                (y_dung(MA_B, r"{\True $%s + %s = %s$}" % (_vt(A, B), _vt(A, D), _vt(A, C))),
                  r"Đúng. Đây chính là quy tắc hình bình hành: tổng hai vectơ "
                  r"cùng xuất phát từ $%s$ là vectơ đường chéo xuất phát từ "
                  r"$%s$." % (A, A)),
-                (r"{$%s + %s = %s$}" % (_vt(A, B), _vt(A, D), _vt(B, D)),
+                (y_sai(MA_B, 0, r"{$%s + %s = %s$}" % (_vt(A, B), _vt(A, D), _vt(B, D))),
                  r"Sai. $%s$ là vectơ \textbf{hiệu} $%s - %s$, không phải "
                  r"tổng." % (_vt(B, D), _vt(A, D), _vt(A, B))),
             ],
             # c) VD - phải dùng được tính chất giao điểm hai đường chéo
             [
-                (r"{\True $%s + %s = %s$}" % (_vt(O, A), _vt(O, C), kh),
+                (y_dung(MA_C, r"{\True $%s + %s = %s$}" % (_vt(O, A), _vt(O, C), kh)),
                  r"Đúng. Hai đường chéo của hình bình hành cắt nhau tại "
                  r"trung điểm mỗi đường nên $%s$ là trung điểm $%s$; do đó "
                  r"$%s$ và $%s$ là hai vectơ đối nhau."
                  % (O, A + C, _vt(O, A), _vt(O, C))),
-                (r"{$%s + %s = %s$}" % (_vt(O, A), _vt(O, B), kh),
+                (y_sai(MA_C, 0, r"{$%s + %s = %s$}" % (_vt(O, A), _vt(O, B), kh)),
                  r"Sai. $%s$ là trung điểm của $%s$ chứ không phải của $%s$, "
                  r"nên $%s$ và $%s$ không đối nhau."
                  % (O, A + C, A + B, _vt(O, A), _vt(O, B))),
             ],
             # d) VDC - phải tự ghép hai quy tắc, không có công thức sẵn
             [
-                (r"{\True $%s + %s + %s + %s = %s$}"
-                 % (_vt(A, B), _vt(A, D), _vt(C, B), _vt(C, D), kh),
+                (y_dung(MA_D, r"{\True $%s + %s + %s + %s = %s$}"
+                 % (_vt(A, B), _vt(A, D), _vt(C, B), _vt(C, D), kh)),
                  r"Đúng. Theo quy tắc hình bình hành, $%s + %s = %s$ và "
                  r"$%s + %s = %s$."
                  % (_vt(A, B), _vt(A, D), _vt(A, C),
@@ -2512,8 +2515,8 @@ def L10_C4_TF_A_01(socau, socot=1):
                  "\\\\\n"
                  r"Mà $%s$ và $%s$ là hai vectơ đối nhau nên tổng bằng $%s$."
                  % (_vt(A, C), _vt(C, A), kh)),
-                (r"{$%s + %s + %s + %s = 2%s$}"
-                 % (_vt(A, B), _vt(A, D), _vt(C, B), _vt(C, D), _vt(A, C)),
+                (y_sai(MA_D, 0, r"{$%s + %s + %s + %s = 2%s$}"
+                 % (_vt(A, B), _vt(A, D), _vt(C, B), _vt(C, D), _vt(A, C))),
                  r"Sai. Tổng bằng $%s + %s = %s$, không phải $2%s$."
                  % (_vt(A, C), _vt(C, A), kh, _vt(A, C))),
             ])
@@ -2535,6 +2538,8 @@ def L10_C4_TF_B_01(socau, socot=1):
         if w not in gt:
             gt.append(w)
 
+    # Đơn vị + mức từng ý (CLAUDE GAN 02/12/2026 - cô Lan duyệt); đơn vị chưa mã hoá lỗi -> ý sai ghi .00
+    MA_A, MA_B, MA_C, MA_D = ("L10_C4_B10_NB049", "L10_C4_B10_TH051", "L10_C4_B10_VD054", "L10_C4_B10_VDC054")
     cauTF = ''
     for xa, ya, u, v, r in gt:
         xb, yb = xa + u, ya + v
@@ -2548,28 +2553,28 @@ def L10_C4_TF_B_01(socau, socot=1):
         ds_abcd = (
             # a) NB - nhắc lại một công thức
             [
-                (r"{\True $%s = %s$}" % (_vt("A", "B"), _toado(u, v)),
+                (y_dung(MA_A, r"{\True $%s = %s$}" % (_vt("A", "B"), _toado(u, v))),
                  r"Đúng. Toạ độ vectơ bằng toạ độ điểm cuối trừ toạ độ điểm "
                  r"đầu: $%s = \left(%d - \left(%d\right);\ %d - "
                  r"\left(%d\right)\right) = %s$."
                  % (_vt("A", "B"), xb, xa, yb, ya, _toado(u, v))),
-                (r"{$%s = %s$}" % (_vt("A", "B"), _toado(-u, -v)),
+                (y_sai(MA_A, 0, r"{$%s = %s$}" % (_vt("A", "B"), _toado(-u, -v))),
                  r"Sai. $%s$ mới là vectơ $%s$; lấy điểm đầu trừ điểm cuối "
                  r"là ngược." % (_toado(-u, -v), _vt("B", "A"))),
             ],
             # b) TH - thay số vào đúng một công thức
             [
-                (r"{\True $AB = %d$}" % r,
+                (y_dung(MA_B, r"{\True $AB = %d$}" % r),
                  r"Đúng. $AB = \sqrt{\left(%d\right)^2 + \left(%d\right)^2} "
                  r"= \sqrt{%d} = %d$." % (u, v, u * u + v * v, r)),
-                (r"{$AB = %d$}" % (abs(u) + abs(v)),
+                (y_sai(MA_B, 0, r"{$AB = %d$}" % (abs(u) + abs(v))),
                  r"Sai. $%d$ là tổng hai toạ độ chứ không phải độ dài; "
                  r"$AB = \sqrt{%d} = %d$."
                  % (abs(u) + abs(v), u * u + v * v, r)),
             ],
             # c) VD - phải tính được tích vô hướng mới kết luận được
             [
-                (r"{\True Tam giác $ABC$ vuông tại $A$}",
+                (y_dung(MA_C, r"{\True Tam giác $ABC$ vuông tại $A$}"),
                  r"Đúng. $%s = %s$, $%s = %s$ nên "
                  r"$%s \cdot %s = \left(%d\right)\left(%d\right) + "
                  r"\left(%d\right)\left(%d\right) = 0$."
@@ -2578,19 +2583,19 @@ def L10_C4_TF_B_01(socau, socot=1):
                     u, -v, v, u) +
                  "\\\\\n"
                  r"Tích vô hướng bằng $0$ nên hai vectơ vuông góc."),
-                (r"{Tam giác $ABC$ vuông tại $B$}",
+                (y_sai(MA_C, 0, r"{Tam giác $ABC$ vuông tại $B$}"),
                  r"Sai. Tính $%s \cdot %s$ thì được $0$, nên góc vuông ở "
                  r"đỉnh $A$ chứ không phải đỉnh $B$."
                  % (_vt("A", "B"), _vt("A", "C"))),
             ],
             # d) VDC - phải tự nghĩ ra cách, không có công thức sẵn
             [
-                (r"{\True Diện tích tam giác $ABC$ bằng $%s$}" % _xx4(S),
+                (y_dung(MA_D, r"{\True Diện tích tam giác $ABC$ bằng $%s$}" % _xx4(S)),
                  r"Đúng. Tam giác vuông tại $A$ và $AB = AC = %d$ nên"
                  "\\\\\n"
                  r"$S = \dfrac{1}{2}\cdot AB\cdot AC = "
                  r"\dfrac{1}{2}\cdot %d\cdot %d = %s$." % (r, r, r, _xx4(S))),
-                (r"{Diện tích tam giác $ABC$ bằng $%d$}" % (r * r),
+                (y_sai(MA_D, 0, r"{Diện tích tam giác $ABC$ bằng $%d$}" % (r * r)),
                  r"Sai. $%d$ là tích $AB \cdot AC$; diện tích tam giác vuông "
                  r"bằng \textbf{một nửa} tích hai cạnh góc vuông, tức là "
                  r"$%s$." % (r * r, _xx4(S))),
@@ -3387,7 +3392,12 @@ def _c4_do_dai(so):
         v, L = random.choice([((A, C), cheo), ((B, D), cheo), ((O, A), cheo / 2), ((C, O), cheo / 2), ((D, B), cheo)])
         ly = (r"$%s = %s = \sqrt{%s^{2} + %s^{2}} = %s$ (định lí Pythagore)" % (A + C, B + D, _c4_ng(p), _c4_ng(q), _c4_tx(cheo))
               + ("" if O not in v else r", $%s$ là trung điểm của đường chéo nên $%s = \dfrac{%s}{2} = %s$" % (O, v[0] + v[1], A + C, _c4_tx(cheo / 2))))
-        return mo, v, L, ly, [p + q, cheo / 2 if O not in v else cheo, abs(q - p) if p != q else 2 * p], H
+        # KHOA LOI (02/12/2026, docs/31) - CLAUDE THEM, co Lan duyet lai: (gia tri nhieu, khoa loi)
+        return mo, v, L, ly, [
+            (p + q, "01"),                                              # AC = AB + AD thay vi Pythagore
+            (cheo / 2, "03") if O not in v else (cheo, "04"),  # nham giua duong cheo va nua duong cheo
+            (abs(q - p), "02") if p != q else 2 * p,                    # lay hieu hai canh
+        ], H
     if kieu == "vuong":
         H = _c4_hinh("vuong")
         A, B, C, D = H["da_giac"]
@@ -3400,7 +3410,15 @@ def _c4_do_dai(so):
             ly += r", $%s$ là trung điểm của đường chéo nên $%s = \dfrac{%s}{2} = %s$" % (O, v[0] + v[1], A + C, _c4_tx(cheo / 2))
         elif v == (C, D):
             ly = r"$%s = %s$ (cạnh hình vuông)" % (C + D, _c4_tx(a))
-        return mo, v, L, ly, [a, 2 * a, cheo / 2 if O not in v else cheo, a * _sq4(3)], H
+        # KHOA LOI (02/12/2026, docs/31) - CLAUDE THEM, co Lan duyet lai
+        if v == (C, D):      # dap so la chinh canh a: cac nhieu khac khong co khoa chac chan
+            return mo, v, L, ly, [a, 2 * a, cheo / 2 if O not in v else cheo, a * _sq4(3)], H
+        return mo, v, L, ly, [
+            (a, "05"),                                            # lay do dai canh lam dap so
+            (2 * a, "01") if O not in v else 2 * a,                     # AC = AB + BC thay vi Pythagore
+            (cheo / 2, "03") if O not in v else (cheo, "04"),
+            a * _sq4(3),
+        ], H
     if kieu == "thoi":
         H = _c4_hinh("thoi")
         A, B, C, D = H["da_giac"]
@@ -3446,6 +3464,20 @@ def _c4_do_dai(so):
     return mo, v, L, ly, [a, a * _sq4(3), a * _sq4(3) / 2, a / 2, a * _sq4(2) / 2], H
 
 
+def _c4_nhieu(ung, dap):
+    """Doi danh sach nhieu cua _c4_do_dai (gia tri hoac (gia tri, khoa loi)) thanh chuoi "$...$" (kem khoa loi neu co),
+    bo trung, bo dap so. Hai nhieu trung chuoi thi giu cai CO khoa. (02/12/2026, docs/31)"""
+    kq = {}
+    for x in ung:
+        gt, khoa = x if isinstance(x, tuple) else (x, None)
+        chuoi = "$%s$" % _c4_tx(gt)
+        if chuoi == dap:
+            continue
+        if chuoi not in kq or (khoa and not getattr(kq[chuoi], "khoa", None)):
+            kq[chuoi] = loi(khoa, chuoi) if khoa else chuoi
+    return list(kq.values())
+
+
 def _c4_tx(x):
     """Viết độ dài kiểu đề thi: a\\sqrt{3}, \\dfrac{a\\sqrt{3}}{2}, 2a, 10, 5\\sqrt{2}..."""
     x = _ns4(x)
@@ -3481,7 +3513,7 @@ def L10_C4_B7_TH037_MC_A_01(socau, dang=1):
     while so < socau:
         mo, v, L, ly, ung, H = _c4_do_dai(False)
         dap = "$%s$" % _c4_tx(L)
-        nh = [u for u in dict.fromkeys("$%s$" % _c4_tx(x) for x in ung) if u != dap]
+        nh = _c4_nhieu(ung, dap)
         if len(nh) < 3:
             continue
         so += 1
@@ -3509,8 +3541,13 @@ def L10_C4_B7_TH037_SA_A_01(socau, dang=2):
         chinh_xac = abs(gt - round(gt, 1)) < 1e-9
         debai = mo + r" Tính độ dài của vectơ $%s$%s." % (_vt(*v), "" if chinh_xac else " (làm tròn kết quả đến hàng phần mười)")
         giai = ly + r".\\ Vậy $\left|%s\right| = %s %s %s$." % (_vt(*v), _c4_tx(L), "=" if chinh_xac else r"\approx", s)
-        nh = [_xx4(round(float(x), 1), 1) for x in ung]
-        nh = [x for x in dict.fromkeys(nh) if x != s and len(x) <= 4]
+        nhd = {}                       # nhieu -> khoa loi (docs/31, 02/12/2026); trung gia tri thi uu tien cai co khoa
+        for x in ung:
+            gt_x, khoa = x if isinstance(x, tuple) else (x, None)
+            t = _xx4(round(float(gt_x), 1), 1)
+            if t != s and len(t) <= 4 and (t not in nhd or (khoa and not getattr(nhd[t], "khoa", None))):
+                nhd[t] = loi(khoa, t) if khoa else t
+        nh = list(nhd.values())
         cau += MC_SA_answer_const(debai, s, (nh + ["1", "2", "3"])[:3] if len(nh) < 3 else nh[:3], giai, _c4_tikz(H), 0, dang)
     return cau
 
@@ -5184,6 +5221,9 @@ def L10_C4_TF_C_01(socau, socot=1):
         kho = [_tfc_loc(y) for y in _tfc_y(H)]
         if any(sum(1 for t, _ in y if r"\True" in t) < 3 or sum(1 for t, _ in y if r"\True" not in t) < 3 for y in kho):
             continue
+        # Đơn vị + mức từng ý (CLAUDE GAN 02/12/2026 - cô Lan duyệt); đơn vị chưa mã hoá lỗi -> ý sai ghi .00
+        ma_y = ("L10_C4_B7_NB038", "L10_C4_B7_TH037", "L10_C4_B8_VD040", "L10_C4_B8_VDC040")
+        kho = [[(y_dung(ma, t) if r"\True" in t else y_sai(ma, 0, t), g) for t, g in y] for ma, y in zip(ma_y, kho)]
         debai = H["mo"] + " Xét tính đúng sai của các khẳng định sau:"
         cauTF += TF_baitoan_du(debai, kho, _c4_tikz(H), 0, socot)
         da += 1

@@ -344,3 +344,21 @@ def xoa_de_cua_giao_vien(user_id, de_ids=None) -> dict:
             print("LOI XOA DE %s: %s" % (de_id, e))
             ket_qua["khong_xoa_duoc"] += 1
     return ket_qua
+
+
+def lay_lich_su_hoc_sinh(student_id, limit=30):
+    """Các lần chấm của MỘT học sinh, MỚI NHẤT TRƯỚC (exam_history.diem + chi_tiet_bai_lam) - dùng cho
+    phan_tich_service. Trả [] nếu lỗi/chưa có (không làm sập trang phân tích)."""
+    try:
+        kq = (
+            supabase.table("exam_history")
+            .select("diem, chi_tiet_bai_lam, created_at")
+            .eq("student_id", student_id)
+            .order("created_at", desc=True)
+            .limit(limit)
+            .execute()
+        )
+        return kq.data or []
+    except Exception as e:
+        print("LOI LAY LICH SU HOC SINH:", e)
+        return []

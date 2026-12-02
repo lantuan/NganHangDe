@@ -1,0 +1,133 @@
+"""Phân tích sau chấm bài (quy tắc cố định, không AI) - 02/12/2026."""
+import sys
+from pathlib import Path
+
+GOC = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(GOC))
+
+from app.services import phan_tich_service as PT  # noqa: E402
+
+
+def mc(mnl, dung, ma_loi=None, ngoai=False):
+    return {"loai_cau": "MC", "ma_nang_luc": mnl, "dung_sai_hoac_diem": dung, "ma_loi": ma_loi, "ngoai_yccd": ngoai}
+
+
+def test_tach_ma():
+    assert PT.tach_ma_nang_luc("L10_C4_B7_TH037") == ("L10_C4_B7_037", "TH")
+    assert PT.tach_ma_nang_luc("L10_C4_B8_VDC040") == ("L10_C4_B8_040", "VDC")
+    assert PT.tach_ma_nang_luc("L10_C4_TF_A") is None
+    assert PT.tach_ma_loi("L10_C4_B7_TH037.01") == ("L10_C4_B7_TH037", "01")
+
+
+def test_tf_tach_theo_y_va_dung_don_vi_rieng():
+    c = {"loai_cau": "TF", "ma_nang_luc": None, "chi_tiet_tung_y": {"a": True, "b": False, "c": True, "d": False},
+         "don_vi_y": {"a": "L10_C4_B7_NB038", "b": "L10_C4_B8_TH040", "c": "L10_C4_B8_VD040", "d": "L10_C4_B8_VDC040"},
+         "ma_loi": {"b": "L10_C4_B8_TH040.00", "d": "L10_C4_B8_VDC040.99"}}
+    ev = PT.tach_su_kien([c, {"loai_cau": "TL"}, mc(None, True)])
+    assert [(e["don_vi"], e["muc"], e["dung"]) for e in ev] == [
+        ("L10_C4_B7_038", "NB", True), ("L10_C4_B8_040", "TH", False), ("L10_C4_B8_040", "VD", True), ("L10_C4_B8_040", "VDC", False)]
+    assert ev[1]["ma_loi"] == "L10_C4_B8_TH040.00" and ev[0]["ma_loi"] is None
+
+
+def test_nguong_va_toi_thieu():
+    ev = PT.tach_su_kien([mc("L10_C4_B7_TH037", False, "L10_C4_B7_TH037.01")] * 2)
+    assert PT.phan_tich_hoc_sinh(ev)["don_vi"][0]["nhom"] == "chua_du_du_lieu"          # 2 < 3 sự kiện
+    nhom = lambda d, s: PT.phan_tich_hoc_sinh(PT.tach_su_kien([mc("L10_C4_B7_TH037", True)] * d + [mc("L10_C4_B7_TH037", False)] * s))["don_vi"][0]["nhom"]
+    assert nhom(1, 3) == "yeu" and nhom(2, 2) == "can_cung_co" and nhom(3, 1) == "vung" and nhom(3, 0) == "vung"
+
+
+def test_lan_gan_nhat_nang_hon_va_ngoai_yccd_khong_tinh_yeu():
+    cu = [mc("L10_C4_B7_TH037", False)] * 3
+    moi = [mc("L10_C4_B7_TH037", True)] * 3
+    ev = PT.tach_su_kien(moi, 0) + PT.tach_su_kien(cu, 1)
+    d = PT.phan_tich_hoc_sinh(ev)["don_vi"][0]
+    assert d["ti_le"] > 0.5 and d["nhom"] != "yeu"                                      # tiến bộ -> hết yếu
+    ev = PT.tach_su_kien([mc("L10_C4_B7_TH037", False, ngoai=True)] * 4)
+    d = PT.phan_tich_hoc_sinh(ev)["don_vi"][0]
+    assert d["nhom"] == "chua_du_du_lieu" and d["chi_ngoai_yccd"] is True
+
+
+def test_ma_loi_hay_gap_lay_cach_sua_tu_bang():
+    ev = PT.tach_su_kien([mc("L10_C4_B7_TH037", False, "L10_C4_B7_TH037.01")] * 3 + [mc("L10_C4_B7_TH037", False, "L10_C4_B7_TH037.00")])
+    d = PT.phan_tich_hoc_sinh(ev)["don_vi"][0]
+    assert d["nhom"] == "yeu" and d["ma_loi_hay_gap"][0]["ma"] == "L10_C4_B7_TH037.01" and d["ma_loi_hay_gap"][0]["cach_sua"]
+    assert d["ma_loi_hay_gap"][1]["cach_sua"] is None                                  # .00 không có trong bảng
+
+
+def test_lop_va_goi_y_gv():
+    sai = PT.phan_tich_hoc_sinh(PT.tach_su_kien([mc("L10_C4_B7_TH037", False, "L10_C4_B7_TH037.01")] * 4))
+    dung = PT.phan_tich_hoc_sinh(PT.tach_su_kien([mc("L10_C4_B7_TH037", True)] * 4))
+    tk = PT.thong_ke_lop({"s1": sai, "s2": sai, "s3": dung}, {"s1": "An", "s2": "Bình", "s3": "Chi"})
+    d = tk["don_vi"][0]
+    assert d["so_hs_yeu"] == 2 and d["hs_can_chu_y"] == ["An", "Bình"] and d["ma_loi_pho_bien"][0]["so_hs"] == 2
+    goi_y = PT.goi_y_giao_vien(tk)
+    assert len(goi_y) == 1 and "2/3" in goi_y[0] and "Cộng độ dài hai cạnh" in goi_y[0]
+
+
+def test_ke_hoach_luyen_tap_tong_dung_va_ty_le():
+    ev = []
+    for dv, d, s in (("037", 0, 4), ("038", 2, 2), ("039", 4, 0)):
+        ev += PT.tach_su_kien([mc(f"L10_C4_B7_TH{dv}", True)] * d + [mc(f"L10_C4_B7_TH{dv}", False)] * s)
+    pt = PT.phan_tich_hoc_sinh(ev)
+    for n in (1, 5, 10, 20):
+        kh = PT.ke_hoach_luyen_tap(pt, n, "L10_C4")
+        assert sum(x["so_cau"] for x in kh) == n
+    kh = PT.ke_hoach_luyen_tap(pt, 20, "L10_C4")
+    theo = {x["nhom"]: sum(y["so_cau"] for y in kh if y["nhom"] == x["nhom"]) for x in kh}
+    assert theo == {"yeu": 12, "can_cung_co": 5, "vung": 3}
+    assert PT.ke_hoach_luyen_tap(pt, 10, "L11_C1") == []
+
+
+# ---------- hạn mức + route (không gọi Supabase/AI thật) ----------
+import os  # noqa: E402
+
+os.environ.setdefault("SUPABASE_URL", "http://localhost")
+os.environ.setdefault("SUPABASE_KEY", "x")
+import pytest  # noqa: E402
+from app.services import han_muc_service as HM  # noqa: E402
+
+
+def test_han_muc_khong_doc_duoc_bang_thi_khoa_ai_nhung_van_cho_luyen_tap(monkeypatch):
+    monkeypatch.setattr(HM, "lay_luot", lambda u, loai, gv: {"da_dung": 0, "gioi_han": 3, "con_lai": 3, "doc_duoc": False})
+    assert HM.duoc_phep("u", "hoi_ai", False)[0] is False
+    assert HM.duoc_phep("u", "luyen_tap", False)[0] is True
+
+
+def test_han_muc_het_luot_thi_chan(monkeypatch):
+    monkeypatch.setattr(HM, "lay_luot", lambda u, loai, gv: {"da_dung": 3, "gioi_han": 3, "con_lai": 0, "doc_duoc": True})
+    assert HM.duoc_phep("u", "hoi_ai", False)[0] is False and HM.duoc_phep("u", "luyen_tap", True)[0] is False
+
+
+def test_hoi_them_chi_tru_luot_khi_ai_tra_loi_thanh_cong(monkeypatch):
+    from app.routers import phan_tich as R
+    from types import SimpleNamespace
+    da_tru = []
+    monkeypatch.setattr(R, "get_current_user", lambda req: SimpleNamespace(id="u1"))
+    monkeypatch.setattr(R.profile_service, "la_giao_vien", lambda uid: False)
+    monkeypatch.setattr(R, "_phan_tich_cua_hoc_sinh", lambda uid, ch: PT.phan_tich_hoc_sinh(PT.tach_su_kien([mc("L10_C4_B7_TH037", False)] * 4)))
+    monkeypatch.setattr(R.han_muc_service, "duoc_phep", lambda u, l, g: (True, {"gioi_han": 3}))
+    monkeypatch.setattr(R.han_muc_service, "tru_luot", lambda u, l, g: da_tru.append(l))
+    monkeypatch.setattr(R.han_muc_service, "lay_luot", lambda u, l, g: {"con_lai": 2})
+    req = R.HoiThemRequest(pham_vi="hoc_sinh", chuong="L10_C4")
+    monkeypatch.setattr(R, "_goi_dien_dat", lambda dt, vb: "Diễn đạt lại")
+    assert R.hoi_them_endpoint(None, req)["tra_loi"] == "Diễn đạt lại" and da_tru == ["hoi_ai"]
+    da_tru.clear()
+
+    def hong(dt, vb):
+        raise R.HTTPException(502, "x")
+    monkeypatch.setattr(R, "_goi_dien_dat", hong)
+    with pytest.raises(R.HTTPException):
+        R.hoi_them_endpoint(None, req)
+    assert da_tru == []                                                                # AI lỗi: không mất lượt
+    monkeypatch.setattr(R.han_muc_service, "duoc_phep", lambda u, l, g: (False, {"gioi_han": 3}))
+    assert R.hoi_them_endpoint(None, req)["success"] is False and da_tru == []          # hết lượt: không gọi AI
+
+
+def test_hoc_sinh_khong_xem_duoc_thong_ke_lop(monkeypatch):
+    from app.routers import phan_tich as R
+    from types import SimpleNamespace
+    monkeypatch.setattr(R, "get_current_user", lambda req: SimpleNamespace(id="u1"))
+    monkeypatch.setattr(R.profile_service, "la_giao_vien", lambda uid: False)
+    with pytest.raises(R.HTTPException) as e:
+        R.hoi_them_endpoint(None, R.HoiThemRequest(pham_vi="lop"))
+    assert e.value.status_code == 403

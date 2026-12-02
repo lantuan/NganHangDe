@@ -1,0 +1,59 @@
+{% extends "teacher/_base_gv.html" %}
+{% block title %}Phân tích lớp{% endblock %}
+{% block content %}
+<h1 class="font-headline-lg text-headline-lg mb-stack-sm">Phân tích kiến thức theo lớp</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mb-stack-lg">
+Tính bằng quy tắc cố định từ bài làm đã chấm (không dùng AI, không tốn token). Đơn vị <strong>yếu</strong>: đúng dưới 50%;
+<strong>cần củng cố</strong>: 50&ndash;75%; <strong>vững</strong>: từ 75%. Mỗi đơn vị cần ít nhất 3 câu mới kết luận.
+Bấm &ldquo;Hỏi thêm&rdquo; chỉ khi muốn AI diễn đạt lại nhận xét (có hạn mức mỗi ngày).
+</p>
+<div class="flex flex-wrap gap-stack-sm mb-stack-md">
+<select id="khoi" class="border border-outline-variant rounded px-2 py-1">
+<option value="">Tất cả khối</option>{% for khoi in danh_sach_lop.keys() %}<option value="{{ khoi }}">Khối {{ khoi }}</option>{% endfor %}
+</select>
+<select id="lop" class="border border-outline-variant rounded px-2 py-1"><option value="">Tất cả lớp</option></select>
+<input id="chuong" class="border border-outline-variant rounded px-2 py-1" placeholder="Chương, vd L10_C4" value="L10_C4" size="12">
+<button type="button" onclick="tai()" class="px-4 py-1 bg-primary-container text-white rounded-full">Xem</button>
+</div>
+<div id="goi-y" class="mb-stack-md"></div>
+<div id="bang">Chọn lớp rồi bấm Xem.</div>
+<script>
+const DS_LOP = {{ danh_sach_lop | tojson }};
+const NHOM = {yeu: ["Yếu", "#fecaca"], can_cung_co: ["Cần củng cố", "#fde68a"], vung: ["Vững", "#bbf7d0"]};
+function e(s) { const d = document.createElement("div"); d.textContent = s == null ? "" : String(s); return d.innerHTML; }
+document.getElementById("khoi").addEventListener("change", function () {
+  const o = document.getElementById("lop"); o.innerHTML = '<option value="">Tất cả lớp</option>';
+  (DS_LOP[this.value] || []).forEach(l => { o.insertAdjacentHTML("beforeend", '<option value="' + e(l) + '">' + e(l) + "</option>"); });
+});
+async function tai() {
+  const q = new URLSearchParams({khoi: khoi.value, lop: lop.value, chuong: chuong.value.trim()});
+  [...q.keys()].forEach(k => { if (!q.get(k)) q.delete(k); });
+  bang.textContent = "Đang tải...";
+  const r = await fetch("/gv/phan-tich/data?" + q); if (!r.ok) { bang.textContent = "Không tải được (" + r.status + ")."; return; }
+  const d = await r.json(), tk = d.thong_ke;
+  if (!tk.don_vi.length) { bang.textContent = "Chưa có đủ dữ liệu bài làm đã chấm."; goiY.innerHTML = ""; return; }
+  let h = '<table class="w-full text-left border-collapse"><tr><th>Đơn vị</th><th>HS yếu</th><th>Đúng TB</th><th>Lỗi phổ biến</th><th>Học sinh cần chú ý</th></tr>';
+  tk.don_vi.forEach(x => {
+    const m = x.ma_loi_pho_bien.map(y => e(y.ma) + (y.ten ? " - " + e(y.ten) : "") + " (" + Math.round(y.ti_le_hs * 100) + "%)").join("<br>");
+    const mau = x.ti_le_hs_yeu >= 0.5 ? "#fecaca" : x.ti_le_hs_yeu >= 0.25 ? "#fde68a" : "#bbf7d0";
+    h += '<tr style="border-top:1px solid #e2e8f0"><td style="background:' + mau + '">' + e(x.don_vi) + "</td><td>" + x.so_hs_yeu + "/" + x.so_hs_co_du_lieu +
+      " (" + Math.round(x.ti_le_hs_yeu * 100) + "%)</td><td>" + Math.round(x.ti_le_dung_tb * 100) + "%</td><td>" + (m || "-") + "</td><td>" + e(x.hs_can_chu_y.join(", ")) + "</td></tr>";
+  });
+  bang.innerHTML = h + "</table>";
+  let g = "<h2 class='font-headline-md mb-2'>Đề xuất cho GVBM</h2>" + (d.goi_y.length ? "<ul style='list-style:disc;padding-left:1.2rem'>" + d.goi_y.map(s => "<li>" + e(s) + "</li>").join("") + "</ul>" : "<p>Chưa có đơn vị nào cần bổ trợ.</p>");
+  g += '<button type="button" id="nut-hoi" class="mt-2 px-4 py-1 border rounded-full" onclick="hoiThem()">Hỏi thêm (AI diễn đạt lại) - còn ' + d.luot_hoi_ai.con_lai + ' lượt hôm nay</button><div id="tra-loi-ai" style="margin-top:8px;white-space:pre-wrap"></div>';
+  goiY.innerHTML = g;
+}
+const goiY = document.getElementById("goi-y");
+async function hoiThem() {
+  const nut = document.getElementById("nut-hoi"), o = document.getElementById("tra-loi-ai");
+  nut.disabled = true; o.textContent = "Đang nhờ AI diễn đạt lại...";
+  const r = await fetch("/api/phan-tich/hoi-them", {method: "POST", headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({pham_vi: "lop", khoi: khoi.value || null, lop: lop.value || null, chuong: chuong.value.trim() || null})});
+  const d = await r.json().catch(() => ({success: false, message: "Lỗi (" + r.status + ")"}));
+  o.textContent = d.success ? d.tra_loi : (d.message || d.detail || "Không hỏi được.");
+  nut.disabled = false;
+  if (d.luot) nut.textContent = "Hỏi thêm (AI diễn đạt lại) - còn " + d.luot.con_lai + " lượt hôm nay";
+}
+</script>
+{% endblock %}

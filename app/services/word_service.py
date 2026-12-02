@@ -197,6 +197,9 @@ def _lam_sach(text: str, thu_muc_anh: Path | None, anh: list, lang: str = "vi") 
     if not text:
         return ""
     t = text.replace(r"\True", "")
+    # khoa loi an (docs/31, math_type.loi/gan_loi): macro rong, khong dua vao Word
+    t = re.sub(r"\\khoaloi\{[A-Z0-9_]*\}[ \t]*", "", t)
+    t = re.sub(r"^[ \t]*\\khoaloiSA.*$\n?", "", t, flags=re.M)
     # "\%%" = dau phan tram + dau chu thich (loi go o ham sinh cau) -> chi giu \%
     t = t.replace(r"\%%", r"\%")
     # dau ngoac kep kieu LaTeX ``...'' - co cau de dau mo NAM TRONG $...$, pandoc

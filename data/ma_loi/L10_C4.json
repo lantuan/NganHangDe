@@ -1,0 +1,94 @@
+{
+  "_meta": {
+    "mo_ta": "Bảng mã lỗi theo ĐƠN VỊ KIẾN THỨC (docs/31). Mã đầy đủ = <mã năng lực CÓ mức>.<NN>, vd L10_C4_B7_TH037.01. NN đếm riêng từng đơn vị (01,02,...); 00 = sai chưa xác định; 99 = bỏ trống. CLAUDE THEM 02/12/2026 - cô Lan duyệt lại nội dung từng mã.",
+    "loai": {
+      "KN": "khái niệm",
+      "CT": "công thức",
+      "TT": "quy trình giải",
+      "TD": "tính toán/biến đổi/dấu",
+      "DK": "điều kiện/trường hợp",
+      "DC": "đọc đề/mô hình hóa",
+      "TB": "trình bày/lập luận"
+    },
+    "ma_chung": {
+      "00": "Sai, chưa xác định nguyên nhân",
+      "99": "Bỏ trống, không làm"
+    }
+  },
+  "L10_C4_B7_037": {
+    "trang_thai": "da_ma_hoa",
+    "ten_don_vi": "Đơn vị 037 (Bài 7, Chương 4 lớp 10) - tích vô hướng/độ dài vectơ trong hình",
+    "ma": {
+      "01": {
+        "loai": "TT",
+        "ten": "Cộng độ dài hai cạnh thay vì dùng định lí Pythagore",
+        "mo_ta": "Tính độ dài đường chéo (hoặc đoạn nối hai đỉnh) bằng tổng độ dài hai cạnh kề.",
+        "vi_du_sai": "Hình chữ nhật ABCD có AB = 3, AD = 4: AC = AB + AD = 7.",
+        "nguyen_nhan": "Nhớ nhầm bất đẳng thức tam giác thành đẳng thức; chưa gắn đường chéo với cạnh huyền của tam giác vuông.",
+        "cach_sua": "Vẽ tam giác vuông ABC, áp dụng AC² = AB² + BC²; so sánh với AB + BC để thấy AC < AB + BC.",
+        "bai_bo_tro": [
+          "L10_C4_B7_TH037_MC_A",
+          "L10_C4_B7_TH037_SA_A"
+        ],
+        "ngoai_yccd": true,
+        "ten_cu": "CONG_HAI_CANH"
+      },
+      "02": {
+        "loai": "TT",
+        "ten": "Lấy hiệu độ dài hai cạnh",
+        "mo_ta": "Lấy |q − p| (hiệu hai cạnh) làm độ dài đường chéo.",
+        "vi_du_sai": "AB = 3, AD = 4: AC = 4 − 3 = 1.",
+        "nguyen_nhan": "Không xác định được đường chéo là cạnh huyền; chọn nhầm phép toán giữa hai số đo.",
+        "cach_sua": "Xác định tam giác vuông chứa đoạn cần tính rồi dùng định lí Pythagore.",
+        "bai_bo_tro": [
+          "L10_C4_B7_TH037_MC_A",
+          "L10_C4_B7_TH037_SA_A"
+        ],
+        "ngoai_yccd": true,
+        "ten_cu": "TRU_THAY_CONG"
+      },
+      "03": {
+        "loai": "KN",
+        "ten": "Chia đôi độ dài khi vectơ là cả đường chéo",
+        "mo_ta": "Đáp số bằng một nửa đường chéo trong khi vectơ cần tính nối hai đỉnh đối diện.",
+        "vi_du_sai": "Hình chữ nhật tâm O: AC = 5 nhưng chọn 2,5.",
+        "nguyen_nhan": "Nhầm vectơ nối hai đỉnh (AC) với vectơ nối tâm và đỉnh (OA).",
+        "cach_sua": "Đọc kĩ hai đầu mút của vectơ: có điểm O (tâm) thì mới chia đôi.",
+        "bai_bo_tro": [
+          "L10_C4_B7_TH037_MC_A",
+          "L10_C4_B7_TH037_SA_A"
+        ],
+        "ngoai_yccd": true,
+        "ten_cu": "CHIA_DOI_THUA"
+      },
+      "04": {
+        "loai": "KN",
+        "ten": "Quên chia đôi khi vectơ nối tâm với đỉnh",
+        "mo_ta": "Đáp số bằng cả đường chéo trong khi vectơ nối tâm với một đỉnh (chỉ bằng nửa đường chéo).",
+        "vi_du_sai": "Hình chữ nhật tâm O, AC = 5: chọn OA = 5 thay vì 2,5.",
+        "nguyen_nhan": "Chưa dùng tính chất O là trung điểm của đường chéo.",
+        "cach_sua": "Nhắc: tâm của hình chữ nhật/hình vuông/hình thoi là trung điểm hai đường chéo, OA = AC/2.",
+        "bai_bo_tro": [
+          "L10_C4_B7_TH037_MC_A",
+          "L10_C4_B7_TH037_SA_A"
+        ],
+        "ngoai_yccd": true,
+        "ten_cu": "QUEN_CHIA_DOI"
+      },
+      "05": {
+        "loai": "KN",
+        "ten": "Lấy độ dài cạnh làm đáp số",
+        "mo_ta": "Chọn độ dài cạnh của hình vuông làm độ dài đường chéo hoặc nửa đường chéo.",
+        "vi_du_sai": "Hình vuông cạnh a: AC = a.",
+        "nguyen_nhan": "Chưa phân biệt cạnh với đường chéo; quên đường chéo hình vuông bằng a√2.",
+        "cach_sua": "Dùng Pythagore trong tam giác vuông cân ABC: AC = a√2.",
+        "bai_bo_tro": [
+          "L10_C4_B7_TH037_MC_A",
+          "L10_C4_B7_TH037_SA_A"
+        ],
+        "ngoai_yccd": true,
+        "ten_cu": "LAY_CANH_LAM_DAP_SO"
+      }
+    }
+  }
+}

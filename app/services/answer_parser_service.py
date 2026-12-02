@@ -49,6 +49,55 @@ def _tim_khoi_dong(text: str, vi_tri_mo: int) -> tuple[str, int]:
     raise AnswerParseError("Ngoac { } khong can bang, khong tim duoc dau dong khop")
 
 
+_RE_KHOA_LOI = re.compile(r"\\khoaloi\{([A-Za-z0-9_.]+)\}[ \t]*")
+_RE_NN = re.compile(r"^\d{2}$")
+
+
+def tach_khoa_loi(noi_dung: str) -> tuple[str, str | None]:
+    r"""
+    02/12/2026 (docs/31): phuong an nhieu (MC) / y sai (TF) co the mang macro an \khoaloi{KHOA}
+    (math_type.loi / gan_loi). Tra ve (noi_dung_da_bo_macro, khoa hoac None).
+    """
+    m = _RE_KHOA_LOI.search(noi_dung)
+    if not m:
+        return noi_dung, None
+    return (noi_dung[:m.start()] + noi_dung[m.end():]).strip(), m.group(1)
+
+
+def _chuan_hoa_so_sanh_sa(text: str | None) -> str:
+    r"""Chuan hoa de so cau tra loi hoc sinh voi gia tri nhieu: them \dfrac{a}{b} -> a/b, bo \left \right."""
+    t = str(text or "")
+    t = re.sub(r"\\[dt]?frac\{([^{}]*)\}\{([^{}]*)\}", r"\1/\2", t)
+    t = t.replace("\\left", "").replace("\\right", "")
+    return chuan_hoa_dap_an_ngan(t)
+
+
+def trich_ma_loi_shortans(latex_block: str) -> dict[str, str]:
+    r"""
+    Cau tra loi ngan: cac dong an \khoaloiSA{gia tri nhieu}{KHOA} (math_type._dong_khoa_SA).
+    Tra ve {gia_tri_da_chuan_hoa: KHOA}; gia tri duoc chuan hoa bang chuan_hoa_dap_an_ngan de so voi
+    cau tra loi cua hoc sinh. Khong co -> {}.
+    """
+    kq: dict[str, str] = {}
+    for m in re.finditer(r"\\khoaloiSA", latex_block):
+        i = m.end()
+        try:
+            gia_tri, i = _tim_khoi_dong(latex_block, i)
+            khoa, _ = _tim_khoi_dong(latex_block, i)
+        except AnswerParseError:
+            continue
+        kq.setdefault(_chuan_hoa_so_sanh_sa(gia_tri), khoa.strip())
+    return kq
+
+
+def xac_dinh_ma_loi_sa(latex_block: str, tra_loi_hoc_sinh: str | None) -> str | None:
+    """Cau SA sai -> khoa loi neu cau tra loi trung mot nhieu da biet, khong trung -> '00', bo trong -> '99'."""
+    ts = _chuan_hoa_so_sanh_sa(tra_loi_hoc_sinh)
+    if not ts:
+        return "99"
+    return trich_ma_loi_shortans(latex_block).get(ts, "00")
+
+
 def _tim_tat_ca_khoi_lien_tiep(text: str, tu: int) -> list[str]:
     """Tu vi tri `tu`, doc lien tiep cac khoi {...} (bo qua khoang trang,
     xuong dong giua cac khoi). Dung lai ngay khi gap ky tu khong phai '{'."""
@@ -92,16 +141,19 @@ def trich_dap_an_choice(latex_block: str) -> dict | None:
         )
     nhan = ["A", "B", "C", "D"]
     phuong_an = {}
+    ma_loi = {}
     dap_an_dung = None
     for ky_hieu, noi_dung in zip(nhan, khoi):
-        sach = noi_dung.strip()
+        sach, khoa = tach_khoa_loi(noi_dung.strip())
         if sach.startswith(r"\True"):
             dap_an_dung = ky_hieu
             sach = sach[len(r"\True"):].strip()
+        elif khoa:
+            ma_loi[ky_hieu] = khoa      # khoa theo chu SAU KHI XAO (khoa di theo chinh phuong an nhieu)
         phuong_an[ky_hieu] = sach
     if dap_an_dung is None:
         raise AnswerParseError("Khong tim thay \\True trong 4 phuong an cua \\choice")
-    return {"dap_an_dung": dap_an_dung, "phuong_an": phuong_an}
+    return {"dap_an_dung": dap_an_dung, "phuong_an": phuong_an, "ma_loi": ma_loi}
 
 
 def trich_dap_an_shortans(latex_block: str) -> str | None:
@@ -149,14 +201,26 @@ def trich_dap_an_tf(latex_block: str) -> dict | None:
     nhan = ["a", "b", "c", "d"]
     dap_an_dung = {}
     phat_bieu = {}
+    ma_loi = {}
+    don_vi_y = {}   # {y: ma_nang_luc co muc} tu math_type.y_dung / y_sai (y nao khong gan thi khong co)
     for ky_hieu, noi_dung in zip(nhan, khoi):
-        sach = noi_dung.strip()
+        sach, khoa = tach_khoa_loi(noi_dung.strip())
         dung = sach.startswith(r"\True")
         if dung:
             sach = sach[len(r"\True"):].strip()
+        if khoa:
+            if "." in khoa:                       # y_sai: <ma nang luc>.<NN>
+                don_vi_y[ky_hieu] = khoa.rsplit(".", 1)[0]
+                if not dung:
+                    ma_loi[ky_hieu] = khoa        # ma day du
+            elif _RE_NN.match(khoa):              # gan_loi cu: chi NN
+                if not dung:
+                    ma_loi[ky_hieu] = khoa
+            else:                                 # y_dung: chi co don vi
+                don_vi_y[ky_hieu] = khoa
         dap_an_dung[ky_hieu] = dung
         phat_bieu[ky_hieu] = sach
-    return {"dap_an_dung": dap_an_dung, "phat_bieu": phat_bieu}
+    return {"dap_an_dung": dap_an_dung, "phat_bieu": phat_bieu, "ma_loi": ma_loi, "don_vi_y": don_vi_y}
 
 
 def _xoa_khoi_dap_an_an(text: str, ten_lenh: str) -> str:
@@ -459,6 +523,8 @@ def trich_dap_an(latex_block: str) -> dict:
             "loai_cau": "TF",
             "dap_an_dung": tf["dap_an_dung"],
             "phat_bieu": phat_bieu,
+            "ma_loi": tf["ma_loi"],
+            "don_vi_y": tf["don_vi_y"],
             "loi_giai": trich_loi_giai(latex_block),
             **de_bai,
         }
@@ -477,6 +543,7 @@ def trich_dap_an(latex_block: str) -> dict:
             "loai_cau": "MC",
             "dap_an_dung": choice["dap_an_dung"],
             "phuong_an": phuong_an,
+            "ma_loi": choice["ma_loi"],
             "loi_giai": trich_loi_giai(latex_block),
             **de_bai,
         }
@@ -489,6 +556,7 @@ def trich_dap_an(latex_block: str) -> dict:
         return {
             "loai_cau": "SA",
             "dap_an_dung": shortans,
+            "ma_loi_sa": trich_ma_loi_shortans(latex_block),
             "loi_giai": trich_loi_giai(latex_block),
             **de_bai,
         }

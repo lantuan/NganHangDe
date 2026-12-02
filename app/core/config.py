@@ -51,3 +51,16 @@ GIA_SU_LUOT_MOI_NGAY = _so_nguyen_moi_truong("GIA_SU_LUOT_MOI_NGAY", 30)
 
 # Do dai toi da cau hoi hoc sinh go (chan spam/day lenh dai vao mo hinh).
 GIA_SU_DO_DAI_CAU_HOI = _so_nguyen_moi_truong("GIA_SU_DO_DAI_CAU_HOI", 500)
+
+
+# ======================================================
+# PHAN TICH SAU CHAM BAI (docs/31, buoc 4-5) - cô Lan chốt 02/12/2026
+# ======================================================
+# Lan dau luon la QUY TAC CO DINH (khong AI, khong ton token). Nut "Hoi them" moi goi AI dien dat lai;
+# nut "Luyen tap tiep" sinh de. Ca hai deu bi KHOA so lan moi ngay (sql/25_phan_tich_luot.sql).
+N8N_WEBHOOK_DIEN_DAT = os.getenv("N8N_WEBHOOK_DIEN_DAT", "").strip()
+HOI_AI_HS_MOI_NGAY = _so_nguyen_moi_truong("HOI_AI_HS_MOI_NGAY", 3)
+HOI_AI_GV_MOI_NGAY = _so_nguyen_moi_truong("HOI_AI_GV_MOI_NGAY", 5)
+LUYEN_TAP_HS_MOI_NGAY = _so_nguyen_moi_truong("LUYEN_TAP_HS_MOI_NGAY", 3)
+LUYEN_TAP_GV_MOI_NGAY = _so_nguyen_moi_truong("LUYEN_TAP_GV_MOI_NGAY", 10)
+LUYEN_TAP_SO_CAU_MAC_DINH = _so_nguyen_moi_truong("LUYEN_TAP_SO_CAU_MAC_DINH", 10)

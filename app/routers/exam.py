@@ -26,6 +26,7 @@ from app.services.exam_assembler_service import (
 from app.core.deps import yeu_cau_giao_vien
 from app.services import history_service, profile_service, tuy_chon_de_service
 from app.services import diem_service
+from app.services import ma_loi_service
 from app.services.answer_parser_service import (
     de_bai_cho_web,
     trich_dap_an,
@@ -1180,6 +1181,7 @@ def grade_endpoint(request: Request, payload: ChamBaiRequest):
                 "so_thu_tu": bl.so_thu_tu,
                 "dap_an_hoc_sinh": bl.cau_tra_loi,
                 "dap_an_dung": cau.get("dap_an_dung"),
+                **ma_loi_service.truong_loi(cau, "MC", bl.cau_tra_loi, dung),
             })
         elif loai_cau == "SA":
             dung = chuan_hoa_dap_an_ngan(bl.cau_tra_loi) == chuan_hoa_dap_an_ngan(
@@ -1202,6 +1204,7 @@ def grade_endpoint(request: Request, payload: ChamBaiRequest):
                 "so_thu_tu": bl.so_thu_tu,
                 "dap_an_hoc_sinh": bl.cau_tra_loi,
                 "dap_an_dung": cau.get("dap_an_dung"),
+                **ma_loi_service.truong_loi(cau, "SA", bl.cau_tra_loi, dung),
             })
         elif loai_cau == "TF":
             # dap_an_dung: {"a":True/False,...}. Diem cua cau TF duoc chia
@@ -1236,6 +1239,7 @@ def grade_endpoint(request: Request, payload: ChamBaiRequest):
                 "so_thu_tu": bl.so_thu_tu,
                 "dap_an_hoc_sinh": tra_loi_hs,
                 "dap_an_dung": dap_an_dung_tf,
+                **ma_loi_service.truong_loi(cau, "TF", tra_loi_hs, chi_tiet_tung_y),
             })
         else:
             # loai_cau_chuan() nhan ra ca cau TF bi answer_parser_service luu
