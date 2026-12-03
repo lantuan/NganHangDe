@@ -77,7 +77,7 @@ from fastapi.responses import Response as _Response  # noqa: E402
 _PWA_TAT = _os.environ.get("TAT_PWA", "").strip() in ("1", "true", "yes")
 _CHEN_PWA = (
     '<link rel="manifest" href="/static/manifest.webmanifest">'
-    '<meta name="theme-color" content="#2563eb">'
+    '<meta name="theme-color" content="#1b2a49">'
     '<link rel="apple-touch-icon" href="/static/icons/icon-192.png">'
     '<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){'
     'navigator.serviceWorker.register("/sw.js").catch(function(){});});}</script>'

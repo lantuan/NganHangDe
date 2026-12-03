@@ -1,0 +1,151 @@
+/* ==========================================================================
+   Giao diện chung — "Ivory & Navy" (03/12/2026)
+   Nền ivory ấm, chữ navy đậm, điểm nhấn vàng champagne. Đơn giản nhưng không
+   phẳng: đường kẻ vàng mảnh, nền lưới giấy kẻ ô, chữ serif cho tiêu đề lớn,
+   chuyển động nhẹ khi vào trang.
+   Nạp CUỐI <head> của mọi trang; chỉ đặt thuộc tính mà Tailwind không đặt
+   (nền gradient, bóng, viền, focus) để không đụng các lớp tiện ích có sẵn.
+   ========================================================================== */
+
+:root {
+    --ink: #1b2a49;
+    --ink-2: #2d3f68;
+    --gold: #b08d57;
+    --gold-soft: #d8c79f;
+    --gold-pale: #f1e9d6;
+    --ivory: #faf8f4;
+    --paper: #f5f1e9;
+    --line: #e7e0d1;
+    --text: #1a1c22;
+    --muted: #6b6557;
+    --shadow-soft: 0 1px 2px rgba(27, 42, 73, .05), 0 8px 24px -12px rgba(27, 42, 73, .14);
+    --shadow-lift: 0 2px 4px rgba(27, 42, 73, .06), 0 22px 44px -18px rgba(27, 42, 73, .26);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: 'Be Vietnam Pro', 'Inter', system-ui, sans-serif;
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+::selection { background: var(--gold-soft); color: var(--ink); }
+
+/* --- Thanh cuộn mảnh, màu ấm --- */
+* { scrollbar-width: thin; scrollbar-color: var(--gold-soft) transparent; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: var(--gold-soft); border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+
+/* --- Nền "giấy kẻ ô": nhắc tới toán nhưng rất nhạt --- */
+.nen-luoi {
+    background-image:
+        radial-gradient(60% 50% at 85% 0%, rgba(176, 141, 87, .16), transparent 70%),
+        radial-gradient(50% 40% at 0% 100%, rgba(27, 42, 73, .06), transparent 70%),
+        linear-gradient(rgba(27, 42, 73, .045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(27, 42, 73, .045) 1px, transparent 1px);
+    background-size: auto, auto, 32px 32px, 32px 32px;
+}
+.nen-luoi-toi {
+    background-image:
+        linear-gradient(rgba(255, 255, 255, .06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, .06) 1px, transparent 1px);
+    background-size: 32px 32px;
+}
+
+/* --- Đường kẻ vàng mảnh dưới thanh đầu trang --- */
+header.sticky::after, header.fixed::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-soft) 25%, var(--gold) 50%, var(--gold-soft) 75%, transparent);
+    opacity: .7; pointer-events: none;
+}
+
+/* --- Nút chính: navy chuyển sắc nhẹ, bóng mềm, nâng nhẹ khi rê chuột --- */
+.bg-primary:is(button, a) {
+    background-image: linear-gradient(180deg, var(--ink-2), var(--ink));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 8px 18px -8px rgba(27, 42, 73, .55);
+    transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+}
+.bg-primary:is(button, a):hover {
+    transform: translateY(-1px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 12px 24px -10px rgba(27, 42, 73, .6);
+    filter: brightness(1.06);
+}
+.btn-shadow, .btn-shadow:active { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 8px 18px -8px rgba(27, 42, 73, .55); }
+
+/* Nút phụ (viền mảnh): hover chuyển sang viền vàng */
+.bg-surface-container-low.border:is(button, a):hover,
+.bg-surface-container-lowest.border:is(button, a):hover { border-color: var(--gold) !important; }
+
+/* --- Thẻ: bóng mềm, viền ấm --- */
+.rounded-xl.border, .rounded-2xl.border { border-color: var(--line); }
+.soft-shadow { box-shadow: var(--shadow-soft); }
+
+/* --- Ô nhập liệu: focus vàng thay cho xanh mặc định --- */
+input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: var(--gold) !important;
+    --tw-ring-color: rgba(176, 141, 87, .28) !important;
+    box-shadow: 0 0 0 3px rgba(176, 141, 87, .22) !important;
+}
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+/* --- Tiêu đề lớn dùng serif (khai báo trong cấu hình Tailwind) + kẻ vàng --- */
+.tieu-de-vang::after {
+    content: ""; display: block; width: 56px; height: 2px; margin-top: 14px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+}
+.text-center .tieu-de-vang::after, .tieu-de-vang.text-center::after { margin-left: auto; margin-right: auto; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+
+/* --- Chuyển động nhẹ khi vào trang --- */
+@keyframes hien-dan { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.hien-dan { animation: hien-dan .7s cubic-bezier(.2, .7, .2, 1) both; }
+.hien-dan-2 { animation-delay: .12s; }
+.hien-dan-3 { animation-delay: .24s; }
+@media (prefers-reduced-motion: reduce) {
+    .hien-dan, .float-animation { animation: none !important; }
+    html { scroll-behavior: auto; }
+}
+
+/* ==========================================================================
+   Nền vũ trụ (trang chủ, đăng nhập) — dùng cùng js/vu_tru.js
+   ========================================================================== */
+.vt-sky { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.st { position: absolute; border-radius: 50%; background: currentColor;
+      animation: twinkle var(--d, 4s) ease-in-out var(--l, 0s) infinite;
+      box-shadow: 0 0 var(--g, 6px) calc(var(--g, 6px) / 3) currentColor; }
+@keyframes twinkle { 0%, 100% { opacity: .25; transform: scale(.7); } 50% { opacity: 1; transform: scale(1.25); } }
+.st.big::before, .st.big::after { content: ""; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+      background: linear-gradient(90deg, transparent, currentColor, transparent); }
+.st.big::before { width: 34px; height: 1px; }
+.st.big::after { width: 1px; height: 34px; background: linear-gradient(180deg, transparent, currentColor, transparent); }
+@media (prefers-reduced-motion: reduce) { .st { animation: none; opacity: .8; } }
+
+/* Nền tinh vân tối (tĩnh) cho khối hero / cột bên của trang đăng nhập */
+.nen-vu-tru {
+    background:
+        radial-gradient(55% 60% at 80% 10%, rgba(91, 70, 160, .55), transparent 70%),
+        radial-gradient(50% 55% at 10% 95%, rgba(40, 70, 150, .5), transparent 70%),
+        radial-gradient(35% 30% at 50% 45%, rgba(217, 184, 114, .10), transparent 70%),
+        linear-gradient(180deg, #070b1a, #0d1430);
+}
+
+/* Trang tối (trang chủ): đổi nút chính thành vàng phát sáng, khối liên hệ thành tinh vân */
+.trang-vu-tru { background: #070b1a; color: #f6f1e3; }
+.trang-vu-tru .bg-primary:is(button, a) {
+    background-image: linear-gradient(180deg, #efdcab, #d9b872); color: #1b1405;
+    box-shadow: 0 10px 28px -10px rgba(217, 184, 114, .7);
+}
+.trang-vu-tru .bg-primary:is(button, a):hover { box-shadow: 0 12px 34px -8px rgba(217, 184, 114, .95), 0 0 22px rgba(239, 220, 171, .4); filter: none; }
+.trang-vu-tru .tieu-de-vu-tru { text-shadow: 0 0 28px rgba(246, 241, 227, .18); }
+.trang-vu-tru .tieu-de-vu-tru em { color: #d9b872; font-style: normal; text-shadow: 0 0 18px rgba(217, 184, 114, .65), 0 0 42px rgba(217, 184, 114, .3); }
+.trang-vu-tru .phuong-trinh { font-family: 'Playfair Display', Georgia, serif; font-style: italic; color: #efdcab; opacity: .85; }
+.trang-vu-tru #lien-he {
+    background: linear-gradient(135deg, #0f1638, #1f1a4a 60%, #3b2f6b); color: #f6f1e3;
+    border-top: 1px solid rgba(217, 184, 114, .35);
+}
+.trang-vu-tru .card { background: rgba(20, 28, 66, .72); backdrop-filter: blur(6px); }
+.trang-vu-tru .card:hover { border-color: rgba(217, 184, 114, .5); box-shadow: 0 25px 50px -12px rgba(217, 184, 114, .18); }
+.trang-vu-tru header.sticky::after { opacity: .9; }

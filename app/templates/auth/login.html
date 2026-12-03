@@ -15,51 +15,51 @@
           extend: {
             "colors": {
                     "on-primary": "#ffffff",
-                    "outline-variant": "#c2c6d8",
-                    "on-surface-variant": "#424656",
-                    "primary-fixed-dim": "#b3c5ff",
-                    "secondary-fixed": "#dce3f0",
-                    "surface-container-highest": "#d3e4fe",
-                    "primary-fixed": "#dae1ff",
-                    "surface-container-low": "#eff4ff",
+                    "outline-variant": "#e0d8c6",
+                    "on-surface-variant": "#4a4d57",
+                    "primary-fixed-dim": "#d8c79f",
+                    "secondary-fixed": "#ece5d4",
+                    "surface-container-highest": "#e1d9c8",
+                    "primary-fixed": "#f1e9d6",
+                    "surface-container-low": "#f5f1e9",
                     "on-tertiary-fixed": "#002113",
-                    "inverse-on-surface": "#eaf1ff",
-                    "surface-container": "#e5eeff",
+                    "inverse-on-surface": "#f3efe6",
+                    "surface-container": "#efeae0",
                     "error": "#ba1a1a",
                     "tertiary-container": "#008259",
                     "on-tertiary-fixed-variant": "#005236",
-                    "surface-bright": "#f8f9ff",
-                    "surface": "#f8f9ff",
+                    "surface-bright": "#fdfbf7",
+                    "surface": "#faf8f4",
                     "on-error": "#ffffff",
-                    "inverse-surface": "#213145",
+                    "inverse-surface": "#262b38",
                     "tertiary-fixed": "#6ffbbe",
-                    "secondary-fixed-dim": "#c0c7d3",
+                    "secondary-fixed-dim": "#d8cfbb",
                     "on-secondary": "#ffffff",
                     "surface-container-lowest": "#ffffff",
-                    "primary-container": "#0066ff",
-                    "on-primary-container": "#f8f7ff",
-                    "on-secondary-container": "#5e6570",
-                    "secondary-container": "#dce3f0",
+                    "primary-container": "#2d3f68",
+                    "on-primary-container": "#f7f1e3",
+                    "on-secondary-container": "#4f4a3f",
+                    "secondary-container": "#ece5d4",
                     "tertiary": "#006645",
-                    "primary": "#0050cb",
-                    "on-surface": "#0b1c30",
-                    "on-secondary-fixed-variant": "#404751",
-                    "on-primary-fixed-variant": "#003fa4",
-                    "surface-dim": "#cbdbf5",
+                    "primary": "#1b2a49",
+                    "on-surface": "#1a1c22",
+                    "on-secondary-fixed-variant": "#4f4a3f",
+                    "on-primary-fixed-variant": "#1b2a49",
+                    "surface-dim": "#e3dccb",
                     "on-tertiary": "#ffffff",
-                    "surface-tint": "#0054d6",
-                    "secondary": "#585f6a",
+                    "surface-tint": "#2d3f68",
+                    "secondary": "#6b6557",
                     "on-error-container": "#93000a",
-                    "on-background": "#0b1c30",
-                    "inverse-primary": "#b3c5ff",
-                    "surface-variant": "#d3e4fe",
-                    "background": "#f8f9ff",
-                    "on-secondary-fixed": "#151c25",
+                    "on-background": "#1a1c22",
+                    "inverse-primary": "#d8c79f",
+                    "surface-variant": "#e1d9c8",
+                    "background": "#faf8f4",
+                    "on-secondary-fixed": "#1f1c15",
                     "on-tertiary-container": "#e1ffec",
                     "tertiary-fixed-dim": "#4edea3",
-                    "outline": "#727687",
-                    "surface-container-high": "#dce9ff",
-                    "on-primary-fixed": "#001849",
+                    "outline": "#8a8577",
+                    "surface-container-high": "#e8e1d3",
+                    "on-primary-fixed": "#111b33",
                     "error-container": "#ffdad6"
             },
             "borderRadius": {
@@ -79,15 +79,15 @@
                     "container-max": "1280px"
             },
             "fontFamily": {
-                    "headline-md": ["Inter"],
-                    "headline-sm": ["Inter"],
-                    "headline-lg-mobile": ["Inter"],
-                    "display": ["Inter"],
-                    "body-md": ["Inter"],
-                    "body-lg": ["Inter"],
-                    "label-sm": ["Inter"],
-                    "label-md": ["Inter"],
-                    "headline-lg": ["Inter"]
+                    "headline-md": ["Be Vietnam Pro"],
+                    "headline-sm": ["Be Vietnam Pro"],
+                    "headline-lg-mobile": ["Be Vietnam Pro"],
+                    "display": ["Playfair Display", "Be Vietnam Pro"],
+                    "body-md": ["Be Vietnam Pro"],
+                    "body-lg": ["Be Vietnam Pro"],
+                    "label-sm": ["Be Vietnam Pro"],
+                    "label-md": ["Be Vietnam Pro"],
+                    "headline-lg": ["Playfair Display", "Be Vietnam Pro"]
             },
             "fontSize": {
                     "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
@@ -110,7 +110,11 @@
             font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
         }
         .math-gradient {
-            background: linear-gradient(135deg, #0050cb 0%, #0066ff 100%);
+            background:
+                radial-gradient(55% 60% at 80% 10%, rgba(91, 70, 160, .55), transparent 70%),
+                radial-gradient(50% 55% at 10% 95%, rgba(40, 70, 150, .5), transparent 70%),
+                radial-gradient(35% 30% at 50% 45%, rgba(217, 184, 114, .10), transparent 70%),
+                linear-gradient(180deg, #070b1a, #0d1430);
         }
         .glass-card {
             background: rgba(255, 255, 255, 0.8);
@@ -126,6 +130,8 @@
             100% { transform: translateY(0px); }
         }
     </style>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet"/>
+<link href="/static/css/giao_dien.css?v=20261203" rel="stylesheet"/>
 </head>
 <body class="bg-surface text-on-surface min-h-screen flex items-center justify-center overflow-x-hidden">
 <!-- Top Navigation (Shell Implementation) -->
@@ -146,16 +152,8 @@
 <main class="w-full h-screen grid grid-cols-1 lg:grid-cols-2 pt-20">
 <!-- Left Side: AI Illustration Section -->
 <section class="hidden lg:flex flex-col justify-center items-center math-gradient relative overflow-hidden px-margin-desktop">
-<!-- Decorative Elements -->
-<div class="absolute top-10 left-10 opacity-20 transform -rotate-12">
-<span class="material-symbols-outlined text-[120px] text-white">functions</span>
-</div>
-<div class="absolute bottom-20 right-10 opacity-20 transform rotate-12">
-<span class="material-symbols-outlined text-[150px] text-white">calculate</span>
-</div>
-<div class="absolute top-1/2 left-1/4 opacity-10">
-<span class="material-symbols-outlined text-[200px] text-white">psychology_alt</span>
-</div>
+<!-- Nền hệ Mặt Trời chuyển động (static/js/vu_tru.js) -->
+<div class="vt-sky" data-vu-tru data-sun-dx="150" data-sun-top="120"></div>
 <!-- Main Visual -->
 <div class="relative z-10 text-center text-white max-w-lg">
 <div class="mb-stack-lg float-animation flex justify-center">
@@ -351,4 +349,5 @@
         }
     })();
 </script>
+<script src="/static/js/vu_tru.js?v=20261203" defer></script>
 </body></html>

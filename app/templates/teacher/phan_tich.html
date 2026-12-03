@@ -36,7 +36,7 @@ async function tai() {
   tk.don_vi.forEach(x => {
     const m = x.ma_loi_pho_bien.map(y => e(y.ma) + (y.ten ? " - " + e(y.ten) : "") + " (" + Math.round(y.ti_le_hs * 100) + "%)").join("<br>");
     const mau = x.ti_le_hs_yeu >= 0.5 ? "#fecaca" : x.ti_le_hs_yeu >= 0.25 ? "#fde68a" : "#bbf7d0";
-    h += '<tr style="border-top:1px solid #e2e8f0"><td style="background:' + mau + '">' + e(x.don_vi) + "</td><td>" + x.so_hs_yeu + "/" + x.so_hs_co_du_lieu +
+    h += '<tr style="border-top:1px solid #e7e0d1"><td style="background:' + mau + '">' + e(x.don_vi) + "</td><td>" + x.so_hs_yeu + "/" + x.so_hs_co_du_lieu +
       " (" + Math.round(x.ti_le_hs_yeu * 100) + "%)</td><td>" + Math.round(x.ti_le_dung_tb * 100) + "%</td><td>" + (m || "-") + "</td><td>" + e(x.hs_can_chu_y.join(", ")) + "</td></tr>";
   });
   bang.innerHTML = h + "</table>";

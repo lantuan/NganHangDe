@@ -51,24 +51,24 @@
     <style>
         /* ---- Bang "Hoi lai de cu" (gia su AI muc A) ---- */
         #bang-hoi-de-cu .khung {
-            border: 1px solid #e2e8f0; border-radius: 16px;
-            background: #f8fafc; padding: 14px 16px;
+            border: 1px solid #e7e0d1; border-radius: 16px;
+            background: #faf8f4; padding: 14px 16px;
         }
         #bang-hoi-de-cu .ten-de { font-weight: 700; margin-bottom: 4px; }
-        #bang-hoi-de-cu .ghi-chu { font-size: 13px; color: #64748b; margin-bottom: 10px; }
+        #bang-hoi-de-cu .ghi-chu { font-size: 13px; color: #6b6557; margin-bottom: 10px; }
         #bang-hoi-de-cu .ten-phan {
-            font-weight: 600; font-size: 14px; color: #1d4ed8;
+            font-weight: 600; font-size: 14px; color: #1b2a49;
             margin: 12px 0 6px;
         }
         #bang-hoi-de-cu .hang-cau { display: flex; flex-wrap: wrap; gap: 8px; }
         #bang-hoi-de-cu .nut-cau {
             min-width: 44px; padding: 8px 12px; font-weight: 600; font-size: 14px;
-            border: 1px solid #bfdbfe; background: #eff6ff; color: #1d4ed8;
+            border: 1px solid #e3d6b8; background: #f6f1e6; color: #1b2a49;
             border-radius: 10px; cursor: pointer;
         }
-        #bang-hoi-de-cu .nut-cau:hover { background: #dbeafe; }
+        #bang-hoi-de-cu .nut-cau:hover { background: #ece3cd; }
         #bang-hoi-de-cu .nut-cau:disabled {
-            background: #f1f5f9; color: #94a3b8; border-color: #e2e8f0;
+            background: #f3eee4; color: #9a9484; border-color: #e7e0d1;
             cursor: not-allowed;
         }
         #bang-hoi-de-cu .loi { color: #991b1b; font-size: 14px; }
@@ -78,14 +78,14 @@
         =========================== */
 
         :root {
-            --color-primary: #2563eb;
-            --color-secondary: #475569;
-            --color-background: #f8fafc;
+            --color-primary: #1b2a49;
+            --color-secondary: #4f4a3f;
+            --color-background: #faf8f4;
             --color-surface: #ffffff;
-            --color-border: #e2e8f0;
-            --color-slate-400: #94a3b8;
-            --color-slate-500: #64748b;
-            --shadow-card: 0 10px 30px rgba(15, 23, 42, .08);
+            --color-border: #e7e0d1;
+            --color-slate-400: #9a9484;
+            --color-slate-500: #6b6557;
+            --shadow-card: 0 10px 30px rgba(26, 28, 34, .08);
             --radius-xl: 12px;
             --radius-2xl: 16px;
             --radius-3xl: 24px;
@@ -99,7 +99,7 @@
             font-family: "Inter", sans-serif;
             background: var(--color-background);
             overflow: hidden;
-            color: #0f172a;
+            color: #1a1c22;
         }
 
         button, input, textarea { font-family: inherit; font-size: 16px; }
@@ -113,7 +113,7 @@
             gap: 8px;
             padding: 8px 14px;
             border-radius: 12px;
-            background: #f1f5f9;
+            background: #f3eee4;
             max-width: 240px;
         }
 
@@ -132,7 +132,7 @@
         .account-badge-name {
             font-size: 13px;
             font-weight: 600;
-            color: #0f172a;
+            color: #1a1c22;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -204,15 +204,15 @@
         .border { border: 1px solid var(--color-border); }
         .border-t { border-top: 1px solid var(--color-border); }
         .border-b { border-bottom: 1px solid var(--color-border); }
-        .border-slate-200 { border-color: #e2e8f0; }
+        .border-outline-variant { border-color: #e7e0d1; }
 
         .bg-white { background: #ffffff; }
         .bg-primary { background: var(--color-primary); }
         .bg-background { background: var(--color-background); }
 
         .text-white { color: #ffffff; }
-        .text-slate-400 { color: var(--color-slate-400); }
-        .text-slate-500 { color: var(--color-slate-500); }
+        .text-outline { color: var(--color-slate-400); }
+        .text-secondary { color: var(--color-slate-500); }
 
         .text-left { text-align: left; }
         .text-center { text-align: center; }
@@ -249,8 +249,8 @@
         #new-chat-btn:hover { opacity: .9; }
         .history-item:hover,
         .sidebar-link:hover,
-        .icon-btn:hover { background: #f1f5f9; }
-        .history-item:hover { background: #f8fafc; }
+        .icon-btn:hover { background: #f3eee4; }
+        .history-item:hover { background: #faf8f4; }
 
         /* ===========================
            Sidebar
@@ -297,7 +297,7 @@
         =========================== */
 
         ::-webkit-scrollbar { width: 8px; height: 8px; }
-        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 99px; }
+        ::-webkit-scrollbar-thumb { background: #d5cdbb; border-radius: 99px; }
         ::-webkit-scrollbar-track { background: transparent; }
 
         /* ===========================
@@ -305,7 +305,7 @@
         =========================== */
 
         .prose { max-width: none; line-height: 1.6; }
-        .prose pre { padding: 16px; border-radius: 12px; overflow: auto; background: #0f172a0d; }
+        .prose pre { padding: 16px; border-radius: 12px; overflow: auto; background: #1a1c220d; }
         .prose code { font-family: "JetBrains Mono", monospace; }
         .prose table { width: 100%; border-collapse: collapse; }
         .prose td, .prose th { border: 1px solid var(--color-border); padding: 8px; }
@@ -321,20 +321,20 @@
         .hoi-lam-bai p { margin: 0 0 .5em; }
 
         /* Muc B gia su: doan tai lieu li thuyet cua thay/co da dua cho AI (cho can hoc lai) */
-        details.ly-thuyet { margin-top: 10px; padding: 8px 12px; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 12px; }
-        details.ly-thuyet summary { cursor: pointer; font-weight: 600; color: #1d4ed8; font-size: 14px; }
+        details.ly-thuyet { margin-top: 10px; padding: 8px 12px; background: #f6f1e6; border: 1px solid #e3d6b8; border-radius: 12px; }
+        details.ly-thuyet summary { cursor: pointer; font-weight: 600; color: #1b2a49; font-size: 14px; }
         .ly-thuyet-doan { margin-top: 8px; padding: 8px 10px; background: #fff; border-radius: 10px; line-height: 1.6; overflow-x: auto; }
-        .ly-thuyet-nguon { font-size: 12px; font-weight: 700; color: #64748b; text-transform: uppercase; margin-bottom: 4px; }
+        .ly-thuyet-nguon { font-size: 12px; font-weight: 700; color: #6b6557; text-transform: uppercase; margin-bottom: 4px; }
         /* O hoi tiep ngay duoi cau tra loi cua gia su (giong trang ket qua lam_bai.html) */
-        .hoi-tiep { margin-top: 12px; padding: 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; }
-        .hoi-tiep-tieu-de { font-size: 13px; color: #64748b; margin-bottom: 8px; }
+        .hoi-tiep { margin-top: 12px; padding: 12px; background: #faf8f4; border: 1px solid #e7e0d1; border-radius: 14px; }
+        .hoi-tiep-tieu-de { font-size: 13px; color: #6b6557; margin-bottom: 8px; }
         .hoi-tiep-nhap { display: flex; gap: 8px; }
-        .hoi-tiep-nhap input { flex: 1; min-width: 0; padding: 9px 12px; font-size: 15px; border: 1px solid #cbd5e1; border-radius: 12px; }
-        .hoi-tiep-nhap button { padding: 9px 16px; font-weight: 600; color: #fff; background: #2563eb; border: none; border-radius: 12px; cursor: pointer; }
+        .hoi-tiep-nhap input { flex: 1; min-width: 0; padding: 9px 12px; font-size: 15px; border: 1px solid #d5cdbb; border-radius: 12px; }
+        .hoi-tiep-nhap button { padding: 9px 16px; font-weight: 600; color: #fff; background: #1b2a49; border: none; border-radius: 12px; cursor: pointer; }
         .hoi-tiep-nhap button:disabled, .hoi-tiep-nhap input:disabled { opacity: .6; cursor: not-allowed; }
         .hoi-tiep-bong { margin: 8px 0; line-height: 1.6; }
-        .hoi-tiep-bong.hs { background: #e0f2fe; padding: 8px 12px; border-radius: 12px; margin-left: 32px; }
-        .hoi-tiep-bong.ai { background: #fff; padding: 10px 12px; border: 1px solid #e2e8f0; border-radius: 12px; }
+        .hoi-tiep-bong.hs { background: #f1ebdc; padding: 8px 12px; border-radius: 12px; margin-left: 32px; }
+        .hoi-tiep-bong.ai { background: #fff; padding: 10px 12px; border: 1px solid #e7e0d1; border-radius: 12px; }
 
         .btn-co,
         .btn-khong,
@@ -356,7 +356,7 @@
             border-color: var(--color-primary);
         }
 
-        .btn-khong { background: #f1f5f9; color: #0f172a; }
+        .btn-khong { background: #f3eee4; color: #1a1c22; }
 
         .btn-co:hover,
         .btn-khong:hover,
@@ -388,7 +388,7 @@
             border-color: var(--color-primary);
         }
 
-        .btn-doi-y { background: #f1f5f9; color: #0f172a; }
+        .btn-doi-y { background: #f3eee4; color: #1a1c22; }
 
         .btn-dong-y:hover,
         .btn-doi-y:hover { opacity: .85; }
@@ -403,11 +403,11 @@
 
         .form-nhom { margin-bottom: 12px; }
         /* Nut "Dung chuong trinh" / "Nang cao them" (co Lan 21/10/2026) */
-        .muc-luyen { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: .9rem; color: #334155; }
-        .muc-luyen button { width: auto; border: 1px solid #cbd5e1; border-radius: 999px; padding: 4px 12px;
-            background: #fff; color: #334155; font-weight: 600; font-size: .85rem; cursor: pointer; }
-        .muc-luyen button.chon { background: #1d4ed8; border-color: #1d4ed8; color: #fff; }
-        .muc-luyen-goi-y { font-size: .8rem; color: #64748b; margin: 2px 0 6px; max-width: 46rem; }
+        .muc-luyen { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: .9rem; color: #38352d; }
+        .muc-luyen button { width: auto; border: 1px solid #d5cdbb; border-radius: 999px; padding: 4px 12px;
+            background: #fff; color: #38352d; font-weight: 600; font-size: .85rem; cursor: pointer; }
+        .muc-luyen button.chon { background: #1b2a49; border-color: #1b2a49; color: #fff; }
+        .muc-luyen-goi-y { font-size: .8rem; color: #6b6557; margin: 2px 0 6px; max-width: 46rem; }
         /* Dien thoai: khung nhap gon lai (co Lan 22/10/2026) - an dong giai thich duoi hai nut muc luyen tap o khung
            nhap (van hien trong form "Tao de moi"); y nghia hai nut van xem duoc khi giu ngon tay (title). */
         @media (max-width: 640px) { #muc-luyen-chinh .muc-luyen-goi-y { display: none; } }
@@ -441,7 +441,7 @@
 
         .ghi-chu-loai-kt {
             font-size: 12px;
-            color: #64748b;
+            color: #6b6557;
             margin: 6px 0 0;
             line-height: 1.4;
         }
@@ -490,7 +490,7 @@
             width: 8px;
             height: 8px;
             border-radius: 50%;
-            background: #3b82f6;
+            background: #b08d57;
             animation: typing 1.2s infinite;
         }
         .typing span:nth-child(2) { animation-delay: .2s; }
@@ -539,10 +539,10 @@
             }
             /* Bong chi khi MO - luc an ma de bong thi no loe mot vet mo
                o mep trai man hinh. */
-            .sidebar:not(.hidden-mobile) { box-shadow: 0 0 40px rgba(15, 23, 42, .25); }
+            .sidebar:not(.hidden-mobile) { box-shadow: 0 0 40px rgba(26, 28, 34, .25); }
             .man-che {
                 position: fixed; inset: 0; z-index: 55;
-                background: rgba(15, 23, 42, .35);
+                background: rgba(26, 28, 34, .35);
             }
             .sidebar:not(.hidden-mobile) ~ .man-che { display: block; }
 
@@ -591,6 +591,8 @@
 
     </style>
 
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet"/>
+<link href="/static/css/giao_dien.css?v=20261203" rel="stylesheet"/>
 </head>
 
 <body>
@@ -611,7 +613,7 @@
                     </div>
                     <div>
                         <h1 class="font-bold text-xl" style="margin:0;">Ngân Hàng Đề AI</h1>
-                        <p class="text-xs text-slate-500" style="margin:0;">Teacher Assistant</p>
+                        <p class="text-xs text-secondary" style="margin:0;">Teacher Assistant</p>
                     </div>
                 </a>
             </div>
@@ -626,11 +628,11 @@
 
             <!-- History -->
             <div class="px-4 mb-2">
-                <div class="text-xs uppercase tracking-widest text-slate-400">Lịch sử</div>
+                <div class="text-xs uppercase tracking-widest text-outline">Lịch sử</div>
             </div>
 
             <div id="history-list" class="flex-1 overflow-y-auto px-3 pb-4 space-y-2">
-                <div class="text-xs text-slate-400 px-1">Chưa có lịch sử.</div>
+                <div class="text-xs text-outline px-1">Chưa có lịch sử.</div>
             </div>
 
             <!-- Bottom -->
@@ -681,7 +683,7 @@
                     </button>
                     <div>
                         <h2 class="font-bold text-lg" style="margin:0;">Chat AI</h2>
-                        <p class="tieu-de-phu text-xs text-slate-500" style="margin:0;">Tạo đề • Chấm bài • Phân tích học lực</p>
+                        <p class="tieu-de-phu text-xs text-secondary" style="margin:0;">Tạo đề • Chấm bài • Phân tích học lực</p>
                     </div>
                 </div>
                 <div class="flex items-center gap-2">
@@ -708,7 +710,7 @@
                             <span class="material-symbols-outlined text-5xl">auto_awesome</span>
                         </div>
                         <h2 class="mt-6 text-3xl font-bold" style="margin-top:24px;">Ngân Hàng Đề AI</h2>
-                        <p class="mt-3 text-slate-500">Nhập yêu cầu, AI sẽ lấy đề phù hợp từ ngân hàng đề, hướng dẫn và chấm bài cho bạn.</p>
+                        <p class="mt-3 text-secondary">Nhập yêu cầu, AI sẽ lấy đề phù hợp từ ngân hàng đề, hướng dẫn và chấm bài cho bạn.</p>
                     </div>
 
                 </div>
@@ -730,7 +732,7 @@
                              xong thi trong dau da co ngu canh roi, khong ai nghi
                              phai go lai "cau 3 cua de vua nay" - bam nut thi may
                              chu BIET CHAC de nao, cau nao. -->
-                        <div class="px-4 py-2 border-t text-sm text-slate-600" id="hang-tick-anh">
+                        <div class="px-4 py-2 border-t text-sm text-secondary" id="hang-tick-anh">
                             <div id="muc-luyen-chinh"></div>
                             <label class="tick-kem-anh"><input type="checkbox" class="chk-kem-anh" onchange="datKemAnh(this.checked)"> Kèm bản tiếng Anh</label><div class="luu-y-pham-vi-anh" data-pham-vi-anh style="font-size:.82rem;color:#b45309;margin:2px 0 6px;max-width:46rem"></div>
                         </div>
@@ -939,7 +941,7 @@
                     html += '<div style="background:#fff;border:1px solid #d1fae5;' +
                         'border-radius:10px;padding:10px 12px;margin-bottom:10px;">' +
                         '<strong style="display:block;font-size:12px;text-transform:uppercase;' +
-                        'letter-spacing:.3px;color:#64748b;margin-bottom:4px;">Đề bài</strong>' +
+                        'letter-spacing:.3px;color:#6b6557;margin-bottom:4px;">Đề bài</strong>' +
                         '<div>' + renderXuongDong(String(d.de_bai_python)) + '</div></div>';
                 }
                 if (d.dap_an_python) {
@@ -1236,7 +1238,7 @@ ${html}
         function addAIMessageLoi(noiDung) {
             addAIMessage(
                 `<p>${noiDung}</p>` +
-                `<p style="color:#64748b;font-size:14px;">Hoặc bấm nút bên dưới để chọn lớp/chương rồi tạo đề ngay, khỏi cần gõ.` +
+                `<p style="color:#6b6557;font-size:14px;">Hoặc bấm nút bên dưới để chọn lớp/chương rồi tạo đề ngay, khỏi cần gõ.` +
                 `<br>Còn nếu bạn đang muốn <strong>hỏi bài</strong>: làm xong một đề rồi bấm <strong>"💬 Hỏi thầy/cô AI về câu này"</strong> ở câu nào chưa hiểu nhé.</p>` +
                 htmlNutTaoDeNhanh()
             );
@@ -1691,12 +1693,12 @@ ${html}
                 const list = document.getElementById("history-list");
                 list.innerHTML = "";
                 if (data.data.length === 0) {
-                    list.innerHTML = '<div class="text-xs text-slate-400 px-1">Chưa có lịch sử.</div>';
+                    list.innerHTML = '<div class="text-xs text-outline px-1">Chưa có lịch sử.</div>';
                     return;
                 }
                 data.data.forEach(function (item) {
                     const btn = document.createElement("button");
-                    btn.className = "history-item text-left rounded-xl border border-slate-200 p-3";
+                    btn.className = "history-item text-left rounded-xl border border-outline-variant p-3";
                     btn.textContent = item.tieu_de ? item.tieu_de.slice(0, 40) : "Hội thoại mới";
                     btn.addEventListener("click", function () {
                         moHoiThoai(item.conversation_id);

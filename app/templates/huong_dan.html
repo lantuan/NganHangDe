@@ -14,13 +14,13 @@
 <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
 <script>
   tailwind.config = { theme: { extend: {
-    colors: { primary: "#0058bc", "primary-soft": "#d8e2ff", ink: "#191c1e", muted: "#414755", line: "#e1e4ec", page: "#f8f9fb" },
+    colors: { primary: "#1b2a49", "primary-soft": "#f1e9d6", ink: "#1a1c22", muted: "#4a4d57", line: "#e1e4ec", page: "#faf8f4" },
     fontFamily: { sans: ["Be Vietnam Pro", "system-ui", "sans-serif"] } } } };
 </script>
 <style>
   html { scroll-behavior: smooth; }
   html, body { overflow-x: clip; }
-  body { background: #f8f9fb; color: #191c1e; }
+  body { background: #faf8f4; color: #1a1c22; }
   .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; vertical-align: middle; }
   .hd-noi-dung section { scroll-margin-top: 96px; }
   .hd-noi-dung h2 { font-size: 1.6rem; font-weight: 700; margin: 0 0 1rem; display: flex; align-items: center; gap: .6rem; }
@@ -30,18 +30,18 @@
   .hd-noi-dung p { margin: .5rem 0; }
   .hd-noi-dung ul { list-style: disc; padding-left: 1.4rem; margin: .5rem 0; }
   .hd-noi-dung ul li { margin: .3rem 0; }
-  .hd-noi-dung b, .hd-noi-dung strong { color: #191c1e; font-weight: 600; }
+  .hd-noi-dung b, .hd-noi-dung strong { color: #1a1c22; font-weight: 600; }
   .hd-noi-dung code { background: #eef1f6; border-radius: 6px; padding: 1px 6px; font-size: .9em; }
   /* Danh sach buoc co so tron */
   ol.buoc { counter-reset: buoc; list-style: none; padding: 0; margin: .75rem 0; }
   ol.buoc > li { counter-increment: buoc; position: relative; padding-left: 2.6rem; margin: .7rem 0; }
   ol.buoc > li::before { content: counter(buoc); position: absolute; left: 0; top: .15rem; width: 1.8rem; height: 1.8rem;
-    border-radius: 9999px; background: #0058bc; color: #fff; font-weight: 700; font-size: .85rem; display: flex; align-items: center; justify-content: center; }
+    border-radius: 9999px; background: #1b2a49; color: #fff; font-weight: 700; font-size: .85rem; display: flex; align-items: center; justify-content: center; }
   /* Hop chu thich */
   .hop { border-radius: 14px; padding: .9rem 1.1rem; margin: 1rem 0; display: flex; gap: .75rem; align-items: flex-start; border: 1px solid; }
   .hop .material-symbols-outlined { margin-top: .15rem; }
   .hop-tin { background: #eef4ff; border-color: #c9dbff; }
-  .hop-tin > .material-symbols-outlined { color: #0058bc; }
+  .hop-tin > .material-symbols-outlined { color: #1b2a49; }
   .hop-canh { background: #fff6e8; border-color: #ffd9a3; }
   .hop-canh > .material-symbols-outlined { color: #ac6300; }
   .hop p { margin: .2rem 0; }
@@ -56,20 +56,22 @@
   .bang td { padding: .65rem .9rem; border-bottom: 1px solid #eef0f4; vertical-align: top; line-height: 1.6; }
   .bang tr:last-child td { border-bottom: 0; }
   /* Muc luc */
-  .muc-luc a { display: block; padding: .35rem .75rem; border-radius: 8px; color: #414755; font-size: .92rem; border-left: 2px solid transparent; }
-  .muc-luc a:hover { background: #eef1f6; color: #0058bc; }
+  .muc-luc a { display: block; padding: .35rem .75rem; border-radius: 8px; color: #4a4d57; font-size: .92rem; border-left: 2px solid transparent; }
+  .muc-luc a:hover { background: #eef1f6; color: #1b2a49; }
   .muc-luc a.cap2 { padding-left: 1.6rem; font-size: .86rem; }
-  .muc-luc a.dang-xem { color: #0058bc; font-weight: 600; background: #eef4ff; border-left-color: #0058bc; }
+  .muc-luc a.dang-xem { color: #1b2a49; font-weight: 600; background: #eef4ff; border-left-color: #1b2a49; }
   /* Hoi dap */
   details.hoi { background: #fff; border: 1px solid #e1e4ec; border-radius: 12px; margin: .5rem 0; }
   details.hoi summary { cursor: pointer; padding: .85rem 1rem; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
   details.hoi summary::-webkit-details-marker { display: none; }
-  details.hoi summary::after { content: "expand_more"; font-family: 'Material Symbols Outlined'; color: #717786; transition: transform .2s; }
+  details.hoi summary::after { content: "expand_more"; font-family: 'Material Symbols Outlined'; color: #8a8577; transition: transform .2s; }
   details.hoi[open] summary::after { transform: rotate(180deg); }
   details.hoi > div { padding: 0 1rem .9rem; color: #2b2f36; line-height: 1.7; }
   .an-tim { display: none !important; }
   mark.tim { background: #fff2a8; padding: 0 2px; border-radius: 3px; }
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet"/>
+<link href="/static/css/giao_dien.css?v=20261203" rel="stylesheet"/>
 </head>
 <body class="font-sans min-h-screen flex flex-col" data-chv-lang="duoi">
 

@@ -10916,3 +10916,11 @@ CLAUDE THEM 03/12/2026 — cô Lan duyệt lại (phiếu duyệt: Đạt gộp 
 - `data/ma_loi/L10_C4.json`: 13 mã chưa gắn vào hàm nào (chạy 40 hạt giống vẫn không thấy) được đánh dấu `"chua_gan_ham": true` (038.06, 040.05, 041.11, 042.06/07, 043.01/04, 044.08, 045.08, 046.04/05, 052.05, 061.04); 3 mã tìm thấy (037.03, 040.11, 050.04) đã ghi mức.
 - Toàn bộ test (máy phụ, python 3.10): 9916 đạt, 11 lỗi — đều lỗi môi trường có sẵn (test_ma_tran_bai, test_i18n, test_ngan_hang_anh×4, test_xuat_word×4, test_template_dich_ra_du_the[teacher/phan_tich.html]); không lỗi mới.
 - Chưa làm: biên dịch LaTeX thử (máy AI thiếu fontawesome.sty / vietnam.sty — GV chạy `bash scripts/cai_latex.sh --cai`), TF 41 câu + TL 1 câu của L11_C4 từ ngân hàng cố định, bản tiếng Anh lớp 11.
+
+### 2026-12-03 — Giao diện mới "Vũ trụ tri thức" (cô Lan chốt qua bản demo)
+CLAUDE THEM 03/12/2026 — cô Lan duyệt lại.
+- Hướng thiết kế: trang chủ + cột trái trang đăng nhập dùng nền vũ trụ tối (sao lấp lánh, hệ Mặt Trời chuyển động); mọi trang làm việc (chat, làm bài, giáo viên, đăng ký, hướng dẫn) dùng nền giấy ivory + navy + vàng champagne để đọc công thức không mỏi mắt.
+- Mới `app/static/css/giao_dien.css` (nạp cuối `<head>` mọi trang, có `?v=` để đổi phiên bản) và `app/static/js/vu_tru.js` (canvas nền: khối `<div class="vt-sky" data-vu-tru data-sun-dx=".." data-sun-top="..">`). Mặt Trời đứng yên, sao trôi về dưới-trái, vết hành tinh/vệ tinh là sóng sin, sao chổi chạy theo conic. Tôn trọng `prefers-reduced-motion`; tạm dừng khi tab ẩn / khối ra khỏi màn hình. ĐÂY LÀ MINH HOẠ, không đúng tỉ lệ thật.
+- Bảng màu Tailwind (cùng tên token) và font (Be Vietnam Pro + Playfair Display cho tiêu đề lớn) đổi đồng loạt ở mọi mẫu; màu cứng (hex) trong chat/làm bài đổi theo bảng mới. `index.html` dùng bộ token TỐI riêng + lớp `trang-vu-tru`.
+- Không đổi logic, đường dẫn hay dữ liệu: chỉ HTML/CSS/JS giao diện. Màu `theme-color` PWA và `manifest` đổi sang navy.
+- Cách quay về giao diện cũ: `git revert` commit giao diện (toàn bộ nằm trong `app/templates`, `app/static/css`, `app/static/js/vu_tru.js`, `app/main.py` dòng theme-color).

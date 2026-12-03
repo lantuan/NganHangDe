@@ -218,3 +218,15 @@ học sinh, phân tích học tập (CHV_Analyzer), nút "Luyện tập ngay".
 - `GET /huong-dan` (công khai) → `app/templates/huong_dan.html`. Nội dung đồng bộ với `docs/30_HUONG_DAN_SU_DUNG.md`; ảnh `app/static/images/huong_dan/`.
 - Lối vào: tab ở trang chủ (từ xl), nút ở phần đầu trang chủ, chân trang chủ; tab "Hướng dẫn" trong menu khu giáo viên; mục "Hướng dẫn sử dụng" ở thanh bên trang Chat.
 - Sửa nội dung: giữ mỗi đoạn chữ trên một dòng, không dùng dấu nháy thẳng trong chữ hiển thị, chạy `python3 scripts/i18n_trich_chuoi.py --chua-dich` rồi dịch vào `data/i18n/en_ui.json`.
+
+
+===============================================================================
+
+# Cập nhật 2026-12-03 — Giao diện "Vũ trụ tri thức"
+
+Chi tiết xem docs/16_CHANGELOG.md (2026-12-03).
+
+- Trang chủ (`index.html`) và cột trái `auth/login.html`: nền vũ trụ tối + hoạt cảnh hệ Mặt Trời (`static/js/vu_tru.js`, khối `.vt-sky[data-vu-tru]`).
+- Các trang còn lại: nền ivory (#faf8f4), chữ mực (#1a1c22), màu chính navy (#1b2a49), điểm nhấn vàng champagne (#b08d57 / #d9b872).
+- Dùng chung: `static/css/giao_dien.css` (nạp cuối `<head>`), font Be Vietnam Pro, tiêu đề lớn Playfair Display.
+- Mẫu mới nên dùng đúng tên token Tailwind có sẵn (primary, surface, on-surface…), không viết màu cứng.

@@ -44,14 +44,14 @@ async function kiemTraN8n() {
             khong_nap_lenh: ["#fef2f2", "#fecaca", "#991b1b", "❌ n8n chưa nạp câu lệnh hệ thống"],
             khong_goi_duoc: ["#fef2f2", "#fecaca", "#991b1b", "❌ Không gọi được webhook"],
             chua_cau_hinh:  ["#fffbeb", "#fcd34d", "#92400e", "⚠️ Chưa bật AI"]
-        }[d.ket_luan] || ["#f8fafc", "#e2e8f0", "#334155", "Không rõ"];
+        }[d.ket_luan] || ["#faf8f4", "#e7e0d1", "#38352d", "Không rõ"];
 
         let html = '<div style="background:' + mau[0] + ';border:1px solid ' + mau[1] +
             ';border-radius:12px;padding:14px 16px;">';
         html += '<div style="font-weight:700;color:' + mau[2] + ';margin-bottom:6px;">' + mau[3] + "</div>";
         html += "<div>" + (d.chi_tiet || data.message || "") + "</div>";
         if (d.ma_gui) {
-            html += '<div style="margin-top:10px;font-size:13px;color:#64748b;">' +
+            html += '<div style="margin-top:10px;font-size:13px;color:#6b6557;">' +
                 "Mã đã gửi: <strong>" + d.ma_gui + "</strong>";
             if (d.tra_loi) {
                 html += "<br>Mô hình trả về: <em>" +
