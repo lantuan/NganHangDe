@@ -217,3 +217,104 @@ body.bai-vu-tru .cau-hoi, body.bai-vu-tru .ket-qua { box-shadow: 0 10px 34px -14
 .app > .sidebar .sidebar-link { color: #eae6d6 !important; }
 .app > .sidebar .sidebar-link:hover { background: rgba(255, 255, 255, .1) !important; }
 .app > .sidebar ::-webkit-scrollbar-thumb { background: rgba(217, 184, 114, .4); }
+
+/* Sidebar: nhãn dài (bản tiếng Anh) xuống dòng vẫn căn TRÁI, icon canh giữa theo dòng đầu */
+.app > .sidebar .sidebar-link { text-align: left; justify-content: flex-start; align-items: center; line-height: 1.3; }
+.app > .sidebar .sidebar-link .material-symbols-outlined { flex-shrink: 0; }
+
+/* ==========================================================================
+   Trang Hướng dẫn sử dụng (huong_dan.html): giao diện tối + nền sao nhẹ (cô Lan 03/12)
+   Ảnh chụp màn hình cũ giữ nguyên (nền sáng) cho tới khi cô Lan thay ảnh mới.
+   ========================================================================== */
+body.hd-vu-tru { background: #070b1a !important; color: #eae6d6; }
+body.hd-vu-tru > .vt-sky { position: fixed; z-index: 0; }
+body.hd-vu-tru > section, body.hd-vu-tru > div:not(.vt-sky), body.hd-vu-tru > footer { position: relative; z-index: 1; }
+body.hd-vu-tru .border-line, body.hd-vu-tru .border-b, body.hd-vu-tru .border-t { border-color: rgba(217, 184, 114, .25); }
+body.hd-vu-tru .text-muted { color: #c3c8e2; }
+body.hd-vu-tru .text-ink, body.hd-vu-tru h1 { color: #f6f1e3; }
+body.hd-vu-tru .text-primary, body.hd-vu-tru .hd-noi-dung h2 .material-symbols-outlined { color: #d9b872; }
+body.hd-vu-tru .hover\:text-primary:hover { color: #efdcab; }
+/* thanh đầu trang */
+body.hd-vu-tru > header { background: rgba(7, 11, 26, .72); backdrop-filter: blur(8px); border-bottom: 1px solid rgba(217, 184, 114, .3); }
+body.hd-vu-tru > header .border-b-2 { border-color: #d9b872; }
+body.hd-vu-tru .bg-primary { background: linear-gradient(135deg, #d9b872, #efdcab); color: #1b2a49 !important; box-shadow: 0 6px 22px -8px rgba(217, 184, 114, .7); }
+body.hd-vu-tru .bg-primary.text-white { color: #1b2a49 !important; }
+/* phần đầu: tiêu đề, ô tìm, 4 thẻ lối tắt */
+body.hd-vu-tru > section.bg-gradient-to-b { background: linear-gradient(180deg, rgba(40, 50, 120, .35), rgba(7, 11, 26, 0)) !important; border-bottom-color: rgba(217, 184, 114, .25); }
+body.hd-vu-tru a.bg-white { background: rgba(20, 28, 66, .72); backdrop-filter: blur(6px); color: #eae6d6; }
+body.hd-vu-tru a.bg-white:hover { border-color: rgba(217, 184, 114, .6); box-shadow: 0 14px 34px -14px rgba(217, 184, 114, .35); }
+body.hd-vu-tru a.bg-white p { color: inherit; }
+/* mục lục */
+body.hd-vu-tru .muc-luc a { color: #c3c8e2; }
+body.hd-vu-tru .muc-luc a:hover { background: rgba(255, 255, 255, .08); color: #efdcab; }
+body.hd-vu-tru .muc-luc a.dang-xem { color: #efdcab; background: rgba(217, 184, 114, .14); border-left-color: #d9b872; }
+body.hd-vu-tru details#hop-muc-luc { background: rgba(20, 28, 66, .72); border-color: rgba(217, 184, 114, .25); color: #eae6d6; }
+/* nội dung */
+body.hd-vu-tru .hd-noi-dung h2, body.hd-vu-tru .hd-noi-dung h3, body.hd-vu-tru .hd-noi-dung h4 { color: #f6f1e3; }
+body.hd-vu-tru .hd-noi-dung h2 { text-shadow: 0 0 24px rgba(246, 241, 227, .15); }
+body.hd-vu-tru .hd-noi-dung p, body.hd-vu-tru .hd-noi-dung li { color: #dfe2f0; }
+body.hd-vu-tru .hd-noi-dung b, body.hd-vu-tru .hd-noi-dung strong { color: #fff; }
+body.hd-vu-tru .hd-noi-dung a { color: #efdcab; }
+body.hd-vu-tru .hd-noi-dung code { background: rgba(255, 255, 255, .1); color: #efdcab; }
+body.hd-vu-tru ol.buoc > li::before { background: linear-gradient(135deg, #d9b872, #efdcab); color: #1b2a49; }
+body.hd-vu-tru .hop-tin { background: rgba(91, 110, 200, .16); border-color: rgba(140, 160, 240, .4); }
+body.hd-vu-tru .hop-tin > .material-symbols-outlined { color: #bcd0ff; }
+body.hd-vu-tru .hop-canh { background: rgba(217, 150, 50, .14); border-color: rgba(217, 184, 114, .45); }
+body.hd-vu-tru .hop-canh > .material-symbols-outlined { color: #efc277; }
+body.hd-vu-tru .hop p, body.hd-vu-tru .hop span:not(.material-symbols-outlined) { color: #eae6d6; }
+body.hd-vu-tru figure.anh img { border-color: rgba(217, 184, 114, .4); box-shadow: 0 14px 40px -14px rgba(0, 0, 0, .8), 0 0 30px -10px rgba(217, 184, 114, .3); }
+body.hd-vu-tru figure.anh figcaption { color: #a9afd0; }
+body.hd-vu-tru .bang { background: rgba(20, 28, 66, .72); border-color: rgba(217, 184, 114, .3); }
+body.hd-vu-tru .bang th { background: rgba(255, 255, 255, .08); color: #f6f1e3; border-bottom-color: rgba(217, 184, 114, .3); }
+body.hd-vu-tru .bang td { color: #dfe2f0; border-bottom-color: rgba(255, 255, 255, .09); }
+body.hd-vu-tru details.hoi { background: rgba(20, 28, 66, .72); border-color: rgba(217, 184, 114, .28); }
+body.hd-vu-tru details.hoi summary { color: #f6f1e3; }
+body.hd-vu-tru details.hoi summary::after { color: #d9b872; }
+body.hd-vu-tru details.hoi > div { color: #dfe2f0; }
+body.hd-vu-tru mark.tim { color: #1b2a49; }
+body.hd-vu-tru > footer { background: rgba(7, 11, 26, .72) !important; border-top: 1px solid rgba(217, 184, 114, .3); }
+
+/* ==========================================================================
+   Khu giáo viên (/gv/*, khung teacher/_base_gv.html): giao diện tối + nền sao nhẹ (cô Lan 03/12)
+   Các trang dùng token Material (bg-surface-*, text-on-surface-*, ...) nên ghi đè theo tên lớp.
+   ========================================================================== */
+body.gv-vu-tru { background: #070b1a !important; color: #eae6d6; }
+body.gv-vu-tru > .vt-sky { position: fixed; z-index: 0; }
+body.gv-vu-tru > main, body.gv-vu-tru > footer { position: relative; z-index: 1; }
+body.gv-vu-tru h1, body.gv-vu-tru h2, body.gv-vu-tru h3, body.gv-vu-tru h4 { color: #f6f1e3; }
+/* mặt phẳng: thẻ, bảng, thanh đầu/chân */
+body.gv-vu-tru .bg-surface-container-lowest, body.gv-vu-tru .bg-surface-container-low, body.gv-vu-tru .bg-surface-container,
+body.gv-vu-tru .bg-surface, body.gv-vu-tru .bg-white, body.gv-vu-tru .bg-background {
+    background-color: rgba(20, 28, 66, .72); color: #eae6d6;
+}
+body.gv-vu-tru > header { background-color: rgba(7, 11, 26, .72); backdrop-filter: blur(8px); border-bottom-color: rgba(217, 184, 114, .3); }
+body.gv-vu-tru > footer { background-color: rgba(7, 11, 26, .72); border-top-color: rgba(217, 184, 114, .3); }
+body.gv-vu-tru thead, body.gv-vu-tru thead.bg-surface-container-low { background-color: rgba(255, 255, 255, .08); }
+body.gv-vu-tru .hover\:bg-surface-container-low:hover, body.gv-vu-tru .hover\:bg-surface-container:hover, body.gv-vu-tru .hover\:bg-surface-container-lowest:hover {
+    background-color: rgba(40, 52, 110, .85);
+}
+/* chữ, viền, điểm nhấn */
+body.gv-vu-tru .text-on-surface, body.gv-vu-tru .text-on-background { color: #eae6d6; }
+body.gv-vu-tru .text-on-surface-variant, body.gv-vu-tru .text-outline { color: #c3c8e2; }
+body.gv-vu-tru .text-primary, body.gv-vu-tru .text-primary-container { color: #d9b872; }
+body.gv-vu-tru .hover\:text-primary-container:hover, body.gv-vu-tru .hover\:text-primary:hover { color: #efdcab; }
+body.gv-vu-tru .border-outline-variant, body.gv-vu-tru .border-outline, body.gv-vu-tru .border-primary-container { border-color: rgba(217, 184, 114, .3); }
+body.gv-vu-tru table td, body.gv-vu-tru table th { border-color: rgba(255, 255, 255, .1); }
+body.gv-vu-tru a:not([class*="bg-"]):not([class*="text-"]) { color: #efdcab; }
+/* nút chính */
+body.gv-vu-tru .bg-primary-container, body.gv-vu-tru .bg-primary {
+    background: linear-gradient(135deg, #d9b872, #efdcab); color: #1b2a49 !important; box-shadow: 0 6px 22px -8px rgba(217, 184, 114, .7);
+}
+body.gv-vu-tru .bg-primary-container .material-symbols-outlined, body.gv-vu-tru .bg-primary .material-symbols-outlined { color: #1b2a49; }
+/* ô nhập liệu */
+body.gv-vu-tru input:not([type="checkbox"]):not([type="radio"]), body.gv-vu-tru select, body.gv-vu-tru textarea {
+    background-color: rgba(255, 255, 255, .07); color: #f6f1e3; border-color: rgba(217, 184, 114, .35);
+}
+body.gv-vu-tru ::placeholder { color: #8f96bd; }
+body.gv-vu-tru select option { background: #0d1740; color: #f6f1e3; }
+body.gv-vu-tru input:focus, body.gv-vu-tru select:focus, body.gv-vu-tru textarea:focus { outline: 2px solid rgba(217, 184, 114, .6); outline-offset: 1px; }
+body.gv-vu-tru code { background: rgba(255, 255, 255, .1); color: #efdcab; }
+
+/* Khu giáo viên: nút về trang chủ web (trang hệ Mặt Trời) — viên thuốc vàng để phân biệt với "Trang chính" của khu GV */
+body.gv-vu-tru .trang-chu-web { padding: 4px 12px 4px 8px; border-radius: 9999px; border: 1px solid rgba(217, 184, 114, .6); color: #efdcab !important; background: rgba(217, 184, 114, .1); }
+body.gv-vu-tru .trang-chu-web:hover { background: rgba(217, 184, 114, .22); }

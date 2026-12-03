@@ -7,14 +7,18 @@
 <title>{% block title %}Khu làm việc Giáo viên{% endblock %} - Ngân Hàng Đề AI</title>
 {% include "layouts/tailwind_head.html" %}
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet"/>
-<link href="/static/css/giao_dien.css?v=20261203" rel="stylesheet"/>
+<link href="/static/css/giao_dien.css?v=20261203k" rel="stylesheet"/>
 </head>
-<body class="min-h-screen flex flex-col bg-background text-on-surface" data-chv-lang="duoi">
+<body class="min-h-screen flex flex-col bg-background text-on-surface gv-vu-tru" data-chv-lang="duoi">
+
+<!-- Nền sao nhẹ (03/12/2026), cùng tông trang chủ/chat/hướng dẫn -->
+<div class="vt-sky nen-vu-tru" data-vu-tru data-chi-sao aria-hidden="true"></div>
 
 <header class="bg-surface-container-lowest border-b border-outline-variant sticky top-0 z-50">
 <div class="flex flex-wrap justify-between items-center gap-stack-sm w-full px-margin-mobile md:px-margin-desktop py-stack-md max-w-7xl mx-auto">
 <a href="/gv" class="font-headline-md text-headline-md font-bold text-primary-container">Ngân Hàng Đề AI · Giáo viên</a>
 <nav class="flex flex-wrap items-center gap-stack-md font-label-md text-label-md">
+<a href="/" class="trang-chu-web inline-flex items-center gap-1" title="Về trang chủ Ngân Hàng Đề AI"><span class="material-symbols-outlined" style="font-size:18px">home</span>Trang chủ</a>
 <a href="/gv" class="text-on-surface-variant hover:text-primary-container">Trang chính</a>
 <a href="/gv/ra-de" class="text-on-surface-variant hover:text-primary-container">Ra đề</a>
 <a href="/gv/de-da-tao" class="text-on-surface-variant hover:text-primary-container">Đề đã tạo</a>
@@ -147,5 +151,6 @@ Ngân Hàng Đề AI
 })();
 </script>
 <script src="/static/js/luu_y_tieng_anh.js"></script>
+<script src="/static/js/vu_tru.js?v=20261203k" defer></script>
 </body>
 </html>

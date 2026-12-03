@@ -10962,3 +10962,22 @@ CLAUDE THEM 03/12/2026 — cô Lan duyệt lại.
 ### 2026-12-03 — Sidebar trang chat chuyển nền tối
 - `giao_dien.css`: `.app > .sidebar` nền navy-vũ trụ, viền vàng mảnh, chữ sáng; nút "+ Chat mới" vàng chữ navy; thẻ lịch sử kính mờ.
 CLAUDE THEM 03/12/2026 — cô Lan duyệt lại.
+
+### 2026-12-03 — Lời chào bản tiếng Anh + căn trái nhãn sidebar
+- `data/i18n/en_chat_loi_chao.json` (mới): bản dịch các dòng lời chào mới (từ điển dịch theo nguyên đoạn nên chữ mới phải có mục riêng). Bỏ dấu nháy kép trong ví dụ để đoạn không bị tách.
+- `giao_dien.css`: nhãn sidebar căn trái (bản tiếng Anh dài như "Performance assessment" không còn xuống dòng bị thụt/căn giữa).
+CLAUDE THEM 03/12/2026 — cô Lan duyệt lại.
+
+### 2026-12-03 — Trang Hướng dẫn sử dụng chuyển giao diện tối
+- `templates/huong_dan.html`: `body.hd-vu-tru` + nền sao nhẹ `data-chi-sao` + nạp `vu_tru.js`; chỉ thêm lớp/khối, không đổi nội dung chữ (nên không cần đổi từ điển i18n).
+- `giao_dien.css`: khối `body.hd-vu-tru ...` (header, hero, thẻ lối tắt, mục lục, tiêu đề, hộp chú thích, bảng, hỏi đáp, footer). Ảnh chụp cũ giữ nền sáng — cô Lan sẽ thay ảnh sau.
+CLAUDE THEM 03/12/2026 — cô Lan duyệt lại.
+
+### 2026-12-03 — Khu giáo viên chuyển giao diện tối
+- `templates/teacher/_base_gv.html`: `body.gv-vu-tru` + nền sao nhẹ `data-chi-sao` + nạp `vu_tru.js` (mọi trang /gv/* kế thừa khung này).
+- `giao_dien.css`: khối `body.gv-vu-tru ...` ghi đè token Material (bg-surface-*, text-on-surface-*, border-outline-variant, nút chính vàng, ô nhập liệu tối). Chỉ dùng lớp, không đổi chữ/từ điển i18n.
+CLAUDE THEM 03/12/2026 — cô Lan duyệt lại.
+
+### 2026-12-03 — Khu giáo viên: nút về trang chủ web
+- `teacher/_base_gv.html`: thêm liên kết "Trang chủ" (icon home, viên thuốc vàng) → `/` (trang hệ Mặt Trời) ở đầu thanh điều hướng; "Trang chính" và tên web vẫn về `/gv`. `Trang chủ` đã có trong từ điển en_ui.json.
+CLAUDE THEM 03/12/2026 — cô Lan duyệt lại.
