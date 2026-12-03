@@ -10981,3 +10981,20 @@ CLAUDE THEM 03/12/2026 — cô Lan duyệt lại.
 ### 2026-12-03 — Khu giáo viên: nút về trang chủ web
 - `teacher/_base_gv.html`: thêm liên kết "Trang chủ" (icon home, viên thuốc vàng) → `/` (trang hệ Mặt Trời) ở đầu thanh điều hướng; "Trang chính" và tên web vẫn về `/gv`. `Trang chủ` đã có trong từ điển en_ui.json.
 CLAUDE THEM 03/12/2026 — cô Lan duyệt lại.
+
+### 2026-12-03 — Chat: dựng lại bảng chọn câu hỏi khi mở lại hội thoại (đổi ngôn ngữ)
+- Lỗi: bảng chọn câu (PHAN I/II/III/IV, `moBangHoiDeCu`) chỉ dựng lúc nhận phản hồi `mo_bang_gia_su`, không lưu trong lịch sử; đổi ngôn ngữ làm trang tải lại và mở lại hội thoại từ lịch sử nên chỉ còn dòng chữ.
+- `chat/chat.html` (`moHoiThoai`): nếu tin CUỐI của hội thoại là câu mời chọn câu hỏi (nhận qua cụm đặc trưng Việt/Anh) thì gọi lại `moBangHoiDeCu(true)`. Không đổi CSDL/back-end.
+CLAUDE THEM 03/12/2026 — cô Lan duyệt lại.
+
+### 2026-12-03 — Đổi ngôn ngữ giữ nguyên nội dung chat; log khi n8n gia sư trả rỗng
+- Yêu cầu: đổi Việt/Anh thì những gì đã chat phải giữ nguyên (trước đó mất bảng chọn câu, ô hỏi tiếp... và nội dung bị dịch).
+- `chat/chat.html`: `chvLuuChat()` lưu khung chat vào `sessionStorage` (công thức MathJax đổi về mã TeX gốc, kèm `HOI_TIEP`, trạng thái bảng chọn câu); `khoiPhucChat()` dựng lại y nguyên khi tải lại, chỉ dùng nếu <120 giây và cùng `cid`. Không có ảnh chụp thì mở lại từ lịch sử như cũ.
+- `services/i18n_service.py`: nút cờ gọi `window.chvLuuChat()` trước khi đổi cookie và tải lại.
+- `services/gia_su_service.py` (`_goi_mo_hinh`): ghi log khi webhook n8n gia sư trả thân RỘNG (nguyên nhân thông báo "Chưa nhận được câu trả lời") để tra Executions của n8n. Không đổi hành vi.
+CLAUDE THEM 03/12/2026 — cô Lan duyệt lại.
+
+### 2026-12-03 — Thống nhất giao diện tối kiểu trang Hướng dẫn (kính mờ + nền sao); sửa lỗi chữ ẩn ở Hướng dẫn
+- Lỗi: ở Hướng dẫn, ba thẻ 5.1/5.2/5.3 và vài khối `bg-white` vẫn trắng trong khi chữ đã sáng nên không đọc được → đổi thành kính mờ tối (trừ khung ảnh `p-1`).
+- Chat, bảng chọn câu, ô hỏi tiếp, khung nhập, trang Làm bài: khối trắng đặc thành kính mờ `rgba(20,28,66,.72)` viền vàng, chữ sáng; nút chính vàng, nút phụ kính; lời giải chuẩn nền xanh lá mờ. Chỉ CSS (`giao_dien.css`), không đổi chữ/từ điển.
+CLAUDE THEM 03/12/2026 — cô Lan duyệt lại.

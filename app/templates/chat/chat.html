@@ -592,7 +592,7 @@
     </style>
 
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet"/>
-<link href="/static/css/giao_dien.css?v=20261203h" rel="stylesheet"/>
+<link href="/static/css/giao_dien.css?v=20261203m" rel="stylesheet"/>
 </head>
 
 <body>
@@ -1129,6 +1129,53 @@
         const _cidTuUrl = new URLSearchParams(window.location.search).get("cid");
         if (_cidTuUrl) {
             conversationId = _cidTuUrl;
+        }
+
+        // ===== GIU NGUYEN HOI THOAI KHI DOI NGON NGU (co Lan 03/12/2026) =====
+        // Doi ngon ngu = tai lai trang (de may chu dich giao dien). Truoc day hoi thoai duoc dung lai tu lich su nen
+        // mat cac phan "song" (bang chon cau, o hoi tiep, nut lam bai...) va noi dung bi dich. Nay luu nguyen khung
+        // chat vao sessionStorage truoc khi tai lai roi dung lai y nguyen. Cong thuc da ve duoc tra ve ma TeX goc
+        // de MathJax ve lai (ban SVG dung kho glyph chung, khong the chep nguyen).
+        function chvLuuChat() {
+            try {
+                if (!messages.children.length) return;
+                const ban = messages.cloneNode(true);
+                const goc = messages.querySelectorAll("mjx-container"), sao = ban.querySelectorAll("mjx-container");
+                const ct = new Map();
+                if (window.MathJax && MathJax.startup && MathJax.startup.document && MathJax.startup.document.math) {
+                    MathJax.startup.document.math.toArray().forEach(function (it) { if (it.typesetRoot) ct.set(it.typesetRoot, it); });
+                }
+                goc.forEach(function (c, i) {
+                    const it = ct.get(c);
+                    if (!it || !sao[i]) { if (sao[i]) sao[i].remove(); return; }
+                    sao[i].replaceWith(document.createTextNode(it.display ? "\\[" + it.math + "\\]" : "\\(" + it.math + "\\)"));
+                });
+                const gocBang = document.getElementById("bang-hoi-de-cu");
+                const bangMo = !!(gocBang && gocBang.style.display !== "none");
+                const bangSao = ban.querySelector("#bang-hoi-de-cu");
+                if (bangSao) bangSao.remove();
+                sessionStorage.setItem("chv_chat_snap", JSON.stringify({
+                    cid: conversationId, html: ban.innerHTML, hoiTiep: HOI_TIEP, bangMo: bangMo, t: Date.now()
+                }));
+            } catch (e) { /* luu khong duoc thi tai lai tu lich su nhu cu */ }
+        }
+        window.chvLuuChat = chvLuuChat;
+
+        function khoiPhucChat(snap) {
+            conversationId = snap.cid;
+            ganCidVaoUrl(snap.cid);
+            messages.innerHTML = snap.html;
+            try { Object.assign(HOI_TIEP, snap.hoiTiep || {}); } catch (e) { /* bo qua */ }
+            scrollBottom();
+            let lan = 0;
+            (function ve() {
+                if (window.MathJax && MathJax.typesetPromise) {
+                    MathJax.typesetPromise([messages]).then(scrollBottom).catch(function () {});
+                } else if (lan++ < 30) {
+                    setTimeout(ve, 300);
+                }
+            })();
+            if (snap.bangMo) moBangHoiDeCu(true);
         }
 
         function scrollBottom() {
@@ -1694,6 +1741,11 @@ ${html}
                 ganCidVaoUrl(cid);
                 messages.innerHTML = "";
                 let coFileOCuoi = false;
+                // Bang chon cau hoi (PHAN I/II/III/IV) la giao dien SONG, khong luu trong lich su: mo lai hoi thoai
+                // (vd sau khi doi ngon ngu, trang tai lai) thi chi con dong chu. Nhan ra tin CUOI la cau moi bang
+                // nay (ca ban Viet lan Anh) de dung lai bang (co Lan 03/12/2026).
+                let coMoBangHoi = false;
+                const DAU_HIEU_BANG_HOI = /câu nào trong đề vừa làm|Bạn chưa nộp bài đề gần nhất|question of the exam you just took|have not submitted the latest exam/;
                 data.data.forEach(function (msg, idx) {
                     if (msg.role === "user") {
                         addUserMessage(msg.noi_dung || "");
@@ -1718,9 +1770,15 @@ ${html}
                         addAIMessageLoi("Lỗi: " + (msg.noi_dung || "Có lỗi xảy ra."));
                     } else {
                         addAIMessage(renderMarkdownAI(msg.noi_dung || ""));
+                        if (idx === data.data.length - 1 && DAU_HIEU_BANG_HOI.test(msg.noi_dung || "")) coMoBangHoi = true;
                     }
                 });
                 scrollBottom();
+
+                if (coMoBangHoi) {
+                    CAU_HOI_CHO = null;
+                    moBangHoiDeCu(true);
+                }
 
                 if (coFileOCuoi) {
                     try {
@@ -2012,7 +2070,18 @@ ${html}
             capNhatHangTuyChon();
             textarea.focus();
             taiDanhSachLichSu();
-            if (_cidTuUrl) {
+            let snapChat = null;
+            try {
+                const raw = sessionStorage.getItem("chv_chat_snap");
+                if (raw) {
+                    sessionStorage.removeItem("chv_chat_snap");
+                    const s0 = JSON.parse(raw);
+                    if (s0 && s0.html && Date.now() - s0.t < 120000 && (!_cidTuUrl || _cidTuUrl === s0.cid)) snapChat = s0;
+                }
+            } catch (e) { snapChat = null; }
+            if (snapChat) {
+                khoiPhucChat(snapChat);
+            } else if (_cidTuUrl) {
                 moHoiThoai(_cidTuUrl);
             } else {
                 messages.innerHTML = "";
@@ -2056,7 +2125,7 @@ ${html}
     </script>
 
 <script src="/static/js/luu_y_tieng_anh.js"></script>
-<script src="/static/js/vu_tru.js?v=20261203h" defer></script>
+<script src="/static/js/vu_tru.js?v=20261203m" defer></script>
 </body>
 
 </html>

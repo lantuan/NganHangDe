@@ -733,6 +733,8 @@ def _goi_mo_hinh(payload: dict) -> str:
     """Goi webhook n8n. Nem GiaSuError neu loi - KHONG tra loi bia."""
     resp = httpx.post(N8N_WEBHOOK_GIA_SU, json=payload, timeout=60.0)
     resp.raise_for_status()
+    if not (resp.text or "").strip():
+        print("GIA SU: webhook n8n tra ve than RONG (status %s) - kiem tra Executions cua workflow gia su" % resp.status_code)
     try:
         du_lieu = resp.json()
     except Exception:

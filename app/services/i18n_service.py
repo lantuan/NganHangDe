@@ -207,6 +207,7 @@ filter:drop-shadow(0 2px 4px rgba(0,0,0,.35))" role="group" aria-label="Language
   nut.querySelectorAll('a[data-lang]').forEach(function (a) {
     a.addEventListener('click', function (e) {
       e.preventDefault();
+      try { if (window.chvLuuChat) window.chvLuuChat(); } catch (err) {}   // trang Chat: giu nguyen noi dung da chat
       document.cookie = 'lang=' + a.dataset.lang + '; path=/; max-age=31536000; SameSite=Lax';
       var u = new URL(location.href); u.searchParams.delete('lang'); location.href = u.toString();
     });

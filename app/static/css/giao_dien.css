@@ -318,3 +318,122 @@ body.gv-vu-tru code { background: rgba(255, 255, 255, .1); color: #efdcab; }
 /* Khu giáo viên: nút về trang chủ web (trang hệ Mặt Trời) — viên thuốc vàng để phân biệt với "Trang chính" của khu GV */
 body.gv-vu-tru .trang-chu-web { padding: 4px 12px 4px 8px; border-radius: 9999px; border: 1px solid rgba(217, 184, 114, .6); color: #efdcab !important; background: rgba(217, 184, 114, .1); }
 body.gv-vu-tru .trang-chu-web:hover { background: rgba(217, 184, 114, .22); }
+
+/* ==========================================================================
+   THỐNG NHẤT GIAO DIỆN TỐI theo trang Hướng dẫn (cô Lan 03/12): nền sao + khung KÍNH MỜ tối chữ sáng
+   cho mọi chỗ cần đọc rõ (không còn khối trắng đặc trên nền tối).
+   Bảng màu: kính rgba(20,28,66,.72) · viền vàng rgba(217,184,114,.28) · chữ #eae6d6 / phụ #c3c8e2 / mờ #a9afd0
+   ========================================================================== */
+
+/* --- Hướng dẫn: thẻ/khối trắng (5.1 Android, 5.2 iPhone, 5.3 Máy tính, mục lục gấp, ô tìm) thành kính mờ --- */
+body.hd-vu-tru .bg-white:not(.p-1):not(input):not(a) { background-color: rgba(20, 28, 66, .72); backdrop-filter: blur(6px); color: #eae6d6; }
+body.hd-vu-tru .bg-white.text-primary { color: #efdcab; }
+body.hd-vu-tru input#o-tim { background-color: rgba(20, 28, 66, .72); color: #f6f1e3; border-color: rgba(217, 184, 114, .35); }
+body.hd-vu-tru input#o-tim::placeholder { color: #8f96bd; }
+body.hd-vu-tru .bg-green-100 { background-color: rgba(34, 139, 84, .22); color: #bbf7d0 !important; }
+body.hd-vu-tru .bg-red-100 { background-color: rgba(220, 38, 38, .2); color: #fecaca !important; }
+body.hd-vu-tru .bg-amber-100 { background-color: rgba(217, 150, 50, .22); color: #fde68a !important; }
+body.hd-vu-tru .text-green-600 { color: #86efac; }
+body.hd-vu-tru section[data-tim].bg-white h3, body.hd-vu-tru section[data-tim].bg-white li, body.hd-vu-tru section[data-tim].bg-white p { color: #eae6d6; }
+
+/* --- Trang CHAT --- */
+main.chat-vu-tru .chat-ai {
+    background: rgba(20, 28, 66, .72); border-color: rgba(217, 184, 114, .28); color: #eae6d6; backdrop-filter: blur(6px);
+}
+main.chat-vu-tru .chat-ai a { color: #efdcab; }
+main.chat-vu-tru .chat-ai strong, main.chat-vu-tru .chat-ai b { color: #fff; }
+main.chat-vu-tru .chat-ai code { background: rgba(255, 255, 255, .1); color: #efdcab; }
+main.chat-vu-tru .prose pre { background: rgba(255, 255, 255, .07); }
+main.chat-vu-tru .prose td, main.chat-vu-tru .prose th { border-color: rgba(217, 184, 114, .3); }
+main.chat-vu-tru .chat-ai [style*="color:#6b6557"], main.chat-vu-tru .chat-ai [style*="color: #6b6557"] { color: #a9afd0 !important; }
+/* nút trong khung chat */
+main.chat-vu-tru .btn-co, main.chat-vu-tru .btn-bat-dau, main.chat-vu-tru .btn-dong-y, main.chat-vu-tru .btn-submit-form,
+main.chat-vu-tru .hoi-tiep-nhap button, main.chat-vu-tru .muc-luyen button.chon, main.chat-vu-tru .lop-btn.active {
+    background: linear-gradient(135deg, #d9b872, #efdcab) !important; color: #1b2a49 !important; border-color: transparent !important;
+    box-shadow: 0 6px 20px -8px rgba(217, 184, 114, .7);
+}
+main.chat-vu-tru .btn-khong, main.chat-vu-tru .btn-doi-y, main.chat-vu-tru .muc-luyen button, main.chat-vu-tru .lop-btn {
+    background: rgba(255, 255, 255, .1); color: #eae6d6; border: 1px solid rgba(217, 184, 114, .35);
+}
+main.chat-vu-tru .muc-luyen { color: #eae6d6; }
+main.chat-vu-tru .muc-luyen-goi-y, main.chat-vu-tru .ghi-chu-loai-kt { color: #a9afd0; }
+/* lời giải chuẩn (khối xanh), tài liệu lí thuyết, ô hỏi tiếp */
+main.chat-vu-tru .chat-ai [style*="background:#f0fdf4"] { background: rgba(34, 139, 84, .16) !important; border-color: rgba(110, 220, 150, .4) !important; }
+main.chat-vu-tru .chat-ai [style*="color:#15803d"] { color: #86efac !important; }
+main.chat-vu-tru .chat-ai [style*="background:#fff;border:1px solid #d1fae5"] { background: rgba(255, 255, 255, .07) !important; border-color: rgba(110, 220, 150, .3) !important; }
+main.chat-vu-tru details.ly-thuyet { background: rgba(217, 184, 114, .1); border-color: rgba(217, 184, 114, .35); }
+main.chat-vu-tru details.ly-thuyet summary { color: #efdcab; }
+main.chat-vu-tru .ly-thuyet-doan { background: rgba(255, 255, 255, .06); }
+main.chat-vu-tru .ly-thuyet-nguon { color: #a9afd0; }
+main.chat-vu-tru .hoi-tiep { background: rgba(255, 255, 255, .05); border-color: rgba(217, 184, 114, .3); }
+main.chat-vu-tru .hoi-tiep-tieu-de { color: #c3c8e2; }
+main.chat-vu-tru .hoi-tiep-bong.hs { background: rgba(217, 184, 114, .16); }
+main.chat-vu-tru .hoi-tiep-bong.ai { background: rgba(255, 255, 255, .07); border-color: rgba(217, 184, 114, .25); }
+main.chat-vu-tru .hoi-tiep-nhap input, main.chat-vu-tru .form-nhom select, main.chat-vu-tru .form-nhom input, main.chat-vu-tru .form-nhom textarea {
+    background: rgba(255, 255, 255, .08); color: #f6f1e3; border: 1px solid rgba(217, 184, 114, .35);
+}
+main.chat-vu-tru .form-nhom select option { background: #0d1740; color: #f6f1e3; }
+main.chat-vu-tru .form-tao-de { border-color: rgba(217, 184, 114, .3); }
+/* bảng chọn câu "Hỏi lại đề cũ" */
+main.chat-vu-tru #bang-hoi-de-cu .khung { background: rgba(20, 28, 66, .72); border-color: rgba(217, 184, 114, .28); color: #eae6d6; backdrop-filter: blur(6px); }
+main.chat-vu-tru #bang-hoi-de-cu .ghi-chu { color: #a9afd0; }
+main.chat-vu-tru #bang-hoi-de-cu .ten-phan { color: #efdcab; }
+main.chat-vu-tru #bang-hoi-de-cu .nut-cau { background: rgba(255, 255, 255, .08); color: #f6f1e3; border-color: rgba(217, 184, 114, .35); }
+main.chat-vu-tru #bang-hoi-de-cu .nut-cau:hover { background: rgba(217, 184, 114, .25); }
+main.chat-vu-tru #bang-hoi-de-cu .nut-cau:disabled { background: rgba(255, 255, 255, .04); color: #6f7599; border-color: rgba(255, 255, 255, .1); }
+main.chat-vu-tru #bang-hoi-de-cu .loi { color: #fca5a5; }
+main.chat-vu-tru button[style*="background:#fff"] { background: rgba(255, 255, 255, .12) !important; color: #eae6d6; }
+/* khung nhập ở chân trang */
+main.chat-vu-tru #chat-form { background-color: rgba(20, 28, 66, .78) !important; border-color: rgba(217, 184, 114, .35); backdrop-filter: blur(8px); color: #eae6d6; }
+main.chat-vu-tru #chat-form textarea { background: transparent; color: #f6f1e3; }
+main.chat-vu-tru #chat-form textarea::placeholder { color: #8f96bd; }
+main.chat-vu-tru #chat-form .border-t { border-color: rgba(217, 184, 114, .25); }
+main.chat-vu-tru #chat-form .text-secondary, main.chat-vu-tru #chat-form .text-sm { color: #c3c8e2; }
+main.chat-vu-tru #chat-form .luu-y-pham-vi-anh { color: #efc277 !important; }
+main.chat-vu-tru #chat-form #nhom-nut-phu button { background: rgba(255, 255, 255, .1); color: #eae6d6; border-color: rgba(217, 184, 114, .35); }
+main.chat-vu-tru #chat-form #nhom-nut-phu button:hover { background: rgba(217, 184, 114, .22); }
+main.chat-vu-tru #chat-form #send-btn { background: linear-gradient(135deg, #d9b872, #efdcab); color: #1b2a49; box-shadow: 0 6px 22px -8px rgba(217, 184, 114, .7); }
+main.chat-vu-tru > header .nut-menu { background: rgba(255, 255, 255, .1); color: #eae6d6; border-color: rgba(217, 184, 114, .35); }
+
+/* --- Trang LÀM BÀI (lam_bai.html) --- */
+body.bai-vu-tru .cau-hoi, body.bai-vu-tru .ket-qua, body.bai-vu-tru .upload-tl {
+    background: rgba(20, 28, 66, .72); border-color: rgba(217, 184, 114, .28); color: #eae6d6; backdrop-filter: blur(6px);
+}
+body.bai-vu-tru .cau-hoi-so { color: #d9b872; }
+body.bai-vu-tru .ket-qua-diem { color: #efdcab; }
+body.bai-vu-tru .cau-hoi strong, body.bai-vu-tru .ket-qua strong, body.bai-vu-tru .cau-hoi b { color: #fff; }
+body.bai-vu-tru .lua-chon, body.bai-vu-tru .tf-hang, body.bai-vu-tru .tf-nut label { border-color: rgba(217, 184, 114, .3); }
+body.bai-vu-tru .lua-chon:hover { border-color: #d9b872; background: rgba(217, 184, 114, .12); }
+body.bai-vu-tru input[type="text"].sa-input, body.bai-vu-tru .gia-su .o-nhap input {
+    background: rgba(255, 255, 255, .08); color: #f6f1e3; border-color: rgba(217, 184, 114, .35);
+}
+body.bai-vu-tru ::placeholder { color: #8f96bd; }
+body.bai-vu-tru .ghi-chu-tl, body.bai-vu-tru .ghi-chu-hinh { background: rgba(255, 255, 255, .06); color: #a9afd0; }
+body.bai-vu-tru .upload-tl label { color: #c3c8e2; }
+body.bai-vu-tru .upload-tl.dang-xay-dung { background: rgba(217, 150, 50, .14); border-color: rgba(217, 184, 114, .45); }
+body.bai-vu-tru .upload-tl.dang-xay-dung .tieu-de { color: #efc277; }
+body.bai-vu-tru .upload-tl.dang-xay-dung .noi-dung { color: #eae6d6; }
+body.bai-vu-tru .nut-nop, body.bai-vu-tru .gia-su .o-nhap button {
+    background: linear-gradient(135deg, #d9b872, #efdcab); color: #1b2a49; box-shadow: 0 8px 26px -10px rgba(217, 184, 114, .75);
+}
+body.bai-vu-tru .nut-gia-su { background: rgba(255, 255, 255, .1); color: #efdcab; border-color: rgba(217, 184, 114, .4); }
+body.bai-vu-tru .nut-gia-su:hover { background: rgba(217, 184, 114, .22); }
+body.bai-vu-tru .gia-su { background: rgba(255, 255, 255, .05); border-color: rgba(217, 184, 114, .3); }
+body.bai-vu-tru .gia-su .luot { color: #c3c8e2; }
+body.bai-vu-tru .gia-su-bong.hs { background: rgba(217, 184, 114, .16); }
+body.bai-vu-tru .gia-su-bong.ai { background: rgba(255, 255, 255, .07); border-color: rgba(217, 184, 114, .25); }
+body.bai-vu-tru .gia-su-bong.loi { background: rgba(220, 38, 38, .18); color: #fecaca; }
+body.bai-vu-tru .dap-an-chuan { background: rgba(34, 139, 84, .16); border-color: rgba(110, 220, 150, .4); }
+body.bai-vu-tru .dap-an-chuan .de-bai-chuan { background: rgba(255, 255, 255, .07); border-color: rgba(110, 220, 150, .3); }
+body.bai-vu-tru .dap-an-chuan .de-bai-chuan > strong { color: #a9afd0; }
+body.bai-vu-tru .dap-an-chuan .nhan { color: #86efac; }
+body.bai-vu-tru details.ly-thuyet { background: rgba(217, 184, 114, .1); border-color: rgba(217, 184, 114, .35); }
+body.bai-vu-tru details.ly-thuyet summary { color: #efdcab; }
+body.bai-vu-tru .ly-thuyet-doan { background: rgba(255, 255, 255, .06); }
+body.bai-vu-tru .ly-thuyet-nguon { color: #a9afd0; }
+body.bai-vu-tru .dung { color: #86efac; }
+body.bai-vu-tru .sai { color: #fca5a5; }
+body.bai-vu-tru .chi-tiet-tung-y .y-dung { color: #86efac; }
+body.bai-vu-tru .chi-tiet-tung-y .y-sai { color: #fca5a5; }
+body.bai-vu-tru .bang-lx td { border-color: rgba(217, 184, 114, .35); }
+body.bai-vu-tru .bang-lx tr:first-child td { background: rgba(255, 255, 255, .1); }
