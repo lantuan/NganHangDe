@@ -167,3 +167,53 @@ main.chat-vu-tru .chat-ai { box-shadow: 0 10px 34px -14px rgba(0, 0, 0, .6); }
 main.chat-vu-tru #messages > .text-center h2 { color: #f6f1e3; text-shadow: 0 0 26px rgba(246, 241, 227, .2); }
 main.chat-vu-tru #messages > .text-center p { color: #c3c8e2; }
 main.chat-vu-tru #messages > .text-center .bg-primary { box-shadow: 0 0 34px rgba(217, 184, 114, .45); border: 1px solid rgba(217, 184, 114, .5); }
+
+/* --- Trang chat: header/footer trong suốt để thấy nền sao xung quanh (cô Lan 03/12) --- */
+main.chat-vu-tru > header {
+    background: rgba(7, 11, 26, .55) !important; backdrop-filter: blur(6px);
+    border-bottom: 1px solid rgba(217, 184, 114, .3) !important;
+}
+main.chat-vu-tru > header h2 { color: #f6f1e3; }
+main.chat-vu-tru > header .tieu-de-phu { color: #c3c8e2; }
+main.chat-vu-tru > footer { background: transparent !important; border-top: 1px solid rgba(217, 184, 114, .22) !important; }
+
+/* --- Trang làm bài (lam_bai.html): nền sao cố định phía sau, thẻ câu hỏi vẫn trắng --- */
+body.bai-vu-tru { background: #070b1a; }
+body.bai-vu-tru > .vt-sky { position: fixed; z-index: 0; }
+body.bai-vu-tru > header, body.bai-vu-tru > main { position: relative; z-index: 1; }
+body.bai-vu-tru > header {
+    background: rgba(7, 11, 26, .6); backdrop-filter: blur(6px);
+    border-bottom: 1px solid rgba(217, 184, 114, .3);
+    position: sticky; z-index: 10;
+}
+body.bai-vu-tru > header h1 { color: #f6f1e3; }
+body.bai-vu-tru > header .chao { color: #c3c8e2; }
+body.bai-vu-tru > header a { color: #d9b872; }
+body.bai-vu-tru .tieu-de-phan { color: #efdcab; border-bottom-color: rgba(217, 184, 114, .6); }
+body.bai-vu-tru .loading, body.bai-vu-tru .loi, body.bai-vu-tru #trang-thai-luu { color: #c3c8e2 !important; }
+body.bai-vu-tru .cau-hoi, body.bai-vu-tru .ket-qua { box-shadow: 0 10px 34px -14px rgba(0, 0, 0, .6); }
+
+/* --- Sidebar trang chat: tối, cùng tông vũ trụ (cô Lan 03/12) --- */
+.app > .sidebar {
+    background: linear-gradient(180deg, #0a1030 0%, #0d1740 55%, #0a1030 100%) !important;
+    border-right: 1px solid rgba(217, 184, 114, .28) !important;
+    color: #eae6d6;
+}
+.app > .sidebar .border-b, .app > .sidebar .border-t { border-color: rgba(217, 184, 114, .22) !important; }
+.app > .sidebar h1 { color: #f6f1e3; }
+.app > .sidebar .text-secondary, .app > .sidebar .text-outline { color: #a9afd0 !important; }
+.app > .sidebar .w-11.bg-primary {
+    background: linear-gradient(135deg, #2d3f68, #1b2a49) !important; border: 1px solid rgba(217, 184, 114, .6);
+    box-shadow: 0 0 18px -4px rgba(217, 184, 114, .5); color: #efdcab;
+}
+.app > .sidebar #new-chat-btn {
+    background: linear-gradient(135deg, #d9b872, #efdcab) !important; color: #1b2a49 !important;
+    box-shadow: 0 8px 24px -8px rgba(217, 184, 114, .7);
+}
+.app > .sidebar .history-item {
+    background: rgba(255, 255, 255, .06) !important; color: #eae6d6 !important; border-color: rgba(217, 184, 114, .22) !important;
+}
+.app > .sidebar .history-item:hover { background: rgba(255, 255, 255, .13) !important; }
+.app > .sidebar .sidebar-link { color: #eae6d6 !important; }
+.app > .sidebar .sidebar-link:hover { background: rgba(255, 255, 255, .1) !important; }
+.app > .sidebar ::-webkit-scrollbar-thumb { background: rgba(217, 184, 114, .4); }

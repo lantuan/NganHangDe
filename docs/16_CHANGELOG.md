@@ -10949,3 +10949,16 @@ CLAUDE THEM 03/12/2026 — cô Lan duyệt lại.
 - `app/static/js/vu_tru.js`: thêm chế độ `data-chi-sao` (chỉ sao, ~60% số sao, trôi chậm về dưới-trái bằng CSS `vt-troi`, không canvas/rAF).
 - `app/static/css/giao_dien.css`: nền chat tối, header/footer trắng mờ, bong bóng người dùng navy viền vàng, chữ chào mừng sáng; tắt trôi khi `prefers-reduced-motion`.
 CLAUDE THEM 03/12/2026 — cô Lan duyệt lại.
+
+### 2026-12-03 — Nền sao cho khung quanh trang chat và trang làm bài
+- `giao_dien.css`: header/footer trang chat trong suốt (thấy sao xung quanh); thêm `body.bai-vu-tru` (nền sao cố định, header kính tối, tiêu đề phần/ghi chú chữ sáng, thẻ câu hỏi vẫn trắng).
+- `templates/chat/lam_bai.html`: `body.bai-vu-tru` + `<div class="vt-sky nen-vu-tru" data-chi-sao>` + nạp `vu_tru.js`.
+CLAUDE THEM 03/12/2026 — cô Lan duyệt lại.
+
+### 2026-12-03 — Lời chào đầu chat rút gọn
+- `app/templates/chat/chat.html`: 4 lời chào `LOI_CHAO_MO_DAU` rút còn ~3 dòng: chào + hỏi làm đề luôn + dòng "Mình KHÔNG tự nghĩ ra đề" (giữ theo `tests/test_thong_diep_ai_khong_ra_de.py`) + liên kết `/huong-dan`; bỏ phần liệt kê tính năng (đã có trang Hướng dẫn).
+CLAUDE THEM 03/12/2026 — cô Lan duyệt lại.
+
+### 2026-12-03 — Sidebar trang chat chuyển nền tối
+- `giao_dien.css`: `.app > .sidebar` nền navy-vũ trụ, viền vàng mảnh, chữ sáng; nút "+ Chat mới" vàng chữ navy; thẻ lịch sử kính mờ.
+CLAUDE THEM 03/12/2026 — cô Lan duyệt lại.
