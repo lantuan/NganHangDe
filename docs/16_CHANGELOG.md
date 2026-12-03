@@ -10940,6 +10940,6 @@ CLAUDE THEM 03/12/2026 — cô Lan duyệt lại.
 CLAUDE THEM 03/12/2026 — cô Lan duyệt lại.
 - `index.html` mục `#gioi-thieu`: khung "Dành cho ai?" căn lên trên (items-start), 3 ô 100% / Python / AI chuyển sang cột phải ngay dưới khung đó; giảm padding và khoảng cách để cả phần giới thiệu hiện trong một lần nhìn. Nội dung chữ không đổi.
 
-### 2026-12-03 — Nút chuyển ngôn ngữ: cờ chữ nhật, sao cờ VN chính giữa
-- `app/services/i18n_service.py`: cờ Việt Nam/Anh vẽ SVG hình chữ nhật 30×20 (tỉ lệ 3:2); ngôi sao vàng 5 cánh có tâm trùng tâm lá cờ (15,10), bán kính 6.4 — không còn lệch/giống cờ Trung Quốc.
+### 2026-12-03 — Nút chuyển ngôn ngữ: cờ tròn, sao cờ VN chính giữa
+- `app/services/i18n_service.py`: cờ Việt Nam/Anh giữ khung HÌNH TRÒN 28×28; ngôi sao vàng 5 cánh có tâm trùng tâm hình tròn (12,12), bán kính 7.2 — không còn lệch/giống cờ Trung Quốc.
 CLAUDE THEM 03/12/2026 — cô Lan duyệt lại.
