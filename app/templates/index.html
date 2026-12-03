@@ -163,7 +163,7 @@
         }
     </style>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet"/>
-<link href="/static/css/giao_dien.css?v=20261203c" rel="stylesheet"/>
+<link href="/static/css/giao_dien.css?v=20261203e" rel="stylesheet"/>
 </head>
 <body class="trang-vu-tru flex flex-col min-h-screen">
 <!-- Header (Shared Component: TopNavBar) -->
@@ -217,8 +217,8 @@
 <main class="flex-grow">
 <!-- Hero Section -->
 <section class="relative overflow-hidden pt-10 pb-16 md:pt-20 md:pb-32 nen-vu-tru">
-{# Nền hệ Mặt Trời chuyển động (static/js/vu_tru.js). Mặt Trời nằm lệch hẳn sang phải, dưới hàng tiêu đề (cô Lan chỉnh 03/12/2026). #}
-<div class="vt-sky" data-vu-tru data-sun-dx="300" data-sun-top="175"></div>
+{# Nền hệ Mặt Trời chuyển động (static/js/vu_tru.js). Mặt Trời nằm lệch hẳn sang phải (84% bề ngang: cách mép phải 16%), dưới hàng tiêu đề (cô Lan chỉnh 03/12/2026). #}
+<div class="vt-sky" data-vu-tru data-sun-x=".84" data-sun-top="175"></div>
 <div class="max-w-[1200px] mx-auto px-margin-mobile md:px-margin-desktop relative z-10 text-center">
 <span class="inline-block px-4 py-1.5 bg-primary-fixed text-on-primary-fixed rounded-full text-label-md font-bold mb-6">Đề chuẩn chương trình · AI dẫn đường</span>
 <h2 class="font-display-lg tieu-de-vu-tru text-[34px] leading-tight sm:text-display-lg text-on-surface max-w-3xl mx-auto mb-6">
@@ -259,13 +259,13 @@ Ngân Hàng <em>Đề AI</em>
 </div>
 </section>
 <!-- Section: Giới thiệu chung -->
-<section id="gioi-thieu" class="py-24 bg-surface-container-low scroll-mt-20">
+<section id="gioi-thieu" class="py-12 bg-surface-container-low scroll-mt-20">
 <div class="max-w-[1200px] mx-auto px-margin-mobile md:px-margin-desktop">
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 <div class="lg:col-span-7">
 <span class="inline-block px-4 py-1.5 bg-primary-fixed text-on-primary-fixed rounded-full text-label-md font-bold mb-6">Giới thiệu</span>
-<h3 class="font-headline-lg text-headline-lg text-on-surface mb-6">Ngân Hàng Đề AI là gì?</h3>
-<p class="font-body-lg text-on-surface-variant mb-8">
+<h3 class="font-headline-lg text-headline-lg text-on-surface mb-4">Ngân Hàng Đề AI là gì?</h3>
+<p class="font-body-lg text-on-surface-variant mb-5">
     Ngân Hàng Đề AI là nền tảng học tập và ôn luyện môn Toán, do cô Mai Hà Lan
     (Trường THPT Chuyên Hùng Vương, Gia Lai) xây dựng — dành cho học sinh của
     trường nói riêng và học sinh THPT nói chung. Mọi câu hỏi, đáp án và lời
@@ -277,7 +277,7 @@ Ngân Hàng <em>Đề AI</em>
 {# Co Lan chot 29/09/2026: AI KHONG ra de. De do AI tu nghi rat de vuot
    khung chuong trinh va ngo nhan sai kien thuc, nen phai noi ro cho nguoi
    dung. Khong viet lai cau "AI sinh de" o bat ky dau. #}
-<div class="bg-surface-container-lowest border-l-4 border-primary rounded-xl p-4 mb-8">
+<div class="bg-surface-container-lowest border-l-4 border-primary rounded-xl p-4 mb-4">
 <p class="font-label-md text-on-surface mb-1">Vì sao AI không ra đề?</p>
 <p class="font-body-md text-on-surface-variant">
     Đề do AI tự nghĩ rất dễ vượt khung chương trình hoặc ngộ nhận sai kiến
@@ -288,24 +288,10 @@ Ngân Hàng <em>Đề AI</em>
 {# Co Lan chot 03/10/2026: muc tieu cua web khong chi la ra de cho giao vien va hoc sinh; web con huong
    toi De an dua tieng Anh thanh ngon ngu thu hai trong truong hoc (Quyet dinh 2371/QD-TTg), nen moi cau
    deu co ban tieng Anh tuong ung de lam bai. #}
-<div class="bg-surface-container-lowest border-l-4 border-primary rounded-xl p-4 mb-8">
+<div class="bg-surface-container-lowest border-l-4 border-primary rounded-xl p-4 mb-4">
 <p class="font-label-md text-on-surface mb-1">Mục tiêu: tiếng Anh là ngôn ngữ thứ hai trong nhà trường</p>
 <p class="font-body-md text-on-surface-variant mb-2">Trang web không chỉ giúp giáo viên ra đề và học sinh ôn luyện, mà còn hướng tới Đề án “Đưa tiếng Anh thành ngôn ngữ thứ hai trong trường học giai đoạn 2025–2035, tầm nhìn đến năm 2045” (Quyết định 2371/QĐ-TTg).</p>
 <p class="font-body-md text-on-surface-variant">Vì vậy mỗi câu hỏi đều có bản tiếng Anh tương ứng, cùng số liệu và cùng đáp án: học sinh bấm Tiếng Việt hoặc English để làm đúng đề đó, xem lời giải và hỏi gia sư AI bằng ngôn ngữ mình chọn, và có thể tải đề song ngữ để làm quen thuật ngữ Toán bằng tiếng Anh.</p>
-</div>
-<div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-<div class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-4">
-<p class="font-headline-md text-headline-md text-primary">100%</p>
-<p class="font-body-md text-on-surface-variant">Miễn phí cho học sinh nhà trường</p>
-</div>
-<div class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-4">
-<p class="font-headline-md text-headline-md text-primary">Python</p>
-<p class="font-body-md text-on-surface-variant">Sinh đề &amp; đáp án đúng chương trình</p>
-</div>
-<div class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-4">
-<p class="font-headline-md text-headline-md text-primary">AI</p>
-<p class="font-body-md text-on-surface-variant">Dẫn đường &amp; giải thích lời giải</p>
-</div>
 </div>
 </div>
 <div class="lg:col-span-5">
@@ -325,6 +311,20 @@ Ngân Hàng <em>Đề AI</em>
 <span class="font-body-md text-on-surface-variant">Giáo viên cần công cụ ra đề nhanh, chấm bài tự động, theo dõi tiến bộ học sinh.</span>
 </li>
 </ul>
+</div>
+<div class="grid grid-cols-3 gap-3 mt-4">
+<div class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-3">
+<p class="font-headline-md text-xl text-primary">100%</p>
+<p class="text-sm leading-snug text-on-surface-variant">Miễn phí cho học sinh nhà trường</p>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-3">
+<p class="font-headline-md text-xl text-primary">Python</p>
+<p class="text-sm leading-snug text-on-surface-variant">Sinh đề &amp; đáp án đúng chương trình</p>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-3">
+<p class="font-headline-md text-xl text-primary">AI</p>
+<p class="text-sm leading-snug text-on-surface-variant">Dẫn đường &amp; giải thích lời giải</p>
+</div>
 </div>
 </div>
 </div>
@@ -450,5 +450,5 @@ Ngân Hàng <em>Đề AI</em>
         }
     });
 </script>
-<script src="/static/js/vu_tru.js?v=20261203c" defer></script>
+<script src="/static/js/vu_tru.js?v=20261203e" defer></script>
 </body></html>

@@ -10931,3 +10931,11 @@ CLAUDE THEM 03/12/2026 — cô Lan duyệt lại.
 - Đăng nhập: hệ Mặt Trời xích sang phải khỏi tấm ảnh; thêm thuộc tính `data-scale` cho `vu_tru.js` (nhân độ to cả hệ, mặc định 1).
 - Nút Tiếng Việt | English (chèn ở `app/services/i18n_service.py::NUT_CHUYEN`) đổi thành hai lá cờ tròn Việt Nam / Anh; cờ đang chọn viền vàng. Giữ nguyên `data-lang`, `#chv-lang`, `#chv-lui` nên mã định vị và nút Quay lại không đổi.
 - Chưa chạy được `tests/test_pwa_28_10.py` trên máy này (thiếu pytest); cô chạy trong venv: `pytest tests/test_pwa_28_10.py`.
+
+### 2026-12-03 (tối) — Trang chủ: Mặt Trời xích thêm sang phải (cô Lan)
+CLAUDE THEM 03/12/2026 — cô Lan duyệt lại.
+- Khoảng cách từ Mặt Trời tới mép phải rút còn 2/3 (xích thêm 1/3 khoảng cách cũ về phía phải). `vu_tru.js` thêm thuộc tính `data-sun-x` (tỉ lệ bề ngang, ưu tiên hơn `data-sun-dx`); trang chủ dùng `data-sun-x=".84"` nên giữ đúng tỉ lệ ở mọi bề ngang màn hình.
+
+### 2026-12-03 (tối) — Phần Giới thiệu trang chủ gọn trong một màn hình (cô Lan)
+CLAUDE THEM 03/12/2026 — cô Lan duyệt lại.
+- `index.html` mục `#gioi-thieu`: khung "Dành cho ai?" căn lên trên (items-start), 3 ô 100% / Python / AI chuyển sang cột phải ngay dưới khung đó; giảm padding và khoảng cách để cả phần giới thiệu hiện trong một lần nhìn. Nội dung chữ không đổi.

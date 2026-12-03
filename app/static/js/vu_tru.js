@@ -1,6 +1,7 @@
 /* Nền "Hệ Mặt Trời chuyển động" cho trang chủ / đăng nhập (03/12/2026).
    Dùng:  <div class="vt-sky" data-vu-tru data-sun-dx="190" data-sun-top="100"></div>
    đặt làm con ĐẦU của một khối position:relative (nội dung thật để relative z-10 phía trên).
+     data-sun-x   : vị trí ngang của Mặt Trời theo tỉ lệ bề ngang khối (0..1), vd .84; nếu có thì bỏ qua data-sun-dx
      data-sun-dx  : Mặt Trời lệch phải tâm khối bao nhiêu px (mặc định 0; tối đa 40% bề ngang)
      data-scale   : nhân độ to của cả hệ (mặc định 1)
      data-sun-top : khoảng cách từ mép trên khối tới Mặt Trời, px (mặc định 25% chiều cao)
@@ -16,6 +17,7 @@
         var W = 0, H = 0, k = 1, dpr = Math.min(window.devicePixelRatio || 1, 2);
         var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
         var dxAttr = parseFloat(sky.getAttribute("data-sun-dx")) || 0;
+        var xFrac = parseFloat(sky.getAttribute("data-sun-x"));      /* vị trí ngang theo tỉ lệ bề ngang (0..1), ưu tiên hơn data-sun-dx */
         var topAttr = parseFloat(sky.getAttribute("data-sun-top"));
         var scaleAttr = parseFloat(sky.getAttribute("data-scale")) || 1;   /* nhân thêm vào độ to của cả hệ (mặc định 1) */
         var CL = ["#ffffff", "#f6f1e3", "#efdcab", "#bcd0ff", "#d9b872"], layers = [];
@@ -115,7 +117,7 @@
             raf = 0;
             var t = reduce ? 12 : (now - t0) / 1000, dt = Math.min(now - last, 50); last = now;
             ctx.clearRect(0, 0, W, H);
-            var CX = W / 2 + Math.max(-W * 0.4, Math.min(W * 0.4, dxAttr)), CY = isNaN(topAttr) ? H * 0.25 : topAttr, Dn = D(t);
+            var CX = isNaN(xFrac) ? W / 2 + Math.max(-W * 0.4, Math.min(W * 0.4, dxAttr)) : W * xFrac, CY = isNaN(topAttr) ? H * 0.25 : topAttr, Dn = D(t);
             layers.forEach(function (l) {
                 l.box.style.transform = "translate(" + ((((Dn[0] * l.f) % W) + W) % W) + "px," + ((((Dn[1] * l.f) % H) + H) % H) + "px)";
             });
