@@ -592,7 +592,7 @@
     </style>
 
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet"/>
-<link href="/static/css/giao_dien.css?v=20261203" rel="stylesheet"/>
+<link href="/static/css/giao_dien.css?v=20261203f" rel="stylesheet"/>
 </head>
 
 <body>
@@ -673,7 +673,10 @@
              MAIN
         ========================== -->
 
-        <main class="flex-1 flex flex-col bg-background">
+        <main class="flex-1 flex flex-col bg-background chat-vu-tru">
+
+            <!-- Nền sao nhẹ (03/12/2026): chỉ sao trôi chậm, không vẽ hệ Mặt Trời -->
+            <div class="vt-sky nen-vu-tru" data-vu-tru data-chi-sao aria-hidden="true"></div>
 
             <!-- Header -->
             <header class="h-16 bg-white border-b flex items-center justify-between px-8">
@@ -2081,6 +2084,7 @@ ${html}
     </script>
 
 <script src="/static/js/luu_y_tieng_anh.js"></script>
+<script src="/static/js/vu_tru.js?v=20261203f" defer></script>
 </body>
 
 </html>

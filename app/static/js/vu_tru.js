@@ -9,6 +9,7 @@
    Mọi chuyển động là tổng các dao động hình sin (quỹ đạo tròn + trôi đều + lắc ngang sin), nên vết hành
    tinh là sóng sin/đường xoắn. Sao chổi chạy theo conic (ellipse/parabol/hyperbol), tiêu điểm là Mặt Trời.
    Đây là MINH HOẠ, không đúng tỉ lệ thật (chu kỳ, khoảng cách, kích thước đều bị nén/phóng đại).
+   data-chi-sao : chỉ vẽ sao (không hệ Mặt Trời), trôi chậm bằng CSS — dùng cho trang chat để nhẹ máy.
    Tôn trọng prefers-reduced-motion (vẽ một khung tĩnh); tạm dừng khi khối ra khỏi màn hình hoặc tab ẩn. */
 (function () {
     "use strict";
@@ -43,10 +44,15 @@
             sky.appendChild(box);
             layers.push({ box: box, f: f });
         }
-        var nhe = (sky.clientWidth || 800) < 700 ? 0.55 : 1;      /* màn hẹp: bớt sao cho nhẹ máy */
+        var nhe = ((sky.clientWidth || 800) < 700 ? 0.55 : 1) * (sky.hasAttribute("data-chi-sao") ? 0.6 : 1);      /* màn hẹp: bớt sao cho nhẹ máy */
         layer(Math.round(70 * nhe), 0.3, 1, 1.6);
         layer(Math.round(55 * nhe), 0.6, 1.2, 2.2);
         layer(Math.round(30 * nhe), 1, 1.6, 2.4);
+        if (sky.hasAttribute("data-chi-sao")) {
+            /* Chế độ NHẸ (trang chat): chỉ sao, trôi rất chậm về dưới-trái bằng CSS (chạy trên GPU, không vẽ canvas, không JS mỗi khung hình) */
+            layers.forEach(function (L, i) { L.box.style.animation = "vt-troi " + [420, 280, 190][i] + "s linear infinite"; });
+            return;
+        }
         cv.style.cssText = "position:absolute;inset:0;width:100%;height:100%";
         sky.appendChild(cv);
 

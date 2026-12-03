@@ -10943,3 +10943,9 @@ CLAUDE THEM 03/12/2026 — cô Lan duyệt lại.
 ### 2026-12-03 — Nút chuyển ngôn ngữ: cờ tròn, sao cờ VN chính giữa
 - `app/services/i18n_service.py`: cờ Việt Nam/Anh giữ khung HÌNH TRÒN 28×28 (SVG co theo khung 100%, không bị viền 2px làm lệch tâm); ngôi sao vàng 5 cánh có tâm trùng tâm hình tròn (12,12), bán kính 7.2 — không còn lệch/giống cờ Trung Quốc.
 CLAUDE THEM 03/12/2026 — cô Lan duyệt lại.
+
+### 2026-12-03 — Trang chat: nền sao nhẹ (không canvas)
+- `app/templates/chat/chat.html`: `<main class="chat-vu-tru">` + `<div class="vt-sky nen-vu-tru" data-vu-tru data-chi-sao>`; nạp `vu_tru.js`.
+- `app/static/js/vu_tru.js`: thêm chế độ `data-chi-sao` (chỉ sao, ~60% số sao, trôi chậm về dưới-trái bằng CSS `vt-troi`, không canvas/rAF).
+- `app/static/css/giao_dien.css`: nền chat tối, header/footer trắng mờ, bong bóng người dùng navy viền vàng, chữ chào mừng sáng; tắt trôi khi `prefers-reduced-motion`.
+CLAUDE THEM 03/12/2026 — cô Lan duyệt lại.

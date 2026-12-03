@@ -149,3 +149,21 @@ input:focus, textarea:focus, select:focus {
 .trang-vu-tru .card { background: rgba(20, 28, 66, .72); backdrop-filter: blur(6px); }
 .trang-vu-tru .card:hover { border-color: rgba(217, 184, 114, .5); box-shadow: 0 25px 50px -12px rgba(217, 184, 114, .18); }
 .trang-vu-tru header.sticky::after { opacity: .9; }
+
+/* ==========================================================================
+   Trang chat: nền sao NHẸ (data-chi-sao) — sao trôi chậm về dưới-trái, chạy bằng CSS transform
+   ========================================================================== */
+@keyframes vt-troi { from { transform: scaleX(-1) translate(0, 0); } to { transform: scaleX(-1) translate(100%, 100%); } }
+@media (prefers-reduced-motion: reduce) { .vt-sky[data-chi-sao] > div { animation: none !important; } }
+main.chat-vu-tru { position: relative; z-index: 0; background: #070b1a; }
+main.chat-vu-tru > header, main.chat-vu-tru > section, main.chat-vu-tru > footer { position: relative; z-index: 1; }
+main.chat-vu-tru > header, main.chat-vu-tru > footer { background: rgba(255, 255, 255, .94) !important; }
+main.chat-vu-tru .chat-user {
+    background: linear-gradient(135deg, #2d3f68, #1b2a49);
+    border: 1px solid rgba(217, 184, 114, .55);
+    box-shadow: 0 0 22px -6px rgba(217, 184, 114, .35);
+}
+main.chat-vu-tru .chat-ai { box-shadow: 0 10px 34px -14px rgba(0, 0, 0, .6); }
+main.chat-vu-tru #messages > .text-center h2 { color: #f6f1e3; text-shadow: 0 0 26px rgba(246, 241, 227, .2); }
+main.chat-vu-tru #messages > .text-center p { color: #c3c8e2; }
+main.chat-vu-tru #messages > .text-center .bg-primary { box-shadow: 0 0 34px rgba(217, 184, 114, .45); border: 1px solid rgba(217, 184, 114, .5); }
