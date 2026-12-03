@@ -10998,3 +10998,8 @@ CLAUDE THEM 03/12/2026 — cô Lan duyệt lại.
 - Lỗi: ở Hướng dẫn, ba thẻ 5.1/5.2/5.3 và vài khối `bg-white` vẫn trắng trong khi chữ đã sáng nên không đọc được → đổi thành kính mờ tối (trừ khung ảnh `p-1`).
 - Chat, bảng chọn câu, ô hỏi tiếp, khung nhập, trang Làm bài: khối trắng đặc thành kính mờ `rgba(20,28,66,.72)` viền vàng, chữ sáng; nút chính vàng, nút phụ kính; lời giải chuẩn nền xanh lá mờ. Chỉ CSS (`giao_dien.css`), không đổi chữ/từ điển.
 CLAUDE THEM 03/12/2026 — cô Lan duyệt lại.
+
+### 2026-12-03 — Trang chủ: nền sao lấp lánh cho toàn trang
+- `templates/index.html`: thêm `<div class="vt-sky nen-sao-trang" data-chi-sao>` cố định phía sau toàn trang (hero vẫn giữ hệ Mặt Trời riêng).
+- `giao_dien.css`: các khối Giới thiệu / Hướng dẫn nhanh / Liên hệ / footer trong suốt hoặc kính mờ để thấy sao.
+CLAUDE THEM 03/12/2026 — cô Lan duyệt lại.

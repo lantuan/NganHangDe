@@ -437,3 +437,14 @@ body.bai-vu-tru .chi-tiet-tung-y .y-dung { color: #86efac; }
 body.bai-vu-tru .chi-tiet-tung-y .y-sai { color: #fca5a5; }
 body.bai-vu-tru .bang-lx td { border-color: rgba(217, 184, 114, .35); }
 body.bai-vu-tru .bang-lx tr:first-child td { background: rgba(255, 255, 255, .1); }
+
+/* --- Trang chủ: nền sao lấp lánh cho TOÀN trang (cô Lan 03/12) --- */
+body.trang-vu-tru { background: #070b1a !important; }
+body.trang-vu-tru > .nen-sao-trang { position: fixed; z-index: 0; background: linear-gradient(180deg, #070b1a, #0d1430); }
+body.trang-vu-tru section, body.trang-vu-tru footer { position: relative; z-index: 1; }
+body.trang-vu-tru #gioi-thieu, body.trang-vu-tru section.bg-surface { background-color: transparent !important; }
+body.trang-vu-tru #lien-he {
+    background: linear-gradient(135deg, rgba(15, 22, 56, .55), rgba(31, 26, 74, .55) 60%, rgba(59, 47, 107, .55)) !important;
+    backdrop-filter: blur(2px);
+}
+body.trang-vu-tru > footer, body.trang-vu-tru footer { background-color: rgba(7, 11, 26, .6) !important; border-top-color: rgba(217, 184, 114, .3) !important; }
