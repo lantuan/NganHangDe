@@ -1,7 +1,8 @@
 /* Nền "Hệ Mặt Trời chuyển động" cho trang chủ / đăng nhập (03/12/2026).
    Dùng:  <div class="vt-sky" data-vu-tru data-sun-dx="190" data-sun-top="100"></div>
    đặt làm con ĐẦU của một khối position:relative (nội dung thật để relative z-10 phía trên).
-     data-sun-dx  : Mặt Trời lệch phải tâm khối bao nhiêu px (mặc định 0; tối đa 30% bề ngang)
+     data-sun-dx  : Mặt Trời lệch phải tâm khối bao nhiêu px (mặc định 0; tối đa 40% bề ngang)
+     data-scale   : nhân độ to của cả hệ (mặc định 1)
      data-sun-top : khoảng cách từ mép trên khối tới Mặt Trời, px (mặc định 25% chiều cao)
    Ý tưởng: Mặt Trời đứng yên, nền (sao) trôi về phía dưới-trái nên cả hệ như đang đi lên phía trên-phải.
    Mọi chuyển động là tổng các dao động hình sin (quỹ đạo tròn + trôi đều + lắc ngang sin), nên vết hành
@@ -16,6 +17,7 @@
         var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
         var dxAttr = parseFloat(sky.getAttribute("data-sun-dx")) || 0;
         var topAttr = parseFloat(sky.getAttribute("data-sun-top"));
+        var scaleAttr = parseFloat(sky.getAttribute("data-scale")) || 1;   /* nhân thêm vào độ to của cả hệ (mặc định 1) */
         var CL = ["#ffffff", "#f6f1e3", "#efdcab", "#bcd0ff", "#d9b872"], layers = [];
 
         /* --- sao nền: 3 lớp (xa chậm, gần nhanh), mỗi lớp lát 2x2 để cuộn liền mạch --- */
@@ -48,7 +50,7 @@
 
         function size() {
             W = sky.clientWidth; H = sky.clientHeight;
-            k = Math.max(0.5, Math.min(1.2, Math.min(H / 440, W / 760) * 0.85));
+            k = Math.max(0.6, Math.min(1.7, Math.min(H / 440, W / 760) * 1.3 * scaleAttr));   /* hệ Mặt Trời to hơn (cô Lan 03/12) */
             cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         }
         size();
@@ -113,7 +115,7 @@
             raf = 0;
             var t = reduce ? 12 : (now - t0) / 1000, dt = Math.min(now - last, 50); last = now;
             ctx.clearRect(0, 0, W, H);
-            var CX = W / 2 + Math.max(-W * 0.3, Math.min(W * 0.3, dxAttr)), CY = isNaN(topAttr) ? H * 0.25 : topAttr, Dn = D(t);
+            var CX = W / 2 + Math.max(-W * 0.4, Math.min(W * 0.4, dxAttr)), CY = isNaN(topAttr) ? H * 0.25 : topAttr, Dn = D(t);
             layers.forEach(function (l) {
                 l.box.style.transform = "translate(" + ((((Dn[0] * l.f) % W) + W) % W) + "px," + ((((Dn[1] * l.f) % H) + H) % H) + "px)";
             });

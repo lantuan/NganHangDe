@@ -10924,3 +10924,10 @@ CLAUDE THEM 03/12/2026 — cô Lan duyệt lại.
 - Bảng màu Tailwind (cùng tên token) và font (Be Vietnam Pro + Playfair Display cho tiêu đề lớn) đổi đồng loạt ở mọi mẫu; màu cứng (hex) trong chat/làm bài đổi theo bảng mới. `index.html` dùng bộ token TỐI riêng + lớp `trang-vu-tru`.
 - Không đổi logic, đường dẫn hay dữ liệu: chỉ HTML/CSS/JS giao diện. Màu `theme-color` PWA và `manifest` đổi sang navy.
 - Cách quay về giao diện cũ: `git revert` commit giao diện (toàn bộ nằm trong `app/templates`, `app/static/css`, `app/static/js/vu_tru.js`, `app/main.py` dòng theme-color).
+
+### 2026-12-03 (chiều) — Chỉnh giao diện sau khi xem bản thật (cô Lan)
+CLAUDE THEM 03/12/2026 — cô Lan duyệt lại.
+- Trang chủ: hệ Mặt Trời xích hẳn sang phải và xuống dưới hàng tiêu đề, to hơn (`data-sun-dx/top`, công thức `k` trong `vu_tru.js`); bỏ dòng e^{iπ}+1=0.
+- Đăng nhập: hệ Mặt Trời xích sang phải khỏi tấm ảnh; thêm thuộc tính `data-scale` cho `vu_tru.js` (nhân độ to cả hệ, mặc định 1).
+- Nút Tiếng Việt | English (chèn ở `app/services/i18n_service.py::NUT_CHUYEN`) đổi thành hai lá cờ tròn Việt Nam / Anh; cờ đang chọn viền vàng. Giữ nguyên `data-lang`, `#chv-lang`, `#chv-lui` nên mã định vị và nút Quay lại không đổi.
+- Chưa chạy được `tests/test_pwa_28_10.py` trên máy này (thiếu pytest); cô chạy trong venv: `pytest tests/test_pwa_28_10.py`.

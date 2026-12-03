@@ -184,12 +184,11 @@ def luu_y_pham_vi_tieng_anh(ngon_ngu: str = "vi") -> str:
 
 
 NUT_CHUYEN = """
-<div id="chv-lang" style="position:fixed;top:8px;right:12px;z-index:2147483000;display:flex;gap:0;
-border:1px solid rgba(0,0,0,.25);border-radius:999px;overflow:hidden;font:600 12px/1 system-ui,sans-serif;
-background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.2)" role="group" aria-label="Language">
-<a href="#" id="chv-lui" title="%(lui)s" style="display:none;padding:6px 10px;text-decoration:none;color:#334155;background:#fff;border-right:1px solid rgba(0,0,0,.2)">&larr; %(lui)s</a>
-<a href="#" data-lang="vi" style="padding:6px 10px;text-decoration:none;color:%(cvi)s;background:%(bvi)s">Tiếng Việt</a>
-<a href="#" data-lang="en" style="padding:6px 10px;text-decoration:none;color:%(cen)s;background:%(ben)s">English</a>
+<div id="chv-lang" style="position:fixed;top:8px;right:12px;z-index:2147483000;display:flex;gap:8px;align-items:center;
+filter:drop-shadow(0 2px 4px rgba(0,0,0,.35))" role="group" aria-label="Language">
+<a href="#" id="chv-lui" title="%(lui)s" style="display:none;padding:6px 10px;text-decoration:none;color:#334155;background:#fff;border-radius:999px;font:600 12px/1 system-ui,sans-serif">&larr; %(lui)s</a>
+<a href="#" data-lang="vi" title="Tiếng Việt" aria-label="Tiếng Việt" style="display:block;width:28px;height:28px;border-radius:50%%;overflow:hidden;box-sizing:border-box;%(svi)s"><svg width="28" height="28" viewBox="0 0 28 28" style="display:block"><rect width="28" height="28" fill="#da251d"/><polygon fill="#ffff00" points="14,5.5 16.4,11.6 22.9,12 17.9,16.2 19.5,22.5 14,19 8.5,22.5 10.1,16.2 5.1,12 11.6,11.6"/></svg></a>
+<a href="#" data-lang="en" title="English" aria-label="English" style="display:block;width:28px;height:28px;border-radius:50%%;overflow:hidden;box-sizing:border-box;%(sen)s"><svg width="28" height="28" viewBox="15 0 30 30" preserveAspectRatio="xMidYMid slice" style="display:block"><rect width="60" height="30" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#c8102e" stroke-width="2"/><path d="M30,0 V30 M0,15 H60" stroke="#fff" stroke-width="10"/><path d="M30,0 V30 M0,15 H60" stroke="#c8102e" stroke-width="6"/></svg></a>
 </div>
 <script>
 (function () {
@@ -257,11 +256,10 @@ def chen_nut_chuyen(html: str, ngon_ngu: str) -> str:
     """Chèn nút Tiếng Việt | English cố định ở góc phải trên; đặt <html lang>."""
     if "</body>" not in html:
         return html
-    # (màu chữ, màu nền): được chọn = chữ trắng nền xanh; không chọn = chữ xanh nền trắng
-    sel, ns = ("#fff", "#1a56db"), ("#1a56db", "#fff")
-    cvi, bvi = sel if ngon_ngu == "vi" else ns
-    cen, ben = sel if ngon_ngu == "en" else ns
-    nut = NUT_CHUYEN % {"cvi": cvi, "bvi": bvi, "cen": cen, "ben": ben,
+    # Hai lá cờ tròn (cô Lan 03/12/2026: nút chữ lạc font): cờ đang chọn viền vàng + sáng rõ, cờ kia mờ hơn.
+    chon = "border:2px solid #d9b872;opacity:1;box-shadow:0 0 0 1px rgba(0,0,0,.25)"
+    khong = "border:2px solid rgba(255,255,255,.55);opacity:.6"
+    nut = NUT_CHUYEN % {"svi": chon if ngon_ngu == "vi" else khong, "sen": chon if ngon_ngu == "en" else khong,
                         "lui": "Back" if ngon_ngu == "en" else "Quay lại"}
     html = html.replace("</body>", nut + "</body>", 1)
     return re.sub(r'<html([^>]*?)\blang="[^"]*"', r'<html\1lang="%s"' % ngon_ngu, html, count=1)
