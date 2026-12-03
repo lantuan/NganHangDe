@@ -18,5 +18,15 @@
   "tim": "(\"True. \" if dung else \"Sai. \")",
   "thay": "(\"True. \" if dung else \"False. \")",
   "so_lan": 1
+ },
+ {
+  "tim": "Suy ra $",
+  "thay": "Hence $",
+  "tat_ca": true
+ },
+ {
+  "tim": "Thay $",
+  "thay": "Substituting $",
+  "tat_ca": true
  }
 ]

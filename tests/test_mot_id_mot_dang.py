@@ -327,6 +327,33 @@ CHO_PHEP_NHIEU_HAM = {
     "L10_C4_B11_NB057_SA_A",  # nhu MC_A_01, _02: tam giac deu / hinh vuong
     "L10_C4_B11_TH057_SA_A",  # nhu MC_A: tam giac deu / hinh vuong
     "L10_C4_B11_TH057_SA_B",  # nhu MC_B: tam giac deu / hinh vuong
+    # L11_C4: bien the _02 sinh tu cau cua Ngan hang de co dinh (cung dang_id voi _01; cô Lan duyet 03/12/2026)
+    "L11_C4_B10_NB048_MC_A",
+    "L11_C4_B10_NB053_MC_A",
+    "L11_C4_B10_TH049_MC_A",
+    "L11_C4_B10_TH050_MC_A",
+    "L11_C4_B10_TH051_MC_A",
+    "L11_C4_B10_VD052_MC_A",
+    "L11_C4_B10_VD052_SA_A",
+    "L11_C4_B10_VD054_MC_A",
+    "L11_C4_B11_NB055_MC_A",
+    "L11_C4_B11_TH056_MC_A",
+    "L11_C4_B11_VD057_MC_A",
+    "L11_C4_B11_VD057_SA_A",
+    "L11_C4_B12_TH059_MC_A",
+    "L11_C4_B12_VD061_MC_A",
+    "L11_C4_B12_VD061_SA_A",
+    "L11_C4_B13_NB062_MC_A",
+    "L11_C4_B13_TH064_MC_A",
+    "L11_C4_B13_TH065_SA_A",
+    "L11_C4_B13_TH066_MC_A",
+    "L11_C4_B13_VD067_MC_A",
+    "L11_C4_B13_VD067_SA_A",
+    "L11_C4_B14_NB068_MC_A",
+    "L11_C4_B14_TH069_MC_A",
+    "L11_C4_B14_TH070_MC_A",
+    "L11_C4_B14_VD071_MC_A",
+    "L11_C4_B14_VD071_SA_A",
 }
 
 

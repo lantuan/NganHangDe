@@ -1,0 +1,1223 @@
+{
+ "_meta": {
+  "mo_ta": "Bảng mã lỗi L11_C4 (Quan hệ song song trong không gian) theo ĐƠN VỊ KIẾN THỨC (docs/31). Mã đầy đủ = <mã năng lực CÓ mức>.<NN>. CLAUDE THEM 03/12/2026 - cô Lan duyệt lại nội dung từng mã. 97 = lỗi đã phân loại nhưng hiếm gặp, đã ngưng theo dữ liệu (khác 00 = chưa phân loại).",
+  "loai": {
+   "KN": "khái niệm",
+   "CT": "công thức",
+   "TT": "quy trình giải",
+   "TD": "tính toán/biến đổi/dấu",
+   "DK": "điều kiện/trường hợp",
+   "DC": "đọc đề/mô hình hóa",
+   "TB": "trình bày/lập luận"
+  },
+  "ma_chung": {
+   "00": "Sai, chưa xác định nguyên nhân",
+   "99": "Bỏ trống, không làm",
+   "98": {
+    "ten": "Đọc đề chưa kĩ (nhầm yêu cầu của đề)",
+    "mo_ta": "Học sinh chọn một khẳng định ĐÚNG khi đề hỏi khẳng định SAI (hoặc không đúng). Lỗi đọc yêu cầu, không gắn với một đơn vị kiến thức cụ thể.",
+    "vi_du_sai": "Đề hỏi 'khẳng định nào SAI' nhưng chọn khẳng định đúng.",
+    "nang_luc": "Giao tiếp toán học - đọc hiểu thông tin toán học trong văn bản viết (Chương trình môn Toán 2018, cấp THPT)",
+    "pham_chat": "Trách nhiệm",
+    "cach_sua": "Gạch chân từ khoá của yêu cầu (đúng / sai / không / khác vectơ đã cho) trước khi chọn đáp án; đọc lại yêu cầu sau khi chọn.",
+    "ghi_chu": "Không tính là hổng kiến thức của đơn vị; chỉ gán khi chắc chắn (chọn khẳng định đúng trong câu hỏi 'sai')."
+   },
+   "97": {
+    "ten": "Lỗi đã phân loại nhưng hiếm gặp (đã ngưng theo dữ liệu)",
+    "mo_ta": "Mã lỗi này đã được phân dạng nhưng qua nhiều lần làm bài không học sinh nào mắc nên đã ngưng (quy tắc 30 lần, 03/12/2026). Khác .00: .00 là sai CHƯA phân loại nguyên nhân.",
+    "cach_sua": "Xem lại phần kiến thức của đơn vị theo đáp án đúng và lời giải của câu.",
+    "ghi_chu": "Chỉ gán tự động cho mã đã có đánh dấu ngung trong bảng mã lỗi; không dùng cho lỗi chưa phân loại (dùng .00)."
+   }
+  }
+ },
+ "L11_C4_B10_048": {
+  "trang_thai": "da_ma_hoa",
+  "ten_don_vi": "Đơn vị 048 (Bài 10, Chương IV lớp 11) - quan hệ liên thuộc, tiên đề cơ bản",
+  "ma_nang_luc": [
+   "L11_C4_B10_NB048"
+  ],
+  "ma": {
+   "01": {
+    "loai": "KN",
+    "ten": "Thiếu điều kiện 'hai điểm phân biệt'",
+    "mo_ta": "Cho rằng một điểm chung là đủ để đường thẳng nằm trong mặt phẳng.",
+    "vi_du_sai": "Một điểm thuộc mp thì đường thẳng nằm trong mp.",
+    "nguyen_nhan": "Nhớ thiếu điều kiện.",
+    "cach_sua": "Cần HAI điểm phân biệt của đường thẳng thuộc mặt phẳng.",
+    "bai_bo_tro": [
+     "L11_C4_B10_NB048_MC_A"
+    ],
+    "ngoai_yccd": false,
+    "gap_o_muc": [
+     "NB"
+    ],
+    "gap_o_ham": 1
+   },
+   "02": {
+    "loai": "KN",
+    "ten": "Sai số điểm chung của đường thẳng/mặt phẳng",
+    "mo_ta": "Cho 'luôn đúng một điểm chung' hoặc 'vô số đường chung'.",
+    "vi_du_sai": "Hai mp phân biệt luôn có đúng một điểm chung.",
+    "nguyen_nhan": "Nhầm khái niệm giao tuyến.",
+    "cach_sua": "Hai mp phân biệt có điểm chung thì cắt nhau theo một đường thẳng.",
+    "bai_bo_tro": [
+     "L11_C4_B10_NB048_MC_A"
+    ],
+    "ngoai_yccd": false,
+    "gap_o_muc": [
+     "NB"
+    ],
+    "gap_o_ham": 1
+   },
+   "03": {
+    "loai": "KN",
+    "ten": "Nhầm điều kiện xác định mặt phẳng",
+    "mo_ta": "Ba điểm bất kì hoặc hai điểm xác định mặt phẳng duy nhất.",
+    "vi_du_sai": "Qua ba điểm bất kì có duy nhất một mp.",
+    "nguyen_nhan": "Bỏ điều kiện không thẳng hàng.",
+    "cach_sua": "Ba điểm KHÔNG thẳng hàng.",
+    "bai_bo_tro": [
+     "L11_C4_B10_NB048_MC_A"
+    ],
+    "ngoai_yccd": false,
+    "gap_o_muc": [
+     "NB"
+    ],
+    "gap_o_ham": 1
+   }
+  }
+ },
+ "L11_C4_B10_049": {
+  "trang_thai": "da_ma_hoa",
+  "ten_don_vi": "Đơn vị 049 (Bài 10, Chương IV lớp 11) - các cách xác định mặt phẳng",
+  "ma_nang_luc": [
+   "L11_C4_B10_TH049"
+  ],
+  "ma": {
+   "01": {
+    "loai": "KN",
+    "ten": "Cho rằng không xác định được mặt phẳng nào",
+    "mo_ta": "Chọn 0.",
+    "vi_du_sai": "Qua ba điểm không thẳng hàng có 0 mp.",
+    "nguyen_nhan": "Nhầm điều kiện.",
+    "cach_sua": "Ba điểm không thẳng hàng xác định đúng một mp.",
+    "bai_bo_tro": [
+     "L11_C4_B10_TH049_MC_A"
+    ],
+    "ngoai_yccd": false,
+    "gap_o_muc": [
+     "TH"
+    ],
+    "gap_o_ham": 1
+   },
+   "02": {
+    "loai": "KN",
+    "ten": "Cho rằng xác định hai mặt phẳng",
+    "mo_ta": "Chọn 2.",
+    "vi_du_sai": "Có 2 mp.",
+    "nguyen_nhan": "Đoán số.",
+    "cach_sua": "Xác định DUY NHẤT một mp.",
+    "bai_bo_tro": [
+     "L11_C4_B10_TH049_MC_A"
+    ],
+    "ngoai_yccd": false,
+    "gap_o_muc": [
+     "TH"
+    ],
+    "gap_o_ham": 1
+   },
+   "03": {
+    "loai": "KN",
+    "ten": "Cho rằng xác định vô số mặt phẳng",
+    "mo_ta": "Chọn 'vô số' khi điều kiện đủ.",
+    "vi_du_sai": "Hai đường cắt nhau xác định vô số mp.",
+    "nguyen_nhan": "Nhầm với trường hợp hai điểm.",
+    "cach_sua": "Đủ điều kiện thì duy nhất.",
+    "bai_bo_tro": [
+     "L11_C4_B10_TH049_MC_A"
+    ],
+    "ngoai_yccd": false,
+    "gap_o_muc": [
+     "TH"
+    ],
+    "gap_o_ham": 1
+   },
+   "04": {
+    "loai": "KN",
+    "ten": "Cho rằng hai điểm xác định duy nhất một mặt phẳng",
+    "mo_ta": "Chọn 1 cho hai điểm phân biệt.",
+    "vi_du_sai": "Hai điểm xác định 1 mp.",
+    "nguyen_nhan": "Nhầm đường thẳng với mặt phẳng.",
+    "cach_sua": "Hai điểm xác định một đường thẳng, có vô số mp chứa đường đó.",
+    "bai_bo_tro": [
+     "L11_C4_B10_TH049_MC_A"
+    ],
+    "ngoai_yccd": false,
+    "gap_o_muc": [
+     "TH"
+    ],
+    "gap_o_ham": 1
+   }
+  }
+ },
+ "L11_C4_B10_050": {
+  "trang_thai": "da_ma_hoa",
+  "ten_don_vi": "Đơn vị 050 (Bài 10, Chương IV lớp 11) - giao tuyến của hai mặt phẳng",
+  "ma_nang_luc": [
+   "L11_C4_B10_TH050"
+  ],
+  "ma": {
+   "01": {
+    "loai": "KN",
+    "ten": "Chọn đường thẳng chỉ thuộc một mặt phẳng",
+    "mo_ta": "Chọn cạnh chỉ nằm trong một trong hai mp.",
+    "vi_du_sai": "Giao tuyến là SA.",
+    "nguyen_nhan": "Chỉ tìm một điểm chung.",
+    "cach_sua": "Giao tuyến cần HAI điểm chung.",
+    "bai_bo_tro": [
+     "L11_C4_B10_TH050_MC_A"
+    ],
+    "ngoai_yccd": false,
+    "gap_o_muc": [
+     "TH"
+    ],
+    "gap_o_ham": 1
+   },
+   "02": {
+    "loai": "KN",
+    "ten": "Chọn đường thẳng không thuộc cả hai mặt phẳng",
+    "mo_ta": "Chọn đường nằm ngoài.",
+    "vi_du_sai": "Giao tuyến là AC.",
+    "nguyen_nhan": "Không kiểm điểm chung.",
+    "cach_sua": "Kiểm tra từng điểm thuộc cả hai mp.",
+    "bai_bo_tro": [
+     "L11_C4_B10_TH050_MC_A"
+    ],
+    "ngoai_yccd": false,
+    "gap_o_muc": [
+     "TH"
+    ],
+    "gap_o_ham": 1
+   }
+  }
+ },
+ "L11_C4_B10_051": {
+  "trang_thai": "da_ma_hoa",
+  "ten_don_vi": "Đơn vị 051 (Bài 10, Chương IV lớp 11) - giao điểm của đường thẳng và mặt phẳng",
+  "ma_nang_luc": [
+   "L11_C4_B10_TH051"
+  ],
+  "ma": {
+   "01": {
+    "loai": "KN",
+    "ten": "Chọn điểm thuộc đường thẳng mà không thuộc mặt phẳng",
+    "mo_ta": "Chọn điểm S.",
+    "vi_du_sai": "Giao điểm là S.",
+    "nguyen_nhan": "Chỉ kiểm một điều kiện.",
+    "cach_sua": "Giao điểm thuộc cả đường thẳng và mặt phẳng.",
+    "bai_bo_tro": [
+     "L11_C4_B10_TH051_MC_A"
+    ],
+    "ngoai_yccd": false,
+    "gap_o_muc": [
+     "TH"
+    ],
+    "gap_o_ham": 1
+   },
+   "02": {
+    "loai": "KN",
+    "ten": "Chọn điểm thuộc mặt phẳng mà không thuộc đường thẳng",
+    "mo_ta": "Chọn điểm khác.",
+    "vi_du_sai": "Giao điểm là C.",
+    "nguyen_nhan": "Chỉ kiểm một điều kiện.",
+    "cach_sua": "Điểm phải thuộc cả hai.",
+    "bai_bo_tro": [
+     "L11_C4_B10_TH051_MC_A"
+    ],
+    "ngoai_yccd": false,
+    "gap_o_muc": [
+     "TH"
+    ],
+    "gap_o_ham": 1
+   }
+  }
+ },
+ "L11_C4_B10_052": {
+  "trang_thai": "da_ma_hoa",
+  "ten_don_vi": "Đơn vị 052 (Bài 10, Chương IV lớp 11) - giao tuyến, giao điểm: thiết diện",
+  "ma_nang_luc": [
+   "L11_C4_B10_VD052"
+  ],
+  "ma": {
+   "01": {
+    "loai": "TD",
+    "ten": "Đếm thiếu số cạnh thiết diện",
+    "mo_ta": "Bỏ một cạnh.",
+    "vi_du_sai": "3 cạnh thay vì 4.",
+    "nguyen_nhan": "Thiếu một mặt cắt.",
+    "cach_sua": "Xét lần lượt các mặt của hình chóp.",
+    "bai_bo_tro": [
+     "L11_C4_B10_VD052_MC_A",
+     "L11_C4_B10_VD052_SA_A"
+    ],
+    "ngoai_yccd": false,
+    "gap_o_muc": [
+     "VD"
+    ],
+    "gap_o_ham": 1
+   },
+   "02": {
+    "loai": "TD",
+    "ten": "Đếm thừa số cạnh thiết diện",
+    "mo_ta": "Thêm cạnh không có thật.",
+    "vi_du_sai": "5 hoặc 6 cạnh.",
+    "nguyen_nhan": "Cắt thừa mặt.",
+    "cach_sua": "Chỉ lấy đoạn giao tuyến nằm trong các mặt.",
+    "bai_bo_tro": [
+     "L11_C4_B10_VD052_MC_A",
+     "L11_C4_B10_VD052_SA_A"
+    ],
+    "ngoai_yccd": false,
+    "gap_o_muc": [
+     "VD"
+    ],
+    "gap_o_ham": 1
+   }
+  }
+ },
+ "L11_C4_B10_053": {
+  "trang_thai": "da_ma_hoa",
+  "ten_don_vi": "Đơn vị 053 (Bài 10, Chương IV lớp 11) - hình chóp, hình tứ diện",
+  "ma_nang_luc": [
+   "L11_C4_B10_NB053"
+  ],
+  "ma": {
+   "01": {
+    "loai": "TD",
+    "ten": "Đếm sai số mặt",
+    "mo_ta": "Bỏ đáy hoặc lệch.",
+    "vi_du_sai": "Hình chóp S.ABCD có 4 mặt.",
+    "nguyen_nhan": "Quên mặt đáy.",
+    "cach_sua": "Số mặt = số cạnh đáy + 1.",
+    "bai_bo_tro": [
+     "L11_C4_B10_NB053_MC_A"
+    ],
+    "ngoai_yccd": false,
+    "gap_o_muc": [
+     "NB"
+    ],
+    "gap_o_ham": 1
+   },
+   "02": {
+    "loai": "TD",
+    "ten": "Đếm sai số cạnh",
+    "mo_ta": "Bỏ cạnh bên hoặc cạnh đáy.",
+    "vi_du_sai": "Hình chóp S.ABCD có 6 cạnh.",
+    "nguyen_nhan": "Đếm thiếu.",
+    "cach_sua": "Cạnh bên + cạnh đáy.",
+    "bai_bo_tro": [
+     "L11_C4_B10_NB053_MC_A"
+    ],
+    "ngoai_yccd": false,
+    "gap_o_muc": [
+     "NB"
+    ],
+    "gap_o_ham": 1
+   }
+  }
+ },
+ "L11_C4_B11_055": {
+  "trang_thai": "da_ma_hoa",
+  "ten_don_vi": "Đơn vị 055 (Bài 11, Chương IV lớp 11) - vị trí tương đối của hai đường thẳng",
+  "ma_nang_luc": [
+   "L11_C4_B11_NB055"
+  ],
+  "ma": {
+   "01": {
+    "loai": "KN",
+    "ten": "Bỏ sót một vị trí tương đối",
+    "mo_ta": "Chỉ nêu hai trong ba vị trí.",
+    "vi_du_sai": "Chỉ cắt nhau hoặc song song.",
+    "nguyen_nhan": "Quên chéo nhau.",
+    "cach_sua": "Cắt nhau, song song, chéo nhau.",
+    "bai_bo_tro": [
+     "L11_C4_B11_NB055_MC_A"
+    ],
+    "ngoai_yccd": false,
+    "gap_o_muc": [
+     "NB"
+    ],
+    "gap_o_ham": 1
+   },
+   "02": {
+    "loai": "KN",
+    "ten": "Nhầm chéo nhau với không có điểm chung",
+    "mo_ta": "Bỏ đòi hỏi không đồng phẳng.",
+    "vi_du_sai": "Chéo nhau là không có điểm chung.",
+    "nguyen_nhan": "Quên song song cũng không có điểm chung.",
+    "cach_sua": "Chéo nhau: không cùng nằm trong mp nào.",
+    "bai_bo_tro": [
+     "L11_C4_B11_NB055_MC_A"
+    ],
+    "ngoai_yccd": false,
+    "gap_o_muc": [
+     "NB"
+    ],
+    "gap_o_ham": 1
+   },
+   "03": {
+    "loai": "KN",
+    "ten": "Nhầm song song với không có điểm chung hoặc đồng phẳng",
+    "mo_ta": "Thiếu điều kiện đồng phẳng.",
+    "vi_du_sai": "Song song là không có điểm chung.",
+    "nguyen_nhan": "Bỏ điều kiện đồng phẳng.",
+    "cach_sua": "Song song: đồng phẳng và không có điểm chung.",
+    "bai_bo_tro": [
+     "L11_C4_B11_NB055_MC_A"
+    ],
+    "ngoai_yccd": false,
+    "gap_o_muc": [
+     "NB"
+    ],
+    "gap_o_ham": 1
+   },
+   "04": {
+    "loai": "KN",
+    "ten": "Nhầm chéo nhau với vuông góc",
+    "mo_ta": "Lẫn khái niệm.",
+    "vi_du_sai": "Chéo nhau là vuông góc.",
+    "nguyen_nhan": "Nhầm hai khái niệm.",
+    "cach_sua": "Chéo nhau không liên quan góc.",
+    "bai_bo_tro": [
+     "L11_C4_B11_NB055_MC_A"
+    ],
+    "ngoai_yccd": false,
+    "gap_o_muc": [
+     "NB"
+    ],
+    "gap_o_ham": 1
+   },
+   "05": {
+    "loai": "KN",
+    "ten": "Nhầm song song với một điểm chung",
+    "mo_ta": "Chọn 'đúng một điểm chung'.",
+    "vi_du_sai": "Song song là có một điểm chung.",
+    "nguyen_nhan": "Lẫn với cắt nhau.",
+    "cach_sua": "Cắt nhau mới có đúng một điểm chung.",
+    "bai_bo_tro": [
+     "L11_C4_B11_NB055_MC_A"
+    ],
+    "ngoai_yccd": false,
+    "gap_o_muc": [
+     "NB"
+    ],
+    "gap_o_ham": 1
+   }
+  }
+ },
+ "L11_C4_B11_056": {
+  "trang_thai": "da_ma_hoa",
+  "ten_don_vi": "Đơn vị 056 (Bài 11, Chương IV lớp 11) - tính chất hai đường thẳng song song",
+  "ma_nang_luc": [
+   "L11_C4_B11_TH056"
+  ],
+  "ma": {
+   "01": {
+    "loai": "KN",
+    "ten": "Sai số đường thẳng song song qua một điểm",
+    "mo_ta": "Chọn 0, 2 hoặc vô số.",
+    "vi_du_sai": "Có vô số đường thẳng song song.",
+    "nguyen_nhan": "Nhầm tiên đề.",
+    "cach_sua": "Có duy nhất một.",
+    "bai_bo_tro": [
+     "L11_C4_B11_TH056_MC_A"
+    ],
+    "ngoai_yccd": false,
+    "gap_o_muc": [
+     "TH"
+    ],
+    "gap_o_ham": 1
+   },
+   "02": {
+    "loai": "KN",
+    "ten": "Bắc cầu song song sai",
+    "mo_ta": "Cho rằng cắt nhau/chéo nhau.",
+    "vi_du_sai": "Hai đường cùng song song đường thứ ba thì cắt nhau.",
+    "nguyen_nhan": "Không nhớ tính chất bắc cầu.",
+    "cach_sua": "Chúng song song.",
+    "bai_bo_tro": [
+     "L11_C4_B11_TH056_MC_A"
+    ],
+    "ngoai_yccd": false,
+    "gap_o_muc": [
+     "TH"
+    ],
+    "gap_o_ham": 1
+   },
+   "03": {
+    "loai": "KN",
+    "ten": "Bỏ sót trường hợp giao tuyến ba mặt phẳng",
+    "mo_ta": "Chọn 'luôn đồng quy' hoặc 'luôn song song'.",
+    "vi_du_sai": "Ba giao tuyến luôn đồng quy.",
+    "nguyen_nhan": "Thiếu trường hợp.",
+    "cach_sua": "Hoặc đồng quy hoặc đôi một song song.",
+    "bai_bo_tro": [
+     "L11_C4_B11_TH056_MC_A"
+    ],
+    "ngoai_yccd": false,
+    "gap_o_muc": [
+     "TH"
+    ],
+    "gap_o_ham": 1
+   }
+  }
+ },
+ "L11_C4_B11_057": {
+  "trang_thai": "da_ma_hoa",
+  "ten_don_vi": "Đơn vị 057 (Bài 11, Chương IV lớp 11) - vận dụng hai đường thẳng song song",
+  "ma_nang_luc": [
+   "L11_C4_B11_VD057"
+  ],
+  "ma": {
+   "01": {
+    "loai": "KN",
+    "ten": "Kết luận sai loại tứ giác",
+    "mo_ta": "Chọn hình thang/hình thoi/không song song.",
+    "vi_du_sai": "MNPQ là hình thoi.",
+    "nguyen_nhan": "Không dùng đường trung bình.",
+    "cach_sua": "MN ∥ QP và MN = QP ⇒ hình bình hành.",
+    "bai_bo_tro": [
+     "L11_C4_B11_VD057_MC_A",
+     "L11_C4_B11_VD057_SA_A"
+    ],
+    "ngoai_yccd": false,
+    "gap_o_muc": [
+     "VD"
+    ],
+    "gap_o_ham": 1
+   },
+   "02": {
+    "loai": "KN",
+    "ten": "Kết luận sai vị trí hai đường thẳng",
+    "mo_ta": "Chọn cắt nhau, chéo nhau hoặc trùng nhau.",
+    "vi_du_sai": "MN và CD cắt nhau.",
+    "nguyen_nhan": "Không dùng bắc cầu song song.",
+    "cach_sua": "MN ∥ AB ∥ CD.",
+    "bai_bo_tro": [
+     "L11_C4_B11_VD057_MC_A",
+     "L11_C4_B11_VD057_SA_A"
+    ],
+    "ngoai_yccd": false,
+    "gap_o_muc": [
+     "VD"
+    ],
+    "gap_o_ham": 1
+   }
+  }
+ },
+ "L11_C4_B12_058": {
+  "trang_thai": "da_ma_hoa",
+  "ten_don_vi": "Đơn vị 058 (Bài 12, Chương IV lớp 11) - đường thẳng song song với mặt phẳng: khái niệm",
+  "ma_nang_luc": [
+   "L11_C4_B12_NB058"
+  ],
+  "ma": {
+   "01": {
+    "loai": "KN",
+    "ten": "Nhầm định nghĩa: nằm trong hoặc một điểm chung",
+    "mo_ta": "Chọn các vị trí khác.",
+    "vi_du_sai": "d song song (P) khi d nằm trong (P).",
+    "nguyen_nhan": "Lẫn các vị trí.",
+    "cach_sua": "Song song: không có điểm chung.",
+    "bai_bo_tro": [
+     "L11_C4_B12_NB058_MC_A"
+    ],
+    "ngoai_yccd": false,
+    "gap_o_muc": [
+     "NB"
+    ],
+    "gap_o_ham": 1
+   },
+   "02": {
+    "loai": "KN",
+    "ten": "Cho rằng d song song với mọi đường trong mp",
+    "mo_ta": "Quá mạnh.",
+    "vi_du_sai": "d song song với mọi đường thẳng của (P).",
+    "nguyen_nhan": "Lẫn song song và chéo.",
+    "cach_sua": "d song song hoặc chéo các đường trong (P).",
+    "bai_bo_tro": [
+     "L11_C4_B12_NB058_MC_A"
+    ],
+    "ngoai_yccd": false,
+    "gap_o_muc": [
+     "NB"
+    ],
+    "gap_o_ham": 1
+   },
+   "03": {
+    "loai": "KN",
+    "ten": "Sai vị trí của d và đường a trong mp",
+    "mo_ta": "Chọn luôn song song/luôn chéo/có thể cắt.",
+    "vi_du_sai": "d và a luôn song song.",
+    "nguyen_nhan": "Bỏ trường hợp chéo.",
+    "cach_sua": "Song song hoặc chéo, không cắt.",
+    "bai_bo_tro": [
+     "L11_C4_B12_NB058_MC_A"
+    ],
+    "ngoai_yccd": false,
+    "gap_o_muc": [
+     "NB"
+    ],
+    "gap_o_ham": 1
+   }
+  }
+ },
+ "L11_C4_B12_059": {
+  "trang_thai": "da_ma_hoa",
+  "ten_don_vi": "Đơn vị 059 (Bài 12, Chương IV lớp 11) - điều kiện để đường thẳng song song với mặt phẳng",
+  "ma_nang_luc": [
+   "L11_C4_B12_TH059"
+  ],
+  "ma": {
+   "01": {
+    "loai": "KN",
+    "ten": "Thiếu điều kiện d không nằm trong mp",
+    "mo_ta": "Bỏ điều kiện.",
+    "vi_du_sai": "d song song một đường trong (P) thì d ∥ (P).",
+    "nguyen_nhan": "Quên trường hợp d ⊂ (P).",
+    "cach_sua": "Cần d ⊄ (P).",
+    "bai_bo_tro": [
+     "L11_C4_B12_TH059_MC_A"
+    ],
+    "ngoai_yccd": false,
+    "gap_o_muc": [
+     "TH"
+    ],
+    "gap_o_ham": 1
+   },
+   "02": {
+    "loai": "KN",
+    "ten": "Nhầm điều kiện 'không cắt'",
+    "mo_ta": "Chỉ cần không cắt một đường.",
+    "vi_du_sai": "d không cắt một đường nào trong (P).",
+    "nguyen_nhan": "Lẫn chéo nhau.",
+    "cach_sua": "Cần d song song một đường.",
+    "bai_bo_tro": [
+     "L11_C4_B12_TH059_MC_A"
+    ],
+    "ngoai_yccd": false,
+    "gap_o_muc": [
+     "TH"
+    ],
+    "gap_o_ham": 1
+   },
+   "03": {
+    "loai": "KN",
+    "ten": "Nhầm điều kiện song song với đường song song mp",
+    "mo_ta": "Lạc đề.",
+    "vi_du_sai": "d ∥ đường ∥ (P).",
+    "nguyen_nhan": "Nhầm bắc cầu.",
+    "cach_sua": "Cần đường thẳng nằm trong (P).",
+    "bai_bo_tro": [
+     "L11_C4_B12_TH059_MC_A"
+    ],
+    "ngoai_yccd": false,
+    "gap_o_muc": [
+     "TH"
+    ],
+    "gap_o_ham": 1
+   },
+   "04": {
+    "loai": "KN",
+    "ten": "Kết luận sai vị trí của MN với mặt phẳng",
+    "mo_ta": "Chọn MN nằm trong hoặc cắt mp.",
+    "vi_du_sai": "MN ⊂ (ABCD).",
+    "nguyen_nhan": "Không dùng đường trung bình.",
+    "cach_sua": "MN ∥ AB ⊂ (ABCD).",
+    "bai_bo_tro": [
+     "L11_C4_B12_TH059_MC_A"
+    ],
+    "ngoai_yccd": false,
+    "gap_o_muc": [
+     "TH"
+    ],
+    "gap_o_ham": 1
+   },
+   "05": {
+    "loai": "KN",
+    "ten": "Kết luận MN song song SC",
+    "mo_ta": "Nhầm đường.",
+    "vi_du_sai": "MN ∥ SC.",
+    "nguyen_nhan": "Nhầm trung điểm.",
+    "cach_sua": "MN ∥ AB.",
+    "bai_bo_tro": [
+     "L11_C4_B12_TH059_MC_A"
+    ],
+    "ngoai_yccd": false,
+    "gap_o_muc": [
+     "TH"
+    ],
+    "gap_o_ham": 1
+   }
+  }
+ },
+ "L11_C4_B12_060": {
+  "trang_thai": "da_ma_hoa",
+  "ten_don_vi": "Đơn vị 060 (Bài 12, Chương IV lớp 11) - tính chất đường thẳng song song với mặt phẳng",
+  "ma_nang_luc": [
+   "L11_C4_B12_TH060"
+  ],
+  "ma": {
+   "01": {
+    "loai": "KN",
+    "ten": "Cho rằng giao tuyến cắt d",
+    "mo_ta": "Chọn cắt nhau.",
+    "vi_du_sai": "a cắt d.",
+    "nguyen_nhan": "Quên chứng minh phản chứng.",
+    "cach_sua": "a ∥ d.",
+    "bai_bo_tro": [
+     "L11_C4_B12_TH060_MC_A"
+    ],
+    "ngoai_yccd": false,
+    "gap_o_muc": [
+     "TH"
+    ],
+    "gap_o_ham": 1
+   },
+   "02": {
+    "loai": "KN",
+    "ten": "Cho rằng giao tuyến chéo d",
+    "mo_ta": "Chọn chéo nhau.",
+    "vi_du_sai": "a và d chéo nhau.",
+    "nguyen_nhan": "Quên đồng phẳng.",
+    "cach_sua": "a, d cùng thuộc (Q).",
+    "bai_bo_tro": [
+     "L11_C4_B12_TH060_MC_A"
+    ],
+    "ngoai_yccd": false,
+    "gap_o_muc": [
+     "TH"
+    ],
+    "gap_o_ham": 1
+   },
+   "03": {
+    "loai": "KN",
+    "ten": "Cho rằng giao tuyến trùng hoặc vuông góc d",
+    "mo_ta": "Chọn trùng, vuông góc.",
+    "vi_du_sai": "a ≡ d.",
+    "nguyen_nhan": "Nhầm.",
+    "cach_sua": "a ∥ d.",
+    "bai_bo_tro": [
+     "L11_C4_B12_TH060_MC_A"
+    ],
+    "ngoai_yccd": false,
+    "gap_o_muc": [
+     "TH"
+    ],
+    "gap_o_ham": 1
+   }
+  }
+ },
+ "L11_C4_B12_061": {
+  "trang_thai": "da_ma_hoa",
+  "ten_don_vi": "Đơn vị 061 (Bài 12, Chương IV lớp 11) - vận dụng đường thẳng song song với mặt phẳng",
+  "ma_nang_luc": [
+   "L11_C4_B12_VD061"
+  ],
+  "ma": {
+   "01": {
+    "loai": "KN",
+    "ten": "Kết luận sai vị trí hai đường thẳng",
+    "mo_ta": "Chọn cắt/chéo/vuông góc.",
+    "vi_du_sai": "MN cắt BC.",
+    "nguyen_nhan": "Không dùng tính chất.",
+    "cach_sua": "MN ∥ BC.",
+    "bai_bo_tro": [
+     "L11_C4_B12_VD061_MC_A",
+     "L11_C4_B12_VD061_SA_A"
+    ],
+    "ngoai_yccd": false,
+    "gap_o_muc": [
+     "VD"
+    ],
+    "gap_o_ham": 1
+   },
+   "02": {
+    "loai": "KN",
+    "ten": "Kết luận sai quan hệ đường–mặt phẳng",
+    "mo_ta": "Chọn nằm trong/cắt/song song mp khác.",
+    "vi_du_sai": "OM ⊂ (SCD).",
+    "nguyen_nhan": "Không dùng đường trung bình.",
+    "cach_sua": "OM ∥ SC ⊂ (SCD).",
+    "bai_bo_tro": [
+     "L11_C4_B12_VD061_MC_A",
+     "L11_C4_B12_VD061_SA_A"
+    ],
+    "ngoai_yccd": false,
+    "gap_o_muc": [
+     "VD"
+    ],
+    "gap_o_ham": 1
+   }
+  }
+ },
+ "L11_C4_B13_062": {
+  "trang_thai": "da_ma_hoa",
+  "ten_don_vi": "Đơn vị 062 (Bài 13, Chương IV lớp 11) - hai mặt phẳng song song: khái niệm",
+  "ma_nang_luc": [
+   "L11_C4_B13_NB062"
+  ],
+  "ma": {
+   "01": {
+    "loai": "KN",
+    "ten": "Nhầm định nghĩa: một điểm chung hoặc đường thẳng chung",
+    "mo_ta": "Là hai mp cắt nhau.",
+    "vi_du_sai": "(P) ∥ (Q) khi có một đường thẳng chung.",
+    "nguyen_nhan": "Lẫn với cắt nhau.",
+    "cach_sua": "Song song: không có điểm chung.",
+    "bai_bo_tro": [
+     "L11_C4_B13_NB062_MC_A"
+    ],
+    "ngoai_yccd": false,
+    "gap_o_muc": [
+     "NB"
+    ],
+    "gap_o_ham": 1
+   },
+   "02": {
+    "loai": "KN",
+    "ten": "Cho rằng mọi đường thẳng của mp này song song với mp kia (phát biểu thiếu)",
+    "mo_ta": "Chọn phương án không là định nghĩa.",
+    "vi_du_sai": "Mọi đường của (P) song song (Q).",
+    "nguyen_nhan": "Nhầm tính chất với định nghĩa.",
+    "cach_sua": "Định nghĩa: không có điểm chung.",
+    "bai_bo_tro": [
+     "L11_C4_B13_NB062_MC_A"
+    ],
+    "ngoai_yccd": false,
+    "gap_o_muc": [
+     "NB"
+    ],
+    "gap_o_ham": 1
+   },
+   "03": {
+    "loai": "KN",
+    "ten": "Chọn mặt bên cắt mặt đáy",
+    "mo_ta": "Chọn mp không song song.",
+    "vi_du_sai": "(ABB'A') ∥ (ABCD).",
+    "nguyen_nhan": "Không phân biệt mặt đối diện.",
+    "cach_sua": "Hai đáy mới song song.",
+    "bai_bo_tro": [
+     "L11_C4_B13_NB062_MC_A"
+    ],
+    "ngoai_yccd": false,
+    "gap_o_muc": [
+     "NB"
+    ],
+    "gap_o_ham": 1
+   }
+  }
+ },
+ "L11_C4_B13_063": {
+  "trang_thai": "da_ma_hoa",
+  "ten_don_vi": "Đơn vị 063 (Bài 13, Chương IV lớp 11) - điều kiện để hai mặt phẳng song song",
+  "ma_nang_luc": [
+   "L11_C4_B13_TH063"
+  ],
+  "ma": {
+   "01": {
+    "loai": "KN",
+    "ten": "Thiếu điều kiện hai đường thẳng CẮT NHAU",
+    "mo_ta": "Chỉ một đường.",
+    "vi_du_sai": "Một đường thẳng trong (P) ∥ (Q).",
+    "nguyen_nhan": "Bỏ điều kiện.",
+    "cach_sua": "Cần hai đường CẮT NHAU.",
+    "bai_bo_tro": [
+     "L11_C4_B13_TH063_MC_A"
+    ],
+    "ngoai_yccd": false,
+    "gap_o_muc": [
+     "TH"
+    ],
+    "gap_o_ham": 1
+   },
+   "02": {
+    "loai": "KN",
+    "ten": "Dùng hai đường thẳng song song",
+    "mo_ta": "Nhầm điều kiện.",
+    "vi_du_sai": "Hai đường song song cùng ∥ (Q).",
+    "nguyen_nhan": "Quên điều kiện cắt.",
+    "cach_sua": "Phải cắt nhau.",
+    "bai_bo_tro": [
+     "L11_C4_B13_TH063_MC_A"
+    ],
+    "ngoai_yccd": false,
+    "gap_o_muc": [
+     "TH"
+    ],
+    "gap_o_ham": 1
+   },
+   "03": {
+    "loai": "KN",
+    "ten": "Dùng cùng song song với một đường thẳng",
+    "mo_ta": "Nhầm điều kiện.",
+    "vi_du_sai": "(P), (Q) cùng ∥ một đường.",
+    "nguyen_nhan": "Quên điều kiện mp.",
+    "cach_sua": "Cùng ∥ đường thì có thể cắt nhau.",
+    "bai_bo_tro": [
+     "L11_C4_B13_TH063_MC_A"
+    ],
+    "ngoai_yccd": false,
+    "gap_o_muc": [
+     "TH"
+    ],
+    "gap_o_ham": 1
+   },
+   "04": {
+    "loai": "KN",
+    "ten": "Kết luận sai vị trí hai mặt phẳng",
+    "mo_ta": "Chọn cắt nhau/trùng/song song mp khác.",
+    "vi_du_sai": "(MNP) cắt (ABCD).",
+    "nguyen_nhan": "Không dùng đường trung bình.",
+    "cach_sua": "MN ∥ AB, MP ∥ AC.",
+    "bai_bo_tro": [
+     "L11_C4_B13_TH063_MC_A"
+    ],
+    "ngoai_yccd": false,
+    "gap_o_muc": [
+     "TH"
+    ],
+    "gap_o_ham": 1
+   }
+  }
+ },
+ "L11_C4_B13_064": {
+  "trang_thai": "da_ma_hoa",
+  "ten_don_vi": "Đơn vị 064 (Bài 13, Chương IV lớp 11) - tính chất hai mặt phẳng song song",
+  "ma_nang_luc": [
+   "L11_C4_B13_TH064"
+  ],
+  "ma": {
+   "01": {
+    "loai": "KN",
+    "ten": "Cho rằng giao tuyến cắt nhau, chéo nhau hoặc trùng nhau",
+    "mo_ta": "Quên (P) ∩ (Q) = ∅.",
+    "vi_du_sai": "a cắt b.",
+    "nguyen_nhan": "Quên chứng minh.",
+    "cach_sua": "a ∥ b.",
+    "bai_bo_tro": [
+     "L11_C4_B13_TH064_MC_A"
+    ],
+    "ngoai_yccd": false,
+    "gap_o_muc": [
+     "TH"
+    ],
+    "gap_o_ham": 1
+   },
+   "02": {
+    "loai": "KN",
+    "ten": "Cho rằng đường thẳng trong (P) nằm trong hoặc cắt (Q)",
+    "mo_ta": "Sai vị trí.",
+    "vi_du_sai": "d ⊂ (Q).",
+    "nguyen_nhan": "Quên không có điểm chung.",
+    "cach_sua": "d ∥ (Q).",
+    "bai_bo_tro": [
+     "L11_C4_B13_TH064_MC_A"
+    ],
+    "ngoai_yccd": false,
+    "gap_o_muc": [
+     "TH"
+    ],
+    "gap_o_ham": 1
+   },
+   "03": {
+    "loai": "KN",
+    "ten": "Sai số mặt phẳng song song qua một điểm",
+    "mo_ta": "Chọn 0, 2 hoặc vô số.",
+    "vi_du_sai": "Có 2 mp song song.",
+    "nguyen_nhan": "Nhầm tiên đề.",
+    "cach_sua": "Có duy nhất một.",
+    "bai_bo_tro": [
+     "L11_C4_B13_TH064_MC_A"
+    ],
+    "ngoai_yccd": false,
+    "gap_o_muc": [
+     "TH"
+    ],
+    "gap_o_ham": 1
+   }
+  }
+ },
+ "L11_C4_B13_066": {
+  "trang_thai": "da_ma_hoa",
+  "ten_don_vi": "Đơn vị 066 (Bài 13, Chương IV lớp 11) - lăng trụ và hình hộp",
+  "ma_nang_luc": [
+   "L11_C4_B13_TH066"
+  ],
+  "ma": {
+   "01": {
+    "loai": "KN",
+    "ten": "Nhầm hình dạng các mặt",
+    "mo_ta": "Cho rằng mặt là chữ nhật/vuông/tam giác/hình thang.",
+    "vi_du_sai": "Hình hộp có sáu hình chữ nhật.",
+    "nguyen_nhan": "Lẫn trường hợp riêng.",
+    "cach_sua": "Hình hộp: sáu hình bình hành.",
+    "bai_bo_tro": [
+     "L11_C4_B13_TH066_MC_A"
+    ],
+    "ngoai_yccd": false,
+    "gap_o_muc": [
+     "TH"
+    ],
+    "gap_o_ham": 1
+   },
+   "02": {
+    "loai": "KN",
+    "ten": "Nhầm tính chất đường chéo hình hộp",
+    "mo_ta": "Cho rằng đôi một song song/chéo nhau.",
+    "vi_du_sai": "Đường chéo đôi một song song.",
+    "nguyen_nhan": "Nhớ nhầm.",
+    "cach_sua": "Đồng quy tại trung điểm mỗi đường.",
+    "bai_bo_tro": [
+     "L11_C4_B13_TH066_MC_A"
+    ],
+    "ngoai_yccd": false,
+    "gap_o_muc": [
+     "TH"
+    ],
+    "gap_o_ham": 1
+   }
+  }
+ },
+ "L11_C4_B13_067": {
+  "trang_thai": "da_ma_hoa",
+  "ten_don_vi": "Đơn vị 067 (Bài 13, Chương IV lớp 11) - vận dụng quan hệ song song: hình hộp, hình chóp",
+  "ma_nang_luc": [
+   "L11_C4_B13_VD067"
+  ],
+  "ma": {
+   "01": {
+    "loai": "KN",
+    "ten": "Chọn sai cặp mặt phẳng song song",
+    "mo_ta": "Chọn mặt kề hoặc mặt chéo.",
+    "vi_du_sai": "(ABB'A') ∥ (BCC'B').",
+    "nguyen_nhan": "Không phân biệt đối diện.",
+    "cach_sua": "Mặt đối diện song song.",
+    "bai_bo_tro": [
+     "L11_C4_B13_VD067_MC_A",
+     "L11_C4_B13_VD067_SA_A"
+    ],
+    "ngoai_yccd": false,
+    "gap_o_muc": [
+     "VD"
+    ],
+    "gap_o_ham": 1
+   },
+   "02": {
+    "loai": "KN",
+    "ten": "Sai vị trí MN với mặt phẳng",
+    "mo_ta": "Chọn MN ∥ SB, cắt, nằm trong.",
+    "vi_du_sai": "MN ⊂ (ABCD).",
+    "nguyen_nhan": "Không dùng đường trung bình.",
+    "cach_sua": "MN ∥ AC ⊂ (ABCD).",
+    "bai_bo_tro": [
+     "L11_C4_B13_VD067_MC_A",
+     "L11_C4_B13_VD067_SA_A"
+    ],
+    "ngoai_yccd": false,
+    "gap_o_muc": [
+     "VD"
+    ],
+    "gap_o_ham": 1
+   },
+   "03": {
+    "loai": "KN",
+    "ten": "Nhận sai thiết diện",
+    "mo_ta": "Chọn tam giác hoặc hình khác.",
+    "vi_du_sai": "Thiết diện là tam giác ABD.",
+    "nguyen_nhan": "Không dựng thiết diện.",
+    "cach_sua": "Tìm giao tuyến của mp cắt với từng mặt.",
+    "bai_bo_tro": [
+     "L11_C4_B13_VD067_MC_A",
+     "L11_C4_B13_VD067_SA_A"
+    ],
+    "ngoai_yccd": false,
+    "gap_o_muc": [
+     "VD"
+    ],
+    "gap_o_ham": 1
+   }
+  }
+ },
+ "L11_C4_B14_068": {
+  "trang_thai": "da_ma_hoa",
+  "ten_don_vi": "Đơn vị 068 (Bài 14, Chương IV lớp 11) - phép chiếu song song: tính chất",
+  "ma_nang_luc": [
+   "L11_C4_B14_NB068"
+  ],
+  "ma": {
+   "01": {
+    "loai": "KN",
+    "ten": "Cho rằng bảo toàn độ dài, góc, diện tích",
+    "mo_ta": "Phép chiếu song song không bảo toàn.",
+    "vi_du_sai": "Bảo toàn độ dài.",
+    "nguyen_nhan": "Lẫn với phép dời hình.",
+    "cach_sua": "Bảo toàn thẳng hàng, tỉ số.",
+    "bai_bo_tro": [
+     "L11_C4_B14_NB068_MC_A"
+    ],
+    "ngoai_yccd": false,
+    "gap_o_muc": [
+     "NB"
+    ],
+    "gap_o_ham": 1
+   },
+   "02": {
+    "loai": "KN",
+    "ten": "Sai ảnh của hai đường thẳng song song",
+    "mo_ta": "Chọn cắt/chéo/điểm.",
+    "vi_du_sai": "Ảnh cắt nhau.",
+    "nguyen_nhan": "Quên tính song song.",
+    "cach_sua": "Song song hoặc trùng.",
+    "bai_bo_tro": [
+     "L11_C4_B14_NB068_MC_A"
+    ],
+    "ngoai_yccd": false,
+    "gap_o_muc": [
+     "NB"
+    ],
+    "gap_o_ham": 1
+   },
+   "03": {
+    "loai": "KN",
+    "ten": "Sai ảnh của đoạn thẳng",
+    "mo_ta": "Chọn điểm/đường thẳng/tia.",
+    "vi_du_sai": "Ảnh là một điểm.",
+    "nguyen_nhan": "Nhầm với phương chiếu.",
+    "cach_sua": "Ảnh là một đoạn thẳng.",
+    "bai_bo_tro": [
+     "L11_C4_B14_NB068_MC_A"
+    ],
+    "ngoai_yccd": false,
+    "gap_o_muc": [
+     "NB"
+    ],
+    "gap_o_ham": 1
+   }
+  }
+ },
+ "L11_C4_B14_069": {
+  "trang_thai": "da_ma_hoa",
+  "ten_don_vi": "Đơn vị 069 (Bài 14, Chương IV lớp 11) - phép chiếu song song: ảnh của một hình",
+  "ma_nang_luc": [
+   "L11_C4_B14_TH069"
+  ],
+  "ma": {
+   "01": {
+    "loai": "KN",
+    "ten": "Sai ảnh của trung điểm",
+    "mo_ta": "Chọn điểm bất kì/đầu mút/ngoài đoạn.",
+    "vi_du_sai": "Ảnh trung điểm là đầu mút.",
+    "nguyen_nhan": "Quên bảo toàn tỉ số.",
+    "cach_sua": "Ảnh là trung điểm của ảnh.",
+    "bai_bo_tro": [
+     "L11_C4_B14_TH069_MC_A"
+    ],
+    "ngoai_yccd": false,
+    "gap_o_muc": [
+     "TH"
+    ],
+    "gap_o_ham": 1
+   },
+   "02": {
+    "loai": "KN",
+    "ten": "Sai ảnh của tam giác",
+    "mo_ta": "Chọn đoạn thẳng/điểm/tứ giác.",
+    "vi_du_sai": "Ảnh tam giác là đoạn thẳng.",
+    "nguyen_nhan": "Quên mặt phẳng không song song phương chiếu.",
+    "cach_sua": "Ảnh là tam giác.",
+    "bai_bo_tro": [
+     "L11_C4_B14_TH069_MC_A"
+    ],
+    "ngoai_yccd": false,
+    "gap_o_muc": [
+     "TH"
+    ],
+    "gap_o_ham": 1
+   },
+   "03": {
+    "loai": "KN",
+    "ten": "Sai ảnh của hình bình hành",
+    "mo_ta": "Chọn hình chữ nhật/hình thang/tứ giác bất kì.",
+    "vi_du_sai": "Ảnh là hình chữ nhật.",
+    "nguyen_nhan": "Quên bảo toàn song song.",
+    "cach_sua": "Ảnh là hình bình hành.",
+    "bai_bo_tro": [
+     "L11_C4_B14_TH069_MC_A"
+    ],
+    "ngoai_yccd": false,
+    "gap_o_muc": [
+     "TH"
+    ],
+    "gap_o_ham": 1
+   }
+  }
+ },
+ "L11_C4_B14_070": {
+  "trang_thai": "da_ma_hoa",
+  "ten_don_vi": "Đơn vị 070 (Bài 14, Chương IV lớp 11) - hình biểu diễn của hình khối",
+  "ma_nang_luc": [
+   "L11_C4_B14_TH070"
+  ],
+  "ma": {
+   "01": {
+    "loai": "KN",
+    "ten": "Cho rằng hình biểu diễn giữ nguyên dạng đặc biệt",
+    "mo_ta": "Hình vuông vẫn vuông, tam giác đều vẫn đều.",
+    "vi_du_sai": "Hình biểu diễn của hình vuông là hình vuông.",
+    "nguyen_nhan": "Quên góc không được bảo toàn.",
+    "cach_sua": "Hình bình hành; tam giác bất kì.",
+    "bai_bo_tro": [
+     "L11_C4_B14_TH070_MC_A"
+    ],
+    "ngoai_yccd": false,
+    "gap_o_muc": [
+     "TH"
+    ],
+    "gap_o_ham": 1
+   },
+   "02": {
+    "loai": "KN",
+    "ten": "Hình biểu diễn mất tính song song",
+    "mo_ta": "Chọn hình thang/tứ giác bất kì.",
+    "vi_du_sai": "Hình thang.",
+    "nguyen_nhan": "Quên bảo toàn song song.",
+    "cach_sua": "Cạnh song song vẫn song song.",
+    "bai_bo_tro": [
+     "L11_C4_B14_TH070_MC_A"
+    ],
+    "ngoai_yccd": false,
+    "gap_o_muc": [
+     "TH"
+    ],
+    "gap_o_ham": 1
+   },
+   "03": {
+    "loai": "KN",
+    "ten": "Nhầm quy ước nét vẽ",
+    "mo_ta": "Cạnh khuất vẽ nét đậm/mảnh/chấm đỏ.",
+    "vi_du_sai": "Cạnh khuất nét liền.",
+    "nguyen_nhan": "Không nhớ quy ước.",
+    "cach_sua": "Cạnh khuất vẽ nét đứt.",
+    "bai_bo_tro": [
+     "L11_C4_B14_TH070_MC_A"
+    ],
+    "ngoai_yccd": false,
+    "gap_o_muc": [
+     "TH"
+    ],
+    "gap_o_ham": 1
+   }
+  }
+ }
+}

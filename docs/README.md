@@ -61,3 +61,4 @@ Quy tắc:
 - Không đổi Code Node.
 - Không đổi ID.
 - Chỉ lập trình theo Sổ tay kỹ thuật.
+phieu_duyet/  (minh chứng GV duyệt sản phẩm AI: PHIEU_DUYET_<ngày>.html bấm mở đúng dòng + KET_QUA_DUYET.md lưu kết quả duyệt)

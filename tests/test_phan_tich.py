@@ -178,3 +178,19 @@ def test_lop_bao_rieng_hoc_sinh_thoi_quen_au():
     tk = PT.thong_ke_lop({"s1": au, "s2": khong}, {"s1": "An", "s2": "Bình"})
     assert tk["hs_thoi_quen_au"] == ["An"]
     assert any("Thói quen ẩu" in x and "An" in x for x in PT.goi_y_giao_vien(tk))
+
+
+def test_ma_loi_khong_gap_de_xuat_bo_sau_30_lan():
+    ev = [{"don_vi": "L10_C4_B7_038", "dung": False, "ma_loi": "L10_C4_B7_NB038.01"} for _ in range(30)]
+    kq = PT.ma_loi_khong_gap(ev)["L10_C4_B7_038"]
+    assert kq["mac"] == {"01": 30} and "01" not in kq["bo"] and "02" in kq["bo"]
+    assert PT.ma_loi_khong_gap(ev[:29])["L10_C4_B7_038"]["bo"] == []      # chưa đủ 30 lần thì chưa bỏ
+
+
+def test_ma_ngung_doi_thanh_97_khong_lan_voi_00(monkeypatch):
+    bang = {"L10_C4_B7_038": {"ma": {"01": {"ten": "a"}, "02": {"ten": "b", "ngung": True}}}}
+    monkeypatch.setattr(PT, "_bang_ma_loi_chuong", lambda c: bang)
+    assert PT.chuan_ma_loi("L10_C4_B7_NB038.02") == "L10_C4_B7_NB038.97"
+    assert PT.chuan_ma_loi("L10_C4_B7_NB038.01") == "L10_C4_B7_NB038.01"
+    assert PT.chuan_ma_loi("L10_C4_B7_NB038.00") == "L10_C4_B7_NB038.00"
+

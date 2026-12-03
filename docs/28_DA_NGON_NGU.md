@@ -115,6 +115,12 @@ Hiện có Lớp 10 Chương 1–9 (Chương 5–9 dịch ngày 01/12/2026; lớ
 7. **Test**: `python3 -m pytest tests/test_ngan_hang_anh.py -q`, rồi chạy toàn bộ test như docs/26 bước 6.
 8. **Đẩy lên**: `day web`.
 
+### Theo dõi câu đã dịch / chưa dịch (cô Lan 03/12/2026) — KHÔNG tốn token đọc lại
+- `python3 scripts/dich_trang_thai.py` in bảng mỗi tệp: tổng đoạn / đã dịch / chưa dịch (so mã nguồn với từ điển `en_<tệp>.json`, không dùng AI) và ghi `data/i18n/bank/TRANG_THAI_DICH.json`.
+- `python3 scripts/dich_trang_thai.py L11_C4` ghi `data/i18n/bank/cho_dich_L11_C4.json` = CHỈ các đoạn chưa dịch (giá trị rỗng). Đưa đúng tệp này cho AI dịch, rồi gộp vào `en_L11_C4.json`; các đoạn đã dịch không phải đọc lại. Tệp nguồn đổi chữ thì đoạn mới tự hiện là "chưa dịch".
+- Lưu ý chữ Việt KHÔNG DẤU ("Suy ra", "Thay", "thoi"): bộ trích không thấy → xử lý bằng `patch_<tệp>.json` (đã thêm `Suy ra $`→`Hence $`, `Thay $`→`Substituting $` cho L10_C4).
+- Tình trạng 03/12/2026: L10_C1–C9 đã dịch đủ (L10_C4 vừa dịch nốt 306 đoạn, kiểm tương đương 202 hàm lệch 0); lớp 11, 12 chưa dịch (xem TRANG_THAI_DICH.json).
+
 ### Lỗi thường gặp
 | Thông báo | Nghĩa là | Cách xử |
 |---|---|---|

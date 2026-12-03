@@ -958,10 +958,13 @@ function _thoat(s) { const d = document.createElement('div'); d.textContent = s 
 async function taiPhanTichHs(ketQua) {
     const o = document.getElementById('phan-tich-hs');
     const chuong = _chuongTuKetQua(ketQua);
-    if (!o || !chuong) return;
+    if (!o) return;
+    // 03/12/2026: không im lặng nữa - khu vực luôn hiện và nói rõ lý do khi chưa có phân tích (cô Lan duyệt lại)
+    const _ghi = t => { o.innerHTML = '<h3 style="margin:0 0 6px;">Em cần ôn thêm phần nào?</h3><div class="ghi-chu-tl">' + t + '</div>'; };
+    if (!chuong) { _ghi('Đề này chưa gắn mã đơn vị kiến thức (đề cũ hoặc câu ngoài Ngân hàng đề) nên chưa phân tích được. Em làm một đề tạo mới nhé.'); return; }
     try {
         const res = await fetch('/api/phan-tich/hoc-sinh?chuong=' + encodeURIComponent(chuong));
-        if (!res.ok) return;
+        if (!res.ok) { _ghi('Chưa tải được phân tích (mã ' + res.status + '). Em đăng nhập lại hoặc thử lại sau nhé.'); return; }
         const d = await res.json();
         const NHOM = {yeu: 'Yếu', can_cung_co: 'Cần củng cố', vung: 'Vững'};
         let h = '<h3 style="margin:0 0 6px;">Em cần ôn thêm phần nào?</h3>';
@@ -979,7 +982,7 @@ async function taiPhanTichHs(ketQua) {
             '<button class="nut-nop" id="nut-hoi-them" style="background:#64748b" onclick="hoiThemNhanXet(\'' + chuong + '\')">❓ Hỏi thêm (AI giải thích lại, còn ' + d.luot_hoi_ai.con_lai + ' lượt)</button></div>' +
             '<div id="tra-loi-hoi-them" class="ghi-chu-tl" style="margin-top:8px;white-space:pre-wrap;"></div>';
         o.innerHTML = h;
-    } catch (e) { /* khong co phan tich cung khong lam hong trang ket qua */ }
+    } catch (e) { _ghi('Chưa tải được phân tích (lỗi kết nối hoặc dữ liệu). Em thử lại sau nhé.'); }
 }
 async function hoiThemNhanXet(chuong) {
     const nut = document.getElementById('nut-hoi-them'), o = document.getElementById('tra-loi-hoi-them');

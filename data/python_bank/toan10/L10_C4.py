@@ -569,12 +569,12 @@ def L10_C4_B9_NB043_MC_A_01(socau, dang=1):
         dung = (r"$%d%s$ %s với $%s$ và có độ dài bằng $%d\left|%s\right|$"
                 % (k, a, huong, a, abs(k), a))
         nhieu = [
-            r"$%d%s$ %s với $%s$ và có độ dài bằng $%d\left|%s\right|$"
-            % (k, a, huong_sai, a, abs(k), a),
-            r"$%d%s$ %s với $%s$ và có độ dài bằng $%d\left|%s\right|$"
-            % (k, a, huong, a, abs(k) + 1, a),
-            r"$%d%s$ %s với $%s$ và có độ dài bằng $\left|%s\right|$"
-            % (k, a, huong_sai, a, a),
+            loi(2, r"$%d%s$ %s với $%s$ và có độ dài bằng $%d\left|%s\right|$"
+                % (k, a, huong_sai, a, abs(k), a)),
+            loi(3, r"$%d%s$ %s với $%s$ và có độ dài bằng $%d\left|%s\right|$"
+                % (k, a, huong, a, abs(k) + 1, a)),
+            loi(2, r"$%d%s$ %s với $%s$ và có độ dài bằng $\left|%s\right|$"
+                % (k, a, huong_sai, a, a)),
         ]
         debai = (r"Cho vectơ $%s \ne \overrightarrow{0}$. Khẳng định nào sau "
                  r"đây \textbf{đúng}?" % a)
@@ -615,10 +615,10 @@ def L10_C4_B9_NB044_MC_A_01(socau, dang=1):
          r"tính chất \textbf{kết hợp} của phép nhân số với vectơ"),
     ]
     SAI = [
-        r"$k\left(%s + %s\right) = k%s + %s$" % (a, b, a, b),
-        r"$\left(k + l\right)%s = kl%s$" % (a, a),
-        r"$k\left(l%s\right) = \left(k + l\right)%s$" % (a, a),
-        r"$k\left(%s - %s\right) = k%s + k%s$" % (a, b, a, b),
+        loi(1, r"$k\left(%s + %s\right) = k%s + %s$" % (a, b, a, b)),
+        loi(2, r"$\left(k + l\right)%s = kl%s$" % (a, a)),
+        loi(3, r"$k\left(l%s\right) = \left(k + l\right)%s$" % (a, a)),
+        loi(4, r"$k\left(%s - %s\right) = k%s + k%s$" % (a, b, a, b)),
     ]
     gt = []
     while len(gt) < socau:
@@ -658,10 +658,10 @@ def L10_C4_B9_NB045_MC_A_01(socau, dang=1):
     for _ in range(socau):
         if random.random() < 0.3:
             dung = (r"Tồn tại số thực $k$ sao cho $%s = k%s$" % (b, a))
-            nhieu = [r"Tồn tại số thực $k > 0$ sao cho $%s = k%s$" % (b, a),
-                     r"$\left|%s\right| = \left|%s\right|$" % (a, b),
-                     r"$%s + %s = %s$" % (a, b, kh),
-                     r"Tồn tại số thực $k$ sao cho $%s = k%s$ và $k > 1$" % (b, a)]
+            nhieu = [loi(1, r"Tồn tại số thực $k > 0$ sao cho $%s = k%s$" % (b, a)),
+                     loi(3, r"$\left|%s\right| = \left|%s\right|$" % (a, b)),
+                     loi(4, r"$%s + %s = %s$" % (a, b, kh)),
+                     loi(1, r"Tồn tại số thực $k$ sao cho $%s = k%s$ và $k > 1$" % (b, a))]
             debai = (r"Cho vectơ $%s \ne %s$ và vectơ $%s$ tuỳ ý. Hai vectơ $%s$ "
                      r"và $%s$ cùng phương khi và chỉ khi điều kiện nào sau đây "
                      r"được thoả mãn?" % (a, kh, b, a, b))
@@ -682,7 +682,7 @@ def L10_C4_B9_NB045_MC_A_01(socau, dang=1):
             d, s3 = _b9_chon_mc(dung_ds, sai_ds)
             debai = (r"Cho vectơ $%s \ne %s$ và vectơ $%s = k%s$ với $k$ là một số thực. Khẳng định nào sau đây "
                      r"\textbf{đúng}?" % (a, kh, b, a))
-            cauTN += MC_SA_answer_text(debai, d[0], [x[0] for x in s3], _b9_giai_mc(d, s3), 0, 0, dang)
+            cauTN += MC_SA_answer_text(debai, d[0], [_lk(_B9_MA045.get(x[2]), x[0]) for x in s3], _b9_giai_mc(d, s3), 0, 0, dang)
     return cauTN
 
 def L10_C4_B10_TH052_MC_B_01(socau, dang=1):
@@ -709,10 +709,10 @@ def L10_C4_B10_TH052_MC_B_01(socau, dang=1):
         xc, yc = xa + u, ya + v
         xb, yb = xa + k * u, ya + k * v
         dung = r"$%s = %d\,%s$" % (_vt("A", "B"), k, _vt("A", "C"))
-        nhieu = [r"$%s = %d\,%s$" % (_vt("A", "B"), k + 1, _vt("A", "C")),
-                 r"$%s = %d\,%s$" % (_vt("A", "B"), -k, _vt("A", "C")),
-                 r"$%s = %d\,%s$" % (_vt("A", "C"), k, _vt("A", "B")),
-                 r"$%s = %d\,%s$" % (_vt("B", "C"), k, _vt("A", "C"))]
+        nhieu = [loi(7, r"$%s = %d\,%s$" % (_vt("A", "B"), k + 1, _vt("A", "C"))),
+                 loi(7, r"$%s = %d\,%s$" % (_vt("A", "B"), -k, _vt("A", "C"))),
+                 loi(6, r"$%s = %d\,%s$" % (_vt("A", "C"), k, _vt("A", "B"))),
+                 loi(6, r"$%s = %d\,%s$" % (_vt("B", "C"), k, _vt("A", "C")))]
         debai = (r"Trong mặt phẳng toạ độ $Oxy$, cho ba điểm "
                  r"$A%s$, $B%s$, $C%s$. Khẳng định nào sau đây \textbf{đúng}, "
                  r"từ đó suy ra ba điểm $A$, $B$, $C$ thẳng hàng?"
@@ -988,10 +988,10 @@ def L10_C4_B10_NB049_MC_A_01(socau, dang=1):
     cauTN = ""
     for p, q in gt:
         dung = r"$%s = %s$" % (u, _toado(p, q))
-        nhieu = [r"$%s = %s$" % (u, _toado(q, p)),
-                 r"$%s = %s$" % (u, _toado(-p, q)),
-                 r"$%s = %s$" % (u, _toado(p, -q)),
-                 r"$%s = %s$" % (u, _toado(-p, -q))]
+        nhieu = [loi(1, r"$%s = %s$" % (u, _toado(q, p))),
+                 loi(2, r"$%s = %s$" % (u, _toado(-p, q))),
+                 loi(3, r"$%s = %s$" % (u, _toado(p, -q))),
+                 loi(4, r"$%s = %s$" % (u, _toado(-p, -q)))]
         # SUA 29/09/2026: truoc in "-5\vec i - 1\vec j" (he so 1) -> dung _bt_ij
         debai = (r"Trong mặt phẳng toạ độ $Oxy$ với hai vectơ đơn vị $%s$, "
                  r"$%s$, cho vectơ $%s = %s$. Khẳng định nào sau "
@@ -1031,10 +1031,10 @@ def L10_C4_B10_NB049_MC_A_02(socau, dang=1):
         vt = r"\overrightarrow{%s}" % ten
         dung = r"$%s = %s$" % (vt, _bt_ij(p, q))
         nhieu = _ba_nhieu4(dung, [
-            r"$%s = %s$" % (vt, _bt_ij(q, p)),      # dao thu tu hoanh/tung
-            r"$%s = %s$" % (vt, _bt_ij(p, -q)),
-            r"$%s = %s$" % (vt, _bt_ij(-p, q)),
-            r"$%s = %s$" % (vt, _bt_ij(-p, -q))])
+            loi(1, r"$%s = %s$" % (vt, _bt_ij(q, p))),      # dao thu tu hoanh/tung
+            loi(3, r"$%s = %s$" % (vt, _bt_ij(p, -q))),
+            loi(2, r"$%s = %s$" % (vt, _bt_ij(-p, q))),
+            loi(4, r"$%s = %s$" % (vt, _bt_ij(-p, -q)))])
         debai = (r"Trong mặt phẳng toạ độ $Oxy$ với hai vectơ đơn vị $%s$, $%s$, "
                  r"cho vectơ $%s = %s$. Khẳng định nào sau đây \textbf{đúng}?"
                  % (i, j, vt, _toado(p, q)))
@@ -1085,11 +1085,11 @@ def L10_C4_B10_NB049_MC_A_03(socau, dang=1):
         dung = "$%s$" % _toado(x, y)
         ung_vien = ["$%s$" % _toado(y, x)]
         if kieu == "dao":
-            ung_vien += ["$%s$" % _toado(-x, y), "$%s$" % _toado(x, -y)]
+            ung_vien += [loi(2, "$%s$" % _toado(-x, y)), loi(3, "$%s$" % _toado(x, -y))]
         else:
             k = x if y == 0 else y
-            ung_vien += ["$%s$" % _toado(k, k), "$%s$" % _toado(1, k),
-                         "$%s$" % _toado(k, 1)]
+            ung_vien += [loi(5, "$%s$" % _toado(k, k)), loi(5, "$%s$" % _toado(1, k)),
+                         loi(5, "$%s$" % _toado(k, 1))]
         nhieu = _ba_nhieu4(dung, ung_vien)
         debai = (r"Trong mặt phẳng toạ độ $Oxy$ với hai vectơ đơn vị $%s$, $%s$, "
                  r"toạ độ của vectơ $%s = %s$ là" % (i, j, vt, bieu_dien))
@@ -1132,8 +1132,8 @@ def L10_C4_B10_TH050_MC_A_01(socau, dang=1):
         # o "[THIEU O PYTHON]" trong de. Do duoc 29/09/2026.
         nhieu = _ba_nhieu4(
             dung,
-            [r"$%s$" % _toado(-u, -v), r"$%s$" % _toado(xa + xb, ya + yb),
-             r"$%s$" % _toado(v, u), r"$%s$" % _toado(xb, yb)],
+            [loi(1, r"$%s$" % _toado(-u, -v)), loi(2, r"$%s$" % _toado(xa + xb, ya + yb)),
+             loi(3, r"$%s$" % _toado(v, u)), loi(4, r"$%s$" % _toado(xb, yb))],
             buoc=lambda t: r"$%s$" % _toado(u + t, v))
         debai = (r"Trong mặt phẳng toạ độ $Oxy$, cho hai điểm $A%s$ và $B%s$. "
                  r"Toạ độ của vectơ $%s$ là"
@@ -1219,8 +1219,8 @@ def L10_C4_B10_TH051_MC_A_01(socau, dang=1):
     for xa, ya, u, v, r in gt:
         xb, yb = xa + u, ya + v
         dung = r"$%d$" % r
-        nhieu = [r"$%d$" % (abs(u) + abs(v)), r"$%d$" % (u * u + v * v),
-                 r"$%d$" % abs(abs(u) - abs(v)), r"$%d$" % (r + 1)]
+        nhieu = [loi(2, r"$%d$" % (abs(u) + abs(v))), loi(1, r"$%d$" % (u * u + v * v)),
+                 loi(3, r"$%d$" % abs(abs(u) - abs(v))), loi(4, r"$%d$" % (r + 1))]
         debai = (r"Trong mặt phẳng toạ độ $Oxy$, cho hai điểm $A%s$ và $B%s$. "
                  r"Độ dài của vectơ $%s$ bằng"
                  % (_toado(xa, ya), _toado(xb, yb), _vt("A", "B")))
@@ -1298,10 +1298,10 @@ def L10_C4_B10_TH052_MC_A_01(socau, dang=1):
         dung = r"$%s$" % _toado(c1, c2)
         nhieu = _ba_nhieu4(
             dung,
-            [r"$%s$" % _toado(m * a1 + n * b1, m * a2 - n * b2),
-             r"$%s$" % _toado(m * a1 * n * b1, m * a2 * n * b2),
-             r"$%s$" % _toado(a1 + b1, a2 + b2),
-             r"$%s$" % _toado(c2, c1)],
+            [loi(1, r"$%s$" % _toado(m * a1 + n * b1, m * a2 - n * b2)),
+             loi(2, r"$%s$" % _toado(m * a1 * n * b1, m * a2 * n * b2)),
+             loi(3, r"$%s$" % _toado(a1 + b1, a2 + b2)),
+             loi(4, r"$%s$" % _toado(c2, c1))],
             buoc=lambda t: r"$%s$" % _toado(c1 + t, c2))
         dau = "+" if n > 0 else "-"
         he_so_n = "" if abs(n) == 1 else "%d" % abs(n)
@@ -1381,10 +1381,10 @@ def L10_C4_B10_TH053_MC_A_01(socau, dang=1):
         # phải lọc qua _ba_nhieu4: với một số bộ toạ độ, mấy biểu thức
         # nhiễu dưới đây cho ra CÙNG một số (ví dụ khi a2 = 0) nên nếu
         # truyền thẳng thì math_type báo NhieuTrungError, câu hỏng.
-        nhieu = [r"$%d$" % x for x in _ba_nhieu4(
-            kq, [a1 * b1 - a2 * b2, a1 * b2 + a2 * b1, a1 * b2 - a2 * b1,
-                 kq + 2, kq - 3],
-            buoc=lambda t: kq + 5 * t)]
+        nhieu = _ba_nhieu4(
+            dung, [loi(1, r"$%d$" % (a1 * b1 - a2 * b2)), loi(2, r"$%d$" % (a1 * b2 + a2 * b1)),
+                   loi(3, r"$%d$" % (a1 * b2 - a2 * b1)), loi(4, r"$%d$" % (kq + 2)), loi(4, r"$%d$" % (kq - 3))],
+            buoc=lambda t: r"$%d$" % (kq + 5 * t))
         debai = (r"Trong mặt phẳng toạ độ $Oxy$, cho hai vectơ $%s = %s$ và "
                  r"$%s = %s$. Tích vô hướng $%s \cdot %s$ bằng"
                  % (u, _toado(a1, a2), v, _toado(b1, b2), u, v))
@@ -1462,9 +1462,9 @@ def L10_C4_B10_VD054_MC_A_01(socau, dang=1):
         xb, yb = xa + u, ya + v
         xc, yc = xa - v, ya + u
         dung = r"Tam giác vuông cân tại $A$"
-        nhieu = [r"Tam giác vuông tại $A$ nhưng không cân",
-                 r"Tam giác cân tại $A$ nhưng không vuông",
-                 r"Tam giác đều", r"Tam giác tù tại $A$"]
+        nhieu = [loi(1, r"Tam giác vuông tại $A$ nhưng không cân"),
+                 loi(2, r"Tam giác cân tại $A$ nhưng không vuông"),
+                 loi(3, r"Tam giác đều"), loi(4, r"Tam giác tù tại $A$")]
         # AB va AC cung do dai nen vuong can
         debai = (r"Trong mặt phẳng toạ độ $Oxy$, cho ba điểm $A%s$, $B%s$, "
                  r"$C%s$. Tam giác $ABC$ là tam giác gì?"
@@ -1565,10 +1565,10 @@ def L10_C4_B10_VD055_MC_A_01(socau, dang=1):
     for x0, y0, vx, vy, t in gt:
         x1, y1 = x0 + t * vx, y0 + t * vy
         dung = r"$%s$" % _toado(x1, y1)
-        nhieu = [r"$%s$" % _toado(x0 + vx, y0 + vy),
-                 r"$%s$" % _toado(t * vx, t * vy),
-                 r"$%s$" % _toado(x0 - t * vx, y0 - t * vy),
-                 r"$%s$" % _toado(y1, x1)]
+        nhieu = [loi(1, r"$%s$" % _toado(x0 + vx, y0 + vy)),
+                 loi(2, r"$%s$" % _toado(t * vx, t * vy)),
+                 loi(3, r"$%s$" % _toado(x0 - t * vx, y0 - t * vy)),
+                 loi(4, r"$%s$" % _toado(y1, x1))]
         debai = (r"Một ca nô xuất phát từ vị trí $A%s$ trên mặt phẳng toạ độ "
                  r"$Oxy$ (đơn vị trên mỗi trục là ki-lô-mét) và chuyển động "
                  r"thẳng đều với vectơ vận tốc $\overrightarrow{v} = %s$ "
@@ -1615,8 +1615,8 @@ def L10_C4_B10_VD056_MC_A_01(socau, dang=1):
         dung = r"$%d$" % S
         nhieu = _ba_nhieu4(
             dung,
-            [r"$%d$" % abs(d), r"$%d$" % (abs(u1 * v1 + u2 * v2) // 2 + 1),
-             r"$%d$" % (S + 1), r"$%d$" % (S * 2 + 1)],
+            [loi(1, r"$%d$" % abs(d)), loi(2, r"$%d$" % (abs(u1 * v1 + u2 * v2) // 2 + 1)),
+             loi(3, r"$%d$" % (S + 1)), loi(4, r"$%d$" % (S * 2 + 1))],
             buoc=lambda t: r"$%d$" % (S + 1 + t))
         debai = (r"Trong mặt phẳng toạ độ $Oxy$, cho tam giác $ABC$ với "
                  r"$A%s$, $B%s$, $C%s$. Diện tích tam giác $ABC$ bằng"
@@ -1848,7 +1848,7 @@ def _cau_goc_vecto(socau, dang, TD, hinh, ten_hinh, CAP, GOC, tra_loi_ngan=False
         uu_tien = [x for x in (180 - g,) if x != g and x in GOC]
         con = [x for x in GOC if x != g and x not in uu_tien]
         random.shuffle(con)
-        nhieu = [r"$%d^{\circ}$" % x for x in (uu_tien + con)[:3]]
+        nhieu = [loi(1 if x in uu_tien else 2, r"$%d^{\circ}$" % x) for x in (uu_tien + con)[:3]]
         debai = (r"Cho %s như hình vẽ. Góc giữa hai vectơ $%s$ và $%s$ bằng"
                  % (ten_hinh, _vt(*v1), _vt(*v2)))
         giai = _loi_giai_goc(TD, v1, v2, g)
@@ -1932,7 +1932,7 @@ def L10_C4_B11_NB057_MC_A_03(socau, dang=1):
                     (r"\textbf{cùng hướng}" if g == 0 else r"\textbf{ngược hướng}") +
                     r", do đó góc giữa chúng bằng $%d^{\circ}$." % g)
         dung = r"$%d^{\circ}$" % g
-        nhieu = [r"$%d^{\circ}$" % x for x in (0, 90, 180, 45) if x != g][:3]
+        nhieu = [loi(3 if x in (0, 180) else 4, r"$%d^{\circ}$" % x) for x in (0, 90, 180, 45) if x != g][:3]
         cauTN += MC_SA_answer_text(debai, dung, nhieu, giai, 0, 0, dang)
     return cauTN
 
@@ -2007,10 +2007,11 @@ def L10_C4_B11_TH058_MC_A_01(socau, dang=1):
         dung = r"$%s$" % _xx4(kq)
         # khi góc bằng 90 độ thì kq = 0 và -kq cũng bằng 0, hai phương án
         # trùng nhau; lọc qua _ba_nhieu4 cho chắc.
-        nhieu = [r"$%s$" % x for x in _ba_nhieu4(
-            _xx4(kq), [_xx4(-kq), _xx4(p * q), _xx4(-p * q),
-                       _xx4(p + q), _xx4(p * q / 2.0)],
-            buoc=lambda t: _xx4(kq + 2 * t))]
+        nhieu = _ba_nhieu4(
+            r"$%s$" % _xx4(kq), [loi(1, r"$%s$" % _xx4(-kq)), loi(2, r"$%s$" % _xx4(p * q)),
+                                 loi(3, r"$%s$" % _xx4(-p * q)), loi(4, r"$%s$" % _xx4(p + q)),
+                                 loi(5, r"$%s$" % _xx4(p * q / 2.0))],
+            buoc=lambda t: r"$%s$" % _xx4(kq + 2 * t))
         debai = (r"Cho hai vectơ $%s$, $%s$ có $\left|%s\right| = %d$, "
                  r"$\left|%s\right| = %d$ và góc giữa chúng bằng "
                  r"$%d^{\circ}$. Tính $%s \cdot %s$."
@@ -2079,12 +2080,12 @@ def L10_C4_B11_TH059_MC_A_01(socau, dang=1):
          r"bình phương vô hướng của một vectơ bằng bình phương độ dài của nó"),
     ]
     SAI = [
-        r"$%s \cdot %s = -\,%s \cdot %s$" % (a, b, b, a),
-        r"$%s \cdot \left(%s + %s\right) = %s \cdot %s \cdot %s$"
-        % (a, b, c, a, b, c),
-        r"$%s \cdot %s = \left|%s\right|$" % (a, a, a),
-        r"$%s \cdot %s = 0$ thì $%s = \overrightarrow{0}$ hoặc "
-        r"$%s = \overrightarrow{0}$" % (a, b, a, b),
+        loi(1, r"$%s \cdot %s = -\,%s \cdot %s$" % (a, b, b, a)),
+        loi(2, r"$%s \cdot \left(%s + %s\right) = %s \cdot %s \cdot %s$"
+            % (a, b, c, a, b, c)),
+        loi(3, r"$%s \cdot %s = \left|%s\right|$" % (a, a, a)),
+        loi(4, r"$%s \cdot %s = 0$ thì $%s = \overrightarrow{0}$ hoặc "
+            r"$%s = \overrightarrow{0}$" % (a, b, a, b)),
     ]
     gt = []
     while len(gt) < socau:
@@ -2149,8 +2150,8 @@ def L10_C4_B11_VD060_MC_A_01(socau, dang=1):
     for i in gt:
         p, q, k = CAP_LUC_60[i]
         dung = r"$%d\ \text{N}$" % k
-        nhieu = [r"$%d\ \text{N}$" % (p + q), r"$%d\ \text{N}$" % abs(p - q),
-                 r"$%d\ \text{N}$" % (k * k), r"$%d\ \text{N}$" % (k + 1)]
+        nhieu = [loi(1, r"$%d\ \text{N}$" % (p + q)), loi(2, r"$%d\ \text{N}$" % abs(p - q)),
+                 loi(3, r"$%d\ \text{N}$" % (k * k)), loi(4, r"$%d\ \text{N}$" % (k + 1))]
         debai = (r"Trên mặt phẳng, chất điểm $A$ chịu tác dụng của ba lực "
                  r"$\overrightarrow{F_1}$, $\overrightarrow{F_2}$, "
                  r"$\overrightarrow{F_3}$ và ở trạng thái cân bằng. Biết "
@@ -2320,9 +2321,9 @@ def L10_C4_B11_VD061_MC_A_01(socau, dang=1):
                 _vt("A", "M"), h1, _vt("A", "B"), dau, h2, _vt("A", "C"))
 
         nhieu = _ba_nhieu4(
-            dung, [_pa(hs_ac, hs_ab), _pa(hs_ab, hs_ac, "-"),
-                   _pa(hs_ac, hs_ac), _pa(hs_ab, hs_ab),
-                   _pa(hs_ac, hs_ab, "-")],
+            dung, [loi(1, _pa(hs_ac, hs_ab)), loi(2, _pa(hs_ab, hs_ac, "-")),
+                   loi(3, _pa(hs_ac, hs_ac)), loi(3, _pa(hs_ab, hs_ab)),
+                   loi(2, _pa(hs_ac, hs_ab, "-"))],
             buoc=lambda t: _pa(_ps(tu + t, mau), _ps(tu, mau)))
 
         debai = (r"Cho tam giác $ABC$ và điểm $M$ nằm trên cạnh $BC$ sao cho "
@@ -7810,16 +7811,21 @@ def _b9_so(k, dang):
     return s
 
 
-def _b9_nhieu_k(k, dang):
-    """Phương án nhiễu cho đáp số k: đổi dấu, nghịch đảo, lệch 1, gấp đôi, một nửa."""
+# NB045: khoá kho -> mã lỗi (đơn vị 045)
+_B9_MA045 = {"phuong": 1, "duong": 2, "am": 2, "do_dai": 3, "doi": 4, "gap": 3, "bang": 3}
+
+
+def _b9_nhieu_k(k, dang, kh=None):
+    """Phương án nhiễu cho đáp số k: đổi dấu, nghịch đảo, lệch 1, gấp đôi, một nửa.
+    kh = (khoá đổi dấu, khoá nghịch đảo, khoá lệch 1, khoá gấp đôi/một nửa) - có thì gắn mã lỗi (02/12/2026)."""
     k = _Fr5(k)
-    ung = [-k] + ([1 / k, -1 / k] if k else []) + [k + 1, k - 1, 2 * k, -2 * k, k / 2]
+    ung = [(-k, 0)] + ([(1 / k, 1), (-1 / k, 1)] if k else []) + [(k + 1, 2), (k - 1, 2), (2 * k, 3), (-2 * k, 3), (k / 2, 3)]
     ds = _b9_so(k, dang)
     ra = []
-    for u in ung:
+    for u, loai in ung:
         s = _b9_so(u, dang)
         if s is not None and s != ds and s not in ra:
-            ra.append(s)
+            ra.append(_lk(kh[loai] if kh else None, s))
     return ra
 
 
@@ -8080,20 +8086,20 @@ def _b9_la_cd(l, r, ten, phu, X, vi_tri):
     return _b5_bang(l, r, env(False)) and not _b5_bang(l, r, env(True))
 
 
-def _b9_kho_cd(kho, ten, phu, X, vi_tri, M, thu_cong):
+def _b9_kho_cd(kho, ten, phu, X, vi_tri, M, thu_cong, khoas=None, thu_khoas=None):
     """kho: [(l, r, kì vọng, lí do)] -> (đúng, sai) dạng (tex, lí do, khoá). Chân trị do _b9_la_cd TÍNH; lệch kì vọng
     thì báo lỗi ngay (người viết hàm gõ sai). thu_cong: mục không phải đẳng thức vectơ (vd độ dài), chân trị cho sẵn."""
     dung, sai = [], []
-    for l, r, kv, ld in kho:
+    for i_kho, (l, r, kv, ld) in enumerate(kho):
         tex = r"$%s = %s$" % (l.tex, r.tex)
         if M in tex:
             tex += r" với mọi điểm $%s$" % M
         ok = _b9_la_cd(l, r, ten, phu, X, vi_tri)
         if ok != kv:
             raise ValueError("chan tri sai: %s" % tex)
-        (dung if ok else sai).append((tex, ld, l.tex))
-    for tex, kv, ld, khoa in thu_cong:
-        (dung if kv else sai).append((tex, ld, khoa))
+        (dung if ok else sai).append((tex, ld, l.tex, khoas[i_kho] if khoas else None))
+    for i_tc, (tex, kv, ld, khoa) in enumerate(thu_cong):
+        (dung if kv else sai).append((tex, ld, khoa, thu_khoas[i_tc] if thu_khoas else None))
     return dung, sai
 
 
@@ -8124,7 +8130,8 @@ def _b9_nb047_kho():
     thu_cong = [(r"$%s%s = %s%s$" % (I, A, I, B), False,
                  r"mọi điểm thuộc đường trung trực của đoạn $%s%s$ đều có $%s%s = %s%s$" % (A, B, I, A, I, B), "do_dai")]
     phu = lambda E: None
-    dung, sai = _b9_kho_cd(kho, [A, B, M], phu, I, lambda E: (E[A] + E[B]) / 2, M, thu_cong)
+    dung, sai = _b9_kho_cd(kho, [A, B, M], phu, I, lambda E: (E[A] + E[B]) / 2, M, thu_cong,
+                           [None] * 5 + [1, 1, 3, 2, 4], [5])
     return (A, B, I, M), dung, sai
 
 
@@ -8163,7 +8170,8 @@ def _b9_nb048_kho():
 
     def phu(E):
         E[I] = (E[B] + E[C]) / 2
-    dung, sai = _b9_kho_cd(kho, [A, B, C, M], phu, G, lambda E: (E[A] + E[B] + E[C]) / 3, M, thu_cong)
+    dung, sai = _b9_kho_cd(kho, [A, B, C, M], phu, G, lambda E: (E[A] + E[B] + E[C]) / 3, M, thu_cong,
+                           [None] * 6 + [1, 5, 5, 2, 3, 3], [4])
     return (A, B, C, G, I, M), dung, sai
 
 
@@ -8180,7 +8188,7 @@ def L10_C4_B9_NB047_MC_A_01(socau, dang=1):
         debai = (r"Cho hai điểm phân biệt $%s$, $%s$. Điều kiện cần và đủ để điểm $%s$ là trung điểm của đoạn thẳng "
                  r"$%s%s$ là" % (A, B, I, A, B))
         giai = _b9_giai_mc(d, s3, ("là điều kiện cần và đủ", "không là điều kiện cần và đủ"))
-        cau += MC_SA_answer_text(debai, d[0], [x[0] for x in s3], giai, 0, 0, dang)
+        cau += MC_SA_answer_text(debai, d[0], [_lk(x[3] if len(x) > 3 else None, x[0]) for x in s3], giai, 0, 0, dang)
     return cau
 
 
@@ -8227,7 +8235,7 @@ def L10_C4_B9_NB048_MC_A_01(socau, dang=1):
         debai = (_b9_mo_tam_giac((A, B, C), I, [d[0]] + [x[0] for x in s3]) +
                  r" Điều kiện cần và đủ để điểm $%s$ là trọng tâm của tam giác $%s%s%s$ là" % (G, A, B, C))
         giai = _b9_giai_mc(d, s3, ("là điều kiện cần và đủ", "không là điều kiện cần và đủ"))
-        cau += MC_SA_answer_text(debai, d[0], [x[0] for x in s3], giai, 0, 0, dang)
+        cau += MC_SA_answer_text(debai, d[0], [_lk(x[3] if len(x) > 3 else None, x[0]) for x in s3], giai, 0, 0, dang)
     return cau
 
 
@@ -8307,7 +8315,7 @@ def L10_C4_B9_TH043_MC_B_01(socau, dang=1):
                 % (bang, X, Y, dd(abs(y - x)), Z, T, dd(abs(t - z))) + r"\\ " +
                 r"Hai vectơ $%s$ và $%s$ %s nên $%s = %s%s$, tức là $k = %s$."
                 % (_vt(X, Y), _vt(Z, T), huong, _vt(X, Y), _he5(k), _vt(Z, T), _b9_so(k, dang)))
-        cau += MC_SA_answer_const(debai, _b9_so(k, dang), _b9_nhieu_k(k, dang), giai, _b9_hinh_chia(ten), 0, dang)
+        cau += MC_SA_answer_const(debai, _b9_so(k, dang), _b9_nhieu_k(k, dang, (5, 6, 7, 7)), giai, _b9_hinh_chia(ten), 0, dang)
     return cau
 
 
@@ -8337,9 +8345,10 @@ def _b9_th044_kho():
            (n(k, _b5_tru(a, b)), _b5_tru(n(k, a), b)), (n(k, n(l, a)), n(k + l, a)),
            (n(k + l, a, kl_tex), n(k * l, a)), (n(-k, _b5_tru(a, b)), _b5_tru(n(-k, a), n(k, b)))]
     envs = [{t: complex(random.uniform(-9, 9), random.uniform(-9, 9)) for t in "ab"} for _ in range(3)]
+    ma_cap = [None, None, None, None, None, 1, 4, 1, 3, 2, 4]      # mã lỗi từng cặp khi cặp đó sai (02/12/2026)
     dung, sai = [], []
-    for x, y in cap:
-        (dung if _b5_bang(x, y, envs) else sai).append((r"$%s = %s$" % (x.tex, y.tex), _b5_ly_tu(x, y, envs, "ab"), x.tex))
+    for (x, y), mc in zip(cap, ma_cap):
+        (dung if _b5_bang(x, y, envs) else sai).append((r"$%s = %s$" % (x.tex, y.tex), _b5_ly_tu(x, y, envs, "ab"), x.tex, mc))
     return dung, sai
 
 
@@ -8357,7 +8366,7 @@ def L10_C4_B9_TH044_MC_A_01(socau, dang=1):
         d, s3 = _b9_chon_mc(dung, sai)
         debai = (r"Cho hai vectơ $%s$, $%s$ tuỳ ý. Đẳng thức nào sau đây \textbf{đúng}?" % (_B9_A, _B9_B))
         giai = _b9_giai_mc(d, s3, ("đúng", "sai"))
-        cau += MC_SA_answer_text(debai, d[0], [x[0] for x in s3], giai, 0, 0, dang)
+        cau += MC_SA_answer_text(debai, d[0], [_lk(x[3] if len(x) > 3 else None, x[0]) for x in s3], giai, 0, 0, dang)
     return cau
 
 
@@ -8405,17 +8414,18 @@ def L10_C4_B9_TH044_MC_B_01(socau, dang=1):
     for _ in range(socau):
         (p, r, x1, y1, x2, y2, m, n), u, giai = _b9_th044b_de()
         dung = _bt_ij(m, n, a, b)
-        ung = [(p * x1 + r * x2, y1 + r * y2), (p * x1 - r * x2, p * y1 - r * y2), (n, m), (m, -n), (-m, n),
-               (p * x1 + x2, p * y1 + y2)]
-        nhieu = []
+        ung = [(p * x1 + r * x2, y1 + r * y2, 5), (p * x1 - r * x2, p * y1 - r * y2, 6), (n, m, 7), (m, -n, 6),
+               (-m, n, 6), (p * x1 + x2, p * y1 + y2, 5)]
+        nhieu, ma_nh = [], {}
         for c in ung:
             s = _bt_ij(c[0], c[1], a, b)
-            if c != (m, n) and s not in nhieu:
+            if (c[0], c[1]) != (m, n) and s not in nhieu:
                 nhieu.append(s)
+                ma_nh[s] = c[2]
         debai = (r"Cho hai vectơ $%s$, $%s$ và vectơ $\overrightarrow{u} = %s$. Khẳng định nào sau đây \textbf{đúng}?"
                  % (a, b, u))
         cau += MC_SA_answer_text(debai, r"$\overrightarrow{u} = %s$" % dung,
-                                 [r"$\overrightarrow{u} = %s$" % s for s in nhieu], giai, 0, 0, dang)
+                                 [_lk(ma_nh[s], r"$\overrightarrow{u} = %s$" % s) for s in nhieu], giai, 0, 0, dang)
     return cau
 
 
@@ -8461,11 +8471,13 @@ def L10_C4_B9_TH045_MC_B_01(socau, dang=1):
                 break
         t = random.choice([2, 3, -2, -3, -1])
         dung = (t * p, t * q)
-        ung = [(t * p, -t * q), (t * q, t * p), (t * p, q), (p, t * q), (-t * p, t * q), (t * p + t, t * q)]
-        nhieu = []
+        ung = [(t * p, -t * q, 5), (t * q, t * p, 6), (t * p, q, 7), (p, t * q, 7), (-t * p, t * q, 5),
+               (t * p + t, t * q, 7)]
+        nhieu, ma_nh = [], {}
         for c in ung:
-            if c[0] * q - c[1] * p != 0 and _bt_ij(*c, a, b) not in nhieu:
-                nhieu.append(_bt_ij(*c, a, b))
+            if c[0] * q - c[1] * p != 0 and _bt_ij(c[0], c[1], a, b) not in nhieu:
+                nhieu.append(_bt_ij(c[0], c[1], a, b))
+                ma_nh[nhieu[-1]] = c[2]
         u = _bt_ij(p, q, a, b)
         debai = (r"Cho hai vectơ $%s$, $%s$ không cùng phương và $\overrightarrow{u} = %s$. Vectơ nào sau đây cùng "
                  r"phương với vectơ $\overrightarrow{u}$?" % (a, b, u))
@@ -8474,7 +8486,7 @@ def L10_C4_B9_TH045_MC_B_01(socau, dang=1):
                 r"Với các vectơ còn lại, hai hệ số của $%s$ và $%s$ không tỉ lệ với $%d$ và $%d$; vì $%s$, $%s$ không "
                 r"cùng phương nên chúng không viết được thành $t\overrightarrow{u}$, tức là không cùng phương với "
                 r"$\overrightarrow{u}$." % (a, b, p, q, a, b))
-        cau += MC_SA_answer_text(debai, "$%s$" % _bt_ij(*dung, a, b), ["$%s$" % s for s in nhieu], giai, 0, 0, dang)
+        cau += MC_SA_answer_text(debai, "$%s$" % _bt_ij(*dung, a, b), [_lk(ma_nh[s], "$%s$" % s) for s in nhieu], giai, 0, 0, dang)
     return cau
 
 
@@ -8570,7 +8582,7 @@ def L10_C4_B9_TH046_MC_B_01(socau, dang=1):
         so += 1
         giai += (r"\\ Vậy $k = %s$. Hai vectơ $%s$, $%s$ cùng phương và có chung điểm đầu $%s$ nên ba điểm $%s$, $%s$, "
                  r"$%s$ thẳng hàng." % (_b9_so(k, dang), AB, AC, A, A, B, C))
-        cau += MC_SA_answer_const(debai, _b9_so(k, dang), _b9_nhieu_k(k, dang), giai, 0, 0, dang)
+        cau += MC_SA_answer_const(debai, _b9_so(k, dang), _b9_nhieu_k(k, dang, (2, 1, 3, 3)), giai, 0, 0, dang)
     return cau
 
 
@@ -8624,7 +8636,7 @@ def L10_C4_B9_TH047_MC_B_01(socau, dang=1):
             giai = _b9_giai_thang_hang(X.tex, Y.tex, k, r"Vì $%s$ là trung điểm của $%s%s$ nên $%s%s = %s%s = "
                                        r"\dfrac{1}{2}%s%s$." % (I, A, B, A, I, I, B, A, B))
         giai += r"\\ Vậy $k = %s$." % _b9_so(k, dang)
-        cau += MC_SA_answer_const(debai, _b9_so(k, dang), _b9_nhieu_k(k, dang), giai, 0, 0, dang)
+        cau += MC_SA_answer_const(debai, _b9_so(k, dang), _b9_nhieu_k(k, dang, (6, 6, 6, 6)), giai, 0, 0, dang)
     return cau
 
 
@@ -8686,7 +8698,7 @@ def L10_C4_B9_TH048_MC_B_01(socau, dang=1):
         if X.loai != "don":
             giai += r"\\ Do đó $%s = %s%s$." % (X.tex, _he5(k), Y.tex)
         giai += r"\\ Vậy $k = %s$." % _b9_so(k, dang)
-        cau += MC_SA_answer_const(debai, _b9_so(k, dang), _b9_nhieu_k(k, dang), giai, 0, 0, dang)
+        cau += MC_SA_answer_const(debai, _b9_so(k, dang), _b9_nhieu_k(k, dang, (5, 6, 6, 6)), giai, 0, 0, dang)
     return cau
 
 
@@ -9382,8 +9394,8 @@ def L10_C4_B10_TH052_MC_D_01(socau, dang=1):
     cau = ""
     for _ in range(socau):
         (a1, a2, b1, b2, x0, y0), mo, giai = _c4m_th052d()
-        ung = [(y0, x0), (-x0, y0), (x0, -y0), (x0 + 1, y0), (x0, y0 - 1), (-x0, -y0)]
-        nhieu = ["$%s = %s$" % (c, _bt_ij(x, y, a, b)) for x, y in ung
+        ung = [(y0, x0, 8), (-x0, y0, 9), (x0, -y0, 9), (x0 + 1, y0, 9), (x0, y0 - 1, 9), (-x0, -y0, 9)]
+        nhieu = [loi(mc, "$%s = %s$" % (c, _bt_ij(x, y, a, b))) for x, y, mc in ung
                  if (x, y) != (x0, y0) and (x * a1 + y * b1, x * a2 + y * b2) != (x0 * a1 + y0 * b1, x0 * a2 + y0 * b2)]
         nhieu = list(dict.fromkeys(nhieu))
         cau += MC_SA_answer_text(mo + r" Khẳng định nào sau đây \textbf{đúng}?", "$%s = %s$" % (c, _bt_ij(x0, y0, a, b)),

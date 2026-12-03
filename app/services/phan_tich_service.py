@@ -23,6 +23,7 @@ HE_SO_CU = 0.7          # lần làm càng cũ càng ít trọng số: 1, 0.7, 0
 # mà thuộc năng lực giao tiếp toán học / phẩm chất trách nhiệm. Tính SAI khi chấm, nhưng KHÔNG tính vào tỉ lệ đúng của đơn vị
 # (không làm đơn vị bị xếp Yếu / Cần củng cố) và không vào "lỗi hay gặp"; báo riêng là "thói quen ẩu".
 MA_DOC_DE = "98"
+MA_HIEM = "97"      # đã phân loại nhưng hiếm gặp (mã ngưng) - KHÁC 00 (chưa phân loại)
 NGUONG_AU_SO_CAU_MOT_BAI = 2       # >= 2 câu .98 trong MỘT lần làm bài
 NGUONG_AU_TY_LE_SAI = 1 / 3        # hoặc .98 chiếm >= 1/3 số câu sai
 GOI_Y_DOC_DE = "Đọc kĩ yêu cầu của đề, gạch chân các từ khoá (đúng / sai / không / khác vectơ đã cho) trước khi chọn đáp án."
@@ -79,7 +80,7 @@ def tach_su_kien(chi_tiet: list[dict] | None, lan_lam: int = 0, thoi_gian: str |
                 continue
             kq.append({
                 "don_vi": t[0], "muc": t[1], "ma_nang_luc": mnl, "dung": bool(dung),
-                "ma_loi": None if dung else ma_loi, "ngoai_yccd": bool(c.get("ngoai_yccd")),
+                "ma_loi": None if dung else chuan_ma_loi(ma_loi), "ngoai_yccd": bool(c.get("ngoai_yccd")),
                 "doc_de": (not dung) and _la_doc_de(ma_loi),
                 "lan_lam": lan_lam, "thoi_gian": thoi_gian,
             })
@@ -125,7 +126,20 @@ def tra_ma_loi(ma_loi_day_du: str) -> dict | None:
     chuong = "_".join(n[0].split("_")[:2])
     if t[1] == MA_DOC_DE:                      # mã chung, không nằm trong bảng của đơn vị nào
         return _ma_chung_chuong(chuong).get(MA_DOC_DE)
-    return ((_bang_ma_loi_chuong(chuong).get(n[0]) or {}).get("ma") or {}).get(t[1])
+    if t[1] == MA_HIEM:
+        return _ma_chung_chuong(chuong).get(MA_HIEM)
+    m = ((_bang_ma_loi_chuong(chuong).get(n[0]) or {}).get("ma") or {}).get(t[1])
+    return _ma_chung_chuong(chuong).get(MA_HIEM) if (m or {}).get("ngung") else m   # mã ngưng -> .97
+
+
+def chuan_ma_loi(ma_loi: str | None) -> str | None:
+    """Mã đã ngưng (không HS nào mắc qua >=30 lần) đổi thành <mã năng lực>.97 để KHÔNG lẫn với .00 (chưa phân loại)."""
+    t = tach_ma_loi(ma_loi)
+    n = tach_ma_nang_luc(t[0]) if t else None
+    if not n or t[1] in ("00", MA_DOC_DE, MA_HIEM, "99"):
+        return ma_loi
+    m = ((_bang_ma_loi_chuong("_".join(n[0].split("_")[:2])).get(n[0]) or {}).get("ma") or {}).get(t[1])
+    return f"{t[0]}.{MA_HIEM}" if (m or {}).get("ngung") else ma_loi
 
 
 def _phan_loai(ti_le: float | None, so_su_kien: int) -> str:
@@ -291,3 +305,30 @@ def ke_hoach_luyen_tap(pt: dict, so_cau: int = 10, chuong: str | None = None) ->
         g.update(don_vi=x["don_vi"], nhom=x["nhom"], muc=x["muc"], ma_loi_uu_tien=x["ma_loi_uu_tien"])
         g["so_cau"] += 1
     return sorted(gop.values(), key=lambda g: ({"yeu": 0, "can_cung_co": 1}.get(g["nhom"], 2), g["don_vi"], g["muc"]))
+
+
+def ma_loi_khong_gap(su_kien: list[dict], nguong: int = 30) -> dict:
+    """
+    CLAUDE THEM 03/12/2026 - quy tắc cô Lan: một mã lỗi mà qua >= `nguong` lần làm câu thuộc đơn vị đó
+    không học sinh nào mắc thì BỎ (đề xuất bỏ). su_kien: sự kiện của MỌI học sinh (như su_kien_tu_lich_su).
+    Trả {đơn_vị: {"so_lan": số sự kiện của đơn vị, "mac": {NN: số lần mắc}, "bo": [NN chưa từng mắc khi so_lan >= nguong]}};
+    chỉ xét NN có trong bảng mã lỗi của đơn vị (00 / 98 / 99 là mã chung, không bao giờ bỏ).
+    """
+    dem: dict[str, dict] = {}
+    for e in su_kien:
+        d = dem.setdefault(e["don_vi"], {"so_lan": 0, "mac": {}})
+        d["so_lan"] += 1
+        t = tach_ma_loi(e.get("ma_loi"))
+        if t and not e.get("dung"):
+            d["mac"][t[1]] = d["mac"].get(t[1], 0) + 1
+    kq = {}
+    for dv, d in dem.items():
+        chuong = "_".join(dv.split("_")[:2])
+        bang = ((_bang_ma_loi_chuong(chuong).get(dv) or {}).get("ma") or {})
+        bo = []
+        if d["so_lan"] >= nguong:
+            bo = sorted(nn for nn, m in bang.items()
+                        if nn not in ("00", "97", "98", "99") and not m.get("ngung") and d["mac"].get(nn, 0) == 0)
+        kq[dv] = {"so_lan": d["so_lan"], "mac": d["mac"], "bo": bo}
+    return kq
+

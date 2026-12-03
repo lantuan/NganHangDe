@@ -522,3 +522,18 @@ Chi tiết ba lớp khoá: `docs/23_GIA_SU_AI.md`.
 | 5 | **Dán prompt `CHV_Fun` mới (mục "Cách từ chối") vào node `CHV_Fun`** — xem `data/prompts/CHV_Fun.md`. Chưa dán thì học sinh hỏi bài vẫn bị từ chối cụt |
 | 6 | ~~Chép prompt THẬT về `data/prompts/*.md`~~ — **XONG 17/09/2026**: `data/prompts/CHV_Fun.md` nay là bản chính thức, đã gồm 4 chỗ sửa. **XONG 21/10/2026** phần còn lại: `GenerateExam_RequestParser.md`, `DocPhieuTraLoi.md`, `CHV_Grader.md` (cô Lan gửi nguyên văn). `CHV_GiaSu` không có tệp riêng: System Message do Python dựng (`gia_su_service.py`). `CHV_Analyzer` chưa có node. Kèm kiểm tính ngẫu nhiên: prompt không ảnh hưởng — xem `docs/18_PROMPT_LIBRARY.md` mục 21/10/2026 |
 | 7 | **Sửa ô Prompt (User Message) của node `CHV_Fun`** thành 2 dòng `Vai trò người hỏi: {{ $json.body.vai_tro }}` + `Tin nhắn: {{ $json.body.message }}` — không sửa thì mục "Xưng hô theo vai trò" trong prompt vô tác dụng |
+
+
+===============================================================================
+
+# Chuẩn hoá n8n cho phân tích học sinh (2026-12-03, bản thiết kế — chưa triển khai trên n8n)
+
+Nguyên tắc chịu tải (nhiều tài khoản vào cùng lúc, VPS 2 vCPU / 2 GB dùng chung n8n + web):
+1. Phân tích lỗi / chọn câu luyện tập chạy trong web Python (`/api/phan-tich/hoc-sinh`, `/api/luyen-tap-tiep`), KHÔNG đi qua n8n từng lượt — n8n chỉ điều phối việc nặng hoặc việc có AI.
+2. Switch trong WF gộp: 4 rule cũ (analyze_result, study_advice, history, general_chat) là legacy, không nối — giữ nguyên hoặc xoá, không thêm việc.
+3. Mọi node HTTP gọi web phải đặt: Timeout 20 s, Retry tối đa 1, "Continue On Fail" bật, Respond to Webhook luôn chạy (không để request treo).
+4. Nhánh "Hỏi thêm" (AI) giới hạn: mỗi học sinh tối đa N lượt/giờ — đếm ở web (Python) trước khi gọi webhook, không đếm trong n8n.
+5. Execution data: bật "Save successful executions = none", chỉ lưu lỗi; đặt `EXECUTIONS_DATA_PRUNE=true`, `EXECUTIONS_DATA_MAX_AGE=72` để n8n không phình dung lượng.
+6. Việc theo lịch (nếu cần): Schedule Trigger 02:00 → HTTP gọi một endpoint làm mới thống kê lớp → Respond. Chỉ làm khi đã có bảng thống kê tính sẵn (đề xuất tối ưu hiệu năng đang chờ cô Lan duyệt).
+
+Trạng thái: n8n (https://fqrpl.n8npanel.com) yêu cầu đăng nhập; chưa thao tác trên n8n.

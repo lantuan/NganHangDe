@@ -247,9 +247,9 @@ def L10_C4_B7_NB038_MC_A_01(socau, dang=1):
                              them)
 
         dung = r"$%s = %s$" % (_vt(D, A), _vt(M, N))
-        nhieu = [r"$%s = %s$" % (_vt(M, B), _vt(N, C)),
-                 r"$%s = %s$" % (_vt(A, B), _vt(D, C)),
-                 r"$%s = %s$" % (_vt(M, A), _vt(C, N))]
+        nhieu = [loi(98, r"$%s = %s$" % (_vt(M, B), _vt(N, C))),     # 98: khang dinh DUNG trong cau hoi "sai" (02/12/2026)
+                 loi(98, r"$%s = %s$" % (_vt(A, B), _vt(D, C))),
+                 loi(98, r"$%s = %s$" % (_vt(M, A), _vt(C, N)))]
 
         debai = (r"Let $%s$ be a rectangle, with $%s$ and $%s$ the midpoints of "
                  r"sides $%s$ and $%s$, respectively (see figure). Which of the "
@@ -300,7 +300,7 @@ def L10_C4_B7_TH039_MC_A_01(socau, dang=1):
     cauTN = ""
     for i in gt:
         dung = "%s." % LA_VECTO[i]
-        nhieu = ["%s." % t for t in KHONG_VECTO]
+        nhieu = [loi(1, "%s." % t) for t in KHONG_VECTO]
         debai = (r"Which of the following quantities is a "
                  r"\textbf{vector} quantity, that is, one that needs both magnitude and direction to describe it?")
         giai = (r"A vector quantity is a quantity that must be described by \textbf{both magnitude "
@@ -338,10 +338,10 @@ def L10_C4_B8_TH040_MC_A_01(socau, dang=1):
     for i in gt:
         X, Y, Z = BO_DIEM[i]
         dung = r"$%s + %s = %s$" % (_vt(X, Y), _vt(Y, Z), _vt(X, Z))
-        nhieu = [r"$%s + %s = %s$" % (_vt(X, Y), _vt(Y, Z), _vt(Z, X)),
-                 r"$%s + %s = %s$" % (_vt(X, Y), _vt(X, Z), _vt(Y, Z)),
-                 r"$%s + %s = %s$" % (_vt(Y, X), _vt(Y, Z), _vt(X, Z)),
-                 r"$%s + %s = %s$" % (_vt(X, Y), _vt(Z, Y), _vt(X, Z))]
+        nhieu = [loi(2, r"$%s + %s = %s$" % (_vt(X, Y), _vt(Y, Z), _vt(Z, X))),     # 02/12/2026, co Lan duyet lai
+                 loi(1, r"$%s + %s = %s$" % (_vt(X, Y), _vt(X, Z), _vt(Y, Z))),
+                 loi(1, r"$%s + %s = %s$" % (_vt(Y, X), _vt(Y, Z), _vt(X, Z))),
+                 loi(1, r"$%s + %s = %s$" % (_vt(X, Y), _vt(Z, Y), _vt(X, Z)))]
         debai = (r"For any three points $%s$, $%s$, $%s$, which of the following "
                  r"statements is \textbf{true}?" % (X, Y, Z))
         giai = (r"Triangle rule (Chasles' rule): for any three points, the vector whose initial point is "
@@ -377,8 +377,8 @@ def L10_C4_B8_TH040_MC_B_01(socau, dang=1):
         A, B, C, D = ten
         hinh = _hinh_tu_giac(ten, [(1, 2.2), (4.6, 2.2), (3.6, 0), (0, 0)])
         dung = r"$%s$" % _vt(A, C)
-        nhieu = [r"$%s$" % _vt(B, D), r"$%s$" % _vt(C, A),
-                 r"$%s$" % _vt(D, B), r"$%s$" % _vt(A, B)]
+        nhieu = [loi(3, r"$%s$" % _vt(B, D)), loi(2, r"$%s$" % _vt(C, A)),
+                 loi(3, r"$%s$" % _vt(D, B)), loi(4, r"$%s$" % _vt(A, B))]
         debai = (r"Given parallelogram $%s$ as shown in the figure. The sum "
                  r"$%s + %s$ equals which of the following vectors?"
                  % (ten, _vt(A, B), _vt(A, D)))
@@ -415,8 +415,8 @@ def L10_C4_B8_TH041_MC_A_01(socau, dang=1):
     for i in gt:
         O, X, Y = BO_DIEM[i]
         dung = r"$%s$" % _vt(Y, X)
-        nhieu = [r"$%s$" % _vt(X, Y), r"$%s$" % _vt(O, X),
-                 r"$%s$" % _vt(O, Y), r"$\overrightarrow{0}$"]
+        nhieu = [loi(1, r"$%s$" % _vt(X, Y)), loi(2, r"$%s$" % _vt(O, X)),
+                 loi(2, r"$%s$" % _vt(O, Y)), loi(3, r"$\overrightarrow{0}$")]
         debai = (r"For any three points $%s$, $%s$, $%s$, the difference $%s - %s$ "
                  r"equals which of the following vectors?" % (O, X, Y, _vt(O, X), _vt(O, Y)))
         giai = (r"Subtraction rule (difference rule): if two vectors have a \textbf{common "
@@ -468,8 +468,8 @@ def L10_C4_B8_TH041_MC_B_01(socau, dang=1):
                              them)
 
         dung = r"$%s + %s = \overrightarrow{0}$" % (_vt(O, A), _vt(O, C))
-        nhieu = [r"$%s + %s = \overrightarrow{0}$" % (_vt(O, A), _vt(O, B)),
-                 r"$%s + %s = \overrightarrow{0}$" % (_vt(A, O), _vt(O, C)),
+        nhieu = [loi(5, r"$%s + %s = \overrightarrow{0}$" % (_vt(O, A), _vt(O, B))),
+                 loi(6, r"$%s + %s = \overrightarrow{0}$" % (_vt(A, O), _vt(O, C))),
                  r"$%s + %s + %s = \overrightarrow{0}$"
                  % (_vt(O, A), _vt(O, B), _vt(A, B))]
         debai = (r"Let $%s$ be a square and let $%s$ be the intersection of its two "
@@ -529,7 +529,7 @@ def L10_C4_B8_TH042_MC_A_01(socau, dang=1):
     cauTN = ""
     for i in gt:
         dung, ten_tc = DUNG[i]
-        nhieu = list(SAI)
+        nhieu = [loi(k, t) if k else t for k, t in zip((3, 4, 5, None), SAI)]      # 02/12/2026, co Lan duyet lai
         debai = (r"Given three arbitrary vectors $%s$, $%s$, $%s$. Which of the following statements is "
                  r"\textbf{true}?" % (a, b, c))
         giai = (r"Statement $%s$ is exactly %s."
@@ -548,7 +548,9 @@ def L10_C4_B8_TH042_MC_A_01(socau, dang=1):
 # =====================================================================
 
 def L10_C4_B9_NB043_MC_A_01(socau, dang=1):
-    r"""Tích của một số với một vectơ - độ dài và hướng.
+    r"""Tích của một số với một vectơ - độ dài và hướng (nhận biết định nghĩa). Mức NB, NGOÀI YCCĐ.
+
+    19/11/2026: đổi ID từ TH043_MC_A (co Lan chon) - bảng data/mapping/doi_id/L10_C4_20261119.json.
 
     CLAUDE THEM 28/09/2026 - co Lan kiem tra lai ID va mo ta.
     """
@@ -568,12 +570,12 @@ def L10_C4_B9_NB043_MC_A_01(socau, dang=1):
         dung = (r"$%d%s$ is in the %s relative to $%s$ and has magnitude $%d\left|%s\right|$"
                 % (k, a, huong, a, abs(k), a))
         nhieu = [
-            r"$%d%s$ is in the %s relative to $%s$ and has magnitude $%d\left|%s\right|$"
-            % (k, a, huong_sai, a, abs(k), a),
-            r"$%d%s$ is in the %s relative to $%s$ and has magnitude $%d\left|%s\right|$"
-            % (k, a, huong, a, abs(k) + 1, a),
-            r"$%d%s$ is in the %s relative to $%s$ and has length equal to $\left|%s\right|$"
-            % (k, a, huong_sai, a, a),
+            loi(2, r"$%d%s$ is in the %s relative to $%s$ and has magnitude $%d\left|%s\right|$"
+                % (k, a, huong_sai, a, abs(k), a)),
+            loi(3, r"$%d%s$ is in the %s relative to $%s$ and has magnitude $%d\left|%s\right|$"
+                % (k, a, huong, a, abs(k) + 1, a)),
+            loi(2, r"$%d%s$ is in the %s relative to $%s$ and has length equal to $\left|%s\right|$"
+                % (k, a, huong_sai, a, a)),
         ]
         debai = (r"Given a vector $%s \ne \overrightarrow{0}$. Which of the following statements "
                  r"is \textbf{true}?" % a)
@@ -595,7 +597,9 @@ def L10_C4_B9_NB043_MC_A_01(socau, dang=1):
 
 
 def L10_C4_B9_NB044_MC_A_01(socau, dang=1):
-    """Tính chất của phép nhân một số với một vectơ.
+    """Tính chất của phép nhân một số với một vectơ (dạng chữ k, l - nhận biết). Mức NB, NGOÀI YCCĐ.
+
+    19/11/2026: đổi ID từ TH044_MC_A (co Lan chon) - bảng data/mapping/doi_id/L10_C4_20261119.json.
 
     CLAUDE THEM 28/09/2026 - co Lan kiem tra lai ID va mo ta.
     """
@@ -612,10 +616,10 @@ def L10_C4_B9_NB044_MC_A_01(socau, dang=1):
          r"the \textbf{associative} property of multiplying a number by a " r"vector"),
     ]
     SAI = [
-        r"$k\left(%s + %s\right) = k%s + %s$" % (a, b, a, b),
-        r"$\left(k + l\right)%s = kl%s$" % (a, a),
-        r"$k\left(l%s\right) = \left(k + l\right)%s$" % (a, a),
-        r"$k\left(%s - %s\right) = k%s + k%s$" % (a, b, a, b),
+        loi(1, r"$k\left(%s + %s\right) = k%s + %s$" % (a, b, a, b)),
+        loi(2, r"$\left(k + l\right)%s = kl%s$" % (a, a)),
+        loi(3, r"$k\left(l%s\right) = \left(k + l\right)%s$" % (a, a)),
+        loi(4, r"$k\left(%s - %s\right) = k%s + k%s$" % (a, b, a, b)),
     ]
     gt = []
     while len(gt) < socau:
@@ -640,43 +644,53 @@ def L10_C4_B9_NB044_MC_A_01(socau, dang=1):
 
 
 def L10_C4_B9_NB045_MC_A_01(socau, dang=1):
-    """Điều kiện để hai vectơ cùng phương.
+    r"""Điều kiện để hai vectơ cùng phương - mức NB, NGOÀI YCCĐ.
 
-    CLAUDE THEM 28/09/2026 - co Lan kiem tra lai ID va mo ta.
+    Kiểu 1 (câu gốc 28/09/2026): "cùng phương khi và chỉ khi điều kiện nào"; kiểu 2: $\vec b = k\vec a$, chọn khẳng
+    định đúng từ kho chung với NB045_SA_A (cùng phương, cùng / ngược hướng, độ dài).
+
+    19/11/2026: đổi ID từ TH045_MC_A (câu nhận biết) - bảng data/mapping/doi_id/L10_C4_20261119.json; thêm kiểu 2 vì
+    bản cũ lần nào cũng ra cùng một đề. CLAUDE THEM 28/09/2026, sua 19/11/2026 - co Lan duyet lai.
     """
     a = r"\overrightarrow{a}"
     b = r"\overrightarrow{b}"
     kh = r"\overrightarrow{0}"
-    dung = (r"There exists a real number $k$ such that $%s = k%s$" % (b, a))
-    nhieu = [r"There exists a real number $k > 0$ such that $%s = k%s$" % (b, a),
-             r"$\left|%s\right| = \left|%s\right|$" % (a, b),
-             r"$%s + %s = %s$" % (a, b, kh),
-             r"There exists a real number $k$ such that $%s = k%s$ and $k > 1$" % (b, a)]
-
     cauTN = ""
     for _ in range(socau):
-        debai = (r"Given a vector $%s \ne %s$ and an arbitrary vector $%s$. Vectors $%s$ "
-                 r"and $%s$ are collinear if and only if which of the following conditions "
-                 r"holds?" % (a, kh, b, a, b))
-        giai = (r"Collinearity condition: for $%s \ne %s$, two vectors $%s$ and "
-                r"$%s$ are collinear if and only if there exists a real number $k$ such that "
-                r"$%s = k%s$." % (a, kh, a, b, b, a) +
-                "\\\\\n"
-                r"We cannot require $k > 0$: when $k < 0$ the two vectors have the "
-                r"opposite direction but are \textbf{still collinear}. We also "
-                r"cannot require $k > 1$."
-                "\\\\\n"
-                r"The condition $\left|%s\right| = \left|%s\right|$ only concerns "
-                r"length and says nothing about direction; whereas $%s + %s = %s$ "
-                r"is the condition for two vectors to be \textbf{opposite}, which "
-                r"is much stronger."
-                % (a, b, a, b, kh))
-        cauTN += MC_SA_answer_text(debai, dung, list(nhieu), giai, 0, 0, dang)
+        if random.random() < 0.3:
+            dung = (r"There exists a real number $k$ such that $%s = k%s$" % (b, a))
+            nhieu = [loi(1, r"There exists a real number $k > 0$ such that $%s = k%s$" % (b, a)),
+                     loi(3, r"$\left|%s\right| = \left|%s\right|$" % (a, b)),
+                     loi(4, r"$%s + %s = %s$" % (a, b, kh)),
+                     loi(1, r"There exists a real number $k$ such that $%s = k%s$ and $k > 1$" % (b, a))]
+            debai = (r"Given a vector $%s \ne %s$ and an arbitrary vector $%s$. Vectors $%s$ and $%s$ are collinear if and only if which of the following conditions holds?"
+                     r""
+                     r"" % (a, kh, b, a, b))
+            giai = (r"Collinearity condition: for $%s \ne %s$, vectors $%s$ and $%s$ are collinear if and only if there exists a real number $k$ such that "
+                    r""
+                    r"$%s = k%s$." % (a, kh, a, b, b, a) +
+                    "\\\\\n"
+                    r"Requiring $k > 0$ is not necessary: when $k < 0$ the two vectors have opposite directions but \textbf{are still collinear}. Requiring $k > 1$ is not necessary either."
+                    r"||| The condition $\left|%s\right| = \left|%s\right|$ only concerns length and says nothing about direction; and $%s + %s = %s$ is the condition for two vectors to be \textbf{opposite}, which is much stricter."
+                    "\\\\\n"
+                    r"|||"
+                    r""
+                    r""
+                    % (a, b, a, b, kh))
+            cauTN += MC_SA_answer_text(debai, dung, list(nhieu), giai, 0, 0, dang)
+        else:
+            dung_ds, sai_ds = _b9_nb045_kho()
+            d, s3 = _b9_chon_mc(dung_ds, sai_ds)
+            debai = (r"Given a vector $%s \ne %s$ and a vector $%s = k%s$ where $k$ is a real number. Which of the following statements is \textbf{true}?"
+                     r"" % (a, kh, b, a))
+            cauTN += MC_SA_answer_text(debai, d[0], [_lk(_B9_MA045.get(x[2]), x[0]) for x in s3], _b9_giai_mc(d, s3), 0, 0, dang)
     return cauTN
 
-
 def L10_C4_B10_TH052_MC_B_01(socau, dang=1):
-    """Chứng minh ba điểm thẳng hàng bằng vectơ.
+    """Ba điểm thẳng hàng theo toạ độ: tìm k để AB = k.AC (toạ độ của tích một số với một vectơ - Bài 10).
+
+    19/11/2026: chuyển từ L10_C4_B9_TH046_MC_A (dùng toạ độ, học sinh chưa học ở Bài 9; co Lan chon chuyen sang
+    Bai 10) - bảng data/mapping/doi_id/L10_C4_20261119.json. Thân hàm giữ nguyên.
 
     CLAUDE THEM 28/09/2026 - co Lan kiem tra lai ID va mo ta.
     """
@@ -696,10 +710,10 @@ def L10_C4_B10_TH052_MC_B_01(socau, dang=1):
         xc, yc = xa + u, ya + v
         xb, yb = xa + k * u, ya + k * v
         dung = r"$%s = %d\,%s$" % (_vt("A", "B"), k, _vt("A", "C"))
-        nhieu = [r"$%s = %d\,%s$" % (_vt("A", "B"), k + 1, _vt("A", "C")),
-                 r"$%s = %d\,%s$" % (_vt("A", "B"), -k, _vt("A", "C")),
-                 r"$%s = %d\,%s$" % (_vt("A", "C"), k, _vt("A", "B")),
-                 r"$%s = %d\,%s$" % (_vt("B", "C"), k, _vt("A", "C"))]
+        nhieu = [loi(7, r"$%s = %d\,%s$" % (_vt("A", "B"), k + 1, _vt("A", "C"))),
+                 loi(7, r"$%s = %d\,%s$" % (_vt("A", "B"), -k, _vt("A", "C"))),
+                 loi(6, r"$%s = %d\,%s$" % (_vt("A", "C"), k, _vt("A", "B"))),
+                 loi(6, r"$%s = %d\,%s$" % (_vt("B", "C"), k, _vt("A", "C")))]
         debai = (r"In the coordinate plane $Oxy$, given three points "
                  r"$A%s$, $B%s$, $C%s$. Which of the following statements is \textbf{true}, "
                  r"from which we conclude that $A$, $B$, $C$ are collinear?"
@@ -902,52 +916,47 @@ def L10_C4_B9_TH048_MC_A_01(socau, dang=1):
     return cauTN
 
 
-def L10_C4_B9_TH048_SA_A_01(socau):
-    r"""Phân tích vectơ theo trọng tâm - trả lời ngắn.
+def L10_C4_B9_TH048_SA_A_01(socau, dang=2):
+    r"""Trả lời ngắn - bản trả lời ngắn của TH048_MC_A (cùng Dang: đẳng thức vectơ về trọng tâm tam giác): $G$ là
+    trọng tâm, $I$ là trung điểm cạnh đối, $M$ bất kì (câu dẫn chỉ nêu điểm có trong bốn đẳng thức); hỏi có bao nhiêu
+    đẳng thức đúng (sai). Chân trị TÍNH bằng toạ độ ngẫu nhiên.
 
-    CLAUDE THEM 28/09/2026 - co Lan kiem tra lai ID va mo ta.
-
-    Đáp số là SỐ NGUYÊN để câu trả lời ngắn chấm được bằng so khớp chuỗi.
+    19/11/2026 viết lại: bản cũ luôn ra đáp số 3 (chỉ hỏi $\vec{MA} + \vec{MB} + \vec{MC} = k\vec{MG}$), đoán được;
+    dạng "tìm k" nay là TH048_MC_B / SA_B. CLAUDE THEM 28/09/2026, viet lai 19/11/2026 - co Lan duyet lai.
     """
-    BO = [("ABC", "G", "M"), ("XYZ", "G", "M"), ("MNP", "G", "O")]
-    gt = []
-    while len(gt) < socau:
-        i = random.randrange(len(BO))
-        if i not in gt:
-            gt.append(i)
-        if len(gt) >= len(BO):
-            break
-
     cau = ""
-    for i in gt:
-        ten, G, M = BO[i]
-        A, B, C = ten
-        kq = 3
-        debai = (r"Given triangle $%s$ with centroid $%s$ and an arbitrary point "
-                 r"$%s$. Suppose that $%s + %s + %s = k\,%s$ for every position of "
-                 r"point $%s$. Find the number $k$."
-                 % (ten, G, M, _vt(M, A), _vt(M, B), _vt(M, C),
-                    _vt(M, G), M))
-        giai = (r"Using the triangle rule, insert point $%s$ into each vector:" % G +
-                "\\\\\n"
-                r"$%s = %s + %s$; $%s = %s + %s$; $%s = %s + %s$."
-                % (_vt(M, A), _vt(M, G), _vt(G, A),
-                   _vt(M, B), _vt(M, G), _vt(G, B),
-                   _vt(M, C), _vt(M, G), _vt(G, C)) +
-                "\\\\\n"
-                r"Adding the three equalities: $%s + %s + %s = 3%s + \left(%s + %s + "
-                r"%s\right)$."
-                % (_vt(M, A), _vt(M, B), _vt(M, C), _vt(M, G),
-                   _vt(G, A), _vt(G, B), _vt(G, C)) +
-                "\\\\\n"
-                r"Since $%s$ is the centroid, $%s + %s + %s = "
-                r"\overrightarrow{0}$."
-                % (G, _vt(G, A), _vt(G, B), _vt(G, C)) +
-                "\\\\\n"
-                r"Hence $%s + %s + %s = 3%s$, that is, $k = 3$."
-                % (_vt(M, A), _vt(M, B), _vt(M, C), _vt(M, G)))
-        nhieu = _ba_nhieu4(kq, [2, 1, -3, 6], buoc=lambda t: kq + 3 * t)
-        cau += MC_SA_answer_const(debai, kq, nhieu, giai, 0, 0, 2)
+    for _ in range(socau):
+        A, B, C, G, I, M = random.choice([("A", "B", "C", "G", "I", "M"), ("M", "N", "P", "G", "I", "O"),
+                                          ("D", "E", "F", "G", "K", "M"), ("X", "Y", "Z", "G", "M", "O")])
+        v, n = _b5_vt, _b5_nhan
+        tm = _b5_cong(v(M, A), v(M, B), v(M, C))
+        gbc = _b5_cong(v(G, B), v(G, C))
+        abc = _b5_cong(v(A, B), v(A, C))
+        cap = [(_b5_cong(v(G, A), v(G, B), v(G, C)), _B5_0), (tm, n(3, v(M, G))), (v(A, G), n(2, v(G, I))),
+               (v(G, A), n(-2, v(G, I))), (v(A, I), n(3, v(G, I))), (gbc, n(2, v(G, I))), (gbc, v(A, G)),
+               (abc, n(3, v(A, G))),
+               (_b5_cong(v(G, A), v(G, B)), v(G, C)), (tm, v(M, G)), (v(A, G), n(_Fr5(1, 3), v(A, I))),
+               (v(G, A), n(2, v(G, I))), (v(A, I), n(3, v(I, G))), (gbc, v(G, A)), (abc, n(2, v(A, G))),
+               (gbc, v(G, I))]
+
+        def rb(E):
+            E[I] = (E[B] + E[C]) / 2
+            E[G] = (E[A] + E[B] + E[C]) / 3
+        envs = _b5_env_diem([A, B, C, M], rb)
+        dung, sai = _c4s_phan_loai(cap, envs, [A, B, C, G, I, M])
+
+        def mo(cac, A=A, B=B, C=C, G=G, I=I, M=M):
+            s = r"Given triangle $%s%s%s$ with centroid $%s$" % (A, B, C, G)
+            if _b9_co_diem(cac, I):
+                s += r", $%s$ the midpoint of side $%s%s$" % (I, B, C)
+            if _b9_co_diem(cac, M):
+                s += r" and $%s$ an arbitrary point" % M
+            return s + "."
+        giai_mo = (r"Since $%s$ is the centroid, $%s + %s + %s = %s$ and $%s + %s + %s = 3%s$ for every point $%s$; $%s$ lies on the median $%s%s$ ($%s$ is the midpoint of $%s%s$), between $%s$ and $%s$, and $%s%s = 2%s%s$.\\ "
+                   r""
+                   % (G, _vt(G, A), _vt(G, B), _vt(G, C), _B9_0, _vt(M, A), _vt(M, B), _vt(M, C), _vt(M, G), M, G,
+                      A, I, I, B, C, A, I, A, G, G, I))
+        cau += _b9_dem(mo, dung, sai, dang, giai_mo=giai_mo)
     return cau
 
 
@@ -980,10 +989,10 @@ def L10_C4_B10_NB049_MC_A_01(socau, dang=1):
     cauTN = ""
     for p, q in gt:
         dung = r"$%s = %s$" % (u, _toado(p, q))
-        nhieu = [r"$%s = %s$" % (u, _toado(q, p)),
-                 r"$%s = %s$" % (u, _toado(-p, q)),
-                 r"$%s = %s$" % (u, _toado(p, -q)),
-                 r"$%s = %s$" % (u, _toado(-p, -q))]
+        nhieu = [loi(1, r"$%s = %s$" % (u, _toado(q, p))),
+                 loi(2, r"$%s = %s$" % (u, _toado(-p, q))),
+                 loi(3, r"$%s = %s$" % (u, _toado(p, -q))),
+                 loi(4, r"$%s = %s$" % (u, _toado(-p, -q)))]
         # SUA 29/09/2026: truoc in "-5\vec i - 1\vec j" (he so 1) -> dung _bt_ij
         debai = (r"In the coordinate plane $Oxy$ with two unit vectors $%s$, $%s$, "
                  r"let vector $%s = %s$. Which of the following statements is "
@@ -1023,10 +1032,10 @@ def L10_C4_B10_NB049_MC_A_02(socau, dang=1):
         vt = r"\overrightarrow{%s}" % ten
         dung = r"$%s = %s$" % (vt, _bt_ij(p, q))
         nhieu = _ba_nhieu4(dung, [
-            r"$%s = %s$" % (vt, _bt_ij(q, p)),      # dao thu tu hoanh/tung
-            r"$%s = %s$" % (vt, _bt_ij(p, -q)),
-            r"$%s = %s$" % (vt, _bt_ij(-p, q)),
-            r"$%s = %s$" % (vt, _bt_ij(-p, -q))])
+            loi(1, r"$%s = %s$" % (vt, _bt_ij(q, p))),      # dao thu tu hoanh/tung
+            loi(3, r"$%s = %s$" % (vt, _bt_ij(p, -q))),
+            loi(2, r"$%s = %s$" % (vt, _bt_ij(-p, q))),
+            loi(4, r"$%s = %s$" % (vt, _bt_ij(-p, -q)))])
         debai = (r"In the coordinate plane $Oxy$ with two unit vectors $%s$, $%s$, "
                  r"given the vector $%s = %s$. Which of the following statements is \textbf{true}?"
                  % (i, j, vt, _toado(p, q)))
@@ -1077,11 +1086,11 @@ def L10_C4_B10_NB049_MC_A_03(socau, dang=1):
         dung = "$%s$" % _toado(x, y)
         ung_vien = ["$%s$" % _toado(y, x)]
         if kieu == "dao":
-            ung_vien += ["$%s$" % _toado(-x, y), "$%s$" % _toado(x, -y)]
+            ung_vien += [loi(2, "$%s$" % _toado(-x, y)), loi(3, "$%s$" % _toado(x, -y))]
         else:
             k = x if y == 0 else y
-            ung_vien += ["$%s$" % _toado(k, k), "$%s$" % _toado(1, k),
-                         "$%s$" % _toado(k, 1)]
+            ung_vien += [loi(5, "$%s$" % _toado(k, k)), loi(5, "$%s$" % _toado(1, k)),
+                         loi(5, "$%s$" % _toado(k, 1))]
         nhieu = _ba_nhieu4(dung, ung_vien)
         debai = (r"In the coordinate plane $Oxy$ with unit vectors $%s$, $%s$, "
                  r"the coordinate pair of the vector $%s = %s$ is" % (i, j, vt, bieu_dien))
@@ -1124,8 +1133,8 @@ def L10_C4_B10_TH050_MC_A_01(socau, dang=1):
         # o "[THIEU O PYTHON]" trong de. Do duoc 29/09/2026.
         nhieu = _ba_nhieu4(
             dung,
-            [r"$%s$" % _toado(-u, -v), r"$%s$" % _toado(xa + xb, ya + yb),
-             r"$%s$" % _toado(v, u), r"$%s$" % _toado(xb, yb)],
+            [loi(1, r"$%s$" % _toado(-u, -v)), loi(2, r"$%s$" % _toado(xa + xb, ya + yb)),
+             loi(3, r"$%s$" % _toado(v, u)), loi(4, r"$%s$" % _toado(xb, yb))],
             buoc=lambda t: r"$%s$" % _toado(u + t, v))
         debai = (r"In the coordinate plane $Oxy$, given two points $A%s$ and $B%s$. "
                  r"The coordinates of vector $%s$ are"
@@ -1211,8 +1220,8 @@ def L10_C4_B10_TH051_MC_A_01(socau, dang=1):
     for xa, ya, u, v, r in gt:
         xb, yb = xa + u, ya + v
         dung = r"$%d$" % r
-        nhieu = [r"$%d$" % (abs(u) + abs(v)), r"$%d$" % (u * u + v * v),
-                 r"$%d$" % abs(abs(u) - abs(v)), r"$%d$" % (r + 1)]
+        nhieu = [loi(2, r"$%d$" % (abs(u) + abs(v))), loi(1, r"$%d$" % (u * u + v * v)),
+                 loi(3, r"$%d$" % abs(abs(u) - abs(v))), loi(4, r"$%d$" % (r + 1))]
         debai = (r"In the coordinate plane $Oxy$, given two points $A%s$ and $B%s$. "
                  r"The length of vector $%s$ equals"
                  % (_toado(xa, ya), _toado(xb, yb), _vt("A", "B")))
@@ -1290,10 +1299,10 @@ def L10_C4_B10_TH052_MC_A_01(socau, dang=1):
         dung = r"$%s$" % _toado(c1, c2)
         nhieu = _ba_nhieu4(
             dung,
-            [r"$%s$" % _toado(m * a1 + n * b1, m * a2 - n * b2),
-             r"$%s$" % _toado(m * a1 * n * b1, m * a2 * n * b2),
-             r"$%s$" % _toado(a1 + b1, a2 + b2),
-             r"$%s$" % _toado(c2, c1)],
+            [loi(1, r"$%s$" % _toado(m * a1 + n * b1, m * a2 - n * b2)),
+             loi(2, r"$%s$" % _toado(m * a1 * n * b1, m * a2 * n * b2)),
+             loi(3, r"$%s$" % _toado(a1 + b1, a2 + b2)),
+             loi(4, r"$%s$" % _toado(c2, c1))],
             buoc=lambda t: r"$%s$" % _toado(c1 + t, c2))
         dau = "+" if n > 0 else "-"
         he_so_n = "" if abs(n) == 1 else "%d" % abs(n)
@@ -1373,10 +1382,10 @@ def L10_C4_B10_TH053_MC_A_01(socau, dang=1):
         # phải lọc qua _ba_nhieu4: với một số bộ toạ độ, mấy biểu thức
         # nhiễu dưới đây cho ra CÙNG một số (ví dụ khi a2 = 0) nên nếu
         # truyền thẳng thì math_type báo NhieuTrungError, câu hỏng.
-        nhieu = [r"$%d$" % x for x in _ba_nhieu4(
-            kq, [a1 * b1 - a2 * b2, a1 * b2 + a2 * b1, a1 * b2 - a2 * b1,
-                 kq + 2, kq - 3],
-            buoc=lambda t: kq + 5 * t)]
+        nhieu = _ba_nhieu4(
+            dung, [loi(1, r"$%d$" % (a1 * b1 - a2 * b2)), loi(2, r"$%d$" % (a1 * b2 + a2 * b1)),
+                   loi(3, r"$%d$" % (a1 * b2 - a2 * b1)), loi(4, r"$%d$" % (kq + 2)), loi(4, r"$%d$" % (kq - 3))],
+            buoc=lambda t: r"$%d$" % (kq + 5 * t))
         debai = (r"In the coordinate plane $Oxy$, given two vectors $%s = %s$ and "
                  r"$%s = %s$. The dot product $%s \cdot %s$ equals"
                  % (u, _toado(a1, a2), v, _toado(b1, b2), u, v))
@@ -1454,9 +1463,9 @@ def L10_C4_B10_VD054_MC_A_01(socau, dang=1):
         xb, yb = xa + u, ya + v
         xc, yc = xa - v, ya + u
         dung = r"Right isosceles triangle at $A$"
-        nhieu = [r"Right triangle at $A$, but not isosceles",
-                 r"Triangle isosceles at $A$ but not right",
-                 r"Equilateral triangle", r"Triangle with an obtuse angle at $A$"]
+        nhieu = [loi(1, r"Right triangle at $A$, but not isosceles"),
+                 loi(2, r"Triangle isosceles at $A$ but not right"),
+                 loi(3, r"Equilateral triangle"), loi(4, r"Triangle with an obtuse angle at $A$")]
         # AB va AC cung do dai nen vuong can
         debai = (r"In the coordinate plane $Oxy$, given three points $A%s$, $B%s$, "
                  r"$C%s$. What type of triangle is $ABC$?"
@@ -1557,10 +1566,10 @@ def L10_C4_B10_VD055_MC_A_01(socau, dang=1):
     for x0, y0, vx, vy, t in gt:
         x1, y1 = x0 + t * vx, y0 + t * vy
         dung = r"$%s$" % _toado(x1, y1)
-        nhieu = [r"$%s$" % _toado(x0 + vx, y0 + vy),
-                 r"$%s$" % _toado(t * vx, t * vy),
-                 r"$%s$" % _toado(x0 - t * vx, y0 - t * vy),
-                 r"$%s$" % _toado(y1, x1)]
+        nhieu = [loi(1, r"$%s$" % _toado(x0 + vx, y0 + vy)),
+                 loi(2, r"$%s$" % _toado(t * vx, t * vy)),
+                 loi(3, r"$%s$" % _toado(x0 - t * vx, y0 - t * vy)),
+                 loi(4, r"$%s$" % _toado(y1, x1))]
         debai = (r"A motorboat starts from position $A%s$ in the coordinate plane "
                  r"$Oxy$ (the unit on each axis is a kilometer) and moves in a "
                  r"straight line at constant velocity $\overrightarrow{v} = %s$ "
@@ -1607,8 +1616,8 @@ def L10_C4_B10_VD056_MC_A_01(socau, dang=1):
         dung = r"$%d$" % S
         nhieu = _ba_nhieu4(
             dung,
-            [r"$%d$" % abs(d), r"$%d$" % (abs(u1 * v1 + u2 * v2) // 2 + 1),
-             r"$%d$" % (S + 1), r"$%d$" % (S * 2 + 1)],
+            [loi(1, r"$%d$" % abs(d)), loi(2, r"$%d$" % (abs(u1 * v1 + u2 * v2) // 2 + 1)),
+             loi(3, r"$%d$" % (S + 1)), loi(4, r"$%d$" % (S * 2 + 1))],
             buoc=lambda t: r"$%d$" % (S + 1 + t))
         debai = (r"In the coordinate plane $Oxy$, given triangle $ABC$ with "
                  r"$A%s$, $B%s$, $C%s$. The area of triangle $ABC$ equals"
@@ -1843,7 +1852,7 @@ def _cau_goc_vecto(socau, dang, TD, hinh, ten_hinh, CAP, GOC, tra_loi_ngan=False
         uu_tien = [x for x in (180 - g,) if x != g and x in GOC]
         con = [x for x in GOC if x != g and x not in uu_tien]
         random.shuffle(con)
-        nhieu = [r"$%d^{\circ}$" % x for x in (uu_tien + con)[:3]]
+        nhieu = [loi(1 if x in uu_tien else 2, r"$%d^{\circ}$" % x) for x in (uu_tien + con)[:3]]
         debai = (r"Given %s as shown in the figure. The angle between the vectors $%s$ and $%s$ equals"
                  % (ten_hinh, _vt(*v1), _vt(*v2)))
         giai = _loi_giai_goc(TD, v1, v2, g)
@@ -1927,7 +1936,7 @@ def L10_C4_B11_NB057_MC_A_03(socau, dang=1):
                     (r"\textbf{same direction}" if g == 0 else r"\textbf{opposite direction}") +
                     r", so the angle between them equals $%d^{\circ}$." % g)
         dung = r"$%d^{\circ}$" % g
-        nhieu = [r"$%d^{\circ}$" % x for x in (0, 90, 180, 45) if x != g][:3]
+        nhieu = [loi(3 if x in (0, 180) else 4, r"$%d^{\circ}$" % x) for x in (0, 90, 180, 45) if x != g][:3]
         cauTN += MC_SA_answer_text(debai, dung, nhieu, giai, 0, 0, dang)
     return cauTN
 
@@ -2002,10 +2011,11 @@ def L10_C4_B11_TH058_MC_A_01(socau, dang=1):
         dung = r"$%s$" % _xx4(kq)
         # khi góc bằng 90 độ thì kq = 0 và -kq cũng bằng 0, hai phương án
         # trùng nhau; lọc qua _ba_nhieu4 cho chắc.
-        nhieu = [r"$%s$" % x for x in _ba_nhieu4(
-            _xx4(kq), [_xx4(-kq), _xx4(p * q), _xx4(-p * q),
-                       _xx4(p + q), _xx4(p * q / 2.0)],
-            buoc=lambda t: _xx4(kq + 2 * t))]
+        nhieu = _ba_nhieu4(
+            r"$%s$" % _xx4(kq), [loi(1, r"$%s$" % _xx4(-kq)), loi(2, r"$%s$" % _xx4(p * q)),
+                                 loi(3, r"$%s$" % _xx4(-p * q)), loi(4, r"$%s$" % _xx4(p + q)),
+                                 loi(5, r"$%s$" % _xx4(p * q / 2.0))],
+            buoc=lambda t: r"$%s$" % _xx4(kq + 2 * t))
         debai = (r"Given two vectors $%s$, $%s$ with $\left|%s\right| = %d$, "
                  r"$\left|%s\right| = %d$ and the angle between them equal to "
                  r"$%d^{\circ}$. Find $%s \cdot %s$."
@@ -2074,12 +2084,12 @@ def L10_C4_B11_TH059_MC_A_01(socau, dang=1):
          r"the scalar square of a vector equals the square of its length"),
     ]
     SAI = [
-        r"$%s \cdot %s = -\,%s \cdot %s$" % (a, b, b, a),
-        r"$%s \cdot \left(%s + %s\right) = %s \cdot %s \cdot %s$"
-        % (a, b, c, a, b, c),
-        r"$%s \cdot %s = \left|%s\right|$" % (a, a, a),
-        r"If $%s \cdot %s = 0$, then $%s = \overrightarrow{0}$ or $%s = "
-        r"\overrightarrow{0}$" % (a, b, a, b),
+        loi(1, r"$%s \cdot %s = -\,%s \cdot %s$" % (a, b, b, a)),
+        loi(2, r"$%s \cdot \left(%s + %s\right) = %s \cdot %s \cdot %s$"
+            % (a, b, c, a, b, c)),
+        loi(3, r"$%s \cdot %s = \left|%s\right|$" % (a, a, a)),
+        loi(4, r"$%s \cdot %s = 0$ implies $%s = \overrightarrow{0}$ or "
+            r"$%s = \overrightarrow{0}$" % (a, b, a, b)),
     ]
     gt = []
     while len(gt) < socau:
@@ -2144,8 +2154,8 @@ def L10_C4_B11_VD060_MC_A_01(socau, dang=1):
     for i in gt:
         p, q, k = CAP_LUC_60[i]
         dung = r"$%d\ \text{N}$" % k
-        nhieu = [r"$%d\ \text{N}$" % (p + q), r"$%d\ \text{N}$" % abs(p - q),
-                 r"$%d\ \text{N}$" % (k * k), r"$%d\ \text{N}$" % (k + 1)]
+        nhieu = [loi(1, r"$%d\ \text{N}$" % (p + q)), loi(2, r"$%d\ \text{N}$" % abs(p - q)),
+                 loi(3, r"$%d\ \text{N}$" % (k * k)), loi(4, r"$%d\ \text{N}$" % (k + 1))]
         debai = (r"In the plane, particle $A$ is acted on by three forces "
                  r"$\overrightarrow{F_1}$, $\overrightarrow{F_2}$, "
                  r"$\overrightarrow{F_3}$ and is in equilibrium. Given that "
@@ -2315,9 +2325,9 @@ def L10_C4_B11_VD061_MC_A_01(socau, dang=1):
                 _vt("A", "M"), h1, _vt("A", "B"), dau, h2, _vt("A", "C"))
 
         nhieu = _ba_nhieu4(
-            dung, [_pa(hs_ac, hs_ab), _pa(hs_ab, hs_ac, "-"),
-                   _pa(hs_ac, hs_ac), _pa(hs_ab, hs_ab),
-                   _pa(hs_ac, hs_ab, "-")],
+            dung, [loi(1, _pa(hs_ac, hs_ab)), loi(2, _pa(hs_ab, hs_ac, "-")),
+                   loi(3, _pa(hs_ac, hs_ac)), loi(3, _pa(hs_ab, hs_ab)),
+                   loi(2, _pa(hs_ac, hs_ab, "-"))],
             buoc=lambda t: _pa(_ps(tu + t, mau), _ps(tu, mau)))
 
         debai = (r"Given triangle $ABC$ and a point $M$ on side $BC$ such that $%s = "
@@ -2437,6 +2447,9 @@ def L10_C4_TF_A_01(socau, socot=1):
 
     CLAUDE THEM 28/09/2026 - co Lan kiem tra lai ID va mo ta.
     """
+    # Đơn vị + mức từng ý (CLAUDE GAN 02/12/2026 - cô Lan duyệt). Đơn vị phải có thật; mức do người viết hàm khai báo.
+    # Đơn vị chưa mã hoá lỗi -> mọi ý sai ghi .00 (số 0 trong y_sai).
+    MA_A, MA_B, MA_C, MA_D = ("L10_C4_B7_NB038", "L10_C4_B8_TH040", "L10_C4_B8_VD040", "L10_C4_B8_VDC040")
     BO_TEN = ["ABCD", "MNPQ"]
     gt = []
     while len(gt) < socau:
@@ -2466,40 +2479,40 @@ def L10_C4_TF_A_01(socau, socot=1):
         ds_abcd = (
             # a) NB - nhắc lại một tính chất
             [
-                (r"{\True $%s = %s$}" % (_vt(A, B), _vt(D, C)),
+                (y_dung(MA_A, r"{\True $%s = %s$}" % (_vt(A, B), _vt(D, C))),
                  r"True. In a parallelogram, $%s$ is parallel and equal to $%s$, and "
                  r"they also have the same direction, so the two vectors are equal."
                  % (A + B, D + C)),
-                (r"{$%s = %s$}" % (_vt(A, B), _vt(C, D)),
+                (y_sai(MA_A, 0, r"{$%s = %s$}" % (_vt(A, B), _vt(C, D))),
                  r"False. $%s$ and $%s$ have the same magnitude but \textbf{opposite directions}, "
                  r"so they are opposite vectors." % (_vt(A, B), _vt(C, D))),
             ],
             # b) TH - thay vào đúng một quy tắc
             [
-                (r"{\True $%s + %s = %s$}" % (_vt(A, B), _vt(A, D), _vt(A, C)),
+                (y_dung(MA_B, r"{\True $%s + %s = %s$}" % (_vt(A, B), _vt(A, D), _vt(A, C))),
                  r"True. This is exactly the parallelogram rule: the sum of two vectors "
                  r"starting from $%s$ is the diagonal vector starting from "
                  r"$%s$." % (A, A)),
-                (r"{$%s + %s = %s$}" % (_vt(A, B), _vt(A, D), _vt(B, D)),
+                (y_sai(MA_B, 0, r"{$%s + %s = %s$}" % (_vt(A, B), _vt(A, D), _vt(B, D))),
                  r"False. $%s$ is the \textbf{difference} vector $%s - %s$, not the "
                  r"sum." % (_vt(B, D), _vt(A, D), _vt(A, B))),
             ],
             # c) VD - phải dùng được tính chất giao điểm hai đường chéo
             [
-                (r"{\True $%s + %s = %s$}" % (_vt(O, A), _vt(O, C), kh),
+                (y_dung(MA_C, r"{\True $%s + %s = %s$}" % (_vt(O, A), _vt(O, C), kh)),
                  r"True. The two diagonals of a parallelogram intersect at the "
                  r"midpoint of each diagonal, so $%s$ is the midpoint of $%s$; hence "
                  r"$%s$ and $%s$ are opposite vectors."
                  % (O, A + C, _vt(O, A), _vt(O, C))),
-                (r"{$%s + %s = %s$}" % (_vt(O, A), _vt(O, B), kh),
+                (y_sai(MA_C, 0, r"{$%s + %s = %s$}" % (_vt(O, A), _vt(O, B), kh)),
                  r"False. $%s$ is the midpoint of $%s$, not of $%s$, "
                  r"so $%s$ and $%s$ are not opposite vectors."
                  % (O, A + C, A + B, _vt(O, A), _vt(O, B))),
             ],
             # d) VDC - phải tự ghép hai quy tắc, không có công thức sẵn
             [
-                (r"{\True $%s + %s + %s + %s = %s$}"
-                 % (_vt(A, B), _vt(A, D), _vt(C, B), _vt(C, D), kh),
+                (y_dung(MA_D, r"{\True $%s + %s + %s + %s = %s$}"
+                 % (_vt(A, B), _vt(A, D), _vt(C, B), _vt(C, D), kh)),
                  r"True. By the parallelogram rule, $%s + %s = %s$ and "
                  r"$%s + %s = %s$."
                  % (_vt(A, B), _vt(A, D), _vt(A, C),
@@ -2507,8 +2520,8 @@ def L10_C4_TF_A_01(socau, socot=1):
                  "\\\\\n"
                  r"Since $%s$ and $%s$ are opposite vectors, their sum equals $%s$."
                  % (_vt(A, C), _vt(C, A), kh)),
-                (r"{$%s + %s + %s + %s = 2%s$}"
-                 % (_vt(A, B), _vt(A, D), _vt(C, B), _vt(C, D), _vt(A, C)),
+                (y_sai(MA_D, 0, r"{$%s + %s + %s + %s = 2%s$}"
+                 % (_vt(A, B), _vt(A, D), _vt(C, B), _vt(C, D), _vt(A, C))),
                  r"False. The sum equals $%s + %s = %s$, not $2%s$."
                  % (_vt(A, C), _vt(C, A), kh, _vt(A, C))),
             ])
@@ -2530,6 +2543,8 @@ def L10_C4_TF_B_01(socau, socot=1):
         if w not in gt:
             gt.append(w)
 
+    # Đơn vị + mức từng ý (CLAUDE GAN 02/12/2026 - cô Lan duyệt); đơn vị chưa mã hoá lỗi -> ý sai ghi .00
+    MA_A, MA_B, MA_C, MA_D = ("L10_C4_B10_NB049", "L10_C4_B10_TH051", "L10_C4_B10_VD054", "L10_C4_B10_VDC054")
     cauTF = ''
     for xa, ya, u, v, r in gt:
         xb, yb = xa + u, ya + v
@@ -2543,28 +2558,28 @@ def L10_C4_TF_B_01(socau, socot=1):
         ds_abcd = (
             # a) NB - nhắc lại một công thức
             [
-                (r"{\True $%s = %s$}" % (_vt("A", "B"), _toado(u, v)),
+                (y_dung(MA_A, r"{\True $%s = %s$}" % (_vt("A", "B"), _toado(u, v))),
                  r"True. The coordinates of a vector equal the coordinates of the terminal point minus those of the initial "
                  r"point: $%s = \left(%d - \left(%d\right);\ %d - "
                  r"\left(%d\right)\right) = %s$."
                  % (_vt("A", "B"), xb, xa, yb, ya, _toado(u, v))),
-                (r"{$%s = %s$}" % (_vt("A", "B"), _toado(-u, -v)),
+                (y_sai(MA_A, 0, r"{$%s = %s$}" % (_vt("A", "B"), _toado(-u, -v))),
                  r"False. It is $%s$ that is the vector $%s$; taking the initial point minus the terminal point "
                  r"gives the opposite vector." % (_toado(-u, -v), _vt("B", "A"))),
             ],
             # b) TH - thay số vào đúng một công thức
             [
-                (r"{\True $AB = %d$}" % r,
+                (y_dung(MA_B, r"{\True $AB = %d$}" % r),
                  r"True. $AB = \sqrt{\left(%d\right)^2 + \left(%d\right)^2} "
                  r"= \sqrt{%d} = %d$." % (u, v, u * u + v * v, r)),
-                (r"{$AB = %d$}" % (abs(u) + abs(v)),
+                (y_sai(MA_B, 0, r"{$AB = %d$}" % (abs(u) + abs(v))),
                  r"False. $%d$ is the sum of the two coordinates, not the length; "
                  r"$AB = \sqrt{%d} = %d$."
                  % (abs(u) + abs(v), u * u + v * v, r)),
             ],
             # c) VD - phải tính được tích vô hướng mới kết luận được
             [
-                (r"{\True Triangle $ABC$ has a right angle at $A$}",
+                (y_dung(MA_C, r"{\True Triangle $ABC$ has a right angle at $A$}"),
                  r"True. $%s = %s$, $%s = %s$, so "
                  r"$%s \cdot %s = \left(%d\right)\left(%d\right) + "
                  r"\left(%d\right)\left(%d\right) = 0$."
@@ -2573,19 +2588,19 @@ def L10_C4_TF_B_01(socau, socot=1):
                     u, -v, v, u) +
                  "\\\\\n"
                  r"The dot product equals $0$, so the two vectors are perpendicular."),
-                (r"{Triangle $ABC$ has a right angle at $B$}",
+                (y_sai(MA_C, 0, r"{Triangle $ABC$ has a right angle at $B$}"),
                  r"False. Computing $%s \cdot %s$ gives $0$, so the right angle is at "
                  r"vertex $A$, not vertex $B$."
                  % (_vt("A", "B"), _vt("A", "C"))),
             ],
             # d) VDC - phải tự nghĩ ra cách, không có công thức sẵn
             [
-                (r"{\True The area of triangle $ABC$ equals $%s$}" % _xx4(S),
+                (y_dung(MA_D, r"{\True The area of triangle $ABC$ equals $%s$}" % _xx4(S)),
                  r"True. The triangle is right-angled at $A$ and $AB = AC = %d$, so"
                  "\\\\\n"
                  r"$S = \dfrac{1}{2}\cdot AB\cdot AC = "
                  r"\dfrac{1}{2}\cdot %d\cdot %d = %s$." % (r, r, r, _xx4(S))),
-                (r"{The area of triangle $ABC$ equals $%d$}" % (r * r),
+                (y_sai(MA_D, 0, r"{The area of triangle $ABC$ equals $%d$}" % (r * r)),
                  r"False. $%d$ is the product $AB \cdot AC$; the area of a right triangle "
                  r"equals \textbf{half} the product of the two legs, that is "
                  r"$%s$." % (r * r, _xx4(S))),
@@ -2882,10 +2897,22 @@ def _bo_cham_cuoi(s):
     return s
 
 
+def _lk(khoa, x):
+    """Gan ma loi neu co (khoa rong/None -> giu nguyen). CLAUDE THEM 02/12/2026 - co Lan duyet lai."""
+    return loi(khoa, x) if khoa else x
+
+
+def _bo_cham_giu_loi(x):
+    """_bo_cham_cuoi nhung giu ma loi cua phuong an nhieu (CLAUDE THEM 02/12/2026)."""
+    kq = _bo_cham_cuoi(x)
+    k = getattr(x, "khoa", None)
+    return loi(k, kq) if k else kq
+
+
 def _MC_khong_cham(debai, dung, nhieu, *con_lai):
-    """Nhu MC_SA_answer_text nhung bo dau "." cuoi cua 4 phuong an."""
+    """Nhu MC_SA_answer_text nhung bo dau "." cuoi cua 4 phuong an (giu ma loi cua phuong an nhieu)."""
     return MC_SA_answer_text(debai, _bo_cham_cuoi(dung),
-                             [_bo_cham_cuoi(x) for x in nhieu], *con_lai)
+                             [_bo_cham_giu_loi(x) for x in nhieu], *con_lai)
 
 
 # =====================================================================
@@ -3026,7 +3053,8 @@ def _c4_loc(H, v, quan_he):
     """Các vectơ (điểm đầu, cuối thuộc hình, khác v) có quan hệ quan_he với v."""
     vv = _c4_v(H, *v)
     f = {"cung_phuong": _c4_cp, "cung_huong": _c4_ch, "nguoc_huong": lambda a, b: _c4_cp(a, b) and not _c4_ch(a, b),
-         "bang": _c4_bang}[quan_he]
+         "bang": _c4_bang,
+         "doi": lambda a, b: _c4_bang(a, (-b[0], -b[1]))}[quan_he]   # "doi": vectơ đối - CLAUDE THEM 22/11/2026
     return [w for w in _c4_tat_ca_vt(H) if w != v and f(_c4_v(H, *w), vv)]
 
 
@@ -3069,6 +3097,19 @@ def _c4_nhieu_so(dap, ung):
         if isinstance(x, int) and x >= 0 and x != dap and x not in ra:
             ra.append(x)
     return ra[:3]
+
+
+def _c4_nhieu_so_k(dap, ung, dinh_dang="$%d$"):
+    """Nhu _c4_nhieu_so nhung ung co the chua cap (so, ma loi); tra ve cac chuoi (kem ma loi neu co).
+    CLAUDE THEM 02/12/2026 - co Lan duyet lai."""
+    kq = {}
+    for x in list(ung) + [dap + 1, dap - 1, dap + 2, dap - 2, dap + 3, 2 * dap]:
+        v, k = x if isinstance(x, tuple) else (x, None)
+        if isinstance(v, int) and v >= 0 and v != dap:
+            t = dinh_dang % v
+            if t not in kq or (k and not getattr(kq[t], "khoa", None)):
+                kq[t] = _lk(k, t)
+    return list(kq.values())[:3]
 
 
 # ---------------------------------------------------------------------
@@ -3245,6 +3286,8 @@ def _c4_cau_dem(qh_ds, ten_kho):
           % (_vt(*v), "equal to vector" if qh == "bang" else _C4_TEN_QH[qh] + " with", _vt(*v), ten_diem))
     ly = _c4_ly_qh(H, v, qh, ds)
     khac = [len(_c4_loc(H, v, q)) for q in ("cung_phuong", "cung_huong", "nguoc_huong", "bang") if q != qh]
+    if qh_ds == ["bang"]:      # NB038 (02/12/2026): 05 = dem theo quan he khac, 06 = dem ca vecto da cho
+        return H, de, len(ds), ly, [(x, 5) for x in khac] + [(len(ds) + 1, 6)]
     return H, de, len(ds), ly, khac + [len(ds) + 1]
 
 
@@ -3304,7 +3347,9 @@ _C4_KN_NB037 = [  # (phát biểu, đúng?, lí do)
 ]
 
 
-def _c4_mc_kho(kho, ten_kho, dang, debai_mo, giai_mo):
+def _c4_mc_kho(kho, ten_kho, dang, debai_mo, giai_mo, khoa=None, ma98=False):
+    """khoa: ham (phat bieu -> ma loi hoac None) cho nhieu la khang dinh SAI (cau hoi "dung");
+    ma98: nhieu la khang dinh DUNG trong cau hoi "sai" -> ma chung 98 (doc de chua ki). CLAUDE THEM 02/12/2026."""
     cau = ""
     hoi = random.random() < 0.55
     idx = _c4_uu_tien(ten_kho, list(range(len(kho))))
@@ -3314,7 +3359,8 @@ def _c4_mc_kho(kho, ten_kho, dang, debai_mo, giai_mo):
     debai = debai_mo + r" Which of the following statements is %s?" % (r"\textbf{true}" if hoi else r"\textbf{false}")
     giai = giai_mo + r"\\ ".join(r"``%s'' is a %s statement because %s." % (kho[i][0], "true" if kho[i][1] else "false", kho[i][2])
                                  for i in d + s)
-    return _MC_khong_cham(debai, kho[d[0]][0], [kho[i][0] for i in s], giai, 0, 0, dang)
+    nh = [_lk((khoa(kho[i][0]) if khoa else None) if hoi else (98 if ma98 else None), kho[i][0]) for i in s]
+    return _MC_khong_cham(debai, kho[d[0]][0], nh, giai, 0, 0, dang)
 
 
 def L10_C4_B7_NB037_MC_D_01(socau, dang=1):
@@ -3383,7 +3429,12 @@ def _c4_do_dai(so):
         v, L = random.choice([((A, C), cheo), ((B, D), cheo), ((O, A), cheo / 2), ((C, O), cheo / 2), ((D, B), cheo)])
         ly = (r"$%s = %s = \sqrt{%s^{2} + %s^{2}} = %s$ (Pythagorean theorem)" % (A + C, B + D, _c4_ng(p), _c4_ng(q), _c4_tx(cheo))
               + ("" if O not in v else r", $%s$ is the midpoint of the diagonal, so $%s = \dfrac{%s}{2} = " r"%s$" % (O, v[0] + v[1], A + C, _c4_tx(cheo / 2))))
-        return mo, v, L, ly, [p + q, cheo / 2 if O not in v else cheo, abs(q - p) if p != q else 2 * p], H
+        # KHOA LOI (02/12/2026, docs/31) - CLAUDE THEM, co Lan duyet lai: (gia tri nhieu, khoa loi)
+        return mo, v, L, ly, [
+            (p + q, "01"),                                              # AC = AB + AD thay vi Pythagore
+            (cheo / 2, "03") if O not in v else (cheo, "04"),  # nham giua duong cheo va nua duong cheo
+            (abs(q - p), "02") if p != q else 2 * p,                    # lay hieu hai canh
+        ], H
     if kieu == "vuong":
         H = _c4_hinh("vuong")
         A, B, C, D = H["da_giac"]
@@ -3396,7 +3447,15 @@ def _c4_do_dai(so):
             ly += r", $%s$ is the midpoint of the diagonal, so $%s = \dfrac{%s}{2} = " r"%s$" % (O, v[0] + v[1], A + C, _c4_tx(cheo / 2))
         elif v == (C, D):
             ly = r"$%s = %s$ (side of the square)" % (C + D, _c4_tx(a))
-        return mo, v, L, ly, [a, 2 * a, cheo / 2 if O not in v else cheo, a * _sq4(3)], H
+        # KHOA LOI (02/12/2026, docs/31) - CLAUDE THEM, co Lan duyet lai
+        if v == (C, D):      # dap so la chinh canh a: cac nhieu khac khong co khoa chac chan
+            return mo, v, L, ly, [a, 2 * a, cheo / 2 if O not in v else cheo, a * _sq4(3)], H
+        return mo, v, L, ly, [
+            (a, "05"),                                            # lay do dai canh lam dap so
+            (2 * a, "01") if O not in v else 2 * a,                     # AC = AB + BC thay vi Pythagore
+            (cheo / 2, "03") if O not in v else (cheo, "04"),
+            a * _sq4(3),
+        ], H
     if kieu == "thoi":
         H = _c4_hinh("thoi")
         A, B, C, D = H["da_giac"]
@@ -3444,6 +3503,20 @@ def _c4_do_dai(so):
     return mo, v, L, ly, [a, a * _sq4(3), a * _sq4(3) / 2, a / 2, a * _sq4(2) / 2], H
 
 
+def _c4_nhieu(ung, dap):
+    """Doi danh sach nhieu cua _c4_do_dai (gia tri hoac (gia tri, khoa loi)) thanh chuoi "$...$" (kem khoa loi neu co),
+    bo trung, bo dap so. Hai nhieu trung chuoi thi giu cai CO khoa. (02/12/2026, docs/31)"""
+    kq = {}
+    for x in ung:
+        gt, khoa = x if isinstance(x, tuple) else (x, None)
+        chuoi = "$%s$" % _c4_tx(gt)
+        if chuoi == dap:
+            continue
+        if chuoi not in kq or (khoa and not getattr(kq[chuoi], "khoa", None)):
+            kq[chuoi] = loi(khoa, chuoi) if khoa else chuoi
+    return list(kq.values())
+
+
 def _c4_tx(x):
     """Viết độ dài kiểu đề thi: a\\sqrt{3}, \\dfrac{a\\sqrt{3}}{2}, 2a, 10, 5\\sqrt{2}..."""
     x = _ns4(x)
@@ -3479,7 +3552,7 @@ def L10_C4_B7_TH037_MC_A_01(socau, dang=1):
     while so < socau:
         mo, v, L, ly, ung, H = _c4_do_dai(False)
         dap = "$%s$" % _c4_tx(L)
-        nh = [u for u in dict.fromkeys("$%s$" % _c4_tx(x) for x in ung) if u != dap]
+        nh = _c4_nhieu(ung, dap)
         if len(nh) < 3:
             continue
         so += 1
@@ -3507,8 +3580,13 @@ def L10_C4_B7_TH037_SA_A_01(socau, dang=2):
         chinh_xac = abs(gt - round(gt, 1)) < 1e-9
         debai = mo + r" Find the length of vector $%s$%s." % (_vt(*v), "" if chinh_xac else " (round the result to the nearest tenth)")
         giai = ly + r".\\ Hence $\left|%s\right| = %s %s %s$." % (_vt(*v), _c4_tx(L), "=" if chinh_xac else r"\approx", s)
-        nh = [_xx4(round(float(x), 1), 1) for x in ung]
-        nh = [x for x in dict.fromkeys(nh) if x != s and len(x) <= 4]
+        nhd = {}                       # nhieu -> khoa loi (docs/31, 02/12/2026); trung gia tri thi uu tien cai co khoa
+        for x in ung:
+            gt_x, khoa = x if isinstance(x, tuple) else (x, None)
+            t = _xx4(round(float(gt_x), 1), 1)
+            if t != s and len(t) <= 4 and (t not in nhd or (khoa and not getattr(nhd[t], "khoa", None))):
+                nhd[t] = loi(khoa, t) if khoa else t
+        nh = list(nhd.values())
         cau += MC_SA_answer_const(debai, s, (nh + ["1", "2", "3"])[:3] if len(nh) < 3 else nh[:3], giai, _c4_tikz(H), 0, dang)
     return cau
 
@@ -3558,7 +3636,9 @@ def L10_C4_B7_NB038_MC_A_02(socau, dang=1):
         giai = (r"Two vectors are equal when they have the same direction and the same magnitude.\\ "
                 + r"\\ ".join(r"$%s$ and $%s$ %s, so %s is %s." % (_vt(*c[0]), _vt(*c[1]), c[2], tex(c), "true" if c in dung else "false")
                               for c in chon))
-        cau += MC_SA_answer_text(debai, tex(chon[0]), [tex(c) for c in chon[1:]], giai, _c4_tikz(H), 0, dang)
+        ma_qh = {"opposite direction": 1, "have the same length but are not collinear": 2, "same direction but different magnitudes": 3}
+        nh_ = [loi(98 if c in dung else ma_qh[c[2]], tex(c)) for c in chon[1:]]       # 02/12/2026, co Lan duyet lai
+        cau += MC_SA_answer_text(debai, tex(chon[0]), nh_, giai, _c4_tikz(H), 0, dang)
     return cau
 
 
@@ -3574,7 +3654,7 @@ def L10_C4_B7_NB038_MC_B_01(socau, dang=1):
     cau = ""
     for _ in range(socau):
         H, de, dap, ly, ung = _c4_cau_dem(["bang"], "nb038_b")
-        cau += MC_SA_answer_text(de, "$%d$" % dap, ["$%d$" % x for x in _c4_nhieu_so(dap, ung)], ly, _c4_tikz(H), 0, dang)
+        cau += MC_SA_answer_text(de, "$%d$" % dap, _c4_nhieu_so_k(dap, ung, "$%d$"), ly, _c4_tikz(H), 0, dang)
     return cau
 
 
@@ -3586,7 +3666,7 @@ def L10_C4_B7_NB038_SA_B_01(socau, dang=2):
     cau = ""
     for _ in range(socau):
         H, de, dap, ly, ung = _c4_cau_dem(["bang"], "nb038_b")
-        cau += MC_SA_answer_const(de, str(dap), [str(x) for x in _c4_nhieu_so(dap, ung)], ly, _c4_tikz(H), 0, dang)
+        cau += MC_SA_answer_const(de, str(dap), _c4_nhieu_so_k(dap, ung, "%d"), ly, _c4_tikz(H), 0, dang)
     return cau
 
 
@@ -3618,6 +3698,23 @@ _C4_KN_NB038 = [
 ]
 
 
+_KHOA_KN_NB038 = [      # (tien to phat bieu SAI, ma loi 038) - CLAUDE THEM 02/12/2026, co Lan duyet lai
+    ("Two vectors with the same length are equal", 2),
+    ("Two collinear vectors with the same length are equal", 1),
+    ("Two vectors with the same direction are equal", 3),
+    (r"$\overrightarrow{AB} = \overrightarrow{BA}$ for all", 1),
+    ("The zero vector is not collinear", 4),
+    ("The length of the zero vector equals $1$", 4),
+    (r"$\overrightarrow{AB} = \overrightarrow{CD}$ if and only if", 2),
+    (r"If $\overrightarrow{AB} = \overrightarrow{CD}$ then $A$, $B$, $C$, $D$ are the four vertices of", 9),
+    (r"If $\overrightarrow{AB} = \overrightarrow{AC}$ then $B$ is different from $C$", 9),
+]
+
+
+def _khoa_kn_nb038(t):
+    return next((k for p, k in _KHOA_KN_NB038 if t.startswith(p)), None)
+
+
 def L10_C4_B7_NB038_MC_C_01(socau, dang=1):
     r"""Khẳng định đúng (sai) về hai vectơ bằng nhau, vectơ-không; kho 18 khẳng định lấy xoay vòng.
 
@@ -3626,7 +3723,7 @@ def L10_C4_B7_NB038_MC_C_01(socau, dang=1):
     """
     cau = ""
     for _ in range(socau):
-        cau += _c4_mc_kho(_C4_KN_NB038, "c4_kn_nb038", dang, "", "")
+        cau += _c4_mc_kho(_C4_KN_NB038, "c4_kn_nb038", dang, "", "", _khoa_kn_nb038, True)
     return cau
 
 
@@ -3666,7 +3763,7 @@ def L10_C4_B7_NB038_MC_D_01(socau, dang=1):
         dung = [o for o in tu if la_hbh(o)][0]
         sai = [o for o in tu if o != dung]
         pa_d = r"$%s$ is a parallelogram" % dung
-        nhieu = [r"$%s$ is a parallelogram" % o for o in sai] + [r"$%s$ is the midpoint of $%s$" % (T, X + Z)]
+        nhieu = [loi(9, r"$%s$ is a parallelogram" % o) for o in sai] + [loi(9, r"$%s$ is the midpoint of $%s$" % (T, X + Z))]
         debai = (r"Given three non-collinear points $%s$, $%s$, $%s$ and a point " r"$%s$ satisfying $%s = %s$. Which of the following statements is " r"true?"
                  % (X, Y, Z, T, _vt(p1, p2), _vt(q1, q2)))
         giai = (r"$%s = %s$, so the segments $%s$ and $%s$ are parallel (the three points are not collinear), equal in length, and the two vectors have the same direction. "
@@ -3771,7 +3868,19 @@ def L10_C4_B7_TH039_MC_B_01(socau, dang=1):
         giai = r"\\ ".join(r"%s %s." % (tx(c), qh(V[c[0]], V[c[1]]) if qh(V[c[0]], V[c[1]]) != "not collinear" else
                                         "not collinear (the support lines intersect)") for c in dung + sai[:3])
         giai = r"Read the direction and length of each vector on the grid:\\ " + giai
-        cau += MC_SA_answer_text(debai, tx(dung[0]), [tx(c) for c in sai[:3]], giai, _c4_luoi(ds, ten), 0, dang)
+        def _ma_cap(c):         # 02/12/2026: ma loi 039 cua cap sai
+            a_, b_ = V[c[0]], V[c[1]]
+            q_ = qh(a_, b_)
+            if q_ == "not collinear":
+                return 5
+            if hoi == "are equal":
+                if q_ == "same direction":
+                    return 4
+                if q_ == "opposite direction":
+                    return 3 if abs(math.hypot(*a_) - math.hypot(*b_)) < 1e-9 else 2
+                return None
+            return 2
+        cau += MC_SA_answer_text(debai, tx(dung[0]), [_lk(_ma_cap(c), tx(c)) for c in sai[:3]], giai, _c4_luoi(ds, ten), 0, dang)
     return cau
 
 
@@ -3809,7 +3918,7 @@ def L10_C4_B7_TH039_MC_C_01(socau, dang=1):
                 r"is $%d$ squares long; $%s$ is $%d$ squares long but points %s; $%s$ is $%d$ squares long but points %s."
                 % (_C4_HUONG[huong], k, 10 * k, vi[0], vi[1], k2, vi[2], k, _C4_HUONG[(-huong[0], -huong[1])], vi[3], k,
                    _C4_HUONG[vuong]))
-        cau += MC_SA_answer_text(debai, "$%s$" % vi[0], ["$%s$" % vi[i] for i in (1, 2, 3)], giai,
+        cau += MC_SA_answer_text(debai, "$%s$" % vi[0], [loi(k, "$%s$" % vi[i]) for i, k in ((1, 6), (2, 2), (3, 5))], giai,
                                  _c4_luoi(ds, ten, la_ban=True), 0, dang)
     return cau
 
@@ -3846,6 +3955,16 @@ def _c4_kho_song():
     return mo, X
 
 
+_KHOA_SONG = {          # khang dinh SAI -> ma loi 039 (02/12/2026, co Lan duyet lai)
+    r"$\overrightarrow{v_A} = \overrightarrow{v_B}$": 3,
+    r"$\overrightarrow{v_A} = \overrightarrow{v_C}$": 4,
+    r"$\overrightarrow{v_B}$ has the same direction as $\overrightarrow{v_n}$": 2,
+    r"$\overrightarrow{v_A}$ and $\overrightarrow{v_B}$ have the same direction": 2,
+    r"$\overrightarrow{v_B}$ and $\overrightarrow{v_C}$ have the same direction": 2,
+    r"$\overrightarrow{v_A}$ and $\overrightarrow{v_B}$ are not " r"collinear": 5,
+}
+
+
 def L10_C4_B7_TH039_MC_D_01(socau, dang=1):
     r"""Biểu diễn vận tốc bằng vectơ trong bối cảnh dòng sông (thuyền xuôi, ngược dòng) hoặc ba xe trên đường thẳng: chọn
     khẳng định đúng (sai) về cùng hướng, ngược hướng, bằng nhau, độ lớn.
@@ -3860,7 +3979,7 @@ def L10_C4_B7_TH039_MC_D_01(socau, dang=1):
         s = random.sample([x for x in X if x[1] != hoi], 3)
         debai = mo + r" Which of the following statements is %s?" % (r"\textbf{true}" if hoi else r"\textbf{false}")
         giai = r"\\ ".join(r"%s is a %s statement because %s." % (x[0], "true" if x[1] else "false", x[2]) for x in [d] + s)
-        cau += _MC_khong_cham(debai, d[0], [x[0] for x in s], giai, 0, 0, dang)
+        cau += _MC_khong_cham(debai, d[0], [_lk(_KHOA_SONG.get(x[0]) if hoi else 98, x[0]) for x in s], giai, 0, 0, dang)
     return cau
 
 
@@ -4390,10 +4509,10 @@ def L10_C4_B9_TH044_SA_A_01(socau, dang=2):
 
 
 # ---------------------------------------------------------------------
-# TH046_SA_A: ba điểm thẳng hàng - tìm k để AB = k.AC (toạ độ)
+# B10_TH052_SA_B (trước 19/11/2026 là B9_TH046_SA_A): ba điểm thẳng hàng - tìm k để AB = k.AC (toạ độ)
 # ---------------------------------------------------------------------
 def L10_C4_B10_TH052_SA_B_01(socau, dang=2):
-    r"""Trả lời ngắn - bản trả lời ngắn của TH046_MC_A (cùng Dang): cho toạ độ ba điểm thẳng hàng, tìm số $k$ sao
+    r"""Trả lời ngắn - bản trả lời ngắn của B10_TH052_MC_B (cùng Dang): cho toạ độ ba điểm thẳng hàng, tìm số $k$ sao
     cho $\overrightarrow{AB} = k\overrightarrow{AC}$ (từ đó suy ra ba điểm thẳng hàng). $k$ nguyên hoặc nửa nguyên.
 
     CLAUDE THEM 15/10/2026 - co Lan duyet lai.
@@ -5166,6 +5285,9 @@ def L10_C4_TF_C_01(socau, socot=1):
         kho = [_tfc_loc(y) for y in _tfc_y(H)]
         if any(sum(1 for t, _ in y if r"\True" in t) < 3 or sum(1 for t, _ in y if r"\True" not in t) < 3 for y in kho):
             continue
+        # Đơn vị + mức từng ý (CLAUDE GAN 02/12/2026 - cô Lan duyệt); đơn vị chưa mã hoá lỗi -> ý sai ghi .00
+        ma_y = ("L10_C4_B7_NB038", "L10_C4_B7_TH037", "L10_C4_B8_VD040", "L10_C4_B8_VDC040")
+        kho = [[(y_dung(ma, t) if r"\True" in t else y_sai(ma, 0, t), g) for t, g in y] for ma, y in zip(ma_y, kho)]
         debai = H["mo"] + " Determine whether each of the following statements is true or false:"
         cauTF += TF_baitoan_du(debai, kho, _c4_tikz(H), 0, socot)
         da += 1
@@ -5242,8 +5364,9 @@ def L10_C4_B7_VD039_MC_A_01(socau, dang=1):
         p = lambda kc, hh: r"$%s$ km, direction %s" % (_vd039_so(kc), _vd039_huong(*hh))
         dung = p(d, n)
         kc_sai = v                               # lay van toc lam quang duong
-        ung = [p(d, h), p(d, (n[0], n[1], h[2])), p(d, (n[0], 90 - n[1], n[2])) if n[1] != 45 else p(d, (h[0], n[1], n[2])),
-               p(kc_sai, n), p(2 * d, n)]
+        ung = [loi(9, p(d, h)), loi(10, p(d, (n[0], n[1], h[2]))),
+               loi(11, p(d, (n[0], 90 - n[1], n[2]))) if n[1] != 45 else loi(10, p(d, (h[0], n[1], n[2]))),
+               loi(12, p(kc_sai, n)), loi(12, p(2 * d, n))]       # 02/12/2026, co Lan duyet lai
         sai = []
         for x in ung:
             if x != dung and x not in sai:
@@ -5262,7 +5385,7 @@ def L10_C4_B7_VD039_SA_A_01(socau, dang=2):
         bc, de, d, h, n, v, t, ve = _vd039_sinh()
         de += r" How many kilometers is $A$ from $B$?"
         dap = _vd039_so(d).replace("{,}", ",")
-        ung = [_vd039_so(x).replace("{,}", ",") for x in (v, 2 * d, d + v, d / 2)]
+        ung = [loi(12, _vd039_so(x).replace("{,}", ",")) for x in (v, 2 * d, d + v, d / 2)]
         cau += MC_SA_answer_const(de, dap, [x for x in ung if x != dap] + ["1", "2", "3"], ve, 0, 0, dang)
     return cau
 
@@ -5346,8 +5469,9 @@ def L10_C4_B7_VD039_MC_B_01(socau, dang=1):
               % (("d_\\ell", "d_A") if hoi_nguoc else ("d_A", "d_\\ell")))
         tu, mau = (F, P) if hoi_nguoc else (P, F)
         dap = "$%s$" % _vd039b_ps(tu, mau)
-        ung = ["$%s$" % _vd039b_ps(mau, tu), "$%s$" % _vd039b_ps(tu + mau, mau), "$%s$" % _vd039b_ps(abs(tu - mau) or 2, mau),
-               "$%s$" % _vd039b_ps(tu, tu + mau), "$%s$" % _vd039b_ps(tu + 1, mau),
+        ung = [loi(13, "$%s$" % _vd039b_ps(mau, tu)), loi(14, "$%s$" % _vd039b_ps(tu + mau, mau)),
+               loi(14, "$%s$" % _vd039b_ps(abs(tu - mau) or 2, mau)),
+               loi(14, "$%s$" % _vd039b_ps(tu, tu + mau)), loi(6, "$%s$" % _vd039b_ps(tu + 1, mau)),
                "$2$", r"$\dfrac{1}{2}$", r"$\dfrac{3}{2}$", "$3$"]
         sai = []
         for x in ung:
@@ -5386,7 +5510,7 @@ def L10_C4_B7_VD039_MC_B_02(socau, dang=1):
         giai = (r"The weight $\overrightarrow{P}$ points vertically downward and the buoyant force $\overrightarrow{F}$ points vertically "
                 r"upward (the two vectors have opposite directions on the same vertical line); " + ly
                 + r". Only one figure satisfies both the directions and the relation between the lengths.")
-        cau += MC_SA_answer_text(de, hinh[0], random.sample(hinh[1:], 3), giai, 0, 0, dang)
+        cau += MC_SA_answer_text(de, hinh[0], random.sample([loi(15, h_) for h_ in hinh[1:-1]] + [loi(16, hinh[-1])], 3), giai, 0, 0, dang)
     return cau
 
 
@@ -5408,7 +5532,8 @@ def L10_C4_B7_VD039_SA_B_01(socau, dang=2):
         giai = (r"Since $A$ is completely submerged, $\left|\overrightarrow{F}\right| = d_\ell V$, $\left|\overrightarrow{P}\right| = d_A V$ "
                 r"($V$ is the volume of the object). In the figure, $\overrightarrow{F}$ is $%d$ squares long and $\overrightarrow{P}$ is $%d$ squares long, so "
                 r"$\dfrac{%s}{%s} = \dfrac{%d}{%d} = %s$." % ((F, P) + ((r"d_\ell", "d_A", F, P) if nguoc else ("d_A", r"d_\ell", P, F)) + (dap,)))
-        ung = [("%g" % x).replace(".", ",") for x in (F / P, P + F, (P + F) / F, P / F + 1) if len("%g" % x) <= 4]
+        ung = [_lk(k_, ("%g" % x).replace(".", ",")) for x, k_ in ((F / P, 13), (P + F, 14), ((P + F) / F, 14), (P / F + 1, 14))
+               if len("%g" % x) <= 4]
         cau += MC_SA_answer_const(de, dap, [x for x in ung if x != dap] + ["1", "2", "0,5", "1,5", "3", "2,5"], giai,
                                   _vd039b_hinh(F, P, tinh_huong=th), 0, dang)
     return cau
@@ -5449,7 +5574,13 @@ def _b8_ba_diem(loai):
                 if not _b5_bang(trai, ve, envs):
                     gon = _b5_rut_diem(ve, envs, _b5_cap_trong(ve), ten)
                     if gon != ve.tex:
-                        sai.append(kd + (gon,))
+                        dao = _b5_bang(ve, _b5_vt(V, U), envs)       # vế phải = vectơ đối của vế trái (đảo chiều)
+                        if loai == "tong":      # 040: 01 cộng không nối tiếp, 02 kết quả đảo chiều (CLAUDE THEM 02/12/2026)
+                            ma = None if phep == "-" else (2 if (a[1] == b[0] or b[1] == a[0]) and dao else
+                                                           (1 if not (a[1] == b[0] or b[1] == a[0]) else None))
+                        else:                   # 041: 01 trừ đảo chiều, 09 nhầm hiệu thành tổng
+                            ma = 9 if phep == "+" else (1 if dao and a[0] == b[0] else None)
+                        sai.append(kd + (gon, ma))
                 elif loai == "tong" and phep == "+":
                     dung.append(kd)
                 elif loai == "hieu" and phep == "-" and a[0] == b[0]:
@@ -5481,7 +5612,7 @@ def _b8_ba_diem(loai):
            + "; ".join(r"$%s = %s \ne %s$" % (n[1].tex, n[3], trai.tex) for n in nhieu) + ".")
     debai = (r"Given three distinct arbitrary points $%s$, $%s$, $%s$. Which of the following statements is always true?"
              % tuple(sorted(ten)))
-    return debai, dap[0], [n[0] for n in nhieu], ly
+    return debai, dap[0], [loi(n[4], n[0]) if n[4] else n[0] for n in nhieu], ly
 
 
 def L10_C4_B8_TH040_MC_A_02(socau, dang=1):
@@ -5548,10 +5679,11 @@ def L10_C4_B8_TH040_MC_B_02(socau, dang=1):
                     nhom["cheo_khac"].append(kd)
                 else:
                     nhom["khac"].append(kd)
-        nhieu = []
+        nhieu, ma_n = [], []
         for g in ("nguoc", "khong", "cheo_khac", "khac"):
             if nhom[g] and len(nhieu) < 3:
                 nhieu.append(random.choice(nhom[g]))
+                ma_n.append({"nguoc": 2, "khong": 6, "cheo_khac": 3, "khac": 5}[g])     # 02/12/2026, co Lan duyet lai
         giai = (r"Apply the parallelogram rule at vertex $%s$: the two sides starting from $%s$ are $%s$, $%s$, and the diagonal "
                 r"starting from $%s$ is $%s$, so $%s + %s = %s$."
                 % (X, X, _vt(X, U), _vt(X, W), X, phai.tex, _vt(X, U), _vt(X, W), phai.tex))
@@ -5559,7 +5691,7 @@ def L10_C4_B8_TH040_MC_B_02(socau, dang=1):
                  + "; ".join(r"$%s = %s \ne %s$" % (l.tex, _b5_rut_diem(l, envs, _b5_cap_trong(l), ten), phai.tex)
                              for _, l in nhieu) + ".")
         debai = r"Given a parallelogram $%s$. Which of the following statements is true?" % "".join(ten)
-        cau += MC_SA_answer_text(debai, dap, [n[0] for n in nhieu], giai, 0, 0, dang)
+        cau += MC_SA_answer_text(debai, dap, [loi(m, n[0]) for m, n in zip(ma_n, nhieu)], giai, 0, 0, dang)
     return cau
 
 
@@ -5851,7 +5983,7 @@ def _b8_do_dai(phep, so):
     ung = [du + dv, hieu_dd, 2 * d, d / 2] + [x[0] for x in H["L"].values()] + \
           [d * _sp8.sqrt(2), d * _sp8.sqrt(3), d * _sp8.sqrt(3) / 2, d * _sp8.sqrt(2) / 2, 3 * d]
     so_f = lambda x: float(_sp8.sympify(x).subs(_A8, 1))
-    nhieu, da = [], [so_f(d)]
+    nhieu, da, ma_n = [], [so_f(d)], []
     for i, x in enumerate(ung):
         f = so_f(x)
         if f > 1e-9 and all(abs(f - y) > 1e-9 for y in da):
@@ -5859,29 +5991,32 @@ def _b8_do_dai(phep, so):
             if i < 2 or len(_sp8.Add.make_args(_sp8.expand(x))) == 1:     # |u| + |v|, |u| - |v| được hai số hạng
                 nhieu.append(x)
                 da.append(f)
-    return H["mo"](co_O), bt, d, nhieu, giai
+                # 02/12/2026: 040 -> 07 tổng độ dài, 08 hiệu độ dài, 09 sai đoạn/hệ số; 041 -> 10, 10, 12
+                ma_n.append((7 if i == 0 else 8) if phep == "+" and i < 2 else (10 if i < 2 else (9 if phep == "+" else 12)))
+    return H["mo"](co_O), bt, d, nhieu, giai, ma_n
 
 
 def _b8_mc_do_dai(phep, socau, dang):
     cau = ""
     for _ in range(socau):
-        mo, bt, d, nhieu, giai = _b8_do_dai(phep, False)
+        mo, bt, d, nhieu, giai, ma_n = _b8_do_dai(phep, False)
         debai = mo + r" The length of vector $%s$ equals" % bt
         # nhiễu thứ nhất luôn là lỗi hay gặp |u| + |v| (nếu khác đáp số), hai nhiễu còn lại chọn ngẫu nhiên
-        chon = nhieu[:1] + random.sample(nhieu[1:], 2)
-        cau += MC_SA_answer_text(debai, "$%s$" % _b8_tex(d), ["$%s$" % _b8_tex(x) for x in chon], giai, 0, 0, dang)
+        cap_ = list(zip(nhieu, ma_n))
+        chon = cap_[:1] + random.sample(cap_[1:], 2)
+        cau += MC_SA_answer_text(debai, "$%s$" % _b8_tex(d), [loi(m, "$%s$" % _b8_tex(x)) for x, m in chon], giai, 0, 0, dang)
     return cau
 
 
 def _b8_sa_do_dai(phep, socau, dang):
     cau = ""
     for _ in range(socau):
-        mo, bt, d, nhieu, giai = _b8_do_dai(phep, True)
+        mo, bt, d, nhieu, giai, ma_n = _b8_do_dai(phep, True)
         dap, muc = _b8_sa(d)
         debai = mo + r" Compute $\left|%s\right|$%s." % (bt, (r" (round the result to the %s)" % muc) if muc else "")
         if muc:
             giai += r" Hence $\left|%s\right| \approx %s$." % (bt, dap)
-        ung = [_b8_sa(x)[0] for x in nhieu]
+        ung = [loi(m, _b8_sa(x)[0]) for x, m in zip(nhieu, ma_n)]
         cau += MC_SA_answer_const(debai, dap, [x for x in ung if x != dap] + [str(i) for i in range(1, 20)], giai, 0, 0,
                                   dang)
     return cau
@@ -6576,15 +6711,25 @@ def _b8nb_dien_tinh_chat():
     for i in range(3):
         ra.append((r"For any vectors $%s$, $%s$, $%s$, the equality %s expresses" % (a, b, c, dang_thuc[i]),
                    TEN[i] + " of vector addition" if i < 2 else TEN[i],
-                   [t + (" of vector addition" if j < 2 else "") for j, t in enumerate(TEN) if j != i],
+                   [_lk(1 if (i < 2 and j < 2) else 2, t + (" of vector addition" if j < 2 else ""))
+                    for j, t in enumerate(TEN) if j != i],
                    r"%s is %s." % (dang_thuc[i], TEN[i] + (" of vector addition" if i < 2 else ""))))
-        sai = [dang_thuc[j] for j in range(3) if j != i] + [
-            [r"$%s + %s = %s - %s$" % (a, b, b, a), r"$\left(%s + %s\right) + %s = %s + \left(%s - %s\right)$" % (a, b, c, a, b, c),
-             r"$%s + \overrightarrow{0} = \overrightarrow{0}$" % a][i]]
+        sai = [_lk(1 if (i < 2 and j < 2) else 2, dang_thuc[j]) for j in range(3) if j != i] + [
+            _lk(3 + i, [r"$%s + %s = %s - %s$" % (a, b, b, a), r"$\left(%s + %s\right) + %s = %s + \left(%s - %s\right)$" % (a, b, c, a, b, c),
+                        r"$%s + \overrightarrow{0} = \overrightarrow{0}$" % a][i])]
         ra.append((r"For any vectors $%s$, $%s$, $%s$, %s of vector addition is written as"
                    % (a, b, c, TEN[i] if i < 2 else "the zero-vector property"), dang_thuc[i], sai,
                    r"%s is %s." % (dang_thuc[i], TEN[i] + (" of vector addition" if i < 2 else ""))))
     return ra
+
+
+# Ma loi 02/12/2026 (co Lan duyet lai): (kho, chi so cau) -> ma theo thu tu danh sach nhieu; None = .00
+_B8NB_MA_DIEN = {
+    ("b8nb_dien_tong", 0): [2, None, None], ("b8nb_dien_tong", 1): [18, 18, 18], ("b8nb_dien_tong", 2): [18, 18, 18],
+    ("b8nb_dien_tong", 3): [3, 3, 2], ("b8nb_dien_tong", 4): [2, None, None],
+    ("b8nb_dien_hieu", 0): [4, None, 4], ("b8nb_dien_hieu", 1): [7, 7, 7], ("b8nb_dien_hieu", 2): [4, None, 5],
+    ("b8nb_dien_hieu", 3): [9, 9, 9], ("b8nb_dien_hieu", 6): [4, 4, None],
+}
 
 
 def _b8nb_mc_dien(kho, ten_kho, socau, dang):
@@ -6594,7 +6739,8 @@ def _b8nb_mc_dien(kho, ten_kho, socau, dang):
         i = _c4_uu_tien(ten_kho, list(range(len(ds))))[0]
         _c4_danh_dau(ten_kho, [i])
         mo, dung, sai, ly = ds[i]
-        cau += MC_SA_answer_text(mo, dung, random.sample(sai, 3), ly, 0, 0, dang)
+        m_ = dict(zip(sai, _B8NB_MA_DIEN.get((ten_kho, i), [])))       # 02/12/2026: ma loi theo vi tri phuong an nhieu
+        cau += MC_SA_answer_text(mo, dung, [_lk(m_.get(x), x) for x in random.sample(sai, 3)], ly, 0, 0, dang)
     return cau
 
 
@@ -6671,16 +6817,24 @@ def _b8nb_kd_hieu():
     ]
 
 
+_B8NB_MA_KD = {      # ma loi 02/12/2026 (co Lan duyet lai) theo vi tri khang dinh SAI trong kho; None = .00
+    "tong": [None] * 6 + [2, 1, 3, None, 7, 18],
+    "hieu": [None] * 6 + [4, 4, 8, 1, 7, 5],
+}
+
+
 def _b8nb_mc_kd(kho, socau, dang):
     cau = ""
+    ma_kho = _B8NB_MA_KD["tong" if kho is _b8nb_kd_tong else "hieu"]
     for _ in range(socau):
         ds = kho()
         hoi = random.random() < 0.55
         d = random.choice([x for x in ds if x[1] == hoi])
         s = random.sample([x for x in ds if x[1] != hoi], 3)
+        ma_txt = {x[0]: ma_kho[i] for i, x in enumerate(ds)}
         debai = r"Which of the following statements is %s?" % (r"\textbf{true}" if hoi else r"\textbf{false}")
         giai = r"\\ ".join(r"``%s'' is a %s statement because %s." % (x[0], "true" if x[1] else "false", x[2]) for x in [d] + s)
-        cau += MC_SA_answer_text(debai, d[0], [x[0] for x in s], giai, 0, 0, dang)
+        cau += MC_SA_answer_text(debai, d[0], [_lk(ma_txt.get(x[0]) if hoi else 98, x[0]) for x in s], giai, 0, 0, dang)
     return cau
 
 
@@ -6797,22 +6951,25 @@ def _b8_vd040b(mc):
     hinh = _b8_hinh_hai_luc(p, q, g, random.choice([0, 0, 10, 20, -15]))
     sai_dau = _sp8.sqrt(_sp8.sympify(p * p + q * q - 2 * dau * p * q * cos))
     ung = [sai_dau, p + q, abs(p - q), _sp8.sqrt(p * p + q * q), R2] + [_sp8.sqrt(R2 + k) for k in (2, -2, 4, 1, 3) if R2 + k > 0]
+    ung_ma = [10, 7, 8, 11, 12] + [None] * (len(ung) - 5)       # 02/12/2026: ma loi 040, co Lan duyet lai
     cham = "?" if hoi == "can_bang" else "."
     if mc:
         dap = _b8_tex(R)
         giai += r"\\ Hence the required magnitude is $%s = \sqrt{%s}%s$ N." % (tong, _b8_tex(R2),
                                                                      "" if _b8_tex(R) == r"\sqrt{%s}" % _b8_tex(R2)
                                                                      else " = " + _b8_tex(R))
-        nhieu = []
-        for x in ung:
+        nhieu, ma_n = [], []
+        for x, m in zip(ung, ung_ma):
             x = _sp8.sympify(x)
             if x > 0 and abs(float(x) - float(R)) > 1e-9 and all(abs(float(x) - float(y)) > 1e-9 for y in nhieu):
                 nhieu.append(x)
-        return mo + " " + cau_hoi + cham, r"$%s$ N" % dap, [r"$%s$ N" % _b8_tex(x) for x in nhieu[:3]], giai, hinh
+                ma_n.append(m)
+        return (mo + " " + cau_hoi + cham, r"$%s$ N" % dap,
+                [_lk(m, r"$%s$ N" % _b8_tex(x)) for x, m in list(zip(nhieu, ma_n))[:3]], giai, hinh)
     dap, muc = _b8_sa(R)
     giai += r"\\ Hence the required magnitude is $%s = \sqrt{%s} %s %s$ (N)." % (tong, _b8_tex(R2), r"\approx" if muc else "=", dap)
     lam = (r" (unit: N; round the result to the %s)" % muc) if muc else r" (unit: N)"
-    nhieu = [_b8_sa(x)[0] for x in ung]
+    nhieu = [_lk(m, _b8_sa(x)[0]) for x, m in zip(ung, ung_ma)]
     return mo + " " + cau_hoi + lam + cham, dap, [x for x in nhieu if x != dap] + ["1", "2", "3", "4"], giai, hinh
 
 
@@ -6956,6 +7113,7 @@ def _b8_vd040c(mc):
         ung = [int(_sp8.ceiling(Wk / nguoi)), n - 1, int(_sp8.ceiling(P / nguoi)), int(_sp8.ceiling(P * _sp8.tan(r) / nguoi)),
                n + 1, int(_sp8.ceiling(Fk / nguoi / 2))]
         nhieu = [str(x) for x in ung]
+        ma_t = {t: m for t, m in reversed(list(zip(nhieu, (13, 15, 14, 14, None, 16))))}      # 02/12/2026, co Lan duyet lai
         don_vi, lam = "people", ""
     else:
         kn = hoi.endswith("kn")
@@ -6965,6 +7123,7 @@ def _b8_vd040c(mc):
         doi = (Wk if hoi.startswith("luc") else Fk) / (1000 if kn else 1)
         ung = [doi, _sp8.sympify(P) / (1000 if kn else 1), v * 2, P * _sp8.tan(r) / (1000 if kn else 1), v / 2]
         nhieu = [_b8_tron(x, so_le) for x in ung]
+        ma_t = {t: m for t, m in reversed(list(zip(nhieu, (13, 14, 16, 14, 16))))}
         don_vi = "kN" if kn else "N"
         if hoi.startswith("luc"):
             cau_hoi = r"Find the minimum magnitude of the pulling force $\overrightarrow{F}$"
@@ -6978,13 +7137,13 @@ def _b8_vd040c(mc):
     if mc:
         fm = lambda t: r"$%s$ %s" % (t, don_vi)
         return (mo + " " + cau_hoi + ((r" (%s)" % lam) if lam else "") + ("?" if hoi == "nguoi" else "."), fm(dap),
-                [fm(t) for t in nhieu[:3]],
+                [_lk(ma_t.get(t), fm(t)) for t in nhieu[:3]],
                 giai, hinh)
     if don_vi == "people":
         de = mo + " " + cau_hoi + "?"
     else:
         de = mo + " " + cau_hoi + r" (unit: %s; %s)." % (don_vi, lam)
-    return de, dap, nhieu + [str(i) for i in range(1, 10)], giai, hinh
+    return de, dap, [_lk(ma_t.get(t), t) for t in nhieu] + [str(i) for i in range(1, 10)], giai, hinh
 
 
 def _b8_ngan_cach(n):
@@ -7074,7 +7233,8 @@ def _dbp_02(mc):
             r"\\ We need $k$ people with $%d k \ge %s$, i.e. $k \ge %s$, so at least $%d$ people are needed. Hence at least $%d - 30 = %d$ more people are needed." % (f, _b8_tron(Fk, 1), _b8_tron(Fk / f, 2), n, n, them))
     ung = [int(_sp8.ceiling(P * _sp8.cos(r) / f)) - 30, n, them - 1, int(_sp8.ceiling(P / f)) - 30,
            int(_sp8.ceiling(P * _sp8.tan(r) / f)) - 30, them + 1]
-    return de + "?", str(them), [str(x) for x in ung if x > 0], giai, _b8_hinh_doc(a), "people"
+    ma_ = (13, 17, 15, 14, 14, 15)       # 02/12/2026: 17 = quen tru so nguoi ban dau (40)
+    return de + "?", str(them), [_lk(m, str(x)) for x, m in zip(ung, ma_) if x > 0], giai, _b8_hinh_doc(a), "people"
 
 
 def _dbp_03(mc):
@@ -7096,7 +7256,8 @@ def _dbp_03(mc):
                _b8_tron(Fk, 1), _b8_tron(Fk / f, 2), n))
     sai = [P * _sp8.sin(r), P * _sp8.sin(r) * _sp8.cos(rb), P * _sp8.sin(r + rb), P * _sp8.cos(r) / _sp8.cos(rb)]
     ung = [int(_sp8.ceiling(x / f)) for x in sai] + [n + 1, n - 1]
-    return de + "?", str(n), [str(x) for x in ung if x > 0], giai, _b8_hinh_doc(a, b), "people"
+    ma_ = (None, None, None, 13, None, 15)
+    return de + "?", str(n), [_lk(m, str(x)) for x, m in zip(ung, ma_) if x > 0], giai, _b8_hinh_doc(a, b), "people"
 
 
 def _dbp_04(mc):
@@ -7118,7 +7279,8 @@ def _dbp_04(mc):
         giai += (r"\\ With $k$ ropes, each rope bears $\dfrac{%s}{k}$ (N). We need $\dfrac{%s}{k} \le %s$, i.e. $k \ge %s$. So at least $%d$ ropes are needed." % (_b8_tron(Fk, 1), _b8_tron(Fk, 1), _dbp_so(T0), _b8_tron(Fk / T0, 2), k_min))
         ung = [int(_sp8.ceiling(P * _sp8.cos(r) / T0)), k_min + 1, k_min - 1, int(_sp8.ceiling(P / T0)),
                int(_sp8.ceiling(P * _sp8.tan(r) / T0))]
-        return de, str(k_min), [str(x) for x in ung if x > 0], giai, hinh, "ropes"
+        ma_ = (13, None, 15, 14, 14)
+        return de, str(k_min), [_lk(m, str(x)) for x, m in zip(ung, ma_) if x > 0], giai, hinh, "ropes"
     k = k_min + random.choice([1, 2])
     T = Fk / (k - 1)
     de = mo + (r" Suppose the gun is held by $%d$ ropes and one of them snaps. To keep the gun from sliding down, what tension, in newtons, must each remaining rope bear (round the result to the nearest whole number)?" % k)
@@ -7126,6 +7288,7 @@ def _dbp_04(mc):
     giai += (r"\\ When one rope snaps, the remaining $%d$ ropes share the force $\left|\overrightarrow{F}\right|$ equally, so each bears $\dfrac{%s}{%d} \approx %s$ (N)." % (k - 1, _b8_tron(Fk, 1), k - 1, dap))
     ung = [_b8_tron(Fk / k, 0), _b8_tron(P * _sp8.cos(r) / (k - 1), 0), _b8_tron(P / (k - 1), 0), _b8_tron(Fk / (k - 2), 0)
            if k > 2 else _b8_tron(Fk, 0)]
+    ung = [_lk(m, t) for t, m in zip(ung, (None, 13, 14, None))]
     return de, dap, ung, giai, hinh, "N"
 
 
@@ -7140,7 +7303,7 @@ def _dbp_mc(bien, socau, dang):
         if dap.isdigit():                       # đủ ba nhiễu dương, gần đáp số
             nhieu = nhieu + [str(int(dap) + k) for k in (2, 3, -2, 4) if int(dap) + k > 0]
         nhieu = [x for x in dict.fromkeys(nhieu) if x != dap]
-        cau += MC_SA_answer_text(de, fm(dap), [fm(t) for t in nhieu], giai, hinh, 0, dang)
+        cau += MC_SA_answer_text(de, fm(dap), [_lk(getattr(t, "khoa", None), fm(t)) for t in nhieu], giai, hinh, 0, dang)
     return cau
 
 
@@ -7238,7 +7401,9 @@ def _dbp_d(mc):
                _b8_tron(Fk / (f * he), 2), k, tong))
     sai = [2 * int(_sp8.ceiling(Fk / (2 * f))), k, 2 * int(_sp8.ceiling(Fk / (f * _sp8.sqrt(2 - 2 * _sp8.cos(rt))))),
            2 * int(_sp8.ceiling(P / (f * he))), tong + 2, 2 * int(_sp8.ceiling(Fk / (f * he * _sp8.cos(rt / 2))))]
-    return de + "?", str(tong), [str(x) for x in sai if x > 0], giai, _b8_hinh_hai_luc(1, 1, t, 90 - t / 2), "people"
+    ma_ = (7, None, 10, 14, None, None)
+    return (de + "?", str(tong), [_lk(m, str(x)) for x, m in zip(sai, ma_) if x > 0], giai,
+            _b8_hinh_hai_luc(1, 1, t, 90 - t / 2), "people")
 
 
 def _dbp_e(mc):
@@ -7259,7 +7424,8 @@ def _dbp_e(mc):
                    n1, _dbp_so(P), a2, f, _b8_tron(P * _sp8.sin(_sp8.pi * a2 / 180) / f, 2), n2, n1, n2, n1 - n2))
         sai = [n2, n1, int(_sp8.ceiling(P * (_sp8.cos(_sp8.pi * a2 / 180) - _sp8.cos(_sp8.pi * a1 / 180)) / f)),
                n1 - n2 + 1, n1 - n2 - 1, int(_sp8.ceiling(P * _sp8.sin(_sp8.pi * (a1 - a2) / 180) / f))]
-        return de + "?", str(n1 - n2), [str(x) for x in sai if x > 0], giai, 0, "people"
+        ma_ = (None, None, 13, None, None, None)
+        return de + "?", str(n1 - n2), [_lk(m, str(x)) for x, m in zip(sai, ma_) if x > 0], giai, 0, "people"
     while True:
         k = random.choice([100, 110, 120, 130, 140, 150, 160])
         s = _sp8.Rational(k * f, P)
@@ -7274,7 +7440,8 @@ def _dbp_e(mc):
             % (_dbp_so(P), k, f, _dbp_so(P), _dbp_so(k * f), _dbp_so(P), _b8_tron(s, 4), _b8_tron(g, 2), gmax))
     c = math.degrees(math.acos(float(s)))
     sai = [int(math.floor(c)), gmax + 1, int(round(math.degrees(math.atan(float(s))))), gmax - 1]
-    return de + "?", str(gmax), [str(x) for x in sai if 0 < x < 90], giai, 0, "degrees"
+    ma_ = (13, None, None, None)
+    return de + "?", str(gmax), [_lk(m, str(x)) for x, m in zip(sai, ma_) if 0 < x < 90], giai, 0, "degrees"
 
 
 def _dbp_cong(mc):
@@ -7499,8 +7666,8 @@ def L10_C4_B7_TH039_SA_C_01(socau, dang=2):
         debai = (r"On the square grid (see the figure, up is north, right is east), each side of a cell corresponds to "
                  r"$10$ km/h. One of the vectors in the figure represents the velocity of %s moving %s. What is the speed "
                  r"of %s in kilometres per hour%s?" % (vat, _C4_HUONG[huong], vat_ngan, lam))
-        nhieu = [str(10 * k), str(k), str(10 * (k + 1)), str(int(10 * k * 1.5)), str(10 * (k + 2)), str(10 * k + 5),
-                 str(20 * k)]
+        nhieu = [_lk(8 if cheo else None, str(10 * k)), loi(7, str(k)), loi(6, str(10 * (k + 1))), str(int(10 * k * 1.5)),
+                 loi(6, str(10 * (k + 2))), str(10 * k + 5), str(20 * k)]
         cau += MC_SA_answer_const(debai, dap, [x for x in nhieu if x != dap], ly, _c4_luoi(ds, ten, la_ban=True), 0, dang)
     return cau
 
@@ -7522,3 +7689,2254 @@ def L10_C4_B7_TH039_SA_D_01(socau, dang=2):
         ly += r"\\ So there are $%d$ true statements." % so_dung
         cau += MC_SA_answer_const(de, str(so_dung), [str(x) for x in (0, 1, 2, 3, 4) if x != so_dung], ly, 0, 0, dang)
     return cau
+
+
+# =====================================================================
+# BỔ SUNG 19/11/2026 - BÀI 9. TÍCH CỦA MỘT VECTƠ VỚI MỘT SỐ
+# Cô Lan duyệt kế hoạch 19/11/2026:
+#   - mức NB (NGOÀI YCCĐ - Bộ chỉ có TH 043-048) cho 043, 044, 045, 047, 048: MC chọn / SA đếm;
+#   - mức TH thêm chữ B cho 043-048, KHÔNG dùng toạ độ (toạ độ là Bài 10);
+#   - tự luận cô ra sau.
+# Chân trị của khẳng định và đáp số k đều do Python TÍNH bằng toạ độ ngẫu nhiên (DSL _Bt5), không gõ tay.
+# CLAUDE THEM 19/11/2026 - co Lan duyet lai.
+# =====================================================================
+
+_B9_A, _B9_B, _B9_0 = r"\overrightarrow{a}", r"\overrightarrow{b}", r"\overrightarrow{0}"
+
+
+def _b9_ps(k):
+    r"""Số hữu tỉ viết cho trắc nghiệm: số nguyên hoặc phân số \dfrac (dấu trừ đặt trước)."""
+    k = _Fr5(k)
+    if k.denominator == 1:
+        return str(k.numerator)
+    return ("-" if k < 0 else "") + r"\dfrac{%d}{%d}" % (abs(k.numerator), k.denominator)
+
+
+def _b9_so(k, dang):
+    """Đáp số k: trắc nghiệm (dang = 1) viết phân số; trả lời ngắn viết số thập phân dấu phẩy - None nếu không
+    viết đúng được trong 4 kí tự (vd 2/3)."""
+    k = _Fr5(k)
+    if dang == 1:
+        return _b9_ps(k)
+    s = _xx4(float(k), 2)
+    if len(s) > 4 or _Fr5(s.replace(",", ".")) != k:
+        return None
+    return s
+
+
+# NB045: khoá kho -> mã lỗi (đơn vị 045)
+_B9_MA045 = {"phuong": 1, "duong": 2, "am": 2, "do_dai": 3, "doi": 4, "gap": 3, "bang": 3}
+
+
+def _b9_nhieu_k(k, dang, kh=None):
+    """Phương án nhiễu cho đáp số k: đổi dấu, nghịch đảo, lệch 1, gấp đôi, một nửa.
+    kh = (khoá đổi dấu, khoá nghịch đảo, khoá lệch 1, khoá gấp đôi/một nửa) - có thì gắn mã lỗi (02/12/2026)."""
+    k = _Fr5(k)
+    ung = [(-k, 0)] + ([(1 / k, 1), (-1 / k, 1)] if k else []) + [(k + 1, 2), (k - 1, 2), (2 * k, 3), (-2 * k, 3), (k / 2, 3)]
+    ds = _b9_so(k, dang)
+    ra = []
+    for u, loai in ung:
+        s = _b9_so(u, dang)
+        if s is not None and s != ds and s not in ra:
+            ra.append(_lk(kh[loai] if kh else None, s))
+    return ra
+
+
+def _b9_ti_so(X, Y, envs):
+    """Số thực k để X = k.Y (X, Y là biểu thức _Bt5), tính trên các bộ toạ độ; None nếu không có."""
+    ks = []
+    for E in envs:
+        y = Y.f(E)
+        if abs(y) < 1e-9:
+            return None
+        q = X.f(E) / y
+        if abs(q.imag) > 1e-7:
+            return None
+        ks.append(q.real)
+    if max(ks) - min(ks) > 1e-7:
+        return None
+    return _Fr5(ks[0]).limit_denominator(60)
+
+
+def _b9_chon_mc(dung_ds, sai_ds):
+    """Trắc nghiệm: một mục đúng + ba mục sai, khoá đôi một khác nhau (mục: (tex, lí do, khoá)) để phương án này
+    không làm lộ phương án kia."""
+    for _ in range(300):
+        d = random.choice(dung_ds)
+        sai = [x for x in sai_ds if x[2] != d[2]]
+        random.shuffle(sai)
+        chon, khoa = [], {d[2]}
+        for x in sai:
+            if x[2] not in khoa:
+                chon.append(x)
+                khoa.add(x[2])
+            if len(chon) == 3:
+                return d, chon
+    raise ValueError("khong du phuong an sai khac khoa")
+
+
+def _b9_giai_mc(d, sai, nhan=("is a true statement", "is a false statement")):
+    return (r"%s %s because %s." % (d[0], nhan[0], d[1]) + r"\\ " +
+            r"\\ ".join(r"%s %s because %s." % (x[0], nhan[1], x[1]) for x in sai))
+
+
+_B9_HOI_KD = (r"Among the following statements, how many are \textbf{true}?",
+              r"Among the following statements, how many are \textbf{false}?",
+              "is a true statement", "is a false statement", "true statement(s)", "false statement(s)")
+
+
+def _b9_dem(mo, dung_ds, sai_ds, dang, hoi=_B9_HOI_KD, giai_mo="", hinh=0):
+    r"""Câu ĐẾM như _c4s_dem, thêm hai điều:
+    - mo có thể là HÀM (nhận LaTeX bốn mục đã chọn, trả câu dẫn) để câu dẫn chỉ nêu những điểm có mặt trong bốn mục
+      (cô Lan: không đưa dữ liệu không dùng vào câu dẫn);
+    - hoi = (hỏi số mục đúng, hỏi số mục sai, nhãn mục đúng, nhãn mục sai, tổng mục đúng, tổng mục sai) - để đếm
+      "điều kiện cần và đủ", "đẳng thức luôn đúng"... chứ không chỉ "khẳng định"."""
+    ds = _c4s_chon_bon(dung_ds, sai_ds)
+    t = sum(1 for _, d in ds if d)
+    hoi_dung = random.random() < 0.6
+    dap = t if hoi_dung else 4 - t
+    mo_tex = mo([x[0] for x, _ in ds]) if callable(mo) else mo
+    debai = (mo_tex + " " + (hoi[0] if hoi_dung else hoi[1]) + r"\\ "
+             + r"\\ ".join("%d. %s" % (i + 1, x[0]) for i, (x, _) in enumerate(ds)))
+    giai = giai_mo + r"\\ ".join(r"%d. %s %s because %s." % (i + 1, x[0], hoi[2] if d else hoi[3], x[1])
+                                for i, (x, d) in enumerate(ds))
+    giai += r"\\ So there are $%d$ %s." % (dap, hoi[4] if hoi_dung else hoi[5])
+    nhieu = [str(x) for x in (4 - dap, dap + 1, dap - 1, 0, 4, 1, 2, 3) if x != dap and 0 <= x <= 4]
+    return MC_SA_answer_const(debai, str(dap), nhieu, giai, hinh, 0, dang)
+
+
+def _b9_co_diem(cac_tex, P):
+    """Điểm P có mặt (làm điểm đầu / điểm cuối của vectơ) trong các đoạn LaTeX không."""
+    mau = _re5.compile(r"\\overrightarrow\{(%s[A-Z]|[A-Z]%s)\}" % (P, P))
+    return any(mau.search(s) for s in cac_tex)
+
+
+# ---------------------------------------------------------------------
+# NB043: định nghĩa vectơ k.a (hướng, độ dài) - NGOÀI YCCĐ
+# ---------------------------------------------------------------------
+def _b9_nb043_kho():
+    """Kho khẳng định (tex, lí do, khoá) về định nghĩa tích của một số với một vectơ, với $\\vec a \\ne \\vec 0$.
+    Mục đúng và mục sai cùng khoá là hai cách nói về cùng một ý, không xuất hiện cùng nhau."""
+    a, o = _B9_A, _B9_0
+    p, q = random.sample([2, 3, 4, 5, 6], 2)
+    r = random.choice([2, 3, 4, 5])
+    s = random.choice([2, 3, 4])
+    dung = [
+        (r"The vector $%d%s$ has the same direction as the vector $%s$" % (p, a, a), r"$%d > 0$" % p, "duong"),
+        (r"The vector $-%d%s$ has the opposite direction to the vector $%s$" % (q, a, a), r"$-%d < 0$" % q, "am"),
+        (r"$\left|-%d%s\right| = %d\left|%s\right|$" % (r, a, r, a),
+         r"$\left|k%s\right| = \left|k\right|\cdot\left|%s\right|$ and $\left|-%d\right| = %d$" % (a, a, r, r), "do_dai"),
+        (r"$\left|\dfrac{1}{%d}%s\right| = \dfrac{1}{%d}\left|%s\right|$" % (s, a, s, a),
+         r"$\left|k%s\right| = \left|k\right|\cdot\left|%s\right|$ with $k = \dfrac{1}{%d}$" % (a, a, s), "phan"),
+        (r"$0%s = %s$" % (a, o), r"the product of the number $0$ with any vector is the zero vector", "khong"),
+        (r"Vectors $%s$ and $-%d%s$ are collinear" % (a, q, a),
+         r"the two vectors have opposite directions, and vectors with opposite directions are collinear", "phuong"),
+        (r"$\left(-1\right)%s$ is the opposite vector of the vector $%s$" % (a, a), r"$\left(-1\right)%s = -%s$" % (a, a), "doi"),
+    ]
+    sai = [
+        (r"The vector $-%d%s$ has the same direction as the vector $%s$" % (p, a, a), r"$-%d < 0$, so the two vectors have opposite directions" % p, "duong"),
+        (r"The vector $%d%s$ has the opposite direction to the vector $%s$" % (q, a, a), r"$%d > 0$, so the two vectors have the same direction" % q, "am"),
+        (r"$\left|-%d%s\right| = -%d\left|%s\right|$" % (r, a, r, a),
+         r"length cannot be negative; the correct statement is $\left|-%d%s\right| = %d\left|%s\right|$" % (r, a, r, a), "do_dai"),
+        (r"$\left|\dfrac{1}{%d}%s\right| = %d\left|%s\right|$" % (s, a, s, a),
+         r"the correct statement is $\left|\dfrac{1}{%d}%s\right| = \dfrac{1}{%d}\left|%s\right|$" % (s, a, s, a), "phan"),
+        (r"The vector $%d%s$ has the same length as the vector $%s$" % (p, a, a),
+         r"$\left|%d%s\right| = %d\left|%s\right|$ and $\left|%s\right| \ne 0$" % (p, a, p, a, a), "bang"),
+        (r"Vectors $%s$ and $-%d%s$ are not collinear" % (a, q, a),
+         r"the two vectors have opposite directions, and vectors with opposite directions are collinear", "phuong"),
+        (r"$\left(-1\right)%s = %s$" % (a, a), r"$\left(-1\right)%s = -%s$ and $-%s \ne %s$ (since $%s \ne %s$)"
+         % (a, a, a, a, a, o), "doi"),
+    ]
+    return dung, sai
+
+
+def L10_C4_B9_NB043_SA_A_01(socau, dang=2):
+    r"""Trả lời ngắn - bản trả lời ngắn của NB043_MC_A (cùng Dang): định nghĩa vectơ $k\vec a$ (hướng, độ dài, $0\vec
+    a$, vectơ đối); bốn khẳng định, hỏi có bao nhiêu khẳng định đúng (sai). Mức NB, NGOÀI YCCĐ.
+
+    CLAUDE THEM 19/11/2026 - co Lan duyet lai.
+    """
+    a = _B9_A
+    cau = ""
+    for _ in range(socau):
+        dung, sai = _b9_nb043_kho()
+        mo = r"Given a vector $%s \ne %s$." % (a, _B9_0)
+        giai_mo = (r"For $k \ne 0$: the vector $k%s$ has the same direction as $%s$ if $k > 0$, the opposite direction to $%s$ if $k < 0$, and $\left|k%s\right| = \left|k\right|\cdot\left|%s\right|$; also $0%s = %s$.\\ "
+                   r""
+                   % (a, a, a, a, a, a, _B9_0))
+        cau += _b9_dem(mo, dung, sai, dang, giai_mo=giai_mo)
+    return cau
+
+
+# ---------------------------------------------------------------------
+# NB044: tính chất phép nhân số với vectơ, dạng chữ k, l - NGOÀI YCCĐ
+# ---------------------------------------------------------------------
+def _b9_nb044_kho():
+    """Kho đẳng thức với chữ $k$, $l$; chân trị tính bằng ba bộ số ngẫu nhiên ($k$, $l$ thực; $\\vec a$, $\\vec b$
+    là số phức). Mỗi mục: (vế trái, vế phải, hàm trái, hàm phải, khoá, lí do khi đúng, lí do khi sai)."""
+    a, b, o = _B9_A, _B9_B, _B9_0
+    cap = [
+        (r"k\left(%s + %s\right)" % (a, b), r"k%s + k%s" % (a, b), lambda k, l, A, B: k * (A + B),
+         lambda k, l, A, B: k * A + k * B, "k(a+b)", "scalar multiplication of vectors distributes over vector addition", ""),
+        (r"k\left(%s + %s\right)" % (a, b), r"k%s + %s" % (a, b), lambda k, l, A, B: k * (A + B),
+         lambda k, l, A, B: k * A + B, "k(a+b)", "", r"the correct statement is $k\left(%s + %s\right) = k%s + k%s$" % (a, b, a, b)),
+        (r"k\left(%s - %s\right)" % (a, b), r"k%s - k%s" % (a, b), lambda k, l, A, B: k * (A - B),
+         lambda k, l, A, B: k * A - k * B, "k(a-b)", "scalar multiplication of vectors distributes over vector subtraction", ""),
+        (r"k\left(%s - %s\right)" % (a, b), r"k%s + k%s" % (a, b), lambda k, l, A, B: k * (A - B),
+         lambda k, l, A, B: k * A + k * B, "k(a-b)", "", r"the correct statement is $k\left(%s - %s\right) = k%s - k%s$" % (a, b, a, b)),
+        (r"\left(k + l\right)%s" % a, r"k%s + l%s" % (a, a), lambda k, l, A, B: (k + l) * A,
+         lambda k, l, A, B: k * A + l * A, "(k+l)a", "scalar multiplication of a vector distributes over addition of scalars", ""),
+        (r"\left(k + l\right)%s" % a, r"\left(kl\right)%s" % a, lambda k, l, A, B: (k + l) * A,
+         lambda k, l, A, B: k * l * A, "(k+l)a", "", r"the correct statement is $\left(k + l\right)%s = k%s + l%s$" % (a, a, a)),
+        (r"\left(k - l\right)%s" % a, r"k%s - l%s" % (a, a), lambda k, l, A, B: (k - l) * A,
+         lambda k, l, A, B: k * A - l * A, "(k-l)a", "scalar multiplication of a vector distributes over subtraction of scalars", ""),
+        (r"\left(k - l\right)%s" % a, r"k%s + l%s" % (a, a), lambda k, l, A, B: (k - l) * A,
+         lambda k, l, A, B: k * A + l * A, "(k-l)a", "", r"the correct statement is $\left(k - l\right)%s = k%s - l%s$" % (a, a, a)),
+        (r"k\left(l%s\right)" % a, r"\left(kl\right)%s" % a, lambda k, l, A, B: k * (l * A),
+         lambda k, l, A, B: k * l * A, "k(la)", "this is the associative property", ""),
+        (r"k\left(l%s\right)" % a, r"\left(k + l\right)%s" % a, lambda k, l, A, B: k * (l * A),
+         lambda k, l, A, B: (k + l) * A, "k(la)", "", r"the correct statement is $k\left(l%s\right) = \left(kl\right)%s$" % (a, a)),
+        (r"1%s" % a, a, lambda k, l, A, B: A, lambda k, l, A, B: A, "1a", r"$1\overrightarrow{a} = \overrightarrow{a}$ "
+         r"for every vector $\overrightarrow{a}$", ""),
+        (r"\left(-1\right)%s" % a, r"-%s" % a, lambda k, l, A, B: -A, lambda k, l, A, B: -A, "(-1)a",
+         r"$\left(-1\right)%s$ is the opposite vector of $%s$" % (a, a), ""),
+        (r"\left(-1\right)%s" % a, a, lambda k, l, A, B: -A, lambda k, l, A, B: A, "(-1)a", "",
+         r"$\left(-1\right)%s = -%s$, which differs from $%s$ when $%s \ne %s$" % (a, a, a, a, o)),
+        (r"k%s" % o, o, lambda k, l, A, B: 0, lambda k, l, A, B: 0, "k0", r"$k%s = %s$ for every real number $k$" % (o, o), ""),
+    ]
+    thu = [(random.uniform(-9, 9), random.uniform(-9, 9), complex(random.uniform(-9, 9), random.uniform(-9, 9)),
+            complex(random.uniform(-9, 9), random.uniform(-9, 9))) for _ in range(3)]
+    dung, sai = [], []
+    for tr, ph, ft, fp, khoa, ld_d, ld_s in cap:
+        bang = all(abs(ft(*x) - fp(*x)) < 1e-9 for x in thu)
+        (dung if bang else sai).append((r"$%s = %s$" % (tr, ph), ld_d if bang else ld_s, khoa))
+    return dung, sai
+
+
+def L10_C4_B9_NB044_SA_A_01(socau, dang=2):
+    r"""Trả lời ngắn - bản trả lời ngắn của NB044_MC_A (cùng Dang): tính chất của phép nhân một số với một vectơ,
+    dạng chữ $k$, $l$; bốn đẳng thức, hỏi có bao nhiêu đẳng thức luôn đúng (không phải luôn đúng). Chân trị tính
+    bằng ba bộ số ngẫu nhiên. Mức NB, NGOÀI YCCĐ.
+
+    CLAUDE THEM 19/11/2026 - co Lan duyet lai.
+    """
+    hoi = (r"Among the following equalities, how many are \textbf{always true}?",
+           r"Among the following equalities, how many are \textbf{not always true}?",
+           "always true", "not always true", "always-true equality(ies)", "not-always-true equality(ies)")
+    cau = ""
+    for _ in range(socau):
+        dung, sai = _b9_nb044_kho()
+        mo = r"Given two vectors $%s$, $%s$ and two arbitrary real numbers $k$, $l$." % (_B9_A, _B9_B)
+        cau += _b9_dem(mo, dung, sai, dang, hoi)
+    return cau
+
+
+# ---------------------------------------------------------------------
+# NB045: điều kiện hai vectơ cùng phương, b = k.a - NGOÀI YCCĐ
+# ---------------------------------------------------------------------
+def _b9_nb045_kho():
+    """Kho khẳng định về $\\vec b = k\\vec a$ ($\\vec a \\ne \\vec 0$): cùng phương, cùng / ngược hướng, độ dài."""
+    a, b, o = _B9_A, _B9_B, _B9_0
+    p = random.choice([2, 3, 4, 5])
+    dl = "by the definition of the product of a number and a vector"
+    dung = [
+        (r"Vectors $%s$ and $%s$ are collinear" % (a, b),
+         r"for $%s \ne %s$, vectors $%s$, $%s$ are collinear if and only if there is a number $k$ such that $%s = k%s$" % (a, o, a, b, b, a),
+         "phuong"),
+        (r"If $k > 0$ then $%s$ has the same direction as $%s$" % (b, a), dl, "duong"),
+        (r"If $k < 0$ then $%s$ has the opposite direction to $%s$" % (b, a), dl, "am"),
+        (r"$\left|%s\right| = \left|k\right|\cdot\left|%s\right|$" % (b, a), dl, "do_dai"),
+        (r"If $k = -1$ then $%s$ and $%s$ are opposite vectors" % (a, b), r"then $%s = -%s$" % (b, a), "doi"),
+        (r"If $k = %d$ then $\left|%s\right| = %d\left|%s\right|$" % (p, b, p, a),
+         r"$\left|%s\right| = \left|%d\right|\cdot\left|%s\right|$" % (b, p, a), "gap"),
+        (r"If $k = 0$ then $%s = %s$" % (b, o), r"$0%s = %s$" % (a, o), "khong"),
+    ]
+    sai = [
+        (r"Vectors $%s$ and $%s$ are collinear only when $k > 0$" % (a, b),
+         r"when $k < 0$ the two vectors have opposite directions but are still collinear", "phuong"),
+        (r"If $k > 0$ then $%s$ has the opposite direction to $%s$" % (b, a), r"$k > 0$ means the two vectors have the same direction", "duong"),
+        (r"If $k < 0$ then $%s$ has the same direction as $%s$" % (b, a), r"$k < 0$ means the two vectors have opposite directions", "am"),
+        (r"$\left|%s\right| = k\left|%s\right|$" % (b, a),
+         r"when $k < 0$ the right side is negative; the correct statement is $\left|%s\right| = \left|k\right|\cdot\left|%s\right|$" % (b, a), "do_dai"),
+        (r"If $k = -1$ then $%s = %s$" % (b, a), r"then $%s = -%s$, but $%s \ne %s$" % (b, a, a, o), "doi"),
+        (r"If $k = %d$ then $\left|%s\right| = %d\left|%s\right|$" % (p, a, p, b),
+         r"the correct statement is $\left|%s\right| = %d\left|%s\right|$" % (b, p, a), "gap"),
+        (r"$\left|%s\right| = \left|%s\right|$ for every real number $k$" % (b, a),
+         r"$\left|%s\right| = \left|k\right|\cdot\left|%s\right|$, which equals $\left|%s\right|$ only when $k = 1$ or $k = -1$"
+         % (b, a, a), "bang"),
+    ]
+    return dung, sai
+
+
+def L10_C4_B9_NB045_SA_A_01(socau, dang=2):
+    r"""Trả lời ngắn - bản trả lời ngắn của NB045_MC_A (cùng Dang): $\vec a \ne \vec 0$, $\vec b = k\vec a$; bốn khẳng
+    định về cùng phương, cùng / ngược hướng, độ dài; hỏi có bao nhiêu khẳng định đúng (sai). Mức NB, NGOÀI YCCĐ.
+
+    CLAUDE THEM 19/11/2026 - co Lan duyet lai.
+    """
+    cau = ""
+    for _ in range(socau):
+        dung, sai = _b9_nb045_kho()
+        mo = r"Given a vector $%s \ne %s$ and a vector $%s = k%s$ where $k$ is a real number." % (_B9_A, _B9_0, _B9_B, _B9_A)
+        cau += _b9_dem(mo, dung, sai, dang)
+    return cau
+
+
+# ---------------------------------------------------------------------
+# NB047, NB048: điều kiện cần và đủ để I là trung điểm / G là trọng tâm - NGOÀI YCCĐ
+# ---------------------------------------------------------------------
+def _b9_la_cd(l, r, ten, phu, X, vi_tri):
+    """Đẳng thức l = r có phải ĐIỀU KIỆN CẦN VÀ ĐỦ để điểm X nằm ở vi_tri(E) không: đúng khi X ở vị trí ấy (mọi bộ
+    toạ độ của các điểm còn lại, kể cả điểm M bất kì) và sai khi X lấy ngẫu nhiên."""
+    def env(ngau_nhien):
+        ra = []
+        for _ in range(3):
+            E = {t: complex(random.uniform(-9, 9), random.uniform(-9, 9)) for t in ten}
+            phu(E)
+            E[X] = complex(random.uniform(-9, 9), random.uniform(-9, 9)) if ngau_nhien else vi_tri(E)
+            ra.append(E)
+        return ra
+    return _b5_bang(l, r, env(False)) and not _b5_bang(l, r, env(True))
+
+
+def _b9_kho_cd(kho, ten, phu, X, vi_tri, M, thu_cong, khoas=None, thu_khoas=None):
+    """kho: [(l, r, kì vọng, lí do)] -> (đúng, sai) dạng (tex, lí do, khoá). Chân trị do _b9_la_cd TÍNH; lệch kì vọng
+    thì báo lỗi ngay (người viết hàm gõ sai). thu_cong: mục không phải đẳng thức vectơ (vd độ dài), chân trị cho sẵn."""
+    dung, sai = [], []
+    for i_kho, (l, r, kv, ld) in enumerate(kho):
+        tex = r"$%s = %s$" % (l.tex, r.tex)
+        if M in tex:
+            tex += r" for every point $%s$" % M
+        ok = _b9_la_cd(l, r, ten, phu, X, vi_tri)
+        if ok != kv:
+            raise ValueError("chan tri sai: %s" % tex)
+        (dung if ok else sai).append((tex, ld, l.tex, khoas[i_kho] if khoas else None))
+    for i_tc, (tex, kv, ld, khoa) in enumerate(thu_cong):
+        (dung if kv else sai).append((tex, ld, khoa, thu_khoas[i_tc] if thu_khoas else None))
+    return dung, sai
+
+
+def _b9_nb047_kho():
+    A, B, I, M = random.choice([("A", "B", "I", "M"), ("M", "N", "I", "O"), ("P", "Q", "K", "M"), ("E", "F", "I", "O")])
+    v = _b5_vt
+    AI, IB, IA, AB, MI = _vt(A, I), _vt(I, B), _vt(I, A), _vt(A, B), _vt(M, I)
+    kho = [
+        (_b5_cong(v(I, A), v(I, B)), _B5_0, True,
+         r"$%s$, $%s$ are opposite vectors: $%s$ lies between $%s$ and $%s$ and $%s%s = %s%s$" % (IA, IB, I, A, B, I, A, I, B)),
+        (v(A, I), v(I, B), True, r"$%s$ lies between $%s$ and $%s$ (the two vectors have the same direction) and $%s%s = %s%s$" % (I, A, B, A, I, I, B)),
+        (v(A, B), _b5_nhan(2, v(A, I)), True, r"$%s$ lies on ray $%s%s$ and $%s%s = \dfrac{1}{2}%s%s$" % (I, A, B, A, I, A, B)),
+        (v(I, B), _b5_nhan(_Fr5(1, 2), v(A, B)), True,
+         r"$%s$ lies on segment $%s%s$ and $%s%s = \dfrac{1}{2}%s%s$" % (I, A, B, I, B, A, B)),
+        (_b5_cong(v(M, A), v(M, B)), _b5_nhan(2, v(M, I)), True,
+         r"taking $%s$ equal to $%s$ gives $%s + %s = %s$, so $%s$ is the midpoint; conversely, the midpoint satisfies this equality for every point $%s$"
+         r"" % (M, I, IA, IB, _B9_0, I, M)),
+        (v(I, A), v(I, B), False, r"$%s = %s$ implies $%s$ coincides with $%s$, contradicting the hypothesis" % (IA, IB, A, B)),
+        (_b5_cong(v(I, A), v(I, B)), v(A, B), False,
+         r"when $%s$ is the midpoint, $%s + %s = %s \ne %s$" % (I, IA, IB, _B9_0, AB)),
+        (v(A, B), _b5_nhan(2, v(I, A)), False,
+         r"this equality gives $%s = -\dfrac{1}{2}%s$: $%s$ lies outside segment $%s%s$" % (AI, AB, I, A, B)),
+        (_b5_cong(v(M, A), v(M, B)), v(M, I), False,
+         r"when $%s$ is the midpoint, $%s + %s = 2%s$" % (I, _vt(M, A), _vt(M, B), MI)),
+        (_b5_tru(v(I, A), v(I, B)), _B5_0, False,
+         r"$%s - %s = %s \ne %s$ for every point $%s$" % (IA, IB, _vt(B, A), _B9_0, I)),
+    ]
+    thu_cong = [(r"$%s%s = %s%s$" % (I, A, I, B), False,
+                 r"every point on the perpendicular bisector of segment $%s%s$ satisfies $%s%s = %s%s$" % (A, B, I, A, I, B), "do_dai")]
+    phu = lambda E: None
+    dung, sai = _b9_kho_cd(kho, [A, B, M], phu, I, lambda E: (E[A] + E[B]) / 2, M, thu_cong,
+                           [None] * 5 + [1, 1, 3, 2, 4], [5])
+    return (A, B, I, M), dung, sai
+
+
+def _b9_nb048_kho():
+    A, B, C, G, I, M = random.choice([("A", "B", "C", "G", "I", "M"), ("M", "N", "P", "G", "I", "O"),
+                                      ("D", "E", "F", "G", "K", "M"), ("A", "B", "C", "G", "M", "O")])
+    v = _b5_vt
+    AG, GI, AI, GA = _vt(A, G), _vt(G, I), _vt(A, I), _vt(G, A)
+    kho = [
+        (_b5_cong(v(G, A), v(G, B), v(G, C)), _B5_0, True, "this is the centroid property of a triangle"),
+        (_b5_cong(v(M, A), v(M, B), v(M, C)), _b5_nhan(3, v(M, G)), True,
+         r"taking $%s$ equal to $%s$ gives $%s + %s + %s = %s$; conversely, the centroid satisfies this equality for every point $%s$"
+         % (M, G, GA, _vt(G, B), _vt(G, C), _B9_0, M)),
+        (v(A, G), _b5_nhan(_Fr5(2, 3), v(A, I)), True,
+         r"$%s$ lies on the median $%s%s$ and $%s%s = \dfrac{2}{3}%s%s$" % (G, A, I, A, G, A, I)),
+        (v(G, A), _b5_nhan(-2, v(G, I)), True,
+         r"$%s$ lies between $%s$ and $%s$ (the two vectors have opposite directions) and $%s%s = 2%s%s$, that is $%s%s = \dfrac{2}{3}%s%s$"
+         % (G, A, I, G, A, G, I, A, G, A, I)),
+        (v(A, G), _b5_nhan(2, v(G, I)), True,
+         r"$%s$ lies between $%s$ and $%s$ and $%s%s = 2%s%s$, that is $%s%s = \dfrac{2}{3}%s%s$" % (G, A, I, A, G, G, I, A, G, A, I)),
+        (v(A, I), _b5_nhan(3, v(G, I)), True,
+         r"$%s$ lies on segment $%s%s$ and $%s%s = \dfrac{1}{3}%s%s$" % (G, A, I, G, I, A, I)),
+        (_b5_cong(v(G, A), v(G, B)), v(G, C), False,
+         r"when $%s$ is the centroid, $%s + %s = -%s$" % (G, GA, _vt(G, B), _vt(G, C))),
+        (v(A, G), _b5_nhan(_Fr5(1, 3), v(A, I)), False, r"the centroid satisfies $%s = \dfrac{2}{3}%s$" % (AG, AI)),
+        (v(G, A), _b5_nhan(2, v(G, I)), False,
+         r"the centroid satisfies $%s = -2%s$ (the two vectors have opposite directions)" % (GA, GI)),
+        (_b5_cong(v(M, A), v(M, B), v(M, C)), v(M, G), False,
+         r"when $%s$ is the centroid, $%s + %s + %s = 3%s$" % (G, _vt(M, A), _vt(M, B), _vt(M, C), _vt(M, G))),
+        (v(A, I), _b5_nhan(3, v(I, G)), False, r"the centroid satisfies $%s = 3%s$ (same direction as $%s$)" % (AI, GI, AI)),
+        (v(A, G), _b5_nhan(_Fr5(2, 3), v(A, B)), False,
+         r"the point satisfying this equality lies on side $%s%s$ and is not the centroid" % (A, B)),
+    ]
+    thu_cong = [(r"$%s%s = %s%s = %s%s$" % (G, A, G, B, G, C), False,
+                 r"the point equidistant from the three vertices is the circumcenter, which in general is not the centroid", "do_dai")]
+
+    def phu(E):
+        E[I] = (E[B] + E[C]) / 2
+    dung, sai = _b9_kho_cd(kho, [A, B, C, M], phu, G, lambda E: (E[A] + E[B] + E[C]) / 3, M, thu_cong,
+                           [None] * 6 + [1, 5, 5, 2, 3, 3], [4])
+    return (A, B, C, G, I, M), dung, sai
+
+
+def L10_C4_B9_NB047_MC_A_01(socau, dang=1):
+    r"""Trắc nghiệm - điều kiện cần và đủ (hệ thức vectơ) để $I$ là trung điểm của đoạn $AB$; nhiễu: $\vec{IA} =
+    \vec{IB}$, $IA = IB$ (chỉ độ dài), sai hệ số, sai hướng. Chân trị TÍNH bằng toạ độ. Mức NB, NGOÀI YCCĐ.
+
+    CLAUDE THEM 19/11/2026 - co Lan duyet lai.
+    """
+    cau = ""
+    for _ in range(socau):
+        (A, B, I, M), dung, sai = _b9_nb047_kho()
+        d, s3 = _b9_chon_mc(dung, sai)
+        debai = (r"Given two distinct points $%s$, $%s$. The necessary and sufficient condition for the point $%s$ to be the midpoint of segment $%s%s$ is"
+                 r"" % (A, B, I, A, B))
+        giai = _b9_giai_mc(d, s3, ("is a necessary and sufficient condition", "is not a necessary and sufficient condition"))
+        cau += MC_SA_answer_text(debai, d[0], [_lk(x[3] if len(x) > 3 else None, x[0]) for x in s3], giai, 0, 0, dang)
+    return cau
+
+
+def L10_C4_B9_NB047_SA_A_01(socau, dang=2):
+    r"""Trả lời ngắn - bản trả lời ngắn của NB047_MC_A (cùng Dang): bốn điều kiện, hỏi có bao nhiêu điều kiện là
+    (không là) điều kiện cần và đủ để $I$ là trung điểm của $AB$. Mức NB, NGOÀI YCCĐ.
+
+    CLAUDE THEM 19/11/2026 - co Lan duyet lai.
+    """
+    cau = ""
+    for _ in range(socau):
+        (A, B, I, M), dung, sai = _b9_nb047_kho()
+        doan = "$%s%s$" % (A, B)
+        hoi = (r"Among the following conditions, how many \textbf{are} necessary and sufficient conditions for $%s$ to be the midpoint of segment %s?"
+               r"" % (I, doan),
+               r"Among the following conditions, how many \textbf{are not} necessary and sufficient conditions for $%s$ to be the midpoint of segment %s?"
+               r"" % (I, doan),
+               "is a necessary and sufficient condition", "is not a necessary and sufficient condition",
+               "necessary and sufficient condition(s)", "condition(s) that are not necessary and sufficient")
+        mo = r"Given two distinct points $%s$, $%s$ and a point $%s$." % (A, B, I)
+        cau += _b9_dem(mo, dung, sai, dang, hoi)
+    return cau
+
+
+def _b9_mo_tam_giac(ten, I, cac_tex, them=""):
+    """Câu dẫn tam giác: chỉ nêu trung điểm I của cạnh đối khi I có mặt trong các mục."""
+    A, B, C = ten
+    mo = r"Given triangle $%s%s%s$%s" % (A, B, C, them)
+    if _b9_co_diem(cac_tex, I):
+        mo += r", $%s$ the midpoint of side $%s%s$" % (I, B, C)
+    return mo + "."
+
+
+def L10_C4_B9_NB048_MC_A_01(socau, dang=1):
+    r"""Trắc nghiệm - điều kiện cần và đủ (hệ thức vectơ) để $G$ là trọng tâm tam giác $ABC$ ($I$ là trung điểm $BC$);
+    nhiễu: sai hệ số, sai hướng, $GA = GB = GC$ (tâm ngoại tiếp). Chân trị TÍNH bằng toạ độ. Mức NB, NGOÀI YCCĐ.
+
+    CLAUDE THEM 19/11/2026 - co Lan duyet lai.
+    """
+    cau = ""
+    for _ in range(socau):
+        (A, B, C, G, I, M), dung, sai = _b9_nb048_kho()
+        d, s3 = _b9_chon_mc(dung, sai)
+        debai = (_b9_mo_tam_giac((A, B, C), I, [d[0]] + [x[0] for x in s3]) +
+                 r" The necessary and sufficient condition for the point $%s$ to be the centroid of triangle $%s%s%s$ is" % (G, A, B, C))
+        giai = _b9_giai_mc(d, s3, ("is a necessary and sufficient condition", "is not a necessary and sufficient condition"))
+        cau += MC_SA_answer_text(debai, d[0], [_lk(x[3] if len(x) > 3 else None, x[0]) for x in s3], giai, 0, 0, dang)
+    return cau
+
+
+def L10_C4_B9_NB048_SA_A_01(socau, dang=2):
+    r"""Trả lời ngắn - bản trả lời ngắn của NB048_MC_A (cùng Dang): bốn điều kiện, hỏi có bao nhiêu điều kiện là
+    (không là) điều kiện cần và đủ để $G$ là trọng tâm tam giác. Mức NB, NGOÀI YCCĐ.
+
+    CLAUDE THEM 19/11/2026 - co Lan duyet lai.
+    """
+    cau = ""
+    for _ in range(socau):
+        (A, B, C, G, I, M), dung, sai = _b9_nb048_kho()
+        tg = "$%s%s%s$" % (A, B, C)
+        hoi = (r"Among the following conditions, how many \textbf{are} necessary and sufficient conditions for the point $%s$ to be the centroid of triangle %s?"
+               r"" % (G, tg),
+               r"Among the following conditions, how many \textbf{are not} necessary and sufficient conditions for the point $%s$ to be the centroid of triangle %s?"
+               r"" % (G, tg),
+               "is a necessary and sufficient condition", "is not a necessary and sufficient condition",
+               "necessary and sufficient condition(s)", "condition(s) that are not necessary and sufficient")
+        mo = lambda cac, A=A, B=B, C=C, I=I: _b9_mo_tam_giac((A, B, C), I, cac)
+        cau += _b9_dem(mo, dung, sai, dang, hoi)
+    return cau
+
+
+# ---------------------------------------------------------------------
+# TH043_MC_A (mới, bản trắc nghiệm của TH043_SA_A) - độ dài vectơ k.a với số cụ thể
+# ---------------------------------------------------------------------
+def L10_C4_B9_TH043_MC_A_01(socau, dang=1):
+    r"""Trắc nghiệm - bản trắc nghiệm của TH043_SA_A (cùng Dang): biết $\left|\vec a\right|$ tính độ dài $k\vec a$,
+    hoặc biết $\vec b = k\vec a$ và $\left|\vec b\right|$ tính $\left|\vec a\right|$. Dùng chung thân hàm
+    TH043_SA_A_01 với dang = 1 (câu dẫn, đáp số, nhiễu như nhau; nhiễu luôn dương vì là độ dài).
+
+    19/11/2026: ID TH043_MC_A cũ (câu nhận biết định nghĩa) đã đổi thành NB043_MC_A (bảng
+    data/mapping/doi_id/L10_C4_20261119.json). CLAUDE THEM 19/11/2026 - co Lan duyet lai.
+    """
+    return L10_C4_B9_TH043_SA_A_01(socau, dang)
+
+
+# ---------------------------------------------------------------------
+# TH043_MC_B / SA_B: điểm chia đều đoạn thẳng (có hình) - tìm k
+# ---------------------------------------------------------------------
+def _b9_hinh_chia(ten):
+    """Đoạn thẳng với các điểm chia đều, chỉ ghi tên điểm."""
+    s = "\\begin{tikzpicture}[thick,scale=0.9]\n\\draw (0,0) -- (%s,0);\n" % _toa(1.3 * (len(ten) - 1))
+    for i, t in enumerate(ten):
+        s += "\\fill[black] (%s,0) circle[radius=1.4pt] node[below]{\\footnotesize $%s$};\n" % (_toa(1.3 * i), t)
+    return s + "\\end{tikzpicture}"
+
+
+def L10_C4_B9_TH043_MC_B_01(socau, dang=1):
+    r"""Trắc nghiệm (dang = 1) / trả lời ngắn (dang = 2, gọi từ SA_B) - đoạn $AB$ chia thành $n$ đoạn bằng nhau
+    ($n = 3..6$) bởi các điểm cho trên hình; tìm $k$ để $\vec{XY} = k\vec{ZT}$ (đếm số đoạn nhỏ, xét cùng / ngược
+    hướng). Trả lời ngắn chỉ lấy $k$ viết được trong 4 kí tự.
+
+    CLAUDE THEM 19/11/2026 - co Lan duyet lai.
+    """
+    cau = ""
+    so = 0
+    while so < socau:
+        n = random.randint(3, 6)
+        dau, cuoi, giua = random.choice([("A", "B", "MNPQR"), ("C", "D", "EFGHK"), ("M", "N", "PQRST")])
+        ten = [dau] + list(giua[:n - 1]) + [cuoi]
+        x, y = random.sample(range(n + 1), 2)
+        z, t = random.sample(range(n + 1), 2)
+        k = _Fr5(y - x, t - z)
+        if (x, y) == (z, t) or k == 1 or _b9_so(k, dang) is None:
+            continue
+        so += 1
+        X, Y, Z, T = ten[x], ten[y], ten[z], ten[t]
+        bang = " = ".join("%s%s" % (ten[i], ten[i + 1]) for i in range(n))
+        diem = ", ".join("$%s$" % c for c in ten[1:-1])
+        debai = (r"On segment $%s%s$ take the points %s such that $%s$ (as in the figure). Find the real number $k$ such that "
+                 r"$%s = k%s$." % (dau, cuoi, diem, bang, _vt(X, Y), _vt(Z, T)))
+        huong = "same direction" if k > 0 else "opposite direction"
+        dd = lambda c: "d" if c == 1 else "%dd" % c
+        giai = (r"Let $d$ be the length of each small segment ($%s = d$). Then $%s%s = %s$ and $%s%s = %s$."
+                % (bang, X, Y, dd(abs(y - x)), Z, T, dd(abs(t - z))) + r"\\ " +
+                r"Vectors $%s$ and $%s$ have the %s, so $%s = %s%s$, that is $k = %s$."
+                % (_vt(X, Y), _vt(Z, T), huong, _vt(X, Y), _he5(k), _vt(Z, T), _b9_so(k, dang)))
+        cau += MC_SA_answer_const(debai, _b9_so(k, dang), _b9_nhieu_k(k, dang, (5, 6, 7, 7)), giai, _b9_hinh_chia(ten), 0, dang)
+    return cau
+
+
+def L10_C4_B9_TH043_SA_B_01(socau, dang=2):
+    r"""Trả lời ngắn - bản trả lời ngắn của TH043_MC_B (cùng Dang, gọi lại hàm MC với dang = 2).
+
+    CLAUDE THEM 19/11/2026 - co Lan duyet lai.
+    """
+    return L10_C4_B9_TH043_MC_B_01(socau, dang)
+
+
+# ---------------------------------------------------------------------
+# TH044_MC_A (mới, bản trắc nghiệm của TH044_SA_A) - tính chất với k, l là số cụ thể
+# ---------------------------------------------------------------------
+def _b9_th044_kho():
+    """Như kho của TH044_SA_A: k, l là số cụ thể; chân trị TÍNH bằng ba bộ vectơ ngẫu nhiên."""
+    k, l = random.sample([2, 3, 4, 5, -2, -3], 2)
+    while k + l == 0:
+        k, l = random.sample([2, 3, 4, 5, -2, -3], 2)
+    a, b = _b5_tu("a"), _b5_tu("b")
+    n = _b5_nhan
+    kl_tex = r"\left(%d %s %d\right)" % (k, "+" if l > 0 else "-", abs(l))
+    cap = [(n(k, _b5_cong(a, b)), _b5_cong(n(k, a), n(k, b))), (n(k, _b5_tru(a, b)), _b5_cong(n(k, a), n(-k, b))),
+           (n(k + l, a, kl_tex), _b5_cong(n(k, a), n(l, a))), (n(k, n(l, a)), n(k * l, a)),
+           (n(-k, _b5_tru(a, b)), _b5_cong(n(-k, a), n(k, b))),
+           (n(k, _b5_cong(a, b)), _b5_cong(n(k, a), b)), (n(k, _b5_tru(a, b)), _b5_cong(n(k, a), n(k, b))),
+           (n(k, _b5_tru(a, b)), _b5_tru(n(k, a), b)), (n(k, n(l, a)), n(k + l, a)),
+           (n(k + l, a, kl_tex), n(k * l, a)), (n(-k, _b5_tru(a, b)), _b5_tru(n(-k, a), n(k, b)))]
+    envs = [{t: complex(random.uniform(-9, 9), random.uniform(-9, 9)) for t in "ab"} for _ in range(3)]
+    ma_cap = [None, None, None, None, None, 1, 4, 1, 3, 2, 4]      # mã lỗi từng cặp khi cặp đó sai (02/12/2026)
+    dung, sai = [], []
+    for (x, y), mc in zip(cap, ma_cap):
+        (dung if _b5_bang(x, y, envs) else sai).append((r"$%s = %s$" % (x.tex, y.tex), _b5_ly_tu(x, y, envs, "ab"), x.tex, mc))
+    return dung, sai
+
+
+def L10_C4_B9_TH044_MC_A_01(socau, dang=1):
+    r"""Trắc nghiệm - bản trắc nghiệm của TH044_SA_A (cùng Dang): với hai số cụ thể $k$, $l$ và hai vectơ tuỳ ý, chọn
+    đẳng thức đúng (phân phối với cộng vectơ, với cộng số, kết hợp); nhiễu bỏ sót hệ số, sai dấu, nhầm cộng số thành
+    nhân số. Chân trị tính bằng ba bộ vectơ ngẫu nhiên.
+
+    19/11/2026: ID TH044_MC_A cũ (dạng chữ k, l - nhận biết) đã đổi thành NB044_MC_A. CLAUDE THEM 19/11/2026 - co Lan
+    duyet lai.
+    """
+    cau = ""
+    for _ in range(socau):
+        dung, sai = _b9_th044_kho()
+        d, s3 = _b9_chon_mc(dung, sai)
+        debai = (r"Given two arbitrary vectors $%s$, $%s$. Which of the following equalities is \textbf{true}?" % (_B9_A, _B9_B))
+        giai = _b9_giai_mc(d, s3, ("true", "sai"))
+        cau += MC_SA_answer_text(debai, d[0], [_lk(x[3] if len(x) > 3 else None, x[0]) for x in s3], giai, 0, 0, dang)
+    return cau
+
+
+# ---------------------------------------------------------------------
+# TH044_MC_B / SA_B: rút gọn biểu thức về dạng m.a + n.b
+# ---------------------------------------------------------------------
+def _b9_viet_hang(ds):
+    """Viết tổng c1.v1 + c2.v2 + ... theo thứ tự, giữ nguyên từng hạng tử (dùng trong lời giải khai triển)."""
+    ra = ""
+    for i, (c, vt) in enumerate(ds):
+        if c == 0:
+            continue
+        hs = "" if abs(c) == 1 else str(abs(c))
+        if not ra:
+            ra = ("-" if c < 0 else "") + hs + vt
+        else:
+            ra += (" - " if c < 0 else " + ") + hs + vt
+    return ra or _B9_0
+
+
+def _b9_th044b_de():
+    while True:
+        p = random.choice([2, 3, 4, -2, -3])
+        r = random.choice([2, 3, 4, -2, -3, -4])
+        x1, y1, x2, y2 = [random.choice([1, 2, 3, -1, -2, -3]) for _ in range(4)]
+        m, n = p * x1 + r * x2, p * y1 + r * y2
+        if m and n and abs(m) <= 20 and abs(n) <= 20:
+            break
+    a, b = _B9_A, _B9_B
+    u = r"%d\left(%s\right) %s %d\left(%s\right)" % (p, _bt_ij(x1, y1, a, b), "+" if r > 0 else "-", abs(r),
+                                                     _bt_ij(x2, y2, a, b))
+    hang = _b9_viet_hang([(p * x1, a), (p * y1, b), (r * x2, a), (r * y2, b)])
+    giai = r"$\overrightarrow{u} = %s = %s$." % (hang, _bt_ij(m, n, a, b))
+    return (p, r, x1, y1, x2, y2, m, n), u, giai
+
+
+def L10_C4_B9_TH044_MC_B_01(socau, dang=1):
+    r"""Trắc nghiệm - rút gọn $\vec u = p(x_1\vec a + y_1\vec b) + r(x_2\vec a + y_2\vec b)$ về dạng $m\vec a + n\vec
+    b$; nhiễu: quên nhân hệ số vào số hạng thứ hai trong ngoặc, sai dấu khi nhân số âm, đổi chỗ hệ số.
+
+    CLAUDE THEM 19/11/2026 - co Lan duyet lai.
+    """
+    a, b = _B9_A, _B9_B
+    cau = ""
+    for _ in range(socau):
+        (p, r, x1, y1, x2, y2, m, n), u, giai = _b9_th044b_de()
+        dung = _bt_ij(m, n, a, b)
+        ung = [(p * x1 + r * x2, y1 + r * y2, 5), (p * x1 - r * x2, p * y1 - r * y2, 6), (n, m, 7), (m, -n, 6),
+               (-m, n, 6), (p * x1 + x2, p * y1 + y2, 5)]
+        nhieu, ma_nh = [], {}
+        for c in ung:
+            s = _bt_ij(c[0], c[1], a, b)
+            if (c[0], c[1]) != (m, n) and s not in nhieu:
+                nhieu.append(s)
+                ma_nh[s] = c[2]
+        debai = (r"Given two vectors $%s$, $%s$ and the vector $\overrightarrow{u} = %s$. Which of the following statements is \textbf{true}?"
+                 % (a, b, u))
+        cau += MC_SA_answer_text(debai, r"$\overrightarrow{u} = %s$" % dung,
+                                 [_lk(ma_nh[s], r"$\overrightarrow{u} = %s$" % s) for s in nhieu], giai, 0, 0, dang)
+    return cau
+
+
+def L10_C4_B9_TH044_SA_B_01(socau, dang=2):
+    r"""Trả lời ngắn - bản trả lời ngắn của TH044_MC_B (cùng Dang): $\vec a$, $\vec b$ không cùng phương (để $m$, $n$
+    xác định duy nhất); rút gọn $\vec u = m\vec a + n\vec b$ rồi tính $m + n$, $m - n$ hoặc $mn$.
+
+    CLAUDE THEM 19/11/2026 - co Lan duyet lai.
+    """
+    a, b = _B9_A, _B9_B
+    cau = ""
+    so = 0
+    while so < socau:
+        (p, r, x1, y1, x2, y2, m, n), u, giai = _b9_th044b_de()
+        hoi, dap = random.choice([("m + n", m + n), ("m - n", m - n), ("mn", m * n)])
+        if len(str(dap)) > 4:
+            continue
+        so += 1
+        debai = (r"Given two non-collinear vectors $%s$, $%s$ and the vector $\overrightarrow{u} = %s$. Suppose $\overrightarrow{u} = m%s + n%s$ where $m$, $n$ are real numbers. Find $%s$."
+                 r""
+                 % (a, b, u, a, b, hoi))
+        giai2 = giai + r"\\ Hence $m = %d$, $n = %d$, so $%s = %d$." % (m, n, hoi, dap)
+        nhieu = [str(x) for x in (dap + 1, dap - 1, -dap, m - n if hoi != "m - n" else m + n, dap + 2)]
+        cau += MC_SA_answer_const(debai, str(dap), nhieu, giai2, 0, 0, dang)
+    return cau
+
+
+# ---------------------------------------------------------------------
+# TH045_MC_B / SA_B: a, b không cùng phương - vectơ cùng phương với u = p.a + q.b
+# ---------------------------------------------------------------------
+def L10_C4_B9_TH045_MC_B_01(socau, dang=1):
+    r"""Trắc nghiệm - $\vec a$, $\vec b$ không cùng phương, $\vec u = p\vec a + q\vec b$; chọn vectơ cùng phương với
+    $\vec u$ (đáp án $t\vec u$); nhiễu không cùng phương: đổi dấu một hệ số, đổi chỗ hệ số, chỉ nhân một hệ số.
+
+    CLAUDE THEM 19/11/2026 - co Lan duyet lai.
+    """
+    a, b = _B9_A, _B9_B
+    cau = ""
+    for _ in range(socau):
+        while True:
+            p, q = random.choice([1, 2, 3, -1, -2, -3, 4]), random.choice([1, 2, 3, -1, -2, -3, -4])
+            if abs(p) != abs(q):
+                break
+        t = random.choice([2, 3, -2, -3, -1])
+        dung = (t * p, t * q)
+        ung = [(t * p, -t * q, 5), (t * q, t * p, 6), (t * p, q, 7), (p, t * q, 7), (-t * p, t * q, 5),
+               (t * p + t, t * q, 7)]
+        nhieu, ma_nh = [], {}
+        for c in ung:
+            if c[0] * q - c[1] * p != 0 and _bt_ij(c[0], c[1], a, b) not in nhieu:
+                nhieu.append(_bt_ij(c[0], c[1], a, b))
+                ma_nh[nhieu[-1]] = c[2]
+        u = _bt_ij(p, q, a, b)
+        debai = (r"Given two non-collinear vectors $%s$, $%s$ and $\overrightarrow{u} = %s$. Which of the following vectors is collinear with the vector $\overrightarrow{u}$?"
+                 r"" % (a, b, u))
+        giai = (r"$%s = %d\left(%s\right) = %d\overrightarrow{u}$, so this vector is collinear with $\overrightarrow{u}$."
+                % (_bt_ij(*dung, a, b), t, u, t) + r"\\ " +
+                r"For the other vectors, the two coefficients of $%s$ and $%s$ are not in the ratio $%d$ to $%d$; since $%s$, $%s$ are not collinear, they cannot be written as $t\overrightarrow{u}$, that is, they are not collinear with "
+                r""
+                r"$\overrightarrow{u}$." % (a, b, p, q, a, b))
+        cau += MC_SA_answer_text(debai, "$%s$" % _bt_ij(*dung, a, b), [_lk(ma_nh[s], "$%s$" % s) for s in nhieu], giai, 0, 0, dang)
+    return cau
+
+
+def L10_C4_B9_TH045_SA_B_01(socau, dang=2):
+    r"""Trả lời ngắn - bản trả lời ngắn của TH045_MC_B (cùng Dang): $\vec a$, $\vec b$ không cùng phương; tìm $m$ để
+    $\vec u = p\vec a + q\vec b$ và $\vec v$ (một hệ số là $m$, hệ số kia cho sẵn) cùng phương.
+
+    CLAUDE THEM 19/11/2026 - co Lan duyet lai.
+    """
+    a, b = _B9_A, _B9_B
+    cau = ""
+    for _ in range(socau):
+        while True:
+            p, q = random.choice([1, 2, 3, -1, -2, -3, 4]), random.choice([1, 2, 3, -1, -2, -3, -4])
+            if abs(p) != abs(q):
+                break
+        t = random.choice([2, 3, -2, -3, 4, -4])
+        u = _bt_ij(p, q, a, b)
+        if random.random() < 0.5:
+            dap, biet = t * p, t * q
+            v = r"m%s %s %s" % (a, "+" if biet > 0 else "-", _bt_ij(abs(biet), 0, b, a))
+            so_sanh = r"comparing the coefficients of $%s$: $%d = %d t$, so $t = %d$" % (b, biet, q, t)
+            ket = r"$m = %d\cdot\left(%d\right) = %d$" % (t, p, dap)
+        else:
+            dap, biet = t * q, t * p
+            v = r"%s + m%s" % (_bt_ij(biet, 0, a, b), b)
+            so_sanh = r"comparing the coefficients of $%s$: $%d = %d t$, so $t = %d$" % (a, biet, p, t)
+            ket = r"$m = %d\cdot\left(%d\right) = %d$" % (t, q, dap)
+        debai = (r"Given two non-collinear vectors $%s$, $%s$. Find the real number $m$ such that the vectors $\overrightarrow{u} = %s$ and $\overrightarrow{v} = %s$ are collinear."
+                 r"" % (a, b, u, v))
+        giai = (r"Since $%s$, $%s$ are not collinear, $\overrightarrow{u} \ne %s$; $\overrightarrow{v}$ is collinear with $\overrightarrow{u}$ if and only if there is a number $t$ such that $\overrightarrow{v} = t\overrightarrow{u} = "
+                r""
+                r"t\left(%s\right)$." % (a, b, _B9_0, u) + r"\\ " +
+                r"Since $%s$, $%s$ are not collinear, the corresponding coefficients are equal; %s, which gives %s." % (a, b, so_sanh, ket))
+        nhieu = [str(x) for x in (-dap, dap + 1, dap - 1, t, -t, 2 * dap)]
+        cau += MC_SA_answer_const(debai, str(dap), nhieu, giai, 0, 0, dang)
+    return cau
+
+
+# ---------------------------------------------------------------------
+# TH046_MC_B / SA_B: ba điểm thẳng hàng từ đẳng thức vectơ (không dùng toạ độ)
+# ---------------------------------------------------------------------
+def L10_C4_B9_TH046_MC_B_01(socau, dang=1):
+    r"""Trắc nghiệm (dang = 1) / trả lời ngắn (dang = 2, gọi từ SA_B) - ba điểm thẳng hàng, KHÔNG dùng toạ độ:
+    kiểu 1: $\vec{AB} = p\vec a + q\vec b$, $\vec{AC} = tp\vec a + tq\vec b$ ($\vec a$, $\vec b$ không cùng phương);
+    kiểu 2: ba điểm phân biệt thoả $x\vec{AB} + y\vec{AC} = \vec 0$. Tìm $k$ để $\vec{AC} = k\vec{AB}$ (hoặc
+    $\vec{AB} = k\vec{AC}$), suy ra ba điểm thẳng hàng.
+
+    19/11/2026: TH046_MC_A / SA_A cũ (dùng toạ độ - kiến thức Bài 10) đã chuyển thành L10_C4_B10_TH052_MC_B / SA_B.
+    CLAUDE THEM 19/11/2026 - co Lan duyet lai.
+    """
+    a, b = _B9_A, _B9_B
+    cau = ""
+    so = 0
+    while so < socau:
+        A, B, C = random.choice([("A", "B", "C"), ("M", "N", "P"), ("D", "E", "F")])
+        AB, AC = _vt(A, B), _vt(A, C)
+        if random.random() < 0.5:
+            p, q = random.choice([1, 2, 3, -1, -2, 4]), random.choice([1, 2, 3, -1, -2, -3])
+            t = random.choice([2, 3, -2, -3, 4, _Fr5(1, 2), _Fr5(-1, 2), _Fr5(3, 2)])
+            if (t * p).denominator != 1 or (t * q).denominator != 1:
+                continue
+            nguoc = random.random() < 0.4          # hỏi AB = k.AC thay vì AC = k.AB
+            k = 1 / t if nguoc else t
+            X, Y = (AB, AC) if nguoc else (AC, AB)
+            if _b9_so(k, dang) is None:
+                continue
+            debai = (r"Given two non-collinear vectors $%s$, $%s$ and three points $%s$, $%s$, $%s$ satisfying $%s = %s$, $%s = %s$. Find the real number $k$ such that $%s = k%s$."
+                     r""
+                     % (a, b, A, B, C, AB, _bt_ij(p, q, a, b), AC, _bt_ij(int(t * p), int(t * q), a, b), X, Y))
+            giai = (r"We have $%s = %s = %s\left(%s\right) = %s%s$." % (AC, _bt_ij(int(t * p), int(t * q), a, b),
+                                                                    _b9_ps(t), _bt_ij(p, q, a, b), _he5(t), AB))
+            if nguoc:
+                giai += r" Hence $%s = %s%s$." % (AB, _he5(k), AC)
+        else:
+            x = random.choice([1, 2, 3, 4, -2, -3])
+            y = random.choice([1, 2, 3, 4, -1, -2, -3, -4, 6])
+            if x + y == 0:
+                continue
+            nguoc = random.random() < 0.5          # hỏi AC = k.AB
+            k = _Fr5(-x, y) if nguoc else _Fr5(-y, x)
+            X, Y = (AC, AB) if nguoc else (AB, AC)
+            if _b9_so(k, dang) is None:
+                continue
+            debai = (r"Given three distinct points $%s$, $%s$, $%s$ satisfying $%s = %s$. Find the real number $k$ such that $%s = k%s$."
+                     % (A, B, C, _bt_ij(x, y, AB, AC), _B9_0, X, Y))
+            if nguoc:
+                giai = r"From $%s = %s$ we get $%s%s = %s%s$, hence $%s = %s%s$." % (
+                    _bt_ij(x, y, AB, AC), _B9_0, _he5(y), AC, _he5(-x), AB, AC, _he5(k), AB)
+            else:
+                giai = r"From $%s = %s$ we get $%s%s = %s%s$, hence $%s = %s%s$." % (
+                    _bt_ij(x, y, AB, AC), _B9_0, _he5(x), AB, _he5(-y), AC, AB, _he5(k), AC)
+        so += 1
+        giai += (r"\\ So $k = %s$. Vectors $%s$, $%s$ are collinear and share the initial point $%s$, so the three points $%s$, $%s$, $%s$ are collinear."
+                 r"" % (_b9_so(k, dang), AB, AC, A, A, B, C))
+        cau += MC_SA_answer_const(debai, _b9_so(k, dang), _b9_nhieu_k(k, dang, (2, 1, 3, 3)), giai, 0, 0, dang)
+    return cau
+
+
+def L10_C4_B9_TH046_SA_B_01(socau, dang=2):
+    r"""Trả lời ngắn - bản trả lời ngắn của TH046_MC_B (cùng Dang, gọi lại hàm MC với dang = 2).
+
+    CLAUDE THEM 19/11/2026 - co Lan duyet lai.
+    """
+    return L10_C4_B9_TH046_MC_B_01(socau, dang)
+
+
+# ---------------------------------------------------------------------
+# TH047_MC_B / SA_B, TH048_MC_B / SA_B: tìm số k trong hệ thức vectơ (trung điểm, trọng tâm)
+# ---------------------------------------------------------------------
+def _b9_giai_thang_hang(X, Y, k, nen):
+    """Lời giải cho X = k.Y khi X, Y là hai vectơ cùng nằm trên một đường thẳng: hướng + tỉ số độ dài."""
+    huong = "same direction" if k > 0 else "opposite direction"
+    tl = (r"\left|%s\right| = \left|%s\right|" % (X, Y) if abs(k) == 1 else
+          r"\left|%s\right| = %s\left|%s\right|" % (X, _b9_ps(abs(k)), Y))
+    return nen + r"\\ " + r"Vectors $%s$ and $%s$ have the %s and satisfy $%s$, so $%s = %s%s$." % (X, Y, huong, tl, X, _he5(k), Y)
+
+
+def L10_C4_B9_TH047_MC_B_01(socau, dang=1):
+    r"""Trắc nghiệm (dang = 1) / trả lời ngắn (dang = 2, gọi từ SA_B) - $I$ là trung điểm của $AB$ ($M$ bất kì, chỉ
+    nêu khi dùng); tìm $k$ trong $\vec{AB} = k\vec{AI}$, $\vec{IA} = k\vec{AB}$, $\vec{MA} + \vec{MB} = k\vec{MI}$...
+    $k$ TÍNH bằng toạ độ ngẫu nhiên.
+
+    CLAUDE THEM 19/11/2026 - co Lan duyet lai.
+    """
+    cau = ""
+    for _ in range(socau):
+        A, B, I, M = random.choice([("A", "B", "I", "M"), ("M", "N", "I", "O"), ("P", "Q", "K", "M"), ("E", "F", "I", "O"),
+                                    ("C", "D", "O", "M"), ("H", "K", "J", "N"), ("X", "Y", "I", "M")])
+        v = _b5_vt
+        tong = _b5_cong(v(M, A), v(M, B))
+        kho = [(v(A, B), v(A, I)), (v(A, B), v(I, A)), (v(A, I), v(A, B)), (v(I, A), v(A, B)), (v(I, B), v(A, B)),
+               (v(B, A), v(B, I)), (v(B, A), v(I, B)), (v(I, A), v(I, B)), (v(B, I), v(B, A)), (v(I, B), v(B, A)),
+               (tong, v(M, I)), (tong, v(I, M))]
+        X, Y = random.choice(kho)
+
+        def rb(E):
+            E[I] = (E[A] + E[B]) / 2
+        k = _b9_ti_so(X, Y, _b5_env_diem([A, B, M], rb))
+        co_M = M in X.tex + Y.tex
+        debai = (r"Given $%s$ is the midpoint of segment $%s%s$%s. Find the real number $k$ such that $%s = k%s$."
+                 % (I, A, B, r" and $%s$ an arbitrary point" % M if co_M else "", X.tex, Y.tex))
+        if co_M:
+            giai = (r"Since $%s$ is the midpoint of $%s%s$, for every point $%s$: $%s = 2%s = -2%s$."
+                    % (I, A, B, M, X.tex, _vt(M, I), _vt(I, M)) + r"\\ So $%s = %s%s$." % (X.tex, _he5(k), Y.tex))
+        else:
+            giai = _b9_giai_thang_hang(X.tex, Y.tex, k, r"Since $%s$ is the midpoint of $%s%s$, $%s%s = %s%s = "
+                                       r"\dfrac{1}{2}%s%s$." % (I, A, B, A, I, I, B, A, B))
+        giai += r"\\ So $k = %s$." % _b9_so(k, dang)
+        cau += MC_SA_answer_const(debai, _b9_so(k, dang), _b9_nhieu_k(k, dang, (6, 6, 6, 6)), giai, 0, 0, dang)
+    return cau
+
+
+def L10_C4_B9_TH047_SA_B_01(socau, dang=2):
+    r"""Trả lời ngắn - bản trả lời ngắn của TH047_MC_B (cùng Dang, gọi lại hàm MC với dang = 2).
+
+    CLAUDE THEM 19/11/2026 - co Lan duyet lai.
+    """
+    return L10_C4_B9_TH047_MC_B_01(socau, dang)
+
+
+def L10_C4_B9_TH048_MC_B_01(socau, dang=1):
+    r"""Trắc nghiệm (dang = 1) / trả lời ngắn (dang = 2, gọi từ SA_B) - $G$ là trọng tâm tam giác $ABC$, $I$ là trung
+    điểm $BC$, $M$ bất kì (chỉ nêu điểm có dùng); tìm $k$ trong $\vec{GA} = k\vec{GI}$, $\vec{AI} = k\vec{GI}$,
+    $\vec{MA} + \vec{MB} + \vec{MC} = k\vec{MG}$, $\vec{GB} + \vec{GC} = k\vec{AG}$... $k$ TÍNH bằng toạ độ; trả
+    lời ngắn bỏ $k$ không viết được trong 4 kí tự (vd $\frac{2}{3}$).
+
+    CLAUDE THEM 19/11/2026 - co Lan duyet lai.
+    """
+    cau = ""
+    so = 0
+    while so < socau:
+        A, B, C, G, I, M = random.choice([("A", "B", "C", "G", "I", "M"), ("M", "N", "P", "G", "I", "O"),
+                                          ("D", "E", "F", "G", "K", "M")])
+        v = _b5_vt
+        tm = _b5_cong(v(M, A), v(M, B), v(M, C))
+        gbc = _b5_cong(v(G, B), v(G, C))
+        abc = _b5_cong(v(A, B), v(A, C))
+        kho = [(v(A, G), v(A, I)), (v(G, I), v(A, I)), (v(A, I), v(A, G)), (v(G, A), v(G, I)), (v(A, G), v(G, I)),
+               (v(A, I), v(G, I)), (v(A, I), v(I, G)), (v(G, I), v(G, A)), (v(I, G), v(I, A)),
+               (tm, v(M, G)), (tm, v(G, M)), (gbc, v(G, I)), (gbc, v(A, G)), (gbc, v(G, A)), (abc, v(A, G)),
+               (abc, v(A, I))]
+        X, Y = random.choice(kho)
+
+        def rb(E):
+            E[I] = (E[B] + E[C]) / 2
+            E[G] = (E[A] + E[B] + E[C]) / 3
+        k = _b9_ti_so(X, Y, _b5_env_diem([A, B, C, M], rb))
+        if k is None or _b9_so(k, dang) is None:
+            continue
+        so += 1
+        co_M = M in X.tex + Y.tex
+        co_I = _b9_co_diem([X.tex, Y.tex], I)
+        debai = (r"Given triangle $%s%s%s$ with centroid $%s$%s%s. Find the real number $k$ such that $%s = k%s$."
+                 % (A, B, C, G, r", $%s$ the midpoint of side $%s%s$" % (I, B, C) if co_I else "",
+                    r" and $%s$ an arbitrary point" % M if co_M else "", X.tex, Y.tex))
+        trung_tuyen = (r"The centroid $%s$ lies on the median $%s%s$, between $%s$ and $%s$, with $%s%s = \dfrac{2}{3}%s%s$, "
+                       r"$%s%s = \dfrac{1}{3}%s%s$." % (G, A, I, A, I, A, G, A, I, G, I, A, I))
+        if X is tm:
+            giai = (r"For every point $%s$: $%s = 3%s = -3%s$ (centroid property)." % (M, tm.tex, _vt(M, G), _vt(G, M)))
+        elif X is gbc:
+            giai = (r"$%s$ is the midpoint of $%s%s$, so $%s = 2%s$; also $%s = 2%s$ (since $%s%s = 2%s%s$, $%s$ lies between $%s$, $%s$)."
+                    r"" % (I, B, C, gbc.tex, _vt(G, I), _vt(A, G), _vt(G, I), A, G, G, I, G, A, I))
+        elif X is abc:
+            giai = (r"$%s$ is the midpoint of $%s%s$, so $%s = 2%s$; also $%s = \dfrac{3}{2}%s$, so $%s = 3%s$."
+                    % (I, B, C, abc.tex, _vt(A, I), _vt(A, I), _vt(A, G), abc.tex, _vt(A, G)))
+        else:
+            giai = _b9_giai_thang_hang(X.tex, Y.tex, k, trung_tuyen)
+        if X.loai != "don":
+            giai += r"\\ Therefore $%s = %s%s$." % (X.tex, _he5(k), Y.tex)
+        giai += r"\\ So $k = %s$." % _b9_so(k, dang)
+        cau += MC_SA_answer_const(debai, _b9_so(k, dang), _b9_nhieu_k(k, dang, (5, 6, 6, 6)), giai, 0, 0, dang)
+    return cau
+
+
+def L10_C4_B9_TH048_SA_B_01(socau, dang=2):
+    r"""Trả lời ngắn - bản trả lời ngắn của TH048_MC_B (cùng Dang, gọi lại hàm MC với dang = 2).
+
+    CLAUDE THEM 19/11/2026 - co Lan duyet lai.
+    """
+    return L10_C4_B9_TH048_MC_B_01(socau, dang)
+
+
+# =====================================================================
+# BỔ SUNG 22/11/2026 - CHƯƠNG 4: các dạng MC/SA còn thiếu so với ngân hàng đề cố định (NganHangDe_CoDinh, cột
+# co_trong_mapping = false). Cô Lan: "Claude làm cho tôi, xong chương 4". Bản AI khác viết (nhap/giao_viec/ra) sai toán
+# nhiều nên KHÔNG dùng, viết lại toàn bộ. Đáp số / chân trị đều do Python TÍNH (kiểm lại bằng assert trong hàm).
+# CLAUDE THEM 22/11/2026 - co Lan duyet lai.
+# =====================================================================
+
+def _c4m_bo_sung(dap, nhieu):
+    """Bổ sung nhiễu số (dap là số nguyên / thập phân dấu phẩy, có thể kèm đuôi \\text{ J}, \\text{ D}) cho đủ ba."""
+    ra = [x for x in nhieu if x != dap]
+    ra = list(dict.fromkeys(ra))
+    if len(ra) >= 3:
+        return ra
+    duoi = ""
+    for d in (r"\text{ J}", r"\text{ D}"):
+        if dap.endswith(d):
+            duoi, goc = d, dap[:-len(d)]
+            break
+    else:
+        goc = dap
+    try:
+        x = _Fr5(goc.replace(",", "."))
+    except (ValueError, ZeroDivisionError):
+        return ra
+    tp = "," in goc
+    for w in (x + 1, x - 1, x + 2, 2 * x, x + 3, x - 2, x + 10):
+        if w < 0 and x >= 0:
+            continue
+        t = (_xx4(float(w), 2) if tp else (str(int(w)) if w.denominator == 1 else _xx4(float(w), 2))) + duoi
+        if t != dap and t not in ra:
+            ra.append(t)
+        if len(ra) >= 3:
+            break
+    return ra
+
+
+def _c4m_ans(debai, dap, nhieu, giai, hinh, hinh2, dang):
+    """MC_SA_answer_const kèm bổ sung nhiễu số khi thiếu."""
+    return MC_SA_answer_const(debai, dap, _c4m_bo_sung(dap, list(nhieu)), giai, hinh, hinh2, dang)
+
+
+def _c4m_hk(c):
+    """c.k viết gọn: 1 -> k, -1 -> -k, 3 -> 3k."""
+    return "k" if c == 1 else ("-k" if c == -1 else "%dk" % c)
+
+
+def _c4m_can(s):
+    """s = a^2 * b (b không còn thừa số chính phương) -> (a, b)."""
+    a, b, k = 1, int(s), 2
+    while k * k <= b:
+        while b % (k * k) == 0:
+            b //= k * k
+            a *= k
+        k += 1
+    return a, b
+
+
+def _c4m_tex_can(s, chu=""):
+    r"""LaTeX của \sqrt{s} đã rút gọn, nhân với chữ chu (vd 'a'): 25 -> '5a', 8 -> '2a\sqrt{2}', 2 -> 'a\sqrt{2}'."""
+    a, b = _c4m_can(s)
+    if b == 1:
+        return chu if (a == 1 and chu) else "%d%s" % (a, chu)
+    return r"%s%s\sqrt{%d}" % ("" if a == 1 else str(a), chu, b)
+
+
+def _c4m_tex_vt_so(x, y):
+    """Toạ độ (x; y) gọn cho số nguyên / phân số."""
+    return r"\left(%s;\ %s\right)" % (_b9_ps(x), _b9_ps(y))
+
+
+def _c4m_khac(dung, ung, n=3):
+    """Lọc ứng viên nhiễu: khác đáp án, không trùng nhau."""
+    ra = []
+    for u in ung:
+        if u != dung and u not in ra:
+            ra.append(u)
+    return ra
+
+
+# ---------------------------------------------------------------------
+# NB038_E: đếm vectơ-không / số vectơ (kể cả vectơ-không) tạo từ các điểm cho trước
+# ---------------------------------------------------------------------
+def _c4m_nb038e(dang):
+    hinh = random.choice([("triangles", "ABC"), ("quadrilaterals", "ABCD"), ("quadrilaterals", "MNPQ"), ("pentagon", "ABCDE"),
+                          ("hexagon", "ABCDEF"), ("diem", None), ("diem", None)])
+    if hinh[0] == "diem":
+        n = random.randint(3, 9)
+        mo, noi = r"Given $%d$ distinct points." % n, "the given points"
+    else:
+        n = len(hinh[1])
+        mo, noi = r"Cho %s $%s$." % hinh, r"the vertices of the %s" % hinh[0]
+    if random.random() < 0.55:
+        dap = n
+        hoi = r"zero vectors whose initial and terminal points are among %s" % noi
+        giai = (r"The zero vector is a vector whose initial and terminal points coincide, so each point gives exactly one zero vector. There are $%d$ points, so there are $%d$ zero vectors."
+                r"" % (n, n))
+    else:
+        dap = n * n
+        hoi = r"vectors (including the zero vector) whose initial and terminal points are among %s" % noi
+        giai = (r"For each initial point ($%d$ choices), the terminal point is one of the $%d$ points (if it coincides with the initial point we get the zero vector). The number of vectors is $%d\cdot %d = %d$."
+                r"" % (n, n, n, n, dap))
+    de = mo + (r" The number of %s is" % hoi if dang == 1 else r" How many %s are there?" % hoi)
+    ma_ = {n * n: 7, n * (n - 1): 7, n: 7, n * (n - 1) // 2: 8}     # 07 nham pham vi vecto-khong; 08 dem khong phan biet huong
+    nhieu = [_lk(ma_.get(x), str(x)) for x in _c4m_khac(dap, [n * n, n * (n - 1), n * (n - 1) // 2, n, 2 * n, n + 1]) if x > 0]
+    return de, str(dap), nhieu, giai
+
+
+def L10_C4_B7_NB038_MC_E_01(socau, dang=1):
+    r"""Trắc nghiệm - đếm số vectơ-không (hoặc số vectơ kể cả vectơ-không) có điểm đầu, điểm cuối là các đỉnh của
+    đa giác / $n$ điểm phân biệt cho trước. Theo câu cố định L10_C4_B7_NB038_MC_E_CD001.
+
+    CLAUDE THEM 22/11/2026 - co Lan duyet lai.
+    """
+    cau = ""
+    for _ in range(socau):
+        de, dap, nhieu, giai = _c4m_nb038e(dang)
+        cau += _c4m_ans(de, dap, nhieu, giai, 0, 0, dang)
+    return cau
+
+
+def L10_C4_B7_NB038_SA_E_01(socau, dang=2):
+    r"""Trả lời ngắn - bản trả lời ngắn của NB038_MC_E (cùng Dang).
+
+    CLAUDE THEM 22/11/2026 - co Lan duyet lai.
+    """
+    return L10_C4_B7_NB038_MC_E_01(socau, dang)
+
+
+# ---------------------------------------------------------------------
+# NB038_F: tứ giác có hai vectơ bằng nhau -> hình bình hành; khẳng định luôn đúng / nhận dạng hình
+# ---------------------------------------------------------------------
+def _c4m_nb038f_kho():
+    A, B, C, D = random.choice([("A", "B", "C", "D"), ("M", "N", "P", "Q"), ("E", "F", "G", "H")])
+    gt = random.choice([(A, B, D, C), (A, D, B, C), (B, A, C, D), (D, A, C, B)])   # XY = ZT, đều tương đương ABCD là hbh
+    v = _b5_vt
+    cap = [(v(A, B), v(D, C)), (v(A, D), v(B, C)), (v(B, A), v(C, D)), (v(D, A), v(C, B)),
+           (v(A, C), _b5_cong(v(A, B), v(A, D))), (v(B, D), _b5_tru(v(A, D), v(A, B))),
+           (_b5_cong(v(A, B), v(C, D)), _B5_0),
+           (v(A, C), v(B, D)), (v(A, B), v(C, D)), (v(A, D), v(C, B)), (v(B, A), v(D, C)),
+           (v(A, C), _b5_tru(v(A, B), v(A, D))), (_b5_cong(v(A, B), v(A, D)), v(B, D))]
+    gtex = r"%s = %s" % (_vt(gt[0], gt[1]), _vt(gt[2], gt[3]))
+    cap = [c for c in cap if r"%s = %s" % (c[0].tex, c[1].tex) != gtex]
+
+    def rb(E):
+        E[C] = E[B] + E[D] - E[A]
+    envs = _b5_env_diem([A, B, D], rb)
+    dung, sai = _c4s_phan_loai(cap, envs, [A, B, C, D])
+    tg = A + B + C + D
+    dung += [(r"Quadrilateral $%s$ is a parallelogram" % tg, r"$%s$ where $%s$, $%s$, $%s$, $%s$ are the four vertices of a quadrilateral" % (
+        gtex, A, B, C, D), "hbh"),
+             (r"Segments $%s%s$ and $%s%s$ intersect at the midpoint of each segment" % (A, C, B, D),
+              r"$%s$ is a parallelogram, so its two diagonals bisect each other" % tg, "trung_diem"),
+             (r"$%s%s = %s%s$" % (A, B, C, D), r"opposite sides of a parallelogram are equal", "do_dai_ab")]
+    sai += [(r"Quadrilateral $%s$ is a rectangle" % tg, r"the hypothesis only says $%s$ is a parallelogram, which need not have a right angle"
+             % tg, "hcn"),
+            (r"Quadrilateral $%s$ is a rhombus" % tg, r"a parallelogram need not have four equal sides", "thoi"),
+            (r"$%s%s = %s%s$" % (A, C, B, D), r"the two diagonals of a parallelogram are generally not equal", "do_dai_ac")]
+    return (A, B, C, D), gtex, dung, sai
+
+
+_C4M_HOI_LUON = (r"Among the following statements, how many are \textbf{always true}?",
+                 r"Among the following statements, how many are \textbf{not always true}?",
+                 "always true", "not always true", "always-true statement(s)", "not-always-true statement(s)")
+
+
+def L10_C4_B7_NB038_MC_F_01(socau, dang=1):
+    r"""Trắc nghiệm - tứ giác $ABCD$ có hai vectơ bằng nhau (như $\vec{AB} = \vec{DC}$): kiểu 1 chọn khẳng định luôn
+    đúng (vectơ bằng nhau, đường chéo, cạnh; nhiễu: $\vec{AC} = \vec{BD}$, hình chữ nhật...) - chân trị vectơ TÍNH bằng
+    toạ độ; kiểu 2 thêm điều kiện độ dài, nhận dạng hình (bình hành, thoi, chữ nhật, vuông). Theo câu cố định
+    L10_C4_B7_NB038_MC_F_CD001-CD004.
+
+    CLAUDE THEM 22/11/2026 - co Lan duyet lai.
+    """
+    cau = ""
+    for _ in range(socau):
+        (A, B, C, D), gtex, dung, sai = _c4m_nb038f_kho()
+        tg = A + B + C + D
+        if random.random() < 0.6:
+            d, s3 = _b9_chon_mc(dung, sai)
+            debai = r"Given quadrilateral $%s$ satisfying $%s$. Which of the following statements is \textbf{always true}?" % (tg, gtex)
+            cau += MC_SA_answer_text(debai, d[0], [_lk(10 if x[2] in ("hcn", "thoi", "do_dai_ac") else None, x[0]) for x in s3], _b9_giai_mc(d, s3, ("always true", "not"
+                                     "always true")), 0, 0, dang)
+        else:
+            them = random.choice([
+                ("", "Parallelogram", "two equal vectors alone are enough to conclude it is a parallelogram"),
+                (r" and $%s%s = %s%s$" % (A, B, A, D), "Rhombus", r"a parallelogram with two equal adjacent sides $%s%s = %s%s$ is a rhombus"
+                 r"" % (A, B, A, D)),
+                (r" and $%s%s = %s%s$" % (A, C, B, D), "Rectangle", r"a parallelogram with equal diagonals is a rectangle"
+                 r""),
+                (r", $%s%s = %s%s$ and $%s%s = %s%s$" % (A, B, A, D, A, C, B, D), "Square",
+                 r"a parallelogram with both equal adjacent sides (a rhombus) and equal diagonals (a rectangle) is a square"
+                 r"")])
+            debai = r"Given quadrilateral $%s$ satisfying $%s$%s. What kind of quadrilateral is $%s$?" % (tg, gtex, them[0], tg)
+            giai = (r"$%s$, so $%s$ is a parallelogram; %s. Hence $%s$ is a %s." % (gtex, tg, them[2], tg, them[1].lower()))
+            nhieu = [x for x in ("Parallelogram", "Rhombus", "Rectangle", "Square", "Isosceles trapezoid")
+                     if x != them[1]]
+            rank = {"Parallelogram": 1, "Rhombus": 2, "Rectangle": 2, "Square": 3}
+            # 11: chon hinh tong quat hon (bo sot dieu kien); 10: ket luan qua muc (gan tinh chat hinh dac biet)
+            nhieu = [_lk((11 if rank[x] < rank[them[1]] else 10) if x in rank else None, x) for x in nhieu]
+            cau += MC_SA_answer_text(debai, them[1], nhieu, giai, 0, 0, dang)
+    return cau
+
+
+def L10_C4_B7_NB038_SA_F_01(socau, dang=2):
+    r"""Trả lời ngắn - bản trả lời ngắn của NB038_MC_F (cùng Dang): bốn khẳng định, đếm khẳng định luôn đúng (không
+    phải luôn đúng).
+
+    CLAUDE THEM 22/11/2026 - co Lan duyet lai.
+    """
+    cau = ""
+    for _ in range(socau):
+        (A, B, C, D), gtex, dung, sai = _c4m_nb038f_kho()
+        mo = r"Given quadrilateral $%s$ satisfying $%s$." % (A + B + C + D, gtex)
+        cau += _b9_dem(mo, dung, sai, dang, _C4M_HOI_LUON)
+    return cau
+
+
+# ---------------------------------------------------------------------
+# NB041_C: vectơ đối trong hình (có hình) - chọn / đếm
+# ---------------------------------------------------------------------
+def _c4m_nb041c():
+    for _ in range(60):
+        H = _c4_chon_hinh("nb041_c")
+        v = _c4_chon_vt(H, "doi", 1, 8)
+        if v:
+            break
+    return H, v, _c4_loc(H, v, "doi")
+
+
+def _c4m_do_dai(H, w):
+    return math.hypot(*_c4_v(H, *w))
+
+
+def L10_C4_B8_NB041_MC_C_01(socau, dang=1):
+    r"""Trắc nghiệm - trong hình (kho hình xoay vòng, có hình vẽ) chọn vectơ đối của một vectơ cho trước; nhiễu: vectơ
+    bằng nó, vectơ ngược hướng khác độ dài, vectơ cùng độ dài không cùng phương. Theo câu cố định
+    L10_C4_B8_NB041_MC_C_CD001-CD002.
+
+    CLAUDE THEM 22/11/2026 - co Lan duyet lai.
+    """
+    cau = ""
+    for _ in range(socau):
+        H, v, ds = _c4m_nb041c()
+        nguoc = (v[1], v[0])
+        khac = [w for w in ds if w != nguoc]
+        dap = random.choice(khac) if khac and random.random() < 0.8 else nguoc
+        vv, dv = _c4_v(H, *v), _c4m_do_dai(H, v)
+        ung, ly = [], {}
+        for w in _c4_tat_ca_vt(H):
+            if w == v or w in ds:
+                continue
+            ww, dw = _c4_v(H, *w), _c4m_do_dai(H, w)
+            if _c4_bang(ww, vv):
+                ly[w] = (0, "equals the vector $%s$ (same direction, same length)" % _vt(*v))
+            elif _c4_cp(ww, vv) and not _c4_ch(ww, vv):
+                ly[w] = (1, "has the opposite direction but a different length from the vector $%s$" % _vt(*v))
+            elif abs(dw - dv) < 1e-7:
+                ly[w] = (2, "has the same length as but is not collinear with the vector $%s$" % _vt(*v))
+            else:
+                continue
+            ung.append(w)
+        random.shuffle(ung)
+        ung.sort(key=lambda w: ly[w][0])
+        chon, loai = [], set()
+        for w in ung:                       # mỗi kiểu nhiễu một phương án trước, rồi mới lấy thêm
+            if ly[w][0] not in loai:
+                chon.append(w)
+                loai.add(ly[w][0])
+        for w in ung:
+            if len(chon) >= 3:
+                break
+            if w not in chon:
+                chon.append(w)
+        if len(chon) < 3:
+            them = [w for w in _c4_tat_ca_vt(H) if w != v and w not in ds and w not in chon]
+            random.shuffle(them)
+            for w in them[:3 - len(chon)]:
+                ly[w] = (3, "is not collinear with the vector $%s$" % _vt(*v)) if not _c4_cp(_c4_v(H, *w), vv) else \
+                    (3, "has the same direction as the vector $%s$" % _vt(*v))
+                chon.append(w)
+        chon = chon[:3]
+        debai = H["mo"] + r" Which of the following vectors is the opposite vector of the vector $%s$?" % _vt(*v)
+        giai = (r"The opposite vector of $%s$ has the opposite direction and the same length as $%s$. $%s$ satisfies this." % (
+            _vt(*v), _vt(*v), _vt(*dap)) + r"\\ " +
+                r"\\ ".join(r"$%s$ %s." % (_vt(*w), ly[w][1]) for w in chon))
+        cau += MC_SA_answer_text(debai, "$%s$" % _vt(*dap), [_lk({0: 4, 2: 5}.get(ly[w][0]), "$%s$" % _vt(*w)) for w in chon],
+                                 giai, _c4_tikz(H), 0, dang)
+    return cau
+
+
+def L10_C4_B8_NB041_SA_C_01(socau, dang=2):
+    r"""Trả lời ngắn - bản trả lời ngắn của NB041_MC_C (cùng Dang): đếm số vectơ (điểm đầu, điểm cuối thuộc các điểm
+    của hình) là vectơ đối của một vectơ cho trước; lời giải liệt kê.
+
+    CLAUDE THEM 22/11/2026 - co Lan duyet lai.
+    """
+    cau = ""
+    for _ in range(socau):
+        H, v, ds = _c4m_nb041c()
+        ten = ", ".join("$%s$" % t for t in H["P"])
+        debai = H["mo"] + (r" How many vectors are opposite vectors of the vector $%s$ and have their initial and terminal points among the points %s?"
+                           r"" % (_vt(*v), ten))
+        giai = (r"The opposite vector of $%s$ has the opposite direction and the same length as $%s$: %s. There are $%d$ vectors." % (
+            _vt(*v), _vt(*v), _c4_ds_vt(ds), len(ds)))
+        cau += _c4m_ans(debai, str(len(ds)), [str(x) for x in _c4_nhieu_so(len(ds), [2 * len(ds)])], giai,
+                                  _c4_tikz(H), 0, dang)
+    return cau
+
+
+# ---------------------------------------------------------------------
+# TH043_D: độ dài vectơ h.u + k.v với u vuông góc v (hình vuông, hình chữ nhật, tam giác vuông)
+# ---------------------------------------------------------------------
+def _c4m_th043d(dang):
+    A, B, C, D = random.choice([("A", "B", "C", "D"), ("M", "N", "P", "Q")])
+    if dang == 1 and random.random() < 0.5:     # hình vuông cạnh a - đáp số theo a
+        while True:
+            h, k = random.choice([1, 2, 3, 4, -1, -2, -3]), random.choice([1, 2, 3, 4, -1, -2, -4])
+            if (abs(h), abs(k)) != (1, 1) or random.random() < 0.3:
+                break
+        X, Y = _vt(A, B), _vt(A, D)
+        de = r"Given square $%s$ with side $a$. The length of the vector $%s$ equals" % (A + B + C + D, _bt_ij(h, k, X, Y))
+        s = h * h + k * k
+        dap = _c4m_tex_can(s, "a")
+        ung = ["%da" % (abs(h) + abs(k)), _c4m_tex_can(abs(h * h - k * k), "a") if h * h != k * k else "0",
+               "%da" % s, _c4m_tex_can(s + 2 * abs(h * k), "a"), _c4m_tex_can(2 * s, "a"), "a", r"a\sqrt{3}",
+               "4a", "3a"]
+        giai = (r"Since $%s \perp %s$, the vector $%s$ is a diagonal of the rectangle whose sides are the vectors $%s$ and $%s$, with lengths $%s$ and $%s$."
+                r"" % (X, Y, _bt_ij(h, k, X, Y), _bt_ij(h, 0, X, Y), _bt_ij(0, k, X, Y),
+                                              _c4m_tex_can(h * h, "a"), _c4m_tex_can(k * k, "a")) + r"\\ " +
+                r"By the Pythagorean theorem: $\left|%s\right| = \sqrt{%d a^2 + %d a^2} = %s$." % (
+                    _bt_ij(h, k, X, Y), h * h, k * k, dap))
+        return de, dap, ung, giai
+    p, q, r = random.choice(BO_BA_PYTAGO4[:5])
+    if random.random() < 0.5:
+        p, q = q, p
+    h = random.choice([x for x in (1, 2, 3, 4) if p % x == 0])
+    k = random.choice([x for x in (1, 2, 3, 4) if q % x == 0])
+    m, n = p // h, q // k
+    h *= random.choice([1, -1])
+    k *= random.choice([1, -1])
+    if random.random() < 0.5:
+        X, Y = _vt(A, B), _vt(A, D)
+        mo = r"Given rectangle $%s$ with $%s%s = %d$, $%s%s = %d$." % (A + B + C + D, A, B, m, A, D, n)
+    else:
+        X, Y = _vt(A, B), _vt(A, C)
+        mo = r"Given triangle $%s%s%s$ right-angled at $%s$ with $%s%s = %d$, $%s%s = %d$." % (A, B, C, A, A, B, m, A, C, n)
+    bt = _bt_ij(h, k, X, Y)
+    de = mo + (r" The length of vector $%s$ equals" % bt if dang == 1 else r" Find the length of the vector $%s$." % bt)
+    giai = (r"Since $%s \perp %s$, the vector $%s$ is a diagonal of the rectangle whose sides are the vectors $%s$, $%s$ with lengths $%d\cdot %d = %d$ and $%d\cdot %d = %d$."
+            r"" % (X, Y, bt, _bt_ij(h, 0, X, Y), _bt_ij(0, k, X, Y),
+                                                                abs(h), m, p, abs(k), n, q) + r"\\ " +
+            r"By the Pythagorean theorem: $\left|%s\right| = \sqrt{%d^2 + %d^2} = %d$." % (bt, p, q, r))
+    ung = [str(p + q), str(abs(p - q)), _c4m_tex_can(m * m + n * n), str(r + 1), str(2 * r)]
+    return de, str(r), ung, giai
+
+
+def L10_C4_B9_TH043_MC_D_01(socau, dang=1):
+    r"""Trắc nghiệm - độ dài vectơ $h\vec u + k\vec v$ với $\vec u \perp \vec v$ trong hình vuông cạnh $a$, hình chữ
+    nhật hoặc tam giác vuông (số cụ thể): dựng hình chữ nhật rồi dùng định lí Pythagore. Theo câu cố định
+    L10_C4_B9_TH043_MC_B_CD001-CD003 (ngân hàng cố định gán chữ B; trên web chữ B đã là "điểm chia đều" nên dùng D).
+
+    CLAUDE THEM 22/11/2026 - co Lan duyet lai.
+    """
+    cau = ""
+    for _ in range(socau):
+        de, dap, ung, giai = _c4m_th043d(dang)
+        cau += _c4m_ans(de, dap, _c4m_khac(dap, ung), giai, 0, 0, dang)
+    return cau
+
+
+def L10_C4_B9_TH043_SA_D_01(socau, dang=2):
+    r"""Trả lời ngắn - bản trả lời ngắn của TH043_MC_D (cùng Dang): hình chữ nhật / tam giác vuông số cụ thể, đáp số
+    nguyên (bộ ba Pythagore).
+
+    CLAUDE THEM 22/11/2026 - co Lan duyet lai.
+    """
+    return L10_C4_B9_TH043_MC_D_01(socau, dang)
+
+
+# ---------------------------------------------------------------------
+# TH043_C: xác định điểm M thoả đẳng thức vectơ có hệ số
+# ---------------------------------------------------------------------
+def _c4m_th043c():
+    """(kiểu, tên điểm, x, y, t): kiểu 'doan': x.MA + y.MB = 0, AM = t.AB; kiểu 'tg': x.MA + x.MB + y.MC = 0,
+    I trung điểm AB, IM = t.IC."""
+    while True:
+        kieu = random.choice(["doan", "doan", "tg"])
+        x = random.choice([1, 2, 3, -1, -2, 4])
+        y = random.choice([1, 2, 3, -1, -2, -3, 4])
+        if kieu == "doan" and x + y != 0 and x != y:
+            return kieu, x, y, _Fr5(y, x + y)
+        if kieu == "tg" and 2 * x + y != 0:
+            return kieu, x, y, _Fr5(y, 2 * x + y)
+
+
+def _c4m_vi_tri(t, A, B, M):
+    if 0 < t < 1:
+        return r"$%s$ lies on segment $%s%s$" % (M, A, B)
+    if t > 1:
+        return r"$%s$ lies between $%s$ and $%s$" % (B, A, M)
+    return r"$%s$ lies between $%s$ and $%s$" % (A, M, B)
+
+
+def _c4m_th043c_giai(kieu, x, y, t, ten):
+    if kieu == "doan":
+        A, B, M = ten
+        bt = _bt_ij(x, y, _vt(M, A), _vt(M, B))
+        return (r"Substituting $%s = %s + %s$: $%s = %s \Leftrightarrow %s = %s$" % (
+            _vt(M, B), _vt(M, A), _vt(A, B), bt, _B9_0, _bt_ij(x + y, y, _vt(M, A), _vt(A, B)), _B9_0) + r" $\Leftrightarrow %s = %s%s$." % (_vt(A, M), _he5(t), _vt(A, B)) + r"\\ " +
+                r"So %s and $%s%s = %s%s%s$." % (_c4m_vi_tri(t, A, B, M), A, M, _b9_ps(abs(t)) if abs(t) != 1 else "",
+                                                 A, B))
+    A, B, C, M, I = ten
+    bt = r"%s + %s" % (_bt_ij(x, x, _vt(M, A), _vt(M, B)), _bt_ij(y, 0, _vt(M, C), "")) if y > 0 else \
+        r"%s - %s" % (_bt_ij(x, x, _vt(M, A), _vt(M, B)), _bt_ij(-y, 0, _vt(M, C), ""))
+    return (r"$%s$ is the midpoint of $%s%s$, so $%s + %s = 2%s$. The equality becomes $%s = %s$." % (
+        I, A, B, _vt(M, A), _vt(M, B), _vt(M, I), _bt_ij(2 * x, y, _vt(M, I), _vt(M, C)), _B9_0)
+            + r"\\ Substituting $%s = %s + %s$: $%s = %s \Leftrightarrow %s = %s%s$." % (
+                _vt(M, C), _vt(M, I), _vt(I, C), _bt_ij(2 * x + y, y, _vt(M, I), _vt(I, C)),
+                _B9_0, _vt(I, M), _he5(t), _vt(I, C)) + r"\\ " +
+            r"So %s and $%s%s = %s%s%s$." % (_c4m_vi_tri(t, I, C, M), I, M, _b9_ps(abs(t)) if abs(t) != 1 else "", I, C))
+
+
+def L10_C4_B9_TH043_MC_C_01(socau, dang=1):
+    r"""Trắc nghiệm - xác định điểm $M$ thoả $x\vec{MA} + y\vec{MB} = \vec 0$ (đáp án $\vec{AM} = t\vec{AB}$) hoặc,
+    trong tam giác với $I$ là trung điểm $AB$, $x\vec{MA} + x\vec{MB} + y\vec{MC} = \vec 0$ (đáp án
+    $\vec{IM} = t\vec{IC}$); nhiễu: đổi vai hai hệ số, đổi dấu, tỉ số $y/x$. Theo câu cố định L10_C4_B9_TH043_MC_C_CD001.
+
+    CLAUDE THEM 22/11/2026 - co Lan duyet lai.
+    """
+    cau = ""
+    for _ in range(socau):
+        kieu, x, y, t = _c4m_th043c()
+        if kieu == "doan":
+            A, B, M = random.choice([("A", "B", "M"), ("M", "N", "I"), ("P", "Q", "K")])
+            ten, goc, dich = (A, B, M), _vt(A, M), _vt(A, B)
+            debai = (r"Given segment $%s%s$ and a point $%s$ satisfying $%s = %s$. Which of the following statements is \textbf{true}?"
+                     % (A, B, M, _bt_ij(x, y, _vt(M, A), _vt(M, B)), _B9_0))
+            ung = [_Fr5(x, x + y), -t, _Fr5(y, x), 1 - t]
+        else:
+            A, B, C, M, I = "A", "B", "C", "M", "I"
+            ten, goc, dich = (A, B, C, M, I), _vt(I, M), _vt(I, C)
+            tong = _bt_ij(x, x, _vt(M, A), _vt(M, B))
+            debai = (r"Given triangle $ABC$, $I$ the midpoint of side $AB$ and a point $M$ satisfying $%s %s %s = %s$. Which of the following statements is \textbf{true}?"
+                     r"" % (tong, "+" if y > 0 else "-",
+                                                                 _bt_ij(abs(y), 0, _vt(M, C), ""), _B9_0))
+            ung = [_Fr5(2 * x, 2 * x + y), -t, _Fr5(y, 2 * x), _Fr5(y, x + y) if x + y else 2 * t]
+        lam = lambda s: r"$%s = %s%s$" % (goc, _he5(s), dich)
+        nhieu = [lam(s) for s in _c4m_khac(t, ung + [t + 1, 2 * t, 1 / t, t - 1]) if s != 0][:5]
+        cau += MC_SA_answer_text(debai, lam(t), nhieu, _c4m_th043c_giai(kieu, x, y, t, ten), 0, 0, dang)
+    return cau
+
+
+def L10_C4_B9_TH043_SA_C_01(socau, dang=2):
+    r"""Trả lời ngắn - bản trả lời ngắn của TH043_MC_C (cùng Dang): cho độ dài $AB$ (hoặc $IC$), tính $AM$ / $BM$
+    (hoặc $IM$).
+
+    CLAUDE THEM 22/11/2026 - co Lan duyet lai.
+    """
+    cau = ""
+    so = 0
+    while so < socau:
+        kieu, x, y, t = _c4m_th043c()
+        L = t.denominator * random.randint(1, 12 // t.denominator if t.denominator <= 12 else 1)
+        if kieu == "doan":
+            A, B, M = random.choice([("A", "B", "M"), ("M", "N", "I"), ("P", "Q", "K")])
+            hoi_b = random.random() < 0.4
+            dap = abs(t - 1) * L if hoi_b else abs(t) * L
+            debai = (r"Given segment $%s%s = %d$ and a point $%s$ satisfying $%s = %s$. Find the length of segment $%s%s$." % (
+                A, B, L, M, _bt_ij(x, y, _vt(M, A), _vt(M, B)), _B9_0, B if hoi_b else A, M))
+            giai = _c4m_th043c_giai(kieu, x, y, t, (A, B, M))
+            giai += (r"\\ Therefore $%s%s = %s$." % (A, M, _b9_so(abs(t) * L, 2)) if not hoi_b else
+                     r"\\ We have $%s = %s - %s = %s%s$, so $%s%s = %s$." % (
+                         _vt(B, M), _vt(A, M), _vt(A, B), _he5(t - 1), _vt(A, B), B, M, _b9_so(dap, 2)))
+        else:
+            dap = abs(t) * L
+            debai = (r"Given triangle $ABC$, $I$ the midpoint of side $AB$, $IC = %d$ and a point $M$ satisfying $%s %s %s = %s$."
+                     r"Find the length of segment $IM$." % (L, _bt_ij(x, x, _vt("M", "A"), _vt("M", "B")),
+                                                       "+" if y > 0 else "-", _bt_ij(abs(y), 0, _vt("M", "C"), ""),
+                                                       _B9_0))
+            giai = _c4m_th043c_giai(kieu, x, y, t, ("A", "B", "C", "M", "I")) + r"\\ Therefore $IM = %s$." % _b9_so(dap, 2)
+        s = _b9_so(dap, 2)
+        if s is None or dap == 0:
+            continue
+        so += 1
+        nhieu = [_b9_so(u, 2) for u in (dap + 1, abs(dap - 1), 2 * dap, L - dap if L != 2 * dap else L + dap, L)]
+        cau += _c4m_ans(debai, s, [u for u in nhieu if u and u != s], giai, 0, 0, dang)
+    return cau
+
+
+# ---------------------------------------------------------------------
+# TH046_B_02: tìm tham số m để ba điểm thẳng hàng (a, b không cùng phương, không toạ độ)
+# ---------------------------------------------------------------------
+def L10_C4_B9_TH046_MC_B_02(socau, dang=1):
+    r"""Trắc nghiệm (dang = 1) / trả lời ngắn (dang = 2, gọi từ SA_B_02) - biến thể _02 của TH046_B (cùng dạng ba điểm
+    thẳng hàng, không dùng toạ độ), HỎI NGƯỢC: $\vec{AB}$, $\vec{AC}$ biểu diễn theo $\vec a$, $\vec b$ không cùng phương,
+    một hệ số là tham số $m$; tìm $m$ để $A$, $B$, $C$ thẳng hàng. Kiểu bậc nhất (hệ số tỉ lệ) hoặc kiểu $m$ ở cả hai
+    vectơ ($m^2 = qr$, hỏi giá trị dương). Theo câu cố định L10_C4_B9_TH046_MC_A_CD001, SA_A_CD001.
+
+    CLAUDE THEM 22/11/2026 - co Lan duyet lai.
+    """
+    a, b = _B9_A, _B9_B
+    cau = ""
+    so = 0
+    while so < socau:
+        A, B, C = random.choice([("A", "B", "C"), ("M", "N", "P"), ("D", "E", "F")])
+        AB, AC = _vt(A, B), _vt(A, C)
+        if random.random() < 0.7:
+            p, q = random.choice([1, 2, 3, -1, -2, 4]), random.choice([1, 2, 3, -1, -2, -3])
+            t = random.choice([2, 3, -2, -3, 4, -1])
+            o_b = random.random() < 0.5                 # tham số ở hệ số của b
+            m = t * q if o_b else t * p
+            ac = (r"%s + m%s" % (_bt_ij(t * p, 0, a, b), b)) if o_b else \
+                (r"m%s %s %s" % (a, "+" if t * q > 0 else "-", _bt_ij(abs(t * q), 0, b, a)))
+            debai = (r"Given two non-collinear vectors $%s$, $%s$ and three distinct points $%s$, $%s$, $%s$ satisfying $%s = %s$, $%s = %s$. Find $m$ such that the three points $%s$, $%s$, $%s$ are collinear."
+                     r"" % (a, b, A, B, C, AB, _bt_ij(p, q, a, b),
+                                                                                    AC, ac, A, B, C))
+            biet = (a, t * p, p) if o_b else (b, t * q, q)
+            giai = (r"$%s$, $%s$, $%s$ are collinear if and only if there is a number $k$ such that $%s = k%s = k\left(%s\right)$." % (
+                A, B, C, AC, AB, _bt_ij(p, q, a, b)) + r"\\ " +
+                    r"Since $%s$, $%s$ are not collinear, the corresponding coefficients are equal. Comparing the coefficients of $%s$: $%d = %s$, so $k = %d$."
+                    r"" % (a, b, biet[0], biet[1], _c4m_hk(biet[2]), t) + r"\\ " +
+                    r"Hence $m = %d\cdot\left(%d\right) = %d$." % (t, q if o_b else p, m))
+            hoi_duong = False
+        else:
+            m = random.choice([2, 3, 4, 6])
+            cap = [(x, m * m // x) for x in (1, 2, 3, 4, 6, 8, 9, 12) if (m * m) % x == 0 and x != m and m * m // x <= 18]
+            q, r = random.choice(cap)
+            ab, ac = r"m%s + %s" % (a, _bt_ij(q, 0, b, a)), r"%s + m%s" % (_bt_ij(r, 0, a, b), b)
+            debai = (r"Given two non-collinear vectors $%s$, $%s$ and three distinct points $%s$, $%s$, $%s$ satisfying $%s = %s$, $%s = %s$. Find the positive value of $m$ such that the three points $%s$, $%s$, $%s$ are collinear."
+                     r"" % (
+                         a, b, A, B, C, AB, ab, AC, ac, A, B, C))
+            giai = (r"$%s$, $%s$, $%s$ are collinear if and only if there is a number $k$ such that $%s = k%s$, that is $%s = k\left(%s\right)$."
+                    % (A, B, C, AC, AB, ac, ab) + r"\\ " +
+                    r"Since $%s$, $%s$ are not collinear, $%d = km$ and $m = %sk$. Hence $k = \dfrac{m}{%d}$ and $m^2 = %d$, $m = \pm %d$. The positive value is $m = %d$ (then $k = %s \ne 1$, so $%s$, $%s$ are distinct)."
+                    r""
+                    % (a, b, r, "" if q == 1 else q, q, q * r, m, m, _b9_ps(_Fr5(m, q)), B, C))
+            hoi_duong = True
+        s = _b9_so(m, dang)
+        if s is None:
+            continue
+        so += 1
+        nhieu = _b9_nhieu_k(m, dang) + ([_b9_so(m * m, dang)] if hoi_duong else [])
+        cau += _c4m_ans(debai, s, nhieu, giai, 0, 0, dang)
+    return cau
+
+
+def L10_C4_B9_TH046_SA_B_02(socau, dang=2):
+    r"""Trả lời ngắn - bản trả lời ngắn của TH046_MC_B_02 (cùng Dang, gọi lại hàm MC với dang = 2).
+
+    CLAUDE THEM 22/11/2026 - co Lan duyet lai.
+    """
+    return L10_C4_B9_TH046_MC_B_02(socau, dang)
+
+
+# ---------------------------------------------------------------------
+# TH052_C: hai vectơ bằng nhau / cùng phương bằng toạ độ - tìm tham số
+# ---------------------------------------------------------------------
+def _c4m_bt_m(a, b):
+    """Biểu thức a.m + b (a khác 0) viết gọn."""
+    dau = "" if a == 1 else ("-" if a == -1 else str(a))
+    return dau + "m" + ("" if b == 0 else (" + %d" % b if b > 0 else " - %d" % (-b)))
+
+
+def _c4m_th052c(dang):
+    """Trả (đề, đáp số chuỗi, nhiễu, lời giải)."""
+    u, v = r"\overrightarrow{u}", r"\overrightarrow{v}"
+    if random.random() < 0.6:                      # cùng phương
+        while True:
+            vx, vy = random.choice([1, 2, 3, -1, -2, 4]), random.choice([1, 2, 3, -1, -2, -3])
+            k = random.choice([2, 3, -2, -3, -1])
+            a1 = random.choice([1, 2, 3, -1, -2])
+            m0 = random.choice([-4, -3, -2, -1, 1, 2, 3, 4, 5])
+            b1 = k * vx - a1 * m0
+            if b1 != 0 or random.random() < 0.3:
+                break
+        uy = k * vy
+        ux_tex = _c4m_bt_m(a1, b1)
+        if random.random() < 0.5:
+            mo = r"In the coordinate plane $Oxy$, given two vectors $%s = \left(%s;\ %d\right)$ and $%s = \left(%d;\ %d\right)$." % (
+                u, ux_tex, uy, v, vx, vy)
+        else:
+            mo = (r"In the coordinate plane $Oxy$, given two vectors $%s = \left(%s\right)\overrightarrow{i} %s$ and "
+                  r"$%s = %s$." % (u, ux_tex, ("+ %d\\overrightarrow{j}" % uy) if uy > 0 else ("- %d\\overrightarrow{j}" % -uy)
+                                    if uy != -1 else "- \\overrightarrow{j}", v, _bt_ij(vx, vy)))
+            mo = mo.replace("+ 1\\overrightarrow{j}", "+ \\overrightarrow{j}")
+        de = mo + r" Find $m$ such that the vectors $%s$ and $%s$ are collinear." % (u, v)
+        giai = (r"$%s = \left(%d;\ %d\right) \ne %s$, so $%s$ is collinear with $%s$ if and only if there is a number $k$ such that $%s = k%s$, that is $%s = %s$ and $%d = %s$."
+                r"" % (v, vx, vy, _B9_0, u, v, u, v, ux_tex, _c4m_hk(vx), uy, _c4m_hk(vy))
+                + r"\\ " + r"From $%d = %s$ we get $k = %d$; substituting: $%s = %d$, so $m = %d$." % (
+                    uy, _c4m_hk(vy), k, ux_tex, k * vx, m0))
+        dap = m0
+        ung = [-m0, m0 + 1, m0 - 1, _Fr5(-vx * k - b1, a1), _Fr5(vx * vy - b1, a1) if True else 0]
+    else:                                          # bằng nhau, hai tham số
+        a1, a2 = random.choice([1, 2, -1, 3]), random.choice([1, 2, -1, -2])
+        m0, n0 = random.choice([-3, -2, -1, 1, 2, 3, 4]), random.choice([-3, -2, -1, 1, 2, 3, 4])
+        b1, b2 = random.randint(-5, 5), random.randint(-5, 5)
+        vx, vy = a1 * m0 + b1, a2 * n0 + b2
+        nt = _c4m_bt_m(a2, b2).replace("m", "n")
+        de = (r"In the coordinate plane $Oxy$, given two vectors $%s = \left(%s;\ %s\right)$ and $%s = \left(%d;\ %d\right)$. "
+              % (u, _c4m_bt_m(a1, b1), nt, v, vx, vy))
+        giai = (r"$%s = %s$ if and only if the corresponding coordinates are equal: $%s = %d$ and $%s = %d$, so $m = %d$, $n = %d$."
+                % (u, v, _c4m_bt_m(a1, b1), vx, nt, vy, m0, n0))
+        if dang == 1:
+            de += r"Find $m$, $n$ such that $%s = %s$." % (u, v)
+            lam = lambda x, y: r"$m = %s$, $n = %s$" % (_b9_ps(x), _b9_ps(y))
+            ung = [(n0, m0), (-m0, n0), (m0, -n0), (_Fr5(vx + b1, a1), n0), (m0, _Fr5(vy + b2, a2)),
+                   (m0 + 1, n0), (m0, n0 - 1), (-m0, -n0)]
+            return de, lam(m0, n0), [lam(*w) for w in _c4m_khac((m0, n0), ung)], giai, True
+        hoi, dap = random.choice([("m + n", m0 + n0), ("m - n", m0 - n0), ("mn", m0 * n0)])
+        de += r"Given $%s = %s$, find $%s$." % (u, v, hoi)
+        giai += r" So $%s = %d$." % (hoi, dap)
+        ung = [dap + 1, dap - 1, -dap, m0 + n0 + 2]
+    s = _b9_so(dap, dang)
+    return de, s, [x for x in (_b9_so(w, dang) for w in _c4m_khac(_Fr5(dap), [_Fr5(w) for w in ung])) if x and x != s], \
+        giai, False
+
+
+def L10_C4_B10_TH052_MC_C_01(socau, dang=1):
+    r"""Trắc nghiệm - toạ độ: tìm tham số để hai vectơ cùng phương ($\vec v \ne \vec 0$, $\vec u = k\vec v$, toạ độ hoặc
+    dạng $x\vec i + y\vec j$) hoặc để hai vectơ bằng nhau (hai tham số $m$, $n$). Theo câu cố định
+    L10_C4_B10_TH052_MC_C_CD001-CD005.
+
+    CLAUDE THEM 22/11/2026 - co Lan duyet lai.
+    """
+    cau = ""
+    for _ in range(socau):
+        de, dap, nhieu, giai, chu = _c4m_th052c(dang)
+        cau += (MC_SA_answer_text if chu else MC_SA_answer_const)(de, dap, nhieu, giai, 0, 0, dang)
+    return cau
+
+
+def L10_C4_B10_TH052_SA_C_01(socau, dang=2):
+    r"""Trả lời ngắn - bản trả lời ngắn của TH052_MC_C (cùng Dang): tìm $m$ (cùng phương) hoặc tính $m + n$, $m - n$,
+    $mn$ (bằng nhau).
+
+    CLAUDE THEM 22/11/2026 - co Lan duyet lai.
+    """
+    cau = ""
+    so = 0
+    while so < socau:
+        de, dap, nhieu, giai, chu = _c4m_th052c(dang)
+        if dap is None or len(dap) > 4:
+            continue
+        so += 1
+        cau += _c4m_ans(de, dap, nhieu, giai, 0, 0, dang)
+    return cau
+
+
+# ---------------------------------------------------------------------
+# TH052_D: phân tích một vectơ theo hai vectơ (toạ độ)
+# ---------------------------------------------------------------------
+def _c4m_th052d():
+    while True:
+        a1, a2, b1, b2 = [random.choice([-3, -2, -1, 1, 2, 3, 0]) for _ in range(4)]
+        if a1 * b2 - a2 * b1 != 0:
+            break
+    x0, y0 = random.choice([-3, -2, -1, 1, 2, 3, 4]), random.choice([-3, -2, -1, 1, 2, 3, 4])
+    c1, c2 = x0 * a1 + y0 * b1, x0 * a2 + y0 * b2
+    a, b, c = _B9_A, _B9_B, r"\overrightarrow{c}"
+    mo = (r"In the coordinate plane $Oxy$, given the vectors $%s = \left(%d;\ %d\right)$, $%s = \left(%d;\ %d\right)$ and "
+          r"$%s = \left(%d;\ %d\right)$." % (a, a1, a2, b, b1, b2, c, c1, c2))
+    giai = (r"Suppose $%s = x%s + y%s$, that is $\left(%d;\ %d\right) = \left(%s;\ %s\right)$." % (
+        c, a, b, c1, c2, _c4m_tt(a1, b1), _c4m_tt(a2, b2)) + r"\\ " +
+            r"Solving the system $\begin{cases} %s = %d \\ %s = %d \end{cases}$ gives $x = %d$, $y = %d$." % (
+                _c4m_tt(a1, b1), c1, _c4m_tt(a2, b2), c2, x0, y0))
+    return (a1, a2, b1, b2, x0, y0), mo, giai
+
+
+def _c4m_tt(p, q):
+    """p.x + q.y viết gọn."""
+    return _bt_ij(p, q, "x", "y").replace("\\overrightarrow{0}", "0")
+
+
+def L10_C4_B10_TH052_MC_D_01(socau, dang=1):
+    r"""Trắc nghiệm - phân tích $\vec c$ theo hai vectơ không cùng phương $\vec a$, $\vec b$ cho bằng toạ độ:
+    $\vec c = x\vec a + y\vec b$ (giải hệ hai phương trình bậc nhất). Nhiễu: đổi chỗ, đổi dấu hệ số (đã kiểm không
+    trùng $\vec c$). Theo câu cố định L10_C4_B10_TH052_MC_D_CD001.
+
+    CLAUDE THEM 22/11/2026 - co Lan duyet lai.
+    """
+    a, b, c = _B9_A, _B9_B, r"\overrightarrow{c}"
+    cau = ""
+    for _ in range(socau):
+        (a1, a2, b1, b2, x0, y0), mo, giai = _c4m_th052d()
+        ung = [(y0, x0, 8), (-x0, y0, 9), (x0, -y0, 9), (x0 + 1, y0, 9), (x0, y0 - 1, 9), (-x0, -y0, 9)]
+        nhieu = [loi(mc, "$%s = %s$" % (c, _bt_ij(x, y, a, b))) for x, y, mc in ung
+                 if (x, y) != (x0, y0) and (x * a1 + y * b1, x * a2 + y * b2) != (x0 * a1 + y0 * b1, x0 * a2 + y0 * b2)]
+        nhieu = list(dict.fromkeys(nhieu))
+        cau += MC_SA_answer_text(mo + r" Which of the following statements is \textbf{true}?", "$%s = %s$" % (c, _bt_ij(x0, y0, a, b)),
+                                 nhieu, giai, 0, 0, dang)
+    return cau
+
+
+def L10_C4_B10_TH052_SA_D_01(socau, dang=2):
+    r"""Trả lời ngắn - bản trả lời ngắn của TH052_MC_D (cùng Dang): biết $\vec c = x\vec a + y\vec b$, tính $x + y$,
+    $x - y$ hoặc $xy$.
+
+    CLAUDE THEM 22/11/2026 - co Lan duyet lai.
+    """
+    a, b, c = _B9_A, _B9_B, r"\overrightarrow{c}"
+    cau = ""
+    for _ in range(socau):
+        (a1, a2, b1, b2, x0, y0), mo, giai = _c4m_th052d()
+        hoi, dap = random.choice([("x + y", x0 + y0), ("x - y", x0 - y0), ("xy", x0 * y0)])
+        de = mo + r" Suppose $%s = x%s + y%s$ where $x$, $y$ are real numbers. Find $%s$." % (c, a, b, hoi)
+        cau += _c4m_ans(de, str(dap), [str(w) for w in (dap + 1, dap - 1, -dap if dap else 2, y0 - x0 + 3)],
+                                  giai + r" So $%s = %d$." % (hoi, dap), 0, 0, dang)
+    return cau
+
+
+# ---------------------------------------------------------------------
+# TH053_B: góc giữa hai vectơ, hai vectơ vuông góc (toạ độ)
+# ---------------------------------------------------------------------
+def _c4m_th053b(dang):
+    u, v = r"\overrightarrow{u}", r"\overrightarrow{v}"
+    if random.random() < 0.55:                       # số đo góc
+        while True:
+            p, q = random.choice([1, 2, 3, -1, -2]), random.choice([1, 2, 3, -1, -2, 0])
+            goc = random.choice([45, 135, 90, 180, 45, 135])
+            lam = random.choice([1, 2, 3]) if goc in (90, 180) else random.choice([1, 2])
+            vx, vy = {45: (p - q, p + q), 135: (-p - q, p - q), 90: (-q, p), 180: (-p, -q)}[goc]
+            vx, vy = lam * vx, lam * vy
+            if (vx, vy) != (0, 0):
+                break
+        tich = p * vx + q * vy
+        n1, n2 = p * p + q * q, vx * vx + vy * vy
+        assert abs(math.degrees(math.acos(tich / math.sqrt(n1 * n2))) - goc) < 1e-6
+        de = (r"In the coordinate plane $Oxy$, given two vectors $%s = \left(%d;\ %d\right)$ and $%s = \left(%d;\ %d\right)$. "
+              % (u, p, q, v, vx, vy) + (r"The angle between the vectors $%s$ and $%s$ equals" % (u, v) if dang == 1 else
+                                         r"Find the measure of the angle between the vectors $%s$ and $%s$ (in degrees)." % (u, v)))
+        cosin = {45: r"\dfrac{\sqrt{2}}{2}", 135: r"-\dfrac{\sqrt{2}}{2}", 90: "0", 180: "-1"}[goc]
+        giai = (r"$%s\cdot %s = \left(%d\right)\cdot\left(%d\right) + \left(%d\right)\cdot\left(%d\right) = %d$; $\left|%s\right| = \sqrt{%d}$, "
+                r"$\left|%s\right| = \sqrt{%d}$." % (u, v, p, vx, q, vy, tich, u, n1, v, n2) + r"\\ " +
+                r"$\cos\left(%s, %s\right) = \dfrac{%d}{\sqrt{%d}\cdot\sqrt{%d}} = %s$, so the angle between the two vectors equals "
+                r"$%d^{\circ}$." % (u, v, tich, n1, n2, cosin, goc))
+        if dang == 1:
+            ung = {45: [135, 60, 30], 135: [45, 120, 150], 90: [0, 60, 120], 180: [0, 90, 135]}[goc]
+            return de, r"%d^{\circ}" % goc, [r"%d^{\circ}" % g for g in ung], giai
+        return de, str(goc), [str(g) for g in dict.fromkeys((180 - goc, 60, 30, 120, 150, 0)) if g != goc], giai
+    while True:                                     # vuông góc: tìm m
+        a = random.choice([1, 2, 3, -1, -2])
+        d = random.choice([1, 2, 3, -1, -2, -3])
+        s = random.choice([-3, -2, -1, 1, 2, 3])
+        m0, c = a * s, -s * d                       # a.c + m0.d = 0
+        if c != 0:
+            break
+    if random.random() < 0.5:
+        ut, tich_tex = r"\left(%d;\ m\right)" % a, r"%d\cdot\left(%d\right) + m\cdot\left(%d\right)" % (a, c, d)
+        de = (r"In the coordinate plane $Oxy$, given two vectors $%s = %s$ and $%s = \left(%d;\ %d\right)$. Find $m$ such that "
+              r"$%s \perp %s$." % (u, ut, v, c, d, u, v))
+        pt = r"%s = 0" % _c4m_bt_m(d, a * c)
+    else:
+        de = (r"In the coordinate plane $Oxy$, given two vectors $%s = %s$ and $%s = m\overrightarrow{i} %s$. Find $m$ such that "
+              r"$%s \perp %s$." % (v, _bt_ij(c, a), u, ("+ %d\\overrightarrow{j}" % d if d > 0 else "- %d\\overrightarrow{j}"
+                                                          % -d).replace(" 1\\overrightarrow", " \\overrightarrow"), u, v))
+        tich_tex = r"m\cdot\left(%d\right) + %d\cdot\left(%d\right)" % (c, d, a)
+        m0, pt = _Fr5(-d * a, c), None
+        if m0.denominator != 1:
+            return _c4m_th053b(dang)
+        m0 = int(m0)
+        pt = r"%s = 0" % _c4m_bt_m(c, d * a)
+    giai = (r"$%s \perp %s \Leftrightarrow %s\cdot %s = 0 \Leftrightarrow %s = 0 \Leftrightarrow %s \Leftrightarrow m = %d$."
+            % (u, v, u, v, tich_tex, pt, m0))
+    s_ = _b9_so(m0, dang)
+    return de, s_, _b9_nhieu_k(m0, dang), giai
+
+
+def L10_C4_B10_TH053_MC_B_01(socau, dang=1):
+    r"""Trắc nghiệm - toạ độ: góc giữa hai vectơ ($45^\circ$, $90^\circ$, $135^\circ$, $180^\circ$ - dựng bằng phép quay
+    nên số nguyên) hoặc tìm $m$ để hai vectơ vuông góc (tích vô hướng bằng 0). Theo câu cố định
+    L10_C4_B10_TH053_MC_B_CD001-CD003.
+
+    CLAUDE THEM 22/11/2026 - co Lan duyet lai.
+    """
+    cau = ""
+    for _ in range(socau):
+        de, dap, nhieu, giai = _c4m_th053b(dang)
+        cau += _c4m_ans(de, dap, nhieu, giai, 0, 0, dang)
+    return cau
+
+
+def L10_C4_B10_TH053_SA_B_01(socau, dang=2):
+    r"""Trả lời ngắn - bản trả lời ngắn của TH053_MC_B (cùng Dang, gọi lại hàm MC với dang = 2): số đo góc (độ) hoặc
+    giá trị $m$.
+
+    CLAUDE THEM 22/11/2026 - co Lan duyet lai.
+    """
+    return L10_C4_B10_TH053_MC_B_01(socau, dang)
+
+
+# ---------------------------------------------------------------------
+# VD054_C (NGOÀI YCCĐ): điểm M trên trục Ox làm MA + MB hoặc |MA + MB| nhỏ nhất
+# ---------------------------------------------------------------------
+def _c4m_vd054c():
+    """Trả dict: kieu ('tong_do_dai' | 'do_dai_tong'), A, B, x (hoành độ M), gtnn (với kiểu 2), giai."""
+    if random.random() < 0.6:
+        while True:
+            m = random.randint(-4, 4)
+            u = random.choice([1, 2, 3, 4]) * random.choice([1, -1])
+            v = random.choice([1, 2, 3, 4]) * random.choice([1, -1])
+            lam = random.choice([1, 2, 3, _Fr5(1, 2)])
+            if (lam * u).denominator == 1 and (lam * v).denominator == 1:
+                break
+        A = (m - u, v)
+        Bp = (m + int(lam * u), -int(lam * v))                  # B' đối xứng của B (nếu cùng phía) - thẳng hàng A, M, B'
+        cung_phia = random.random() < 0.6
+        B = (Bp[0], -Bp[1]) if cung_phia else Bp
+        # kiểm: M(m; 0) thuộc đoạn AB'
+        assert (m - A[0]) * (Bp[1] - A[1]) - (0 - A[1]) * (Bp[0] - A[0]) == 0
+        if cung_phia:
+            giai = (r"$A$, $B$ have ordinates of the same sign, so they lie on the same side of the axis $Ox$. Let $B'%s$ be the reflection of $B$ across $Ox$; then $MB = MB'$ for every $M \in Ox$, so $MA + MB = MA + MB' \ge AB'$; equality holds when $M$ is the intersection of segment $AB'$ with $Ox$ ($A$, $B'$ lie on opposite sides of $Ox$)."
+                    r""
+                    r"" % _toado(*Bp))
+            Q = Bp
+        else:
+            giai = (r"$A$, $B$ have ordinates of opposite signs, so they lie on opposite sides of the axis $Ox$. For every $M \in Ox$: $MA + MB \ge AB$; equality holds when $M$ is the intersection of segment $AB$ with $Ox$."
+                    r"")
+            Q = B
+        giai += (r"\\ $M(x;\ 0)$ lies on the line through $A$ and $%s$ when $\overrightarrow{AM} = \left(x %s;\ %d\right)$ is collinear with $\overrightarrow{A%s} = %s$: $\left(x %s\right)\cdot\left(%d\right) = %d\cdot\left(%d\right)$, so $x = %d$."
+                 r""
+                 r"" % ("B'" if cung_phia else "B", ("- %d" % A[0]) if A[0] >= 0 else ("+ %d" % -A[0]),
+                                       -A[1], "B'" if cung_phia else "B", _toado(Q[0] - A[0], Q[1] - A[1]),
+                                       ("- %d" % A[0]) if A[0] >= 0 else ("+ %d" % -A[0]), Q[1] - A[1], -A[1],
+                                       Q[0] - A[0], m))
+        return dict(kieu="tong_do_dai", A=A, B=B, x=m, giai=giai, sai=[_Fr5(A[0] + B[0], 2), A[0], B[0]])
+    while True:
+        A = (random.randint(-5, 5), random.choice([1, 2, 3, 4, -1, -2, -3]))
+        B = (A[0] + 2 * random.randint(-3, 3), random.choice([1, 2, 3, 4, 5, -1, -2]))
+        if A[1] + B[1] != 0 and A != B:
+            break
+    xi, yi = _Fr5(A[0] + B[0], 2), _Fr5(A[1] + B[1], 2)
+    giai = (r"Let $I$ be the midpoint of $AB$: $I%s$. For every $M$: $\overrightarrow{MA} + \overrightarrow{MB} = 2\overrightarrow{MI}$, so $\left|\overrightarrow{MA} + \overrightarrow{MB}\right| = 2MI$."
+            r"" % _c4m_tex_vt_so(xi, yi)
+            + r"\\ Since $M \in Ox$, $MI$ is smallest when $M$ is the projection of $I$ onto $Ox$, that is $M%s$; then $MI = %s$ and the minimum value is $2\cdot %s = %d$."
+              r"" % (_c4m_tex_vt_so(xi, 0), _b9_ps(abs(yi)), _b9_ps(abs(yi)),
+                                                          abs(A[1] + B[1])))
+    return dict(kieu="do_dai_tong", A=A, B=B, x=int(xi), gtnn=abs(A[1] + B[1]), giai=giai,
+                sai=[A[0], B[0], 0, xi + 1])
+
+
+def L10_C4_B10_VD054_MC_C_01(socau, dang=1):
+    r"""Trắc nghiệm - LUYỆN TẬP THÊM (ngoài YCCĐ): tìm $M$ trên trục $Ox$ để $MA + MB$ nhỏ nhất ($A$, $B$ cùng phía thì lấy
+    đối xứng; tìm giao điểm bằng hai vectơ cùng phương) hoặc $\left|\vec{MA} + \vec{MB}\right|$ nhỏ nhất (trung điểm,
+    hình chiếu). Theo câu cố định L10_C4_B10_VD054_MC_C_CD001-CD002.
+
+    CLAUDE THEM 22/11/2026 - co Lan duyet lai.
+    """
+    cau = ""
+    for _ in range(socau):
+        d = _c4m_vd054c()
+        bt = "MA + MB" if d["kieu"] == "tong_do_dai" else r"\left|\overrightarrow{MA} + \overrightarrow{MB}\right|"
+        debai = (r"In the coordinate plane $Oxy$, given two points $A%s$, $B%s$. The point $M$ on the axis $Ox$ such that $%s$ is smallest has coordinates"
+                 r"" % (_toado(*d["A"]), _toado(*d["B"]), bt))
+        dap = r"\left(%s;\ 0\right)" % _b9_ps(d["x"])
+        nhieu = [r"\left(%s;\ 0\right)" % _b9_ps(w) for w in _c4m_khac(_Fr5(d["x"]), [_Fr5(w) for w in d["sai"]] +
+                 [_Fr5(d["x"] + 1), _Fr5(d["x"] - 1), _Fr5(-d["x"]) if d["x"] else _Fr5(2)])][:4]
+        cau += _c4m_ans(debai, dap, nhieu, d["giai"], 0, 0, dang)
+    return cau
+
+
+def L10_C4_B10_VD054_SA_C_01(socau, dang=2):
+    r"""Trả lời ngắn - bản trả lời ngắn của VD054_MC_C (cùng Dang): hoành độ của $M$ ($MA + MB$ nhỏ nhất) hoặc giá trị
+    nhỏ nhất của $\left|\vec{MA} + \vec{MB}\right|$. LUYỆN TẬP THÊM.
+
+    CLAUDE THEM 22/11/2026 - co Lan duyet lai.
+    """
+    cau = ""
+    for _ in range(socau):
+        d = _c4m_vd054c()
+        if d["kieu"] == "tong_do_dai":
+            de = (r"In the coordinate plane $Oxy$, given two points $A%s$, $B%s$. The point $M(x;\ 0)$ on the axis $Ox$ is such that $MA + MB$ is smallest. Find $x$."
+                  r"" % (_toado(*d["A"]), _toado(*d["B"])))
+            dap = d["x"]
+        else:
+            de = (r"In the coordinate plane $Oxy$, given two points $A%s$, $B%s$. The point $M$ varies on the axis $Ox$. Find the minimum value of $\left|\overrightarrow{MA} + \overrightarrow{MB}\right|$."
+                  r"" % (_toado(*d["A"]), _toado(*d["B"])))
+            dap = d["gtnn"]
+        cau += _c4m_ans(de, str(dap), [str(w) for w in (dap + 1, dap - 1, -dap if dap else 3, 2 * dap + 1)],
+                                  d["giai"], 0, 0, dang)
+    return cau
+
+
+# ---------------------------------------------------------------------
+# VD054_SA_A: bản trả lời ngắn của VD054_MC_A (tam giác vuông xác định bằng toạ độ) - diện tích
+# ---------------------------------------------------------------------
+def L10_C4_B10_VD054_SA_A_01(socau, dang=2):
+    r"""Trả lời ngắn - bản trả lời ngắn của VD054_MC_A (cùng Dang "Bài toán hình học phẳng giải bằng toạ độ"): ba điểm
+    tạo tam giác vuông tại $A$ ($\vec{AB}\cdot\vec{AC} = 0$, có thể vuông cân); tính diện tích tam giác $ABC$.
+    Theo câu cố định L10_C4_B10_VD054_SA_A_CD001-CD007 (các câu ấy đa dạng; ở đây giữ đúng dạng của MC_A).
+
+    CLAUDE THEM 22/11/2026 - co Lan duyet lai.
+    """
+    cau = ""
+    so = 0
+    while so < socau:
+        u, v = random.choice([1, 2, 3, 4, -1, -2, -3]), random.choice([1, 2, 3, 4, -1, -2])
+        k = random.choice([1, 2, 3, -1, -2])
+        if (abs(k) * (u * u + v * v)) % 2:
+            continue
+        xa, ya = random.randint(-4, 4), random.randint(-4, 4)
+        B, C = (xa + u, ya + v), (xa - k * v, ya + k * u)
+        S = abs(k) * (u * u + v * v) // 2
+        if len(str(S)) > 4:
+            continue
+        so += 1
+        de = (r"In the coordinate plane $Oxy$, given three points $A%s$, $B%s$, $C%s$. Find the area of triangle $ABC$."
+              % (_toado(xa, ya), _toado(*B), _toado(*C)))
+        giai = (r"$\overrightarrow{AB} = %s$, $\overrightarrow{AC} = %s$; $\overrightarrow{AB}\cdot\overrightarrow{AC} = "
+                r"\left(%d\right)\cdot\left(%d\right) + \left(%d\right)\cdot\left(%d\right) = 0$, so triangle $ABC$ is right-angled at $A$." % (
+                    _toado(u, v), _toado(-k * v, k * u), u, -k * v, v, k * u) + r"\\ " +
+                r"$AB = \sqrt{%d}$, $AC = \sqrt{%d}$, so $S_{ABC} = \dfrac{1}{2}AB\cdot AC = \dfrac{1}{2}\sqrt{%d}\cdot"
+                r"\sqrt{%d} = %d$." % (u * u + v * v, k * k * (u * u + v * v), u * u + v * v, k * k * (u * u + v * v), S))
+        cau += _c4m_ans(de, str(S), [str(w) for w in (2 * S, S + 1, abs(k) * (u * u + v * v) * 2, S - 1)],
+                                  giai, 0, 0, dang)
+    return cau
+
+
+# ---------------------------------------------------------------------
+# VD060_E: công của lực A = F.d = |F|.|d|.cos(F, d)
+# ---------------------------------------------------------------------
+_C4M_BOI_CANH_CONG = [
+    "A person pulls a crate along a horizontal floor with a rope",
+    "A mine cart is pulled along a straight track with a cable",
+    "A student pulls a wheeled suitcase across a station platform by its handle",
+    "A buffalo pulls a plow across a field",
+    "A tugboat pulls a barge along a straight stretch of river with a cable",
+    "A person pulls a sled across flat snow with a rope",
+]
+
+
+def _c4m_vd060e(dang):
+    canh = random.choice(_C4M_BOI_CANH_CONG)
+    kieu = random.choice(["cong", "cong", "quang_duong", "hai_luc"])
+    if kieu == "cong":
+        g = random.choice([30, 45, 60, 0])
+        F = random.choice(range(20, 160, 10))
+        d = random.choice([x for x in range(5, 80, 5) if F * x <= 9999])
+        coef = F * d
+        exact = {0: (coef, str(coef)), 60: (coef / 2, str(coef // 2) if coef % 2 == 0 else r"\dfrac{%d}{2}" % coef),
+                 45: (coef * math.sqrt(2) / 2, r"%s\sqrt{2}" % _b9_ps(_Fr5(coef, 2))),
+                 30: (coef * math.sqrt(3) / 2, r"%s\sqrt{3}" % _b9_ps(_Fr5(coef, 2)))}[g]
+        goc_tex = (r"in the same direction as the displacement" if g == 0 else
+                   r"making an angle of $%d^{\circ}$ with the displacement" % g)
+        de = (canh + r". Assume the pulling force $\overrightarrow{F}$ has magnitude $%d$ N, %s, and the object moves $%d$ m. Calculate the work done by the force $\overrightarrow{F}$"
+              r"" % (F, goc_tex, d))
+        cosg = {0: "1", 60: r"\dfrac{1}{2}", 45: r"\dfrac{\sqrt{2}}{2}", 30: r"\dfrac{\sqrt{3}}{2}"}[g]
+        giai = (r"Work of the force: $A = \overrightarrow{F}\cdot\overrightarrow{d} = \left|\overrightarrow{F}\right|\cdot"
+                r"\left|\overrightarrow{d}\right|\cdot\cos\left(\overrightarrow{F}, \overrightarrow{d}\right) = %d\cdot %d"
+                r"\cdot %s = %s$ (J)" % (F, d, cosg, exact[1]))
+        if dang == 1:
+            de += r"."
+            sai = [str(coef), exact[1].replace(r"\sqrt{2}", r"\sqrt{3}") if g == 45 else
+                   (exact[1].replace(r"\sqrt{3}", "") if g == 30 else r"%s\sqrt{3}" % _b9_ps(_Fr5(coef, 2))),
+                   _b9_ps(_Fr5(coef, 2)) if g != 60 else r"%s\sqrt{3}" % _b9_ps(_Fr5(coef, 2)),
+                   str(2 * coef)]
+            return de, exact[1] + r"\text{ J}", [s + r"\text{ J}" for s in _c4m_khac(exact[1], sai)], giai + "."
+        lt = "" if g in (0, 60) else r" (round the result to the nearest whole number)"
+        de += r" (unit: J)%s." % lt
+        val = round(exact[0])
+        giai += (r" $\approx %d$ (J)." % val) if lt else "."
+        return de, str(val), [str(w) for w in (coef, round(coef / 2), val + 10, round(coef * 0.87)) if w != val], giai
+    if kieu == "quang_duong":
+        F = random.choice(range(20, 160, 10))
+        d = random.choice(range(5, 60, 5))
+        A_ = F * d // 2
+        de = (canh + r". Assume the pulling force $\overrightarrow{F}$ has magnitude $%d$ N, makes an angle of $60^{\circ}$ with the displacement, and does $%d$ J of work. How many meters did the object move"
+              r"" % (F, A_))
+        giai = (r"$A = \left|\overrightarrow{F}\right|\cdot d\cdot\cos 60^{\circ}$, so $%d = %d\cdot d\cdot\dfrac{1}{2}$, hence $d = \dfrac{2\cdot %d}{%d} = %d$ (m)."
+                r"" % (A_, F, A_, F, d))
+        de += "?" if dang != 1 else "?"
+        return de, str(d), [str(w) for w in (d // 2 if d % 2 == 0 else d + 5, 2 * d, d + 10, A_ // F)], giai
+    F1 = random.choice(range(10, 60, 10))
+    F2 = random.choice(range(20, 100, 20))
+    d = random.choice([x for x in range(10, 110, 10) if (F1 + F2 / 2) * x <= 9999])
+    A_ = int((F1 + F2 // 2) * d)
+    de = (r"Two people pull a mine cart along a straight horizontal track. Suppose the first person pulls with a force $\overrightarrow{F_1}$ of magnitude $%d$ N in the same direction as the displacement, and the second person pulls with a force $\overrightarrow{F_2}$ of magnitude $%d$ N making an angle of $60^{\circ}$ with the displacement. Find the total work done by the two forces when the cart moves $%d$ m%s"
+          r""
+          r""
+          r"" % (F1, F2, d, " (unit: J)." if dang != 1 else "."))
+    giai = (r"$A_1 = %d\cdot %d\cdot\cos 0^{\circ} = %d$ (J); $A_2 = %d\cdot %d\cdot\cos 60^{\circ} = %d$ (J)." % (
+        F1, d, F1 * d, F2, d, F2 * d // 2) + r"\\ Total work $A = A_1 + A_2 = %d$ (J)." % A_)
+    sai = [(F1 + F2) * d, F1 * d, F2 * d // 2 + F1 * d // 2, A_ + F2 * d // 2]
+    if dang == 1:
+        return de, str(A_) + r"\text{ J}", [str(w) + r"\text{ J}" for w in _c4m_khac(A_, sai)], giai
+    return de, str(A_), [str(w) for w in _c4m_khac(A_, sai)], giai
+
+
+def L10_C4_B11_VD060_MC_E_01(socau, dang=1):
+    r"""Trắc nghiệm - công của lực $A = \vec F\cdot\vec d = |\vec F|\cdot|\vec d|\cdot\cos(\vec F, \vec d)$ trong bối cảnh
+    thực tế (kéo thùng hàng, xe goòng, vali, cày, sà lan, xe trượt tuyết; mọi số liệu "giả sử"): tính công, tính quãng
+    đường khi biết công, tổng công của hai lực. Theo câu cố định L10_C4_B11_VD060_MC_E_CD001, SA_E_CD001-CD003.
+
+    CLAUDE THEM 22/11/2026 - co Lan duyet lai.
+    """
+    cau = ""
+    for _ in range(socau):
+        de, dap, nhieu, giai = _c4m_vd060e(dang)
+        cau += _c4m_ans(de, dap, nhieu, giai, 0, 0, dang)
+    return cau
+
+
+def L10_C4_B11_VD060_SA_E_01(socau, dang=2):
+    r"""Trả lời ngắn - bản trả lời ngắn của VD060_MC_E (cùng Dang, gọi lại hàm MC với dang = 2); công có căn thức thì
+    làm tròn đến hàng đơn vị, mọi đáp số tối đa 4 chữ số.
+
+    CLAUDE THEM 22/11/2026 - co Lan duyet lai.
+    """
+    return L10_C4_B11_VD060_MC_E_01(socau, dang)
+
+
+# ---------------------------------------------------------------------
+# VD060_F: tổng hợp vectơ phân cực của phân tử (mọi số liệu "giả sử")
+# ---------------------------------------------------------------------
+def L10_C4_B11_VD060_MC_F_01(socau, dang=1):
+    r"""Trắc nghiệm (dang = 1) / trả lời ngắn (dang = 2, gọi từ SA_F) - phân tử dạng AB$_2$ hình chữ V: hai vectơ phân
+    cực cùng độ lớn $\mu$, hợp nhau góc $\theta$ (giả sử); độ lớn vectơ tổng
+    $|\vec\mu_1 + \vec\mu_2| = \sqrt{2\mu^2(1 + \cos\theta)}$ (bình phương vô hướng). Trắc nghiệm có thêm kiểu phân tử
+    AB$_3$ phẳng (ba vectơ đôi một $120^\circ$, tổng bằng $\vec 0$). Không nêu tên phân tử thật để không khẳng định số
+    liệu hoá học chưa kiểm chứng. Theo câu cố định L10_C4_B11_VD060_SA_F_CD001.
+
+    CLAUDE THEM 22/11/2026 - co Lan duyet lai.
+    """
+    cau = ""
+    for _ in range(socau):
+        mu = _Fr5(random.choice([10, 12, 14, 15, 16, 18, 20, 24, 25, 30]), 10)
+        mt = _xx4(float(mu), 2)
+        if dang == 1 and random.random() < 0.2:
+            de = (r"Suppose an AB$_3$-type molecule has a planar structure, with atom A at the center and the three A--B bonds making angles of $120^{\circ}$ with each other. The polarity of each bond is represented by the vectors $\vec{\mu}_1$, $\vec{\mu}_2$, $\vec{\mu}_3$ of equal magnitude $%s$ D, directed from A toward each B atom. The magnitude of the vector $\vec{\mu}_1 + \vec{\mu}_2 + \vec{\mu}_3$ equals"
+                  r""
+                  r""
+                  r"" % mt)
+            giai = (r"Three vectors of equal magnitude making angles of $120^{\circ}$ with each other: construct an equilateral triangle centered at A whose three vertices are the tips of the three vectors; then A is both the center and the centroid, so $\vec{\mu}_1 + \vec{\mu}_2 + \vec{\mu}_3 = \vec{0}$ (the molecule is nonpolar). The magnitude is $0$ D."
+                    r""
+                    r"")
+            cau += _c4m_ans(de, r"0\text{ D}", [r"%s\text{ D}" % _xx4(float(3 * mu), 2),
+                                                          r"%s\text{ D}" % mt, r"%s\sqrt{3}\text{ D}" % mt], giai, 0, 0, dang)
+            continue
+        th = random.choice([60, 90, 120, 100, 110, 150] if dang != 1 else [60, 90, 120])
+        val = math.sqrt(2 * float(mu) ** 2 * (1 + math.cos(math.radians(th))))
+        de = (r"Suppose an AB$_2$-type molecule has a V shape, with the angle between the two A--B bonds equal to $%d^{\circ}$. The polarity of each bond is represented by the vectors $\vec{\mu}_1$, $\vec{\mu}_2$ of equal magnitude $%s$ D, directed from A toward each B atom; the polarity of the molecule is represented by $\vec{\mu} = \vec{\mu}_1 + \vec{\mu}_2$. "
+              r""
+              r""
+              % (th, mt))
+        giai = (r"$\left|\vec{\mu}\right|^2 = \left(\vec{\mu}_1 + \vec{\mu}_2\right)^2 = \mu_1^2 + \mu_2^2 + 2\vec{\mu}_1\cdot"
+                r"\vec{\mu}_2 = 2\cdot %s^2\left(1 + \cos %d^{\circ}\right)$." % (mt, th))
+        if dang == 1:
+            de += r"The magnitude of $\vec{\mu}$ equals"
+            dap = {60: r"%s\sqrt{3}" % mt, 90: r"%s\sqrt{2}" % mt, 120: mt}[th]
+            giai += r" Hence $\left|\vec{\mu}\right| = %s$ (D)." % dap
+            sai = [_xx4(float(2 * mu), 2), r"%s\sqrt{2}" % mt, r"%s\sqrt{3}" % mt, mt,
+                   _xx4(float(mu) / 2, 2)]
+            cau += _c4m_ans(de, dap + r"\text{ D}", [s + r"\text{ D}" for s in _c4m_khac(dap, sai)], giai, 0, 0,
+                                      dang)
+            continue
+        de += r"Find the magnitude of $\vec{\mu}$ in units of D (round the result to the nearest hundredth)."
+        s = _xx4(val, 2)
+        giai += r" Hence $\left|\vec{\mu}\right| \approx %s$ (D)." % s.replace(",", "{,}")
+        cau += _c4m_ans(de, s, [_xx4(val + 0.1, 2), _xx4(2 * float(mu), 2), _xx4(float(mu), 2), _xx4(val / 2, 2)],
+                                  giai, 0, 0, dang)
+    return cau
+
+
+def L10_C4_B11_VD060_SA_F_01(socau, dang=2):
+    r"""Trả lời ngắn - bản trả lời ngắn của VD060_MC_F (cùng Dang, gọi lại hàm MC với dang = 2): góc liên kết bất kì,
+    làm tròn đến hàng phần trăm.
+
+    CLAUDE THEM 22/11/2026 - co Lan duyet lai.
+    """
+    return L10_C4_B11_VD060_MC_F_01(socau, dang)
+
+
+# ---------------------------------------------------------------------
+# VD061_B: đẳng thức vectơ mức vận dụng (trọng tâm G, trực tâm H, tâm ngoại tiếp O; hình chiếu trong tam giác đều)
+# ---------------------------------------------------------------------
+def _c4m_tam_ngoai_tiep(A, B, C):
+    """Tâm đường tròn ngoại tiếp (số phức)."""
+    ax, ay, bx, by, cx, cy = A.real, A.imag, B.real, B.imag, C.real, C.imag
+    d = 2 * (ax * (by - cy) + bx * (cy - ay) + cx * (ay - by))
+    ux = ((ax * ax + ay * ay) * (by - cy) + (bx * bx + by * by) * (cy - ay) + (cx * cx + cy * cy) * (ay - by)) / d
+    uy = ((ax * ax + ay * ay) * (cx - bx) + (bx * bx + by * by) * (ax - cx) + (cx * cx + cy * cy) * (bx - ax)) / d
+    return complex(ux, uy)
+
+
+def _c4m_vd061b_kho():
+    v, n = _b5_vt, _b5_nhan
+    A, B, C, G, H, O, I = "A", "B", "C", "G", "H", "O", "I"
+    oa = _b5_cong(v(O, A), v(O, B), v(O, C))
+    ha = _b5_cong(v(H, A), v(H, B), v(H, C))
+    cap = [(oa, v(O, H)), (v(G, H), n(-2, v(G, O))), (v(O, H), n(3, v(O, G))), (ha, n(2, v(H, O))),
+           (v(A, H), n(2, v(O, I))), (_b5_cong(v(O, B), v(O, C)), n(2, v(O, I))),
+           (oa, _B5_0), (v(G, H), n(2, v(G, O))), (v(O, H), n(2, v(O, G))), (ha, _B5_0), (ha, v(H, O)),
+           (v(A, H), v(O, I)), (_b5_cong(v(O, B), v(O, C)), v(O, I))]
+
+    def rb(E):
+        E[O] = _c4m_tam_ngoai_tiep(E[A], E[B], E[C])
+        E[G] = (E[A] + E[B] + E[C]) / 3
+        E[H] = E[A] + E[B] + E[C] - 2 * E[O]
+        E[I] = (E[B] + E[C]) / 2
+    envs = []
+    while len(envs) < 3:                      # tam giác không suy biến, không đều, không vuông
+        E = _b5_env_diem([A, B, C], rb, 1)[0]
+        a, b, c = abs(E[B] - E[C]), abs(E[C] - E[A]), abs(E[A] - E[B])
+        if min(a, b, c) > 2 and max(abs(a - b), abs(b - c), abs(c - a)) > 0.5 and abs((E[B] - E[A]).real * (
+                E[C] - E[A]).real + (E[B] - E[A]).imag * (E[C] - E[A]).imag) > 1:
+            envs.append(E)
+    dung, sai = _c4s_phan_loai(cap, envs, [A, B, C, G, H, O, I])
+    return dung, sai
+
+
+def L10_C4_B11_VD061_MC_B_01(socau, dang=1):
+    r"""Trắc nghiệm - đẳng thức vectơ mức vận dụng. Kiểu 1: tam giác có trọng tâm $G$, trực tâm $H$, tâm đường tròn
+    ngoại tiếp $O$ (hệ thức Euler $\vec{OA} + \vec{OB} + \vec{OC} = \vec{OH}$, $\vec{GH} = -2\vec{GO}$,
+    $\vec{AH} = 2\vec{OI}$...), chân trị TÍNH bằng toạ độ; kiểu 2: tam giác đều tâm $O$, hình chiếu $D$, $E$, $F$ của
+    điểm $M$ trong tam giác lên ba cạnh: $\vec{MD} + \vec{ME} + \vec{MF} = \dfrac{3}{2}\vec{MO}$. Theo câu cố định
+    L10_C4_B11_VD061_MC_B_CD001-CD002.
+
+    CLAUDE THEM 22/11/2026 - co Lan duyet lai.
+    """
+    cau = ""
+    for _ in range(socau):
+        if random.random() < 0.7:
+            dung, sai = _c4m_vd061b_kho()
+            d, s3 = _b9_chon_mc(dung, sai)
+            co_I = any("I" in x[0] for x in [d] + s3)
+            debai = (r"Given triangle $ABC$ (not equilateral, not right) with centroid $G$, orthocenter $H$ and circumcenter $O$%s. Which of the following statements is \textbf{true}?"
+                     r"" % (r"; $I$ is the midpoint of side $BC$" if co_I else ""))
+            giai = (r"Let $I$ be the midpoint of $BC$ and $A'$ the reflection of $A$ across $O$. In quadrilateral $BHCA'$, $BH \parallel A'C$ (both perpendicular to $AC$) and $CH \parallel A'B$, so it is a parallelogram and $I$ is the midpoint of $HA'$; hence $\overrightarrow{AH} = 2\overrightarrow{OI} = \overrightarrow{OB} + \overrightarrow{OC}$, so $\overrightarrow{OA} + \overrightarrow{OB} + \overrightarrow{OC} = \overrightarrow{OH}$. Since $\overrightarrow{OA} + \overrightarrow{OB} + \overrightarrow{OC} = 3\overrightarrow{OG}$, we get "
+                    r""
+                    r""
+                    r""
+                    r""
+                    r"$\overrightarrow{OH} = 3\overrightarrow{OG}$.\\ " + _b9_giai_mc(d, s3))
+            cau += MC_SA_answer_text(debai, d[0], [x[0] for x in s3], giai, 0, 0, dang)
+            continue
+        D, E_, F = random.choice([("D", "E", "F"), ("H", "K", "L"), ("P", "Q", "R")])
+        # kiểm số: tam giác đều, M ngẫu nhiên trong tam giác
+        A0, B0, C0 = complex(0, 0), complex(4, 0), complex(2, 2 * math.sqrt(3))
+        M0 = (A0 + B0 + C0) / 3 + complex(random.uniform(-0.4, 0.4), random.uniform(-0.4, 0.4))
+        O0 = (A0 + B0 + C0) / 3
+
+        def chieu(P, X, Y):
+            t = ((P - X).real * (Y - X).real + (P - X).imag * (Y - X).imag) / abs(Y - X) ** 2
+            return X + t * (Y - X)
+        tong = chieu(M0, B0, C0) + chieu(M0, C0, A0) + chieu(M0, A0, B0) - 3 * M0
+        assert abs(tong - 1.5 * (O0 - M0)) < 1e-9
+        he = [_Fr5(3, 2), _Fr5(1), _Fr5(1, 2), _Fr5(3), _Fr5(2, 3), _Fr5(2)]
+        lam = lambda k: r"$\overrightarrow{M%s} + \overrightarrow{M%s} + \overrightarrow{M%s} = %s\overrightarrow{MO}$" % (
+            D, E_, F, _he5(k))
+        debai = (r"Given an equilateral triangle $ABC$ with center $O$ and an arbitrary point $M$ inside the triangle. Let $%s$, $%s$, $%s$ be the projections of $M$ onto the sides $BC$, $CA$, $AB$ respectively. Which of the following relations is \textbf{true}?"
+                 r"" % (D, E_, F))
+        giai = (r"Through $M$ draw lines parallel to the three sides, cutting the sides to form three small equilateral triangles with common vertex $M$, where $%s$, $%s$, $%s$ are the midpoints of their bases. For example on $BC$ there are $A_1$, $A_2$, so $\overrightarrow{M%s} = \dfrac{1}{2}\left(\overrightarrow{MA_1} + \overrightarrow{MA_2}\right)$; adding the three equalities and pairing the vectors by the parallelogram rule gives "
+                r""
+                r""
+                r""
+                r"$\overrightarrow{M%s} + \overrightarrow{M%s} + \overrightarrow{M%s} = \dfrac{1}{2}\left(\overrightarrow{MA} + "
+                r"\overrightarrow{MB} + \overrightarrow{MC}\right) = \dfrac{1}{2}\cdot 3\overrightarrow{MO} = "
+                r"\dfrac{3}{2}\overrightarrow{MO}$." % (D, E_, F, D, D, E_, F))
+        cau += MC_SA_answer_text(debai, lam(he[0]), [lam(k) for k in random.sample(he[1:], 3)], giai, 0, 0, dang)
+    return cau
+
+
+def L10_C4_B11_VD061_SA_B_01(socau, dang=2):
+    r"""Trả lời ngắn - bản trả lời ngắn của VD061_MC_B (cùng Dang): bốn đẳng thức về $G$, $H$, $O$ (kiểu 1), đếm số
+    đẳng thức đúng (sai); câu dẫn chỉ nêu $I$ khi có dùng.
+
+    CLAUDE THEM 22/11/2026 - co Lan duyet lai.
+    """
+    cau = ""
+    for _ in range(socau):
+        dung, sai = _c4m_vd061b_kho()
+        mo = lambda cac: (r"Given triangle $ABC$ (not equilateral, not right) with centroid $G$, orthocenter $H$ and circumcenter $O$%s."
+                          r"" % (r"; $I$ is the midpoint of side $BC$" if _b9_co_diem(cac, "I") else ""))
+        giai_mo = (r"Let $I$ be the midpoint of $BC$. We have $\overrightarrow{AH} = 2\overrightarrow{OI} = \overrightarrow{OB} + \overrightarrow{OC}$ (quadrilateral $BHCA'$ is a parallelogram, $A'$ is the reflection of $A$ across $O$), so "
+                   r""
+                   r"$\overrightarrow{OA} + \overrightarrow{OB} + \overrightarrow{OC} = \overrightarrow{OH} = "
+                   r"3\overrightarrow{OG}$.\\ ")
+        cau += _b9_dem(mo, dung, sai, dang, giai_mo=giai_mo)
+    return cau
+
+
+# ---------------------------------------------------------------------
+# VD061_C (NGOÀI YCCĐ): tập hợp điểm M thoả MA^2 + MB^2 = k hoặc MA.MB = k (vectơ) - đường tròn tâm I
+# ---------------------------------------------------------------------
+def _c4m_vd061c():
+    while True:
+        L = random.choice([2, 4, 6, 8, 10])
+        R = random.randint(1, 7)
+        kieu = random.choice(["tong_bp", "vo_huong"])
+        k = 2 * R * R + L * L // 2 if kieu == "tong_bp" else R * R - L * L // 4
+        if kieu == "tong_bp" or k != 0:
+            break
+    if kieu == "tong_bp":
+        dk = r"MA^2 + MB^2 = %d" % k
+        giai = (r"Let $I$ be the midpoint of $AB$ ($IA = IB = %d$, $\overrightarrow{IA} + \overrightarrow{IB} = "
+                r"\overrightarrow{0}$). $MA^2 + MB^2 = \left(\overrightarrow{MI} + \overrightarrow{IA}\right)^2 + "
+                r"\left(\overrightarrow{MI} + \overrightarrow{IB}\right)^2 = 2MI^2 + IA^2 + IB^2 + 2\overrightarrow{MI}\cdot"
+                r"\left(\overrightarrow{IA} + \overrightarrow{IB}\right) = 2MI^2 + %d$." % (L // 2, L * L // 2) + r"\\ " +
+                r"Hence $2MI^2 + %d = %d \Leftrightarrow MI^2 = %d \Leftrightarrow MI = %d$." % (L * L // 2, k, R * R, R))
+    else:
+        dk = r"\overrightarrow{MA}\cdot\overrightarrow{MB} = %d" % k
+        giai = (r"Let $I$ be the midpoint of $AB$; then $\overrightarrow{IB} = -\overrightarrow{IA}$, $IA = %d$. "
+                r"$\overrightarrow{MA}\cdot\overrightarrow{MB} = \left(\overrightarrow{MI} + \overrightarrow{IA}\right)\cdot"
+                r"\left(\overrightarrow{MI} - \overrightarrow{IA}\right) = MI^2 - IA^2 = MI^2 - %d$." % (L // 2, L * L // 4)
+                + r"\\ Hence $MI^2 - %d = %d \Leftrightarrow MI^2 = %d \Leftrightarrow MI = %d$." % (L * L // 4, k, R * R, R))
+    giai += r" The locus of the point $M$ is the circle with center $I$ (the midpoint of $AB$) and radius $%d$." % R
+    return L, R, k, kieu, dk, giai
+
+
+def L10_C4_B11_VD061_MC_C_01(socau, dang=1):
+    r"""Trắc nghiệm - LUYỆN TẬP THÊM (ngoài YCCĐ): đoạn $AB$ cho độ dài; tập hợp điểm $M$ thoả $MA^2 + MB^2 = k$ hoặc
+    $\vec{MA}\cdot\vec{MB} = k$ là đường tròn tâm $I$ (trung điểm $AB$); nhiễu: sai bán kính ($R^2$, $\sqrt k$), sai tâm,
+    đường trung trực. Theo câu cố định L10_C4_B11_VD061_MC_C_CD001-CD002.
+
+    CLAUDE THEM 22/11/2026 - co Lan duyet lai.
+    """
+    cau = ""
+    for _ in range(socau):
+        L, R, k, kieu, dk, giai = _c4m_vd061c()
+        lam = lambda tam, r: r"Circle with center %s and radius $%s$" % (tam, r)
+        I_ = r"$I$ (the midpoint of $AB$)"
+        dap = lam(I_, str(R))
+        sai = [lam(I_, str(R * R)) if R > 1 else lam(I_, str(R + 1)),
+               lam(I_, _c4m_tex_can(abs(k))) if abs(k) != R * R else lam(I_, str(2 * R)),
+               lam("$A$", str(R)), r"The perpendicular bisector of segment $AB$", lam(I_, _b9_ps(_Fr5(R, 2)))]
+        debai = r"Given segment $AB = %d$. The set of points $M$ satisfying $%s$ is" % (L, dk)
+        cau += MC_SA_answer_text(debai, dap, _c4m_khac(dap, sai), giai, 0, 0, dang)
+    return cau
+
+
+def L10_C4_B11_VD061_SA_C_01(socau, dang=2):
+    r"""Trả lời ngắn - bản trả lời ngắn của VD061_MC_C (cùng Dang): tính bán kính đường tròn tập hợp điểm. LUYỆN TẬP
+    THÊM.
+
+    CLAUDE THEM 22/11/2026 - co Lan duyet lai.
+    """
+    cau = ""
+    for _ in range(socau):
+        L, R, k, kieu, dk, giai = _c4m_vd061c()
+        de = (r"Given segment $AB = %d$. Suppose the set of points $M$ satisfying $%s$ is a circle. Find the radius of that circle."
+              r"" % (L, dk))
+        cau += _c4m_ans(de, str(R), [str(w) for w in (R * R, R + 1, 2 * R, L)], giai, 0, 0, dang)
+    return cau
+
+
+# ---------------------------------------------------------------------
+# VD061_D (NGOÀI YCCĐ): M trên trục Ox - giá trị nhỏ nhất của MA^2 + MB^2 hoặc |x.MA + y.MB| (x khác y)
+# ---------------------------------------------------------------------
+def _c4m_vd061d():
+    if random.random() < 0.5:
+        while True:
+            A = (random.randint(-5, 5), random.choice([1, 2, 3, 4, -1, -2, -3]))
+            B = (A[0] + 2 * random.randint(-3, 3), random.choice([1, 2, 3, -1, -2, -3, 5]))
+            if A != B and A[1] + B[1] != 0:
+                break
+        xi, yi = _Fr5(A[0] + B[0], 2), _Fr5(A[1] + B[1], 2)
+        ab2 = (A[0] - B[0]) ** 2 + (A[1] - B[1]) ** 2
+        gtnn = 2 * yi * yi + _Fr5(ab2, 2)
+        bt = "MA^2 + MB^2"
+        giai = (r"Let $I%s$ be the midpoint of $AB$. $MA^2 + MB^2 = \left(\overrightarrow{MI} + \overrightarrow{IA}\right)^2 + \left(\overrightarrow{MI} + \overrightarrow{IB}\right)^2 = 2MI^2 + \dfrac{AB^2}{2}$ (since $\overrightarrow{IA} + \overrightarrow{IB} = \overrightarrow{0}$), with $AB^2 = %d$."
+                r""
+                r"" % (
+                    _c4m_tex_vt_so(xi, yi), ab2) + r"\\ " +
+                r"Since $M \in Ox$, $MI \ge %s$ (the distance from $I$ to $Ox$), with equality when $M%s$. The minimum value is "
+                r"$2\cdot\left(%s\right)^2 + \dfrac{%d}{2} = %s$." % (_b9_ps(abs(yi)), _c4m_tex_vt_so(xi, 0), _b9_ps(abs(yi)),
+                                                                     ab2, _b9_ps(gtnn)))
+        return A, B, bt, gtnn, xi, giai, [_Fr5(ab2, 2), ab2, gtnn + 1, 2 * yi * yi]
+    while True:
+        x, y = random.sample([1, 2, 3, -1, -2], 2)
+        if x + y == 0:
+            continue
+        A = (random.randint(-4, 4), random.choice([1, 2, 3, -1, -2]))
+        B = (random.randint(-4, 4), random.choice([1, 2, 3, 4, -1, -3]))
+        xk = _Fr5(x * A[0] + y * B[0], x + y)
+        tung = x * A[1] + y * B[1]
+        if tung != 0 and A != B and xk.denominator == 1:
+            break
+    yk = _Fr5(tung, x + y)
+    bt = r"\left|%s\right|" % _bt_ij(x, y, _vt("M", "A"), _vt("M", "B"))
+    gtnn = abs(tung)
+    giai = (r"Let $K$ be the point satisfying $%s = \overrightarrow{0}$: $K = %s$. Then $%s = %s$ for every $M$ (inserting the point $K$ into the two vectors)."
+            r"" % (_bt_ij(x, y, _vt("K", "A"), _vt("K", "B")), _c4m_tex_vt_so(xk, yk),
+                             _bt_ij(x, y, _vt("M", "A"), _vt("M", "B")), _bt_ij(x + y, 0, _vt("M", "K"), "")) + r"\\ " +
+            r"So $%s = %d\cdot MK \ge %d\cdot %s = %d$ (the distance from $K$ to $Ox$ is $%s$), with equality when $M%s$." % (
+                bt, abs(x + y), abs(x + y), _b9_ps(abs(yk)), gtnn, _b9_ps(abs(yk)), _c4m_tex_vt_so(xk, 0)))
+    return A, B, bt, _Fr5(gtnn), xk, giai, [abs(x * A[1]) + abs(y * B[1]), _Fr5(gtnn, abs(x + y)), gtnn + 1,
+                                            abs(A[1] + B[1])]
+
+
+def L10_C4_B11_VD061_MC_D_01(socau, dang=1):
+    r"""Trắc nghiệm (dang = 1) / trả lời ngắn (dang = 2, gọi từ SA_D) - LUYỆN TẬP THÊM (ngoài YCCĐ): $M$ thay đổi trên
+    trục $Ox$; giá trị nhỏ nhất của $MA^2 + MB^2$ (trung điểm $I$, $2MI^2 + AB^2/2$) hoặc của
+    $\left|x\vec{MA} + y\vec{MB}\right|$, $x \ne y$ (điểm tỉ cự $K$). Khác VD054_C (ở đó là $MA + MB$ và
+    $\left|\vec{MA} + \vec{MB}\right|$). Theo câu cố định L10_C4_B11_VD061_SA_D_CD001-CD002.
+
+    CLAUDE THEM 22/11/2026 - co Lan duyet lai.
+    """
+    cau = ""
+    so = 0
+    while so < socau:
+        A, B, bt, gtnn, xm, giai, sai = _c4m_vd061d()
+        s = _b9_so(gtnn, dang)
+        if s is None:
+            continue
+        so += 1
+        de = (r"In the coordinate plane $Oxy$, given two points $A%s$, $B%s$. The point $M$ varies on the axis $Ox$. The minimum value of $%s$ %s"
+              r"" % (_toado(*A), _toado(*B), bt, "equal to" if dang == 1 else "is equal to what?"))
+        nhieu = [x for x in (_b9_so(w, dang) for w in _c4m_khac(gtnn, [_Fr5(w) for w in sai])) if x and x != s]
+        cau += _c4m_ans(de, s, nhieu, giai, 0, 0, dang)
+    return cau
+
+
+def L10_C4_B11_VD061_SA_D_01(socau, dang=2):
+    r"""Trả lời ngắn - bản trả lời ngắn của VD061_MC_D (cùng Dang, gọi lại hàm MC với dang = 2). LUYỆN TẬP THÊM.
+
+    CLAUDE THEM 22/11/2026 - co Lan duyet lai.
+    """
+    return L10_C4_B11_VD061_MC_D_01(socau, dang)

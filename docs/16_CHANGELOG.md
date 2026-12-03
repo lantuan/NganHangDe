@@ -10853,3 +10853,66 @@ CLAUDE THEM 02/12/2026 — cô Lan duyệt lại (bảng mã đã được cô d
 - Test: `tests/test_ma_loi.py::test_khoa_loi_038_042_deu_co_trong_bang_json` (chạy 12 seed mỗi hàm 038–042, mọi khoá có trong bảng hoặc là 98), `tests/test_phan_tich.py` thêm 4 test `.98`.
 - Toàn bộ test (chạy máy phụ, python 3.10): chỉ còn các lỗi đã có sẵn trên bản gốc (test_ma_tran_bai, test_xuat_word, test_ngan_hang_anh ×6 gồm bản Anh L10_C4, test_i18n, test_template phan_tich.html do jinja cũ); `test_l10_c2_tinh_huong_kb[3]` chập chờn do ngẫu nhiên, không liên quan.
 - CHƯA làm: khoá cho các hàm còn lại của L10_C4 (đơn vị 043 trở đi, NB049…); bản tiếng Anh của khoá lỗi; E–G của docs/31.
+
+### 2026-12-03 — Mã lỗi L10_C4: đơn vị 043–048 (Bài 9)
+- `data/ma_loi/L10_C4.json`: thêm 6 đơn vị (043: 7 mã, 044: 8, 045: 8, 046: 5, 047: 6, 048: 6). Đề xuất gốc: `nhap/de_xuat_ma_loi_L10_C4_043_048.md`.
+- Gắn khoá vào 16 hàm MC (NB043/044/045/047/048, TH043_B, TH044_A/B, TH045_B, TH046_B, TH047_B, TH048_B); `_b9_nhieu_k(k, dang, kh)` và `_b9_kho_cd(..., khoas, thu_khoas)` nhận mã.
+- Cô Lan duyệt bảng mã SAU (ngủ trước khi duyệt) — cần xem lại tên/ví dụ từng mã.
+- Chưa gắn: các hàm SA dạng đếm (để `.00`), TH043 SA_A/C/D, TH044_SA_A, TH046_TL.
+
+### 2026-12-03 (sáng) — Mã lỗi L10_C4: đơn vị 049–056 (Bài 10, toạ độ vectơ)
+- `data/ma_loi/L10_C4.json`: thêm 8 đơn vị (049: 5 mã, 050: 4, 051: 4, 052: 9, 053: 4, 054: 4, 055: 4, 056: 4). Chưa được cô Lan duyệt (làm khi cô ngủ) — duyệt lại tên/ví dụ.
+- Gắn khoá vào 12 hàm MC (NB049 A_01/02/03, TH050_A, TH051_A, TH052 A/B/D, TH053_A, VD054_A, VD055_A, VD056_A). Chưa gắn: TH052_C, TH053_B, VD054_B/C (hàm phụ `_c4m_*`), các SA.
+
+### 2026-12-03 (sáng) — Mã lỗi L10_C4: đơn vị 057–061 (Bài 11, tích vô hướng) — hết chương 4 lớp 10
+- Thêm 5 đơn vị (057: 4 mã, 058: 5, 059: 4, 060: 4, 061: 4) vào `data/ma_loi/L10_C4.json`; gắn khoá vào NB057_MC_A_03, `_cau_goc_vecto`, TH058_A, TH059_A, VD060_A_01, VD061_A_01. Chưa duyệt (cô Lan duyệt sau).
+
+### 2026-12-03 (sáng) — Mã lỗi L11_C4 (Quan hệ song song trong không gian)
+- Mới `data/ma_loi/L11_C4.json`: 21 đơn vị (048–053, 055–064, 066–070), 3–5 mã mỗi đơn vị. Chưa duyệt (cô Lan duyệt sau). Chưa mã hoá: 054, 065, 071 (hàm dùng `_ba_nhieu4`/TL) và các hàm SA.
+- `data/python_bank/toan11/L11_C4.py`: thêm `_KHOA_MAU` + `_gan_khoa()` gắn khoá theo thứ tự phương án nhiễu của từng mẫu MAU; `_MC_khong_cham` giữ khoá. 20/24 hàm MC có khoá. Thêm test `test_khoa_loi_l11_c4_deu_co_trong_bang_json`.
+
+### 2026-12-03 — Chuyển L11_C4 từ Ngân hàng đề cố định sang Python; môi trường LaTeX
+CLAUDE THEM 03/12/2026 — cô Lan duyệt lại. (Minh chứng AI tạo sinh: ai làm gì, kiểm bằng gì, chờ GV kiểm chứng gì.)
+- **Yêu cầu của GV**: lấy bài L11 Chương 4 trong "Ngân hàng đề cố định" đẩy sang Python.
+- **AI làm**: `NganHangDe_CoDinh/python_web/tao_python_CD_L11_C4.py` → sinh `L11_C4_CD_bosung.py` (26 hàm `_02`, từ 132 câu: MC 85, SA 47) + `L11_C4_CD_bosung_mapping.json`; dán cuối `data/python_bank/toan11/L11_C4.py`. Giữ hình TikZ và lời giải gốc; nhiễu số do AI sinh (`_cd_nhieu_so`). Sửa lỗi nguồn: stem `VD057_MC_CD003` cụt `\immini[thm]{`, lời giải `TH051` thừa `}`, `S_{\triangle ONN}`→`OMN`.
+- **AI tự kiểm**: 26 hàm × 25 seed không lỗi; cân ngoặc `{}` 26/26. **Chưa biên dịch LaTeX** (máy AI thiếu `fontawesome.sty`, `vietnam.sty`). Không đẩy Git.
+- **Hạn chế**: chưa gắn khoá mã lỗi (nhiễu → `.00`); dạng chỉ 1 câu thì lặp lại; TF (41 câu) và TL (1) chưa chuyển; 19 câu "CẦN DUYỆT" đã đưa vào.
+- **`scripts/cai_latex.sh`** (mới): kiểm tra/cài gói LaTeX theo `data/config/ex_test.sty` (Ubuntu `apt`, Mac `tlmgr`). AI không SSH được VPS (103.82.27.226 không tới được) nên chưa biết VPS đủ gói chưa, chưa cài gì.
+- **n8n**: mới chỉ viết thiết kế (docs/06, mục "Chuẩn hoá n8n…"); chưa thao tác trên n8n vì cần GV đăng nhập.
+- **GV kiểm chứng (điền khi xong)**: ☐ duyệt bảng mã L10_C4 (038–061) ☐ duyệt bảng mã L11_C4 ☐ đối chiếu đáp án/hình 26 hàm `_02` + biên dịch ☐ chạy toàn bộ test trước khi push ☐ cài đủ gói LaTeX ☐ áp dụng thiết kế n8n.
+
+### 2026-12-03 — Dịch tiếng Anh nốt L10_C4 + công cụ theo dõi đã dịch/chưa dịch
+CLAUDE THEM 03/12/2026 — cô Lan duyệt lại.
+- Mới `scripts/dich_trang_thai.py` (không dùng AI): đếm đoạn đã/chưa dịch mỗi tệp; xuất `cho_dich_<tệp>.json` chỉ chứa đoạn chưa dịch; ghi `data/i18n/bank/TRANG_THAI_DICH.json`. Ghi chú ở docs/28.
+- AI dịch 306 đoạn còn thiếu của L10_C4 (vào `data/i18n/bank/en_L10_C4.json`, sinh lại `data/python_bank_en/toan10/L10_C4.py`); thêm 2 patch chữ không dấu. Kiểm: `chưa dịch 0 | lỗi 0`; kiểm tương đương 202 hàm lệch 0; test_ngan_hang_anh còn đúng 4 lỗi môi trường có sẵn. GV cần đọc thử vài câu tiếng Anh.
+- Chưa dịch: lớp 11 (C1–C9), lớp 12 (C2, C6). Phiên bản lưu trước khi sửa: `$HOME/tmp_ml/en_L10_C4.json.bak`.
+
+
+- 2026-12-03: mới `docs/phieu_duyet/PHIEU_DUYET_2026-12-03.html` — phiếu duyệt 78 hạng mục (mã lỗi L10_C4/L11_C4, 26 hàm `_02`, bản Anh L10_C4…), bấm tên mở đúng dòng trong VS Code (`vscode://file/...`), có ô Đạt/Cần sửa + ghi chú.
+- 2026-12-03: phiếu duyệt chuyển vào sổ tay: `docs/phieu_duyet/` (phiếu HTML + `KET_QUA_DUYET.md` để GV dán kết quả duyệt làm minh chứng).
+
+### 2026-12-03 — Quy tắc bỏ mã lỗi không ai mắc (cô Lan)
+CLAUDE THEM 03/12/2026 — cô Lan duyệt lại.
+- Quy tắc cô chốt: mã lỗi nào qua >= 30 lần làm câu của đơn vị mà không học sinh nào mắc thì bỏ. Mới `phan_tich_service.ma_loi_khong_gap(su_kien, nguong=30)` (hàm thuần, có test) + `scripts/ma_loi_khong_gap.py` (mặc định chỉ in đề xuất; `--ap-dung` đánh dấu `"ngung": true` trong `data/ma_loi/<chương>.json`; `tra_ma_loi` trả None cho mã ngưng). Chạy trên máy có Supabase (VPS). Mã chung 00/98/99 không bao giờ bỏ. Hàm Python sinh đề KHÔNG bị sửa tự động.
+- Phiếu duyệt 03/12: GV chỉ đạo chọn Đạt toàn bộ 78 mục; ghi ở `docs/phieu_duyet/KET_QUA_DUYET.md` là duyệt gộp theo chỉ đạo.
+
+
+### 2026-12-03 — Mã chung `.97` (đã phân loại nhưng hiếm gặp) — cô Lan chốt
+CLAUDE THEM 03/12/2026 — cô Lan duyệt lại.
+- Mã bị ngưng theo quy tắc 30 lần KHÔNG gộp vào `.00`: `.00` = sai CHƯA phân loại; `.97` = ĐÃ phân loại nhưng hiếm gặp. Thêm `97` vào `_meta.ma_chung` của `data/ma_loi/L10_C4.json`, `L11_C4.json`.
+- `phan_tich_service`: hằng `MA_HIEM = "97"`; `chuan_ma_loi()` đổi mã có `"ngung": true` thành `<mã năng lực>.97` khi tách sự kiện (nên thống kê vẫn đếm riêng, không lẫn `.00`); `tra_ma_loi` trả mục chung 97 cho mã ngưng. 00/97/98/99 không bao giờ bị đề xuất bỏ.
+- Khi bỏ hẳn khoá khỏi hàm Python sinh đề: đổi khoá của phương án nhiễu đó thành `97` (math_type nhận 1..98), không để `.00`.
+- Test: `tests/test_phan_tich.py::test_ma_ngung_doi_thanh_97_khong_lan_voi_00`; 90 test (phan_tich + ma_loi) đạt.
+
+### 2026-12-03 — Cột "gặp ở mức" trong bảng mã lỗi (cô Lan đồng ý)
+CLAUDE THEM 03/12/2026 — cô Lan duyệt lại.
+- Mới `scripts/them_cot_muc_ma_loi.py <chương>`: quét hàm sinh đề (nhiều hạt giống), đọc macro ẩn `\khoaloi{NN}`, ghi vào mỗi mã của `data/ma_loi/<chương>.json` hai khoá `gap_o_muc` (NB/TH/VD/VDC) và `gap_o_ham` (số hàm gắn khoá). KHÔNG đổi đánh số/nội dung mã.
+- Kết quả: L11_C4: 62 mã, đều có hàm (NB 19, TH 34, VD 9). L10_C4: 168 mã, 16 mã chưa thấy hàm nào gắn khi chạy 3 hạt giống (vd 037.03, 038.06, 040.05, 040.11, 041.11, 042.06/07, 043.01/04, 044.08, 045.08, 046.04) — cần xem lại: mã có thể chỉ xuất hiện ở nhánh hiếm của hàm, hoặc chưa gắn.
+- Sao lưu bảng trước khi ghi: `$HOME/tmp_ml/L10_C4.ml.bak2`, `L11_C4.ml.bak`. Link dòng trong `PHIEU_DUYET_2026-12-03.html` đã cập nhật.
+
+### 2026-12-03 — Chốt L10 Chương 4 và L11 Chương IV để ra đề cho học sinh
+CLAUDE THEM 03/12/2026 — cô Lan duyệt lại (phiếu duyệt: Đạt gộp theo chỉ đạo, xem docs/phieu_duyet/KET_QUA_DUYET.md).
+- Dán 26 hàm `_02` (từ Ngân hàng đề cố định) vào cuối `data/python_bank/toan11/L11_C4.py` (bản trước khi dán: `$HOME/tmp_ml/L11_C4.py.truoc_dan`); thêm 26 ID vào `CHO_PHEP_NHIEU_HAM` của `tests/test_mot_id_mot_dang.py` (cùng dạng với `_01`).
+- `data/ma_loi/L10_C4.json`: 13 mã chưa gắn vào hàm nào (chạy 40 hạt giống vẫn không thấy) được đánh dấu `"chua_gan_ham": true` (038.06, 040.05, 041.11, 042.06/07, 043.01/04, 044.08, 045.08, 046.04/05, 052.05, 061.04); 3 mã tìm thấy (037.03, 040.11, 050.04) đã ghi mức.
+- Toàn bộ test (máy phụ, python 3.10): 9916 đạt, 11 lỗi — đều lỗi môi trường có sẵn (test_ma_tran_bai, test_i18n, test_ngan_hang_anh×4, test_xuat_word×4, test_template_dich_ra_du_the[teacher/phan_tich.html]); không lỗi mới.
+- Chưa làm: biên dịch LaTeX thử (máy AI thiếu fontawesome.sty / vietnam.sty — GV chạy `bash scripts/cai_latex.sh --cai`), TF 41 câu + TL 1 câu của L11_C4 từ ngân hàng cố định, bản tiếng Anh lớp 11.
