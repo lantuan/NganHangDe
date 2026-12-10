@@ -148,17 +148,21 @@ def lay_de_theo_id(de_id):
         return None
 
 
-def luu_ket_qua_cham_bai(student_id, de_thi_id, diem, chi_tiet_bai_lam):
+def luu_ket_qua_cham_bai(student_id, de_thi_id, diem, chi_tiet_bai_lam, bai_giao_id=None, lan_lam=None):
     """Luu 1 lan cham bai vao exam_history (dong vai tro learning_history
     trong doc 12: diem so + chi tiet dung/sai tung cau). Khong lam crash
     API cham bai neu Supabase loi."""
     try:
-        supabase.table("exam_history").insert({
+        dong = {
             "student_id": student_id,
             "de_thi_id": de_thi_id,
             "diem": diem,
             "chi_tiet_bai_lam": chi_tiet_bai_lam,
-        }).execute()
+        }
+        if bai_giao_id is not None:  # chi bai giao cho lop moi co 2 cot nay
+            dong["bai_giao_id"] = bai_giao_id
+            dong["lan_lam"] = lan_lam
+        supabase.table("exam_history").insert(dong).execute()
     except Exception as e:
         print("LOI LUU KET QUA CHAM BAI:", e)
 

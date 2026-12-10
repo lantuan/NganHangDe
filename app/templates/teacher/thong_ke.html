@@ -1,10 +1,157 @@
-📊 Thống kê năng lực học tập
-← Về Chat AI
-            Tất cả khối
-            {% for khoi in danh_sach_lop.keys() %}
-            Khối {{ khoi }}
-            {% endfor %}
-        
-            Tất cả lớp
-        
-Đang tải thống kê...
+{% extends "teacher/_base_gv.html" %}
+{% block title %}Thống kê năng lực{% endblock %}
+{% block content %}
+<h1 class="font-headline-md text-headline-md font-bold text-primary-container mb-stack-md">📊 Thống kê năng lực học tập</h1>
+
+<div class="flex flex-wrap items-center gap-stack-sm mb-stack-lg">
+  <select id="loc-khoi" class="border border-outline-variant rounded-lg px-3 py-2 bg-transparent">
+    <option value="">Tất cả khối</option>
+    {% for khoi in danh_sach_lop.keys() %}
+    <option value="{{ khoi }}">Khối {{ khoi }}</option>
+    {% endfor %}
+  </select>
+  <select id="loc-lop" class="border border-outline-variant rounded-lg px-3 py-2 bg-transparent">
+    <option value="">Tất cả lớp</option>
+  </select>
+  <input id="loc-chuong" class="border border-outline-variant rounded-lg px-3 py-2 bg-transparent" placeholder="Chương, vd L10_C4" value="L10_C4" size="12" title="Chương để thống kê theo đơn vị kiến thức / mã lỗi">
+</div>
+
+<div id="tk-trang-thai" class="mb-stack-md">Đang tải thống kê...</div>
+
+<div id="tk-noi-dung" class="hidden">
+  <div class="grid grid-cols-1 sm:grid-cols-3 gap-stack-md mb-stack-lg">
+    <div class="bg-white rounded-xl p-stack-md border border-outline-variant"><div class="text-sm">Số học sinh</div><div id="tk-hs" class="text-2xl font-bold"></div></div>
+    <div class="bg-white rounded-xl p-stack-md border border-outline-variant"><div class="text-sm">Số bài đã chấm</div><div id="tk-bai" class="text-2xl font-bold"></div></div>
+    <div class="bg-white rounded-xl p-stack-md border border-outline-variant"><div class="text-sm">Điểm trung bình</div><div id="tk-diem" class="text-2xl font-bold"></div></div>
+  </div>
+
+  <h2 class="font-bold mb-stack-sm">Học sinh (điểm thấp nhất lên trước)</h2>
+  <div class="bg-white rounded-xl border border-outline-variant overflow-x-auto mb-stack-lg">
+    <table class="w-full text-left">
+      <thead><tr><th class="p-3">Họ tên</th><th class="p-3">Lớp</th><th class="p-3">Số bài</th><th class="p-3">Điểm TB</th><th class="p-3">Hay sai ở</th></tr></thead>
+      <tbody id="tk-bang-hs"></tbody>
+    </table>
+  </div>
+
+  <h2 class="font-bold mb-stack-sm">Dạng cả lớp hay sai</h2>
+  <div class="bg-white rounded-xl border border-outline-variant overflow-x-auto">
+    <table class="w-full text-left">
+      <thead><tr><th class="p-3">Chương - Bài</th><th class="p-3">Số lần sai</th><th class="p-3">Số lần làm</th><th class="p-3">Tỉ lệ sai</th></tr></thead>
+      <tbody id="tk-bang-loi"></tbody>
+    </table>
+  </div>
+</div>
+
+<section id="tk-dvkt" class="mt-stack-lg hidden">
+  <h2 class="font-bold mb-stack-xs">Theo đơn vị kiến thức và mã lỗi</h2>
+  <p class="text-sm mb-stack-sm">Tính bằng quy tắc cố định (không dùng AI). Đơn vị <strong>yếu</strong>: đúng dưới 50%; <strong>cần củng cố</strong>: 50–75%; <strong>vững</strong>: từ 75%. Mỗi đơn vị cần ít nhất 3 câu mới kết luận. Lỗi ẩu (.98) tính riêng, không làm đơn vị bị xếp yếu.</p>
+  <div class="bg-white rounded-xl border border-outline-variant overflow-x-auto mb-stack-md">
+    <table class="w-full text-left">
+      <thead><tr><th class="p-3">Đơn vị kiến thức</th><th class="p-3">HS yếu</th><th class="p-3">Đúng TB</th><th class="p-3">Mã lỗi phổ biến</th><th class="p-3">Học sinh cần chú ý</th></tr></thead>
+      <tbody id="tk-bang-dv"></tbody>
+    </table>
+  </div>
+  <div id="tk-au" class="mb-stack-sm text-sm"></div>
+  <h3 class="font-bold mb-stack-xs">Đề xuất cho giáo viên bộ môn</h3>
+  <ul id="tk-goi-y" style="list-style:disc;padding-left:1.2rem"></ul>
+</section>
+<div id="tk-dvkt-tt" class="mt-stack-lg"></div>
+
+<script>
+(function () {
+  var DS_LOP = {{ danh_sach_lop | tojson }};
+  var selKhoi = document.getElementById("loc-khoi");
+  var selLop = document.getElementById("loc-lop");
+  var tt = document.getElementById("tk-trang-thai");
+  var nd = document.getElementById("tk-noi-dung");
+
+  function td(tr, text) {
+    var c = document.createElement("td");
+    c.className = "p-3 border-t border-outline-variant";
+    c.textContent = text;
+    tr.appendChild(c);
+  }
+  function napLop() {
+    var k = selKhoi.value, ds = [];
+    if (k && DS_LOP[k]) ds = DS_LOP[k];
+    else Object.keys(DS_LOP).forEach(function (x) { ds = ds.concat(DS_LOP[x]); });
+    selLop.innerHTML = "";
+    var o = document.createElement("option"); o.value = ""; o.textContent = "Tất cả lớp"; selLop.appendChild(o);
+    ds.forEach(function (l) {
+      var op = document.createElement("option"); op.value = l; op.textContent = l; selLop.appendChild(op);
+    });
+  }
+  function tai() {
+    tt.textContent = "Đang tải thống kê..."; tt.classList.remove("hidden"); nd.classList.add("hidden");
+    var q = "?khoi=" + encodeURIComponent(selKhoi.value) + "&lop=" + encodeURIComponent(selLop.value);
+    fetch("/gv/thong-ke/data" + q, { credentials: "same-origin" })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (!j || !j.success) { tt.textContent = "Không tải được thống kê."; return; }
+        var d = j.data;
+        if (!d.tong_so_hoc_sinh) { tt.textContent = "Chưa có bài nào được chấm trong phạm vi này."; return; }
+        document.getElementById("tk-hs").textContent = d.tong_so_hoc_sinh;
+        document.getElementById("tk-bai").textContent = d.tong_so_bai_da_cham;
+        document.getElementById("tk-diem").textContent = d.diem_trung_binh_ca_lop;
+        var b1 = document.getElementById("tk-bang-hs"); b1.innerHTML = "";
+        d.hoc_sinh.forEach(function (h) {
+          var tr = document.createElement("tr");
+          td(tr, h.ho_ten || "(chưa có tên)");
+          td(tr, h.lop || "");
+          td(tr, h.so_bai_da_lam);
+          td(tr, h.diem_trung_binh);
+          td(tr, (h.top_loi || []).map(function (x) { return x.chuong_bai + " (" + x.so_lan_sai + ")"; }).join(", ") || "—");
+          b1.appendChild(tr);
+        });
+        var b2 = document.getElementById("tk-bang-loi"); b2.innerHTML = "";
+        d.loi_ca_lop.forEach(function (x) {
+          var tr = document.createElement("tr");
+          td(tr, "Chương " + x.chuong + " - Bài " + x.bai);
+          td(tr, x.so_lan_sai); td(tr, x.so_lan_lam);
+          td(tr, Math.round(100 * x.so_lan_sai / x.so_lan_lam) + "%");
+          b2.appendChild(tr);
+        });
+        tt.classList.add("hidden"); nd.classList.remove("hidden");
+      })
+      .catch(function () { tt.textContent = "Không tải được thống kê."; });
+  }
+  function taiDonVi() {
+    var sec = document.getElementById("tk-dvkt"), ttd = document.getElementById("tk-dvkt-tt");
+    var ch = document.getElementById("loc-chuong").value.trim();
+    var q = new URLSearchParams({ khoi: selKhoi.value, lop: selLop.value, chuong: ch });
+    Array.from(q.keys()).forEach(function (k) { if (!q.get(k)) q.delete(k); });
+    sec.classList.add("hidden"); ttd.textContent = "Đang tải thống kê theo đơn vị kiến thức...";
+    fetch("/gv/phan-tich/data?" + q.toString(), { credentials: "same-origin" })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (j) {
+        var tk = j.thong_ke;
+        if (!tk || !tk.don_vi.length) { ttd.textContent = "Chưa đủ dữ liệu bài làm đã chấm theo đơn vị kiến thức."; return; }
+        var b = document.getElementById("tk-bang-dv"); b.innerHTML = "";
+        tk.don_vi.forEach(function (x) {
+          var tr = document.createElement("tr");
+          td(tr, x.don_vi);
+          td(tr, x.so_hs_yeu + "/" + x.so_hs_co_du_lieu + " (" + Math.round(x.ti_le_hs_yeu * 100) + "%)");
+          td(tr, Math.round(x.ti_le_dung_tb * 100) + "%");
+          td(tr, x.ma_loi_pho_bien.map(function (m) { return m.ma + (m.ten ? " - " + m.ten : "") + " (" + Math.round(m.ti_le_hs * 100) + "%)"; }).join("; ") || "—");
+          td(tr, (x.hs_can_chu_y || []).join(", ") || "—");
+          if (x.ti_le_hs_yeu >= 0.5) tr.firstChild.style.borderLeft = "4px solid #ef4444";
+          else if (x.ti_le_hs_yeu >= 0.25) tr.firstChild.style.borderLeft = "4px solid #f59e0b";
+          else tr.firstChild.style.borderLeft = "4px solid #22c55e";
+          b.appendChild(tr);
+        });
+        document.getElementById("tk-au").textContent = (tk.hs_thoi_quen_au && tk.hs_thoi_quen_au.length)
+          ? "Học sinh có thói quen đọc đề chưa kĩ (.98): " + tk.hs_thoi_quen_au.join(", ") : "";
+        var ul = document.getElementById("tk-goi-y"); ul.innerHTML = "";
+        (j.goi_y || []).forEach(function (t) { var li = document.createElement("li"); li.textContent = t; ul.appendChild(li); });
+        ttd.textContent = ""; sec.classList.remove("hidden");
+      })
+      .catch(function () { ttd.textContent = "Không tải được thống kê theo đơn vị kiến thức."; });
+  }
+  document.getElementById("loc-chuong").addEventListener("change", taiDonVi);
+  var _tai = tai; tai = function () { _tai(); taiDonVi(); };
+  selKhoi.addEventListener("change", function () { napLop(); tai(); });
+  selLop.addEventListener("change", tai);
+  napLop(); tai();
+})();
+</script>
+{% endblock %}

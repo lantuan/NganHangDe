@@ -1,0 +1,29 @@
+{% extends "teacher/_base_gv.html" %}
+{% block title %}Bài đã giao cho lớp{% endblock %}
+{% block content %}
+<h1 class="font-headline-md text-headline-md font-bold mb-stack-md">Bài đã giao cho lớp</h1>
+{% if danh_sach %}
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead><tr class="text-on-surface-variant">
+<th class="p-stack-md">Tiêu đề</th><th class="p-stack-md">Lớp</th><th class="p-stack-md">Hạn nộp</th>
+<th class="p-stack-md">Số lần</th><th class="p-stack-md">Điểm tính</th><th class="p-stack-md"></th></tr></thead>
+<tbody>
+{% for b in danh_sach %}
+<tr class="border-t border-outline-variant">
+<td class="p-stack-md">{{ b.tieu_de }}</td>
+<td class="p-stack-md">{{ b.khoi }}{{ b.lop }}</td>
+<td class="p-stack-md">{{ (b.han_nop | gio_vn) if b.han_nop else "Không giới hạn" }}</td>
+<td class="p-stack-md">{{ b.so_lan_toi_da }}</td>
+<td class="p-stack-md">{{ "Cao nhất" if b.cach_tinh_diem == "cao_nhat" else "Lần cuối" }}</td>
+<td class="p-stack-md whitespace-nowrap">
+<a class="text-primary-container font-semibold" href="/gv/bai-giao/{{ b.id }}">Kết quả</a> ·
+<a class="text-primary-container font-semibold" href="/gv/bai-giao/{{ b.id }}/xuat.csv">Xuất CSV</a></td>
+</tr>
+{% endfor %}
+</tbody></table></div>
+{% else %}
+<p class="font-body-md text-body-md text-on-surface-variant">
+Chưa giao bài nào. Vào <a class="text-primary-container font-semibold" href="/gv/de-da-tao">Đề đã tạo</a> và bấm “Giao cho lớp”.</p>
+{% endif %}
+{% endblock %}

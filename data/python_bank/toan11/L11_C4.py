@@ -2058,11 +2058,31 @@ def L11_C4_B14_VD071_TL_A_01(socau, dong=1):
 # Thang bậc: a) NB - b) TH - c) VD - d) VDC
 # =====================================================================
 
+def _tf_pool(ma, ds):
+    r"""Một ý Đúng/Sai gồm nhiều phương án (CLAUDE THEM 03/12/2026 - cô Lan duyệt lại).
+    ds: [(dung, noi_dung_latex, loi_giai, nn)]. Bắt buộc >= 3 phương án ĐÚNG và >= 3 SAI mỗi ý (quy tắc cô Lan 01/12/2026);
+    ý sai gắn mã lỗi NN của đơn vị kiến thức (ma)."""
+    n_d = sum(1 for x in ds if x[0])
+    if n_d < 3 or len(ds) - n_d < 3:
+        raise CauHongError("_tf_pool: moi y can >= 3 dung va >= 3 sai (co %d dung, %d sai)" % (n_d, len(ds) - n_d))
+    out = []
+    for dung, nd, giai, nn in ds:
+        if dung:
+            out.append((y_dung(ma, r"{\True %s}" % nd), "Đúng. " + giai))
+        else:
+            out.append((y_sai(ma, nn, r"{%s}" % nd), "Sai. " + giai))
+    return out
+
+
 def L11_C4_TF_A_01(socau, socot=1):
-    r"""Đúng/Sai - đường thẳng và mặt phẳng, hai đường thẳng song song.
+    r"""Đúng/Sai - hình tứ diện: cạnh/mặt/đỉnh, đường trung bình, hai đường thẳng song song / chéo nhau.
 
     CLAUDE THEM 29/09/2026 - co Lan kiem tra lai ID va mo ta.
+    CLAUDE VIET LAI 03/12/2026 (cô Lan duyệt lại): mỗi ý >= 3 đúng + >= 3 sai; gắn đơn vị + mức từng ý theo mapping và mã lỗi
+    cho ý sai. a) NB053 hình tứ diện; b) TH056 đường trung bình, bắc cầu song song; c) VD057 tứ giác MNPQ;
+    d) VDC055 vị trí tương đối của hai đường thẳng. Mã 056.04 là MÃ MỚI do Claude đề xuất (CHỜ cô Lan duyệt).
     """
+    MA_A, MA_B, MA_C, MA_D = ("L11_C4_B10_NB053", "L11_C4_B11_TH056", "L11_C4_B11_VD057", "L11_C4_B11_VDC055")
     gt = []
     while len(gt) < socau:
         a = random.choice([6, 8, 10, 12, 16, 20])
@@ -2075,61 +2095,94 @@ def L11_C4_TF_A_01(socau, socot=1):
         debai = (r"Cho hình tứ diện $ABCD$ có $AC = %d$. Gọi $M$, $N$, "
                  r"$P$, $Q$ lần lượt là trung điểm của các cạnh $AB$, "
                  r"$BC$, $CD$, $DA$." % a)
+        h = _xx(Fraction(a, 2))
 
-        ds_abcd = (
-            # a) NB - đếm trực tiếp
-            [
-                (r"{\True Hình tứ diện $ABCD$ có $6$ cạnh}",
-                 r"Đúng. Sáu cạnh là $AB$, $AC$, $AD$, $BC$, $BD$, "
-                 r"$CD$."),
-                (r"{Hình tứ diện $ABCD$ có $4$ cạnh}",
-                 r"Sai. Tứ diện có $4$ MẶT nhưng có $6$ CẠNH."),
-            ],
-            # b) TH - đường trung bình
-            [
-                (r"{\True $MN \parallel AC$ và $MN = %s$}"
-                 % _xx(Fraction(a, 2)),
-                 r"Đúng. $MN$ là đường trung bình của tam giác $ABC$ nên "
-                 r"$MN \parallel AC$ và $MN = \dfrac{1}{2}AC = %s$."
-                 % _xx(Fraction(a, 2))),
-                (r"{$MN \parallel AC$ và $MN = %d$}" % a,
-                 r"Sai. Đường trung bình bằng NỬA cạnh đáy, nên "
-                 r"$MN = %s$ chứ không phải $%d$."
-                 % (_xx(Fraction(a, 2)), a)),
-            ],
-            # c) VD - phải ghép hai đường trung bình
-            [
-                (r"{\True Tứ giác $MNPQ$ là hình bình hành}",
-                 r"Đúng. $MN \parallel AC$ (đường trung bình tam giác "
-                 r"$ABC$) và $QP \parallel AC$ (đường trung bình tam "
-                 r"giác $ACD$)." + "\\\\\n" +
-                 r"Suy ra $MN \parallel QP$ và $MN = QP = "
-                 r"\dfrac{1}{2}AC$, nên $MNPQ$ là hình bình hành."),
-                (r"{Bốn điểm $M$, $N$, $P$, $Q$ không đồng phẳng}",
-                 r"Sai. Vì $MN \parallel QP$ nên bốn điểm đó ĐỒNG PHẲNG "
-                 r"(hai đường thẳng song song xác định một mặt phẳng)."),
-            ],
-            # d) VDC - phải nhận ra AB và CD chéo nhau
-            [
-                (r"{\True Hai đường thẳng $AB$ và $CD$ chéo nhau}",
-                 r"Đúng. Nếu $AB$ và $CD$ đồng phẳng thì bốn điểm $A$, "
-                 r"$B$, $C$, $D$ cùng thuộc một mặt phẳng." + "\\\\\n" +
-                 r"Điều đó trái với giả thiết $ABCD$ là tứ diện (bốn "
-                 r"đỉnh không đồng phẳng)." + "\\\\\n" +
-                 r"Vậy $AB$ và $CD$ không đồng phẳng, tức chéo nhau."),
-                (r"{Hai đường thẳng $AB$ và $CD$ song song với nhau}",
-                 r"Sai. Hai đường thẳng song song phải ĐỒNG PHẲNG; ở đây "
-                 r"$AB$ và $CD$ không đồng phẳng nên chúng chéo nhau."),
-            ])
+        ds_a = [
+            (True, r"Hình tứ diện $ABCD$ có $6$ cạnh",
+             r"Sáu cạnh là $AB$, $AC$, $AD$, $BC$, $BD$, $CD$.", 0),
+            (True, r"Hình tứ diện $ABCD$ có $4$ mặt",
+             r"Bốn mặt là $ABC$, $ABD$, $ACD$, $BCD$.", 0),
+            (True, r"Hình tứ diện $ABCD$ có $4$ đỉnh",
+             r"Bốn đỉnh là $A$, $B$, $C$, $D$.", 0),
+            (True, r"Từ mỗi đỉnh của hình tứ diện $ABCD$ xuất phát đúng $3$ cạnh",
+             r"Mỗi đỉnh nối với ba đỉnh còn lại, nên có ba cạnh.", 0),
+            (False, r"Hình tứ diện $ABCD$ có $4$ cạnh",
+             r"Tứ diện có $4$ MẶT nhưng có $6$ CẠNH.", 2),
+            (False, r"Hình tứ diện $ABCD$ có $6$ mặt",
+             r"Tứ diện có $4$ mặt (mỗi mặt là một tam giác); $6$ là số cạnh.", 1),
+            (False, r"Hình tứ diện $ABCD$ có $5$ cạnh",
+             r"Số cạnh là $\mathrm{C}_4^2 = 6$ (mỗi cặp đỉnh một cạnh), không phải $5$.", 2),
+            (False, r"Hình tứ diện $ABCD$ có $8$ mặt",
+             r"Tứ diện chỉ có $4$ mặt tam giác; $8$ mặt là của hình khác.", 1),
+        ]
+        ds_b = [
+            (True, r"$MN \parallel AC$ và $MN = %s$" % h,
+             r"$MN$ là đường trung bình của tam giác $ABC$ nên $MN \parallel AC$ và $MN = \dfrac{1}{2}AC = %s$." % h, 0),
+            (True, r"$PQ \parallel AC$ và $PQ = %s$" % h,
+             r"$PQ$ là đường trung bình của tam giác $ACD$ nên $PQ \parallel AC$ và $PQ = \dfrac{1}{2}AC = %s$." % h, 0),
+            (True, r"$MN \parallel PQ$",
+             r"$MN \parallel AC$ và $PQ \parallel AC$ nên $MN \parallel PQ$ (tính chất bắc cầu của song song).", 0),
+            (True, r"$MN = PQ$",
+             r"Cả hai cùng bằng $\dfrac{1}{2}AC = %s$." % h, 0),
+            (False, r"$MN \parallel AC$ và $MN = %d$" % a,
+             r"Đường trung bình bằng NỬA cạnh đáy, nên $MN = %s$ chứ không phải $%d$." % (h, a), 4),
+            (False, r"Hai đường thẳng $MN$ và $PQ$ cắt nhau",
+             r"$MN \parallel AC$ và $PQ \parallel AC$ nên $MN \parallel PQ$; hai đường thẳng song song không cắt nhau.", 2),
+            (False, r"Hai đường thẳng $MN$ và $PQ$ chéo nhau",
+             r"$MN \parallel PQ$ (cùng song song với $AC$) nên chúng đồng phẳng, không chéo nhau.", 2),
+            (False, r"Qua điểm $M$ có hai đường thẳng phân biệt cùng song song với $AC$",
+             r"Qua một điểm nằm ngoài đường thẳng $AC$ chỉ có DUY NHẤT một đường thẳng song song với $AC$.", 1),
+        ]
+        ds_c = [
+            (True, r"Tứ giác $MNPQ$ là hình bình hành",
+             r"$MN \parallel AC$ và $QP \parallel AC$ nên $MN \parallel QP$, lại có $MN = QP = \dfrac{1}{2}AC$." , 0),
+            (True, r"Bốn điểm $M$, $N$, $P$, $Q$ đồng phẳng",
+             r"$MN \parallel QP$ nên hai đường thẳng này xác định một mặt phẳng chứa cả bốn điểm.", 0),
+            (True, r"$MN \parallel QP$ và $MN = QP$",
+             r"Cả hai song song với $AC$ và cùng bằng $\dfrac{1}{2}AC$.", 0),
+            (True, r"$MQ \parallel NP$",
+             r"$MQ$ và $NP$ cùng song song với $BD$ (đường trung bình của tam giác $ABD$ và $CBD$).", 0),
+            (False, r"Hai đường thẳng $MN$ và $QP$ chéo nhau",
+             r"$MN \parallel QP$ nên chúng đồng phẳng (hai đường thẳng song song xác định một mặt phẳng).", 2),
+            (False, r"Bốn điểm $M$, $N$, $P$, $Q$ không đồng phẳng",
+             r"Vì $MN \parallel QP$ nên bốn điểm ĐỒNG PHẲNG.", 2),
+            (False, r"Hai đường thẳng $MN$ và $QP$ cắt nhau",
+             r"$MN \parallel QP$ (cùng song song với $AC$), chúng không có điểm chung.", 2),
+            (False, r"Tứ giác $MNPQ$ là hình thang có đúng một cặp cạnh đối song song",
+             r"Ngoài $MN \parallel QP$ còn có $MQ \parallel NP$ (cùng song song $BD$), nên là hình bình hành, không phải chỉ một cặp.", 1),
+        ]
+        ds_d = [
+            (True, r"Hai đường thẳng $AB$ và $CD$ chéo nhau",
+             r"Nếu $AB$ và $CD$ đồng phẳng thì bốn điểm $A$, $B$, $C$, $D$ cùng thuộc một mặt phẳng, trái với giả thiết $ABCD$ là tứ diện.", 0),
+            (True, r"Hai đường thẳng $AC$ và $BD$ chéo nhau",
+             r"Nếu $AC$ và $BD$ đồng phẳng thì bốn đỉnh đồng phẳng, trái với giả thiết tứ diện.", 0),
+            (True, r"Hai đường thẳng $AD$ và $BC$ chéo nhau",
+             r"Nếu $AD$ và $BC$ đồng phẳng thì bốn đỉnh đồng phẳng, trái với giả thiết tứ diện.", 0),
+            (True, r"Hai đường thẳng $AB$ và $AC$ cắt nhau",
+             r"$AB$ và $AC$ có điểm chung duy nhất là $A$.", 0),
+            (False, r"Hai đường thẳng $AB$ và $CD$ song song với nhau",
+             r"Hai đường thẳng song song phải ĐỒNG PHẲNG; ở đây $AB$ và $CD$ không đồng phẳng nên chúng chéo nhau.", 3),
+            (False, r"Hai đường thẳng $AB$ và $CD$ không có điểm chung nên song song",
+             r"Không có điểm chung chưa đủ: hai đường thẳng còn phải đồng phẳng mới song song; $AB$ và $CD$ chéo nhau.", 3),
+            (False, r"Hai đường thẳng $AC$ và $BD$ chéo nhau nên vuông góc với nhau",
+             r"Chéo nhau chỉ nói hai đường không đồng phẳng, chưa suy ra vuông góc.", 4),
+            (False, r"Hai đường thẳng $AC$ và $BD$ song song với nhau",
+             r"$AC$ và $BD$ không đồng phẳng nên chéo nhau, không thể song song.", 3),
+        ]
+        ds_abcd = (_tf_pool(MA_A, ds_a), _tf_pool(MA_B, ds_b), _tf_pool(MA_C, ds_c), _tf_pool(MA_D, ds_d))
         cauTF += TF_baitoan_du(debai, ds_abcd, hinh, 0, socot)
     return cauTF
 
 
 def L11_C4_TF_B_01(socau, socot=1):
-    r"""Đúng/Sai - hai mặt phẳng song song và phép chiếu song song.
+    r"""Đúng/Sai - hình chóp đáy hình bình hành: hai mặt phẳng song song, đường thẳng song song mặt phẳng, thiết diện.
 
     CLAUDE THEM 29/09/2026 - co Lan kiem tra lai ID va mo ta.
+    CLAUDE VIET LAI 03/12/2026 (cô Lan duyệt lại): mỗi ý >= 3 đúng + >= 3 sai; gắn đơn vị + mức theo mapping và mã lỗi.
+    a) NB062 khái niệm; b) TH059 đường thẳng song song mặt phẳng; c) VD063 điều kiện hai mặt phẳng song song;
+    d) VDC067 vận dụng (hình bình hành MNPQ). Mã 067.04 là MÃ MỚI do Claude đề xuất (CHỜ cô Lan duyệt).
     """
+    MA_A, MA_B, MA_C, MA_D = ("L11_C4_B13_NB062", "L11_C4_B12_TH059", "L11_C4_B13_VD063", "L11_C4_B13_VDC067")
     gt = []
     while len(gt) < socau:
         a = random.choice([6, 8, 10, 12, 16, 20])
@@ -2142,73 +2195,86 @@ def L11_C4_TF_B_01(socau, socot=1):
         debai = (r"Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành "
                  r"với $AB = %d$. Gọi $M$, $N$, $P$, $Q$ lần lượt là "
                  r"trung điểm của $SA$, $SB$, $SC$, $SD$." % a)
+        h = _xx(Fraction(a, 2))
+        ABCD = r"\left(ABCD\right)"
 
-        ds_abcd = (
-            # a) NB - đọc thẳng định nghĩa
-            [
-                (r"{\True Hai mặt phẳng song song thì không có điểm "
-                 r"chung}",
-                 r"Đúng. Đó chính là định nghĩa hai mặt phẳng song "
-                 r"song."),
-                (r"{Hai mặt phẳng song song thì có đúng một điểm chung}",
-                 r"Sai. Có đúng một điểm chung là điều KHÔNG XẢY RA với "
-                 r"hai mặt phẳng: chúng hoặc không có điểm chung, hoặc "
-                 r"cắt nhau theo cả một đường thẳng."),
-            ],
-            # b) TH - một lần dùng đường trung bình
-            [
-                (r"{\True $MN \parallel \left(ABCD\right)$}",
-                 r"Đúng. $MN$ là đường trung bình tam giác $SAB$ nên "
-                 r"$MN \parallel AB$." + "\\\\\n" +
-                 r"Mà $AB \subset \left(ABCD\right)$ và "
-                 r"$MN \not\subset \left(ABCD\right)$, nên "
-                 r"$MN \parallel \left(ABCD\right)$."),
-                (r"{$MN \subset \left(ABCD\right)$}",
-                 r"Sai. $M$, $N$ nằm trên hai cạnh bên nên không thuộc "
-                 r"mặt đáy; $MN$ chỉ SONG SONG với "
-                 r"$\left(ABCD\right)$."),
-            ],
-            # c) VD - phải dùng hai đường cắt nhau
-            [
-                (r"{\True $\left(MNP\right) \parallel "
-                 r"\left(ABCD\right)$}",
-                 r"Đúng. $MN \parallel AB$ và $NP \parallel BC$ nên cả "
-                 r"hai cùng song song với $\left(ABCD\right)$." +
-                 "\\\\\n" +
-                 r"$MN$ và $NP$ CẮT NHAU tại $N$ và cùng nằm trong "
-                 r"$\left(MNP\right)$." + "\\\\\n" +
-                 r"Vậy $\left(MNP\right) \parallel \left(ABCD\right)$."),
-                (r"{Chỉ cần $MN \parallel \left(ABCD\right)$ là đủ để "
-                 r"kết luận $\left(MNP\right) \parallel "
-                 r"\left(ABCD\right)$}",
-                 r"Sai. Phải có HAI đường thẳng CẮT NHAU trong "
-                 r"$\left(MNP\right)$ cùng song song với "
-                 r"$\left(ABCD\right)$; một đường là chưa đủ."),
-            ],
-            # d) VDC - tỉ số và tính chất thiết diện
-            [
-                (r"{\True Tứ giác $MNPQ$ là hình bình hành và "
-                 r"$MN = %s$}" % _xx(Fraction(a, 2)),
-                 r"Đúng. $MN \parallel AB$, $QP \parallel DC$ mà "
-                 r"$AB \parallel DC$ nên $MN \parallel QP$." +
-                 "\\\\\n" +
-                 r"$MN = QP = \dfrac{1}{2}AB = %s$ nên $MNPQ$ là hình "
-                 r"bình hành." % _xx(Fraction(a, 2))),
-                (r"{Tứ giác $MNPQ$ là hình bình hành và $MN = %d$}" % a,
-                 r"Sai. $MN$ là đường trung bình tam giác $SAB$ nên "
-                 r"$MN = \dfrac{1}{2}AB = %s$, không phải $%d$."
-                 % (_xx(Fraction(a, 2)), a)),
-            ])
+        ds_a = [
+            (True, r"Hai mặt phẳng song song thì không có điểm chung",
+             r"Đó chính là định nghĩa hai mặt phẳng song song.", 0),
+            (True, r"Nếu hai mặt phẳng có điểm chung thì chúng không song song",
+             r"Hai mặt phẳng song song không có điểm chung; có điểm chung thì chúng trùng nhau hoặc cắt nhau.", 0),
+            (True, r"Hai mặt phẳng phân biệt cùng song song với một mặt phẳng thứ ba thì song song với nhau",
+             r"Đây là tính chất của hai mặt phẳng song song (tính chất bắc cầu).", 0),
+            (True, r"Mặt phẳng $\left(SAB\right)$ cắt mặt phẳng $%s$" % ABCD,
+             r"Hai mặt phẳng này có điểm chung $A$, $B$ (giao tuyến là $AB$).", 0),
+            (False, r"Hai mặt phẳng song song thì có đúng một điểm chung",
+             r"Hai mặt phẳng hoặc không có điểm chung, hoặc cắt nhau theo cả một đường thẳng; không thể có đúng một điểm chung.", 1),
+            (False, r"Mọi đường thẳng của mặt phẳng này đều song song với mọi đường thẳng của mặt phẳng kia",
+             r"Nói chung hai đường như vậy có thể chéo nhau; chỉ chắc chắn là chúng không có điểm chung.", 2),
+            (False, r"Mặt phẳng $\left(SAB\right)$ song song với mặt phẳng $%s$" % ABCD,
+             r"$\left(SAB\right)$ và $%s$ có chung đường thẳng $AB$ nên cắt nhau." % ABCD, 3),
+            (False, r"Hai mặt phẳng song song thì có một đường thẳng chung",
+             r"Hai mặt phẳng song song không có điểm chung, nên không có đường thẳng chung.", 1),
+        ]
+        ds_b = [
+            (True, r"$MN \parallel %s$" % ABCD,
+             r"$MN \parallel AB$ (đường trung bình tam giác $SAB$), $AB \subset %s$, $MN \not\subset %s$." % (ABCD, ABCD), 0),
+            (True, r"$PQ \parallel %s$" % ABCD,
+             r"$PQ \parallel CD$ (đường trung bình tam giác $SCD$), $CD \subset %s$, $PQ \not\subset %s$." % (ABCD, ABCD), 0),
+            (True, r"$MN \parallel \left(SCD\right)$",
+             r"$MN \parallel AB \parallel CD$, $CD \subset \left(SCD\right)$ và $MN \not\subset \left(SCD\right)$.", 0),
+            (True, r"$MQ \parallel %s$" % ABCD,
+             r"$MQ \parallel AD$ (đường trung bình tam giác $SAD$), $AD \subset %s$, $MQ \not\subset %s$." % (ABCD, ABCD), 0),
+            (False, r"$MN \subset %s$" % ABCD,
+             r"$M$, $N$ nằm trên hai cạnh bên nên không thuộc mặt đáy; $MN$ chỉ SONG SONG với $%s$." % ABCD, 4),
+            (False, r"$MN \parallel \left(SBC\right)$",
+             r"$MN$ cắt $SB$ tại $N$ mà $SB \subset \left(SBC\right)$ nên $MN$ có điểm chung với $\left(SBC\right)$, không song song.", 4),
+            (False, r"$MN \parallel SC$",
+             r"$MN \parallel AB$ mà $AB$ và $SC$ chéo nhau, nên $MN$ và $SC$ không song song.", 5),
+            (False, r"Nếu đường thẳng $d$ song song với một đường thẳng $a$ nằm trong mặt phẳng $\left(P\right)$ thì $d \parallel \left(P\right)$",
+             r"Còn thiếu điều kiện $d$ KHÔNG nằm trong $\left(P\right)$ ($d$ có thể nằm trong $\left(P\right)$).", 1),
+        ]
+        ds_c = [
+            (True, r"$\left(MNP\right) \parallel %s$" % ABCD,
+             r"$MN \parallel AB$ và $NP \parallel BC$ cùng song song với $%s$; $MN$, $NP$ CẮT NHAU tại $N$ và nằm trong $\left(MNP\right)$." % ABCD, 0),
+            (True, r"$\left(MNQ\right) \parallel %s$" % ABCD,
+             r"$MN \parallel AB$ và $MQ \parallel AD$ là hai đường thẳng cắt nhau tại $M$ cùng song song với $%s$." % ABCD, 0),
+            (True, r"$\left(MNPQ\right) \parallel %s$" % ABCD,
+             r"$MN$ và $NP$ cắt nhau tại $N$, nằm trong $\left(MNPQ\right)$ và cùng song song với $%s$." % ABCD, 0),
+            (True, r"Hai mặt phẳng $\left(MNP\right)$ và $%s$ không có điểm chung" % ABCD,
+             r"Do $\left(MNP\right) \parallel %s$ nên chúng không có điểm chung." % ABCD, 0),
+            (False, r"Chỉ cần $MN \parallel %s$ là đủ để kết luận $\left(MNP\right) \parallel %s$" % (ABCD, ABCD),
+             r"Phải có HAI đường thẳng CẮT NHAU trong $\left(MNP\right)$ cùng song song với $%s$; một đường là chưa đủ." % ABCD, 1),
+            (False, r"Có hai đường thẳng song song $MN$ và $QP$ trong $\left(MNPQ\right)$ cùng song song với $%s$ nên $\left(MNPQ\right) \parallel %s$" % (ABCD, ABCD),
+             r"Hai đường thẳng đó phải CẮT NHAU; hai đường song song thì chưa đủ để kết luận hai mặt phẳng song song.", 2),
+            (False, r"$\left(MNP\right) \parallel \left(SAB\right)$",
+             r"$\left(MNP\right)$ và $\left(SAB\right)$ có chung đường thẳng $MN$ nên cắt nhau, không song song.", 4),
+            (False, r"Hai mặt phẳng cùng song song với một đường thẳng thì song song với nhau",
+             r"Chưa đủ: hai mặt phẳng cắt nhau vẫn có thể cùng song song với một đường thẳng (đường thẳng song song giao tuyến).", 3),
+        ]
+        ds_d = [
+            (True, r"Tứ giác $MNPQ$ là hình bình hành và $MN = %s$" % h,
+             r"$MN \parallel AB$, $QP \parallel DC$ mà $AB \parallel DC$ nên $MN \parallel QP$; $MN = QP = \dfrac{1}{2}AB = %s$." % h, 0),
+            (True, r"$MN \parallel QP$",
+             r"$MN \parallel AB$, $QP \parallel DC$ và $AB \parallel DC$ (đáy là hình bình hành).", 0),
+            (True, r"$NP \parallel BC$ và $MQ \parallel AD$",
+             r"Đường trung bình của các tam giác $SBC$ và $SAD$.", 0),
+            (True, r"$MN = QP$",
+             r"Cả hai cùng bằng $\dfrac{1}{2}AB = \dfrac{1}{2}DC = %s$." % h, 0),
+            (False, r"Tứ giác $MNPQ$ là hình bình hành và $MN = %d$" % a,
+             r"$MN$ là đường trung bình tam giác $SAB$ nên $MN = \dfrac{1}{2}AB = %s$, không phải $%d$." % (h, a), 4),
+            (False, r"Tứ giác $MNPQ$ là hình thang có đúng một cặp cạnh đối song song",
+             r"Ngoài $MN \parallel QP$ còn $MQ \parallel NP$, nên $MNPQ$ là hình bình hành.", 3),
+            (False, r"Đường thẳng $MN$ cắt mặt phẳng $%s$" % ABCD,
+             r"$MN \parallel AB \subset %s$ và $MN \not\subset %s$ nên $MN \parallel %s$." % (ABCD, ABCD, ABCD), 2),
+            (False, r"Mặt phẳng $\left(MNPQ\right)$ cắt mặt phẳng $%s$" % ABCD,
+             r"$\left(MNPQ\right) \parallel %s$ nên hai mặt phẳng không có điểm chung." % ABCD, 1),
+        ]
+        ds_abcd = (_tf_pool(MA_A, ds_a), _tf_pool(MA_B, ds_b), _tf_pool(MA_C, ds_c), _tf_pool(MA_D, ds_d))
         cauTF += TF_baitoan_du(debai, ds_abcd, hinh, 0, socot)
     return cauTF
 
 
-# ----------------------------------------------------------------------
-# CLAUDE THEM 30/09/2026 - goi ex_test TU THEM dau "." sau moi phuong an
-# \choice, nen phuong an KHONG duoc tu cham cuoi (neu co se ra ".." tren PDF).
-# Cac ham trac nghiem co phuong an la cau van (vd "Mot tuan co $7$ ngay.")
-# goi _MC_khong_cham thay cho MC_SA_answer_text; math_type giu nguyen.
-# ----------------------------------------------------------------------
 def _bo_cham_cuoi(s):
     """Bo dau "." o cuoi phuong an (giu "\\right." cua he/tuyen va "...")."""
     s = str(s).rstrip()

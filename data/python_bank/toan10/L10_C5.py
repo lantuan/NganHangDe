@@ -2748,3 +2748,336 @@ def _MC_khong_cham(debai, dung, nhieu, *con_lai):
     """Nhu MC_SA_answer_text nhung bo dau "." cuoi cua 4 phuong an."""
     return MC_SA_answer_text(debai, _bo_cham_cuoi(dung),
                              [_bo_cham_cuoi(x) for x in nhieu], *con_lai)
+
+
+# -*- coding: utf-8 -*-
+# L10_C5: bien the _02 tham so hoa tu NGAN HANG DE CO DINH (CLAUDE THEM 09/12/2026 - co Lan duyet lai).
+# Dung chung khong gian ten math_type; helper rieng co tien to _cd10_.
+
+# -------- helper dung chung cho cac ham _02 sinh tu Ngan hang de co dinh (CLAUDE THEM 09/12/2026) --------
+import math as _cdmath
+from fractions import Fraction as _CdFr
+from decimal import Decimal as _CdDec, ROUND_HALF_UP as _CdHU
+
+
+def _cd10_ph(f):
+    """Fraction -> LaTeX: so nguyen hoac \\dfrac{p}{q} (dau tru dung truoc)."""
+    f = _CdFr(f)
+    if f.denominator == 1:
+        return str(f.numerator)
+    return "%s\\dfrac{%d}{%d}" % ("-" if f < 0 else "", abs(f.numerator), f.denominator)
+
+
+def _cd10_dec(f, nd=2, dau="{,}"):
+    """So thap phan kieu Viet Nam, bo 0 thua."""
+    s = ("%%.%df" % nd) % float(_CdFr(f))
+    if "." in s:
+        s = s.rstrip("0").rstrip(".")
+    if s in ("-0", ""):
+        s = "0"
+    return s.replace(".", dau)
+
+
+def _cd10_sa4(f):
+    """Dap so tra loi ngan <= 4 ki tu (dau phay) hoac None."""
+    f = _CdFr(f)
+    for nd in (0, 1, 2):
+        if (f * 10 ** nd).denominator == 1:
+            s = _cd10_dec(f, nd, ",")
+            return s if len(s) <= 4 else None
+    return None
+
+
+def _cd10_can(num, den=1):
+    """sqrt(num/den) (num/den > 0) -> LaTeX dang toi gian."""
+    f = _CdFr(num, den)
+    n, d = f.numerator * f.denominator, f.denominator       # sqrt(f) = sqrt(n)/d
+    k, m, i = 1, n, 2
+    while i * i <= m:
+        while m % (i * i) == 0:
+            m //= i * i
+            k *= i
+        i += 1
+    g = _cdmath.gcd(k, d)
+    k //= g
+    d //= g
+    if m == 1:
+        return _cd10_ph(_CdFr(k, d))
+    top = ("" if k == 1 else str(k)) + "\\sqrt{%d}" % m
+    return top if d == 1 else "\\dfrac{%s}{%d}" % (top, d)
+
+
+def _cd10_pt(ten, x0, y0):
+    x0, y0 = _CdFr(x0), _CdFr(y0)
+    if x0.denominator == 1 and y0.denominator == 1:
+        return "%s(%d;%d)" % (ten, x0.numerator, y0.numerator)
+    return "%s\\left(%s;%s\\right)" % (ten, _cd10_ph(x0), _cd10_ph(y0))
+
+
+def _cd10_a2(f):
+    """Fraction * a^2 -> LaTeX (dung cho dap so theo a)."""
+    f = _CdFr(f)
+    if f == 0:
+        return "0"
+    dau = "-" if f < 0 else ""
+    p, q = abs(f.numerator), f.denominator
+    t = ("" if p == 1 else str(p)) + "a^2"
+    return dau + (t if q == 1 else "\\dfrac{%s}{%d}" % (t, q))
+
+
+def _cd10_ha(f):
+    """Fraction * a -> LaTeX."""
+    f = _CdFr(f)
+    return "a" if f == 1 else _cd10_ph(f) + "a"
+
+
+def _cd10_chon(n, k):
+    """k chi so ngau nhien trong range(n), khong trung chung nao con du."""
+    ds = []
+    while len(ds) < k:
+        pool = list(range(n))
+        random.shuffle(pool)
+        ds += pool
+    return ds[:k]
+
+
+# ====================== L10_C5: bien the _02 (tham so hoa tu Ngan hang de co dinh) ======================
+# Moi ham la bien the _02 cua dang cung ten (da co _01). Moi lan goi doi so lieu/loai cau, cung do kho voi cau goc.
+# CLAUDE THEM 09/12/2026 - co Lan duyet lai.
+
+_CD10_NB063 = [
+    (r"Công thức tính sai số tuyệt đối $\Delta_a$ của số gần đúng $a$ so với số đúng $\bar{a}$ là", r"\Delta_a=|a-\bar{a}|",
+     [r"\Delta_a=a-\bar{a}", r"\Delta_a=\bar{a}-a", r"\Delta_a=a+\bar{a}", r"\Delta_a=\dfrac{|a-\bar{a}|}{|a|}"],
+     r"Theo định nghĩa, sai số tuyệt đối của số gần đúng $a$ là $\Delta_a=|a-\bar{a}|$, phản ánh mức độ sai lệch giữa số đúng và số gần đúng."),
+    (r"Sai số tương đối $\delta_a$ của số gần đúng $a$ (có sai số tuyệt đối $\Delta_a$) được tính bằng công thức", r"\delta_a=\dfrac{\Delta_a}{|a|}",
+     [r"\delta_a=\dfrac{|a|}{\Delta_a}", r"\delta_a=\Delta_a\cdot|a|", r"\delta_a=\Delta_a-|a|", r"\delta_a=\dfrac{\Delta_a}{|a|+1}"],
+     r"Theo định nghĩa, sai số tương đối của số gần đúng $a$ là tỉ số giữa sai số tuyệt đối và $|a|$: $\delta_a=\dfrac{\Delta_a}{|a|}$."),
+    (r"Số gần đúng $a$ của số đúng $\bar{a}$ có độ chính xác $d$ nghĩa là", r"\Delta_a\le d",
+     [r"\Delta_a\ge d", r"\Delta_a=d", r"\delta_a\le d", r"\Delta_a>2d"],
+     r"Nếu sai số tuyệt đối $\Delta_a=|a-\bar{a}|\le d$ thì $a-d\le\bar{a}\le a+d$, ta nói $a$ là số gần đúng của $\bar{a}$ với độ chính xác $d$ và viết $\bar{a}=a\pm d$."),
+]
+
+
+def L10_C5_B12_NB063_MC_A_02(socau, dang=1):
+    r"""Công thức sai số tuyệt đối / sai số tương đối / độ chính xác (3 câu lí thuyết, thứ tự phương án ngẫu nhiên). Biến thể _02 từ
+    câu cố định L10_C5_B12_NB063_MC_A_CD005. CLAUDE THEM 09/12/2026 - co Lan duyet lai."""
+    cau = ""
+    for i in _cd10_chon(len(_CD10_NB063), socau):
+        debai, dap, nhieu, giai = _CD10_NB063[i]
+        cau += MC_SA_answer_text(debai, "$%s$" % dap, ["$%s$" % n for n in nhieu], giai, 0, 0, dang)
+    return cau
+
+
+def _cd10_c5_th069_lam_tron():
+    n = _CdDec(random.randint(1000, 9999)) + _CdDec(random.randint(1, 9)) / 10
+    p, ten = random.choice([(10, "chục"), (100, "trăm")])
+    ni = int(n)
+    ans = int((n / p).quantize(_CdDec(1), rounding=_CdHU)) * p
+    sai = {int(n // p) * p, (int(n // p) + 1) * p, int(n.quantize(_CdDec(1), rounding=_CdHU)),
+           int((n / (p * 10)).quantize(_CdDec(1), rounding=_CdHU)) * p * 10, ni}
+    nhieu = [str(x) for x in sorted(sai) if x != ans] + [str(ans + p), str(ans - p), str(ans + 2 * p)]
+    chu = (ni // p) % 10
+    ben_phai = (ni // (p // 10)) % 10
+    dh = "hàng chục" if p == 10 else "hàng trăm"
+    if ben_phai >= 5:
+        qd = "$%d\\ge 5$ nên ta tăng chữ số hàng làm tròn thêm $1$ đơn vị" % ben_phai
+    else:
+        qd = "$%d<5$ nên ta giữ nguyên chữ số hàng làm tròn" % ben_phai
+    so = str(n).replace(".", "{,}")
+    debai = r"Làm tròn số $%s$ đến %s ta được số quy tròn là" % (so, dh)
+    giai = (r"Chữ số hàng làm tròn là $%d$ (%s). Chữ số ngay bên phải nó là %s, rồi thay các chữ số bên phải bằng $0$. Ta được $%d$."
+            % (chu, dh, qd, ans))
+    return debai, str(ans), nhieu, giai, {"n": n, "p": p, "ans": ans}
+
+
+def _cd10_c5_th069_vuon():
+    while True:
+        X = _CdFr(random.randint(50, 99), 10)
+        Y = _CdFr(random.randint(200, 300), 10)
+        a, b = random.choice([1, 2, 3, 4, 5]), random.choice([2, 3, 4, 5, 6])
+        S0 = X * Y
+        smin = (X - _CdFr(a, 100)) * (Y - _CdFr(b, 100))
+        smax = (X + _CdFr(a, 100)) * (Y + _CdFr(b, 100))
+        D = max(S0 - smin, smax - S0)
+        if _CdFr(1, 2) < D <= 1:
+            break
+    ans = int((_CdDec(S0.numerator) / _CdDec(S0.denominator)).quantize(_CdDec(1), rounding=_CdHU))
+    debai = (r"Độ dài các cạnh của một đám vườn hình chữ nhật là $x=%s$ m $\pm %d$ cm và $y=%s$ m $\pm %d$ cm. "
+             r"Cách viết chuẩn của diện tích (sau khi quy tròn) là" % (_cd10_dec(X, 1), a, _cd10_dec(Y, 1), b))
+    xl, xh, yl, yh = X - _CdFr(a, 100), X + _CdFr(a, 100), Y - _CdFr(b, 100), Y + _CdFr(b, 100)
+    giai = (r"Ta có" "\n" r"\begin{eqnarray*}" "\n"
+            r"x=%s \text{ m} \pm %d \text{ cm} &\Rightarrow& %s \text{ m}\leq x\leq %s \text{ m}.\\" "\n"
+            r"y=%s \text{ m} \pm %d \text{ cm} &\Rightarrow& %s \text{ m} \leq y\leq %s \text{ m}." "\n" r"\end{eqnarray*}" "\n"
+            r"Do đó diện tích của hình chữ nhật thỏa mãn $%s\mathrm{~m}^2\leq xy\leq %s\mathrm{~m}^2$.\\" "\n"
+            r"Số gần đúng của diện tích là $%s\mathrm{~m}^2$, sai số tuyệt đối không vượt quá $%s\mathrm{~m}^2$, tức là nhỏ hơn $1\mathrm{~m}^2$.\\" "\n"
+            r"Vậy cách viết chuẩn của diện tích sau khi quy tròn là $%d\mathrm{~m}^2\pm 1\mathrm{~m}^2$."
+            % (_cd10_dec(X, 1), a, _cd10_dec(xl, 2), _cd10_dec(xh, 2), _cd10_dec(Y, 1), b, _cd10_dec(yl, 2), _cd10_dec(yh, 2),
+               _cd10_dec(smin, 4), _cd10_dec(smax, 4), _cd10_dec(S0, 4), _cd10_dec(D, 4), ans))
+    fm = lambda s, d: r"%d\mathrm{~m}^2\pm %s\mathrm{~m}^2" % (s, d)
+    nhieu = [fm(ans, "0{,}9"), fm(ans - 1, "0{,}8"), fm(ans - 1, "1"), fm(ans + 1, "1"), fm(ans, "2")]
+    return debai, fm(ans, "1"), nhieu, giai, {"X": X, "Y": Y, "a": a, "b": b, "D": D, "ans": ans}
+
+
+def L10_C5_B12_TH069_MC_A_02(socau, dang=1):
+    r"""Quy tròn số gần đúng: (a) làm tròn đến hàng chục/trăm; (b) diện tích hình chữ nhật từ hai cạnh có sai số (cm) viết dạng
+    $S\pm 1$. Biến thể _02 từ câu cố định L10_C5_B12_TH069_MC_A_CD014, _CD018. CLAUDE THEM 09/12/2026 - co Lan duyet lai."""
+    cau = ""
+    for _ in range(socau):
+        f = _cd10_c5_th069_lam_tron if random.random() < 0.5 else _cd10_c5_th069_vuon
+        debai, dap, nhieu, giai, _p = f()
+        cau += MC_SA_answer_text(debai, "$%s$" % dap, ["$%s$" % n for n in nhieu], giai, 0, 0, dang)
+    return cau
+
+
+def _cd10_c5_th072():
+    bo = random.choice([(10, 15, 25), (20, 30, 50), (10, 20, 20), (5, 15, 30), (8, 12, 20), (10, 10, 30), (20, 20, 10)])
+    while True:
+        m = random.sample(range(30, 61), 3)
+        N = sum(bo)
+        T = sum(a * b for a, b in zip(bo, m))
+        M = _CdFr(T, N)
+        if (M * 100).denominator == 1 and M != _CdFr(sum(m), 3):
+            break
+    debai = (r"Ba nhóm học sinh gồm $%d$ người, $%d$ người, $%d$ người. Cân nặng trung bình của mỗi nhóm lần lượt là $%d$ kg, $%d$ kg, $%d$ kg. "
+             r"Khối lượng trung bình của ba nhóm học sinh đó là" % (bo + tuple(m)))
+    giai = (r"Khối lượng trung bình của ba nhóm học sinh là\\" "\n"
+            r"\[\dfrac{1}{%d+%d+%d}\cdot\left(%d\cdot %d+%d\cdot %d+%d\cdot %d\right)=%s\ \text{kg}.\]"
+            % (bo[0], bo[1], bo[2], bo[0], m[0], bo[1], m[1], bo[2], m[2], _cd10_dec(M, 2)))
+    kg = lambda f: "%s$ kg" % _cd10_dec(f, 2)
+    cand = [_CdFr(sum(m), 3), M + 1, M - 1, M + 2, _CdFr(max(m)), _CdFr(sum(m)) - M]
+    nhieu = [_cd10_dec(c, 1) for c in cand if c != M and c > 0]
+    return debai, _cd10_dec(M, 2), nhieu, giai, {"bo": bo, "m": m, "M": M}
+
+
+def L10_C5_B13_TH072_MC_A_02(socau, dang=1):
+    r"""Số trung bình có trọng số của ba nhóm học sinh (kích thước và trung bình mỗi nhóm ngẫu nhiên). Biến thể _02 từ câu cố định
+    L10_C5_B13_TH072_MC_A_CD006. CLAUDE THEM 09/12/2026 - co Lan duyet lai."""
+    cau = ""
+    for _ in range(socau):
+        debai, dap, nhieu, giai, _p = _cd10_c5_th072()
+        cau += MC_SA_answer_text(debai, "$%s$ kg" % dap, ["$%s$ kg" % n for n in nhieu], giai, 0, 0, dang)
+    return cau
+
+
+def _cd10_c5_th081():
+    while True:
+        x0 = random.randint(3, 6)
+        xs = list(range(x0, x0 + 9))
+        cuts = sorted(random.sample(range(1, 40), 8))
+        fr = [b - a for a, b in zip([0] + cuts, cuts + [40])]
+        if max(fr) > 10:
+            continue
+        N = 40
+        S1 = sum(f * x_ for f, x_ in zip(fr, xs))
+        S2 = sum(f * x_ * x_ for f, x_ in zip(fr, xs))
+        var = _CdFr(S2, N) - _CdFr(S1, N) ** 2
+        ans = int(float(var) + 0.5)
+        if abs(float(var) - ans) < 0.35 and ans > 0:
+            break
+    sd = round(float(var) ** 0.5)
+    c = "|c" * 11 + "|"
+    debai = ("Theo dõi thời gian làm một bài toán (tính bằng phút) của $40$ học sinh, giáo viên lập được bảng sau\n"
+             "\\begin{center}\n\\begin{tabular}{%s}\n\\hline Thời gian $(x)$& %s & \\\\\n\\hline Tần số $(n)$& %s & $N=40$\\\\\n\\hline\n\\end{tabular}\n\\end{center}\n"
+             "Phương sai của mẫu số liệu trên gần với số nào nhất?"
+             % (c[:-1] if False else "|c" * 11 + "|", " & ".join("$%d$" % x_ for x_ in xs), " & ".join("$%d$" % f for f in fr)))
+    giai = (r"Ta có giá trị trung bình của mẫu số liệu là $\overline{x}=\dfrac{1}{N}\left(n_1x_1+n_2x_2+\cdots+n_9x_9\right)=\dfrac{%d}{40}$." "\n"
+            r"Suy ra phương sai của mẫu số liệu là" "\n"
+            r"\[s^2=\dfrac{1}{N}\left(n_1x_1^2+\cdots+n_9x_9^2\right)-\overline{x}^2=\dfrac{%d}{40}-\left(\dfrac{%d}{40}\right)^2\approx %s\approx %d.\]"
+            % (S1, S2, S1, _cd10_dec(var, 2), ans))
+    nhieu = [str(v) for v in (sd, 40, ans + 3, ans * 2, round(S1 / 40), ans + 6, ans - 3) if v != ans and v > 0]
+    return debai, str(ans), nhieu, giai, {"xs": xs, "fr": fr, "var": var}
+
+
+def L10_C5_B14_TH081_MC_A_02(socau, dang=1):
+    r"""Phương sai của bảng tần số 9 giá trị liên tiếp, N=40 (tần số ngẫu nhiên), đáp số làm tròn đến hàng đơn vị. Biến thể _02 từ
+    câu cố định L10_C5_B14_TH081_MC_A_CD006. CLAUDE THEM 09/12/2026 - co Lan duyet lai."""
+    cau = ""
+    for _ in range(socau):
+        debai, dap, nhieu, giai, _p = _cd10_c5_th081()
+        cau += MC_SA_answer_text(debai, "$%s$" % dap, ["$%s$" % n for n in nhieu], giai, 0, 0, dang)
+    return cau
+
+
+_CD10_MON = ["Toán", "Văn", "Tiếng Anh", "Vật lý", "Lịch sử", "Quốc phòng", "Sinh học", "Tin học", "Hóa học"]
+_CD10_TEN = ["Nga", "Mai", "Lan", "Hoa", "Minh", "Nam", "An", "Bình", "Hà", "Linh", "Thảo", "Dũng"]
+
+
+def _cd10_q9(v):
+    """v: 9 so (don vi 0,1), da sap xep -> (Q1, Q3, Delta) theo quy uoc KNTT (bo trung vi)."""
+    q1 = _CdFr(v[1] + v[2], 20)
+    q3 = _CdFr(v[6] + v[7], 20)
+    return q1, q3, q3 - q1
+
+
+def _cd10_c5_th074():
+    while True:
+        ten = random.sample(_CD10_TEN, 2)
+        d = [[random.randint(75, 100) for _ in range(9)] for _ in range(2)]
+        s = [sorted(x_) for x_ in d]
+        q = [_cd10_q9(x_) for x_ in s]
+        diff = abs(q[0][2] - q[1][2])
+        dap = _cd10_sa4(diff)
+        if dap and diff > 0:
+            break
+    fm = lambda t: "%s" % _cd10_dec(_CdFr(t, 10), 1, ",")
+    hang = ["Môn&" + "&".join(_CD10_MON) + r"\\", ten[0] + "&" + "&".join(fm(t) for t in d[0]) + r"\\", ten[1] + "&" + "&".join(fm(t) for t in d[1]) + r"\\"]
+    debai = ("Điểm trung bình môn 9 môn học năm học vừa qua của bạn %s và bạn %s được thống kê như sau.\n\\begin{center}\n\\begin{tabular}{%s}\n\\hline\n%s\n\\hline\n\\end{tabular}\n\\end{center}\n"
+             "Dựa vào khoảng tứ phân vị, hãy cho biết bạn nào học đồng đều các môn học hơn. Hãy xác định khoảng chênh lệch giữa hai tứ phân vị của hai mẫu số liệu?"
+             % (ten[0], ten[1], "|c" * 10 + "|", "\n\\hline\n".join(hang)))
+    dd = lambda f: _cd10_dec(f, 2, ",")
+    giai = ""
+    for i in range(2):
+        giai += ("Mẫu số liệu %s (đã sắp xếp): %s.\\\\\n$\\Rightarrow Q_1=%s$, $Q_3=%s\\Rightarrow\\Delta_{Q%d}=%s$.\\\\\n"
+                 % (ten[i], "; ".join(fm(t) for t in s[i]), dd(q[i][0]), dd(q[i][1]), i + 1, dd(q[i][2])))
+    tot = ten[0] if q[0][2] < q[1][2] else ten[1]
+    giai += ("Khoảng tứ phân vị càng nhỏ thì số liệu càng đồng đều, nên bạn %s học đồng đều hơn.\\\\\nKhoảng chênh lệch: $%s-%s=%s$."
+             % (tot, dd(max(q[0][2], q[1][2])), dd(min(q[0][2], q[1][2])), dd(diff)))
+    cand = [q[0][2], q[1][2], q[0][2] + q[1][2], diff * 2, diff + _CdFr(1, 20), diff / 2]
+    nhieu = [t for t in (_cd10_sa4(c) for c in cand) if t and t != dap] + ["0,1", "0,2", "0,3", "0,25"]
+    return debai, dap, nhieu, giai, {"q": q, "diff": diff}
+
+
+def L10_C5_B13_TH074_SA_A_02(socau, dang=2):
+    r"""Hai bạn, điểm 9 môn (ngẫu nhiên): khoảng chênh lệch giữa hai khoảng tứ phân vị (đáp số ≤ 4 ký tự). Biến thể _02 từ câu cố định
+    L10_C5_B13_TH074_SA_A_CD007. CLAUDE THEM 09/12/2026 - co Lan duyet lai."""
+    cau = ""
+    for _ in range(socau):
+        debai, dap, nhieu, giai, _p = _cd10_c5_th074()
+        cau += MC_SA_answer_const(debai, dap, nhieu, giai, 0, 0, dang)
+    return cau
+
+
+def _cd10_q10(v):
+    """n=10 da sap xep: (Q1, Q2, Q3) theo KNTT."""
+    return _CdFr(v[2]), _CdFr(v[4] + v[5], 2), _CdFr(v[7])
+
+
+def _cd10_c5_vd078():
+    while True:
+        v = sorted(random.sample(range(-5, 70), 10))
+        q1, q2, q3 = _cd10_q10(v)
+        dq = q3 - q1
+        lo, hi = q1 - _CdFr(3, 2) * dq, q3 + _CdFr(3, 2) * dq
+        ngoai = [t for t in v if t < lo or t > hi]
+        if len(ngoai) == 1 and dq > 0:
+            break
+    debai = ("Cho mẫu số liệu thống kê sau\n\\[ %s\\]\nTrong các giá trị của mẫu số liệu trên, hãy tìm giá trị ngoại lệ của mẫu số liệu.\\\\"
+             % "".join("%d \\quad " % t for t in v)[:-7].join(["", ""]) if False else
+             "Cho mẫu số liệu thống kê sau\n\\[ %s\\]\nTrong các giá trị của mẫu số liệu trên, hãy tìm giá trị ngoại lệ của mẫu số liệu.\\\\"
+             % " \\quad ".join(str(t) for t in v))
+    giai = (r"Từ bảng số liệu ta tìm được số trung vị $Q_2=\dfrac{%d+%d}{2}=%s$, tứ phân vị thứ nhất $Q_1=%d$, tứ phân vị thứ ba $Q_3=%d$ và khoảng tứ phân vị $\Delta_Q=%d-%d=%d$. Ta có "
+            r"\[\left[Q_1-1{,}5\Delta_Q;Q_3+1{,}5\Delta_Q\right]=\left[%s;%s\right].\]" "\n"
+            r"Từ đó ta có $%d$ là số liệu ngoại lệ duy nhất của mẫu số liệu."
+            % (v[4], v[5], _cd10_dec(q2, 2), q1, q3, q3, q1, dq, _cd10_dec(lo, 2), _cd10_dec(hi, 2), ngoai[0]))
+    nhieu = [str(t) for t in (v[0], v[-1], int(q1), int(q3), v[1], v[-2]) if t != ngoai[0]]
+    return debai, str(ngoai[0]), nhieu, giai, {"v": v, "ngoai": ngoai}
+
+
+def L10_C5_B13_VD078_SA_A_02(socau, dang=2):
+    r"""Tìm giá trị ngoại lệ của mẫu 10 số (đúng một giá trị ngoại lệ, quy ước tứ phân vị KNTT). Biến thể _02 từ câu cố định
+    L10_C5_B13_VD078_SA_A_CD001. CLAUDE THEM 09/12/2026 - co Lan duyet lai."""
+    cau = ""
+    for _ in range(socau):
+        debai, dap, nhieu, giai, _p = _cd10_c5_vd078()
+        cau += MC_SA_answer_const(debai, dap, nhieu + [str(i) for i in range(1, 30)], giai, 0, 0, dang)
+    return cau

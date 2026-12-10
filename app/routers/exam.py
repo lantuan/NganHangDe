@@ -26,6 +26,7 @@ from app.services.exam_assembler_service import (
 from app.core.deps import yeu_cau_giao_vien
 from app.services import history_service, profile_service, tuy_chon_de_service
 from app.services import diem_service
+from app.services import bai_giao_service
 from app.services import ma_loi_service
 from app.services.answer_parser_service import (
     de_bai_cho_web,
@@ -1087,6 +1088,13 @@ def grade_endpoint(request: Request, payload: ChamBaiRequest):
     if de is None:
         raise HTTPException(404, "Khong tim thay de.")
 
+    # BAI GIAO CHO LOP (11/12/2026): chi tac dong khi de nay la bai giao; de thuong -> ctx None, loi None.
+    ctx_giao, loi_giao = bai_giao_service.kiem_tra_truoc_khi_cham(request, de["id"])
+    if loi_giao:
+        return {"success": False, "message": loi_giao}
+    if ctx_giao:
+        payload.user_id = ctx_giao["user_id"]
+
     files = de.get("files", {})
     dapan_path = files.get("dapan_json")
     if not dapan_path or not Path(dapan_path).exists():
@@ -1287,6 +1295,8 @@ def grade_endpoint(request: Request, payload: ChamBaiRequest):
             de_thi_id=de["id"],
             diem=diem_tam_tinh,
             chi_tiet_bai_lam=chi_tiet,
+            bai_giao_id=(ctx_giao or {}).get("bai_giao_id"),
+            lan_lam=(ctx_giao or {}).get("lan_lam"),
         )
 
     return {

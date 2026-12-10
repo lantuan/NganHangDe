@@ -327,6 +327,21 @@ CHO_PHEP_NHIEU_HAM = {
     "L10_C4_B11_NB057_SA_A",  # nhu MC_A_01, _02: tam giac deu / hinh vuong
     "L10_C4_B11_TH057_SA_A",  # nhu MC_A: tam giac deu / hinh vuong
     "L10_C4_B11_TH057_SA_B",  # nhu MC_B: tam giac deu / hinh vuong
+    # L10_C4, L10_C5: bien the _02 sinh tu cau cua Ngan hang de co dinh (cung dang_id voi _01; cho co Lan duyet 09/12/2026)
+    "L10_C4_B10_TH052_MC_B",
+    "L10_C4_B11_TH058_MC_A",
+    "L10_C4_B11_TH058_SA_A",
+    "L10_C4_B11_TH059_MC_A",
+    "L10_C4_B11_VD061_SA_A",
+    "L10_C4_B8_TH040_MC_C",
+    "L10_C4_B8_TH040_SA_C",
+    "L10_C4_B9_TH048_MC_A",
+    "L10_C5_B12_NB063_MC_A",
+    "L10_C5_B12_TH069_MC_A",
+    "L10_C5_B13_TH072_MC_A",
+    "L10_C5_B13_TH074_SA_A",
+    "L10_C5_B13_VD078_SA_A",
+    "L10_C5_B14_TH081_MC_A",
     # L11_C4: bien the _02 sinh tu cau cua Ngan hang de co dinh (cung dang_id voi _01; cô Lan duyet 03/12/2026)
     "L11_C4_B10_NB048_MC_A",
     "L11_C4_B10_NB053_MC_A",

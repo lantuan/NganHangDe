@@ -19,6 +19,7 @@ from app.routers import classroom
 from app.routers import teacher
 from app.routers import gia_su
 from app.routers import phan_tich
+from app.routers import bai_giao
 
 app = FastAPI(title="Ngân Hàng Đề AI")
 
@@ -61,6 +62,7 @@ app.include_router(classroom.router)
 app.include_router(teacher.router)
 app.include_router(gia_su.router)
 app.include_router(phan_tich.router)
+app.include_router(bai_giao.router)
 
 
 # ======================================================

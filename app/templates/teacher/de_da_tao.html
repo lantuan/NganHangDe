@@ -77,7 +77,7 @@ Thầy/cô cân nhắc giữ hoặc thay câu này.
 </div>
 {% endif %}
 </td>
-<td class="p-stack-md"><button type="button" class="nut-xoa-de text-error font-semibold hover:underline" data-ten="{{ bp.get('tieu_de') or 'Đề không tên' }}">Xoá</button></td>
+<td class="p-stack-md whitespace-nowrap"><button type="button" class="nut-giao-lop text-primary-container font-semibold hover:underline mr-stack-md" data-de-id="{{ de.id }}" data-ten="{{ bp.get('tieu_de') or 'Đề không tên' }}">Giao cho lớp</button><button type="button" class="nut-xoa-de text-error font-semibold hover:underline" data-ten="{{ bp.get('tieu_de') or 'Đề không tên' }}">Xoá</button></td>
 </tr>
 {% endfor %}
 </tbody>
@@ -89,6 +89,58 @@ Chưa có đề nào. <a class="text-primary-container font-semibold" href="/gv/
 </p>
 {% endif %}
 
+
+
+{# Giao de cho ca lop (11/12/2026) #}
+<div id="hop-giao" class="hidden fixed inset-0 z-[100] items-center justify-center bg-black/40" role="dialog" aria-modal="true">
+<div class="bg-surface-container-lowest rounded-xl shadow-xl max-w-md w-full p-stack-lg">
+<h2 class="font-headline-md text-headline-md font-bold mb-stack-sm">Giao đề cho lớp</h2>
+<label class="block text-on-surface-variant">Tiêu đề</label>
+<input id="giao-tieu-de" class="w-full border border-outline-variant rounded-lg px-stack-md py-stack-sm mb-stack-sm"/>
+<label class="block text-on-surface-variant">Khối</label>
+<select id="giao-khoi" class="w-full border border-outline-variant rounded-lg px-stack-md py-stack-sm mb-stack-sm"></select>
+<label class="block text-on-surface-variant">Lớp (giữ Ctrl/Cmd để chọn nhiều)</label>
+<select id="giao-lop" multiple size="6" class="w-full border border-outline-variant rounded-lg px-stack-md py-stack-sm mb-stack-sm"></select>
+<label class="block text-on-surface-variant">Hạn nộp (bỏ trống = không giới hạn)</label>
+<input id="giao-han" type="datetime-local" class="w-full border border-outline-variant rounded-lg px-stack-md py-stack-sm mb-stack-sm"/>
+<div class="flex gap-stack-md mb-stack-sm">
+<div class="flex-1"><label class="block text-on-surface-variant">Số lần làm</label>
+<input id="giao-so-lan" type="number" min="1" max="10" value="2" class="w-full border border-outline-variant rounded-lg px-stack-md py-stack-sm"/></div>
+<div class="flex-1"><label class="block text-on-surface-variant">Tính điểm</label>
+<select id="giao-cach" class="w-full border border-outline-variant rounded-lg px-stack-md py-stack-sm"><option value="cao_nhat">Lần cao nhất</option><option value="lan_cuoi">Lần cuối</option></select></div>
+</div>
+<p id="giao-loi" class="text-error mb-stack-sm"></p>
+<div class="text-right">
+<button type="button" id="giao-huy" class="px-stack-lg py-stack-sm mr-stack-sm border border-outline-variant rounded-full">Huỷ</button>
+<button type="button" id="giao-ok" class="px-stack-lg py-stack-sm bg-primary-container text-on-primary rounded-full">Giao</button>
+</div></div></div>
+<script>
+(function () {
+  const DS = {"10": ["C1A", "C1B", "C2A", "C2B", "C3A", "C3B", "C4", "C5A", "C5B", "C6", "C7", "C8", "C9"], "11": ["C1A", "C1B", "C2A", "C2B", "C3A", "C3B", "C4", "C5A", "C5B", "C6", "C7", "C8", "C9"]};
+  const hop = document.getElementById("hop-giao"), K = document.getElementById("giao-khoi"), L = document.getElementById("giao-lop");
+  let deId = null;
+  K.innerHTML = Object.keys(DS).map(k => `<option value="${k}">Khối ${k}</option>`).join("");
+  function nap() { L.innerHTML = (DS[K.value] || []).map(l => `<option value="${l}">${K.value}${l}</option>`).join(""); }
+  K.addEventListener("change", nap); nap();
+  document.querySelectorAll(".nut-giao-lop").forEach(b => b.addEventListener("click", () => {
+    deId = b.dataset.deId; document.getElementById("giao-tieu-de").value = b.dataset.ten;
+    document.getElementById("giao-loi").textContent = ""; hop.classList.remove("hidden"); hop.classList.add("flex");
+  }));
+  document.getElementById("giao-huy").addEventListener("click", () => { hop.classList.add("hidden"); hop.classList.remove("flex"); });
+  document.getElementById("giao-ok").addEventListener("click", async () => {
+    const loi = document.getElementById("giao-loi"), lop = [...L.selectedOptions].map(o => o.value);
+    if (!lop.length) { loi.textContent = "Chọn ít nhất một lớp."; return; }
+    const han = document.getElementById("giao-han").value;
+    const r = await fetch("/api/bai-giao/tao", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({
+      de_id: deId, khoi: K.value, lop: lop, tieu_de: document.getElementById("giao-tieu-de").value,
+      han_nop: han ? new Date(han).toISOString() : null,
+      so_lan_toi_da: parseInt(document.getElementById("giao-so-lan").value || "2", 10),
+      cach_tinh_diem: document.getElementById("giao-cach").value})});
+    const d = await r.json().catch(() => ({}));
+    if (r.ok && d.success !== false) { location.href = "/gv/bai-giao"; } else { loi.textContent = d.message || d.detail || "Không giao được."; }
+  });
+})();
+</script>
 
 {% include "teacher/_hop_xoa_de.html" %}
 

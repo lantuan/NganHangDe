@@ -1,0 +1,27 @@
+{% extends "teacher/_base_gv.html" %}
+{% block title %}Kết quả bài giao{% endblock %}
+{% block content %}
+<a href="/gv/bai-giao" class="text-primary-container font-semibold">← Bài đã giao</a>
+<h1 class="font-headline-md text-headline-md font-bold my-stack-md">{{ bai.tieu_de }} · {{ bai.khoi }}{{ bai.lop }}</h1>
+<p class="mb-stack-md">Đã nộp <b>{{ da_nop }}/{{ si_so }}</b> · Điểm TB: <b>{{ diem_tb if diem_tb is not none else "—" }}</b> ·
+<a class="text-primary-container font-semibold" href="/gv/bai-giao/{{ bai.id }}/xuat.csv">Xuất CSV (mã năng lực + mã lỗi từng câu/ý)</a></p>
+<div class="overflow-x-auto mb-stack-lg">
+<table class="w-full text-left">
+<thead><tr class="text-on-surface-variant"><th class="p-stack-md">Học sinh</th><th class="p-stack-md">Số lần đã làm</th><th class="p-stack-md">Điểm tính</th></tr></thead>
+<tbody>
+{% for d in dong %}
+<tr class="border-t border-outline-variant"><td class="p-stack-md">{{ d.ho_ten }}</td>
+<td class="p-stack-md">{{ d.so_lan }}</td><td class="p-stack-md">{{ d.diem if d.diem is not none else "—" }}</td></tr>
+{% endfor %}
+</tbody></table></div>
+{% if chua_nop %}
+<h2 class="font-bold mb-stack-sm">Chưa nộp ({{ chua_nop|length }})</h2>
+<p class="mb-stack-lg">{% for h in chua_nop %}{{ h.ho_ten or h.id }}{% if not loop.last %}, {% endif %}{% endfor %}</p>
+{% endif %}
+{% if ma_loi %}
+<h2 class="font-bold mb-stack-sm">Mã lỗi phổ biến nhất</h2>
+<table class="text-left"><tbody>
+{% for ma, n in ma_loi %}<tr class="border-t border-outline-variant"><td class="p-stack-sm pr-stack-lg font-mono">{{ ma }}</td><td class="p-stack-sm">{{ n }} lượt</td></tr>{% endfor %}
+</tbody></table>
+{% endif %}
+{% endblock %}

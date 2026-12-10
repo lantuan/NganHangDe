@@ -592,7 +592,7 @@
     </style>
 
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet"/>
-<link href="/static/css/giao_dien.css?v=20261203m" rel="stylesheet"/>
+<link href="/static/css/giao_dien.css?v=20261203q" rel="stylesheet"/>
 </head>
 
 <body>
@@ -737,7 +737,7 @@
                              chu BIET CHAC de nao, cau nao. -->
                         <div class="px-4 py-2 border-t text-sm text-secondary" id="hang-tick-anh">
                             <div id="muc-luyen-chinh"></div>
-                            <label class="tick-kem-anh"><input type="checkbox" class="chk-kem-anh" onchange="datKemAnh(this.checked)"> Kèm bản tiếng Anh</label><div class="luu-y-pham-vi-anh" data-pham-vi-anh style="font-size:.82rem;color:#b45309;margin:2px 0 6px;max-width:46rem"></div>
+                            <label class="tick-kem-anh"><input type="checkbox" class="chk-kem-anh" onchange="datKemAnh(this.checked)"> Kèm bản tiếng Anh</label><span class="luu-y-pham-vi-anh" data-pham-vi-anh style="font-size:.82rem;color:#b45309;margin-left:10px"></span>
                         </div>
                         <div id="hang-nut-gui" class="flex items-center justify-between gap-3 border-t px-4 py-3 flex-wrap">
                             <div id="nhom-nut-phu" class="flex items-center gap-2 flex-wrap">
@@ -1242,10 +1242,10 @@ ${html}
         // con thac mac gi khong. Xu ly hoan toan o JS - khong tinh AI
         // token, khong goi them API nao.
         const LOI_CHAO_MO_DAU = [
-            `Chào bạn! 👋 Mình là AI của Ngân Hàng Đề.<br>Bạn muốn tạo đề luôn không? Cứ gõ yêu cầu bình thường, ví dụ: tạo đề lớp 10 chương 1.<br>🔒 Mình KHÔNG tự nghĩ ra đề: câu hỏi và đáp án đều lấy từ ngân hàng đề soạn sẵn theo đúng chương trình.<br>📖 Chưa rõ cách dùng? Xem <a href="/huong-dan" target="_blank" rel="noopener" style="color:#1b2a49;font-weight:600;text-decoration:underline;">Hướng dẫn sử dụng</a>.`,
-            `Chào bạn! ✨<br>Mình sẵn sàng ra đề rồi - bạn cần đề lớp nào, chương nào?<br>🔒 Mình KHÔNG tự nghĩ ra đề: câu hỏi và đáp án đều lấy từ ngân hàng đề soạn sẵn theo đúng chương trình.<br>📖 Chưa rõ cách dùng? Xem <a href="/huong-dan" target="_blank" rel="noopener" style="color:#1b2a49;font-weight:600;text-decoration:underline;">Hướng dẫn sử dụng</a>.`,
-            `Hí, chào bạn! 🎉<br>Làm đề luôn nhé? Nói lớp/chương bạn muốn là mình tạo ngay.<br>🔒 Mình KHÔNG tự nghĩ ra đề: câu hỏi và đáp án đều lấy từ ngân hàng đề soạn sẵn theo đúng chương trình.<br>📖 Chưa rõ cách dùng? Xem <a href="/huong-dan" target="_blank" rel="noopener" style="color:#1b2a49;font-weight:600;text-decoration:underline;">Hướng dẫn sử dụng</a>.`,
-            `Chào bạn! 🚀<br>Bạn ra đề luôn hay cần hỏi gì trước? Gõ yêu cầu tự nhiên là được.<br>🔒 Mình KHÔNG tự nghĩ ra đề: câu hỏi và đáp án đều lấy từ ngân hàng đề soạn sẵn theo đúng chương trình.<br>📖 Chưa rõ cách dùng? Xem <a href="/huong-dan" target="_blank" rel="noopener" style="color:#1b2a49;font-weight:600;text-decoration:underline;">Hướng dẫn sử dụng</a>.`,
+            `Chào bạn! 👋 Mình là AI của Ngân Hàng Đề.<br>Bạn muốn tạo đề luôn không? Cứ gõ yêu cầu bình thường, ví dụ: tạo đề lớp 10 chương 1.<br>🔒 Mình KHÔNG tự nghĩ ra đề: câu hỏi và đáp án đều lấy từ ngân hàng đề soạn sẵn theo đúng chương trình.<br>📖 Chưa rõ cách dùng? Xem <a href="/huong-dan" target="_blank" rel="noopener" style="color:#efdcab;font-weight:600;text-decoration:underline;">Hướng dẫn sử dụng</a>.`,
+            `Chào bạn! ✨<br>Mình sẵn sàng ra đề rồi - bạn cần đề lớp nào, chương nào?<br>🔒 Mình KHÔNG tự nghĩ ra đề: câu hỏi và đáp án đều lấy từ ngân hàng đề soạn sẵn theo đúng chương trình.<br>📖 Chưa rõ cách dùng? Xem <a href="/huong-dan" target="_blank" rel="noopener" style="color:#efdcab;font-weight:600;text-decoration:underline;">Hướng dẫn sử dụng</a>.`,
+            `Hí, chào bạn! 🎉<br>Làm đề luôn nhé? Nói lớp/chương bạn muốn là mình tạo ngay.<br>🔒 Mình KHÔNG tự nghĩ ra đề: câu hỏi và đáp án đều lấy từ ngân hàng đề soạn sẵn theo đúng chương trình.<br>📖 Chưa rõ cách dùng? Xem <a href="/huong-dan" target="_blank" rel="noopener" style="color:#efdcab;font-weight:600;text-decoration:underline;">Hướng dẫn sử dụng</a>.`,
+            `Chào bạn! 🚀<br>Bạn ra đề luôn hay cần hỏi gì trước? Gõ yêu cầu tự nhiên là được.<br>🔒 Mình KHÔNG tự nghĩ ra đề: câu hỏi và đáp án đều lấy từ ngân hàng đề soạn sẵn theo đúng chương trình.<br>📖 Chưa rõ cách dùng? Xem <a href="/huong-dan" target="_blank" rel="noopener" style="color:#efdcab;font-weight:600;text-decoration:underline;">Hướng dẫn sử dụng</a>.`,
         ];
 
         // Nut "Tao de nhanh" dung chung cho loi chao mo dau VA cac tin
@@ -1837,7 +1837,7 @@ ${html}
             return `<label class="tick-kem-anh"><input type="checkbox" class="chk-kem-anh" ` +
                 `${kemAnh() ? "checked" : ""} onchange="datKemAnh(this.checked)"> ` +
                 `Kèm bản tiếng Anh</label>` +
-                '<div class="luu-y-pham-vi-anh" data-pham-vi-anh style="font-size:.82rem;color:#b45309;margin:2px 0 6px;max-width:46rem"></div>';
+                '<span class="luu-y-pham-vi-anh" data-pham-vi-anh style="font-size:.82rem;color:#b45309;margin-left:10px"></span>';
         }
         // ===== NUT "DUNG CHUONG TRINH" / "NANG CAO THEM" (co Lan 21/10/2026) =====
         // Dung chuong trinh: chi cac dang bai theo yeu cau can dat (YCCD) cua Bo - gui chi_yccd=true.
@@ -1868,7 +1868,7 @@ ${html}
                     `onclick="datMucLuyen('${muc}')">${chu}</button>`;
             };
             return `<div class="muc-luyen"><span>Mức luyện tập:</span>${nut("chuan", "📘 Đúng chương trình")}` +
-                `${nut("nang_cao", "🚀 Nâng cao thêm")}</div><div class="muc-luyen-goi-y">${GOI_Y_MUC[m]}</div>`;
+                `${nut("nang_cao", "🚀 Nâng cao thêm")}</div>`;
         }
 
         // File tai ve la PDF hay .zip do may chu quyet dinh (Content-Disposition), nen link KHONG gan
@@ -2125,7 +2125,7 @@ ${html}
     </script>
 
 <script src="/static/js/luu_y_tieng_anh.js"></script>
-<script src="/static/js/vu_tru.js?v=20261203m" defer></script>
+<script src="/static/js/vu_tru.js?v=20261203q" defer></script>
 </body>
 
 </html>

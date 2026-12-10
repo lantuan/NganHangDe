@@ -11003,3 +11003,56 @@ CLAUDE THEM 03/12/2026 — cô Lan duyệt lại.
 - `templates/index.html`: thêm `<div class="vt-sky nen-sao-trang" data-chi-sao>` cố định phía sau toàn trang (hero vẫn giữ hệ Mặt Trời riêng).
 - `giao_dien.css`: các khối Giới thiệu / Hướng dẫn nhanh / Liên hệ / footer trong suốt hoặc kính mờ để thấy sao.
 CLAUDE THEM 03/12/2026 — cô Lan duyệt lại.
+
+### 2026-12-03 — Chat: liên kết "Hướng dẫn sử dụng" trong lời chào bị tối
+- Lỗi: màu navy viết thẳng trong HTML (inline) thắng CSS chung. Sửa: lời chào dùng màu vàng nhạt `#efdcab`; thêm quy tắc `!important` cho mọi chữ navy inline trong khung AI.
+CLAUDE THEM 03/12/2026 — cô Lan duyệt lại.
+
+### 2026-12-03 — Chat: bỏ dòng giải thích mức luyện tập; lưu ý bản tiếng Anh đặt ngay sau "Kèm bản tiếng Anh"
+- `chat/chat.html`: `htmlMucLuyen()` không còn dòng `.muc-luyen-goi-y` (ý nghĩa hai nút vẫn xem được qua `title` khi rê chuột/giữ ngón tay); lưu ý "bản tiếng Anh hiện mới có đến…" đổi từ `<div>` xuống dòng sang `<span>` cùng dòng với ô tick (ở khung nhập và trong form tạo đề). Trang Ra đề giáo viên/lam_bai không đổi.
+CLAUDE THEM 03/12/2026 — cô Lan duyệt lại.
+
+### 2026-12-03 — Thống kê năng lực (GV): dựng lại trang /gv/thong-ke
+Template teacher/thong_ke.html bị hỏng (còn 268 byte) nên viết lại: lọc khối/lớp, thẻ tổng hợp, bảng học sinh, bảng dạng cả lớp hay sai (dùng /gv/thong-ke/data có sẵn); thêm data/i18n/en_thong_ke_gv.json. CLAUDE THEM 03/12/2026 — cô Lan duyệt lại.
+
+### 2026-12-03 — Thống kê (GV): thêm phần theo đơn vị kiến thức và mã lỗi (Mô hình 2, KH 376/KH-THPTCHV)
+- `teacher/thong_ke.html`: thêm ô Chương (mặc định L10_C4) và mục "Theo đơn vị kiến thức và mã lỗi": đơn vị yếu/cần củng cố/vững, mã lỗi phổ biến (kèm tên), học sinh cần chú ý, thói quen ẩu .98, đề xuất cho GVBM. Dùng lại `/gv/phan-tich/data` (quy tắc cố định, không AI, không tốn token). Không đổi back-end.
+CLAUDE THEM 03/12/2026 — cô Lan duyệt lại.
+
+### 2026-12-03 — Đề xuất đề chẩn đoán Chương 4 (L10, L11) phủ mọi mã lỗi
+- `docs/phieu_duyet/DE_CHAN_DOAN_C4_L10_L11.md`: danh sách hàm sinh câu chọn bằng cách chạy thật từng hàm (40 lần) rồi chọn bộ ít câu nhất phủ mọi mã lỗi từng đơn vị. L10: 52 câu, phủ 155/168 mã (13 mã chưa có hàm nào tạo ra); L11: 21 câu, phủ 62/62. Chưa đổi mã nguồn.
+CLAUDE THEM 03/12/2026 — cô Lan duyệt lại.
+
+### 2026-12-03 — Đề chẩn đoán C4: bản 3 chỉ trắc nghiệm MC (bỏ SA/TF)
+- Cập nhật `docs/phieu_duyet/DE_CHAN_DOAN_C4_L10_L11.md` theo yêu cầu cô Lan. Chưa đổi mã nguồn.
+CLAUDE THEM 03/12/2026 — cô Lan duyệt lại.
+
+### 2026-12-03 — Đúng/Sai L10_C4: gắn mã lỗi cụ thể cho ý sai (thay .00)
+- `data/python_bank/toan10/L10_C4.py`: TF_A ý a→.01, ý b→.03; TF_B ý a→.04, ý b→.02; TF_C: ý a sai→.01/.03, ý c sai (tổng đảo chiều)→.02, ý d sai→.09 (qua `_TFC_NN`). Ý còn .00 chưa có mã phù hợp trong bảng, chờ cô Lan duyệt mã mới. ID đơn vị/mức từng ý giữ theo mapping đã gắn từ 02/12. Đã chạy thử 60 lần mỗi hàm, không lỗi. Chưa chạy pytest.
+CLAUDE THEM 03/12/2026 — cô Lan duyệt lại.
+
+### 2026-12-03 — Đúng/Sai C4 (L10, L11): viết lại ≥3 đúng/≥3 sai mỗi ý, gắn đơn vị + mã lỗi; thêm mã mới CHỜ DUYỆT
+- `toan10/L10_C4.py`: viết lại `L10_C4_TF_A_01`, `L10_C4_TF_B_01` (mỗi ý 4-5 đúng, 4-5 sai; chân trị kiểm bằng toạ độ); `L10_C4_TF_C_01` gắn mã theo loại phát biểu qua `_TFC_NN`; thêm `_tf_pool` (chặn nếu thiếu 3 đúng/3 sai).
+- `toan11/L11_C4.py`: viết lại `L11_C4_TF_A_01`, `L11_C4_TF_B_01`; gắn đơn vị + mức (053/056/057/055 và 062/059/063/067) và mã lỗi cho ý sai.
+- `data/ma_loi/L10_C4.json`, `L11_C4.json`: thêm mã mới đánh dấu `cho_duyet: true` (danh sách trong docs/phieu_duyet/DE_CHAN_DOAN_C4_L10_L11.md).
+- Chạy thử 100-150 lần/hàm không lỗi; pytest: tests/test_ma_loi.py và test_l10_c4_tf_c.py đạt (chưa chạy hết toàn bộ tests: thiếu thư viện web trên máy ảo).
+- Chưa làm: hàm MC/SA cho 13 mã L10 chưa có hàm tạo ra, bổ sung từ Ngân hàng đề cố định, nút Đề chẩn đoán, xuất Excel.
+CLAUDE THEM 03/12/2026 — cô Lan duyệt lại.
+
+### 2026-12-09 — L10_C4, L10_C5: thêm biến thể _02 (đổi số) cho 16 câu của đề kiểm tra 45 phút chưa có trong web
+- `toan10/L10_C4.py` (8 hàm) và `toan10/L10_C5.py` (6 hàm): `<dang_id>_02`, mỗi lần gọi đổi số liệu/loại hình nhưng giữ cấu trúc và độ khó của câu trong Ngân hàng đề cố định; kèm helper `_cd10_*`. Mã nguồn: `python_web/L10_C4_CD_chuan.py`, `L10_C5_CD_chuan.py`.
+- Đáp số kiểm độc lập (toạ độ/numpy, phương sai, tứ phân vị KNTT) 300 lần/hàm; chạy thử ráp đề 80 lần/hàm; đáp số trả lời ngắn ≤ 4 ký tự. Chưa gắn mã lỗi (`loi()`) cho phương án nhiễu.
+- `tests/test_mot_id_mot_dang.py`: thêm 14 dạng vào danh sách cho phép (cùng dạng _01/_02).
+- Ngân hàng đề cố định: sửa 3 lỗi dữ liệu (L10_C4_B10_VD054_SA_A_CD003: đề A(3;4); L10_C5_TF_A_CD012: thêm số 5 vào mẫu; L10_C5_B14_TH081_SA_A_CD005: đáp số 464).
+- Câu Đúng/Sai (4 câu C4, 6 câu C5) chưa dán: còn chờ duyệt ở `python_web/L10_C4_TF_CD_bosung.py`, `L10_C5_TF_bosung.py`.
+CLAUDE THEM 09/12/2026 — cô Lan duyệt lại.
+
+### 2026-12-11 — Giao đề chung cho cả lớp (bài giao) — nền cho Mô hình 2 (đề chẩn đoán)
+- **Chạy SQL trước khi deploy:** `scripts/sql/2026_12_11_bai_giao.sql` (bảng `bai_giao`; thêm cột `exam_history.bai_giao_id`, `lan_lam`). Nên sao lưu `exam_history` trước.
+- Mới: `app/services/bai_giao_logic.py` (hàm thuần: hạn/lượt làm, chọn lần tính điểm, tổng hợp lớp, xuất CSV), `app/services/bai_giao_service.py` (DB, tạo bài giao, chốt kiểm tra trước khi chấm), `app/routers/bai_giao.py` (`POST /api/bai-giao/tao`, `/gv/bai-giao`, `/gv/bai-giao/{id}`, `/gv/bai-giao/{id}/xuat.csv`, `/bai-giao` cho học sinh), 3 template (`teacher/bai_giao*.html`, `student/bai_duoc_giao.html`), `tests/test_bai_giao_logic.py`.
+- Sửa: `app/main.py` (đăng ký router); `exam.py::grade_endpoint` (chỉ khi đề là bài giao: kiểm tra lớp/hạn/số lần, lấy user từ phiên đăng nhập, ghi `bai_giao_id`, `lan_lam`; đề thường không đổi); `history_service.luu_ket_qua_cham_bai` (2 tham số tùy chọn); `teacher/de_da_tao.html` (nút “Giao cho lớp” + hộp thoại); `teacher/_base_gv.html` (liên kết “Bài giao”).
+- Đề giao được sao chép sang `data/bai_giao/<id>/` (cron dọn file không đụng tới). Đề đã giao không xoá được (khoá ngoại restrict).
+- Số lần làm mặc định 2, tính điểm cao nhất (GV đổi được). Lần chấm chỉ tính khi lưu thành công (mất mạng không mất lượt).
+- Xuất CSV: từng học sinh × lần × câu/ý, có mã năng lực + mã lỗi.
+- Chưa làm: nhập đề chẩn đoán L10/L11 C4 vào dạng `dapan_json`; mã lỗi chung `.80–.96` (chờ duyệt bản vá mã lỗi mới); luyện tập theo mã lỗi của lớp; đề từ máy giáo viên (PDF + bảng đáp án/mã).
+CLAUDE THEM 11/12/2026 — cô Lan duyệt lại.

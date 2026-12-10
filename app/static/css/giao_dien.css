@@ -448,3 +448,6 @@ body.trang-vu-tru #lien-he {
     backdrop-filter: blur(2px);
 }
 body.trang-vu-tru > footer, body.trang-vu-tru footer { background-color: rgba(7, 11, 26, .6) !important; border-top-color: rgba(217, 184, 114, .3) !important; }
+
+/* Liên kết có màu navy viết thẳng trong mã (vd lời chào "Hướng dẫn sử dụng") phải sáng lên trên nền tối */
+main.chat-vu-tru .chat-ai a[style*="color:#1b2a49"], main.chat-vu-tru .chat-ai [style*="color:#1b2a49"] { color: #efdcab !important; }
