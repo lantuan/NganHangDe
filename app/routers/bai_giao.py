@@ -13,7 +13,7 @@ Không dùng AI. Không động tới n8n.
 """
 from datetime import datetime, timezone
 
-from fastapi import APIRouter, File, HTTPException, Request, UploadFile
+from fastapi import APIRouter, File, Form, HTTPException, Request, UploadFile
 from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse, Response
 from fastapi.templating import Jinja2Templates
@@ -205,3 +205,29 @@ async def nap_de_excel(request: Request, file: UploadFile = File(...)):
         print("LOI NAP DE EXCEL:", e)
         return RedirectResponse("/gv/nap-de-excel?loi=" + quote("Lỗi hệ thống khi lưu đề."), status_code=303)
     return RedirectResponse("/gv/nap-de-excel?ok=" + quote(f"{kq['tieu_de']} ({kq['so_cau']} câu)"), status_code=303)
+
+
+@router.post("/gv/nap-de-excel/tu-word")
+async def word_sang_excel(request: Request, file: UploadFile = File(...), chuong: str = Form(...)):
+    """Bước 1: Word -> file Excel điền sẵn đề (công thức -> LaTeX bằng pandoc); cô điền đơn vị + mã lỗi rồi tải lên."""
+    user = get_current_user(request)
+    chan = yeu_cau_giao_vien(request, user)
+    if chan is not None:
+        return chan
+    from urllib.parse import quote
+    from app.services import de_excel_service
+    if chuong not in de_excel_service.CHUONG_HO_TRO:
+        return RedirectResponse("/gv/nap-de-excel?loi=" + quote("Chương chưa hỗ trợ."), status_code=303)
+    noi_dung = await file.read()
+    if len(noi_dung) > 15_000_000:
+        return RedirectResponse("/gv/nap-de-excel?loi=" + quote("File Word quá lớn (tối đa 15 MB)."), status_code=303)
+    try:
+        xlsx = await run_in_threadpool(de_excel_service.word_sang_excel, noi_dung, chuong, file.filename or "")
+    except ValueError as e:
+        return RedirectResponse("/gv/nap-de-excel?loi=" + quote(str(e)), status_code=303)
+    except Exception as e:
+        print("LOI WORD SANG EXCEL:", e)
+        return RedirectResponse("/gv/nap-de-excel?loi=" + quote("Không chuyển được file Word."), status_code=303)
+    ten = (file.filename or "de").rsplit(".", 1)[0].replace('"', "").replace(" ", "_")
+    return Response(xlsx, media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                    headers={"Content-Disposition": f'attachment; filename="{ten}_dien_san.xlsx"'})

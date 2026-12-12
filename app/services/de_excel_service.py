@@ -81,13 +81,17 @@ def _don_vi_o(gia_tri, dv: dict, chuong: str):
     return dv[m.group(1)]["ma_nang_luc"]
 
 
+def _hinh(gia_tri) -> list:
+    return [x.strip() for x in str(gia_tri or "").split(",") if re.fullmatch(r"[0-9a-f]{20}", x.strip())]
+
+
 def _bool(gia_tri):
     s = str(gia_tri or "").strip().upper()
     return True if s in _DAU_DUNG else False if s in _DAU_SAI else None
 
 
 # ---------------------------------------------------------------- FILE MẪU
-def tao_mau(chuong: str) -> bytes:
+def tao_mau(chuong: str, de: dict | None = None) -> bytes:
     from openpyxl import Workbook
     from openpyxl.styles import Font, PatternFill, Alignment
     if chuong not in CHUONG_HO_TRO:
@@ -104,7 +108,7 @@ def tao_mau(chuong: str) -> bytes:
             c.alignment = Alignment(wrap_text=True, vertical="top")
 
     ws = wb.active; ws.title = "Thông tin"
-    ws.append(["Tiêu đề đề", f"Đề kiểm tra chương IV ({chuong[:3]})"])
+    ws.append(["Tiêu đề đề", (de or {}).get("tieu_de") or f"Đề kiểm tra chương IV ({chuong[:3]})"])
     ws.append(["Chương", chuong])
     ws.append([])
     ws.append(["Cách điền", "Mỗi câu một dòng. Công thức viết LaTeX trong $...$. Đáp án MC: A/B/C/D. Đúng/Sai: Đ hoặc S."])
@@ -115,9 +119,11 @@ def tao_mau(chuong: str) -> bytes:
         r[0].font = dam
 
     ws = wb.create_sheet("Trắc nghiệm")
-    tieu_de(ws, ["Câu", "Đề bài", "A", "B", "C", "D", "Đáp án", "Đơn vị", "Mã lỗi A", "Mã lỗi B", "Mã lỗi C", "Mã lỗi D", "Lời giải"],
-            [6, 60, 22, 22, 22, 22, 9, 9, 11, 11, 11, 11, 50])
-    if chuong == "L10_C4":
+    tieu_de(ws, ["Câu", "Đề bài", "A", "B", "C", "D", "Đáp án", "Đơn vị", "Mã lỗi A", "Mã lỗi B", "Mã lỗi C", "Mã lỗi D", "Lời giải", "Hình"],
+            [6, 60, 22, 22, 22, 22, 9, 9, 11, 11, 11, 11, 50, 14])
+    if de is not None:
+        pass
+    elif chuong == "L10_C4":
         ws.append([1, "Cho hình bình hành $ABCD$. Vectơ $\\overrightarrow{AB}+\\overrightarrow{AD}$ bằng", "$\\overrightarrow{AC}$", "$\\overrightarrow{BD}$",
                    "$\\overrightarrow{CA}$", "$\\overrightarrow{DB}$", "A", "040", "", "040.01", "040.01", "040.01", "Quy tắc hình bình hành."])
     else:
@@ -125,7 +131,23 @@ def tao_mau(chuong: str) -> bytes:
                    "048.03", "", "048.03", "048.03", "Giao của hai mặt phẳng phân biệt là một đường thẳng."])
 
     ws = wb.create_sheet("Đúng-Sai")
-    tieu_de(ws, ["Câu", "Đề bài (câu dẫn)", "Ý", "Phát biểu", "Đ/S", "Đơn vị", "Mã lỗi", "Lời giải"], [6, 60, 5, 60, 7, 9, 11, 40])
+    tieu_de(ws, ["Câu", "Đề bài (câu dẫn)", "Ý", "Phát biểu", "Đ/S", "Đơn vị", "Mã lỗi", "Lời giải", "Hình"], [6, 60, 5, 60, 7, 9, 11, 40, 14])
+    if de is not None:
+        vang = PatternFill("solid", fgColor="FFF4C2")
+        wmc, wtf = wb["Trắc nghiệm"], ws
+        for c in de["mc"]:
+            o = c["ops"]
+            wmc.append([c["n"], c["de_bai"], o.get("A", ""), o.get("B", ""), o.get("C", ""), o.get("D", ""), c.get("dap", ""), "",
+                        "", "", "", "", "", ",".join(c["hinh"])])
+            for col in (8, 9, 10, 11, 12):
+                wmc.cell(wmc.max_row, col).fill = vang
+        for c in de["tf"]:
+            for i, y in enumerate("abcd"):
+                pb, d = c["y"].get(y, ("", None))
+                wtf.append([c["n"], c["de_bai"] if i == 0 else "", y, pb, "Đ" if d is True else "S" if d is False else "", "", "", "",
+                            ",".join(c["hinh"]) if i == 0 else ""])
+                for col in (6, 7):
+                    wtf.cell(wtf.max_row, col).fill = vang
 
     ws = wb.create_sheet("Bảng mã lỗi")
     tieu_de(ws, ["Ghi trong ô", "Loại", "Tên lỗi", "Sai gì", "Cách sửa"], [14, 7, 40, 70, 70])
@@ -170,7 +192,7 @@ def doc_file(noi_dung: bytes):
     ds, da_co = [], set()
 
     for r in wb["Trắc nghiệm"].iter_rows(min_row=2, values_only=True):
-        r = list(r) + [None] * (13 - len(r))
+        r = list(r) + [None] * (14 - len(r))
         stt, de_bai, a, b, c, d, dap, don_vi = r[:8]
         if not str(de_bai or "").strip():
             continue
@@ -186,7 +208,7 @@ def doc_file(noi_dung: bytes):
             loi.append(f"{n}: Đáp án phải là A/B/C/D.")
         mnl = _don_vi_o(don_vi, dv, chuong)
         if not mnl:
-            loi.append(f"{n}: Đơn vị “{don_vi}” không có trong chương {chuong} (ghi 3 số, vd 040).")
+            loi.append(f"{n}: Đơn vị “{don_vi or 'để trống'}” không có trong chương {chuong} (ghi 3 số, vd 040).")
         ml = {}
         for k, o in zip("ABCD", r[8:12]):
             if k == dap:
@@ -197,11 +219,11 @@ def doc_file(noi_dung: bytes):
             elif khoa:
                 ml[k] = khoa
         ds.append({"loai_cau": "MC", "tmp": stt, "ma_nang_luc": mnl, "de_bai": str(de_bai).strip(), "phuong_an": ops, "dap_an_dung": dap,
-                   "ma_loi": ml, "loi_giai": str(r[12] or "").strip()})
+                   "ma_loi": ml, "loi_giai": str(r[12] or "").strip(), "hinh": _hinh(r[13])})
 
     tf = {}
     for r in wb["Đúng-Sai"].iter_rows(min_row=2, values_only=True):
-        r = list(r) + [None] * (8 - len(r))
+        r = list(r) + [None] * (9 - len(r))
         stt, de_bai, y, pb, ds_, don_vi, ma, ll = r[:8]
         if not str(pb or "").strip():
             continue
@@ -215,11 +237,12 @@ def doc_file(noi_dung: bytes):
             loi.append(f"{n}: Đ/S phải là Đ hoặc S.")
         mnl = _don_vi_o(don_vi, dv, chuong)
         if not mnl:
-            loi.append(f"{n}: Đơn vị “{don_vi}” không có trong chương {chuong}.")
+            loi.append(f"{n}: Đơn vị “{don_vi or 'để trống'}” không có trong chương {chuong}.")
         khoa, e = _chuan_ma(ma, chuong, dv, bang, chung)
         if e:
             loi.append(f"{n}, mã lỗi: {e}.")
-        c = tf.setdefault(stt, {"de_bai": str(de_bai or "").strip(), "y": {}, "ll": str(ll or "").strip()})
+        c = tf.setdefault(stt, {"de_bai": str(de_bai or "").strip(), "y": {}, "ll": str(ll or "").strip(), "hinh": []})
+        c["hinh"] = c["hinh"] or _hinh(r[8])
         if not c["de_bai"] and de_bai:
             c["de_bai"] = str(de_bai).strip()
         if y in c["y"]:
@@ -236,12 +259,14 @@ def doc_file(noi_dung: bytes):
                    "dap_an_dung": {y: c["y"][y][1] for y in ys}, "phat_bieu": {y: c["y"][y][0] for y in ys},
                    "ma_loi": {y: c["y"][y][3] for y in ys if c["y"][y][3]},
                    "don_vi_y": {y: c["y"][y][2] for y in ys if c["y"][y][2]},
-                   "ma_loi_hai_chieu": True, "loi_giai": c["ll"]})
+                   "ma_loi_hai_chieu": True, "loi_giai": c["ll"], "hinh": c["hinh"]})
     if not ds:
         loi.append("Chưa có câu hỏi nào (sheet Trắc nghiệm / Đúng-Sai đang trống).")
     ds.sort(key=lambda x: (x["loai_cau"] != "MC", x["tmp"] if isinstance(x["tmp"], (int, float)) else 0))
     for i, c in enumerate(ds, 1):
         c.pop("tmp", None)
+        if not c.get("hinh"):
+            c.pop("hinh", None)
         c.update({"so_thu_tu": i, "generator_id": f"XL_{chuong}_{c['loai_cau']}{i:02d}", "ngoai_yccd": False,
                   "co_hinh_ve": False, "hinh_tikz": []})
     return tieu, chuong, ds, loi
@@ -263,3 +288,145 @@ def nap(user_id: str, noi_dung: bytes) -> dict:
     duong.write_text(json.dumps(ds, ensure_ascii=False, indent=1), encoding="utf-8")
     history_service.luu_file_de(de_id, "dapan_json", str(duong))
     return {"de_id": de_id, "so_cau": len(ds), "tieu_de": tieu}
+
+
+# ---------------------------------------------------------------- WORD -> EXCEL (pandoc, như xuất Word ở chiều ngược lại)
+def _pandoc_latex(noi_dung: bytes, thu_muc: Path) -> str:
+    import shutil
+    import subprocess
+    if not shutil.which("pandoc"):
+        raise ValueError("Máy chủ chưa cài pandoc nên chưa đọc được file Word.")
+    (thu_muc / "de.docx").write_bytes(noi_dung)
+    try:
+        r = subprocess.run(["pandoc", "-f", "docx", "-t", "latex", "--wrap=none", f"--extract-media={thu_muc}", str(thu_muc / "de.docx")],
+                           capture_output=True, timeout=90)
+    except subprocess.TimeoutExpired:
+        raise ValueError("Đọc file Word quá lâu.")
+    if r.returncode != 0:
+        raise ValueError("Không đọc được file Word (.docx).")
+    return r.stdout.decode("utf-8", "replace")
+
+
+def _luu_hinh(duong: str, goc: Path) -> str | None:
+    import hashlib
+    p = Path(duong)
+    if not p.exists():
+        p = goc / Path(duong).name
+    if not p.exists():
+        cand = list(goc.rglob(Path(duong).name))
+        p = cand[0] if cand else None
+    if not p or not p.exists():
+        return None
+    b = p.read_bytes()
+    ma = hashlib.sha1(b).hexdigest()[:20]
+    kho = GOC / "data" / "hinh_cache"; kho.mkdir(parents=True, exist_ok=True)
+    dich = kho / f"{ma}.png"
+    if not dich.exists():
+        if p.suffix.lower() == ".png":
+            dich.write_bytes(b)
+        else:
+            try:
+                from PIL import Image
+                Image.open(p).save(dich, "PNG")
+            except Exception:
+                return None
+    return ma
+
+
+def _tach_hinh(khoi: str, goc: Path) -> tuple[str, list]:
+    ids = []
+    def thay(m):
+        ma = _luu_hinh(m.group(1), goc)
+        if ma:
+            ids.append(ma)
+        return ""
+    return re.sub(r"\\includegraphics(?:\[[^\]]*\])?\{([^}]*)\}", thay, khoi), ids
+
+
+def _don(t: str) -> str:
+    t = re.sub(r"\\\\\s*$", "", t.strip(), flags=re.M)
+    return re.sub(r"[ \t]*\n[ \t]*", " ", t).strip()
+
+
+def doc_word(noi_dung: bytes, ten_file: str = "") -> dict:
+    """Word -> {'tieu_de', 'mc': [...], 'tf': [...], 'canh_bao': [...]} ; công thức Word -> LaTeX $...$ bằng pandoc."""
+    import tempfile
+    with tempfile.TemporaryDirectory() as td:
+        goc = Path(td)
+        tex = _pandoc_latex(noi_dung, goc)
+        tex = tex.replace("\\(", "$").replace("\\)", "$").replace("\\[", "$").replace("\\]", "$")
+        tex = re.sub(r"^\\hypertarget\{[^\n]*$", "", tex, flags=re.M)
+        phan, dong, canh_bao = None, {"I": [], "II": [], "III": [], "DA": []}, []
+        for ln in tex.split("\n"):
+            m = re.match(r"\\(?:sub)*section\{(.*?)\}\\label", ln) or re.match(r"\\(?:sub)*section\{(.*)\}\s*$", ln)
+            if m:
+                h = m.group(1)
+                mp = re.match(r"\s*PHẦN\s+(III|II|I)\b", h.upper())
+                if mp:
+                    phan = mp.group(1); continue
+                if "ĐÁP ÁN" in h.upper():
+                    phan = "DA"; continue
+            if phan:
+                dong[phan].append(ln)
+        # đáp án (nếu file có)
+        da = "\n".join(dong["DA"]); dap_mc, dap_tf = {}, {}
+        for n, c in re.findall(r"(\d+)\s*-\s*([A-D])\b", da.split("Phần II")[0] if "Phần II" in da else da):
+            dap_mc[int(n)] = c
+        if "Phần II" in da:
+            for n, nd in re.findall(r"câu\s*(\d+)\s*:\s*(.*?)(?=;\s*câu|\.\s*$|$)", da.split("Phần II", 1)[1], flags=re.S | re.I):
+                dap_tf[int(n)] = {y: d == "Đ" for y, d in re.findall(r"([a-d])\)\s*([ĐS])", nd)}
+        def cac_cau(ls):
+            t = "\n".join(ls)
+            kq = re.split(r"\\textbf\{Câu\s*(\d+)\.?\}\.?", t)
+            return [(int(kq[i]), kq[i + 1]) for i in range(1, len(kq) - 1, 2)]
+        mc = []
+        for n, body in cac_cau(dong["I"]):
+            body, ids = _tach_hinh(body, goc)
+            m = re.search(r"(?m)^\s*A\.\s", body)
+            ops = {}
+            if m:
+                stem, phan_op = body[:m.start()], body[m.start():]
+                cs = [(x.start(), x.group(1)) for x in re.finditer(r"(?m)(?:^|\s)([A-D])\.\s", phan_op)]
+                vitri = {}
+                for pos, ch in cs:
+                    if ch not in vitri and ch == "ABCD"[len(vitri)]:
+                        vitri[ch] = pos
+                ks = list(vitri)
+                for i, ch in enumerate(ks):
+                    a = vitri[ch]; b = vitri[ks[i + 1]] if i + 1 < len(ks) else len(phan_op)
+                    ops[ch] = _don(re.sub(r"^\s*[A-D]\.\s*", "", phan_op[a:b]))
+            else:
+                stem = body
+            mc.append({"n": n, "de_bai": _don(stem), "ops": ops, "hinh": ids, "dap": dap_mc.get(n, "")})
+            if len(ops) < 4:
+                canh_bao.append(f"Phần I câu {n}: chỉ tách được {len(ops)} phương án, cô kiểm tra lại trong Excel.")
+        tf = []
+        for n, body in cac_cau(dong["II"]):
+            body, ids = _tach_hinh(body, goc)
+            m = re.search(r"(?m)^\s*a\)\s", body)
+            y = {}
+            stem = body[:m.start()] if m else body
+            if m:
+                ph = body[m.start():]
+                vt = [(x.start(), x.group(1)) for x in re.finditer(r"(?m)(?:^|\s)([a-d])\)\s", ph)]
+                seen = {}
+                for pos, ch in vt:
+                    if ch not in seen and ch == "abcd"[len(seen)]:
+                        seen[ch] = pos
+                ks = list(seen)
+                for i, ch in enumerate(ks):
+                    a = seen[ch]; b = seen[ks[i + 1]] if i + 1 < len(ks) else len(ph)
+                    y[ch] = (_don(re.sub(r"^\s*[a-d]\)\s*", "", ph[a:b])), dap_tf.get(n, {}).get(ch))
+            tf.append({"n": n, "de_bai": _don(stem), "y": y, "hinh": ids})
+            if len(y) != 4:
+                canh_bao.append(f"Phần II câu {n}: chỉ tách được {len(y)} ý.")
+        if any(x.strip() for x in dong["III"]):
+            canh_bao.append("Phần III (trả lời ngắn) chưa hỗ trợ, đã bỏ qua.")
+        return {"tieu_de": Path(ten_file).stem.replace("_", " ").strip(), "mc": mc, "tf": tf, "canh_bao": canh_bao}
+
+
+def word_sang_excel(noi_dung: bytes, chuong: str, ten_file: str = "") -> bytes:
+    de = doc_word(noi_dung, ten_file)
+    if not de["mc"] and not de["tf"]:
+        raise ValueError("Không thấy câu nào trong file Word (cần có “PHẦN I…” và “Câu 1.”).")
+    return tao_mau(chuong, de)

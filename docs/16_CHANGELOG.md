@@ -11092,3 +11092,9 @@ Mục đích: Mô hình 2 (KH 376/KH-THPTCHV) — giao đề chẩn đoán chung
 - Router `app/routers/bai_giao.py` thêm 3 đường: GET `/gv/nap-de-excel`, GET `/gv/nap-de-excel/mau/{chuong}`, POST `/gv/nap-de-excel`. Template `teacher/nap_de_excel.html`.
 - `requirements.txt` thêm `openpyxl==3.1.5`, `et_xmlfile==2.0.0` → trên VPS cần `pip install -r requirements.txt` khi triển khai.
 - Chưa làm: hình vẽ trong đề Excel; máy tạo đề theo mã lỗi (cần mã hoá lại ngân hàng).
+
+### 12/12/2026 — Đưa đề lên: Word → Excel điền sẵn → nạp (CLAUDE THEM 12/12/2026 — cô Lan duyệt lại)
+- `/gv/nap-de-excel` có Bước 1: tải đề Word (.docx) → nhận file Excel điền sẵn đề bài, A–D, 4 ý Đúng/Sai, hình, đáp án (nếu Word có mục "ĐÁP ÁN"). Bước 2: cô chỉ điền cột Đơn vị + Mã lỗi (ô vàng). Bước 3: tải Excel lên (như mục trước).
+- `de_excel_service.doc_word` / `word_sang_excel`: công thức Word → LaTeX `$...$` bằng `pandoc -f docx -t latex` (pandoc đã có trên VPS, dùng chung với xuất Word); tách "PHẦN I/II", "Câu N.", A–D, a)–d); hình trong Word lưu vào `data/hinh_cache/<sha1[:20]>.png`, ghi mã vào cột "Hình" của Excel và vào tệp đáp án.
+- Router: POST `/gv/nap-de-excel/tu-word`. Sheet Excel thêm cột "Hình" (không xoá). Phần III (trả lời ngắn) chưa hỗ trợ, bỏ qua và báo.
+- Đã thử trên 2 đề chẩn đoán L10 (18+4 câu) và L11 (19+3 câu): tách đúng, đáp án và hình gắn đúng.

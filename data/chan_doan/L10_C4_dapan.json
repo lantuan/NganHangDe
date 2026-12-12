@@ -388,7 +388,10 @@
   "loi_giai": "$|\\vec F_1|=2\\cdot50\\sqrt3\\cos30^\\circ=150$ N, $|\\vec F_2|=2|\\vec F_1|=300$ N.",
   "de_bai": "Một vật ở vị trí $O$ chịu hai lực tác dụng ngược chiều nhau là $\\vec F_1$ và $\\vec F_2$, trong đó độ lớn lực $\\vec F_2$ lớn gấp đôi độ lớn lực $\\vec F_1$. Người ta muốn vật dừng lại nên cần tác dụng vào vật hai lực $\\vec F_3$, $\\vec F_4$ có phương hợp với lực $\\vec F_1$ các góc $30^\\circ$ như hình vẽ dưới, chúng có độ lớn bằng nhau và bằng $50\\sqrt3$ N. Tìm độ lớn của $\\vec F_2$.",
   "co_hinh_ve": false,
-  "hinh_tikz": []
+  "hinh_tikz": [],
+  "hinh": [
+   "252fb32d817b528e9cf6"
+  ]
  },
  {
   "so_thu_tu": 18,
@@ -411,7 +414,10 @@
   "loi_giai": "$|\\vec F|=10\\sqrt7$, $\\cos(\\vec F,\\overrightarrow{OB})=\\frac{5\\sqrt7}{14}$; $A=|\\vec F|\\cdot OB\\cdot\\cos=2500$ J.",
   "de_bai": "Hai lực $\\vec F_1,\\vec F_2$ có độ lớn $|\\vec F_1|=10$ N, $|\\vec F_2|=20$ N và tạo với nhau một góc $(\\vec F_1,\\vec F_2)=60^\\circ$ cùng tác dụng lên một vật đặt tại điểm $O$ làm cho vật di chuyển theo hướng từ $O$ đến $B$ (như hình vẽ). Biết $OB=100$ m và chỉ có hai lực $\\vec F_1,\\vec F_2$ tác động lên vật. Tính công $A$ (đơn vị J) của hợp lực $\\vec F$ của $\\vec F_1,\\vec F_2$ khi di chuyển vật từ $O$ đến $B$.",
   "co_hinh_ve": false,
-  "hinh_tikz": []
+  "hinh_tikz": [],
+  "hinh": [
+   "abc86e3b72b4963af86e"
+  ]
  },
  {
   "so_thu_tu": 19,

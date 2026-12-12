@@ -250,7 +250,10 @@
   "loi_giai": "$A'D\\parallel B'C$, $A'C'\\parallel AC$ nên $(A'DC')\\parallel(CB'A)$.",
   "de_bai": "Cho hình hộp $ABCD.A'B'C'D'$. Mặt phẳng $(A'DC')$ song song với mặt phẳng nào sau đây?",
   "co_hinh_ve": false,
-  "hinh_tikz": []
+  "hinh_tikz": [],
+  "hinh": [
+   "0e2d8ae2e650e972ca6b"
+  ]
  },
  {
   "so_thu_tu": 12,
@@ -388,7 +391,10 @@
   "loi_giai": "$GG'\\parallel MN\\parallel AD\\parallel BC$ nên $GG'$ song song $(ABCD)$, $(SAD)$, $(SBC)$: 3 mặt phẳng.",
   "de_bai": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình thang $(AD\\parallel BC)$. Gọi $M, N$ lần lượt là trung điểm của $AB$ và $CD$, $G, G'$ lần lượt là trọng tâm tam giác $SAB$ và $SCD$. Trong các mặt của hình chóp $S.ABCD$, có bao nhiêu mặt phẳng song song với đường thẳng $GG'$?",
   "co_hinh_ve": false,
-  "hinh_tikz": []
+  "hinh_tikz": [],
+  "hinh": [
+   "c22a634e9a0366a141cc"
+  ]
  },
  {
   "so_thu_tu": 18,
@@ -411,7 +417,10 @@
   "loi_giai": "Mặt nước song song đáy: chiều cao nước $=90\\cdot\\frac35=54$ cm.",
   "de_bai": "Lòng của một bể nước có dạng hình hộp chữ nhật với chiều cao là 90 cm. Để xác định chiều cao mực nước trong bể, bạn Minh lấy một thanh thước thẳng đủ dài cắm xiên vào bể sao cho một đầu thước chạm đáy bể, thân thước tựa vào mép trên của thành bể và đánh dấu lại điểm tựa này. Sau đó, Minh rút thước lên và đo thấy tỉ số giữa độ dài phần thước bị ướt (chìm trong nước) và độ dài từ đầu thước chạm đáy đến điểm đánh dấu là $\\frac35$. Tính chiều cao của mực nước trong bể.",
   "co_hinh_ve": false,
-  "hinh_tikz": []
+  "hinh_tikz": [],
+  "hinh": [
+   "389326de891366c71c61"
+  ]
  },
  {
   "so_thu_tu": 19,

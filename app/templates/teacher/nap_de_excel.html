@@ -3,11 +3,19 @@
 {% block content %}
 <h1 class="font-headline-md text-headline-md font-bold mb-stack-md">Đưa đề lên bằng Excel</h1>
 <p class="font-body-md text-body-md text-on-surface-variant mb-stack-md">
-1) Tải file mẫu, điền đề (mỗi câu một dòng, phương án sai ghi mã lỗi, xem sheet “Bảng mã lỗi”). 2) Tải file lên. 3) Vào
-<a class="text-primary-container font-semibold" href="/gv/de-da-tao">Đề đã tạo</a> bấm “Giao cho lớp”.</p>
-<p class="mb-stack-md">Tải file mẫu:
-<a class="text-primary-container font-semibold" href="/gv/nap-de-excel/mau/L10_C4">Lớp 10 – chương IV</a> ·
-<a class="text-primary-container font-semibold" href="/gv/nap-de-excel/mau/L11_C4">Lớp 11 – chương IV</a></p>
+Có đề Word sẵn: <b>Bước 1</b> tải Word lên, nhận file Excel đã điền sẵn đề, phương án, hình, đáp án (nếu Word có mục ĐÁP ÁN).
+<b>Bước 2</b> cô chỉ điền cột <b>Đơn vị</b> và <b>Mã lỗi</b> (ô vàng), xem sheet “Bảng mã lỗi”. <b>Bước 3</b> tải Excel lên.
+Cuối cùng vào <a class="text-primary-container font-semibold" href="/gv/de-da-tao">Đề đã tạo</a> bấm “Giao cho lớp”.</p>
+<h2 class="font-bold mb-stack-md">Bước 1 – Word → Excel</h2>
+<form method="post" action="/gv/nap-de-excel/tu-word" enctype="multipart/form-data" class="mb-stack-md">
+<select name="chuong" class="block mb-stack-md border border-outline-variant rounded p-2">
+<option value="L10_C4">Lớp 10 – chương IV (Vectơ)</option><option value="L11_C4">Lớp 11 – chương IV (Quan hệ song song)</option></select>
+<input type="file" name="file" accept=".docx" required class="mb-stack-md block">
+<button type="submit" class="px-6 py-2 rounded-full font-semibold border border-outline-variant">Chuyển sang Excel</button></form>
+<p class="mb-stack-md text-on-surface-variant">Chưa có Word, muốn tự gõ: tải file mẫu trống
+<a class="text-primary-container font-semibold" href="/gv/nap-de-excel/mau/L10_C4">lớp 10</a> ·
+<a class="text-primary-container font-semibold" href="/gv/nap-de-excel/mau/L11_C4">lớp 11</a>.</p>
+<h2 class="font-bold mb-stack-md">Bước 3 – Tải Excel đã điền mã lỗi lên</h2>
 {% if ok %}<p class="mb-stack-md" style="color:#15803d">Đã nạp: {{ ok }}. Xem trong <a class="font-semibold" href="/gv/de-da-tao">Đề đã tạo</a>.</p>{% endif %}
 {% if loi %}<div class="mb-stack-md" style="color:#b91c1c;white-space:pre-line">Chưa nạp được, cô sửa các chỗ sau rồi tải lại:
 {{ loi }}</div>{% endif %}
