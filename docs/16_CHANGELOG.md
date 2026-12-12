@@ -11107,3 +11107,7 @@ Mục đích: Mô hình 2 (KH 376/KH-THPTCHV) — giao đề chẩn đoán chung
 
 ### 12/12/2026 — Sửa chữ mờ ở khu "Em cần ôn thêm phần nào?" sau khi làm bài (CLAUDE THEM 12/12/2026 — cô Lan duyệt lại)
 - `app/templates/chat/lam_bai.html`: thêm lớp `pt-hs`, `pt-loi` cho khu phân tích; `app/static/css/giao_dien.css`: ép chữ sáng, rõ trên nền vũ trụ (tiêu đề vàng nhạt). Giao diện sang trọng giữ nguyên.
+
+### 12/12/2026 — Trang "Đánh giá học lực" của học sinh (CLAUDE THEM 12/12/2026 — cô Lan duyệt lại)
+- Mục "Đánh giá học lực" ở thanh bên Chat AI trước đây là nút không làm gì. Nay dẫn tới `/hoc-luc` (`app/routers/phan_tich.py` thêm GET `/hoc-luc`, template `student/hoc_luc.html`).
+- Trang gọi `/api/phan-tich/hoc-sinh` (không lọc chương): tổng số đơn vị Yếu / Cần củng cố / Vững; từng đơn vị có tên đọc được (lấy `ten_don_vi` trong `data/ma_loi`), % đúng, lỗi hay mắc + cách sửa. Không AI, không động tới dữ liệu.

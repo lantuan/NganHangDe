@@ -7,7 +7,7 @@ Hàm khai báo `def` (không `async def`) để FastAPI chạy trong thread pool
 """
 import httpx
 from fastapi import APIRouter, HTTPException, Request
-from fastapi.responses import HTMLResponse
+from fastapi.responses import RedirectResponse, HTMLResponse
 from fastapi.templating import Jinja2Templates
 from pydantic import BaseModel
 
@@ -241,3 +241,22 @@ def luyen_tap_tiep_endpoint(request: Request, payload: LuyenTapRequest):
     han_muc_service.tru_luot(user.id, "luyen_tap", la_gv)
     return {"success": True, "de_id": de_id, "url_lam_bai": f"/lam-bai/{de_id}", "ke_hoach": ke_hoach,
             "so_cau_da_sinh": result.get("so_cau_da_sinh"), "luot": han_muc_service.lay_luot(user.id, "luyen_tap", la_gv)}
+
+
+@router.get("/hoc-luc", response_class=HTMLResponse)
+def trang_hoc_luc(request: Request):
+    """Học sinh xem đánh giá học lực của mình theo đơn vị kiến thức (quy tắc cố định, không AI). CLAUDE THEM 12/12/2026."""
+    import json
+    from pathlib import Path
+    user = get_current_user(request)
+    if user is None:
+        return RedirectResponse("/login", status_code=303)
+    ten = {}
+    for f in (Path(__file__).resolve().parent.parent.parent / "data" / "ma_loi").glob("L*_C*.json"):
+        try:
+            for k, v in json.loads(f.read_text(encoding="utf-8")).items():
+                if not k.startswith("_") and isinstance(v, dict) and v.get("ten_don_vi"):
+                    ten[k] = v["ten_don_vi"]
+        except Exception:
+            pass
+    return templates.TemplateResponse(request=request, name="student/hoc_luc.html", context={"ten_don_vi": ten})
