@@ -451,3 +451,9 @@ body.trang-vu-tru > footer, body.trang-vu-tru footer { background-color: rgba(7,
 
 /* Liên kết có màu navy viết thẳng trong mã (vd lời chào "Hướng dẫn sử dụng") phải sáng lên trên nền tối */
 main.chat-vu-tru .chat-ai a[style*="color:#1b2a49"], main.chat-vu-tru .chat-ai [style*="color:#1b2a49"] { color: #efdcab !important; }
+
+
+/* 12/12/2026: khu "Em cần ôn thêm phần nào?" sau khi làm bài bị mờ trên nền vũ trụ (chữ tối trên nền tối) - cô Lan duyệt lại */
+body.bai-vu-tru .pt-hs, body.bai-vu-tru .pt-hs h3, body.bai-vu-tru .pt-hs strong { color: #f6efd6 !important; }
+body.bai-vu-tru .pt-hs h3 { font-size: 1.15rem; color: #f2d98a !important; }
+body.bai-vu-tru .pt-hs .pt-loi, body.bai-vu-tru .pt-hs .ghi-chu-tl { color: #e6e3d6 !important; background: transparent; }

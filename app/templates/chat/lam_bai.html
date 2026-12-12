@@ -944,7 +944,7 @@ function veKetQua(ketQua) {
         '🔄 Làm đề khác cùng cấu trúc</button>';
     html += '<div id="loi-de-khac" class="ghi-chu-tl" style="display:none;margin-top:10px;"></div>';
 
-    html += '<div id="phan-tich-hs" style="margin-top:18px;"></div>';
+    html += '<div id="phan-tich-hs" class="pt-hs" style="margin-top:18px;"></div>';
     main.innerHTML = html;
     if (window.MathJax && MathJax.typesetPromise) { MathJax.typesetPromise([main]); }   // mất mạng chưa tải được MathJax: vẫn hiện đề
     taiPhanTichHs(ketQua);
@@ -979,7 +979,7 @@ async function taiPhanTichHs(ketQua) {
         ds.forEach(x => {
             h += '<div style="margin:4px 0;">• <strong>' + _thoat(x.don_vi) + '</strong> - ' + NHOM[x.nhom] + ' (đúng ' + Math.round(x.ti_le * 100) + '%)';
             (x.ma_loi_hay_gap || []).filter(m => m.ten).slice(0, 1).forEach(m => {
-                h += '<br><span style="color:#4f4a3f">Hay mắc lỗi: ' + _thoat(m.ten) + '. Cách sửa: ' + _thoat(m.cach_sua || '') + '</span>';
+                h += '<br><span class="pt-loi" style="color:#4f4a3f">Hay mắc lỗi: ' + _thoat(m.ten) + '. Cách sửa: ' + _thoat(m.cach_sua || '') + '</span>';
             });
             h += '</div>';
         });

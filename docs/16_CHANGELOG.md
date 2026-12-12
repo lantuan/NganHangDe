@@ -11104,3 +11104,6 @@ Mục đích: Mô hình 2 (KH 376/KH-THPTCHV) — giao đề chẩn đoán chung
 
 ### 12/12/2026 — Sửa màu chữ cột "Đơn vị" ở Phân tích lớp (CLAUDE THEM 12/12/2026 — cô Lan duyệt lại)
 - `app/templates/teacher/phan_tich.html`: ô đơn vị tô nền đỏ/vàng/xanh nhạt nay có chữ tối đậm; trước đó chữ sáng của giao diện vũ trụ nằm trên nền sáng nên không đọc được.
+
+### 12/12/2026 — Sửa chữ mờ ở khu "Em cần ôn thêm phần nào?" sau khi làm bài (CLAUDE THEM 12/12/2026 — cô Lan duyệt lại)
+- `app/templates/chat/lam_bai.html`: thêm lớp `pt-hs`, `pt-loi` cho khu phân tích; `app/static/css/giao_dien.css`: ép chữ sáng, rõ trên nền vũ trụ (tiêu đề vàng nhạt). Giao diện sang trọng giữ nguyên.
