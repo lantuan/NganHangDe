@@ -1104,5 +1104,18 @@
  "Vào học ngay &rarr;": "Start learning now &rarr;",
  "Hết giờ hệ thống tự nộp bài. Làm xong sớm thì bấm": "When time runs out the system submits automatically. If you finish early, press",
  "Thời gian còn lại": "Time left",
- "Thời gian làm bài (phút) - để trống thì tự tính: hệ số 1 là 45, hệ số 2-3 và đề chẩn đoán là 90": "Time limit (minutes) - leave empty to set automatically: 45 for coefficient 1, 90 for coefficients 2-3 and diagnostic tests"
+ "Thời gian làm bài (phút) - để trống thì tự tính: hệ số 1 là 45, hệ số 2-3 và đề chẩn đoán là 90": "Time limit (minutes) - leave empty to set automatically: 45 for coefficient 1, 90 for coefficients 2-3 and diagnostic tests",
+ "Bài tự luyện, đề khác": "Practice and other exams",
+ "Chương để thống kê theo đơn vị kiến thức, mã lỗi": "Chapter for knowledge-unit and error-code statistics",
+ "Chọn đúng một bài đã giao cho lớp": "Pick one exam assigned to the class",
+ "Giữa kỳ, cuối kỳ (hệ số 2, 3)": "Midterm and final (weight 2, 3)",
+ "Kiểm tra thường xuyên (hệ số 1)": "Regular test (weight 1)",
+ "Tất cả bài đã giao": "All assigned exams",
+ "Tất cả chương": "All chapters",
+ "Tất cả loại bài": "All exam types",
+ "Chẩn đoán": "Diagnostic",
+ "Hệ số 1": "Weight 1",
+ "Hệ số 2, 3": "Weight 2, 3",
+ "Khác": "Other",
+ "Đề chẩn đoán": "Diagnostic exam"
 }

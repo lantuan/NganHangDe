@@ -197,24 +197,20 @@ def lay_de_gan_nhat(conversation_id):
         return None
 
 
-def lay_thong_ke_nang_luc(khoi=None, lop=None):
+def lay_thong_ke_nang_luc(khoi=None, lop=None, loai=None, bai_giao_id=None, chuong_so=None):
     """Lay toan bo exam_history (diem + chi_tiet_bai_lam) kem ho_ten/khoi/
     lop tu profiles - dung cho trang thong ke nang luc GV (gv/thong-ke).
     Loc theo khoi/lop neu co truyen (loc phia Python sau khi join, du lieu
     khong lon nen khong can query rieng). Tra ve [] neu loi/chua co du lieu,
-    khong lam crash trang thong ke."""
+    khong lam crash trang thong ke.
+    Loc them (tuy chon): loai = chan_doan | heso1 | heso23 | khac (loai de);
+    bai_giao_id = chi bai giao do; chuong_so = chi bai co it nhat 1 cau thuoc chuong do."""
     try:
         # Supabase tra toi da 1000 dong/lan -> doc tung trang de khong sot bai.
         rows = []
         tu = 0
         while True:
-            trang = (
-                supabase.table("exam_history")
-                .select("student_id, diem, chi_tiet_bai_lam, created_at")
-                .order("created_at", desc=True)
-                .range(tu, tu + 999)
-                .execute()
-            ).data or []
+            trang = _doc_trang_exam_history(tu)
             rows.extend(trang)
             if len(trang) < 1000:
                 break
@@ -223,6 +219,17 @@ def lay_thong_ke_nang_luc(khoi=None, lop=None):
         print("LOI LAY THONG KE NANG LUC (exam_history):", e)
         return []
 
+    if not rows:
+        return []
+
+    if bai_giao_id:
+        rows = [r for r in rows if str(r.get("bai_giao_id")) == str(bai_giao_id)]
+    if loai:
+        loai_de = loai_cua_cac_de(list({r["de_thi_id"] for r in rows if r.get("de_thi_id")}))
+        rows = [r for r in rows if loai_de.get(r.get("de_thi_id"), "khac") == loai]
+    if chuong_so is not None:
+        rows = [r for r in rows
+                if any(str(c.get("chuong")) == str(chuong_so) for c in (r.get("chi_tiet_bai_lam") or []))]
     if not rows:
         return []
 
@@ -257,8 +264,53 @@ def lay_thong_ke_nang_luc(khoi=None, lop=None):
             "diem": r.get("diem"),
             "chi_tiet_bai_lam": r.get("chi_tiet_bai_lam") or [],
             "created_at": r.get("created_at"),
+            "de_thi_id": r.get("de_thi_id"),
+            "bai_giao_id": r.get("bai_giao_id"),
         })
     return ket_qua_cuoi
+
+
+def _doc_trang_exam_history(tu):
+    """Doc 1 trang 1000 dong exam_history (moi nhat truoc). Neu DB chua co cot
+    bai_giao_id (chua chay SQL giao bai) thi doc khong cot do."""
+    for cot in ("student_id, diem, chi_tiet_bai_lam, created_at, de_thi_id, bai_giao_id",
+                "student_id, diem, chi_tiet_bai_lam, created_at, de_thi_id"):
+        try:
+            return (supabase.table("exam_history").select(cot)
+                    .order("created_at", desc=True).range(tu, tu + 999).execute()).data or []
+        except Exception as e:
+            print("LOI DOC EXAM_HISTORY (", cot[-12:], "):", e)
+    raise RuntimeError("khong doc duoc exam_history")
+
+
+def loai_cua_cac_de(de_ids):
+    """{de_id: 'chan_doan' | 'heso1' | 'heso23' | 'khac'} - phan loai de theo
+    blueprint.chan_doan va loai_he_so cua de_da_sinh."""
+    import json as _json
+    kq = {}
+    for i in range(0, len(de_ids), 100):
+        try:
+            ds = (supabase.table("de_da_sinh").select("id, loai_he_so, blueprint")
+                  .in_("id", de_ids[i:i + 100]).execute()).data or []
+        except Exception as e:
+            print("LOI LAY LOAI DE:", e)
+            continue
+        for d in ds:
+            bp = d.get("blueprint")
+            if isinstance(bp, str):
+                try:
+                    bp = _json.loads(bp)
+                except Exception:
+                    bp = None
+            if isinstance(bp, dict) and bp.get("chan_doan"):
+                kq[d["id"]] = "chan_doan"
+            elif d.get("loai_he_so") == "HeSo1":
+                kq[d["id"]] = "heso1"
+            elif d.get("loai_he_so") == "HeSo2_HeSo3":
+                kq[d["id"]] = "heso23"
+            else:
+                kq[d["id"]] = "khac"
+    return kq
 
 
 def lay_hoc_sinh_theo_lop(khoi=None, lop=None):

@@ -57,8 +57,9 @@ def _van_ban_hoc_sinh(pt: dict) -> str:
     return "\n".join(dong) or "Chưa có đơn vị kiến thức nào ở mức yếu hoặc cần củng cố."
 
 
-def _thong_ke_lop(khoi, lop, chuong) -> tuple[dict, list[str]]:
-    rows = history_service.lay_thong_ke_nang_luc(khoi=khoi, lop=lop)      # mới nhất trước
+def _thong_ke_lop(khoi, lop, chuong, loai=None, bai_giao_id=None) -> tuple[dict, list[str]]:
+    loai = loai if loai in ("chan_doan", "heso1", "heso23", "khac") else None
+    rows = history_service.lay_thong_ke_nang_luc(khoi=khoi, lop=lop, loai=loai, bai_giao_id=bai_giao_id or None)      # mới nhất trước
     theo_hs: dict[str, list[dict]] = {}
     ten: dict[str, str] = {}
     for r in rows:
@@ -94,13 +95,14 @@ def phan_tich_lop_page(request: Request):
 
 
 @router.get("/gv/phan-tich/data")
-def phan_tich_lop_endpoint(request: Request, khoi: str | None = None, lop: str | None = None, chuong: str | None = None):
+def phan_tich_lop_endpoint(request: Request, khoi: str | None = None, lop: str | None = None, chuong: str | None = None,
+                           loai: str | None = None, bai_giao_id: str | None = None):
     user = get_current_user(request)
     chan = yeu_cau_giao_vien(request, user)
     if chan is not None:
         return chan
     chuong = _chuong_hop_le(chuong)
-    tk, goi_y = _thong_ke_lop(khoi, lop, chuong)
+    tk, goi_y = _thong_ke_lop(khoi, lop, chuong, loai, bai_giao_id)
     return ma_loi_en.dich_phan_hoi({"success": True, "thong_ke": tk, "goi_y": goi_y,
             "luot_hoi_ai": han_muc_service.lay_luot(user.id, "hoi_ai", True)}, lay_ngon_ngu(request))
 

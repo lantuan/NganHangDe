@@ -1,0 +1,19 @@
+--- app/routers/phan_tich.py
++++ app/routers/phan_tich.py
+@@ -94,13 +95,14 @@
+ 
+ 
+ @router.get("/gv/phan-tich/data")
+-def phan_tich_lop_endpoint(request: Request, khoi: str | None = None, lop: str | None = None, chuong: str | None = None):
++def phan_tich_lop_endpoint(request: Request, khoi: str | None = None, lop: str | None = None, chuong: str | None = None,
++                           loai: str | None = None, bai_giao_id: str | None = None):
+     user = get_current_user(request)
+     chan = yeu_cau_giao_vien(request, user)
+     if chan is not None:
+         return chan
+     chuong = _chuong_hop_le(chuong)
+-    tk, goi_y = _thong_ke_lop(khoi, lop, chuong)
++    tk, goi_y = _thong_ke_lop(khoi, lop, chuong, loai, bai_giao_id)
+     return {"success": True, "thong_ke": tk, "goi_y": goi_y,
+             "luot_hoi_ai": han_muc_service.lay_luot(user.id, "hoi_ai", True)}
+ 

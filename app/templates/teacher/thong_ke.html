@@ -13,7 +13,20 @@
   <select id="loc-lop" class="border border-outline-variant rounded-lg px-3 py-2 bg-transparent">
     <option value="">Tất cả lớp</option>
   </select>
-  <input id="loc-chuong" class="border border-outline-variant rounded-lg px-3 py-2 bg-transparent" placeholder="Chương, vd L10_C4" value="L10_C4" size="12" title="Chương để thống kê theo đơn vị kiến thức / mã lỗi">
+  <select id="loc-loai" class="border border-outline-variant rounded-lg px-3 py-2 bg-transparent" title="Loại bài kiểm tra">
+    <option value="">Tất cả loại bài</option>
+    <option value="heso1">Kiểm tra thường xuyên (hệ số 1)</option>
+    <option value="heso23">Giữa kỳ, cuối kỳ (hệ số 2, 3)</option>
+    <option value="chan_doan">Đề chẩn đoán</option>
+    <option value="khac">Bài tự luyện, đề khác</option>
+  </select>
+  <select id="loc-chuong" class="border border-outline-variant rounded-lg px-3 py-2 bg-transparent" title="Chương để thống kê theo đơn vị kiến thức, mã lỗi">
+    <option value="">Tất cả chương</option>
+    {% for n in range(1, 10) %}<option value="{{ n }}">Chương {{ n }}</option>{% endfor %}
+  </select>
+  <select id="loc-bai" class="border border-outline-variant rounded-lg px-3 py-2 bg-transparent" title="Chọn đúng một bài đã giao cho lớp">
+    <option value="">Tất cả bài đã giao</option>
+  </select>
 </div>
 
 <div id="tk-trang-thai" class="mb-stack-md">Đang tải thống kê...</div>
@@ -81,9 +94,36 @@
       var op = document.createElement("option"); op.value = l; op.textContent = l; selLop.appendChild(op);
     });
   }
+  var selLoai = document.getElementById("loc-loai");
+  var selChuong = document.getElementById("loc-chuong");
+  var selBai = document.getElementById("loc-bai");
+  function locChung() {
+    var q = new URLSearchParams({ khoi: selKhoi.value, lop: selLop.value, loai: selLoai.value,
+                                  chuong: selChuong.value, bai_giao_id: selBai.value });
+    Array.from(q.keys()).forEach(function (k) { if (!q.get(k)) q.delete(k); });
+    return q;
+  }
+  function napBai(sau) {
+    var q = new URLSearchParams({ khoi: selKhoi.value, lop: selLop.value, loai: selLoai.value });
+    Array.from(q.keys()).forEach(function (k) { if (!q.get(k)) q.delete(k); });
+    var NHAN = { chan_doan: "Chẩn đoán", heso1: "Hệ số 1", heso23: "Hệ số 2, 3", khac: "Khác" };
+    fetch("/gv/thong-ke/bai-giao?" + q.toString(), { credentials: "same-origin" })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        selBai.innerHTML = "";
+        var o = document.createElement("option"); o.value = ""; o.textContent = "Tất cả bài đã giao"; selBai.appendChild(o);
+        ((j && j.bai_giao) || []).forEach(function (b) {
+          var op = document.createElement("option"); op.value = b.id;
+          op.textContent = b.tieu_de + " · " + b.khoi + "-" + b.lop + " · " + b.ngay + " · " + (NHAN[b.loai] || "");
+          selBai.appendChild(op);
+        });
+      })
+      .catch(function () {})
+      .then(sau);
+  }
   function tai() {
     tt.textContent = "Đang tải thống kê..."; tt.classList.remove("hidden"); nd.classList.add("hidden");
-    var q = "?khoi=" + encodeURIComponent(selKhoi.value) + "&lop=" + encodeURIComponent(selLop.value);
+    var q = "?" + locChung().toString();
     fetch("/gv/thong-ke/data" + q, { credentials: "same-origin" })
       .then(function (r) { return r.json(); })
       .then(function (j) {
@@ -117,9 +157,9 @@
   }
   function taiDonVi() {
     var sec = document.getElementById("tk-dvkt"), ttd = document.getElementById("tk-dvkt-tt");
-    var ch = document.getElementById("loc-chuong").value.trim();
-    var q = new URLSearchParams({ khoi: selKhoi.value, lop: selLop.value, chuong: ch });
-    Array.from(q.keys()).forEach(function (k) { if (!q.get(k)) q.delete(k); });
+    var q = locChung();
+    q.delete("chuong");
+    if (selChuong.value && selKhoi.value) q.set("chuong", "L" + selKhoi.value + "_C" + selChuong.value);
     sec.classList.add("hidden"); ttd.textContent = "Đang tải thống kê theo đơn vị kiến thức...";
     fetch("/gv/phan-tich/data?" + q.toString(), { credentials: "same-origin" })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
@@ -156,11 +196,13 @@
       })
       .catch(function () { ttd.textContent = "Không tải được thống kê theo đơn vị kiến thức."; });
   }
-  document.getElementById("loc-chuong").addEventListener("change", taiDonVi);
   var _tai = tai; tai = function () { _tai(); taiDonVi(); };
-  selKhoi.addEventListener("change", function () { napLop(); tai(); });
-  selLop.addEventListener("change", tai);
-  napLop(); tai();
+  selKhoi.addEventListener("change", function () { napLop(); napBai(tai); });
+  selLop.addEventListener("change", function () { napBai(tai); });
+  selLoai.addEventListener("change", function () { selBai.value = ""; napBai(tai); });
+  selChuong.addEventListener("change", tai);
+  selBai.addEventListener("change", tai);
+  napLop(); napBai(tai);
 })();
 </script>
 {% include "student/mathjax.html" %}

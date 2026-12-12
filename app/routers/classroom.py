@@ -113,14 +113,43 @@ def thong_ke_nang_luc_page(request: Request):
     )
 
 
+@router.get("/gv/thong-ke/bai-giao")
+def thong_ke_ds_bai_giao(request: Request, khoi: str | None = None, lop: str | None = None,
+                         loai: str | None = None):
+    """Danh sach bai GV da giao (theo khoi/lop/loai) de GV chon thong ke dung 1 bai,
+    vd 'De chan doan L10 - dot 1'."""
+    user = get_current_user(request)
+    chan = yeu_cau_giao_vien(request, user)
+    if chan is not None:
+        return chan
+    from app.services import bai_giao_service
+    bai = [b for b in bai_giao_service.lay_cua_giao_vien(user.id)
+           if (not khoi or str(b.get("khoi")) == khoi) and (not lop or b.get("lop") == lop)]
+    loai_de = history_service.loai_cua_cac_de(list({b["de_id"] for b in bai if b.get("de_id")}))
+    ket = []
+    for b in bai:
+        lo = loai_de.get(b.get("de_id"), "khac")
+        if loai and lo != loai:
+            continue
+        ket.append({"id": b["id"], "tieu_de": b.get("tieu_de") or "(không tên)",
+                    "khoi": b.get("khoi"), "lop": b.get("lop"), "loai": lo,
+                    "ngay": (b.get("tao_luc") or "")[:10]})
+    return {"success": True, "bai_giao": ket}
+
+
 @router.get("/gv/thong-ke/data")
-def thong_ke_nang_luc_data(request: Request, khoi: str | None = None, lop: str | None = None):
+def thong_ke_nang_luc_data(request: Request, khoi: str | None = None, lop: str | None = None,
+                           loai: str | None = None, chuong: str | None = None,
+                           bai_giao_id: str | None = None):
     user = get_current_user(request)
     chan = yeu_cau_giao_vien(request, user)
     if chan is not None:
         return chan
 
-    danh_sach = history_service.lay_thong_ke_nang_luc(khoi=khoi, lop=lop)
+    chuong_so = int(chuong) if chuong and chuong.isdigit() else None
+    loai = loai if loai in ("chan_doan", "heso1", "heso23", "khac") else None
+    danh_sach = history_service.lay_thong_ke_nang_luc(
+        khoi=khoi, lop=lop, loai=loai, bai_giao_id=bai_giao_id or None, chuong_so=chuong_so)
 
     theo_hoc_sinh: dict = {}
     loi_theo_chuong_bai: dict = {}
@@ -141,6 +170,8 @@ def thong_ke_nang_luc_data(request: Request, khoi: str | None = None, lop: str |
             chuong = cau.get("chuong")
             if chuong is None:
                 continue
+            if chuong_so is not None and str(chuong) != str(chuong_so):
+                continue    # dang loc 1 chuong: chi dem cau thuoc chuong do
             bai = cau.get("bai")
             key = f"{chuong}-{bai}"
 
