@@ -132,7 +132,15 @@
           td(tr, x.don_vi);
           td(tr, x.so_hs_yeu + "/" + x.so_hs_co_du_lieu + " (" + Math.round(x.ti_le_hs_yeu * 100) + "%)");
           td(tr, Math.round(x.ti_le_dung_tb * 100) + "%");
-          td(tr, x.ma_loi_pho_bien.map(function (m) { return m.ma + (m.ten ? " - " + m.ten : "") + " (" + Math.round(m.ti_le_hs * 100) + "%)"; }).join("; ") || "—");
+          var tdl = document.createElement("td"); tdl.className = "p-3 border-t border-outline-variant";           /* mỗi mã lỗi MỘT dòng riêng */
+          if (!x.ma_loi_pho_bien.length) tdl.textContent = "—";
+          x.ma_loi_pho_bien.forEach(function (m) {
+            var dl = document.createElement("div"); dl.style.cssText = "margin:2px 0;padding-left:.9em;text-indent:-.9em";
+            var ma = document.createElement("b"); ma.textContent = m.ma;
+            dl.appendChild(ma); dl.appendChild(document.createTextNode(" – " + (m.ten || "") + " (" + Math.round(m.ti_le_hs * 100) + "%)"));
+            tdl.appendChild(dl);
+          });
+          tr.appendChild(tdl);
           td(tr, (x.hs_can_chu_y || []).join(", ") || "—");
           if (x.ti_le_hs_yeu >= 0.5) tr.firstChild.style.borderLeft = "4px solid #ef4444";
           else if (x.ti_le_hs_yeu >= 0.25) tr.firstChild.style.borderLeft = "4px solid #f59e0b";
@@ -144,6 +152,7 @@
         var ul = document.getElementById("tk-goi-y"); ul.innerHTML = "";
         (j.goi_y || []).forEach(function (t) { var li = document.createElement("li"); li.textContent = t; ul.appendChild(li); });
         ttd.textContent = ""; sec.classList.remove("hidden");
+        if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([ul]);
       })
       .catch(function () { ttd.textContent = "Không tải được thống kê theo đơn vị kiến thức."; });
   }
@@ -154,4 +163,5 @@
   napLop(); tai();
 })();
 </script>
+{% include "student/mathjax.html" %}
 {% endblock %}

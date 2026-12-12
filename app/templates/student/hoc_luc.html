@@ -24,6 +24,9 @@ const e = t => { const d = document.createElement("div"); d.textContent = t == n
     let h = '<div class="flex gap-2 flex-wrap mb-4">';
     ["yeu", "can_cung_co", "vung"].forEach(k => { h += '<span class="px-3 py-1 rounded-full text-sm font-semibold" style="background:' + NHOM[k][1] + ';color:' + NHOM[k][2] + '">' + NHOM[k][0] + ": " + (dem[k] || 0) + "</span>"; });
     h += "</div>";
+    const chuongs = [...new Set(ds.map(x => (x.don_vi.match(/^L\d+_C\d+/) || [""])[0]).filter(Boolean))];
+    h += '<div class="vt-the bg-white rounded-xl shadow p-4 mb-3"><div class="font-semibold">🎯 Luyện tập theo lỗi của em</div><div class="text-sm text-slate-500 mt-1">Hệ thống chọn câu đúng phần em còn yếu (không dùng AI).</div><div class="mt-2 flex gap-2 flex-wrap">' +
+      chuongs.map(c => '<button type="button" class="px-4 py-1 bg-blue-600 text-white rounded-full" onclick="luyenTap(\'' + c + '\', this)">Luyện tập chương ' + c.replace(/^L(\d+)_C(\d+)$/, "$2 · lớp $1") + "</button>").join("") + '</div><div id="kq-lt" class="text-sm mt-2"></div></div>';
     ds.forEach(x => {
       const n = NHOM[x.nhom] || NHOM.chua_du_du_lieu, ten = TEN[x.don_vi] || x.don_vi;
       h += '<div class="vt-the bg-white rounded-xl shadow p-4 mb-3"><div class="flex justify-between gap-2"><div class="font-semibold">' + e(ten) + "</div>" +
@@ -40,4 +43,13 @@ const e = t => { const d = document.createElement("div"); d.textContent = t == n
     if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([o]);
   } catch (err) { o.textContent = "Lỗi kết nối, em thử lại sau nhé."; }
 })();
+async function luyenTap(c, nut) {
+  const o = document.getElementById("kq-lt"); nut.disabled = true; o.textContent = "Đang chọn câu và tạo đề (có thể mất vài chục giây)...";
+  try {
+    const r = await fetch("/api/luyen-tap-tiep", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({chuong: c})});
+    const d = await r.json().catch(() => ({success: false, message: "Lỗi (" + r.status + ")"}));
+    if (d.success) { location.href = d.url_lam_bai; return; }
+    o.textContent = d.message || d.detail || "Chưa tạo được đề.";
+  } finally { nut.disabled = false; }
+}
 </script></body></html>

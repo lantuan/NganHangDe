@@ -14,7 +14,9 @@ Bấm &ldquo;Hỏi thêm&rdquo; chỉ khi muốn AI diễn đạt lại nhận x
 <select id="lop" class="border border-outline-variant rounded px-2 py-1"><option value="">Tất cả lớp</option></select>
 <input id="chuong" class="border border-outline-variant rounded px-2 py-1" placeholder="Chương, vd L10_C4" value="L10_C4" size="12">
 <button type="button" onclick="tai()" class="px-4 py-1 bg-primary-container text-white rounded-full">Xem</button>
+<button type="button" id="nut-de-on" onclick="taoDeOn()" class="px-4 py-1 border rounded-full" title="Lấy câu từ ngân hàng cho các đơn vị lớp yếu nhất - không dùng AI">🎯 Tạo đề ôn cho lớp</button>
 </div>
+<div id="kq-de-on" class="mb-stack-md"></div>
 <div id="goi-y" class="mb-stack-md"></div>
 <div id="bang">Chọn lớp rồi bấm Xem.</div>
 {% include "student/mathjax.html" %}
@@ -49,6 +51,19 @@ async function tai() {
   if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([bang, goiY]);
 }
 const goiY = document.getElementById("goi-y");
+async function taoDeOn() {
+  const nut = document.getElementById("nut-de-on"), o = document.getElementById("kq-de-on");
+  nut.disabled = true; o.textContent = "Đang chọn câu và sinh đề (có thể mất vài chục giây)...";
+  try {
+    const r = await fetch("/api/gv/de-on-lop", {method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({chuong: chuong.value.trim(), khoi: khoi.value || null, lop: lop.value || null})});
+    const d = await r.json().catch(() => ({success: false, message: "Lỗi (" + r.status + ")"}));
+    if (d.success) {
+      o.innerHTML = '<div class="p-3 rounded border"><b>Đã tạo: ' + e(d.tieu_de) + '</b> (' + e(d.so_cau_da_sinh) + ' câu). Gồm các đơn vị: ' +
+        d.ke_hoach.map(k => e(k.don_vi) + " (" + k.so_cau + ")").join(", ") + '.<br><a class="underline" style="color:#1d4ed8" href="' + d.url_giao + '">→ Mở "Đề đã tạo" để bấm Giao cho lớp</a></div>';
+    } else o.textContent = d.message || d.detail || "Chưa tạo được đề.";
+  } finally { nut.disabled = false; }
+}
 async function hoiThem() {
   const nut = document.getElementById("nut-hoi"), o = document.getElementById("tra-loi-ai");
   nut.disabled = true; o.textContent = "Đang nhờ AI diễn đạt lại...";

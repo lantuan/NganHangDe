@@ -11140,3 +11140,16 @@ Mục đích: Mô hình 2 (KH 376/KH-THPTCHV) — giao đề chẩn đoán chung
 ### 12/12/2026 — Nút đổi giao diện: đổi tên "Giao diện sáng/tối"; giao diện sáng chữ đậm hơn (CLAUDE THEM 12/12/2026 — cô Lan duyệt lại)
 - `chu_de.js`: nhãn nút thành "☀ Giao diện sáng" / "☾ Giao diện tối".
 - `chu_de.css`: giao diện sáng dùng chữ gần đen, độ đậm 500 (khối lý thuyết 600), chữ xám nhạt (slate-400/500/600, secondary…) đậm lên để tăng tương phản. Tăng `?v=` của chu_de.css/js ở các trang.
+
+### 12/12/2026 — Trang "Bài được giao" (/bai-giao) dùng nền vũ trụ + nút đổi giao diện sáng/tối (CLAUDE THEM 12/12/2026 — cô Lan duyệt lại)
+- `student/bai_duoc_giao.html`: cùng cách làm `/hoc-luc` (lớp `bai-vu-tru`, `vt-sky`, thẻ `.vt-the` nền ngà).
+
+### 12/12/2026 — Đề ôn theo lỗi: học sinh tự luyện + giáo viên tạo đề ôn cho cả lớp (CLAUDE THEM 12/12/2026 — cô Lan duyệt lại)
+- Học sinh: `/hoc-luc` có thẻ "🎯 Luyện tập theo lỗi của em" (mỗi chương một nút) gọi lại `POST /api/luyen-tap-tiep` đã có (trước đây chỉ hiện sau khi làm bài). Không AI; vẫn bị khoá số lần/ngày.
+- Giáo viên: `/gv/phan-tich` có nút "🎯 Tạo đề ôn cho lớp" → `POST /api/gv/de-on-lop` (`app/routers/phan_tich.py`): lấy tối đa 5 đơn vị có nhiều học sinh yếu nhất của lớp/chương, chia đều số câu (mặc định 10), chọn câu bằng `luyen_tap_service.chon_cau_luyen_tap` (ưu tiên dạng ứng với mã lỗi phổ biến), sinh đề, lưu vào "Đề đã tạo" của giáo viên (role teacher, loai_he_so LuyenTap) để bấm "Giao cho lớp" như đề thường. Không AI.
+- Giới hạn: ngân hàng chọn được câu theo đơn vị cho lớp 10 chương 4; lớp 11 chương 4 chưa có câu mã hoá theo đơn vị nên báo "chưa đủ câu" (cần mã hoá lại ngân hàng).
+- `/bai-giao`: nền vũ trụ + nút đổi giao diện sáng/tối (như `/hoc-luc`).
+
+### 12/12/2026 — Trang Thống kê: mỗi mã lỗi một dòng, công thức hiển thị đẹp (CLAUDE THEM 12/12/2026 — cô Lan duyệt lại)
+- `teacher/thong_ke.html` (bảng thống kê theo đơn vị kiến thức): cột "Mã lỗi phổ biến" bỏ cách nối bằng dấu `;`, mỗi mã lỗi một dòng (mã in đậm, dòng dài thụt lề treo); phần "Đề xuất cho giáo viên bộ môn" nạp MathJax để công thức `$…$` hiển thị đúng.
+- Kiểm tra ngân hàng lớp 10 chương 4: cả 25 đơn vị đều có câu MC/SA chọn được theo đơn vị (dùng cho đề ôn theo lỗi).

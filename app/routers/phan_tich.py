@@ -287,3 +287,67 @@ def trang_ly_thuyet(request: Request, don_vi: str, ma: str | None = None):
     except Exception:
         pass
     return templates.TemplateResponse(request=request, name="student/ly_thuyet.html", context={"ten": ten, "khoi": khoi, "loi": loi})
+
+
+class DeOnLopRequest(BaseModel):
+    chuong: str                        # vd "L10_C4"
+    khoi: str | None = None
+    lop: str | None = None
+    so_cau: int | None = None
+
+
+@router.post("/api/gv/de-on-lop")
+def tao_de_on_lop(request: Request, payload: DeOnLopRequest):
+    """Giáo viên bấm "Tạo đề ôn cho lớp" ở trang Phân tích lớp: lấy các đơn vị có học sinh yếu nhiều nhất của lớp, chọn câu trong
+    ngân hàng (cùng bộ chọn với "Luyện tập tiếp", ưu tiên dạng sinh đúng phương án nhiễu của lỗi phổ biến), sinh đề và lưu vào
+    "Đề đã tạo" của giáo viên để bấm "Giao cho lớp". Quy tắc cố định, KHÔNG gọi AI. CLAUDE THEM 12/12/2026 - cô Lan duyệt lại."""
+    import re as _re
+    import uuid
+    user = get_current_user(request)
+    chan = yeu_cau_giao_vien(request, user)
+    if chan is not None:
+        return chan
+    chuong = _chuong_hop_le(payload.chuong)
+    if not chuong:
+        raise HTTPException(400, "Cần nêu chương, vd L10_C4.")
+    lop_so, chuong_so = (int(x) for x in _re.fullmatch(r"L(\d+)_C(\d+)", chuong).groups())
+    if lop_so not in (10, 11, 12):
+        raise HTTPException(400, "Lớp phải là 10, 11 hoặc 12.")
+    so_cau = payload.so_cau or config.LUYEN_TAP_SO_CAU_MAC_DINH
+    if not 3 <= so_cau <= 30:
+        raise HTTPException(400, "Số câu từ 3 đến 30.")
+    tk, _ = _thong_ke_lop(payload.khoi, payload.lop, chuong)
+    dv = [d for d in tk["don_vi"] if d["so_hs_yeu"] > 0][:5]
+    if not dv:
+        return {"success": False, "message": "Lớp chưa có đơn vị kiến thức nào ở mức yếu trong chương này (cần ít nhất 3 câu mỗi đơn vị)."}
+    co, du = divmod(so_cau, len(dv))
+    ke_hoach = [{"don_vi": d["don_vi"], "nhom": "yeu", "so_cau": co + (1 if i < du else 0), "muc": "NB",
+                 "ma_loi_uu_tien": [m["ma"] for m in d["ma_loi_pho_bien"]]} for i, d in enumerate(dv) if co + (1 if i < du else 0) > 0]
+    ds = luyen_tap_service.chon_cau_luyen_tap(lop_so, chuong_so, ke_hoach, set())
+    if len(ds) < 3:
+        return {"success": False, "message": "Ngân hàng chưa đủ câu cho các đơn vị yếu của lớp trong chương này "
+                                             "(ngân hàng cần được mã hoá câu theo đơn vị kiến thức)."}
+    tieu_de = f"Ôn tập theo lỗi của lớp - chương {chuong_so}"
+    try:
+        result = generate_exam_tu_danh_sach(lop_so, tieu_de, "teacher", ds)
+    except AssembleError as e:
+        raise HTTPException(400, detail=str(e))
+    de_id = history_service.luu_de_da_sinh(
+        user_id=user.id, conversation_id=str(uuid.uuid4()), lop=lop_so, role="teacher",
+        loai_he_so="LuyenTap", ki_thi=None, pham_vi_chuong=str(chuong_so),
+        blueprint={"tieu_de": tieu_de, "on_theo_loi_lop": True, "khoi": payload.khoi, "lop_hoc": payload.lop, "ke_hoach": ke_hoach,
+                   "cho_phep_thieu": True, "canh_bao_ngoai_yccd": result.get("canh_bao_ngoai_yccd") or []},
+    )
+    if not de_id:
+        raise HTTPException(500, "Đã sinh được đề nhưng chưa lưu được. Thầy/cô thử lại nhé.")
+    history_service.luu_file_de(de_id, "de", result["pdf_path"])
+    history_service.luu_file_de(de_id, "tex", result["tex_path"])
+    if result.get("pdf_loigiai_path"):
+        history_service.luu_file_de(de_id, "loigiai", result["pdf_loigiai_path"])
+    if result.get("dap_an_json_path"):
+        history_service.luu_file_de(de_id, "dapan_json", result["dap_an_json_path"])
+    if result.get("cho_bien_dich"):
+        from app.routers.exam import _bien_dich_nen_de_hoc_sinh
+        _bien_dich_nen_de_hoc_sinh(result["tex_path"])
+    return {"success": True, "de_id": de_id, "tieu_de": tieu_de, "ke_hoach": ke_hoach, "so_cau_da_sinh": result.get("so_cau_da_sinh"),
+            "url_giao": "/gv/de-da-tao"}
