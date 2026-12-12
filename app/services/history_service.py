@@ -204,13 +204,21 @@ def lay_thong_ke_nang_luc(khoi=None, lop=None):
     khong lon nen khong can query rieng). Tra ve [] neu loi/chua co du lieu,
     khong lam crash trang thong ke."""
     try:
-        ket_qua = (
-            supabase.table("exam_history")
-            .select("student_id, diem, chi_tiet_bai_lam, created_at")
-            .order("created_at", desc=True)
-            .execute()
-        )
-        rows = ket_qua.data or []
+        # Supabase tra toi da 1000 dong/lan -> doc tung trang de khong sot bai.
+        rows = []
+        tu = 0
+        while True:
+            trang = (
+                supabase.table("exam_history")
+                .select("student_id, diem, chi_tiet_bai_lam, created_at")
+                .order("created_at", desc=True)
+                .range(tu, tu + 999)
+                .execute()
+            ).data or []
+            rows.extend(trang)
+            if len(trang) < 1000:
+                break
+            tu += 1000
     except Exception as e:
         print("LOI LAY THONG KE NANG LUC (exam_history):", e)
         return []
@@ -220,13 +228,16 @@ def lay_thong_ke_nang_luc(khoi=None, lop=None):
 
     student_ids = list({r["student_id"] for r in rows if r.get("student_id")})
     try:
-        ho_so = (
-            supabase.table("profiles")
-            .select("id, ho_ten, khoi, lop")
-            .in_("id", student_ids)
-            .execute()
-        )
-        theo_id = {p["id"]: p for p in (ho_so.data or [])}
+        theo_id = {}
+        # in_() voi danh sach dai de vuot gioi han URL -> chia lo 100 id.
+        for i in range(0, len(student_ids), 100):
+            ho_so = (
+                supabase.table("profiles")
+                .select("id, ho_ten, khoi, lop")
+                .in_("id", student_ids[i:i + 100])
+                .execute()
+            )
+            theo_id.update({p["id"]: p for p in (ho_so.data or [])})
     except Exception as e:
         print("LOI LAY THONG KE NANG LUC (profiles):", e)
         theo_id = {}
@@ -248,6 +259,29 @@ def lay_thong_ke_nang_luc(khoi=None, lop=None):
             "created_at": r.get("created_at"),
         })
     return ket_qua_cuoi
+
+
+def lay_hoc_sinh_theo_lop(khoi=None, lop=None):
+    """Moi tai khoan hoc sinh (profiles) da chon lop, ke ca em chua lam bai nao.
+    Dung de trang thong ke dem du si so. Tra ve [] neu loi."""
+    try:
+        q = supabase.table("profiles").select("id, ho_ten, khoi, lop, vai_tro")
+        if khoi:
+            q = q.eq("khoi", khoi)
+        if lop:
+            q = q.eq("lop", lop)
+        ket = []
+        tu = 0
+        while True:
+            trang = q.range(tu, tu + 999).execute().data or []
+            ket.extend(trang)
+            if len(trang) < 1000:
+                break
+            tu += 1000
+        return [p for p in ket if p.get("khoi") and p.get("lop") and p.get("vai_tro") != "giao_vien"]
+    except Exception as e:
+        print("LOI LAY HOC SINH THEO LOP:", e)
+        return []
 
 
 def lay_de_cua_giao_vien(user_id, limit=50):

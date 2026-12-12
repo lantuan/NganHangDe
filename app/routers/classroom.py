@@ -175,7 +175,22 @@ def thong_ke_nang_luc_data(request: Request, khoi: str | None = None, lop: str |
             "so_bai_da_lam": hs["so_bai_da_lam"], "diem_trung_binh": diem_tb,
             "top_loi": [{"chuong_bai": k, "so_lan_sai": v} for k, v in top_loi],
         })
+    diem_tb_ca_lop = (
+        round(sum(h["diem_trung_binh"] for h in danh_sach_hoc_sinh) / len(danh_sach_hoc_sinh), 2)
+        if danh_sach_hoc_sinh else 0
+    )
     danh_sach_hoc_sinh.sort(key=lambda x: x["diem_trung_binh"])
+    # Them hoc sinh da chon lop nhung chua lam bai (0 bai) - xep cuoi bang.
+    da_co = {h["student_id"] for h in danh_sach_hoc_sinh}
+    chua_lam = [
+        {"student_id": p["id"], "ho_ten": p.get("ho_ten") or "(chưa có tên)",
+         "khoi": p["khoi"], "lop": p["lop"], "so_bai_da_lam": 0,
+         "diem_trung_binh": 0, "top_loi": []}
+        for p in history_service.lay_hoc_sinh_theo_lop(khoi=khoi, lop=lop)
+        if p["id"] not in da_co
+    ]
+    chua_lam.sort(key=lambda x: x["ho_ten"].lower())
+    danh_sach_hoc_sinh.extend(chua_lam)
 
     danh_sach_loi_ca_lop = [
         x for x in loi_theo_chuong_bai.values()
@@ -183,11 +198,6 @@ def thong_ke_nang_luc_data(request: Request, khoi: str | None = None, lop: str |
     ]
     danh_sach_loi_ca_lop.sort(key=lambda x: -(x["so_lan_sai"] / x["so_lan_lam"]))
     danh_sach_loi_ca_lop = danh_sach_loi_ca_lop[:10]
-
-    diem_tb_ca_lop = (
-        round(sum(h["diem_trung_binh"] for h in danh_sach_hoc_sinh) / len(danh_sach_hoc_sinh), 2)
-        if danh_sach_hoc_sinh else 0
-    )
 
     return {
         "success": True,
