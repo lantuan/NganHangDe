@@ -988,6 +988,7 @@ async function taiPhanTichHs(ketQua) {
             '<button class="nut-nop" id="nut-hoi-them" style="background:#6b6557" onclick="hoiThemNhanXet(\'' + chuong + '\')">❓ Hỏi thêm (AI giải thích lại, còn ' + d.luot_hoi_ai.con_lai + ' lượt)</button></div>' +
             '<div id="tra-loi-hoi-them" class="ghi-chu-tl" style="margin-top:8px;white-space:pre-wrap;"></div>';
         o.innerHTML = h;
+        if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([o]);
     } catch (e) { _ghi('Chưa tải được phân tích (lỗi kết nối hoặc dữ liệu). Em thử lại sau nhé.'); }
 }
 async function hoiThemNhanXet(chuong) {

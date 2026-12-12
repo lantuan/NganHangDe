@@ -41,9 +41,23 @@ def dung(chuong, de_ten, bs_ten):
         kq[key] = {"trang_thai": "da_ma_hoa" if ma else "chua_ma_hoa",
                    "ten_don_vi": f"Đơn vị {nnn} (Bài {info['bai']}): {info['ten']}",
                    "ma_nang_luc": info["ma_nang_luc"], "ma": ma}
+    # công thức LaTeX (cong_thuc_latex.py) đè lên chữ thường
+    ct = nap("cong_thuc_latex"); dau = (ct.L10 if chuong.startswith("L10") else ct.L11)
+    for kd, truong in dau.items():
+        nnn, nn = kd.split(".")
+        key = next(k for k in kq if k != "_meta" and k.endswith("_" + nnn))
+        assert nn in kq[key]["ma"], ("không có mã", kd)
+        for f, v in truong.items():
+            kq[key]["ma"][nn][f] = ct.mo_rong(v)
     thua = [k for k in goc if k not in kq]
     assert not thua, ("đơn vị của đề không có trong chương trình", thua)
     (GOC / "data" / "ma_loi" / f"{chuong}.json").write_text(json.dumps(kq, ensure_ascii=False, indent=1), encoding="utf-8")
+    if chuong == "L10_C4":                       # lỗi chung dùng chung cho mọi chương: chỉ áp một lần
+        pc = GOC / "data" / "ma_loi" / "CHUNG_TOAN.json"; cj = json.load(open(pc, encoding="utf-8"))
+        for nn, truong in nap("cong_thuc_latex").CHUNG.items():
+            for f, v in truong.items():
+                cj[nn][f] = nap("cong_thuc_latex").mo_rong(v)
+        pc.write_text(json.dumps(cj, ensure_ascii=False, indent=1), encoding="utf-8")
     return len(dv), sum(len(v["ma"]) for k, v in kq.items() if k != "_meta")
 
 

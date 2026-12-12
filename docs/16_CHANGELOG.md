@@ -11111,3 +11111,19 @@ Mục đích: Mô hình 2 (KH 376/KH-THPTCHV) — giao đề chẩn đoán chung
 ### 12/12/2026 — Trang "Đánh giá học lực" của học sinh (CLAUDE THEM 12/12/2026 — cô Lan duyệt lại)
 - Mục "Đánh giá học lực" ở thanh bên Chat AI trước đây là nút không làm gì. Nay dẫn tới `/hoc-luc` (`app/routers/phan_tich.py` thêm GET `/hoc-luc`, template `student/hoc_luc.html`).
 - Trang gọi `/api/phan-tich/hoc-sinh` (không lọc chương): tổng số đơn vị Yếu / Cần củng cố / Vững; từng đơn vị có tên đọc được (lấy `ten_don_vi` trong `data/ma_loi`), % đúng, lỗi hay mắc + cách sửa. Không AI, không động tới dữ liệu.
+
+### 12/12/2026 — Công thức đẹp trong mã lỗi + nút "Ôn lý thuyết" theo đơn vị / mã lỗi (CLAUDE THEM 12/12/2026 — cô Lan duyệt lại)
+- Chữ mô tả / cách sửa / tên của các mã có công thức nay viết LaTeX (`$\overrightarrow{AB}+\overrightarrow{BC}=\overrightarrow{AC}$`…): nguồn `data/chan_doan/cong_thuc_latex.py` (viết tắt `@AB@`, `~a~`), áp bởi `dung_bang_ma_loi.py` vào `data/ma_loi/L10_C4.json`, `L11_C4.json`, `CHUNG_TOAN.json`. MathJax nạp ở trang `/hoc-luc`, `/ly-thuyet`, khu "Em cần ôn thêm" (lam_bai) và `/gv/phan-tich` (`templates/student/mathjax.html`).
+- Ôn lý thuyết không AI: `data/ly_thuyet/ma_loi_ly_thuyet.json` nối đơn vị (hoặc từng mã `đơn_vị.NN`) với các khối lý thuyết CÓ SẴN của cô (tệp .tex không bị sửa). `ly_thuyet_service.khoi_cho_don_vi`, trang `GET /ly-thuyet/{don_vi}?ma=NN`, nút "📖 Ôn lý thuyết" ở `/hoc-luc`. Hiện có lớp 10 chương IV (25 đơn vị); lớp 11 chưa có tài liệu lý thuyết.
+
+### 12/12/2026 — Gắn ID mã lỗi vào các tệp lý thuyết (CLAUDE THEM 12/12/2026 — cô Lan duyệt lại)
+- `data/ly_thuyet/0H4-B1..B5.tex` (chương IV lớp 10, vectơ): thêm 19 dòng ghi chú `% MA_LOI: L10_C4_B8_040.01 …` đặt ngay trước từng khối lý thuyết, liệt kê các mã lỗi ứng với khối đó. Dòng `%` không ảnh hưởng biên dịch LaTeX; nội dung web đọc không đổi; kiểu xuống dòng gốc (CRLF) giữ nguyên, tệp chỉ thêm đúng 19 dòng.
+- Nguồn sự thật: `data/ly_thuyet/ma_loi_ly_thuyet.json` (đơn vị → khối; nay có thêm khai báo riêng cho 32 mã ở các đơn vị có nhiều khối). Muốn đổi, sửa JSON rồi chạy `python3 data/ly_thuyet/gan_ma_loi.py` (tự xoá dòng cũ và ghi lại).
+- Lớp 11 chưa có tài liệu lý thuyết nên chưa gắn.
+
+### 12/12/2026 — Gắn lý thuyết lớp 11 chương IV (bài 10–14) vào đơn vị kiến thức và mã lỗi (CLAUDE THEM 12/12/2026 — cô Lan duyệt lại)
+- `data/ly_thuyet/anh_xa.json`: thêm 5 bài `L11_C4_B10..B14` → `1-1H4LT-B1`, `4-1H4LT-B2`, `7-1H4LT-B3`, `10-1H4LT-B4`, `13-1H4LT-B5` (tệp lý thuyết cô đã đưa). Trợ giảng mục B nay tìm được lý thuyết cho câu hỏi chương 4 lớp 11.
+- `data/ly_thuyet/ma_loi_ly_thuyet.json`: 24 đơn vị 048–071 → khối lý thuyết; 16 mã ở các đơn vị nhiều khối nối riêng (048, 054, 057, 061, 067, 068, 071).
+- `.tex`: thêm 14 dòng ghi chú `% MA_LOI: L11_C4_…` trước từng khối (chỉ thêm dòng, kiểu xuống dòng CRLF giữ nguyên, nội dung web đọc không đổi).
+- `gan_ma_loi.py`: nay đọc mọi bảng `data/ma_loi/L*_C*.json`, không chỉ L10_C4. Chạy lại: `python3 data/ly_thuyet/gan_ma_loi.py`.
+- Chỉ chương 4 lớp 11; các chương khác gắn dần khi làm tới.

@@ -8,8 +8,8 @@
     "Duong dan tep tinh tu chinh thu muc data/ly_thuyet/.",
     "27/09/2026: da danh lai khoa theo PPCT. Mot bai cu tach thanh nhieu bai moi",
     "thi moi bai moi deu nhan danh sach tep cua bai cu do.",
-    "LOP 11 va 12: da co curriculum nhung CHUA anh xa tep ly thuyet - tro giang",
-    "muc B chua phuc vu duoc hai khoi nay."
+    "LOP 11: da anh xa CHUONG 4 (bai 10-14, 12/12/2026). Lop 11 cac chuong khac va LOP 12: CHUA anh xa tep ly thuyet",
+    "- tro giang muc B chua phuc vu duoc cac phan nay."
   ],
   "anh_xa": {
     "L10_C1_B1": {
@@ -183,6 +183,36 @@
       "tep": [
         "0D9-B1.tex",
         "0D9-B2.tex"
+      ]
+    },
+    "L11_C4_B10": {
+      "ten_bai": "Đường thẳng và mặt phẳng trong không gian",
+      "tep": [
+        "1-1H4LT-B1.tex"
+      ]
+    },
+    "L11_C4_B11": {
+      "ten_bai": "Hai đường thẳng song song",
+      "tep": [
+        "4-1H4LT-B2.tex"
+      ]
+    },
+    "L11_C4_B12": {
+      "ten_bai": "Đường thẳng và mặt phẳng song song",
+      "tep": [
+        "7-1H4LT-B3.tex"
+      ]
+    },
+    "L11_C4_B13": {
+      "ten_bai": "Hai mặt phẳng song song",
+      "tep": [
+        "10-1H4LT-B4.tex"
+      ]
+    },
+    "L11_C4_B14": {
+      "ten_bai": "Phép chiếu song song",
+      "tep": [
+        "13-1H4LT-B5.tex"
       ]
     }
   }

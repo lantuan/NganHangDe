@@ -259,4 +259,31 @@ def trang_hoc_luc(request: Request):
                     ten[k] = v["ten_don_vi"]
         except Exception:
             pass
-    return templates.TemplateResponse(request=request, name="student/hoc_luc.html", context={"ten_don_vi": ten})
+    from app.services import ly_thuyet_service
+    return templates.TemplateResponse(request=request, name="student/hoc_luc.html",
+                                      context={"ten_don_vi": ten, "co_ly_thuyet": ly_thuyet_service.don_vi_co_ly_thuyet()})
+
+
+@router.get("/ly-thuyet/{don_vi}", response_class=HTMLResponse)
+def trang_ly_thuyet(request: Request, don_vi: str, ma: str | None = None):
+    """Mở đúng khối lý thuyết của cô ứng với đơn vị (hoặc mã lỗi) em sai. Không AI, không tốn token. CLAUDE THEM 12/12/2026."""
+    import re
+    from app.services import ly_thuyet_service
+    user = get_current_user(request)
+    if user is None:
+        return RedirectResponse("/login", status_code=303)
+    if not re.fullmatch(r"L\d+_C\d+_B\d+_\d{3}", don_vi) or (ma and not re.fullmatch(r"\d{2}", ma)):
+        raise HTTPException(400, "Mã không hợp lệ.")
+    khoi = ly_thuyet_service.khoi_cho_don_vi(don_vi, ma)
+    ten, loi = don_vi, None
+    try:
+        import json
+        from pathlib import Path
+        f = Path(__file__).resolve().parent.parent.parent / "data" / "ma_loi" / (don_vi.rsplit("_", 2)[0] + ".json")
+        d = json.loads(f.read_text(encoding="utf-8")).get(don_vi) or {}
+        ten = d.get("ten_don_vi") or don_vi
+        if ma and ma in (d.get("ma") or {}):
+            loi = d["ma"][ma]
+    except Exception:
+        pass
+    return templates.TemplateResponse(request=request, name="student/ly_thuyet.html", context={"ten": ten, "khoi": khoi, "loi": loi})

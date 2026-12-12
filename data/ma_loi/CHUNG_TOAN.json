@@ -6,7 +6,7 @@
   "loai": "TT",
   "ten": "Nhầm dấu khi tính toán",
   "mo_ta": "Bỏ dấu trừ, cộng thay trừ, trừ cho số âm sai.",
-  "cach_sua": "Viết lại phép tính với dấu ngoặc: a − (−b) = a + b. Kiểm tra dấu từng thành phần.",
+  "cach_sua": "Viết lại phép tính với dấu ngoặc: $a - (-b) = a + b$. Kiểm tra dấu từng thành phần.",
   "loai_chung": true,
   "bai_bo_tro": []
  },
@@ -14,7 +14,7 @@
   "loai": "TT",
   "ten": "Quên nhân hệ số",
   "mo_ta": "Bỏ hệ số đứng trước vectơ (hoặc phân phối thiếu).",
-  "cach_sua": "k(x; y) = (kx; ky): nhân hệ số cho mọi thành phần trước khi cộng, trừ.",
+  "cach_sua": "$k(x; y) = (kx; ky)$: nhân hệ số cho mọi thành phần trước khi cộng, trừ.",
   "loai_chung": true,
   "bai_bo_tro": []
  },
@@ -22,15 +22,15 @@
   "loai": "TT",
   "ten": "Sai biến đổi đại số (giải hệ, tam thức bậc hai, rút gọn)",
   "mo_ta": "Sai khi khai triển, giải hệ phương trình hoặc đưa tam thức về bình phương.",
-  "cach_sua": "Giải từng bước, thử lại nghiệm; ax² + bx + c = a(x + b/2a)² − Δ/4a.",
+  "cach_sua": "Giải từng bước, thử lại nghiệm; $ax^2 + bx + c = a\\left(x + \\dfrac{b}{2a}\\right)^2 - \\dfrac{\\Delta}{4a}$.",
   "loai_chung": true,
   "bai_bo_tro": []
  },
  "83": {
   "loai": "KN",
   "ten": "Nhầm tỉ số (lấy ngược tử – mẫu, nhầm đoạn so sánh)",
-  "mo_ta": "Viết ngược tỉ số độ dài khi một điểm chia đoạn thẳng; nhầm SM/MB với SM/SB.",
-  "cach_sua": "MA = ⅕AB ⇒ MB = ⅘AB, MA : MB = 1 : 4. Ghi lại đoạn nào so với đoạn nào trước khi thay số; kiểm tra bằng hình vẽ.",
+  "mo_ta": "Viết ngược tỉ số độ dài khi một điểm chia đoạn thẳng; nhầm $\\dfrac{SM}{MB}$ với $\\dfrac{SM}{SB}$.",
+  "cach_sua": "$MA = \\dfrac15 AB \\Rightarrow MB = \\dfrac45 AB$, $MA : MB = 1 : 4$. Ghi lại đoạn nào so với đoạn nào trước khi thay số; kiểm tra bằng hình vẽ.",
   "loai_chung": true,
   "bai_bo_tro": []
  },
@@ -46,15 +46,15 @@
   "loai": "TT",
   "ten": "Không dùng được bất đẳng thức Cauchy để tìm giá trị nhỏ nhất",
   "mo_ta": "Không đưa được về dạng tổng hai số dương có tích không đổi.",
-  "cach_sua": "a + b ≥ 2√(ab) với a, b > 0, dấu \"=\" khi a = b.",
+  "cach_sua": "$a + b \\ge 2\\sqrt{ab}$ với $a, b > 0$, dấu “$=$” khi $a = b$.",
   "loai_chung": true,
   "bai_bo_tro": []
  },
  "86": {
   "loai": "CT",
   "ten": "Sai tính chất đường trung bình",
-  "mo_ta": "Viết MN = BC hoặc sai tỉ lệ độ dài; không nhận ra đoạn nối hai trung điểm song song với cạnh còn lại.",
-  "cach_sua": "M, N trung điểm AB, AC ⇒ MN // BC và MN = ½BC (cùng hướng, độ dài bằng một nửa).",
+  "mo_ta": "Viết $MN = BC$ hoặc sai tỉ lệ độ dài; không nhận ra đoạn nối hai trung điểm song song với cạnh còn lại.",
+  "cach_sua": "$M, N$ trung điểm $AB, AC \\Rightarrow MN \\parallel BC$ và $MN = \\dfrac12 BC$ (cùng hướng, độ dài bằng một nửa).",
   "loai_chung": true,
   "bai_bo_tro": []
  },
@@ -62,15 +62,15 @@
   "loai": "CT",
   "ten": "Sai tính chất trọng tâm tam giác",
   "mo_ta": "Nhầm tỉ lệ 2 : 1, hoặc không suy ra song song từ tỉ lệ trên trung tuyến.",
-  "cach_sua": "G trọng tâm tam giác SAB, P trung điểm AB thì PG/PS = 1/3. Hai tỉ số bằng nhau trên hai cạnh chung đỉnh thì hai đoạn tương ứng song song.",
+  "cach_sua": "$G$ trọng tâm tam giác $SAB$, $P$ trung điểm $AB$ thì $\\dfrac{PG}{PS} = \\dfrac13$. Hai tỉ số bằng nhau trên hai cạnh chung đỉnh thì hai đoạn tương ứng song song.",
   "loai_chung": true,
   "bai_bo_tro": []
  },
  "88": {
   "loai": "CT",
   "ten": "Sai tính chất đường phân giác trong",
-  "mo_ta": "Lập sai tỉ số DB : DC hoặc sai hướng của hai vectơ.",
-  "cach_sua": "AD là phân giác trong: DB / DC = AB / AC; D nằm giữa B, C nên DB = −(AB/AC)·DC.",
+  "mo_ta": "Lập sai tỉ số $DB : DC$ hoặc sai hướng của hai vectơ.",
+  "cach_sua": "$AD$ là phân giác trong: $\\dfrac{DB}{DC} = \\dfrac{AB}{AC}$; $D$ nằm giữa $B, C$ nên $\\overrightarrow{DB} = -\\dfrac{AB}{AC}\\overrightarrow{DC}$.",
   "loai_chung": true,
   "bai_bo_tro": []
  },
@@ -78,15 +78,15 @@
   "loai": "KN",
   "ten": "Nhớ sai giá trị lượng giác góc đặc biệt",
   "mo_ta": "Nhầm sin với cos, hoặc sai dấu của góc tù.",
-  "cach_sua": "cos 30° = √3/2, cos 60° = 1/2, cos 120° = −1/2, cos 150° = −√3/2.",
+  "cach_sua": "$\\cos 30^\\circ = \\dfrac{\\sqrt3}{2}$, $\\cos 60^\\circ = \\dfrac12$, $\\cos 120^\\circ = -\\dfrac12$, $\\cos 150^\\circ = -\\dfrac{\\sqrt3}{2}$.",
   "loai_chung": true,
   "bai_bo_tro": []
  },
  "90": {
   "loai": "TT",
   "ten": "Sai khi tính độ dài (đường chéo, trung tuyến, trọng tâm)",
-  "mo_ta": "Nhầm hai đường chéo, góc 60° với 120°, hoặc tỉ lệ ⅔ trung tuyến.",
-  "cach_sua": "Dùng định lí cosin cho đúng góc đối. CG = ⅔ trung tuyến; tam giác đều cạnh a có trung tuyến a√3/2.",
+  "mo_ta": "Nhầm hai đường chéo, góc $60^\\circ$ với $120^\\circ$, hoặc tỉ lệ $\\dfrac23$ trung tuyến.",
+  "cach_sua": "Dùng định lí cosin cho đúng góc đối. $CG = \\dfrac23$ trung tuyến; tam giác đều cạnh $a$ có trung tuyến $\\dfrac{a\\sqrt3}{2}$.",
   "loai_chung": true,
   "bai_bo_tro": []
  }

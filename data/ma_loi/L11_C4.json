@@ -40,15 +40,15 @@
    "01": {
     "loai": "KN",
     "ten": "Nhầm ký hiệu thuộc / nằm trong",
-    "mo_ta": "Dùng ∈ giữa đường thẳng và mặt phẳng, hoặc ⊂ giữa điểm và đường thẳng.",
-    "cach_sua": "Điểm ∈ đường thẳng, điểm ∈ mặt phẳng; đường thẳng ⊂ mặt phẳng.",
+    "mo_ta": "Dùng $\\in$ giữa đường thẳng và mặt phẳng, hoặc $\\subset$ giữa điểm và đường thẳng.",
+    "cach_sua": "Điểm $\\in$ đường thẳng, điểm $\\in$ mặt phẳng; đường thẳng $\\subset$ mặt phẳng.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
    "02": {
     "loai": "KN",
     "ten": "Cho rằng một điểm chung là đủ để đường thẳng nằm trong mặt phẳng",
-    "mo_ta": "Kết luận d ⊂ (P) khi d chỉ có một điểm thuộc (P).",
+    "mo_ta": "Kết luận $d \\subset (P)$ khi $d$ chỉ có một điểm thuộc $(P)$.",
     "cach_sua": "Đường thẳng có hai điểm phân biệt thuộc mặt phẳng thì nằm trong mặt phẳng đó.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
@@ -148,23 +148,23 @@
     "loai": "TT",
     "ten": "Xác định sai giao điểm của đường thẳng và mặt phẳng",
     "mo_ta": "Chọn điểm thuộc mặt phẳng nhưng không thuộc đường thẳng (hoặc ngược lại).",
-    "cach_sua": "Giao điểm của d và (P): tìm đường thẳng d' ⊂ (P) cắt d (cùng nằm trong một mặt phẳng phụ); giao điểm của d và d' là điểm cần tìm.",
+    "cach_sua": "Giao điểm của $d$ và $(P)$: tìm đường thẳng $d' \\subset (P)$ cắt $d$ (cùng nằm trong một mặt phẳng phụ); giao điểm của $d$ và $d'$ là điểm cần tìm.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
    "02": {
     "loai": "TT",
     "ten": "Không chọn được mặt phẳng phụ chứa đường thẳng",
-    "mo_ta": "Tìm giao điểm của d và (P) mà không dựng mặt phẳng chứa d.",
-    "cach_sua": "Chọn mặt phẳng (Q) chứa d, tìm giao tuyến Δ của (Q) và (P); giao điểm của d và Δ (cùng thuộc (Q)) là giao điểm cần tìm.",
+    "mo_ta": "Tìm giao điểm của $d$ và $(P)$ mà không dựng mặt phẳng chứa $d$.",
+    "cach_sua": "Chọn mặt phẳng $(Q)$ chứa $d$, tìm giao tuyến $\\Delta$ của $(Q)$ và $(P)$; giao điểm của $d$ và $\\Delta$ (cùng thuộc $(Q)$) là giao điểm cần tìm.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
    "03": {
     "loai": "DK",
     "ten": "Kết luận có giao điểm khi đường thẳng song song giao tuyến",
-    "mo_ta": "Lấy giao của d và Δ khi d // Δ.",
-    "cach_sua": "Nếu d // Δ (trong (Q)) thì d // (P): không có giao điểm.",
+    "mo_ta": "Lấy giao của $d$ và $\\Delta$ khi $d \\parallel \\Delta$.",
+    "cach_sua": "Nếu $d \\parallel \\Delta$ (trong $(Q)$) thì $d \\parallel (P)$: không có giao điểm.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    }
@@ -297,7 +297,7 @@
     "loai": "CT",
     "ten": "Sai định lí về giao tuyến của hai mặt phẳng chứa hai đường thẳng song song",
     "mo_ta": "Áp dụng khi hai đường thẳng không song song, hoặc không dùng được khi hai đường song song.",
-    "cach_sua": "Hai mặt phẳng có điểm chung S và lần lượt chứa hai đường thẳng song song a, b thì giao tuyến là đường thẳng qua S song song với a và b. Kiểm tra hai đường thật sự song song (đáy hình thang: chỉ AB // CD).",
+    "cach_sua": "Hai mặt phẳng có điểm chung $S$ và lần lượt chứa hai đường thẳng song song $a, b$ thì giao tuyến là đường thẳng qua $S$ song song với $a$ và $b$. Kiểm tra hai đường thật sự song song (đáy hình thang: chỉ $AB \\parallel CD$).",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
@@ -355,23 +355,23 @@
     "loai": "KN",
     "ten": "Nhầm vị trí tương đối của đường thẳng và mặt phẳng",
     "mo_ta": "Nhầm đường thẳng nằm trong mặt phẳng với song song; suy ra song song giữa hai đường thẳng từ cùng song song với một mặt phẳng.",
-    "cach_sua": "Đường thẳng và mặt phẳng có 3 vị trí: nằm trong, song song (không có điểm chung), cắt nhau. a // (P) chỉ cho biết a không có điểm chung với (P), không cho biết a song song với đường thẳng nào.",
+    "cach_sua": "Đường thẳng và mặt phẳng có 3 vị trí: nằm trong, song song (không có điểm chung), cắt nhau. $a \\parallel (P)$ chỉ cho biết $a$ không có điểm chung với $(P)$, không cho biết $a$ song song với đường thẳng nào.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
    "02": {
     "loai": "KN",
     "ten": "Cho rằng đường thẳng song song mặt phẳng thì song song mọi đường nằm trong mặt phẳng",
-    "mo_ta": "Suy ra a // b với mọi b ⊂ (P).",
-    "cach_sua": "d // (P): d không có điểm chung với (P); d chỉ song song hoặc chéo nhau với các đường nằm trong (P).",
+    "mo_ta": "Suy ra $a \\parallel b$ với mọi $b \\subset (P)$.",
+    "cach_sua": "$d \\parallel (P)$: $d$ không có điểm chung với $(P)$; $d$ chỉ song song hoặc chéo nhau với các đường nằm trong $(P)$.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
    "03": {
     "loai": "DK",
-    "ten": "Quên d // (P) nghĩa là không có điểm chung",
-    "mo_ta": "Kết luận d // (P) khi d cắt (P) tại một điểm.",
-    "cach_sua": "Có đúng một điểm chung: d cắt (P); không có điểm chung: d // (P); nhiều hơn một điểm chung: d ⊂ (P).",
+    "ten": "Quên $d \\parallel (P)$ nghĩa là không có điểm chung",
+    "mo_ta": "Kết luận $d \\parallel (P)$ khi $d$ cắt $(P)$ tại một điểm.",
+    "cach_sua": "Có đúng một điểm chung: $d$ cắt $(P)$; không có điểm chung: $d \\parallel (P)$; nhiều hơn một điểm chung: $d \\subset (P)$.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    }
@@ -387,16 +387,16 @@
    "01": {
     "loai": "CT",
     "ten": "Sai điều kiện đường thẳng song song với mặt phẳng",
-    "mo_ta": "Quên điều kiện đường thẳng không nằm trong mặt phẳng, hoặc không tìm ra đường thẳng song song nằm trong mặt phẳng (vd GG' // AD nên GG' // (SAD)).",
-    "cach_sua": "d // (P) khi d ⊄ (P) và d song song với một đường thẳng nằm trong (P).",
+    "mo_ta": "Quên điều kiện đường thẳng không nằm trong mặt phẳng, hoặc không tìm ra đường thẳng song song nằm trong mặt phẳng (vd $GG' \\parallel AD$ nên $GG' \\parallel (SAD)$).",
+    "cach_sua": "$d \\parallel (P)$ khi $d \\not\\subset (P)$ và $d$ song song với một đường thẳng nằm trong $(P)$.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
    "02": {
     "loai": "TT",
     "ten": "Chứng minh song song bằng một mặt phẳng khác thay cho đường thẳng",
-    "mo_ta": "Kết luận d // (P) vì d // (Q) với (Q) là mặt phẳng khác.",
-    "cach_sua": "Phải chỉ ra đường thẳng a ⊂ (P) với d // a và d ⊄ (P) (hoặc (P) // (Q) và d ⊂ (Q)).",
+    "mo_ta": "Kết luận $d \\parallel (P)$ vì $d \\parallel (Q)$ với $(Q)$ là mặt phẳng khác.",
+    "cach_sua": "Phải chỉ ra đường thẳng $a \\subset (P)$ với $d \\parallel a$ và $d \\not\\subset (P)$ (hoặc $(P) \\parallel (Q)$ và $d \\subset (Q)$).",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    }
@@ -412,8 +412,8 @@
    "01": {
     "loai": "CT",
     "ten": "Sai tính chất giao tuyến song song",
-    "mo_ta": "Cho rằng giao tuyến của (Q) chứa d với (P) cắt d, dù d // (P).",
-    "cach_sua": "d // (P), (Q) chứa d, (Q) ∩ (P) = Δ ⇒ Δ // d.",
+    "mo_ta": "Cho rằng giao tuyến của $(Q)$ chứa $d$ với $(P)$ cắt $d$, dù $d \\parallel (P)$.",
+    "cach_sua": "$d \\parallel (P)$, $(Q)$ chứa $d$, $(Q) \\cap (P) = \\Delta \\Rightarrow \\Delta \\parallel d$.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
@@ -454,7 +454,7 @@
     "loai": "TT",
     "ten": "Không dùng tính chất giao tuyến để dựng đường song song trong mặt phẳng",
     "mo_ta": "Không xác định được giao tuyến của mặt phẳng chứa d với mặt phẳng đã cho.",
-    "cach_sua": "d // (P), (Q) ⊃ d thì giao tuyến của (Q) và (P) song song với d: dựng qua điểm chung đường song song với d.",
+    "cach_sua": "$d \\parallel (P)$, $(Q) \\supset d$ thì giao tuyến của $(Q)$ và $(P)$ song song với $d$: dựng qua điểm chung đường song song với $d$.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    }
@@ -496,15 +496,15 @@
     "loai": "CT",
     "ten": "Sai điều kiện hai mặt phẳng song song",
     "mo_ta": "Chỉ chỉ ra một cặp đường thẳng song song, hoặc dùng hai đường thẳng không cắt nhau.",
-    "cach_sua": "(P) // (Q) khi (P) chứa hai đường thẳng cắt nhau cùng song song với (Q). Một cặp đường thẳng song song là chưa đủ.",
+    "cach_sua": "$(P) \\parallel (Q)$ khi $(P)$ chứa hai đường thẳng cắt nhau cùng song song với $(Q)$. Một cặp đường thẳng song song là chưa đủ.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
    "02": {
     "loai": "KN",
     "ten": "Dùng một đường thẳng song song để kết luận hai mặt phẳng song song",
-    "mo_ta": "Chỉ ra (P) chứa một đường thẳng song song (Q) rồi kết luận (P) // (Q).",
-    "cach_sua": "Cần hai đường thẳng CẮT NHAU trong (P) cùng song song với (Q).",
+    "mo_ta": "Chỉ ra $(P)$ chứa một đường thẳng song song $(Q)$ rồi kết luận $(P) \\parallel (Q)$.",
+    "cach_sua": "Cần hai đường thẳng CẮT NHAU trong $(P)$ cùng song song với $(Q)$.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    }
@@ -537,7 +537,7 @@
     "loai": "CT",
     "ten": "Sai hệ quả của hai mặt phẳng song song",
     "mo_ta": "Cho rằng đường thẳng nằm trên mặt phẳng này không song song với mặt phẳng kia.",
-    "cach_sua": "(P) // (Q) thì mọi đường thẳng nằm trong (P) đều song song với (Q).",
+    "cach_sua": "$(P) \\parallel (Q)$ thì mọi đường thẳng nằm trong $(P)$ đều song song với $(Q)$.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
@@ -570,7 +570,7 @@
     "loai": "CT",
     "ten": "Sai định lí Thalès (tỉ lệ đoạn thẳng song song)",
     "mo_ta": "Lập sai tỉ số, hoặc không suy ra song song từ hai tỉ số bằng nhau.",
-    "cach_sua": "Trong tam giác, nếu AM/AD = PN/PC thì MN // CD; đường thẳng song song với đáy chia hai cạnh bên theo cùng tỉ số.",
+    "cach_sua": "Trong tam giác, nếu $\\dfrac{AM}{AD} = \\dfrac{PN}{PC}$ thì $MN \\parallel CD$; đường thẳng song song với đáy chia hai cạnh bên theo cùng tỉ số.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
@@ -578,7 +578,7 @@
     "loai": "CT",
     "ten": "Lập sai tỉ số trong định lí Thalès",
     "mo_ta": "Lấy tỉ số của các đoạn không tương ứng giữa hai cát tuyến.",
-    "cach_sua": "Ba mặt phẳng song song chắn trên hai cát tuyến những đoạn tương ứng tỉ lệ: AB/A'B' = BC/B'C'.",
+    "cach_sua": "Ba mặt phẳng song song chắn trên hai cát tuyến những đoạn tương ứng tỉ lệ: $\\dfrac{AB}{A'B'} = \\dfrac{BC}{B'C'}$.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
@@ -603,7 +603,7 @@
     "loai": "KN",
     "ten": "Đếm sai số đỉnh, cạnh, mặt của hình lăng trụ",
     "mo_ta": "Chỉ đếm cạnh đáy, nhầm với hình chóp, hoặc đếm số mặt thay cho số cạnh.",
-    "cach_sua": "Lăng trụ có đáy n cạnh: 2n cạnh đáy + n cạnh bên = 3n cạnh; 2n đỉnh; n + 2 mặt.",
+    "cach_sua": "Lăng trụ có đáy $n$ cạnh: $2n$ cạnh đáy $+ \\, n$ cạnh bên $= 3n$ cạnh; $2n$ đỉnh; $n + 2$ mặt.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
@@ -702,7 +702,7 @@
     "loai": "CT",
     "ten": "Sai tính chất phép chiếu song song",
     "mo_ta": "Chiếu sai điểm; không giữ tỉ số của ba điểm thẳng hàng.",
-    "cach_sua": "Phép chiếu song song biến ba điểm thẳng hàng thành ba điểm thẳng hàng và giữ nguyên tỉ số của hai đoạn thẳng cùng nằm trên một đường thẳng. Chiếu M: kẻ qua M đường song song với phương chiếu.",
+    "cach_sua": "Phép chiếu song song biến ba điểm thẳng hàng thành ba điểm thẳng hàng và giữ nguyên tỉ số của hai đoạn thẳng cùng nằm trên một đường thẳng. Chiếu $M$: kẻ qua $M$ đường song song với phương chiếu.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
@@ -710,7 +710,7 @@
     "loai": "TT",
     "ten": "Tìm ảnh của điểm sai",
     "mo_ta": "Không kẻ đường thẳng qua điểm song song với phương chiếu.",
-    "cach_sua": "Ảnh của M là giao điểm của đường thẳng qua M song song với phương chiếu và mặt phẳng chiếu.",
+    "cach_sua": "Ảnh của $M$ là giao điểm của đường thẳng qua $M$ song song với phương chiếu và mặt phẳng chiếu.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },

@@ -362,3 +362,32 @@ def ca_muc_cua_bai(cac_bai: list[str]) -> list[dict]:
 def thanh_van_ban_lenh(doan: list[dict]) -> str:
     """Ghep cac doan thanh mot khoi chu de dua vao cau lenh he thong."""
     return "\n\n".join("[Bài: %s — mục: %s]\n%s" % (d["ten_bai"], d["muc"], d["noi_dung"]) for d in doan)
+
+
+# ---------------------------------------------------------------- Ôn lý thuyết theo ĐƠN VỊ / MÃ LỖI (12/12/2026, không AI)
+TEP_MA_LOI = THU_MUC / "ma_loi_ly_thuyet.json"
+
+
+@lru_cache(maxsize=1)
+def _ban_do_ma_loi() -> dict:
+    try:
+        return {k: v for k, v in json.loads(TEP_MA_LOI.read_text(encoding="utf-8")).items() if not k.startswith("_")}
+    except Exception as e:
+        print("LOI DOC ma_loi_ly_thuyet:", e)
+        return {}
+
+
+def don_vi_co_ly_thuyet() -> list[str]:
+    return sorted(_ban_do_ma_loi())
+
+
+def khoi_cho_don_vi(don_vi: str, nn: str | None = None) -> list[dict]:
+    """Các khối lý thuyết của cô ứng với một đơn vị (hoặc riêng một mã lỗi NN nếu có khai báo). [] nếu chưa có."""
+    bd = _ban_do_ma_loi()
+    cac = (bd.get(f"{don_vi}.{nn}") if nn else None) or bd.get(don_vi) or []
+    kq = []
+    for tep, i in cac:
+        khoi = cac_khoi_cua_tep(tep)
+        if 0 <= i < len(khoi):
+            kq.append({"muc": khoi[i][0], "noi_dung": "\n".join(khoi[i][1]).strip()})
+    return kq

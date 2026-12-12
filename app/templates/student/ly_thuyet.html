@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Ôn lý thuyết</title><script src="https://cdn.tailwindcss.com"></script>{% include "student/mathjax.html" %}</head>
+<body class="bg-slate-50 text-slate-800"><main class="max-w-2xl mx-auto p-4">
+<h1 class="text-xl font-bold my-4">Ôn lý thuyết</h1>
+<div class="text-slate-600 mb-3">{{ ten }}</div>
+{% if loi %}<div class="bg-amber-50 border border-amber-200 rounded-xl p-3 mb-4 text-sm"><b>Lỗi em hay gặp:</b> {{ loi.ten }}<br>{{ loi.mo_ta }}<br><b>Cách sửa:</b> {{ loi.cach_sua }}</div>{% endif %}
+{% for k in khoi %}
+<div class="bg-white rounded-xl shadow p-4 mb-3"><div class="font-semibold mb-2">{{ k.muc }}</div>
+<div style="white-space:pre-wrap;line-height:1.7">{{ k.noi_dung }}</div></div>
+{% else %}<p class="text-slate-500">Phần lý thuyết của đơn vị này chưa được gắn. Em xem lại sách giáo khoa hoặc hỏi thầy/cô nhé.</p>{% endfor %}
+<a href="/hoc-luc" class="text-blue-600">← Đánh giá học lực</a>
+</main></body></html>

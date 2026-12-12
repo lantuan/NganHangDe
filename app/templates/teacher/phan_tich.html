@@ -17,6 +17,7 @@ Bấm &ldquo;Hỏi thêm&rdquo; chỉ khi muốn AI diễn đạt lại nhận x
 </div>
 <div id="goi-y" class="mb-stack-md"></div>
 <div id="bang">Chọn lớp rồi bấm Xem.</div>
+{% include "student/mathjax.html" %}
 <script>
 const DS_LOP = {{ danh_sach_lop | tojson }};
 const NHOM = {yeu: ["Yếu", "#fecaca"], can_cung_co: ["Cần củng cố", "#fde68a"], vung: ["Vững", "#bbf7d0"]};
@@ -45,6 +46,7 @@ async function tai() {
   let g = g0 + "<h2 class='font-headline-md mb-2'>Đề xuất cho GVBM</h2>" + (d.goi_y.length ? "<ul style='list-style:disc;padding-left:1.2rem'>" + d.goi_y.map(s => "<li>" + e(s) + "</li>").join("") + "</ul>" : "<p>Chưa có đơn vị nào cần bổ trợ.</p>");
   g += '<button type="button" id="nut-hoi" class="mt-2 px-4 py-1 border rounded-full" onclick="hoiThem()">Hỏi thêm (AI diễn đạt lại) - còn ' + d.luot_hoi_ai.con_lai + ' lượt hôm nay</button><div id="tra-loi-ai" style="margin-top:8px;white-space:pre-wrap"></div>';
   goiY.innerHTML = g;
+  if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([bang, goiY]);
 }
 const goiY = document.getElementById("goi-y");
 async function hoiThem() {
