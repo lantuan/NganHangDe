@@ -11127,3 +11127,12 @@ Mục đích: Mô hình 2 (KH 376/KH-THPTCHV) — giao đề chẩn đoán chung
 - `.tex`: thêm 14 dòng ghi chú `% MA_LOI: L11_C4_…` trước từng khối (chỉ thêm dòng, kiểu xuống dòng CRLF giữ nguyên, nội dung web đọc không đổi).
 - `gan_ma_loi.py`: nay đọc mọi bảng `data/ma_loi/L*_C*.json`, không chỉ L10_C4. Chạy lại: `python3 data/ly_thuyet/gan_ma_loi.py`.
 - Chỉ chương 4 lớp 11; các chương khác gắn dần khi làm tới.
+
+### 12/12/2026 — Sửa trình bày lý thuyết/công thức bị nhảy dòng (CLAUDE THEM 12/12/2026 — cô Lan duyệt lại)
+- Nguyên nhân: Tailwind đặt `svg{display:block}` nên mỗi công thức MathJax (xuất SVG) tự xuống dòng riêng. `student/mathjax.html` thêm CSS trả công thức về nội tuyến (`mjx-container svg{display:inline-block}`), công thức `$$…$$` căn giữa; áp dụng cho mọi trang dùng chung (hoc_luc, phan_tich, lam_bai nếu include).
+- `student/ly_thuyet.html`: thay `white-space:pre-wrap` bằng bố cục từng dòng: gạch đầu dòng thụt lề treo, công thức đứng riêng căn giữa, đoạn văn bình thường.
+
+### 12/12/2026 — Nền vũ trụ + ô chữ nền ngà cho trang học sinh (CLAUDE THEM 12/12/2026 — cô Lan duyệt lại)
+- `/hoc-luc`, `/ly-thuyet/…`: dùng lớp `bai-vu-tru` + nền sao (`vt-sky`) như trang làm bài, nút đổi giao diện vũ trụ/sang trọng hoạt động; mỗi ô có chữ/công thức là thẻ nền ngà đặc (`.vt-the`, `#fbf7ea`) chữ đậm để nổi rõ. Giao diện "sang trọng" vẫn dùng được (lớp bị gỡ → trang sáng như cũ).
+- Khối "Em cần ôn thêm phần nào?" sau khi làm bài (`.pt-hs` trong `lam_bai.html`): đổi từ chữ sáng trên nền tối sang thẻ nền ngà, chữ tối.
+- CSS ở cuối `app/static/css/giao_dien.css`; tăng `?v=` của giao_dien.css trong `lam_bai.html`.

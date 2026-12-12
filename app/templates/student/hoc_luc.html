@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Đánh giá học lực</title><script src="https://cdn.tailwindcss.com"></script>{% include "student/mathjax.html" %}</head>
-<body class="bg-slate-50 text-slate-800"><main class="max-w-2xl mx-auto p-4">
+<title>Đánh giá học lực</title><script src="https://cdn.tailwindcss.com"></script>{% include "student/mathjax.html" %}<link href="/static/css/giao_dien.css?v=20261212a" rel="stylesheet"/><link href="/static/css/chu_de.css?v=20261211e" rel="stylesheet"/><script src="/static/js/chu_de.js?v=20261211e"></script></head>
+<body class="bai-vu-tru bg-slate-50 text-slate-800"><div class="vt-sky nen-vu-tru" data-vu-tru data-chi-sao aria-hidden="true"></div><main class="vt-trang max-w-2xl mx-auto p-4">
 <h1 class="text-xl font-bold my-4">Đánh giá học lực của em</h1>
-<p class="text-sm text-slate-500 mb-4">Tính từ các bài em đã làm (quy tắc cố định, không dùng AI). Mỗi đơn vị kiến thức cần ít nhất 3 câu mới kết luận.</p>
-<div id="kq" class="text-slate-500">Đang tải...</div>
-<a href="/chat" class="text-blue-600 inline-block mt-4">← Về Chat AI</a> · <a href="/bai-giao" class="text-blue-600">Bài được giao</a>
-</main>
+<p class="text-sm text-slate-500 vt-phu mb-4">Tính từ các bài em đã làm (quy tắc cố định, không dùng AI). Mỗi đơn vị kiến thức cần ít nhất 3 câu mới kết luận.</p>
+<div id="kq" class="text-slate-500 vt-phu">Đang tải...</div>
+<a href="/chat" class="vt-lk text-blue-600 inline-block mt-4">← Về Chat AI</a> · <a href="/bai-giao" class="vt-lk text-blue-600">Bài được giao</a>
+</main><script src="/static/js/vu_tru.js?v=20261203m" defer></script>
 <script>
 const TEN = {{ ten_don_vi | tojson }};
 const LT = new Set({{ co_ly_thuyet | tojson }});
@@ -26,7 +26,7 @@ const e = t => { const d = document.createElement("div"); d.textContent = t == n
     h += "</div>";
     ds.forEach(x => {
       const n = NHOM[x.nhom] || NHOM.chua_du_du_lieu, ten = TEN[x.don_vi] || x.don_vi;
-      h += '<div class="bg-white rounded-xl shadow p-4 mb-3"><div class="flex justify-between gap-2"><div class="font-semibold">' + e(ten) + "</div>" +
+      h += '<div class="vt-the bg-white rounded-xl shadow p-4 mb-3"><div class="flex justify-between gap-2"><div class="font-semibold">' + e(ten) + "</div>" +
            '<span class="px-3 py-0.5 rounded-full text-xs font-semibold whitespace-nowrap" style="background:' + n[1] + ";color:" + n[2] + '">' + n[0] + "</span></div>" +
            '<div class="text-sm text-slate-500 mt-1">Đúng ' + Math.round((x.ti_le || 0) * 100) + "% · " + (x.so_su_kien || 0) + " lần làm" +
            (LT.has(x.don_vi) ? ' · <a class="text-blue-600 underline" href="/ly-thuyet/' + x.don_vi + '">📖 Ôn lý thuyết đơn vị này</a>' : "") + "</div>";

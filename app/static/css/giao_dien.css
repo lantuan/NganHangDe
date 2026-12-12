@@ -453,7 +453,18 @@ body.trang-vu-tru > footer, body.trang-vu-tru footer { background-color: rgba(7,
 main.chat-vu-tru .chat-ai a[style*="color:#1b2a49"], main.chat-vu-tru .chat-ai [style*="color:#1b2a49"] { color: #efdcab !important; }
 
 
-/* 12/12/2026: khu "Em cần ôn thêm phần nào?" sau khi làm bài bị mờ trên nền vũ trụ (chữ tối trên nền tối) - cô Lan duyệt lại */
-body.bai-vu-tru .pt-hs, body.bai-vu-tru .pt-hs h3, body.bai-vu-tru .pt-hs strong { color: #f6efd6 !important; }
-body.bai-vu-tru .pt-hs h3 { font-size: 1.15rem; color: #f2d98a !important; }
-body.bai-vu-tru .pt-hs .pt-loi, body.bai-vu-tru .pt-hs .ghi-chu-tl { color: #e6e3d6 !important; background: transparent; }
+/* 12/12/2026 (cô Lan): nền dưới cùng vẫn là vũ trụ, nhưng MỌI Ô CÓ CHỮ/CÔNG THỨC là nền ngà gần như đặc để chữ nổi rõ */
+body.bai-vu-tru .pt-hs { background: #fbf7ea; color: #1f2937; border: 1px solid rgba(217, 184, 114, .6); border-radius: 12px; padding: 14px 16px; box-shadow: 0 10px 30px -14px rgba(0, 0, 0, .6); }
+body.bai-vu-tru .pt-hs, body.bai-vu-tru .pt-hs strong, body.bai-vu-tru .pt-hs b { color: #1f2937 !important; }
+body.bai-vu-tru .pt-hs h3 { font-size: 1.15rem; color: #7a5a12 !important; margin-top: 0; }
+body.bai-vu-tru .pt-hs .pt-loi, body.bai-vu-tru .pt-hs .ghi-chu-tl { color: #374151 !important; background: transparent; }
+
+/* --- Trang học sinh dựng bằng Tailwind (/hoc-luc, /ly-thuyet): nền vũ trụ + thẻ ngà --- */
+body.bai-vu-tru > .vt-trang { position: relative; z-index: 1; }
+body.bai-vu-tru .vt-trang h1 { color: #f6f1e3; }
+body.bai-vu-tru .vt-trang .vt-phu { color: #c3c8e2 !important; }
+body.bai-vu-tru .vt-trang > a, body.bai-vu-tru .vt-trang .vt-lk { color: #efdcab !important; }
+body.bai-vu-tru .vt-the { background: #fbf7ea !important; color: #1f2937; border: 1px solid rgba(217, 184, 114, .55); box-shadow: 0 10px 30px -14px rgba(0, 0, 0, .65); }
+body.bai-vu-tru .vt-the .text-slate-500 { color: #4b5563 !important; }
+body.bai-vu-tru .vt-the a { color: #1d4ed8; }
+body.bai-vu-tru .vt-the.vt-canh-bao { background: #fff4d6 !important; }
