@@ -1,0 +1,494 @@
+{
+ "80": {
+  "ten": "Sign mistakes in calculation",
+  "mo_ta": "Dropping a minus sign, adding instead of subtracting, or subtracting a negative number incorrectly.",
+  "cach_sua": "Rewrite the calculation with brackets: $a - (-b) = a + b$. Check the sign of each component."
+ },
+ "81": {
+  "ten": "Forgetting to multiply by the coefficient",
+  "mo_ta": "Dropping the coefficient in front of a vector (or distributing it incompletely).",
+  "cach_sua": "$k(x; y) = (kx; ky)$: multiply every component by the coefficient before adding or subtracting."
+ },
+ "82": {
+  "ten": "Algebraic manipulation errors (solving systems, quadratics, simplifying)",
+  "mo_ta": "Mistakes when expanding, solving a system of equations, or completing the square of a quadratic.",
+  "cach_sua": "Work step by step and check the solution; $ax^2 + bx + c = a\\left(x + \\dfrac{b}{2a}\\right)^2 - \\dfrac{\\Delta}{4a}$."
+ },
+ "83": {
+  "ten": "Ratio mix-ups (numerator and denominator reversed, wrong segments compared)",
+  "mo_ta": "Writing a length ratio upside down when a point divides a segment; confusing $\\dfrac{SM}{MB}$ with $\\dfrac{SM}{SB}$.",
+  "cach_sua": "$MA = \\dfrac15 AB \\Rightarrow MB = \\dfrac45 AB$, $MA : MB = 1 : 4$. Write down which segment is compared with which before substituting; check with a diagram."
+ },
+ "84": {
+  "ten": "Wrong modelling of a real-life problem (reading, choosing a system, counting intervals)",
+  "mo_ta": "Unable to turn a real-life problem into a vector, coordinate or solid geometry problem.",
+  "cach_sua": "Draw a figure, set up axes, write the givens with vectors; check the number of intervals (4 posts means 3 intervals); if the water surface is parallel to the tank bottom, use Thales."
+ },
+ "85": {
+  "ten": "Cannot use the Cauchy inequality to find a minimum",
+  "mo_ta": "Cannot rewrite the expression as a sum of two positive numbers with a constant product.",
+  "cach_sua": "$a + b \\ge 2\\sqrt{ab}$ for $a, b > 0$, equality (“$=$”) holds when $a = b$."
+ },
+ "86": {
+  "ten": "Wrong midline property",
+  "mo_ta": "Writing $MN = BC$ or using a wrong length ratio; not recognising that the segment joining two midpoints is parallel to the third side.",
+  "cach_sua": "$M, N$ are the midpoints of $AB, AC \\Rightarrow MN \\parallel BC$ and $MN = \\dfrac12 BC$ (same direction, length equal to half)."
+ },
+ "87": {
+  "ten": "Wrong property of the centroid of a triangle",
+  "mo_ta": "Mixing up the 2 : 1 ratio, or failing to deduce parallelism from a ratio on a median.",
+  "cach_sua": "$G$ is the centroid of triangle $SAB$ and $P$ is the midpoint of $AB$, then $\\dfrac{PG}{PS} = \\dfrac13$. If two ratios are equal on two sides through a common vertex, the corresponding segments are parallel."
+ },
+ "88": {
+  "ten": "Wrong property of the internal angle bisector",
+  "mo_ta": "Writing a wrong ratio $DB : DC$ or giving the two vectors the wrong direction.",
+  "cach_sua": "$AD$ is the internal bisector: $\\dfrac{DB}{DC} = \\dfrac{AB}{AC}$; $D$ lies between $B, C$, so $\\overrightarrow{DB} = -\\dfrac{AB}{AC}\\overrightarrow{DC}$."
+ },
+ "89": {
+  "ten": "Misremembering trigonometric values of special angles",
+  "mo_ta": "Confusing sine with cosine, or the wrong sign for an obtuse angle.",
+  "cach_sua": "$\\cos 30^\\circ = \\dfrac{\\sqrt3}{2}$, $\\cos 60^\\circ = \\dfrac12$, $\\cos 120^\\circ = -\\dfrac12$, $\\cos 150^\\circ = -\\dfrac{\\sqrt3}{2}$."
+ },
+ "90": {
+  "ten": "Errors when computing lengths (diagonals, medians, centroid)",
+  "mo_ta": "Mixing up the two diagonals, $60^\\circ$ with $120^\\circ$, or the $\\dfrac23$ median ratio.",
+  "cach_sua": "Use the law of cosines with the correct opposite angle. $CG = \\dfrac23$ of the median; an equilateral triangle with side $a$ has median $\\dfrac{a\\sqrt3}{2}$."
+ },
+ "B7_037.01": {
+  "ten": "Mixing up the start and end points ($\\overrightarrow{AB}$ and $\\overrightarrow{BA}$)",
+  "mo_ta": "Reading or writing a vector with the points in reverse order, which gives the opposite vector.",
+  "cach_sua": "$\\overrightarrow{BA} = -\\overrightarrow{AB}$. Read a vector as “from … to …” and check with a diagram."
+ },
+ "B7_037.02": {
+  "ten": "Not understanding collinear vectors (leaving out opposite-direction vectors, parallel or coincident lines)",
+  "mo_ta": "Not considering all vectors whose lines are parallel or coincident, so choosing too few or too many collinear vectors.",
+  "cach_sua": "Every pair of distinct points gives 2 vectors. Collinear vectors include both same-direction and opposite-direction ones, lying on parallel or coincident lines."
+ },
+ "B7_037.03": {
+  "ten": "Confusing the length of a vector with the vector",
+  "mo_ta": "Writing or reading $|\\overrightarrow{AB}|$ as a vector, or thinking a vector length can be negative.",
+  "cach_sua": "$|\\overrightarrow{AB}| = AB$ (the length of segment $AB$) is a non-negative number; $\\overrightarrow{AB}$ (with the arrow) is a vector with direction."
+ },
+ "B7_037.04": {
+  "ten": "Confusing same direction with collinear",
+  "mo_ta": "Thinking collinear vectors must have the same direction, or leaving out the opposite-direction case.",
+  "cach_sua": "Collinear = parallel or coincident lines, including same direction and opposite direction. Same direction is only one case of collinear."
+ },
+ "B7_037.05": {
+  "ten": "Miscounting the vectors determined by given points",
+  "mo_ta": "Counting only one direction ($\\overrightarrow{AB}$ but forgetting $\\overrightarrow{BA}$) or counting vectors whose start and end points coincide.",
+  "cach_sua": "Every pair of distinct points gives 2 vectors: $n$ points give $n(n-1)$ non-zero vectors."
+ },
+ "B7_038.01": {
+  "ten": "Equal / opposite vectors: comparing only lengths, ignoring direction",
+  "mo_ta": "Treating two vectors of the same length as equal, or not distinguishing equal vectors from opposite vectors.",
+  "cach_sua": "Two vectors are equal $\\Leftrightarrow$ they have the same direction and the same length. Same length but opposite direction $\\Leftrightarrow$ opposite vectors."
+ },
+ "B7_038.02": {
+  "ten": "Confusing the zero vector",
+  "mo_ta": "Thinking the zero vector is collinear with no vector, or treating the zero vector as the number 0.",
+  "cach_sua": "The zero vector $\\vec{0}$ has length 0, arbitrary direction, and is collinear and same-direction with every vector; $\\overrightarrow{AA} = \\vec{0}$."
+ },
+ "B7_038.03": {
+  "ten": "Thinking equal vectors must share a line or start point",
+  "mo_ta": "Rejecting a vector equality because the two vectors lie on different lines.",
+  "cach_sua": "Two vectors are equal when they have the same direction and the same length; they need not share a line or a start point (free vectors)."
+ },
+ "B7_038.04": {
+  "ten": "Writing the wrong vector equality for a parallelogram",
+  "mo_ta": "Writing $\\overrightarrow{AB} = \\overrightarrow{CD}$ instead of $\\overrightarrow{AB} = \\overrightarrow{DC}$ (these two vectors are opposite).",
+  "cach_sua": "$ABCD$ is a parallelogram $\\Leftrightarrow \\overrightarrow{AB} = \\overrightarrow{DC}$ (and $\\overrightarrow{AD} = \\overrightarrow{BC}$): the direction from $A$ to $B$ is the same as from $D$ to $C$."
+ },
+ "B7_039.01": {
+  "ten": "Representing a directed quantity by a vector with the wrong direction or scale",
+  "mo_ta": "Drawing the arrow in the wrong direction of motion / force, or with a length not proportional to the magnitude.",
+  "cach_sua": "The representing vector: start at the point of application, point in the direction of the quantity, with length according to the chosen scale."
+ },
+ "B7_039.02": {
+  "ten": "Confusing distance travelled (a number) with displacement (a vector)",
+  "mo_ta": "Adding distances as if adding vectors, or ignoring direction when two motions have different directions.",
+  "cach_sua": "Displacement is a vector; combining displacements must use vector addition (the three-point rule), not adding numbers."
+ },
+ "B8_040.01": {
+  "ten": "Wrong parallelogram rule",
+  "mo_ta": "Using the difference rule instead of the sum rule (or the other way round).",
+  "cach_sua": "$ABCD$ is a parallelogram: $\\overrightarrow{AB} + \\overrightarrow{AD} = \\overrightarrow{AC}$; $\\overrightarrow{CB} + \\overrightarrow{CD} = \\overrightarrow{CA}$ (same start point, the sum is the diagonal through that point)."
+ },
+ "B8_040.02": {
+  "ten": "Wrong three-point rule",
+  "mo_ta": "Linking the start and end points wrongly, for example $\\overrightarrow{AB} + \\overrightarrow{CB} = \\overrightarrow{AC}$.",
+  "cach_sua": "$\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AC}$: the end point of the first vector coincides with the start point of the second vector."
+ },
+ "B8_040.03": {
+  "ten": "Adding lengths instead of adding vectors",
+  "mo_ta": "Writing $|\\vec{a} + \\vec{b}| = |\\vec{a}| + |\\vec{b}|$ for any two vectors.",
+  "cach_sua": "$|\\vec{a} + \\vec{b}| = |\\vec{a}| + |\\vec{b}|$ only when $\\vec{a}, \\vec{b}$ have the same direction. For perpendicular vectors: $|\\vec{a} + \\vec{b}| = \\sqrt{|\\vec{a}|^2 + |\\vec{b}|^2}$. In general use the law of cosines or the dot product."
+ },
+ "B8_040.04": {
+  "ten": "Adding two vectors that are not head-to-tail without moving them",
+  "mo_ta": "Adding directly two vectors with a common start point or a common end point using the three-point rule.",
+  "cach_sua": "Move the second vector so its start point coincides with the end point of the first (or use the parallelogram rule for two vectors with a common start)."
+ },
+ "B8_041.01": {
+  "ten": "Wrong difference rule / opposite vector when transforming",
+  "mo_ta": "Transforming the difference of two vectors wrongly (turning it into a sum, or into an unrelated vector).",
+  "cach_sua": "$\\vec{a} - \\vec{b} = \\vec{a} + (-\\vec{b})$; $\\overrightarrow{OA} - \\overrightarrow{OB} = \\overrightarrow{BA}$; $\\overrightarrow{AO} - \\overrightarrow{DO} = \\overrightarrow{AO} + \\overrightarrow{OD} = \\overrightarrow{AD}$."
+ },
+ "B8_041.02": {
+  "ten": "Confusing opposite vectors",
+  "mo_ta": "Thinking $-\\overrightarrow{AB} = \\overrightarrow{AB}$, or that the opposite vector of $\\overrightarrow{AB}$ has the same direction as $\\overrightarrow{AB}$.",
+  "cach_sua": "The opposite vector of $\\overrightarrow{AB}$ is $\\overrightarrow{BA}$ (same length, opposite direction); $-\\vec{a} = (-1)\\cdot \\vec{a}$."
+ },
+ "B8_041.03": {
+  "ten": "Wrong order of points in the difference rule",
+  "mo_ta": "Writing $\\overrightarrow{OA} - \\overrightarrow{OB} = \\overrightarrow{AB}$ (the correct result is $\\overrightarrow{BA}$).",
+  "cach_sua": "$\\overrightarrow{OA} - \\overrightarrow{OB} = \\overrightarrow{BA}$: the difference of two vectors with a common start is the vector from the end of the subtracted vector to the end of the minuend vector."
+ },
+ "B8_041.04": {
+  "ten": "Wrong sign change when removing brackets in a vector expression",
+  "mo_ta": "Writing $\\vec{a} - (\\vec{b} + \\vec{c}) = \\vec{a} - \\vec{b} + \\vec{c}$.",
+  "cach_sua": "$\\vec{a} - (\\vec{b} + \\vec{c}) = \\vec{a} - \\vec{b} - \\vec{c}$. Removing brackets after a minus sign changes the sign of every term inside."
+ },
+ "B8_042.01": {
+  "ten": "Thinking vector subtraction is commutative",
+  "mo_ta": "Writing $\\vec{a} - \\vec{b} = \\vec{b} - \\vec{a}$.",
+  "cach_sua": "$\\vec{a} - \\vec{b}$ and $\\vec{b} - \\vec{a}$ are opposite vectors. Only addition is commutative: $\\vec{a} + \\vec{b} = \\vec{b} + \\vec{a}$."
+ },
+ "B8_042.02": {
+  "ten": "Writing the result of $\\vec{a} + (-\\vec{a})$ as the number 0",
+  "mo_ta": "Confusing the result of $\\vec{a} + (-\\vec{a})$ with the number 0 or with $|\\vec{a}|$.",
+  "cach_sua": "$\\vec{a} + (-\\vec{a}) = \\vec{0}$ is the zero vector (with an arrow), not the number 0."
+ },
+ "B8_042.03": {
+  "ten": "Not using commutativity and associativity to group head-to-tail vectors",
+  "mo_ta": "Adding the vectors in the order given so that nothing simplifies (for example $\\overrightarrow{AB} + \\overrightarrow{CD} + \\overrightarrow{BC} + \\overrightarrow{DA}$).",
+  "cach_sua": "Rearrange so the vectors are head-to-tail: $\\overrightarrow{AB} + \\overrightarrow{BC} + \\overrightarrow{CD} + \\overrightarrow{DA} = \\overrightarrow{AA} = \\vec{0}$."
+ },
+ "B9_043.01": {
+  "ten": "Confusing same / opposite direction (sign of the coefficient k)",
+  "mo_ta": "Determining the direction wrongly, so the sign of the coefficient is wrong when writing $\\vec{a} = k\\cdot \\vec{b}$.",
+  "cach_sua": "$\\vec{a} = k\\cdot \\vec{b}$: $k>0$ same direction, $k<0$ opposite direction. Decide the direction first, the length afterwards."
+ },
+ "B9_043.02": {
+  "ten": "Wrong length of the product $k\\cdot \\vec{a}$",
+  "mo_ta": "Writing $|k\\cdot \\vec{a}| = k\\cdot|\\vec{a}|$ when $k<0$ (a negative length).",
+  "cach_sua": "$|k\\cdot \\vec{a}| = |k|\\cdot|\\vec{a}|$."
+ },
+ "B9_043.03": {
+  "ten": "Ignoring the case $k=0$ or $\\vec{a}=\\vec{0}$",
+  "mo_ta": "Thinking $k\\cdot \\vec{a}$ is never the zero vector.",
+  "cach_sua": "$k\\cdot \\vec{a} = \\vec{0}$ when $k=0$ or $\\vec{a} = \\vec{0}$."
+ },
+ "B9_044.01": {
+  "ten": "Distributing $k(\\vec{a}+\\vec{b})$ wrongly",
+  "mo_ta": "Writing $k(\\vec{a}+\\vec{b}) = k\\vec{a} + \\vec{b}$ (not multiplying the second vector).",
+  "cach_sua": "$k(\\vec{a}+\\vec{b}) = k\\vec{a} + k\\vec{b}$."
+ },
+ "B9_044.02": {
+  "ten": "Wrong properties of $(k+l)\\vec{a}$ and $k(l\\vec{a})$",
+  "mo_ta": "Writing $(k+l)\\vec{a} = k\\vec{a} + l$ or $k(l\\vec{a}) = (k+l)\\vec{a}$.",
+  "cach_sua": "$(k+l)\\vec{a} = k\\vec{a} + l\\vec{a}$; $k(l\\vec{a}) = (kl)\\vec{a}$."
+ },
+ "B9_044.03": {
+  "ten": "Confusing $(-1)\\vec{a}$",
+  "mo_ta": "Thinking $(-1)\\vec{a} = \\vec{a}$ or that it equals $= |\\vec{a}|$.",
+  "cach_sua": "$(-1)\\vec{a} = -\\vec{a}$ (the opposite vector of $\\vec{a}$)."
+ },
+ "B9_045.01": {
+  "ten": "Wrong condition for collinear vectors / collinear points",
+  "mo_ta": "Setting up a wrong ratio of coordinates or coefficients.",
+  "cach_sua": "$\\vec{a}, \\vec{b}$ are collinear ($\\vec{b} \\neq \\vec{0}$) $\\Leftrightarrow \\vec{a} = k\\vec{b} \\Leftrightarrow \\dfrac{x_1}{x_2} = \\dfrac{y_1}{y_2}$. $A, B, N$ are collinear $\\Leftrightarrow \\overrightarrow{AN}$ and $\\overrightarrow{AB}$ are collinear."
+ },
+ "B9_045.02": {
+  "ten": "Cannot decompose a vector in terms of two non-collinear vectors",
+  "mo_ta": "Not choosing a basis ($\\overrightarrow{AB}, \\overrightarrow{AC}$) or converting the intermediate vectors wrongly.",
+  "cach_sua": "Choose two non-collinear vectors as a basis, express every vector through them using the three-point rule; compare coefficients."
+ },
+ "B9_045.03": {
+  "ten": "Forgetting the condition $\\vec{b} \\neq \\vec{0}$ when writing $\\vec{a} = k\\vec{b}$",
+  "mo_ta": "Using $\\vec{a} = k\\vec{b}$ with $\\vec{b} = \\vec{0}$ to conclude collinearity.",
+  "cach_sua": "$\\vec{a}$ and $\\vec{b}$ ($\\vec{b} \\neq \\vec{0}$) are collinear $\\Leftrightarrow$ there is a unique number $k$ with $\\vec{a} = k\\vec{b}$."
+ },
+ "B9_045.04": {
+  "ten": "Thinking collinear means $k>0$",
+  "mo_ta": "Leaving out the case $k<0$ (opposite direction) when expressing $\\vec{a} = k\\vec{b}$.",
+  "cach_sua": "$k>0$: same direction; $k<0$: opposite direction; both are collinear."
+ },
+ "B9_046.01": {
+  "ten": "Choosing two vectors without a common point to test collinear points",
+  "mo_ta": "Testing whether $\\overrightarrow{AB}$ and $\\overrightarrow{CD}$ are collinear and then concluding $A, B, C$ are collinear.",
+  "cach_sua": "$A, B, C$ are collinear $\\Leftrightarrow \\overrightarrow{AB}$ and $\\overrightarrow{AC}$ are collinear (the two vectors must share one point)."
+ },
+ "B9_046.02": {
+  "ten": "Wrong coefficient comparison when finding a parameter for collinear points",
+  "mo_ta": "Decomposing $\\overrightarrow{AB}, \\overrightarrow{AC}$ over a basis but setting the coefficient ratio upside down or missing one equation.",
+  "cach_sua": "Write $\\overrightarrow{AB} = k\\overrightarrow{AC}$, decompose both sides over the same basis, and equate corresponding coefficients (both equations)."
+ },
+ "B9_046.03": {
+  "ten": "Confusing the position of a point by the value of k",
+  "mo_ta": "Thinking $M$ lies between $A$ and $B$ when $\\overrightarrow{AM} = k\\overrightarrow{AB}$ for any $k$.",
+  "cach_sua": "$M$ lies on segment $AB \\Leftrightarrow \\overrightarrow{AM} = k\\overrightarrow{AB}$ with $0 \\le k \\le 1$; if $k>1$ or $k<0$ then $M$ lies outside the segment."
+ },
+ "B9_047.01": {
+  "ten": "Wrong midpoint relation",
+  "mo_ta": "Not remembering or not applying the midpoint relation.",
+  "cach_sua": "$I$ is the midpoint of $AB \\Leftrightarrow \\overrightarrow{IA} + \\overrightarrow{IB} = \\vec{0}$; for any $M$: $\\overrightarrow{MA} + \\overrightarrow{MB} = 2\\overrightarrow{MI}$."
+ },
+ "B9_047.02": {
+  "ten": "Wrong relation $\\overrightarrow{MA} + \\overrightarrow{MB} = 2\\overrightarrow{MI}$",
+  "mo_ta": "Writing $\\overrightarrow{MA} + \\overrightarrow{MB} = \\overrightarrow{MI}$ or $= 2\\overrightarrow{IM}$ for any $M$.",
+  "cach_sua": "$I$ is the midpoint of $AB$, $M$ any point: $\\overrightarrow{MA} + \\overrightarrow{MB} = 2\\overrightarrow{MI}$."
+ },
+ "B9_047.03": {
+  "ten": "Writing $\\overrightarrow{IA} = \\overrightarrow{IB}$ instead of $\\overrightarrow{IA} + \\overrightarrow{IB} = \\vec{0}$",
+  "mo_ta": "Using the vector equality $\\overrightarrow{IA} = \\overrightarrow{IB}$ (these two vectors are opposite).",
+  "cach_sua": "$I$ is the midpoint of $AB \\Leftrightarrow \\overrightarrow{IA} = -\\overrightarrow{IB} \\Leftrightarrow \\overrightarrow{IA} + \\overrightarrow{IB} = \\vec{0}$."
+ },
+ "B9_048.01": {
+  "ten": "Wrong coefficient in the centroid relation / sum of several vectors",
+  "mo_ta": "Confusing the coefficient 3 (triangle) with 4 (quadrilateral) or 2 (midpoint).",
+  "cach_sua": "$G$ is the centroid of $ABC$: $\\overrightarrow{GA} + \\overrightarrow{GB} + \\overrightarrow{GC} = \\vec{0}$, $\\overrightarrow{OA} + \\overrightarrow{OB} + \\overrightarrow{OC} = 3\\overrightarrow{OG}$. For a quadrilateral, with $G$ the midpoint of the two midlines: $\\overrightarrow{OA} + \\overrightarrow{OB} + \\overrightarrow{OC} + \\overrightarrow{OD} = 4\\overrightarrow{OG}$."
+ },
+ "B9_048.02": {
+  "ten": "Confusing the centroid with the orthocentre or circumcentre",
+  "mo_ta": "Using the relation $\\overrightarrow{GA} + \\overrightarrow{GB} + \\overrightarrow{GC} = \\vec{0}$ for a point that is not the centroid.",
+  "cach_sua": "The relation $\\overrightarrow{GA} + \\overrightarrow{GB} + \\overrightarrow{GC} = \\vec{0}$ characterises only the centroid $G$ (intersection of the three medians)."
+ },
+ "B9_048.03": {
+  "ten": "Wrong ratio on a median",
+  "mo_ta": "Writing $AG = \\dfrac13 AM$ or $GM = 2GA$ (in lengths).",
+  "cach_sua": "$G$ is the centroid, $M$ the midpoint of $BC$: $AG = \\dfrac23 AM$, $GM = \\dfrac12 GA$ (in lengths); with vectors: $\\overrightarrow{GA} = -2\\overrightarrow{GM}$."
+ },
+ "B10_049.01": {
+  "ten": "Mixing up the order of the coordinates (x; y)",
+  "mo_ta": "Swapping the x- and y-coordinates when reading $\\vec{a} = x\\vec{i} + y\\vec{j}$.",
+  "cach_sua": "$\\vec{a} = x\\vec{i} + y\\vec{j} \\Rightarrow \\vec{a} = (x; y)$: the x-coordinate (coefficient of $\\vec{i}$) first, the y-coordinate (coefficient of $\\vec{j}$) second."
+ },
+ "B10_049.02": {
+  "ten": "Confusing the coordinates of i and j",
+  "mo_ta": "Writing $\\vec{i} = (0; 1)$, $\\vec{j} = (1; 0)$.",
+  "cach_sua": "$\\vec{i} = (1; 0)$, $\\vec{j} = (0; 1)$."
+ },
+ "B10_049.03": {
+  "ten": "Wrong condition for equal vectors in coordinates",
+  "mo_ta": "Comparing only one component, or comparing in the wrong order.",
+  "cach_sua": "$\\vec{a} = \\vec{b} \\Leftrightarrow x_1 = x_2$ and $y_1 = y_2$ (both corresponding components)."
+ },
+ "B10_050.01": {
+  "ten": "Wrong coordinates of the vector $\\overrightarrow{AB}$",
+  "mo_ta": "Taking $(x_A - x_B; y_A - y_B)$ or adding the coordinates of the two points.",
+  "cach_sua": "$\\overrightarrow{AB} = (x_B - x_A; y_B - y_A)$: coordinates of the end point minus coordinates of the start point."
+ },
+ "B10_050.02": {
+  "ten": "Wrong coordinates of a midpoint",
+  "mo_ta": "Not dividing by 2, or subtracting instead of adding.",
+  "cach_sua": "$I$ is the midpoint of $AB$: $I\\left(\\dfrac{x_A + x_B}{2}; \\dfrac{y_A + y_B}{2}\\right)$."
+ },
+ "B10_050.03": {
+  "ten": "Wrong coordinates of the centroid",
+  "mo_ta": "Dividing by 2 instead of by 3.",
+  "cach_sua": "$G$ is the centroid of $ABC$: $G\\left(\\dfrac{x_A + x_B + x_C}{3}; \\dfrac{y_A + y_B + y_C}{3}\\right)$."
+ },
+ "B10_050.04": {
+  "ten": "Confusing the coordinates of a point with those of a vector",
+  "mo_ta": "Writing the coordinates of vector $\\overrightarrow{AB}$ as the coordinates of point $B$, or the other way round.",
+  "cach_sua": "The coordinates of point $M$ are the coordinates of vector $\\overrightarrow{OM}$; the coordinates of $\\overrightarrow{AB}$ must be computed by subtraction."
+ },
+ "B10_051.01": {
+  "ten": "Wrong formula for the length of a vector",
+  "mo_ta": "Forgetting the square root, or writing $|\\vec{a}| = |x| + |y|$.",
+  "cach_sua": "$|\\vec{a}| = \\sqrt{x^2 + y^2}$ with $\\vec{a} = (x; y)$."
+ },
+ "B10_051.02": {
+  "ten": "Wrong formula for the distance between two points",
+  "mo_ta": "Not squaring the coordinate differences, or using the coordinates of $A$ and $B$ instead of those of vector $\\overrightarrow{AB}$.",
+  "cach_sua": "$AB = \\sqrt{(x_B - x_A)^2 + (y_B - y_A)^2}$."
+ },
+ "B10_052.01": {
+  "ten": "Wrong coordinates of the sum or difference of two vectors",
+  "mo_ta": "Adding components of different names, or changing the sign of one component.",
+  "cach_sua": "$\\vec{a} \\pm \\vec{b} = (x_1 \\pm x_2; y_1 \\pm y_2)$: add or subtract components of the same name."
+ },
+ "B10_052.02": {
+  "ten": "Wrong coordinates when finding the fourth vertex of a parallelogram",
+  "mo_ta": "Using $\\overrightarrow{AB} = \\overrightarrow{CD}$ instead of $\\overrightarrow{AB} = \\overrightarrow{DC}$, or not setting up both equations.",
+  "cach_sua": "$ABCD$ is a parallelogram $\\Leftrightarrow \\overrightarrow{AB} = \\overrightarrow{DC} \\Leftrightarrow (x_B - x_A = x_C - x_D$ and $y_B - y_A = y_C - y_D)$."
+ },
+ "B10_053.01": {
+  "ten": "Wrong coordinate formula for the dot product",
+  "mo_ta": "Writing the formula wrongly or multiplying the coordinates crosswise.",
+  "cach_sua": "$\\vec{a} = (x_1; y_1)$, $\\vec{b} = (x_2; y_2) \\Rightarrow \\vec{a}\\cdot \\vec{b} = x_1x_2 + y_1y_2$."
+ },
+ "B10_053.02": {
+  "ten": "Thinking the dot product is a vector",
+  "mo_ta": "Writing the result a·b in coordinate form (x; y).",
+  "cach_sua": "a·b is a real number."
+ },
+ "B10_053.03": {
+  "ten": "Computing the dot product with point coordinates instead of vector coordinates",
+  "mo_ta": "Multiplying the coordinates of $A$ and $B$ (or $A$ and $A$) instead of computing $C$.",
+  "cach_sua": "Compute the coordinates of the vectors first ($\\overrightarrow{AB}, \\overrightarrow{AC}$), then apply $\\vec{a}\\cdot \\vec{b} = x_1x_2 + y_1y_2$."
+ },
+ "B10_054.01": {
+  "ten": "Not converting geometric conditions into coordinates",
+  "mo_ta": "Not knowing how to translate collinear, perpendicular, parallelogram, midpoint into coordinate equations.",
+  "cach_sua": "Collinear: $x_1y_2 - x_2y_1 = 0$; perpendicular: $x_1x_2 + y_1y_2 = 0$; parallelogram: $\\overrightarrow{AB} = \\overrightarrow{DC}$; midpoint: the midpoint formula."
+ },
+ "B10_054.02": {
+  "ten": "Setting up the wrong system for the circumcentre",
+  "mo_ta": "Using a wrong condition or missing one equation when solving $IA = IB = IC$.",
+  "cach_sua": "Let $I(x; y)$, set up $IA^2 = IB^2$ and $IA^2 = IC^2$ (two linear equations), and solve the system."
+ },
+ "B10_054.03": {
+  "ten": "Wrong coordinates of a point dividing a segment in a ratio",
+  "mo_ta": "Writing $\\overrightarrow{DB} = k\\overrightarrow{DC}$ without the minus sign when $D$ lies between $B, C$.",
+  "cach_sua": "$D$ lies between $B, C$: $\\overrightarrow{DB} = -\\dfrac{DB}{DC}\\overrightarrow{DC}$ (ratio in lengths); set up the signed vector relation and then convert to coordinates."
+ },
+ "B10_055.01": {
+  "ten": "Choosing an inconvenient origin and axes",
+  "mo_ta": "Setting up axes not attached to the figure, so the coordinates of the points are wrong or complicated.",
+  "cach_sua": "Put the origin at a vertex, the axes along two perpendicular sides of the figure, then write the coordinates of each point from the given data."
+ },
+ "B10_055.02": {
+  "ten": "Wrong coordinates from a distance ratio",
+  "mo_ta": "Using a wrong ratio when a point divides a segment into equal intervals.",
+  "cach_sua": "A point dividing $AB$ into $n$ equal parts: coordinates $= A + \\dfrac{k}{n}\\overrightarrow{AB}$; count the intervals (not the points)."
+ },
+ "B10_056.01": {
+  "ten": "Wrong formula for the area of a triangle with coordinates",
+  "mo_ta": "Forgetting the factor 1/2 or the absolute value.",
+  "cach_sua": "$S = \\dfrac12\\left|x_1y_2 - x_2y_1\\right|$ with $\\overrightarrow{AB} = (x_1; y_1)$, $\\overrightarrow{AC} = (x_2; y_2)$."
+ },
+ "B10_056.02": {
+  "ten": "Choosing the wrong pair of vectors to compute an angle of a triangle",
+  "mo_ta": "Using $\\overrightarrow{AB}$ and $\\overrightarrow{BC}$ (no common vertex) to compute angle $A$.",
+  "cach_sua": "Angle $A$ of the triangle: $\\cos A = \\dfrac{\\overrightarrow{AB}\\cdot \\overrightarrow{AC}}{|\\overrightarrow{AB}|\\cdot|\\overrightarrow{AC}|}$, two vectors with the common start point $A$."
+ },
+ "B10_056.03": {
+  "ten": "Wrong law of cosines",
+  "mo_ta": "Forgetting the factor 2 or the sign: $a^2 = b^2 + c^2 + bc\\cos A$.",
+  "cach_sua": "$a^2 = b^2 + c^2 - 2bc\\cos A$."
+ },
+ "B11_057.01": {
+  "ten": "Wrongly identifying the angle between two vectors",
+  "mo_ta": "Taking the geometric angle of the figure instead of the angle between two vectors; not moving the two vectors to a common start.",
+  "cach_sua": "Draw the two vectors from a common point and only then measure the angle. For example the angle $(\\overrightarrow{BC}, \\overrightarrow{CG})$ differs from the angle $\\widehat{BCG}$."
+ },
+ "B11_057.02": {
+  "ten": "Wrong formula for the cosine of the angle between two vectors",
+  "mo_ta": "Forgetting to divide by the product of lengths, or a wrong numerator.",
+  "cach_sua": "$\\cos(\\vec{a}, \\vec{b}) = \\dfrac{\\vec{a}\\cdot \\vec{b}}{|\\vec{a}|\\cdot|\\vec{b}|}$."
+ },
+ "B11_057.03": {
+  "ten": "Confusing the angle between same-direction and opposite-direction vectors",
+  "mo_ta": "Saying the angle between same-direction vectors is 180° or between opposite-direction vectors is 0°.",
+  "cach_sua": "Same direction: 0°; opposite direction: 180°."
+ },
+ "B11_057.04": {
+  "ten": "Confusing the angle between two vectors with the angle between two lines",
+  "mo_ta": "Always taking the acute angle when computing the angle between two vectors.",
+  "cach_sua": "The angle between two vectors lies in [0°; 180°] and may be obtuse; the angle between two lines lies in [0°; 90°]."
+ },
+ "B11_058.01": {
+  "ten": "Wrong dot product / work formula (forgetting cos or using the wrong angle)",
+  "mo_ta": "Dropping the cosine factor or using the wrong angle between the vectors.",
+  "cach_sua": "$\\vec{a}\\cdot \\vec{b} = |\\vec{a}|\\cdot|\\vec{b}|\\cdot\\cos(\\vec{a}, \\vec{b})$. Work $A = F\\cdot d\\cdot\\cos\\alpha$, where $\\alpha$ is the angle between the force and the direction of displacement."
+ },
+ "B11_058.02": {
+  "ten": "Confusing $\\vec{a}\\cdot \\vec{a}$",
+  "mo_ta": "Writing $\\vec{a}\\cdot \\vec{a} = |\\vec{a}|$ or $2|\\vec{a}|$.",
+  "cach_sua": "$\\vec{a}\\cdot \\vec{a} = |\\vec{a}|^2$ (a non-negative number)."
+ },
+ "B11_058.03": {
+  "ten": "Wrong expansion of $|\\vec{a} \\pm \\vec{b}|^2$",
+  "mo_ta": "Dropping the dot-product term or missing the factor 2.",
+  "cach_sua": "$|\\vec{a} \\pm \\vec{b}|^2 = |\\vec{a}|^2 \\pm 2\\vec{a}\\cdot \\vec{b} + |\\vec{b}|^2$."
+ },
+ "B11_058.04": {
+  "ten": "Computing a dot product when the two vectors do not share a start point",
+  "mo_ta": "Taking the angle between the two lines carrying the vectors without moving the start points.",
+  "cach_sua": "Move both vectors to the same start point and then determine the angle; or decompose into two vectors whose dot product is known."
+ },
+ "B11_059.01": {
+  "ten": "Wrong perpendicularity condition (orthocentre, orthogonal projection)",
+  "mo_ta": "Not using $\\vec{a}\\cdot \\vec{b} = 0$ or setting up wrong vectors.",
+  "cach_sua": "$\\vec{a} \\perp \\vec{b} \\Leftrightarrow \\vec{a}\\cdot \\vec{b} = 0$. Orthocentre $H$: $\\overrightarrow{AH}\\cdot \\overrightarrow{BC} = 0$ and $\\overrightarrow{BH}\\cdot \\overrightarrow{AC} = 0$. The projection $H$ of $A$ onto $BC$: $\\overrightarrow{AH}\\cdot \\overrightarrow{BC} = 0$ and $B, H, C$ are collinear."
+ },
+ "B11_059.02": {
+  "ten": "Deducing $\\vec{b} = \\vec{c}$ from $\\vec{a}\\cdot \\vec{b} = \\vec{a}\\cdot \\vec{c}$",
+  "mo_ta": "Cancelling vector a on both sides of a dot-product equality.",
+  "cach_sua": "$\\vec{a}\\cdot \\vec{b} = \\vec{a}\\cdot \\vec{c} \\Leftrightarrow \\vec{a}\\cdot(\\vec{b} - \\vec{c}) = 0$: it only tells us $\\vec{a} \\perp (\\vec{b} - \\vec{c})$, and does not imply $\\vec{b} = \\vec{c}$."
+ },
+ "B11_059.03": {
+  "ten": "Wrong distribution of $\\vec{a}\\cdot(\\vec{b} + \\vec{c})$",
+  "mo_ta": "Writing $\\vec{a}\\cdot(\\vec{b} + \\vec{c}) = \\vec{a}\\cdot \\vec{b} + \\vec{c}$, or thinking $(\\vec{a}\\cdot \\vec{b})\\vec{c} = \\vec{a}(\\vec{b}\\cdot \\vec{c})$.",
+  "cach_sua": "$\\vec{a}\\cdot(\\vec{b} + \\vec{c}) = \\vec{a}\\cdot \\vec{b} + \\vec{a}\\cdot \\vec{c}$. The dot product is not associative."
+ },
+ "B11_060.01": {
+  "ten": "Wrong way of combining forces",
+  "mo_ta": "Adding the magnitudes of the forces instead of adding the vectors.",
+  "cach_sua": "$\\vec{F} = \\vec{F_1} + \\vec{F_2}$ (vectors). If $\\vec{F_1} \\perp \\vec{F_2}$ then $|\\vec{F}| = \\sqrt{F_1^2 + F_2^2}$."
+ },
+ "B11_060.02": {
+  "ten": "Confusing the equilibrium condition of an object",
+  "mo_ta": "Thinking an object is in equilibrium when the sum of the magnitudes of the forces is 0.",
+  "cach_sua": "An object at rest (in equilibrium) means the sum (vector sum) of the forces acting on it is the zero vector."
+ },
+ "B11_060.03": {
+  "ten": "Wrong magnitude of the resultant of two forces",
+  "mo_ta": "Forgetting the term $2F_1F_2\\cos\\alpha$ or using the supplementary angle.",
+  "cach_sua": "$|\\vec{F}|^2 = F_1^2 + F_2^2 + 2F_1F_2\\cos\\alpha$, where $\\alpha$ is the angle between the two force vectors drawn from a common point."
+ },
+ "B11_061.01": {
+  "ten": "Not choosing basis vectors for the decomposition",
+  "mo_ta": "Not expressing the vectors of the problem through two non-collinear vectors (e.g. $\\overrightarrow{AB}, \\overrightarrow{AC}$).",
+  "cach_sua": "Choose two non-collinear vectors whose lengths and angle are known, and express every vector through them with the three-point rule."
+ },
+ "B11_061.02": {
+  "ten": "Dropping the dot-product term when computing from a decomposition",
+  "mo_ta": "Treating $\\overrightarrow{AB} \\perp \\overrightarrow{AC}$ as perpendicular or dropping $\\overrightarrow{AB}\\cdot \\overrightarrow{AC}$ when multiplying two decomposed vectors.",
+  "cach_sua": "Expand every term; compute $\\overrightarrow{AB}\\cdot \\overrightarrow{AC} = |\\overrightarrow{AB}||\\overrightarrow{AC}|\\cos A$ from the given angle."
+ },
+ "B11_061.03": {
+  "ten": "Proving perpendicularity or collinearity with vectors without reducing to the standard condition",
+  "mo_ta": "Not reducing to $\\vec{a}\\cdot \\vec{b} = 0$ or $\\vec{a} = k\\vec{b}$.",
+  "cach_sua": "Perpendicular: prove $\\vec{a}\\cdot \\vec{b} = 0$. Collinear: prove $\\overrightarrow{AB} = k\\overrightarrow{AC}$."
+ },
+ "98": {
+  "ten": "Careless reading (misreading what the question asks)",
+  "mo_ta": "The student picks a TRUE statement when the question asks for the FALSE (or incorrect) one. This is a reading error, not tied to one knowledge unit.",
+  "cach_sua": "Underline the key words of the question (true / false / not / different from the given vector) before choosing, and re-read the question after choosing."
+ },
+ "97": {
+  "ten": "Classified but rarely seen error (retired based on data)",
+  "mo_ta": "This error was classified, but over many attempts no student made it, so it was retired (30-attempt rule, 03/12/2026). Unlike .00, which means wrong with an unclassified cause.",
+  "cach_sua": "Review the knowledge of this unit using the correct answer and the worked solution."
+ },
+ "_don_vi": {
+  "L10_C4_B7_037": "Unit 037 (Lesson 7): Recognise the definition of a vector, the length of a vector, collinear vectors and same-direction vectors.",
+  "L10_C4_B7_038": "Unit 038 (Lesson 7): Recognise equal vectors and the zero vector.",
+  "L10_C4_B7_039": "Unit 039 (Lesson 7): Represent some real-life quantities by vectors.",
+  "L10_C4_B8_040": "Unit 040 (Lesson 8): Recognise the sum of two vectors, the three-point rule and the parallelogram rule.",
+  "L10_C4_B8_041": "Unit 041 (Lesson 8): Recognise the opposite vector, the difference of two vectors and the subtraction rule.",
+  "L10_C4_B8_042": "Unit 042 (Lesson 8): Recognise the properties of vector addition.",
+  "L10_C4_B9_043": "Unit 043 (Lesson 9): Recognise the definition of the product of a number and a vector.",
+  "L10_C4_B9_044": "Unit 044 (Lesson 9): Recognise the properties of multiplying a number by a vector.",
+  "L10_C4_B9_045": "Unit 045 (Lesson 9): Recognise the condition for two vectors to be collinear.",
+  "L10_C4_B9_046": "Unit 046 (Lesson 9): Explain the condition for three points to be collinear using vectors.",
+  "L10_C4_B9_047": "Unit 047 (Lesson 9): Recognise the vector relation of the midpoint of a segment.",
+  "L10_C4_B9_048": "Unit 048 (Lesson 9): Recognise the vector relation of the centroid of a triangle.",
+  "L10_C4_B10_049": "Unit 049 (Lesson 10): Recognise the coordinates of a vector in a coordinate system.",
+  "L10_C4_B10_050": "Unit 050 (Lesson 10): Find the coordinates of a vector or a point in a given coordinate system.",
+  "L10_C4_B10_051": "Unit 051 (Lesson 10): Find the length of a vector given the coordinates of its endpoints.",
+  "L10_C4_B10_052": "Unit 052 (Lesson 10): Determine the coordinates of the sum, the difference, and the product of a number and a vector, using coordinates.",
+  "L10_C4_B10_053": "Unit 053 (Lesson 10): Compute the dot product of two vectors using coordinates.",
+  "L10_C4_B10_054": "Unit 054 (Lesson 10): Apply the coordinate expressions of vector operations to solve some plane geometry problems.",
+  "L10_C4_B10_055": "Unit 055 (Lesson 10): Apply knowledge of vector coordinates to solve some real-life problems.",
+  "L10_C4_B10_056": "Unit 056 (Lesson 10): Apply the coordinate method to solving triangles.",
+  "L10_C4_B11_057": "Unit 057 (Lesson 11): Recognise the angle between two vectors.",
+  "L10_C4_B11_058": "Unit 058 (Lesson 11): Carry out the dot product of two vectors.",
+  "L10_C4_B11_059": "Unit 059 (Lesson 11): Describe the properties of the dot product.",
+  "L10_C4_B11_060": "Unit 060 (Lesson 11): Use vectors and vector operations to explain some phenomena related to Physics and Chemistry.",
+  "L10_C4_B11_061": "Unit 061 (Lesson 11): Apply knowledge of vectors to solve some geometry problems and some real-life problems."
+ }
+}

@@ -101,6 +101,8 @@ Chưa có đề nào. <a class="text-primary-container font-semibold" href="/gv/
 <select id="giao-khoi" class="w-full border border-outline-variant rounded-lg px-stack-md py-stack-sm mb-stack-sm"></select>
 <label class="block text-on-surface-variant">Lớp (giữ Ctrl/Cmd để chọn nhiều)</label>
 <select id="giao-lop" multiple size="6" class="w-full border border-outline-variant rounded-lg px-stack-md py-stack-sm mb-stack-sm"></select>
+<label class="block text-on-surface-variant">Thời gian làm bài (phút) - để trống thì tự tính: hệ số 1 là 45, hệ số 2-3 và đề chẩn đoán là 90</label>
+<input id="giao-phut" type="number" min="5" max="300" placeholder="tự động" class="w-full border border-outline-variant rounded-lg px-stack-md py-stack-sm mb-stack-sm"/>
 <label class="block text-on-surface-variant">Hạn nộp (bỏ trống = không giới hạn)</label>
 <input id="giao-han" type="datetime-local" class="w-full border border-outline-variant rounded-lg px-stack-md py-stack-sm mb-stack-sm"/>
 <div class="flex gap-stack-md mb-stack-sm">
@@ -135,6 +137,7 @@ Chưa có đề nào. <a class="text-primary-container font-semibold" href="/gv/
       de_id: deId, khoi: K.value, lop: lop, tieu_de: document.getElementById("giao-tieu-de").value,
       han_nop: han ? new Date(han).toISOString() : null,
       so_lan_toi_da: parseInt(document.getElementById("giao-so-lan").value || "2", 10),
+      thoi_gian_phut: document.getElementById("giao-phut").value || null,
       cach_tinh_diem: document.getElementById("giao-cach").value})});
     const d = await r.json().catch(() => ({}));
     if (r.ok && d.success !== false) { location.href = "/gv/bai-giao"; } else { loi.textContent = d.message || d.detail || "Không giao được."; }

@@ -27,6 +27,7 @@ from app.core.deps import yeu_cau_giao_vien
 from app.services import history_service, profile_service, tuy_chon_de_service
 from app.services import diem_service
 from app.services import bai_giao_service
+from app.services import thoi_gian_service
 from app.services import ma_loi_service
 from app.services.answer_parser_service import (
     de_bai_cho_web,
@@ -1298,6 +1299,7 @@ def grade_endpoint(request: Request, payload: ChamBaiRequest):
             bai_giao_id=(ctx_giao or {}).get("bai_giao_id"),
             lan_lam=(ctx_giao or {}).get("lan_lam"),
         )
+        thoi_gian_service.danh_dau_da_nop(payload.user_id, de["id"])   # dong ho: luot nay da nop (loi khong lam hong cham bai)
 
     return {
         "success": True,

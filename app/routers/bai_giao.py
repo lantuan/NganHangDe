@@ -56,7 +56,8 @@ async def tao_bai_giao(request: Request):
         try:
             bai = await run_in_threadpool(
                 svc.tao_bai_giao, user.id, str(d["de_id"]), str(d["khoi"]), lop, d.get("tieu_de"),
-                d.get("han_nop") or None, int(d.get("so_lan_toi_da") or 2), d.get("cach_tinh_diem") or "cao_nhat")
+                d.get("han_nop") or None, int(d.get("so_lan_toi_da") or 2), d.get("cach_tinh_diem") or "cao_nhat",
+                int(d["thoi_gian_phut"]) if str(d.get("thoi_gian_phut") or "").isdigit() else None)
             da_giao.append(lop)
         except svc.BaiGiaoError as e:
             loi.append(f"{d['khoi']}{lop}: {e}")

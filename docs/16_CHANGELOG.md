@@ -11166,3 +11166,35 @@ Mục đích: Mô hình 2 (KH 376/KH-THPTCHV) — giao đề chẩn đoán chung
 ### 13/12/2026 — Luyện tập: chọn "tất cả các chương" hoặc một chương cụ thể (CLAUDE THEM 13/12/2026 — cô Lan duyệt lại)
 - `/hoc-luc`: thẻ "Luyện tập theo lỗi của em" có hai lựa chọn: nút "Luyện tập tất cả các chương" và ô chọn một chương + nút "Luyện tập chương này".
 - `POST /api/luyen-tap-tiep` (`phan_tich.py`): `chuong = "tat_ca"` → lấy kế hoạch trên mọi chương em đã làm, giới hạn trong lớp của đơn vị yếu nhất (đề gắn một lớp), chọn câu theo từng chương rồi gộp, xếp đúng thứ tự phần; `pham_vi_chuong` lưu dạng "4,5". Chọn một chương: chạy như cũ. Không AI; vẫn khoá số lần/ngày.
+
+## CLAUDE THEM 13/12/2026 — cô Lan duyệt lại — Chế độ tiếng Anh cho các trang mới
+- **Từ điển giao diện**: thêm `data/i18n/en_hoc_luc.json` (~150 mục): `/hoc-luc`, `/ly-thuyet`, `/bai-giao`, nút luyện tập theo lỗi, `teacher/phan_tich`, `teacher/thong_ke`, và các `message` của `/api/luyen-tap-tiep`, `/api/gv/de-on-lop`. Từ điển tự gộp mọi `data/i18n/en_*.json`.
+- **Mã lỗi tiếng Anh**: `data/i18n/ma_loi_en.json` (93 mục: 80 mã L10 chương 4 + mã chung 80–90, 97, 98; khoá dạng `B8_040.01` hoặc `98`; mục `_don_vi` = tên 25 đơn vị). Công thức `$...$` giữ nguyên từ bản tiếng Việt (đã kiểm số lượng `$` khớp). Tên tệp KHÔNG bắt đầu `en_` để từ điển cắt đoạn không gộp nhầm.
+- **Mã mới** `app/services/ma_loi_en.py`: `khoa_ma_loi`, `dich_noi_dung_ma`, `ten_don_vi_en`, `dich_phan_hoi` (duyệt JSON, dict có `ma` + ten/mo_ta/cach_sua thì thay bản tiếng Anh khi `lay_ngon_ngu(request)=="en"`). Mã chưa có bản dịch giữ tiếng Việt.
+- **Nối vào** `app/routers/phan_tich.py`: `/api/phan-tich/hoc-sinh`, `/gv/phan-tich/data` (dịch phản hồi), `trang_hoc_luc` (tên đơn vị), `trang_ly_thuyet` (tên đơn vị + hộp lỗi).
+- **Không dịch được**: nội dung lý thuyết (.tex tiếng Việt trong `data/ly_thuyet`) và tên đơn vị/mã lớp 11 (chưa làm lớp 11).
+- **Chưa kiểm thử trên web** (sandbox thiếu fastapi nên `tests/test_i18n*.py` chưa chạy được): cô chạy `pytest tests/test_i18n.py tests/test_i18n_ra_de.py` trên Mac/Codespaces trước khi đẩy.
+- Việc đã kiểm: render 3 trang sang EN không còn đoạn chữ Việt hiển thị; bản dịch không thêm dấu nháy/ngoặc nhọn.
+
+## TỔNG KẾT PHIÊN 12–13/12/2026 (để nối sang cuộc trò chuyện mới)
+- Mục tiêu hiện tại: giao **lớp 10 chương 4 (Vectơ)** cho học sinh trước; **lớp 11 hoãn** (cần mã hoá lại ngân hàng câu theo đơn vị kiến thức cho L11 C4 để nút luyện tập chạy được; lý thuyết L11 đã gắn mã lỗi).
+- Đã làm: gắn `% MA_LOI:` vào lý thuyết L10/L11 (`gan_ma_loi.py` giữ CRLF, chạy lại không đổi); `anh_xa.json`, `ma_loi_ly_thuyet.json`; sửa công thức MathJax; giao diện vũ trụ + thẻ nền ngà (`.vt-the`), nút Giao diện tối/sáng, chữ đậm hơn ở giao diện sáng; `/bai-giao`, `/hoc-luc`, `/ly-thuyet` cùng giao diện; thống kê: mỗi mã lỗi một dòng + MathJax; luyện tập theo lỗi (học sinh: tất cả các chương hoặc một chương; giáo viên: `POST /api/gv/de-on-lop` tạo đề ôn cho lớp); sắp xếp phần I→II→III trong đề luyện tập; quy tắc chấm điểm mới (đủ 4 dạng → 3/2/2/3; thiếu dạng → chia đều tổng 10, câu Đúng/Sai tính 4 ý); chế độ tiếng Anh (mục trên).
+- Chưa kiểm trên web: toàn bộ trang/endpoint mới (chỉ kiểm cú pháp, Jinja, 92 test chạy được). Cần: `day web`, trên VPS `pip install -r requirements.txt` (cần `openpyxl`), tải lại cứng Cmd+Shift+R.
+- Còn mở: tên đơn vị thân thiện trên `/gv/phan-tich` và mục "Em cần ôn thêm" sau khi nộp bài; có bỏ `cach_sua` ở trang giáo viên không; file cũ `bang_ma_loi_day_du_*.md`, `docs/31_YEU_CAU_MA_LOI.md` dòng 14, `bao_cao_L10_C4.txt`, `scripts/bao_cao_khoa_loi.py`; vùng trống dưới tiêu đề phần ở trang sau khi làm bài (chưa tìm nguyên nhân).
+- Quy tắc làm việc: Claude chỉ sửa trên Mac, không push; Lan tự `day web`; mọi thay đổi ghi nối vào file này.
+
+
+===============================================================================
+
+## 13/12/2026 - Thời gian làm bài (đồng hồ đếm ngược) và dọn dữ liệu cũ
+
+Quy tắc cô Lan chốt: claude/quyet_dinh_thoi_gian_lam_bai.md (trong Project). Tóm tắt:
+
+- Hệ số 1 = 45 phút; hệ số 2, 3 = 90 phút; đề chẩn đoán = 90 phút; giáo viên ghi đè được khi giao bài (cột `bai_giao.thoi_gian_phut`).
+- Giờ do MÁY CHỦ giữ (bảng `luot_lam_bai`: bat_dau, han_nop, trang_thai, con_lai_luc_ngat_giay, cong_them). Trang làm bài chỉ hiển thị, đồng bộ mỗi phút, tự nộp khi hết giờ. Bài tự luyện cũng đếm ngược, có nút "Nộp bài" bất cứ lúc nào.
+- Làm lại lượt chưa nộp: thời gian mới = min(còn lại + 5 phút, thời gian gốc), có thông báo giải thích. Chỉ cộng 5 phút MỘT lần cho mỗi lượt dở (tải lại trang tiếp theo giữ nguyên hạn cũ) để không kéo dài giờ bằng cách tải lại trang.
+- Máy chủ KHÔNG từ chối bài nộp muộn (tránh mất bài vì rớt mạng); hết giờ thì trình duyệt tự nộp.
+- File mới: `app/services/thoi_gian_logic.py` (hàm thuần), `app/services/thoi_gian_service.py`, `app/routers/thoi_gian.py` (`POST /api/thoi-gian/bat-dau`, `GET /api/thoi-gian/con-lai/{luot_id}`), `scripts/sql/2026_12_13_luot_lam_bai.sql` (CHẠY TRƯỚC KHI DEPLOY), `tests/test_thoi_gian_logic.py`, `tests/test_thoi_gian_service.py`.
+- Sửa: `app/main.py` (đăng ký router; nâng nhóm luồng mặc định 40 -> 200 để 40 học sinh vào cùng lúc không làm đứng web), `app/routers/exam.py::grade_endpoint` (đánh dấu lượt đã nộp), `app/services/bai_giao_service.py` + `app/routers/bai_giao.py` + `teacher/de_da_tao.html` (ô ghi đè số phút), `chat/lam_bai.html` (đồng hồ).
+- Dọn dữ liệu: `scripts/cleanup_du_lieu_cu.py` (mặc định chỉ đếm; `--xoa` mới xoá): exam_history và bai_giao 183 ngày, luot_lam_bai và gia_su_hoi_dap 30 ngày, gia_su_luot và phan_tich_luot 3 ngày. Không đụng profiles, classroom_roster, classroom_oauth_gv, lop_giao_vien.
+- SỬA LỖI CŨ: `cleanup_chat_history.py` và `cleanup_classroom_coursework.py` dùng khoá anon (`supabase`) nên từ khi bật RLS (v2.47) xoá được 0 dòng mà không báo lỗi. Đã đổi sang `supabase_admin` (service_role).

@@ -20,8 +20,23 @@ from app.routers import teacher
 from app.routers import gia_su
 from app.routers import phan_tich
 from app.routers import bai_giao
+from app.routers import thoi_gian
 
 app = FastAPI(title="Ngân Hàng Đề AI")
+
+
+@app.on_event("startup")
+async def _nang_gioi_han_luong():
+    """13/12/2026 (cô Lan: 40 học sinh vào cùng lúc không được đứng).
+    Các hàm `def` thường của FastAPI chạy trong nhóm luồng mặc định chỉ 40 luồng. 40 em cùng bấm tạo đề thì cả 40 luồng
+    đều đứng chờ hàng biên dịch LaTeX (xem pdf_service.luot_bien_dich) -> trang chủ, đồng hồ, nộp bài của người khác
+    không còn luồng nào để chạy. Nâng lên 200 (luồng chờ gần như không tốn CPU), việc dịch LaTeX vẫn bị hàng chờ giới
+    hạn bằng số nhân CPU nên máy không quá tải."""
+    try:
+        import anyio.to_thread
+        anyio.to_thread.current_default_thread_limiter().total_tokens = 200
+    except Exception as e:  # không để lỗi này làm web không khởi động được
+        print("KHONG NANG DUOC GIOI HAN LUONG:", e)
 
 app.mount("/static", StaticFiles(directory="app/static"), name="static")
 
@@ -63,6 +78,7 @@ app.include_router(teacher.router)
 app.include_router(gia_su.router)
 app.include_router(phan_tich.router)
 app.include_router(bai_giao.router)
+app.include_router(thoi_gian.router)
 
 
 # ======================================================

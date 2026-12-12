@@ -184,6 +184,16 @@
         }
         .nut-nop:disabled { opacity: .6; cursor: not-allowed; }
 
+        /* Đồng hồ đếm ngược (13/12/2026): cố định trên cùng để học sinh luôn thấy và căn giờ */
+        #dong-ho { position: sticky; top: 0; z-index: 50; margin: 0 0 8px; padding: 8px 14px; border-radius: 12px;
+            background: #0f3d2e; color: #fff; font-weight: 700; display: flex; justify-content: space-between;
+            align-items: center; gap: 10px; flex-wrap: wrap; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
+        #dong-ho .gio { font-size: 22px; font-variant-numeric: tabular-nums; letter-spacing: 1px; }
+        #dong-ho .phu { font-size: 12px; font-weight: 500; opacity: .85; }
+        #dong-ho.sap-het { background: #b91c1c; animation: nhap-nhay 1s steps(2, start) infinite; }
+        @keyframes nhap-nhay { 50% { opacity: .75; } }
+        #dong-ho-tb { margin: 0 0 8px; padding: 8px 12px; border-radius: 10px; background: #fef3c7; color: #78350f; font-size: 14px; line-height: 1.5; }
+
         .ket-qua {
             background: var(--color-surface); border-radius: var(--radius-2xl);
             padding: 24px; text-align: center; box-shadow: var(--shadow-card);
@@ -281,6 +291,12 @@
     </div>
     <a href="/chat" id="link-ve-chat">← Về Chat AI</a>
 </header>
+
+<div id="dong-ho" hidden>
+    <div><div class="phu">Thời gian còn lại</div><div class="gio" id="dong-ho-gio">--:--</div></div>
+    <div class="phu" id="dong-ho-phu">Hết giờ hệ thống tự nộp bài. Làm xong sớm thì bấm "Nộp bài".</div>
+</div>
+<div id="dong-ho-tb" hidden></div>
 
 <main id="main">
     <div class="loading">Đang tải đề...</div>
@@ -457,6 +473,7 @@ async function taiDe() {
         THONG_BAO_BAN_ANH = data.data.thong_bao_ban_anh || '';
         CO_BAN_ANH = !!data.data.co_ban_tieng_anh;
         veTrangLamBai();
+        batDauDongHo();
     } catch (e) {
         main.innerHTML = '<div class="loi">Lỗi kết nối, thử tải lại trang nhé.</div>';
     }
@@ -1347,6 +1364,60 @@ function gopKetQua(ketQuaChinh, ketQuaAnh) {
         ghi_chu: 'Điểm tính trên các câu đã chấm được (MC/TF/SA tự động + tự luận qua CHV_Grader nếu có ảnh). Câu còn lại cần cô/thầy chấm tay.',
         chi_tiet: Object.keys(theoStt).map(function (k) { return theoStt[k]; }).sort(function (a, b) { return a.so_thu_tu - b.so_thu_tu; })
     };
+}
+
+// ===== ĐỒNG HỒ ĐẾM NGƯỢC (cô Lan chốt 13/12/2026) =====
+// Giờ do MÁY CHỦ giữ (bảng luot_lam_bai): đóng/tải lại trang không đổi hạn nộp. Trình duyệt chỉ hiển thị, mỗi phút
+// hỏi lại máy chủ cho khớp, và tự nộp khi hết giờ. Lỗi ở đây KHÔNG được chặn việc làm bài: lỗi thì không hiện đồng hồ.
+let DONG_HO = null;          // {luot, han} han = mốc hết giờ tính theo đồng hồ máy học sinh (ms)
+let DONG_HO_DA_TU_NOP = false;
+
+async function batDauDongHo() {
+    try {
+        const res = await fetch('/api/thoi-gian/bat-dau', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ de_id: DE_ID })
+        });
+        const d = await res.json();
+        if (!d.success || !d.data) return;
+        DONG_HO = { luot: d.data.luot_id, han: Date.now() + d.data.giay_con_lai * 1000 };
+        if (d.data.thong_bao) {
+            const tb = document.getElementById('dong-ho-tb');
+            tb.textContent = d.data.thong_bao;
+            tb.hidden = false;
+        }
+        document.getElementById('dong-ho').hidden = false;
+        capNhatDongHo();
+        setInterval(capNhatDongHo, 1000);
+        setInterval(dongBoDongHo, 60000);
+    } catch (e) { console.error('dong ho:', e); }
+}
+
+function dinhDangGio(giay) {
+    const h = Math.floor(giay / 3600), p = Math.floor((giay % 3600) / 60), s = giay % 60;
+    const hai = function (n) { return String(n).padStart(2, '0'); };
+    return (h ? h + ':' : '') + hai(p) + ':' + hai(s);
+}
+
+function capNhatDongHo() {
+    if (!DONG_HO || DA_CHAM_XONG) { document.getElementById('dong-ho').hidden = true; return; }
+    const con = Math.max(0, Math.ceil((DONG_HO.han - Date.now()) / 1000));
+    document.getElementById('dong-ho-gio').textContent = dinhDangGio(con);
+    document.getElementById('dong-ho').classList.toggle('sap-het', con <= 300);
+    if (con <= 0 && !DONG_HO_DA_TU_NOP) {
+        DONG_HO_DA_TU_NOP = true;
+        document.getElementById('dong-ho-phu').textContent = 'Hết giờ - đang tự nộp bài...';
+        const nut = document.getElementById('nut-nop');
+        if (nut && !nut.disabled) { nopBai(); }
+    }
+}
+
+async function dongBoDongHo() {
+    if (!DONG_HO || DA_CHAM_XONG || DONG_HO_DA_TU_NOP) return;
+    try {
+        const res = await fetch('/api/thoi-gian/con-lai/' + DONG_HO.luot);
+        const d = await res.json();
+        if (d.success && d.data) { DONG_HO.han = Date.now() + d.data.giay_con_lai * 1000; }
+    } catch (e) { /* mất mạng: cứ đếm theo đồng hồ máy */ }
 }
 
 taiDe();

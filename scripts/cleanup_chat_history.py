@@ -14,7 +14,7 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(BASE_DIR))
 
-from app.core.supabase import supabase  # noqa: E402
+from app.core.supabase import supabase_admin as supabase  # noqa: E402  (khoa service_role; khoa anon bi RLS chan, xoa 0 dong)
 
 SO_NGAY_GIU = 10
 

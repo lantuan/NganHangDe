@@ -14,7 +14,8 @@ from pydantic import BaseModel
 from app.core import config
 from app.core.lop_config import DANH_SACH_LOP
 from app.core.deps import get_current_user, yeu_cau_giao_vien
-from app.services import han_muc_service, history_service, luyen_tap_service, phan_tich_service, profile_service
+from app.services import han_muc_service, history_service, luyen_tap_service, ma_loi_en, phan_tich_service, profile_service
+from app.services.i18n_service import lay_ngon_ngu
 from app.services.exam_assembler_service import AssembleError, generate_exam_tu_danh_sach
 
 router = APIRouter()
@@ -77,9 +78,9 @@ def phan_tich_hoc_sinh_endpoint(request: Request, chuong: str | None = None):
     chuong = _chuong_hop_le(chuong)
     pt = _phan_tich_cua_hoc_sinh(user.id, chuong)
     la_gv = profile_service.la_giao_vien(user.id)
-    return {"success": True, "phan_tich": pt, "nhan_xet": _van_ban_hoc_sinh(pt),
+    return ma_loi_en.dich_phan_hoi({"success": True, "phan_tich": pt, "nhan_xet": _van_ban_hoc_sinh(pt),
             "luot_hoi_ai": han_muc_service.lay_luot(user.id, "hoi_ai", la_gv),
-            "luot_luyen_tap": han_muc_service.lay_luot(user.id, "luyen_tap", la_gv)}
+            "luot_luyen_tap": han_muc_service.lay_luot(user.id, "luyen_tap", la_gv)}, lay_ngon_ngu(request))
 
 
 @router.get("/gv/phan-tich", response_class=HTMLResponse)
@@ -100,8 +101,8 @@ def phan_tich_lop_endpoint(request: Request, khoi: str | None = None, lop: str |
         return chan
     chuong = _chuong_hop_le(chuong)
     tk, goi_y = _thong_ke_lop(khoi, lop, chuong)
-    return {"success": True, "thong_ke": tk, "goi_y": goi_y,
-            "luot_hoi_ai": han_muc_service.lay_luot(user.id, "hoi_ai", True)}
+    return ma_loi_en.dich_phan_hoi({"success": True, "thong_ke": tk, "goi_y": goi_y,
+            "luot_hoi_ai": han_muc_service.lay_luot(user.id, "hoi_ai", True)}, lay_ngon_ngu(request))
 
 
 class HoiThemRequest(BaseModel):
@@ -276,6 +277,8 @@ def trang_hoc_luc(request: Request):
         except Exception:
             pass
     from app.services import ly_thuyet_service
+    if lay_ngon_ngu(request) == "en":
+        ten = {k: ma_loi_en.ten_don_vi_en(k) or v for k, v in ten.items()}
     return templates.TemplateResponse(request=request, name="student/hoc_luc.html",
                                       context={"ten_don_vi": ten, "co_ly_thuyet": ly_thuyet_service.don_vi_co_ly_thuyet()})
 
@@ -300,6 +303,11 @@ def trang_ly_thuyet(request: Request, don_vi: str, ma: str | None = None):
         ten = d.get("ten_don_vi") or don_vi
         if ma and ma in (d.get("ma") or {}):
             loi = d["ma"][ma]
+        if lay_ngon_ngu(request) == "en":
+            ten = ma_loi_en.ten_don_vi_en(don_vi) or ten
+            en = ma_loi_en.dich_noi_dung_ma(ma_loi_en.khoa_ma_loi(f"{don_vi}.{ma}")) if ma else None
+            if loi and en:
+                loi = {**loi, **{k: en[k] for k in ("ten", "mo_ta", "cach_sua") if en.get(k)}}
     except Exception:
         pass
     return templates.TemplateResponse(request=request, name="student/ly_thuyet.html", context={"ten": ten, "khoi": khoi, "loi": loi})

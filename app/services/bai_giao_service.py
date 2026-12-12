@@ -123,7 +123,7 @@ def _giao_vien_duoc_giao(gv_id: str, khoi: str, lop: str) -> bool:
 
 
 def tao_bai_giao(gv_id: str, de_id: str, khoi: str, lop: str, tieu_de: str | None,
-                 han_nop: str | None, so_lan_toi_da: int, cach_tinh_diem: str) -> dict:
+                 han_nop: str | None, so_lan_toi_da: int, cach_tinh_diem: str, thoi_gian_phut: int | None = None) -> dict:
     """Giao một đề đã tạo (de_da_sinh của chính giáo viên) cho một lớp. Trả dòng bai_giao; lỗi nghiệp vụ -> BaiGiaoError."""
     from app.core.lop_config import DANH_SACH_LOP
     if str(khoi) not in DANH_SACH_LOP or lop not in DANH_SACH_LOP[str(khoi)] or lop == "Tự do":
@@ -153,6 +153,8 @@ def tao_bai_giao(gv_id: str, de_id: str, khoi: str, lop: str, tieu_de: str | Non
     dong = {"giao_vien_id": gv_id, "de_id": de_id, "tieu_de": tieu, "khoi": str(khoi), "lop": lop,
             "han_nop": han.isoformat() if han else None, "so_lan_toi_da": int(so_lan_toi_da),
             "cach_tinh_diem": cach_tinh_diem}
+    if thoi_gian_phut:   # giáo viên ghi đè thời gian làm bài (không ghi thì theo hệ số / chẩn đoán); cần cột thoi_gian_phut (file SQL 13/12)
+        dong["thoi_gian_phut"] = max(5, min(300, int(thoi_gian_phut)))
     bai = supabase.table("bai_giao").insert(dong).execute().data[0]
 
     # Giữ file đề: sao chép rồi trỏ file_de sang bản sao. Hỏng giữa chừng thì gỡ bài giao, không để lại bài thiếu file.
