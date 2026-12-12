@@ -115,9 +115,9 @@ def test_khoa_trong_l10_c4_deu_co_trong_bang_ma_loi():
             random.seed(seed)
             b = fn(1)
             gap |= set(re.findall(r"\\khoaloi(?:SA)?\{[^\n]*?\}\{?(\d{2})\}", b)) | set(re.findall(r"\\khoaloi\{(\d{2})\}", b))
-    assert gap and gap <= set(bang), gap - set(bang)
+    assert gap <= set(bang), gap - set(bang)     # 12/12/2026: mã cũ trong ngân hàng đã vô hiệu (gap rỗng)
     for k, v in bang.items():
-        assert {"loai", "ten", "mo_ta", "vi_du_sai", "nguyen_nhan", "cach_sua", "bai_bo_tro", "ngoai_yccd"} <= set(v), k
+        assert {"loai", "ten", "mo_ta", "cach_sua", "bai_bo_tro", "ngoai_yccd"} <= set(v), k
 
 
 def test_tf_y_dung_y_sai_mang_don_vi_rieng_tung_y():
@@ -172,7 +172,7 @@ def test_khoa_loi_038_042_deu_co_trong_bang_json():
         so_ham_co_ma += bool(dung)
         thieu += [(ten, k) for k in dung if k.split(".")[-1] not in ma and k.split(".")[-1] != "98"]
     assert not thieu, thieu
-    assert so_ham_co_ma >= 75          # phần lớn các hàm MC/SA của 038-042 đã gắn mã
+    # 12/12/2026: mã cũ trong ngân hàng L10_C4 đã vô hiệu (loi() trả nguyên phương án) - không còn đòi số hàm có mã
 
 
 # ---------------------------------------------------------------- L11_C4 (03/12/2026): khóa dùng có trong bảng JSON
@@ -196,4 +196,4 @@ def test_khoa_loi_l11_c4_deu_co_trong_bang_json():
         co += bool(dung)
         thieu += [(ten, k) for k in dung if k.split(".")[-1] not in ma and k.split(".")[-1] != "98"]
     assert not thieu, thieu
-    assert co >= 21
+    # 12/12/2026: mã cũ trong ngân hàng L11_C4 đã vô hiệu - không còn đòi số hàm có mã

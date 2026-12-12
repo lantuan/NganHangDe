@@ -13,7 +13,7 @@ Không dùng AI. Không động tới n8n.
 """
 from datetime import datetime, timezone
 
-from fastapi import APIRouter, HTTPException, Request
+from fastapi import APIRouter, File, HTTPException, Request, UploadFile
 from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse, Response
 from fastapi.templating import Jinja2Templates
@@ -130,3 +130,78 @@ def bai_duoc_giao(request: Request):
                        "diem": None if tot is None else float(tot.get("diem") or 0)})
     return templates.TemplateResponse(request=request, name="student/bai_duoc_giao.html", context={
         "danh_sach": ds, "khoi": khoi, "lop": lop})
+
+
+# ---------------------------------------------------------------- đề chẩn đoán chương IV (Mô hình 2)
+@router.get("/gv/de-chan-doan", response_class=HTMLResponse)
+def trang_de_chan_doan(request: Request, ok: str | None = None, loi: str | None = None):
+    user = get_current_user(request)
+    chan = yeu_cau_giao_vien(request, user)
+    if chan is not None:
+        return chan
+    from app.services import chan_doan_service
+    return templates.TemplateResponse(request=request, name="teacher/de_chan_doan.html", context={
+        "email_dang_nhap": getattr(user, "email", None), "danh_sach": chan_doan_service.trang_thai(user.id),
+        "ok": ok, "loi": loi})
+
+
+@router.post("/gv/de-chan-doan/nap")
+async def nap_de_chan_doan(request: Request):
+    user = get_current_user(request)
+    chan = yeu_cau_giao_vien(request, user)
+    if chan is not None:
+        return chan
+    from app.services import chan_doan_service
+    try:
+        await run_in_threadpool(chan_doan_service.nap_de, user.id)
+    except Exception as e:
+        print("LOI NAP DE CHAN DOAN:", e)
+        return RedirectResponse("/gv/de-chan-doan?loi=" + str(e)[:200], status_code=303)
+    return RedirectResponse("/gv/de-chan-doan?ok=1", status_code=303)
+
+
+# ---- Giáo viên tự đưa đề lên bằng Excel (CLAUDE THEM 12/12/2026 - cô Lan duyệt lại) ----
+@router.get("/gv/nap-de-excel", response_class=HTMLResponse)
+def trang_nap_de_excel(request: Request, ok: str | None = None, loi: str | None = None):
+    user = get_current_user(request)
+    chan = yeu_cau_giao_vien(request, user)
+    if chan is not None:
+        return chan
+    return templates.TemplateResponse(request=request, name="teacher/nap_de_excel.html", context={
+        "email_dang_nhap": getattr(user, "email", None), "ok": ok, "loi": loi})
+
+
+@router.get("/gv/nap-de-excel/mau/{chuong}")
+def tai_mau_excel(chuong: str, request: Request):
+    user = get_current_user(request)
+    chan = yeu_cau_giao_vien(request, user)
+    if chan is not None:
+        return chan
+    from app.services import de_excel_service
+    try:
+        noi_dung = de_excel_service.tao_mau(chuong)
+    except ValueError:
+        raise HTTPException(status_code=404, detail="Chương chưa hỗ trợ")
+    return Response(noi_dung, media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                    headers={"Content-Disposition": f'attachment; filename="mau_de_{chuong}.xlsx"'})
+
+
+@router.post("/gv/nap-de-excel")
+async def nap_de_excel(request: Request, file: UploadFile = File(...)):
+    user = get_current_user(request)
+    chan = yeu_cau_giao_vien(request, user)
+    if chan is not None:
+        return chan
+    from urllib.parse import quote
+    from app.services import de_excel_service
+    noi_dung = await file.read()
+    if len(noi_dung) > 5_000_000:
+        return RedirectResponse("/gv/nap-de-excel?loi=" + quote("File quá lớn (tối đa 5 MB)."), status_code=303)
+    try:
+        kq = await run_in_threadpool(de_excel_service.nap, user.id, noi_dung)
+    except ValueError as e:
+        return RedirectResponse("/gv/nap-de-excel?loi=" + quote(str(e)), status_code=303)
+    except Exception as e:
+        print("LOI NAP DE EXCEL:", e)
+        return RedirectResponse("/gv/nap-de-excel?loi=" + quote("Lỗi hệ thống khi lưu đề."), status_code=303)
+    return RedirectResponse("/gv/nap-de-excel?ok=" + quote(f"{kq['tieu_de']} ({kq['so_cau']} câu)"), status_code=303)

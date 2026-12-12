@@ -1,0 +1,22 @@
+{% extends "teacher/_base_gv.html" %}
+{% block title %}Đề chẩn đoán chương IV{% endblock %}
+{% block content %}
+<h1 class="font-headline-md text-headline-md font-bold mb-stack-md">Đề chẩn đoán chương IV (lớp 10, lớp 11)</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mb-stack-md">
+Hai đề 22 câu của cô, đã gắn sẵn mã lỗi từng phương án. Bấm “Nạp đề” một lần, rồi vào
+<a class="text-primary-container font-semibold" href="/gv/de-da-tao">Đề đã tạo</a> bấm “Giao cho lớp”.
+Kết quả: <a class="text-primary-container font-semibold" href="/gv/bai-giao">Bài đã giao</a> và
+<a class="text-primary-container font-semibold" href="/gv/phan-tich">Phân tích lớp</a> (đơn vị yếu, gốc lỗi, nên ôn gì trước).</p>
+{% if ok %}<p class="mb-stack-md" style="color:#15803d">Đã nạp đề.</p>{% endif %}
+{% if loi %}<p class="mb-stack-md" style="color:#b91c1c">{{ loi }}</p>{% endif %}
+<table class="w-full text-left mb-stack-md">
+<thead><tr class="text-on-surface-variant"><th class="p-stack-md">Đề</th><th class="p-stack-md">Số câu</th><th class="p-stack-md">Trạng thái</th></tr></thead>
+<tbody>
+{% for d in danh_sach %}
+<tr class="border-t border-outline-variant"><td class="p-stack-md">{{ d.tieu_de }}</td><td class="p-stack-md">{{ d.so_cau }}</td>
+<td class="p-stack-md">{% if d.de_id %}Đã nạp · <a class="text-primary-container font-semibold" href="/lam-bai/{{ d.de_id }}">Xem thử</a>{% else %}Chưa nạp{% endif %}</td></tr>
+{% endfor %}
+</tbody></table>
+<form method="post" action="/gv/de-chan-doan/nap">
+<button type="submit" class="px-6 py-2 rounded-full font-semibold border border-outline-variant">Nạp đề</button></form>
+{% endblock %}

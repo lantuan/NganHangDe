@@ -1,0 +1,560 @@
+[
+ {
+  "so_thu_tu": 1,
+  "generator_id": "CD_L10_C4_MC01",
+  "ma_nang_luc": "L10_C4_B7_TH037",
+  "ngoai_yccd": false,
+  "loai_cau": "MC",
+  "dap_an_dung": "B",
+  "phuong_an": {
+   "A": "30",
+   "B": "42",
+   "C": "40",
+   "D": "12"
+  },
+  "ma_loi": {
+   "A": "L10_C4_B7_NB037.02",
+   "C": "L10_C4_B7_NB037.02",
+   "D": "L10_C4_B7_NB037.02"
+  },
+  "loi_giai": "Có 7 điểm, mỗi cặp điểm phân biệt cho 2 vectơ: $7\\cdot 6=42$.",
+  "de_bai": "Cho hình lục giác đều $ABCDEF$ tâm $O$. Số các vectơ khác vectơ không có điểm đầu và điểm cuối là các điểm $A,B,C,D,E,F,O$ là",
+  "co_hinh_ve": false,
+  "hinh_tikz": []
+ },
+ {
+  "so_thu_tu": 2,
+  "generator_id": "CD_L10_C4_MC02",
+  "ma_nang_luc": "L10_C4_B7_NB038",
+  "ngoai_yccd": false,
+  "loai_cau": "MC",
+  "dap_an_dung": "D",
+  "phuong_an": {
+   "A": "$\\overrightarrow{MA}=\\overrightarrow{MB}$",
+   "B": "$\\overrightarrow{AB}=\\overrightarrow{AC}$",
+   "C": "$\\overrightarrow{MN}=\\overrightarrow{BC}$",
+   "D": "$|\\overrightarrow{BC}|=2|\\overrightarrow{MN}|$"
+  },
+  "ma_loi": {
+   "A": "L10_C4_B7_NB038.01",
+   "B": "L10_C4_B7_NB038.01",
+   "C": "86"
+  },
+  "loi_giai": "$MN$ là đường trung bình nên $MN=\\frac12 BC$.",
+  "de_bai": "Gọi $M$, $N$ lần lượt là trung điểm của các cạnh $AB, AC$ của tam giác đều $ABC$. Đẳng thức nào sau đây đúng?",
+  "co_hinh_ve": false,
+  "hinh_tikz": []
+ },
+ {
+  "so_thu_tu": 3,
+  "generator_id": "CD_L10_C4_MC03",
+  "ma_nang_luc": "L10_C4_B8_NB040",
+  "ngoai_yccd": false,
+  "loai_cau": "MC",
+  "dap_an_dung": "A",
+  "phuong_an": {
+   "A": "$\\overrightarrow{CA}$",
+   "B": "$\\overrightarrow{BD}$",
+   "C": "$\\overrightarrow{AC}$",
+   "D": "$\\overrightarrow{DB}$"
+  },
+  "ma_loi": {
+   "B": "L10_C4_B8_NB040.01",
+   "C": "L10_C4_B7_NB037.01",
+   "D": "L10_C4_B8_NB040.01"
+  },
+  "loi_giai": "Quy tắc hình bình hành: $\\overrightarrow{CB}+\\overrightarrow{CD}=\\overrightarrow{CA}$.",
+  "de_bai": "Cho hình bình hành $ABCD$. Vectơ tổng $\\overrightarrow{CB}+\\overrightarrow{CD}$ bằng",
+  "co_hinh_ve": false,
+  "hinh_tikz": []
+ },
+ {
+  "so_thu_tu": 4,
+  "generator_id": "CD_L10_C4_MC04",
+  "ma_nang_luc": "L10_C4_B8_TH041",
+  "ngoai_yccd": false,
+  "loai_cau": "MC",
+  "dap_an_dung": "B",
+  "phuong_an": {
+   "A": "$\\overrightarrow{BA}$",
+   "B": "$\\overrightarrow{BC}$",
+   "C": "$\\overrightarrow{DC}$",
+   "D": "$\\overrightarrow{AC}$"
+  },
+  "ma_loi": {
+   "A": "L10_C4_B8_NB041.01",
+   "C": "L10_C4_B8_NB041.01",
+   "D": "L10_C4_B8_NB041.01"
+  },
+  "loi_giai": "$\\overrightarrow{AO}-\\overrightarrow{DO}=\\overrightarrow{AO}+\\overrightarrow{OD}=\\overrightarrow{AD}=\\overrightarrow{BC}$.",
+  "de_bai": "Cho $O$ là tâm hình bình hành $ABCD$. Hỏi vectơ $\\left(\\overrightarrow{AO}-\\overrightarrow{DO}\\right)$ bằng vectơ nào?",
+  "co_hinh_ve": false,
+  "hinh_tikz": []
+ },
+ {
+  "so_thu_tu": 5,
+  "generator_id": "CD_L10_C4_MC05",
+  "ma_nang_luc": "L10_C4_B9_NB043",
+  "ngoai_yccd": false,
+  "loai_cau": "MC",
+  "dap_an_dung": "D",
+  "phuong_an": {
+   "A": "$\\overrightarrow{AM}=\\frac15\\overrightarrow{AB}$",
+   "B": "$\\overrightarrow{MA}=-\\frac14\\overrightarrow{MB}$",
+   "C": "$\\overrightarrow{MB}=-4\\overrightarrow{MA}$",
+   "D": "$\\overrightarrow{MB}=-\\frac45\\overrightarrow{AB}$"
+  },
+  "ma_loi": {
+   "A": "L10_C4_B9_NB043.01",
+   "B": "83",
+   "C": "83"
+  },
+  "loi_giai": "$\\overrightarrow{MB}$ cùng hướng $\\overrightarrow{AB}$ nên $\\overrightarrow{MB}=+\\frac45\\overrightarrow{AB}$; khẳng định D sai.",
+  "de_bai": "Cho đoạn thẳng $AB$ và $M$ là một điểm trên đoạn $AB$ sao cho $MA=\\frac15AB$. Khẳng định nào \\textbf{sai}?",
+  "co_hinh_ve": false,
+  "hinh_tikz": []
+ },
+ {
+  "so_thu_tu": 6,
+  "generator_id": "CD_L10_C4_MC06",
+  "ma_nang_luc": "L10_C4_B9_NB043",
+  "ngoai_yccd": false,
+  "loai_cau": "MC",
+  "dap_an_dung": "B",
+  "phuong_an": {
+   "A": "3",
+   "B": "$-\\frac13$",
+   "C": "$\\frac13$",
+   "D": "$-3$"
+  },
+  "ma_loi": {
+   "A": "83",
+   "C": "L10_C4_B9_NB043.01",
+   "D": "83"
+  },
+  "loi_giai": "Ngược hướng nên $m<0$, $|m|=\\frac{5}{15}$ nên $m=-\\frac13$.",
+  "de_bai": "Tìm giá trị của $m$ sao cho $\\vec a=m\\vec b$, biết rằng $\\vec a,\\vec b$ ngược hướng và $|\\vec a|=5$, $|\\vec b|=15$.",
+  "co_hinh_ve": false,
+  "hinh_tikz": []
+ },
+ {
+  "so_thu_tu": 7,
+  "generator_id": "CD_L10_C4_MC07",
+  "ma_nang_luc": "L10_C4_B8_TH042",
+  "ngoai_yccd": false,
+  "loai_cau": "MC",
+  "dap_an_dung": "B",
+  "phuong_an": {
+   "A": "$\\overrightarrow{IM}+\\overrightarrow{IN}=\\vec 0$",
+   "B": "$\\overrightarrow{MN}=2\\overrightarrow{NI}$",
+   "C": "$\\overrightarrow{MI}+\\overrightarrow{NI}=\\overrightarrow{IM}+\\overrightarrow{IN}$",
+   "D": "$\\overrightarrow{AM}+\\overrightarrow{AN}=2\\overrightarrow{AI}$"
+  },
+  "ma_loi": {
+   "A": "L10_C4_B9_NB047.01",
+   "C": "L10_C4_B7_NB037.01",
+   "D": "L10_C4_B9_NB047.01"
+  },
+  "loi_giai": "$\\overrightarrow{MN}=2\\overrightarrow{IN}=-2\\overrightarrow{NI}$ nên B sai.",
+  "de_bai": "Cho $I$ là trung điểm của đoạn $MN$. Mệnh đề nào là mệnh đề \\textbf{sai}?",
+  "co_hinh_ve": false,
+  "hinh_tikz": []
+ },
+ {
+  "so_thu_tu": 8,
+  "generator_id": "CD_L10_C4_MC08",
+  "ma_nang_luc": "L10_C4_B10_NB049",
+  "ngoai_yccd": false,
+  "loai_cau": "MC",
+  "dap_an_dung": "D",
+  "phuong_an": {
+   "A": "$(2;3)$",
+   "B": "$(3;2)$",
+   "C": "$(-3;2)$",
+   "D": "$(2;-3)$"
+  },
+  "ma_loi": {
+   "A": "80",
+   "B": "L10_C4_B10_NB049.01",
+   "C": "L10_C4_B10_NB049.01"
+  },
+  "loi_giai": "$\\vec a=x\\vec i+y\\vec j\\Rightarrow \\vec a=(x;y)=(2;-3)$.",
+  "de_bai": "Trong hệ tọa độ $Oxy$, cho vectơ $\\vec a=2\\vec i-3\\vec j$. Tọa độ của vectơ $\\vec a$ là",
+  "co_hinh_ve": false,
+  "hinh_tikz": []
+ },
+ {
+  "so_thu_tu": 9,
+  "generator_id": "CD_L10_C4_MC09",
+  "ma_nang_luc": "L10_C4_B10_NB052",
+  "ngoai_yccd": false,
+  "loai_cau": "MC",
+  "dap_an_dung": "D",
+  "phuong_an": {
+   "A": "$(7;-7)$",
+   "B": "$(9;-5)$",
+   "C": "$(-1;5)$",
+   "D": "$(9;-11)$"
+  },
+  "ma_loi": {
+   "A": "81",
+   "B": "80",
+   "C": "80"
+  },
+  "loi_giai": "$2\\vec a=(4;-8)$, $2\\vec a-\\vec b=(4+5;-8-3)=(9;-11)$.",
+  "de_bai": "Trên mặt phẳng tọa độ $Oxy$, cho $\\vec a=(2;-4)$, $\\vec b=(-5;3)$. Vectơ $2\\vec a-\\vec b$ có tọa độ là",
+  "co_hinh_ve": false,
+  "hinh_tikz": []
+ },
+ {
+  "so_thu_tu": 10,
+  "generator_id": "CD_L10_C4_MC10",
+  "ma_nang_luc": "L10_C4_B11_TH057",
+  "ngoai_yccd": false,
+  "loai_cau": "MC",
+  "dap_an_dung": "A",
+  "phuong_an": {
+   "A": "$\\frac32$",
+   "B": "$\\frac{3\\sqrt3}{2}$",
+   "C": "$-\\frac{\\sqrt3}{2}$",
+   "D": "$-\\frac32$"
+  },
+  "ma_loi": {
+   "B": "89",
+   "C": "89",
+   "D": "L10_C4_B11_NB057.01"
+  },
+  "loi_giai": "Mỗi góc bằng $60^\\circ$ nên tổng $=3\\cos60^\\circ=\\frac32$.",
+  "de_bai": "Cho tam giác đều $ABC$. Tính $\\cos\\left(\\overrightarrow{AB},\\overrightarrow{AC}\\right)+\\cos\\left(\\overrightarrow{BA},\\overrightarrow{BC}\\right)+\\cos\\left(\\overrightarrow{CB},\\overrightarrow{CA}\\right)$.",
+  "co_hinh_ve": false,
+  "hinh_tikz": []
+ },
+ {
+  "so_thu_tu": 11,
+  "generator_id": "CD_L10_C4_MC11",
+  "ma_nang_luc": "L10_C4_B11_TH058",
+  "ngoai_yccd": false,
+  "loai_cau": "MC",
+  "dap_an_dung": "B",
+  "phuong_an": {
+   "A": "$\\frac{a^2}{\\sqrt2}$",
+   "B": "$-\\frac{a^2}{2}$",
+   "C": "$-\\frac{a^2}{\\sqrt2}$",
+   "D": "$\\frac{a^2}{2}$"
+  },
+  "ma_loi": {
+   "A": "L10_C4_B11_NB057.01",
+   "C": "90",
+   "D": "L10_C4_B11_NB057.01"
+  },
+  "loi_giai": "$(\\overrightarrow{BC},\\overrightarrow{CG})=150^\\circ$, $CG=\\frac{a\\sqrt3}{3}$ nên tích $=-\\frac{a^2}{2}$.",
+  "de_bai": "Cho tam giác $ABC$ đều cạnh bằng $a$, trọng tâm $G$. Tích vô hướng của hai vectơ $\\overrightarrow{BC}\\cdot\\overrightarrow{CG}$ bằng",
+  "co_hinh_ve": false,
+  "hinh_tikz": []
+ },
+ {
+  "so_thu_tu": 12,
+  "generator_id": "CD_L10_C4_MC12",
+  "ma_nang_luc": "L10_C4_B11_NB058",
+  "ngoai_yccd": false,
+  "loai_cau": "MC",
+  "dap_an_dung": "B",
+  "phuong_an": {
+   "A": "11",
+   "B": "5",
+   "C": "4",
+   "D": "$-2$"
+  },
+  "ma_loi": {
+   "A": "L10_C4_B10_TH053.01",
+   "C": "L10_C4_B10_TH053.01",
+   "D": "L10_C4_B10_TH053.01"
+  },
+  "loi_giai": "$\\vec a\\cdot\\vec b=2\\cdot4+3\\cdot(-1)=5$.",
+  "de_bai": "Trong mặt phẳng $Oxy$ cho $\\vec a=(2;3)$, $\\vec b=(4;-1)$. Tích $\\vec a\\cdot\\vec b$ bằng",
+  "co_hinh_ve": false,
+  "hinh_tikz": []
+ },
+ {
+  "so_thu_tu": 13,
+  "generator_id": "CD_L10_C4_MC13",
+  "ma_nang_luc": "L10_C4_B7_TH037",
+  "ngoai_yccd": false,
+  "loai_cau": "MC",
+  "dap_an_dung": "B",
+  "phuong_an": {
+   "A": "8",
+   "B": "9",
+   "C": "7",
+   "D": "5"
+  },
+  "ma_loi": {
+   "A": "L10_C4_B7_NB037.02",
+   "C": "86",
+   "D": "L10_C4_B7_NB037.02"
+  },
+  "loi_giai": "$MN\\parallel AC\\parallel PQ$: $NM, AO, OA, OC, CO, AC, CA, QP, PQ$ — 9 vectơ.",
+  "de_bai": "Cho hình bình hành $ABCD$ có $O$ là giao của hai đường chéo. Gọi $M,N,P,Q$ lần lượt là trung điểm các cạnh $AB,BC,CD,DA$. Có bao nhiêu vectơ khác vectơ-không, khác $\\overrightarrow{MN}$, có điểm đầu và điểm cuối là các điểm đã cho, cùng phương với vectơ $\\overrightarrow{MN}$?",
+  "co_hinh_ve": false,
+  "hinh_tikz": []
+ },
+ {
+  "so_thu_tu": 14,
+  "generator_id": "CD_L10_C4_MC14",
+  "ma_nang_luc": "L10_C4_B9_TH046",
+  "ngoai_yccd": false,
+  "loai_cau": "MC",
+  "dap_an_dung": "A",
+  "phuong_an": {
+   "A": "17",
+   "B": "16",
+   "C": "5",
+   "D": "34"
+  },
+  "ma_loi": {
+   "B": "L10_C4_B9_TH045.01",
+   "C": "98",
+   "D": "98"
+  },
+  "loi_giai": "$\\overrightarrow{AG}=\\frac5{18}\\overrightarrow{AB}+\\frac13\\overrightarrow{AC}$; $A,I,G$ thẳng hàng nên $k=\\frac{6}{11}$, $a+b=17$.",
+  "de_bai": "Cho hình bình hành $ABCD$. Gọi $M$, $N$ là các điểm lần lượt nằm trên các đoạn thẳng $AB$ và $CD$ sao cho $\\frac{AM}{AB}=\\frac13$; $\\frac{CN}{CD}=\\frac12$. Gọi $G$ là trọng tâm của tam giác $BMN$, $I$ là điểm xác định bởi $\\overrightarrow{BI}=\\frac ab\\overrightarrow{BC}$ với $a,b\\in\\mathbb R$, $\\frac ab$ là phân số tối giản. Khi đó để $A$, $I$, $G$ thẳng hàng thì tổng $a+b$ bằng bao nhiêu?",
+  "co_hinh_ve": false,
+  "hinh_tikz": []
+ },
+ {
+  "so_thu_tu": 15,
+  "generator_id": "CD_L10_C4_MC15",
+  "ma_nang_luc": "L10_C4_B10_VD055",
+  "ngoai_yccd": false,
+  "loai_cau": "MC",
+  "dap_an_dung": "C",
+  "phuong_an": {
+   "A": "45 m",
+   "B": "70 m",
+   "C": "60 m",
+   "D": "120 m"
+  },
+  "ma_loi": {
+   "A": "84",
+   "B": "84",
+   "D": "84"
+  },
+  "loi_giai": "Đặt hệ trục: 4 cột chia 3 khoảng bằng nhau, cột hai cách $AB$ là $60$ m.",
+  "de_bai": "Để kéo đường dây điện băng qua một hồ hình chữ nhật $ABCD$ với độ dài $AB=200\\,m$, $AD=180\\,m$, người ta dự định làm 4 cột điện liên tiếp cách đều, cột thứ nhất nằm trên bờ $AB$ và cách đỉnh $A$ khoảng cách $20\\,m$, cột thứ tư nằm trên bờ $CD$ và cách đỉnh $C$ khoảng cách $30\\,m$. Tính khoảng cách từ vị trí cột thứ hai đến bờ $AB$.",
+  "co_hinh_ve": false,
+  "hinh_tikz": []
+ },
+ {
+  "so_thu_tu": 16,
+  "generator_id": "CD_L10_C4_MC16",
+  "ma_nang_luc": "L10_C4_B11_VD059",
+  "ngoai_yccd": false,
+  "loai_cau": "MC",
+  "dap_an_dung": "D",
+  "phuong_an": {
+   "A": "$-9$",
+   "B": "51",
+   "C": "$-30$",
+   "D": "$-51$"
+  },
+  "ma_loi": {
+   "A": "89",
+   "B": "80",
+   "C": "L10_C4_B11_TH058.01"
+  },
+  "loi_giai": "$\\overrightarrow{BN}\\cdot\\overrightarrow{CM}=\\frac76\\,\\overrightarrow{AB}\\cdot\\overrightarrow{AC}-30$, $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=-18$ nên bằng $-51$.",
+  "de_bai": "Cho tam giác $ABC$ cân tại $A$ có cạnh bên bằng 6 và góc $\\widehat{BAC}=120^\\circ$. Điểm $M$ thuộc cạnh $AB$ sao cho $\\overrightarrow{AM}=\\frac13\\overrightarrow{AB}$ và điểm $N$ là trung điểm của cạnh $AC$. Tính tích vô hướng $\\overrightarrow{BN}\\cdot\\overrightarrow{CM}$?",
+  "co_hinh_ve": false,
+  "hinh_tikz": []
+ },
+ {
+  "so_thu_tu": 17,
+  "generator_id": "CD_L10_C4_MC17",
+  "ma_nang_luc": "L10_C4_B8_VD040",
+  "ngoai_yccd": false,
+  "loai_cau": "MC",
+  "dap_an_dung": "B",
+  "phuong_an": {
+   "A": "150 N",
+   "B": "300 N",
+   "C": "$200\\sqrt3$ N",
+   "D": "$100\\sqrt3$ N"
+  },
+  "ma_loi": {
+   "A": "98",
+   "C": "L10_C4_B11_TH058.01",
+   "D": "L10_C4_B8_NB040.01"
+  },
+  "loi_giai": "$|\\vec F_1|=2\\cdot50\\sqrt3\\cos30^\\circ=150$ N, $|\\vec F_2|=2|\\vec F_1|=300$ N.",
+  "de_bai": "Một vật ở vị trí $O$ chịu hai lực tác dụng ngược chiều nhau là $\\vec F_1$ và $\\vec F_2$, trong đó độ lớn lực $\\vec F_2$ lớn gấp đôi độ lớn lực $\\vec F_1$. Người ta muốn vật dừng lại nên cần tác dụng vào vật hai lực $\\vec F_3$, $\\vec F_4$ có phương hợp với lực $\\vec F_1$ các góc $30^\\circ$ như hình vẽ dưới, chúng có độ lớn bằng nhau và bằng $50\\sqrt3$ N. Tìm độ lớn của $\\vec F_2$.",
+  "co_hinh_ve": false,
+  "hinh_tikz": []
+ },
+ {
+  "so_thu_tu": 18,
+  "generator_id": "CD_L10_C4_MC18",
+  "ma_nang_luc": "L10_C4_B11_VD060",
+  "ngoai_yccd": false,
+  "loai_cau": "MC",
+  "dap_an_dung": "A",
+  "phuong_an": {
+   "A": "$2500$ J",
+   "B": "$3000$ J",
+   "C": "$1000\\sqrt7$ J",
+   "D": "$1500$ J"
+  },
+  "ma_loi": {
+   "B": "L10_C4_B11_VD060.01",
+   "C": "L10_C4_B11_TH058.01",
+   "D": "L10_C4_B11_TH058.01"
+  },
+  "loi_giai": "$|\\vec F|=10\\sqrt7$, $\\cos(\\vec F,\\overrightarrow{OB})=\\frac{5\\sqrt7}{14}$; $A=|\\vec F|\\cdot OB\\cdot\\cos=2500$ J.",
+  "de_bai": "Hai lực $\\vec F_1,\\vec F_2$ có độ lớn $|\\vec F_1|=10$ N, $|\\vec F_2|=20$ N và tạo với nhau một góc $(\\vec F_1,\\vec F_2)=60^\\circ$ cùng tác dụng lên một vật đặt tại điểm $O$ làm cho vật di chuyển theo hướng từ $O$ đến $B$ (như hình vẽ). Biết $OB=100$ m và chỉ có hai lực $\\vec F_1,\\vec F_2$ tác động lên vật. Tính công $A$ (đơn vị J) của hợp lực $\\vec F$ của $\\vec F_1,\\vec F_2$ khi di chuyển vật từ $O$ đến $B$.",
+  "co_hinh_ve": false,
+  "hinh_tikz": []
+ },
+ {
+  "so_thu_tu": 19,
+  "generator_id": "CD_L10_C4_TF01",
+  "ma_nang_luc": "L10_C4_B7_NB038",
+  "ngoai_yccd": false,
+  "loai_cau": "TF",
+  "dap_an_dung": {
+   "a": true,
+   "b": false,
+   "c": false,
+   "d": true
+  },
+  "phat_bieu": {
+   "a": "$\\overrightarrow{BO}$ và $\\overrightarrow{DO}$ là hai vectơ đối nhau.",
+   "b": "$\\overrightarrow{OA}-\\overrightarrow{OB}=\\overrightarrow{OC}-\\overrightarrow{OD}$.",
+   "c": "Với $M$ là điểm bất kì, ta có: $\\overrightarrow{MA}+\\overrightarrow{MB}=\\overrightarrow{MC}+\\overrightarrow{MD}$.",
+   "d": "$|\\overrightarrow{AB}+\\overrightarrow{AD}|=5\\sqrt3$."
+  },
+  "ma_loi": {
+   "a": "L10_C4_B7_NB038.01",
+   "b": "L10_C4_B7_NB037.01",
+   "c": "L10_C4_B7_NB037.01",
+   "d": "L10_C4_B8_NB040.01"
+  },
+  "don_vi_y": {
+   "a": "L10_C4_B7_NB038",
+   "b": "L10_C4_B8_TH041",
+   "c": "L10_C4_B8_TH041",
+   "d": "L10_C4_B8_TH040"
+  },
+  "ma_loi_hai_chieu": true,
+  "loi_giai": "",
+  "de_bai": "Cho hình thoi $ABCD$ với cạnh có độ dài bằng $5$ và $\\widehat{ABC}=120^\\circ$. Gọi $O$ là giao điểm của $AC$ và $BD$.",
+  "co_hinh_ve": false,
+  "hinh_tikz": []
+ },
+ {
+  "so_thu_tu": 20,
+  "generator_id": "CD_L10_C4_TF02",
+  "ma_nang_luc": "L10_C4_B8_TH040",
+  "ngoai_yccd": false,
+  "loai_cau": "TF",
+  "dap_an_dung": {
+   "a": true,
+   "b": true,
+   "c": false,
+   "d": false
+  },
+  "phat_bieu": {
+   "a": "$\\overrightarrow{AD}+\\overrightarrow{BC}=2\\overrightarrow{MN}$.",
+   "b": "$\\overrightarrow{GA}+\\overrightarrow{GB}+\\overrightarrow{GC}+\\overrightarrow{GD}=\\vec 0$.",
+   "c": "$\\overrightarrow{OA}+\\overrightarrow{OB}+\\overrightarrow{OC}+\\overrightarrow{OD}=3\\overrightarrow{OG}$ với $O$ bất kì.",
+   "d": "$\\overrightarrow{AG}=\\frac43\\overrightarrow{AA'}$."
+  },
+  "ma_loi": {
+   "a": "L10_C4_B9_NB047.01",
+   "b": "L10_C4_B9_NB047.01",
+   "c": "L10_C4_B9_NB048.01",
+   "d": "L10_C4_B9_NB048.01"
+  },
+  "don_vi_y": {
+   "a": "L10_C4_B8_TH040",
+   "b": "L10_C4_B8_TH040",
+   "c": "L10_C4_B9_TH048",
+   "d": "L10_C4_B9_TH048"
+  },
+  "ma_loi_hai_chieu": true,
+  "loi_giai": "",
+  "de_bai": "Cho tứ giác $ABCD$ có $M,N$ lần lượt là trung điểm của các cạnh $AB,CD$. Gọi $G$ là trung điểm của đoạn thẳng $MN$ và $A'$ là trọng tâm tam giác $BCD$.",
+  "co_hinh_ve": false,
+  "hinh_tikz": []
+ },
+ {
+  "so_thu_tu": 21,
+  "generator_id": "CD_L10_C4_TF03",
+  "ma_nang_luc": "L10_C4_B11_TH057",
+  "ngoai_yccd": false,
+  "loai_cau": "TF",
+  "dap_an_dung": {
+   "a": true,
+   "b": false,
+   "c": false,
+   "d": true
+  },
+  "phat_bieu": {
+   "a": "$\\cos\\widehat{BAC}=\\frac{2\\sqrt{85}}{85}$.",
+   "b": "Điểm $N$ thuộc trục $Oy$ sao cho $A,B,N$ thẳng hàng có tọa độ là $N\\left(0;\\frac72\\right)$.",
+   "c": "Tọa độ trực tâm $H$ của tam giác $ABC$ là $H\\left(3;-\\frac72\\right)$.",
+   "d": "Tọa độ điểm $M$ thuộc trục hoành thỏa mãn $MA^2+MB^2$ đạt giá trị nhỏ nhất là $M\\left(\\frac12;0\\right)$."
+  },
+  "ma_loi": {
+   "a": "L10_C4_B11_TH057.02",
+   "b": "L10_C4_B9_TH045.01",
+   "c": "L10_C4_B11_TH059.01",
+   "d": "82"
+  },
+  "don_vi_y": {
+   "a": "L10_C4_B11_TH057",
+   "b": "L10_C4_B10_TH052",
+   "c": "L10_C4_B11_TH059",
+   "d": "L10_C4_B10_VD056"
+  },
+  "ma_loi_hai_chieu": true,
+  "loi_giai": "",
+  "de_bai": "Cho tam giác $ABC$ biết $A(2;3)$, $B(-1;4)$ và $C(-1;-2)$.",
+  "co_hinh_ve": false,
+  "hinh_tikz": []
+ },
+ {
+  "so_thu_tu": 22,
+  "generator_id": "CD_L10_C4_TF04",
+  "ma_nang_luc": "L10_C4_B11_TH059",
+  "ngoai_yccd": false,
+  "loai_cau": "TF",
+  "dap_an_dung": {
+   "a": false,
+   "b": false,
+   "c": true,
+   "d": true
+  },
+  "phat_bieu": {
+   "a": "Điểm $H\\left(-\\frac75;\\frac65\\right)$ là hình chiếu vuông góc của điểm $A$ trên đường thẳng $BC$.",
+   "b": "Điểm $E\\left(\\frac{2}{37};-\\frac54\\right)$ là tâm đường tròn ngoại tiếp của tam giác $ABC$.",
+   "c": "Nếu điểm $D(a;b)$ là chân đường phân giác trong kẻ từ đỉnh $A$ đến cạnh $BC$ của tam giác $ABC$ thì $2a-3b=12$.",
+   "d": "Đường thẳng đi qua $A(3;2)$ và cắt tia $Ox$ tại $M$, cắt tia $Oy$ tại $N$ $(M\\ne O,N\\ne O)$ thì diện tích tam giác $OMN$ đạt giá trị nhỏ nhất là $12$."
+  },
+  "ma_loi": {
+   "a": "L10_C4_B11_TH059.01",
+   "b": "82",
+   "c": "88",
+   "d": "85"
+  },
+  "don_vi_y": {
+   "a": "L10_C4_B11_TH059",
+   "b": "L10_C4_B10_VD054",
+   "c": "L10_C4_B10_VD054",
+   "d": "L10_C4_B10_VD056"
+  },
+  "ma_loi_hai_chieu": true,
+  "loi_giai": "",
+  "de_bai": "Cho tam giác $ABC$ có $A(3;2)$, $B(1;-1)$, $C(7;-4)$.",
+  "co_hinh_ve": false,
+  "hinh_tikz": []
+ }
+]

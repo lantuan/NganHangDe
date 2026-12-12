@@ -1,0 +1,17 @@
+{% extends "teacher/_base_gv.html" %}
+{% block title %}Đưa đề lên bằng Excel{% endblock %}
+{% block content %}
+<h1 class="font-headline-md text-headline-md font-bold mb-stack-md">Đưa đề lên bằng Excel</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mb-stack-md">
+1) Tải file mẫu, điền đề (mỗi câu một dòng, phương án sai ghi mã lỗi, xem sheet “Bảng mã lỗi”). 2) Tải file lên. 3) Vào
+<a class="text-primary-container font-semibold" href="/gv/de-da-tao">Đề đã tạo</a> bấm “Giao cho lớp”.</p>
+<p class="mb-stack-md">Tải file mẫu:
+<a class="text-primary-container font-semibold" href="/gv/nap-de-excel/mau/L10_C4">Lớp 10 – chương IV</a> ·
+<a class="text-primary-container font-semibold" href="/gv/nap-de-excel/mau/L11_C4">Lớp 11 – chương IV</a></p>
+{% if ok %}<p class="mb-stack-md" style="color:#15803d">Đã nạp: {{ ok }}. Xem trong <a class="font-semibold" href="/gv/de-da-tao">Đề đã tạo</a>.</p>{% endif %}
+{% if loi %}<div class="mb-stack-md" style="color:#b91c1c;white-space:pre-line">Chưa nạp được, cô sửa các chỗ sau rồi tải lại:
+{{ loi }}</div>{% endif %}
+<form method="post" action="/gv/nap-de-excel" enctype="multipart/form-data">
+<input type="file" name="file" accept=".xlsx" required class="mb-stack-md block">
+<button type="submit" class="px-6 py-2 rounded-full font-semibold border border-outline-variant">Tải đề lên</button></form>
+{% endblock %}

@@ -1,0 +1,547 @@
+[
+ {
+  "so_thu_tu": 1,
+  "generator_id": "CD_L11_C4_MC01",
+  "ma_nang_luc": "L11_C4_B10_NB049",
+  "ngoai_yccd": false,
+  "loai_cau": "MC",
+  "dap_an_dung": "D",
+  "phuong_an": {
+   "A": "$a$ và $b$ không có điểm chung.",
+   "B": "$a$ và $b$ không cùng thuộc một mặt phẳng",
+   "C": "Có nhiều đường thẳng cùng cắt cả $a$ và $b$",
+   "D": "Có 2 đường thẳng $c, d$ song song với nhau và cùng cắt cả $a$ và $b$"
+  },
+  "ma_loi": {
+   "A": "98",
+   "B": "L11_C4_B11_NB055.02",
+   "C": "L11_C4_B11_NB055.02"
+  },
+  "loi_giai": "Nếu $c\\parallel d$ cùng cắt $a$, $b$ thì $a$, $b$ cùng nằm trong mặt phẳng $(c,d)$, mâu thuẫn với chéo nhau.",
+  "de_bai": "Cho hai đường thẳng chéo nhau $a$ và $b$. Chọn khẳng định \\textbf{sai} trong các khẳng định sau:",
+  "co_hinh_ve": false,
+  "hinh_tikz": []
+ },
+ {
+  "so_thu_tu": 2,
+  "generator_id": "CD_L11_C4_MC02",
+  "ma_nang_luc": "L11_C4_B10_NB050",
+  "ngoai_yccd": false,
+  "loai_cau": "MC",
+  "dap_an_dung": "B",
+  "phuong_an": {
+   "A": "$SA$.",
+   "B": "$SB$.",
+   "C": "$SC$.",
+   "D": "$AC$."
+  },
+  "ma_loi": {
+   "A": "L11_C4_B10_TH050.01",
+   "C": "L11_C4_B10_TH050.01",
+   "D": "L11_C4_B10_TH050.01"
+  },
+  "loi_giai": "$S$, $B$ là hai điểm chung nên giao tuyến là $SB$.",
+  "de_bai": "Cho hình chóp tứ giác $S.ABCD.$ Giao tuyến của hai mặt phẳng $(SAB)$ và $(SBC)$ là",
+  "co_hinh_ve": false,
+  "hinh_tikz": []
+ },
+ {
+  "so_thu_tu": 3,
+  "generator_id": "CD_L11_C4_MC03",
+  "ma_nang_luc": "L11_C4_B14_NB069",
+  "ngoai_yccd": false,
+  "loai_cau": "MC",
+  "dap_an_dung": "B",
+  "phuong_an": {
+   "A": "$S$.",
+   "B": "Trung điểm của $SD$.",
+   "C": "$A$.",
+   "D": "$D$."
+  },
+  "ma_loi": {
+   "A": "L11_C4_B14_TH069.01",
+   "C": "L11_C4_B14_TH069.01",
+   "D": "L11_C4_B14_TH069.01"
+  },
+  "loi_giai": "Đường thẳng qua $M$ song song $AB$ (cũng song song $CD$) cắt $SD$ tại trung điểm.",
+  "de_bai": "Cho hình chóp $S.ABCD$ có đáy là hình bình hành. $M$ là trung điểm của $SC$. Hình chiếu song song của điểm $M$ theo phương $AB$ lên mặt phẳng $(SAD)$ là điểm nào sau đây:",
+  "co_hinh_ve": false,
+  "hinh_tikz": []
+ },
+ {
+  "so_thu_tu": 4,
+  "generator_id": "CD_L11_C4_MC04",
+  "ma_nang_luc": "L11_C4_B12_NB058",
+  "ngoai_yccd": false,
+  "loai_cau": "MC",
+  "dap_an_dung": "A",
+  "phuong_an": {
+   "A": "song song hoặc chéo nhau.",
+   "B": "cắt nhau.",
+   "C": "chéo nhau.",
+   "D": "song song."
+  },
+  "ma_loi": {
+   "B": "L11_C4_B12_NB058.01",
+   "C": "L11_C4_B11_NB055.01",
+   "D": "L11_C4_B11_NB055.01"
+  },
+  "loi_giai": "$d$ không có điểm chung với $(\\alpha)$ nên không cắt $d'$: song song hoặc chéo nhau.",
+  "de_bai": "Nếu một đường thẳng $d$ song song với mặt phẳng $(\\alpha)$ và đường thẳng $d'$ chứa trong mặt phẳng $(\\alpha)$ thì $d$ và $d'$ có thể:",
+  "co_hinh_ve": false,
+  "hinh_tikz": []
+ },
+ {
+  "so_thu_tu": 5,
+  "generator_id": "CD_L11_C4_MC05",
+  "ma_nang_luc": "L11_C4_B11_TH056",
+  "ngoai_yccd": false,
+  "loai_cau": "MC",
+  "dap_an_dung": "A",
+  "phuong_an": {
+   "A": "Đường thẳng qua $S$ và song song với $AB$ và $CD$.",
+   "B": "Đường thẳng qua $S$ và song song với $AD$ và $BC$.",
+   "C": "Đường thẳng qua $S$ và giao điểm của $AD$ và $BC$.",
+   "D": "Đường thẳng qua $S$ và giao điểm của $AC$ và $BD$."
+  },
+  "ma_loi": {
+   "B": "L11_C4_B11_TH056.01",
+   "C": "L11_C4_B10_TH050.02",
+   "D": "L11_C4_B10_TH050.02"
+  },
+  "loi_giai": "$(SAB)$, $(SCD)$ chứa $AB\\parallel CD$ nên giao tuyến qua $S$ và song song $AB$, $CD$.",
+  "de_bai": "Cho hình chóp $S.ABCD$ có đáy là $ABCD$ hình thang ($AB\\parallel CD$). Giao tuyến của $(SAB)$ và $(SCD)$ là",
+  "co_hinh_ve": false,
+  "hinh_tikz": []
+ },
+ {
+  "so_thu_tu": 6,
+  "generator_id": "CD_L11_C4_MC06",
+  "ma_nang_luc": "L11_C4_B12_TH059",
+  "ngoai_yccd": false,
+  "loai_cau": "MC",
+  "dap_an_dung": "A",
+  "phuong_an": {
+   "A": "$MN\\parallel(SAB)$.",
+   "B": "$MN\\parallel CD$.",
+   "C": "$MN\\parallel(ABCD)$.",
+   "D": "$MN\\parallel(SCD)$."
+  },
+  "ma_loi": {
+   "B": "86",
+   "C": "L11_C4_B12_TH059.01",
+   "D": "L11_C4_B12_TH059.01"
+  },
+  "loi_giai": "$MN\\subset(SAB)$ nên A sai; $MN\\parallel AB\\parallel CD$ nên B, C, D đúng.",
+  "de_bai": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình thang $(AB\\parallel CD)$. Gọi $M, N$ lần lượt là trung điểm $SA, SB$. Khẳng định nào sau đây \\textbf{sai} ?",
+  "co_hinh_ve": false,
+  "hinh_tikz": []
+ },
+ {
+  "so_thu_tu": 7,
+  "generator_id": "CD_L11_C4_MC07",
+  "ma_nang_luc": "L11_C4_B12_NB058",
+  "ngoai_yccd": false,
+  "loai_cau": "MC",
+  "dap_an_dung": "C",
+  "phuong_an": {
+   "A": "$a$ và $b$ cắt nhau hoặc $a$ và $b$ song song với nhau.",
+   "B": "$a$ và $b$ chéo nhau.",
+   "C": "$a$ song song với $b$, hoặc $a$ cắt $b$, hoặc $a$ và $b$ chéo nhau.",
+   "D": "$a$ và $b$ song song với nhau."
+  },
+  "ma_loi": {
+   "A": "L11_C4_B11_NB055.01",
+   "B": "L11_C4_B11_NB055.01",
+   "D": "L11_C4_B12_NB058.01"
+  },
+  "loi_giai": "Hai đường cùng song song với một mặt phẳng có thể song song, cắt nhau hoặc chéo nhau.",
+  "de_bai": "Cho hai đường thẳng phân biệt $a$ và $b$ cùng song song với $mp(P)$. Mệnh đề nào sau đây đúng ?",
+  "co_hinh_ve": false,
+  "hinh_tikz": []
+ },
+ {
+  "so_thu_tu": 8,
+  "generator_id": "CD_L11_C4_MC08",
+  "ma_nang_luc": "L11_C4_B10_NB050",
+  "ngoai_yccd": false,
+  "loai_cau": "MC",
+  "dap_an_dung": "D",
+  "phuong_an": {
+   "A": "$p$ và $q$ cắt nhau.",
+   "B": "$p$ và $q$ chéo nhau.",
+   "C": "$p$ và $q$ song song.",
+   "D": "Cả ba mệnh đề trên đều sai."
+  },
+  "ma_loi": {
+   "A": "L11_C4_B11_NB055.01",
+   "B": "L11_C4_B11_NB055.01",
+   "C": "L11_C4_B11_NB055.01"
+  },
+  "loi_giai": "$p$, $q$ có thể cắt nhau, song song hoặc chéo nhau nên cả ba mệnh đề đều không luôn đúng.",
+  "de_bai": "Cho hai mặt phẳng $(P)$ và $(Q)$ cắt nhau theo giao tuyến $\\Delta.$ Hai đường thẳng $p$ và $q$ lần lượt nằm trong $(P)$ và $(Q).$ Trong các mệnh đề sau, mệnh đề nào \\textbf{đúng}?",
+  "co_hinh_ve": false,
+  "hinh_tikz": []
+ },
+ {
+  "so_thu_tu": 9,
+  "generator_id": "CD_L11_C4_MC09",
+  "ma_nang_luc": "L11_C4_B12_TH058",
+  "ngoai_yccd": false,
+  "loai_cau": "MC",
+  "dap_an_dung": "C",
+  "phuong_an": {
+   "A": "Nếu $b\\parallel(\\alpha)$ thì $b\\parallel a.$",
+   "B": "Nếu $b$ cắt $(\\alpha)$ thì $b$ cắt $a.$",
+   "C": "Nếu $b\\parallel a$ thì $b\\parallel(\\alpha).$",
+   "D": "Nếu $b$ cắt $(\\alpha)$ và $(\\beta)$ chứa $b$ thì giao tuyến của $(\\alpha)$ và $(\\beta)$ là đường thẳng cắt cả $a$ và $b.$"
+  },
+  "ma_loi": {
+   "A": "L11_C4_B12_NB058.01",
+   "B": "L11_C4_B12_NB058.01",
+   "D": "L11_C4_B10_TH050.02"
+  },
+  "loi_giai": "A: $b\\parallel a$ hoặc chéo nhau. B: cắt $a$ hoặc chéo nhau.",
+  "de_bai": "Cho đường thẳng $a$ nằm trong mặt phẳng $(\\alpha)$. Giả sử đường thẳng $b$ không nằm trong mặt phẳng $(\\alpha)$. Mệnh đề nào sau đây \\textbf{đúng}?",
+  "co_hinh_ve": false,
+  "hinh_tikz": []
+ },
+ {
+  "so_thu_tu": 10,
+  "generator_id": "CD_L11_C4_MC10",
+  "ma_nang_luc": "L11_C4_B13_NB064",
+  "ngoai_yccd": false,
+  "loai_cau": "MC",
+  "dap_an_dung": "C",
+  "phuong_an": {
+   "A": "Nếu một mặt phẳng cắt mặt phẳng $(P)$ thì nó cắt mặt phẳng $(Q).$",
+   "B": "Nếu một đường thẳng cắt mặt phẳng $(P)$ thì nó cắt mặt phẳng $(Q).$",
+   "C": "Nếu một đường thẳng nằm trên $(P)$ thì nó song song với mọi đường thẳng nằm trên $(Q).$",
+   "D": "Mọi đường thẳng nằm trên $(P)$ đều song song với $(Q).$"
+  },
+  "ma_loi": {
+   "A": "L11_C4_B13_TH064.02",
+   "B": "L11_C4_B13_TH064.01",
+   "D": "L11_C4_B13_TH064.03"
+  },
+  "loi_giai": "Hai đường thẳng nằm trên hai mặt phẳng song song có thể song song hoặc chéo nhau nên C sai.",
+  "de_bai": "Cho hai mặt phẳng song song $(P)$ và $(Q)$, mệnh đề nào sau đây sai?",
+  "co_hinh_ve": false,
+  "hinh_tikz": []
+ },
+ {
+  "so_thu_tu": 11,
+  "generator_id": "CD_L11_C4_MC11",
+  "ma_nang_luc": "L11_C4_B13_TH063",
+  "ngoai_yccd": false,
+  "loai_cau": "MC",
+  "dap_an_dung": "D",
+  "phuong_an": {
+   "A": "$(BCB')$.",
+   "B": "$(D'AC)$.",
+   "C": "$(B'CD')$.",
+   "D": "$(CB'A)$."
+  },
+  "ma_loi": {
+   "A": "L11_C4_B13_TH063.01",
+   "B": "L11_C4_B13_TH063.01",
+   "C": "L11_C4_B13_TH063.01"
+  },
+  "loi_giai": "$A'D\\parallel B'C$, $A'C'\\parallel AC$ nên $(A'DC')\\parallel(CB'A)$.",
+  "de_bai": "Cho hình hộp $ABCD.A'B'C'D'$. Mặt phẳng $(A'DC')$ song song với mặt phẳng nào sau đây?",
+  "co_hinh_ve": false,
+  "hinh_tikz": []
+ },
+ {
+  "so_thu_tu": 12,
+  "generator_id": "CD_L11_C4_MC12",
+  "ma_nang_luc": "L11_C4_B13_TH064",
+  "ngoai_yccd": false,
+  "loai_cau": "MC",
+  "dap_an_dung": "D",
+  "phuong_an": {
+   "A": "$\\Delta$ song song $SA$.",
+   "B": "$\\Delta$ song song $SB$.",
+   "C": "$\\Delta$ cắt $SI$.",
+   "D": "$\\Delta$ đi qua trung điểm của $SA$."
+  },
+  "ma_loi": {
+   "A": "L11_C4_B13_TH064.02",
+   "B": "L11_C4_B13_TH064.02",
+   "C": "L11_C4_B13_TH064.01"
+  },
+  "loi_giai": "$\\Delta\\parallel SI$ và qua $M$; gọi $G$ là trung điểm $SA$ thì $GM\\parallel SI$ nên $\\Delta$ đi qua $G$.",
+  "de_bai": "Cho hình chóp $S.ABC$. $I$ là trung điểm của $AB$; $M$ là trung điểm của $AI$; mặt phẳng $(\\alpha)$ đi qua điểm $M$ và song song với mặt phẳng $(SIC)$; $\\Delta$ là giao tuyến của hai mặt phẳng $(\\alpha)$ và $(SAB)$. Khẳng định nào đúng?",
+  "co_hinh_ve": false,
+  "hinh_tikz": []
+ },
+ {
+  "so_thu_tu": 13,
+  "generator_id": "CD_L11_C4_MC13",
+  "ma_nang_luc": "L11_C4_B13_NB066",
+  "ngoai_yccd": false,
+  "loai_cau": "MC",
+  "dap_an_dung": "B",
+  "phuong_an": {
+   "A": "24",
+   "B": "36",
+   "C": "14",
+   "D": "48"
+  },
+  "ma_loi": {
+   "A": "L11_C4_B13_TH066.01",
+   "C": "L11_C4_B13_TH066.01",
+   "D": "L11_C4_B13_TH066.01"
+  },
+  "loi_giai": "Số cạnh $=3\\cdot12=36$.",
+  "de_bai": "Cho hình lăng trụ có đáy là đa giác 12 cạnh. Tìm số cạnh của hình lăng trụ đó.",
+  "co_hinh_ve": false,
+  "hinh_tikz": []
+ },
+ {
+  "so_thu_tu": 14,
+  "generator_id": "CD_L11_C4_MC14",
+  "ma_nang_luc": "L11_C4_B10_TH051",
+  "ngoai_yccd": false,
+  "loai_cau": "MC",
+  "dap_an_dung": "C",
+  "phuong_an": {
+   "A": "Điểm $S$.",
+   "B": "Điểm $M$.",
+   "C": "Giao điểm $E$ của $AB$ và $CD$.",
+   "D": "Giao điểm của $CD$ và $SB$."
+  },
+  "ma_loi": {
+   "A": "L11_C4_B10_TH051.01",
+   "B": "L11_C4_B10_TH051.01",
+   "D": "L11_C4_B10_TH051.01"
+  },
+  "loi_giai": "Trong $(ABCD)$: $E=AB\\cap CD$, $E\\in AB\\subset(SAB)$.",
+  "de_bai": "Cho hình chóp tứ giác $S.ABCD$ có đáy không là hình thang. Gọi $M$ là trung điểm của $SA$. Xác định giao điểm của $CD$ với mặt phẳng $(SAB)$.",
+  "co_hinh_ve": false,
+  "hinh_tikz": []
+ },
+ {
+  "so_thu_tu": 15,
+  "generator_id": "CD_L11_C4_MC15",
+  "ma_nang_luc": "L11_C4_B10_TH050",
+  "ngoai_yccd": false,
+  "loai_cau": "MC",
+  "dap_an_dung": "B",
+  "phuong_an": {
+   "A": "Đường thẳng qua $S$ và song song với $AB$.",
+   "B": "Đường thẳng $SE$, với $E$ là giao điểm của $AB$ và $CD$.",
+   "C": "Đường thẳng $SG$, với $G$ là giao điểm của $AC$ và $BD$.",
+   "D": "Đường thẳng $SM$."
+  },
+  "ma_loi": {
+   "A": "L11_C4_B11_TH056.01",
+   "C": "L11_C4_B10_TH050.02",
+   "D": "L11_C4_B10_TH050.02"
+  },
+  "loi_giai": "Hai điểm chung: $S$ và $E=AB\\cap CD$.",
+  "de_bai": "Cho hình chóp tứ giác $S.ABCD$ có đáy không là hình thang. Gọi $M$ là trung điểm của $SA$. Xác định giao tuyến của hai mặt phẳng $(SAB)$ và $(SCD)$.",
+  "co_hinh_ve": false,
+  "hinh_tikz": []
+ },
+ {
+  "so_thu_tu": 16,
+  "generator_id": "CD_L11_C4_MC16",
+  "ma_nang_luc": "L11_C4_B10_TH050",
+  "ngoai_yccd": false,
+  "loai_cau": "MC",
+  "dap_an_dung": "C",
+  "phuong_an": {
+   "A": "Đường thẳng $CM$.",
+   "B": "Đường thẳng $CS$.",
+   "C": "Đường thẳng $CG$, với $G$ là giao điểm của $ME$ và $SB$, $E$ là giao điểm của $AB$ và $CD$.",
+   "D": "Đường thẳng qua $C$ và song song với $SB$."
+  },
+  "ma_loi": {
+   "A": "L11_C4_B10_TH050.02",
+   "B": "L11_C4_B10_TH050.02",
+   "D": "L11_C4_B11_TH056.01"
+  },
+  "loi_giai": "Hai điểm chung: $C$ và $G=ME\\cap SB$.",
+  "de_bai": "Cho hình chóp tứ giác $S.ABCD$ có đáy không là hình thang. Gọi $M$ là trung điểm của $SA$. Xác định giao tuyến của hai mặt phẳng $(MCD)$ và $(SBC)$.",
+  "co_hinh_ve": false,
+  "hinh_tikz": []
+ },
+ {
+  "so_thu_tu": 17,
+  "generator_id": "CD_L11_C4_MC17",
+  "ma_nang_luc": "L11_C4_B12_TH059",
+  "ngoai_yccd": false,
+  "loai_cau": "MC",
+  "dap_an_dung": "C",
+  "phuong_an": {
+   "A": "1",
+   "B": "2",
+   "C": "3",
+   "D": "4"
+  },
+  "ma_loi": {
+   "A": "L11_C4_B12_TH059.01",
+   "B": "L11_C4_B12_TH059.01",
+   "D": "L11_C4_B12_NB058.01"
+  },
+  "loi_giai": "$GG'\\parallel MN\\parallel AD\\parallel BC$ nên $GG'$ song song $(ABCD)$, $(SAD)$, $(SBC)$: 3 mặt phẳng.",
+  "de_bai": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình thang $(AD\\parallel BC)$. Gọi $M, N$ lần lượt là trung điểm của $AB$ và $CD$, $G, G'$ lần lượt là trọng tâm tam giác $SAB$ và $SCD$. Trong các mặt của hình chóp $S.ABCD$, có bao nhiêu mặt phẳng song song với đường thẳng $GG'$?",
+  "co_hinh_ve": false,
+  "hinh_tikz": []
+ },
+ {
+  "so_thu_tu": 18,
+  "generator_id": "CD_L11_C4_MC18",
+  "ma_nang_luc": "L11_C4_B13_TH065",
+  "ngoai_yccd": false,
+  "loai_cau": "MC",
+  "dap_an_dung": "B",
+  "phuong_an": {
+   "A": "36 cm",
+   "B": "54 cm",
+   "C": "150 cm",
+   "D": "33,75 cm"
+  },
+  "ma_loi": {
+   "A": "84",
+   "C": "83",
+   "D": "84"
+  },
+  "loi_giai": "Mặt nước song song đáy: chiều cao nước $=90\\cdot\\frac35=54$ cm.",
+  "de_bai": "Lòng của một bể nước có dạng hình hộp chữ nhật với chiều cao là 90 cm. Để xác định chiều cao mực nước trong bể, bạn Minh lấy một thanh thước thẳng đủ dài cắm xiên vào bể sao cho một đầu thước chạm đáy bể, thân thước tựa vào mép trên của thành bể và đánh dấu lại điểm tựa này. Sau đó, Minh rút thước lên và đo thấy tỉ số giữa độ dài phần thước bị ướt (chìm trong nước) và độ dài từ đầu thước chạm đáy đến điểm đánh dấu là $\\frac35$. Tính chiều cao của mực nước trong bể.",
+  "co_hinh_ve": false,
+  "hinh_tikz": []
+ },
+ {
+  "so_thu_tu": 19,
+  "generator_id": "CD_L11_C4_MC19",
+  "ma_nang_luc": "L11_C4_B14_TH069",
+  "ngoai_yccd": false,
+  "loai_cau": "MC",
+  "dap_an_dung": "C",
+  "phuong_an": {
+   "A": "4",
+   "B": "6",
+   "C": "12",
+   "D": "3"
+  },
+  "ma_loi": {
+   "A": "83",
+   "B": "L11_C4_B14_TH069.01",
+   "D": "83"
+  },
+  "loi_giai": "$\\frac{OP}{OB}=\\frac23$, $\\frac{OQ}{OD}=\\frac12$, $OB=OD$ nên $\\frac{OP}{OQ}=\\frac43$, $a\\cdot b=12$.",
+  "de_bai": "Cho hình chóp $S.ABCD$ đáy là hình bình hành tâm $O$. Gọi $N$ là trung điểm $SD$. Trên cạnh $SB$ lấy điểm $M$ sao cho $SM=2MB$. Hình chiếu của $M, N$ qua phép chiếu song song lên mặt phẳng chiếu $(ABCD)$ theo phương của đường thẳng $SO$ lần lượt là $P, Q$. Tỉ số $\\frac{OP}{OQ}=\\frac{a}{b}$ với $\\frac{a}{b}$ là phân số tối giản thì $a.b$ bằng mấy?",
+  "co_hinh_ve": false,
+  "hinh_tikz": []
+ },
+ {
+  "so_thu_tu": 20,
+  "generator_id": "CD_L11_C4_TF01",
+  "ma_nang_luc": "L11_C4_B10_NB049",
+  "ngoai_yccd": false,
+  "loai_cau": "TF",
+  "dap_an_dung": {
+   "a": true,
+   "b": true,
+   "c": false,
+   "d": true
+  },
+  "phat_bieu": {
+   "a": "Hai đường thẳng $AD$ và $BC$ cắt nhau.",
+   "b": "Hai đường thẳng $SD$ và $AB$ chéo nhau.",
+   "c": "Giao tuyến của $(SAD)$ và $(SBC)$ song song $AD$.",
+   "d": "Giao tuyến của $(SAB)$ và $(SCD)$ song song $CD$."
+  },
+  "ma_loi": {
+   "a": "L11_C4_B11_NB055.01",
+   "b": "L11_C4_B11_NB055.02",
+   "c": "L11_C4_B11_TH056.01",
+   "d": "L11_C4_B11_TH056.01"
+  },
+  "don_vi_y": {
+   "a": "L11_C4_B10_NB049",
+   "b": "L11_C4_B10_NB049",
+   "c": "L11_C4_B10_TH050",
+   "d": "L11_C4_B11_TH056"
+  },
+  "ma_loi_hai_chieu": true,
+  "loi_giai": "",
+  "de_bai": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình thang $(AB\\parallel CD,\\ AB>CD)$.",
+  "co_hinh_ve": false,
+  "hinh_tikz": []
+ },
+ {
+  "so_thu_tu": 21,
+  "generator_id": "CD_L11_C4_TF02",
+  "ma_nang_luc": "L11_C4_B12_NB058",
+  "ngoai_yccd": false,
+  "loai_cau": "TF",
+  "dap_an_dung": {
+   "a": false,
+   "b": true,
+   "c": true,
+   "d": true
+  },
+  "phat_bieu": {
+   "a": "$NG\\parallel(SCP)$.",
+   "b": "$MN$ song song với $(SCD)$.",
+   "c": "$NG$ song song với $(SAC)$.",
+   "d": "Mặt phẳng chứa $MN$ và song song với $SD$ cắt $SA$ tại $I$ thì $\\frac{SI}{SA}=\\frac23$."
+  },
+  "ma_loi": {
+   "a": "L11_C4_B12_NB058.01",
+   "b": "L11_C4_B13_TH065.01",
+   "c": "87",
+   "d": "L11_C4_B13_TH065.01"
+  },
+  "don_vi_y": {
+   "a": "L11_C4_B12_NB058",
+   "b": "L11_C4_B12_TH059",
+   "c": "L11_C4_B12_TH059",
+   "d": "L11_C4_B13_TH065"
+  },
+  "ma_loi_hai_chieu": true,
+  "loi_giai": "",
+  "de_bai": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành. Lấy điểm $M$ trên cạnh $AD$ sao cho $AD=3AM$. Gọi $G,N$ theo thứ tự là trọng tâm các tam giác $SAB, ABC$, $P$ là trung điểm của cạnh $AB$. Các mệnh đề sau đúng hay sai?",
+  "co_hinh_ve": false,
+  "hinh_tikz": []
+ },
+ {
+  "so_thu_tu": 22,
+  "generator_id": "CD_L11_C4_TF03",
+  "ma_nang_luc": "L11_C4_B13_TH063",
+  "ngoai_yccd": false,
+  "loai_cau": "TF",
+  "dap_an_dung": {
+   "a": true,
+   "b": true,
+   "c": false,
+   "d": false
+  },
+  "phat_bieu": {
+   "a": "$(OMN)\\parallel(SCD)$.",
+   "b": "$CP\\parallel(OMN)$.",
+   "c": "$(OMP)\\cap(SBC)=d$.",
+   "d": "Hai mặt phẳng $(OMP)$ và $(SBC)$ cắt nhau theo một giao tuyến $d$."
+  },
+  "ma_loi": {
+   "a": "L11_C4_B13_TH063.01",
+   "b": "L11_C4_B13_TH064.03",
+   "c": "L11_C4_B13_TH063.01",
+   "d": "L11_C4_B13_TH063.01"
+  },
+  "don_vi_y": {
+   "a": "L11_C4_B13_TH063",
+   "b": "L11_C4_B13_TH064",
+   "c": "L11_C4_B13_TH063",
+   "d": "L11_C4_B13_TH063"
+  },
+  "ma_loi_hai_chieu": true,
+  "loi_giai": "",
+  "de_bai": "Cho hình chóp $S.ABCD$, có đáy $ABCD$ là hình bình hành tâm $O$. Gọi $M,N$ lần lượt là trung điểm $SA, BC$, $P\\in SD$.",
+  "co_hinh_ve": false,
+  "hinh_tikz": []
+ }
+]

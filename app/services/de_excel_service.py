@@ -1,0 +1,265 @@
+"""
+GIÁO VIÊN TỰ ĐƯA ĐỀ LÊN BẰNG FILE EXCEL (CLAUDE THEM 12/12/2026 - cô Lan duyệt lại). Không dùng AI.
+
+Cô tải file mẫu (đã có bảng mã lỗi của chương), điền đề: mỗi câu một dòng, mỗi phương án sai ghi MÃ LỖI (hoặc để trống),
+rồi tải lên. Hệ thống kiểm tra từng ô (đơn vị, mã lỗi có trong bảng chương), nếu đúng thì tạo đề trong "Đề đã tạo" với tệp đáp án
+cùng định dạng đề sinh từ ngân hàng -> giao cho lớp, làm bài, chấm, phân tích dùng nguyên không sửa.
+
+Cách ghi mã lỗi trong ô:  "037.02" (đơn vị 037, lỗi số 02) · "86" (lỗi chung .80-.96, .98, .99, .00) · hoặc mã đầy đủ.
+Chương hiện hỗ trợ: các chương có bảng trong data/ma_loi (nay: L10_C4, L11_C4).
+"""
+import io
+import json
+import re
+import uuid
+from pathlib import Path
+
+from app.core.supabase import supabase_admin as supabase
+from app.services import history_service
+
+GOC = Path(__file__).resolve().parent.parent.parent
+THU_MUC_DE = GOC / "data" / "de_tai_len"
+CHUONG_HO_TRO = ("L10_C4", "L11_C4")
+_RE_MNL = re.compile(r"L\d+_C\d+_B(\d+)_(?:NB|TH|VDC|VD)(\d+)")
+_RE_DV = re.compile(r"(?:B\d+_)?(\d{3})")
+_DAU_DUNG = {"Đ", "ĐÚNG", "DUNG", "D", "TRUE", "1", "T"}
+_DAU_SAI = {"S", "SAI", "FALSE", "0", "F"}
+
+
+def _json(duong):
+    return json.loads(Path(duong).read_text(encoding="utf-8"))
+
+
+def _don_vi(chuong: str) -> dict:
+    """{'037': {'bai': '7', 'ma_nang_luc': 'L10_C4_B7_NB037'}} theo chương trình."""
+    lop = chuong.split("_")[0][1:]
+    kq = {}
+    for x in _json(GOC / "data" / "curriculum" / f"toan{lop}" / f"{chuong}.json"):
+        m = _RE_MNL.fullmatch(x["id"])
+        if m:
+            kq.setdefault(m.group(2), {"bai": m.group(1), "ma_nang_luc": x["id"]})
+    return kq
+
+
+def _bang(chuong: str) -> dict:
+    return _json(GOC / "data" / "ma_loi" / f"{chuong}.json")
+
+
+def _ma_chung() -> dict:
+    return {k: v for k, v in _json(GOC / "data" / "ma_loi" / "CHUNG_TOAN.json").items() if not k.startswith("_")}
+
+
+def _chuan_ma(gia_tri, chuong: str, dv: dict, bang: dict, chung: dict):
+    """Ô mã lỗi -> (khoá lưu vào đáp án, None) hoặc (None, thông báo lỗi). Ô trống -> ('', None)."""
+    s = str(gia_tri or "").strip()
+    if not s:
+        return "", None
+    if re.fullmatch(r"\d{2}", s):
+        if s in ("00", "97", "98", "99") or s in chung:
+            return s, None
+        return None, f"mã chung .{s} chưa có trong bảng (có .80–.90, .98, .99, .00)"
+    m = re.fullmatch(r"(?:B\d+_)?(\d{3})\.(\d{2})", s)
+    if m:
+        nnn, nn = m.groups()
+        if nnn not in dv:
+            return None, f"đơn vị {nnn} không có trong chương {chuong}"
+        key = f"{chuong}_B{dv[nnn]['bai']}_{nnn}"
+        if nn not in (bang.get(key, {}).get("ma") or {}):
+            return None, f"đơn vị {nnn} không có mã .{nn}"
+        mnl = dv[nnn]["ma_nang_luc"]
+        return f"{mnl}.{nn}", None
+    m = re.fullmatch(r"(L\d+_C\d+_B\d+_(?:NB|TH|VDC|VD)(\d{3}))\.(\d{2})", s)
+    if m and m.group(2) in dv and m.group(3) in (bang.get(f"{chuong}_B{dv[m.group(2)]['bai']}_{m.group(2)}", {}).get("ma") or {}):
+        return s, None
+    return None, f"không hiểu mã “{s}” (ghi dạng 037.02 hoặc 86)"
+
+
+def _don_vi_o(gia_tri, dv: dict, chuong: str):
+    m = _RE_DV.search(str(gia_tri or ""))
+    if not m or m.group(1) not in dv:
+        return None
+    return dv[m.group(1)]["ma_nang_luc"]
+
+
+def _bool(gia_tri):
+    s = str(gia_tri or "").strip().upper()
+    return True if s in _DAU_DUNG else False if s in _DAU_SAI else None
+
+
+# ---------------------------------------------------------------- FILE MẪU
+def tao_mau(chuong: str) -> bytes:
+    from openpyxl import Workbook
+    from openpyxl.styles import Font, PatternFill, Alignment
+    if chuong not in CHUONG_HO_TRO:
+        raise ValueError("Chương chưa hỗ trợ")
+    dv, bang, chung = _don_vi(chuong), _bang(chuong), _ma_chung()
+    wb = Workbook()
+    dam, nen = Font(bold=True), PatternFill("solid", fgColor="E8EEF9")
+
+    def tieu_de(ws, cot, rong):
+        ws.append(cot)
+        for i, c in enumerate(ws[1], 1):
+            c.font, c.fill = dam, nen
+            ws.column_dimensions[c.column_letter].width = rong[i - 1]
+            c.alignment = Alignment(wrap_text=True, vertical="top")
+
+    ws = wb.active; ws.title = "Thông tin"
+    ws.append(["Tiêu đề đề", f"Đề kiểm tra chương IV ({chuong[:3]})"])
+    ws.append(["Chương", chuong])
+    ws.append([])
+    ws.append(["Cách điền", "Mỗi câu một dòng. Công thức viết LaTeX trong $...$. Đáp án MC: A/B/C/D. Đúng/Sai: Đ hoặc S."])
+    ws.append(["Mã lỗi", "Mỗi phương án SAI ghi một mã: 037.02 (đơn vị 037, lỗi 02, xem sheet “Bảng mã lỗi”) hoặc 86 (lỗi chung). Để trống nếu không muốn gắn."])
+    ws.append(["Đơn vị", "Đơn vị kiến thức của câu: ghi 3 số, vd 040. Câu Đúng/Sai: mỗi ý ghi đơn vị riêng."])
+    ws.column_dimensions["A"].width = 14; ws.column_dimensions["B"].width = 100
+    for r in ws.iter_rows(min_row=1, max_row=6):
+        r[0].font = dam
+
+    ws = wb.create_sheet("Trắc nghiệm")
+    tieu_de(ws, ["Câu", "Đề bài", "A", "B", "C", "D", "Đáp án", "Đơn vị", "Mã lỗi A", "Mã lỗi B", "Mã lỗi C", "Mã lỗi D", "Lời giải"],
+            [6, 60, 22, 22, 22, 22, 9, 9, 11, 11, 11, 11, 50])
+    if chuong == "L10_C4":
+        ws.append([1, "Cho hình bình hành $ABCD$. Vectơ $\\overrightarrow{AB}+\\overrightarrow{AD}$ bằng", "$\\overrightarrow{AC}$", "$\\overrightarrow{BD}$",
+                   "$\\overrightarrow{CA}$", "$\\overrightarrow{DB}$", "A", "040", "", "040.01", "040.01", "040.01", "Quy tắc hình bình hành."])
+    else:
+        ws.append([1, "Hai mặt phẳng phân biệt có điểm chung thì giao nhau theo", "một điểm", "một đường thẳng", "hai điểm", "một mặt phẳng", "B", "048",
+                   "048.03", "", "048.03", "048.03", "Giao của hai mặt phẳng phân biệt là một đường thẳng."])
+
+    ws = wb.create_sheet("Đúng-Sai")
+    tieu_de(ws, ["Câu", "Đề bài (câu dẫn)", "Ý", "Phát biểu", "Đ/S", "Đơn vị", "Mã lỗi", "Lời giải"], [6, 60, 5, 60, 7, 9, 11, 40])
+
+    ws = wb.create_sheet("Bảng mã lỗi")
+    tieu_de(ws, ["Ghi trong ô", "Loại", "Tên lỗi", "Sai gì", "Cách sửa"], [14, 7, 40, 70, 70])
+    for key, v in bang.items():
+        if key == "_meta":
+            continue
+        nnn = key.rsplit("_", 1)[1]
+        ws.append([f"— {nnn}: {v['ten_don_vi']}"])
+        ws.cell(ws.max_row, 1).font = dam
+        for nn, m in v["ma"].items():
+            ws.append([f"{nnn}.{nn}", m["loai"], m["ten"], m["mo_ta"], m["cach_sua"]])
+    ws.append(["— Lỗi chung (mọi chương)"]); ws.cell(ws.max_row, 1).font = dam
+    for nn, m in sorted(chung.items()):
+        ws.append([nn, m["loai"], m["ten"], m["mo_ta"], m["cach_sua"]])
+    ws.append(["98", "", "Đọc đề chưa kĩ", "Không tính vào đơn vị kiến thức, báo là thói quen ẩu.", ""])
+    ws.append(["99", "", "Bỏ trống", "Hệ thống tự gán khi học sinh bỏ trống.", ""])
+    ws.append(["00", "", "Sai chưa phân loại", "Dùng khi phương án sai không thuộc mã nào.", ""])
+    buf = io.BytesIO(); wb.save(buf)
+    return buf.getvalue()
+
+
+# ---------------------------------------------------------------- ĐỌC FILE
+def doc_file(noi_dung: bytes):
+    """Trả (tieu_de, chuong, danh_sach_dap_an, [lỗi]). Có lỗi thì không nạp."""
+    from openpyxl import load_workbook
+    loi = []
+    try:
+        wb = load_workbook(io.BytesIO(noi_dung), data_only=True)
+    except Exception:
+        return None, None, [], ["Không đọc được file. Hãy tải file mẫu (.xlsx) và điền vào đó."]
+    for ten in ("Thông tin", "Trắc nghiệm", "Đúng-Sai"):
+        if ten not in wb.sheetnames:
+            return None, None, [], [f"Thiếu sheet “{ten}”. Hãy dùng file mẫu."]
+    tt = {str(r[0] or "").strip(): r[1] for r in wb["Thông tin"].iter_rows(min_row=1, max_row=3, values_only=True)}
+    tieu = str(tt.get("Tiêu đề đề") or "").strip()
+    chuong = str(tt.get("Chương") or "").strip()
+    if not tieu:
+        loi.append("Thông tin: thiếu Tiêu đề đề.")
+    if chuong not in CHUONG_HO_TRO:
+        return tieu, chuong, [], loi + [f"Thông tin: Chương phải là một trong {', '.join(CHUONG_HO_TRO)}."]
+    dv, bang, chung = _don_vi(chuong), _bang(chuong), _ma_chung()
+    ds, da_co = [], set()
+
+    for r in wb["Trắc nghiệm"].iter_rows(min_row=2, values_only=True):
+        r = list(r) + [None] * (13 - len(r))
+        stt, de_bai, a, b, c, d, dap, don_vi = r[:8]
+        if not str(de_bai or "").strip():
+            continue
+        n = f"Trắc nghiệm, câu {stt}"
+        if stt in da_co:
+            loi.append(f"{n}: trùng số câu.")
+        da_co.add(stt)
+        ops = {k: str(v).strip() for k, v in zip("ABCD", (a, b, c, d)) if str(v or "").strip()}
+        dap = str(dap or "").strip().upper()
+        if len(ops) < 4:
+            loi.append(f"{n}: thiếu phương án (cần đủ A, B, C, D).")
+        if dap not in ops:
+            loi.append(f"{n}: Đáp án phải là A/B/C/D.")
+        mnl = _don_vi_o(don_vi, dv, chuong)
+        if not mnl:
+            loi.append(f"{n}: Đơn vị “{don_vi}” không có trong chương {chuong} (ghi 3 số, vd 040).")
+        ml = {}
+        for k, o in zip("ABCD", r[8:12]):
+            if k == dap:
+                continue
+            khoa, e = _chuan_ma(o, chuong, dv, bang, chung)
+            if e:
+                loi.append(f"{n}, mã lỗi {k}: {e}.")
+            elif khoa:
+                ml[k] = khoa
+        ds.append({"loai_cau": "MC", "tmp": stt, "ma_nang_luc": mnl, "de_bai": str(de_bai).strip(), "phuong_an": ops, "dap_an_dung": dap,
+                   "ma_loi": ml, "loi_giai": str(r[12] or "").strip()})
+
+    tf = {}
+    for r in wb["Đúng-Sai"].iter_rows(min_row=2, values_only=True):
+        r = list(r) + [None] * (8 - len(r))
+        stt, de_bai, y, pb, ds_, don_vi, ma, ll = r[:8]
+        if not str(pb or "").strip():
+            continue
+        n = f"Đúng-Sai, câu {stt} ý {y}"
+        y = str(y or "").strip().lower()
+        if y not in ("a", "b", "c", "d"):
+            loi.append(f"{n}: Ý phải là a/b/c/d.")
+            continue
+        dung = _bool(ds_)
+        if dung is None:
+            loi.append(f"{n}: Đ/S phải là Đ hoặc S.")
+        mnl = _don_vi_o(don_vi, dv, chuong)
+        if not mnl:
+            loi.append(f"{n}: Đơn vị “{don_vi}” không có trong chương {chuong}.")
+        khoa, e = _chuan_ma(ma, chuong, dv, bang, chung)
+        if e:
+            loi.append(f"{n}, mã lỗi: {e}.")
+        c = tf.setdefault(stt, {"de_bai": str(de_bai or "").strip(), "y": {}, "ll": str(ll or "").strip()})
+        if not c["de_bai"] and de_bai:
+            c["de_bai"] = str(de_bai).strip()
+        if y in c["y"]:
+            loi.append(f"{n}: trùng ý.")
+        c["y"][y] = (str(pb).strip(), dung, mnl, khoa)
+    for stt, c in tf.items():
+        if len(c["y"]) != 4:
+            loi.append(f"Đúng-Sai, câu {stt}: cần đủ 4 ý a, b, c, d.")
+        if not c["de_bai"]:
+            loi.append(f"Đúng-Sai, câu {stt}: thiếu đề bài (câu dẫn).")
+        ys = sorted(c["y"])
+        mnl0 = next((c["y"][y][2] for y in ys if c["y"][y][2]), None)
+        ds.append({"loai_cau": "TF", "tmp": stt, "ma_nang_luc": mnl0, "de_bai": c["de_bai"],
+                   "dap_an_dung": {y: c["y"][y][1] for y in ys}, "phat_bieu": {y: c["y"][y][0] for y in ys},
+                   "ma_loi": {y: c["y"][y][3] for y in ys if c["y"][y][3]},
+                   "don_vi_y": {y: c["y"][y][2] for y in ys if c["y"][y][2]},
+                   "ma_loi_hai_chieu": True, "loi_giai": c["ll"]})
+    if not ds:
+        loi.append("Chưa có câu hỏi nào (sheet Trắc nghiệm / Đúng-Sai đang trống).")
+    ds.sort(key=lambda x: (x["loai_cau"] != "MC", x["tmp"] if isinstance(x["tmp"], (int, float)) else 0))
+    for i, c in enumerate(ds, 1):
+        c.pop("tmp", None)
+        c.update({"so_thu_tu": i, "generator_id": f"XL_{chuong}_{c['loai_cau']}{i:02d}", "ngoai_yccd": False,
+                  "co_hinh_ve": False, "hinh_tikz": []})
+    return tieu, chuong, ds, loi
+
+
+# ---------------------------------------------------------------- NẠP
+def nap(user_id: str, noi_dung: bytes) -> dict:
+    """Trả {'de_id', 'so_cau', 'tieu_de'} hoặc ném ValueError(danh sách lỗi, mỗi dòng một lỗi)."""
+    tieu, chuong, ds, loi = doc_file(noi_dung)
+    if loi:
+        raise ValueError("\n".join(loi[:15]) + (f"\n… còn {len(loi) - 15} lỗi nữa." if len(loi) > 15 else ""))
+    de_id = history_service.luu_de_da_sinh(
+        user_id=user_id, conversation_id=str(uuid.uuid4()), lop=chuong[1:3], role="teacher", loai_he_so=None, ki_thi=None,
+        pham_vi_chuong=chuong, blueprint={"tieu_de": tieu, "tai_len_excel": chuong})
+    if not de_id:
+        raise RuntimeError("Không lưu được đề (xem log máy chủ).")
+    THU_MUC_DE.mkdir(parents=True, exist_ok=True)
+    duong = THU_MUC_DE / f"{de_id}_dapan.json"
+    duong.write_text(json.dumps(ds, ensure_ascii=False, indent=1), encoding="utf-8")
+    history_service.luu_file_de(de_id, "dapan_json", str(duong))
+    return {"de_id": de_id, "so_cau": len(ds), "tieu_de": tieu}

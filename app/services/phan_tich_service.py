@@ -117,6 +117,19 @@ def _ma_chung_chuong(chuong: str) -> dict:
     return (json.loads(p.read_text(encoding="utf-8")).get("_meta") or {}).get("ma_chung") or {}
 
 
+@lru_cache(maxsize=None)
+def _ma_chung_toan() -> dict:
+    """data/ma_loi/CHUNG_TOAN.json -> {'80': {...}, ...}: lỗi chung của toán (khoá 80-96), không theo lớp, chương."""
+    p = GOC / "data" / "ma_loi" / "CHUNG_TOAN.json"
+    if not p.exists():
+        return {}
+    return {k: v for k, v in json.loads(p.read_text(encoding="utf-8")).items() if not k.startswith("_")}
+
+
+def la_ma_chung_toan(nn: str | None) -> bool:
+    return bool(nn) and nn.isdigit() and 80 <= int(nn) <= 96
+
+
 def tra_ma_loi(ma_loi_day_du: str) -> dict | None:
     """'L10_C4_B7_TH037.01' -> mục trong bảng mã lỗi (ten, cach_sua, ...) hoặc None (chưa mã hoá/00/99)."""
     t = tach_ma_loi(ma_loi_day_du)
@@ -124,6 +137,8 @@ def tra_ma_loi(ma_loi_day_du: str) -> dict | None:
     if not n:
         return None
     chuong = "_".join(n[0].split("_")[:2])
+    if la_ma_chung_toan(t[1]):                 # .80-.96: bảng lỗi chung của toán
+        return _ma_chung_toan().get(t[1])
     if t[1] == MA_DOC_DE:                      # mã chung, không nằm trong bảng của đơn vị nào
         return _ma_chung_chuong(chuong).get(MA_DOC_DE)
     if t[1] == MA_HIEM:
@@ -195,7 +210,25 @@ def phan_tich_hoc_sinh(su_kien: list[dict]) -> dict:
         })
     kq.sort(key=lambda x: (thu_tu[x["nhom"]], x["ti_le"] if x["ti_le"] is not None else 2, x["don_vi"]))
     tong_dung = sum(1 for e in su_kien if e["dung"])
-    return {"don_vi": kq, "tong": {"so_su_kien": len(su_kien), "so_dung": tong_dung}, "doc_de": thoi_quen_au(su_kien)}
+    return {"don_vi": kq, "tong": {"so_su_kien": len(su_kien), "so_dung": tong_dung}, "doc_de": thoi_quen_au(su_kien),
+            "goc_loi": goc_loi(su_kien)}
+
+
+def goc_loi(su_kien: list[dict]) -> dict:
+    """
+    Gốc lỗi: mã lỗi theo ĐƠN VỊ KIẾN THỨC (không phải mã chung .80-.99) cho biết em đang HỔNG kiến thức của đơn vị gốc của mã,
+    kể cả khi câu sai nằm ở đơn vị khác (vd sai câu tích vô hướng vì nhầm quy tắc hình bình hành -> gốc B8_040).
+    Trả {đơn_vị_gốc: số lần}. Mã chung (.80-.99) và sự kiện đọc đề (.98) không tính. CLAUDE THEM 12/12/2026.
+    """
+    dem = Counter()
+    for e in su_kien:
+        if e["dung"] or e.get("doc_de"):
+            continue
+        t = tach_ma_loi(e.get("ma_loi"))
+        n = tach_ma_nang_luc(t[0]) if t else None
+        if n and t[1].isdigit() and int(t[1]) < 80 and t[1] != "00":
+            dem[n[0]] += 1
+    return dict(dem.most_common())
 
 
 def thoi_quen_au(su_kien: list[dict]) -> dict:
@@ -218,7 +251,10 @@ def thong_ke_lop(phan_tich_theo_hs: dict[str, dict], ten_hs: dict[str, str] | No
     """
     ten_hs = ten_hs or {}
     gom = defaultdict(lambda: {"ti_le": [], "yeu": [], "ma": defaultdict(set), "co": 0})
+    goc = defaultdict(set)                     # đơn vị gốc của mã lỗi -> tập học sinh mắc
     for sid, pt in phan_tich_theo_hs.items():
+        for dv_goc in (pt.get("goc_loi") or {}):
+            goc[dv_goc].add(sid)
         for d in pt["don_vi"]:
             if d["nhom"] == "chua_du_du_lieu":
                 continue
@@ -244,7 +280,10 @@ def thong_ke_lop(phan_tich_theo_hs: dict[str, dict], ten_hs: dict[str, str] | No
     kq.sort(key=lambda x: (-x["ti_le_hs_yeu"], x["ti_le_dung_tb"], x["don_vi"]))
     au = sorted(ten_hs.get(sid, sid) for sid, pt in phan_tich_theo_hs.items()
                 if (pt.get("doc_de") or {}).get("co_thoi_quen_au"))
-    return {"don_vi": kq, "so_hs": len(phan_tich_theo_hs), "hs_thoi_quen_au": au}
+    goc_lop = [{"don_vi": dv, "so_hs": len(hs), "ti_le_hs": round(len(hs) / max(len(phan_tich_theo_hs), 1), 3),
+                "hs": sorted(ten_hs.get(s, s) for s in hs)}
+               for dv, hs in sorted(goc.items(), key=lambda kv: (-len(kv[1]), kv[0]))]
+    return {"don_vi": kq, "so_hs": len(phan_tich_theo_hs), "hs_thoi_quen_au": au, "goc_loi": goc_lop}
 
 
 def goi_y_giao_vien(tk_lop: dict, so_trong_tam: int = 3) -> list[str]:

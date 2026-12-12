@@ -11063,3 +11063,32 @@ CLAUDE THEM 11/12/2026 — cô Lan duyệt lại.
 - Gắn vào: `index.html`, `huong_dan.html`, `chat/chat.html` (nút nằm cuối thanh bên), `chat/lam_bai.html`, `teacher/_base_gv.html` (nút nổi góc phải dưới ở các trang không có thanh bên). Không cần SQL.
 - Chưa gắn: các trang đăng nhập/đăng ký, `chat/chon_lop.html`, `student/bai_duoc_giao.html` (vốn là nền sáng).
 CLAUDE THEM 11/12/2026 — cô Lan duyệt lại.
+
+## 12/12/2026 — Đề chẩn đoán chương IV (L10, L11) lên web + bảng mã lỗi mới (CLAUDE THEM 12/12/2026 — cô Lan duyệt lại)
+
+Mục đích: Mô hình 2 (KH 376/KH-THPTCHV) — giao đề chẩn đoán chung cho cả lớp, HS làm trên web, hệ thống bắt mã lỗi và cho biết đơn vị nào yếu, hổng gốc ở đâu, nên ôn gì trước.
+
+- **Dữ liệu đề**: `data/chan_doan/de_L10_C4.py`, `de_L11_C4.py` (22 câu mỗi đề, đúng đề cô đưa; mỗi phương án nhiễu / mỗi ý Đ–S gắn 1 mã lỗi). `data/chan_doan/xay_dung.py` dựng tệp đáp án `L10_C4_dapan.json`, `L11_C4_dapan.json` (cùng định dạng tệp đáp án của đề sinh từ ngân hàng) và bảng mã `bang_ma_loi_L10_C4.md`, `bang_ma_loi_L11_C4.md` để cô duyệt.
+- **Mã lỗi**: dạng `<mã năng lực của câu>.<NN>`. Mã theo đơn vị mang mã ĐẦY ĐỦ của đơn vị gốc (vd câu tích vô hướng sai vì nhầm quy tắc hình bình hành → `L10_C4_B8_NB040.01`); lỗi chung của toán `.80`–`.90` (file mới `data/ma_loi/CHUNG_TOAN.json`); `.98` đọc đề chưa kĩ, `.99` bỏ trống, `.00` chưa phân loại. Số thứ tự NN đếm riêng theo ĐƠN VỊ (bỏ mức NB/TH): sửa lỗi trùng `.01` giữa `B11_NB057` và `B11_TH057` trong gen2.
+- **Bảng mã cũ bị thay** (cô đã duyệt xoá): `data/ma_loi/L10_C4.json`, `L11_C4.json` làm lại theo đề chẩn đoán; đơn vị chưa có mã để `chua_ma_hoa`. Mã cũ trong ngân hàng (`loi(...)` ở `data/python_bank/toan10/L10_C4.py`, `toan11/L11_C4.py`) tạm vô hiệu bằng một hàm `loi()` trả nguyên phương án (HS sai chấm `.00`); mã hoá lại thì xoá hàm đó. `tests/test_ma_loi.py`: bỏ 3 điều kiện đòi số hàm có mã cũ.
+- **Chấm**: `ma_loi_service.truong_loi` — đề có cờ `ma_loi_hai_chieu` thì ý Đ/S chọn sai ở CẢ hai hướng đều gắn mã của ý (đề cũ không đổi). `phan_tich_service`: `_ma_chung_toan`/`tra_ma_loi` đọc `.80–.96`; thêm `goc_loi` (đơn vị gốc của mã lỗi) vào phân tích từng HS và cả lớp.
+- **Web**: `/gv/de-chan-doan` (GV bấm “Nạp đề” → hai đề vào “Đề đã tạo”, giao cho lớp như thường); `app/services/chan_doan_service.py`; `routers/bai_giao.py` thêm 2 đường dẫn; `/gv/phan-tich` thêm khối “Gốc lỗi — nên ôn trước”.
+- **Hình vẽ**: đặt ảnh PNG vào `data/chan_doan/hinh/<chương>_c<số câu 2 chữ số>.png` (vd `L10_C4_c17.png`) rồi bấm “Nạp đề” lại. Còn thiếu: L10 câu 17, 18; L11 câu 11, 17, 18.
+
+### 12/12/2026 — Rà soát mã lỗi theo quy ước mới (CLAUDE THEM 12/12/2026 — cô Lan duyệt lại)
+- Kiểm tự động toàn bộ `data/ma_loi/*.json` và 2 tệp đáp án chẩn đoán: khoá đơn vị đúng khuôn; NN liên tục từ 01 trong từng đơn vị; đủ 8 trường mỗi mã; `trạng_thái` khớp nội dung; không còn chữ “đề gốc / Đề 1 / Đề 2”; lỗi chung chỉ `.80–.96` (`CHUNG_TOAN.json`); mỗi phương án nhiễu / mỗi ý Đ–S đều có mã, phương án đúng không có mã; mọi mã dùng trong đề đều tồn tại trong bảng. Kết quả: 0 lỗi.
+- Còn lệch quy ước, CHƯA sửa (cần cô quyết): (1) `docs/31_YEU_CAU_MA_LOI.md` dòng 14 còn ghi mã chung kiểu cũ `.KHAC` / `.BO_TRONG` — quy ước hiện hành là `.00` / `.99`; (2) `data/ma_loi/bao_cao_L10_C4.txt` và `scripts/bao_cao_khoa_loi.py` là báo cáo tĩnh theo mã cũ, kết quả không còn đúng; (3) ĐÃ SỬA theo ý cô: bảng mã chỉ còn `loai`, `ten`, `mo_ta` (giải thích sai gì), `cach_sua`, `bai_bo_tro`, `ngoai_yccd`; bỏ `vi_du_sai`, `nguyen_nhan` ở `L10_C4.json`, `L11_C4.json`, `CHUNG_TOAN.json`, `xay_dung.py`, `tests/test_ma_loi.py`.
+
+### 12/12/2026 — Bảng mã lỗi ĐẦY ĐỦ chương IV (mọi đơn vị kiến thức) (CLAUDE THEM 12/12/2026 — cô Lan duyệt lại)
+- `data/ma_loi/L10_C4.json`: 25 đơn vị (037–061), 80 mã; `L11_C4.json`: 24 đơn vị (048–071), 68 mã. Tên đơn vị lấy theo YCCĐ trong `data/curriculum`. Đơn vị nào cũng có mã.
+- Mã của đề chẩn đoán GIỮ NGUYÊN số thứ tự (để đề đã nạp vẫn đúng); mã mới nối tiếp phía sau trong từng đơn vị. Mỗi mã: `loai`, `ten`, `mo_ta` (sai gì), `cach_sua`; `bai_bo_tro` để trống chờ mã hoá ngân hàng.
+- Nguồn để sửa: `data/chan_doan/ma_loi_bo_sung_L10_C4.py`, `ma_loi_bo_sung_L11_C4.py`; dựng lại JSON bằng `python3 data/chan_doan/dung_bang_ma_loi.py`. Bản đọc cho cô duyệt: `data/chan_doan/bang_ma_loi_day_du_L10_C4.md`, `..._L11_C4.md`.
+- Nội dung các mã bổ sung do Claude soạn từ kiến thức chương trình KNTT, CẦN cô duyệt từng mã trước khi dùng chính thức.
+
+### 12/12/2026 — Giáo viên tự đưa đề lên bằng Excel (CLAUDE THEM 12/12/2026 — cô Lan duyệt lại)
+- Trang `/gv/nap-de-excel` (liên kết trong "Bài đã giao"): tải file mẫu theo chương (L10_C4, L11_C4; có sheet "Bảng mã lỗi" đối chiếu), điền đề, tải lên. Không dùng AI, không động tới n8n.
+- `app/services/de_excel_service.py`: `tao_mau`, `doc_file` (kiểm từng ô: số câu, đáp án, đơn vị, mã lỗi có trong bảng chương; báo lỗi theo từng câu), `nap` (tạo dòng `de_da_sinh` + tệp đáp án `data/de_tai_len/<de_id>_dapan.json`, cùng định dạng đề từ ngân hàng nên giao bài, làm bài, chấm, phân tích dùng nguyên).
+- Ghi mã lỗi trong ô: `037.02` (đơn vị.số lỗi), `86` (lỗi chung), hoặc mã đầy đủ. Phương án sai để trống thì chấm `.00`.
+- Router `app/routers/bai_giao.py` thêm 3 đường: GET `/gv/nap-de-excel`, GET `/gv/nap-de-excel/mau/{chuong}`, POST `/gv/nap-de-excel`. Template `teacher/nap_de_excel.html`.
+- `requirements.txt` thêm `openpyxl==3.1.5`, `et_xmlfile==2.0.0` → trên VPS cần `pip install -r requirements.txt` khi triển khai.
+- Chưa làm: hình vẽ trong đề Excel; máy tạo đề theo mã lỗi (cần mã hoá lại ngân hàng).

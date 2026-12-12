@@ -37,6 +37,11 @@ import random
 from fractions import Fraction
 
 from math_type import *          # noqa: F401,F403
+
+# CLAUDE THEM 12/12/2026 - cô Lan duyệt lại: bảng mã lỗi làm lại theo đề chẩn đoán (data/chan_doan). Mã cũ gắn qua loi(...) trong
+# chương này không còn khớp bảng mới nên TẠM VÔ HIỆU: loi() trả nguyên phương án (HS sai chấm .00). Mã hoá lại rồi xoá 2 dòng này.
+def loi(khoa, gia_tri):
+	return gia_tri
 from sa_bon_ki_tu import sa_bon_ki_tu  # trả lời ngắn: đáp số tối đa 4 kí tự (cô Lan 28/10/2026)
 
 DAU_THAP_PHAN = ","

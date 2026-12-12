@@ -40,7 +40,9 @@ async function tai() {
       " (" + Math.round(x.ti_le_hs_yeu * 100) + "%)</td><td>" + Math.round(x.ti_le_dung_tb * 100) + "%</td><td>" + (m || "-") + "</td><td>" + e(x.hs_can_chu_y.join(", ")) + "</td></tr>";
   });
   bang.innerHTML = h + "</table>";
-  let g = "<h2 class='font-headline-md mb-2'>Đề xuất cho GVBM</h2>" + (d.goi_y.length ? "<ul style='list-style:disc;padding-left:1.2rem'>" + d.goi_y.map(s => "<li>" + e(s) + "</li>").join("") + "</ul>" : "<p>Chưa có đơn vị nào cần bổ trợ.</p>");
+  const goc = (tk.goc_loi || []).slice(0, 5);
+  let g0 = goc.length ? "<h2 class='font-headline-md mb-2'>Gốc lỗi - nên ôn trước</h2><p style='margin-bottom:6px'>Học sinh sai vì hổng kiến thức của đơn vị này (kể cả khi câu sai nằm ở đơn vị khác):</p><ol style='list-style:decimal;padding-left:1.2rem;margin-bottom:12px'>" + goc.map(x => "<li><b>" + e(x.don_vi) + "</b>: " + x.so_hs + " học sinh (" + Math.round(x.ti_le_hs * 100) + "%)</li>").join("") + "</ol>" : "";
+  let g = g0 + "<h2 class='font-headline-md mb-2'>Đề xuất cho GVBM</h2>" + (d.goi_y.length ? "<ul style='list-style:disc;padding-left:1.2rem'>" + d.goi_y.map(s => "<li>" + e(s) + "</li>").join("") + "</ul>" : "<p>Chưa có đơn vị nào cần bổ trợ.</p>");
   g += '<button type="button" id="nut-hoi" class="mt-2 px-4 py-1 border rounded-full" onclick="hoiThem()">Hỏi thêm (AI diễn đạt lại) - còn ' + d.luot_hoi_ai.con_lai + ' lượt hôm nay</button><div id="tra-loi-ai" style="margin-top:8px;white-space:pre-wrap"></div>';
   goiY.innerHTML = g;
 }

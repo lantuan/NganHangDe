@@ -72,6 +72,10 @@ def truong_loi(cau: dict, loai_cau: str, tra_loi_hs, dung) -> dict:
                 ma_y[y] = ma_day_du(mnl_y, "99")
             elif dap_an.get(y) is False and hs is True:
                 ma_y[y] = ma_day_du(mnl_y, khoa_y.get(y) or "00")   # ý sai mà HS tin là đúng -> lỗi gắn ở ý đó
+            elif cau.get("ma_loi_hai_chieu") and khoa_y.get(y):
+                # CLAUDE THEM 12/12/2026 - cô Lan duyệt lại: đề chẩn đoán gắn mã cho ý ở CẢ hai hướng (ý đúng mà HS chọn
+                # Sai cũng là hổng đúng kiến thức của ý đó). Chỉ bật bằng cờ ma_loi_hai_chieu trong tệp đáp án; đề cũ không đổi.
+                ma_y[y] = ma_day_du(mnl_y, khoa_y[y])
             else:
                 ma_y[y] = ma_day_du(mnl_y, "00")
         kq["ma_loi"] = ma_y
