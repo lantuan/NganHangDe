@@ -65,14 +65,18 @@ def test_tf_theo_y():
     print("OK cau TF chia deu 4 y")
 
 
-def test_thieu_phan_giu_trong_so():
-    """De chi co MC + TF -> toi da 5.0 (khong chia lai cho phan con lai)."""
-    t = ds.tinh_thang_diem(de_mau(so_mc=10, so_tf=2, so_sa=0, so_tl=0))
-    assert t["diem_toi_da_tong"] == 5.0, t["diem_toi_da_tong"]
-    assert t["diem_toi_da_tu_dong"] == 5.0
-    assert t["theo_phan"]["MC"]["diem_moi_cau"] == 0.3
-    assert t["theo_phan"]["SA"]["diem_moi_cau"] == 0.0
-    print("OK de thieu phan: trong so co dinh, toi da 5.0")
+def test_thieu_phan_chia_deu():
+    """De thieu dang -> tong van 10, chia deu; 1 cau TF = 4 don vi (co Lan chot 13/12/2026)."""
+    t = ds.tinh_thang_diem(de_mau(so_mc=6, so_tf=1, so_sa=3, so_tl=0))
+    assert t["diem_toi_da_tong"] == 10.0, t["diem_toi_da_tong"]
+    dv = 10 / 13
+    assert t["theo_phan"]["MC"]["diem_moi_cau"] == round(dv, 2)
+    assert t["theo_phan"]["SA"]["diem_moi_cau"] == round(dv, 2)
+    assert t["theo_phan"]["TF"]["diem_moi_y"] == round(dv, 2)
+    assert t["theo_phan"]["TL"]["diem_phan"] == 0.0
+    t2 = ds.tinh_thang_diem(de_mau(so_mc=10, so_tf=2, so_sa=0, so_tl=0))
+    assert t2["diem_toi_da_tong"] == 10.0 and t2["theo_phan"]["MC"]["diem_moi_cau"] == round(10 / 18, 2)
+    print("OK de thieu dang: chia deu, tong 10")
 
 
 def test_de_heso1():

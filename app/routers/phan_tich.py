@@ -187,12 +187,14 @@ def luyen_tap_tiep_endpoint(request: Request, payload: LuyenTapRequest):
     user = get_current_user(request)
     if user is None:
         raise HTTPException(401, "Em cần đăng nhập.")
-    chuong = _chuong_hop_le(payload.chuong)
-    if not chuong:
-        raise HTTPException(400, "Cần nêu chương, vd L10_C4.")
-    lop, chuong_so = (int(x) for x in _re.fullmatch(r"L(\d+)_C(\d+)", chuong).groups())
-    if lop not in (10, 11, 12):
-        raise HTTPException(400, "Lớp phải là 10, 11 hoặc 12.")
+    tat_ca = (payload.chuong or "") in ("", "tat_ca")          # 13/12/2026: "luyện tập tất cả các chương" hoặc một chương cụ thể
+    chuong = None if tat_ca else _chuong_hop_le(payload.chuong)
+    if not tat_ca:
+        if not chuong:
+            raise HTTPException(400, "Cần nêu chương, vd L10_C4, hoặc tat_ca.")
+        lop, chuong_so = (int(x) for x in _re.fullmatch(r"L(\d+)_C(\d+)", chuong).groups())
+        if lop not in (10, 11, 12):
+            raise HTTPException(400, "Lớp phải là 10, 11 hoặc 12.")
     so_cau = payload.so_cau or config.LUYEN_TAP_SO_CAU_MAC_DINH
     if not 3 <= so_cau <= 30:
         raise HTTPException(400, "Số câu luyện tập từ 3 đến 30.")
@@ -206,25 +208,39 @@ def luyen_tap_tiep_endpoint(request: Request, payload: LuyenTapRequest):
     pt = _loc_chuong(phan_tich_service.phan_tich_hoc_sinh(phan_tich_service.su_kien_tu_lich_su(ls)), chuong)
     ke_hoach = phan_tich_service.ke_hoach_luyen_tap(pt, so_cau, chuong)
     if not ke_hoach:
-        return {"success": False, "message": "Em chưa có bài kiểm tra nào trong chương này nên chưa xác định được phần cần luyện. "
-                                             "Hãy làm một đề kiểm tra chương trước nhé."}
+        return {"success": False, "message": "Em chưa có bài kiểm tra nào trong " + ("phạm vi này" if tat_ca else "chương này") +
+                                             " nên chưa xác định được phần cần luyện. Hãy làm một đề kiểm tra trước nhé."}
+    if tat_ca:      # đề luyện tập gắn với MỘT lớp: lấy lớp của đơn vị yếu nhất, gom mọi chương của lớp đó có trong kế hoạch
+        lop = int(_re.match(r"L(\d+)_", ke_hoach[0]["don_vi"]).group(1))
+        ke_hoach = [k for k in ke_hoach if k["don_vi"].startswith(f"L{lop}_")]
+        chuong_so = None
+        cac_chuong = sorted({int(_re.match(r"L\d+_C(\d+)_", k["don_vi"]).group(1)) for k in ke_hoach})
     # Các dạng đã làm ở 3 lần gần nhất -> tránh lặp: question_id có đuôi _NN (số hàm), bỏ đi còn mapping id.
     da_lam = set()
     for r in ls[:3]:
         for c in r.get("chi_tiet_bai_lam") or []:
             q = c.get("generator_id") or c.get("question_id") or ""
             da_lam.add(_re.sub(r"_\d{2}$", "", q))
-    ds = luyen_tap_service.chon_cau_luyen_tap(lop, chuong_so, ke_hoach, da_lam)
+    if tat_ca:
+        ds = []
+        for c in cac_chuong:
+            ds += luyen_tap_service.chon_cau_luyen_tap(lop, c, [k for k in ke_hoach if k["don_vi"].startswith(f"L{lop}_C{c}_")], da_lam)
+        ds.sort(key=lambda x: {"trac_nghiem": 0, "dung_sai": 1, "tra_loi_ngan": 2}.get(x["loai_cau"], 3))
+        nhan = "tất cả các chương"
+        pham_vi = ",".join(str(c) for c in cac_chuong)
+    else:
+        ds = luyen_tap_service.chon_cau_luyen_tap(lop, chuong_so, ke_hoach, da_lam)
+        nhan, pham_vi = f"chương {chuong_so}", str(chuong_so)
     if len(ds) < 3:
-        return {"success": False, "message": "Ngân hàng chưa đủ câu cho phần em cần luyện trong chương này."}
+        return {"success": False, "message": "Ngân hàng chưa đủ câu cho phần em cần luyện trong " + ("phạm vi này." if tat_ca else "chương này.")}
     try:
-        result = generate_exam_tu_danh_sach(lop, f"Luyện tập tiếp - chương {chuong_so}", "student", ds)
+        result = generate_exam_tu_danh_sach(lop, f"Luyện tập tiếp - {nhan}", "student", ds)
     except AssembleError as e:
         raise HTTPException(400, detail=str(e))
     de_id = history_service.luu_de_da_sinh(
         user_id=user.id, conversation_id=str(uuid.uuid4()), lop=lop, role="student",
-        loai_he_so="LuyenTap", ki_thi=None, pham_vi_chuong=str(chuong_so),
-        blueprint={"tieu_de": f"Luyện tập tiếp - chương {chuong_so}", "luyen_tap_tiep": True, "ke_hoach": ke_hoach,
+        loai_he_so="LuyenTap", ki_thi=None, pham_vi_chuong=pham_vi,
+        blueprint={"tieu_de": f"Luyện tập tiếp - {nhan}", "luyen_tap_tiep": True, "ke_hoach": ke_hoach,
                    "cho_phep_thieu": True, "canh_bao_ngoai_yccd": result.get("canh_bao_ngoai_yccd") or []},
     )
     if not de_id:

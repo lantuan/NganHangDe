@@ -11156,3 +11156,13 @@ Mục đích: Mô hình 2 (KH 376/KH-THPTCHV) — giao đề chẩn đoán chung
 
 ### 12/12/2026 — Đề ôn theo lỗi: đúng thứ tự phần (CLAUDE THEM 12/12/2026 — cô Lan duyệt lại)
 - `luyen_tap_service.chon_cau_luyen_tap`: sắp câu theo phần của đề (trắc nghiệm → trả lời ngắn), sort ổn định; trước đây câu trả lời ngắn có thể đứng trước nên trang làm bài in "PHẦN III" trước "PHẦN I". Áp dụng cho cả "Luyện tập tiếp", luyện tập từ trang Học lực và "Tạo đề ôn cho lớp". Đề đã sinh trước đó vẫn giữ thứ tự cũ (tạo đề mới là đúng).
+
+### 13/12/2026 — Chấm điểm: đề thiếu dạng thì chia đều 10 điểm (CLAUDE THEM 13/12/2026 — cô Lan duyệt lại)
+- `diem_service.tinh_thang_diem`: đề có ĐỦ 4 dạng (MC, Đúng/Sai, Trả lời ngắn, Tự luận) giữ tỉ lệ chốt 3/2/2/3. Đề KHÔNG đủ 4 dạng: dạng nào không có thì không ghi điểm, tổng luôn 10, chia đều cho các câu, câu Đúng/Sai tính là 4 câu (mỗi ý bằng một câu trắc nghiệm). Ví dụ 6 MC + 3 SA + 1 Đúng/Sai → 10/13 ≈ 0,77 điểm mỗi câu/ý. Tự luận chia theo suất như cũ.
+- `data/config/diem_rules.json`: ghi chú + `chia_lai_khi_thieu_phan: true`; `ra_de.html`: tỉ lệ % điểm xem trước theo cùng quy tắc; test cập nhật (`test_diem_service.py`, `test_tu_luan_nhieu_y.py`).
+- Áp dụng cho MỌI đề thiếu dạng (đề ôn theo lỗi, đề chẩn đoán chỉ có MC + Đúng/Sai: 18 MC + 4 Đúng/Sai → 10/34 ≈ 0,29 điểm mỗi câu MC, 1,18 điểm mỗi câu Đúng/Sai).
+- 13/12/2026: sửa chữ nút 'Làm bài' (/bai-giao) bị trùng màu nền xanh trong thẻ ngà; nút nền màu trong `.vt-the` luôn chữ trắng (giao_dien.css).
+
+### 13/12/2026 — Luyện tập: chọn "tất cả các chương" hoặc một chương cụ thể (CLAUDE THEM 13/12/2026 — cô Lan duyệt lại)
+- `/hoc-luc`: thẻ "Luyện tập theo lỗi của em" có hai lựa chọn: nút "Luyện tập tất cả các chương" và ô chọn một chương + nút "Luyện tập chương này".
+- `POST /api/luyen-tap-tiep` (`phan_tich.py`): `chuong = "tat_ca"` → lấy kế hoạch trên mọi chương em đã làm, giới hạn trong lớp của đơn vị yếu nhất (đề gắn một lớp), chọn câu theo từng chương rồi gộp, xếp đúng thứ tự phần; `pham_vi_chuong` lưu dạng "4,5". Chọn một chương: chạy như cũ. Không AI; vẫn khoá số lần/ngày.

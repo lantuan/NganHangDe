@@ -93,8 +93,8 @@ def test_diem_tu_luan_chia_theo_suat():
           {"so_thu_tu": 2, "loai_cau": "TL", "generator_id": "L10_C3_B6_TH032_TL_A"}]
     t = diem_service.tinh_thang_diem(de)
     assert t["theo_phan"]["TL"]["so_cau"] == 2 and t["theo_phan"]["TL"]["so_suat"] == 4
-    assert diem_service.diem_toi_da_cua_cau_theo_id(t, "TL", de[0]["generator_id"]) == 1.5
-    assert diem_service.diem_toi_da_cua_cau_theo_id(t, "TL", de[1]["generator_id"]) == 1.5
+    assert diem_service.diem_toi_da_cua_cau_theo_id(t, "TL", de[0]["generator_id"]) == 5.0   # đề chỉ có TL: 10 điểm chia đều 4 suất (13/12/2026)
+    assert diem_service.diem_toi_da_cua_cau_theo_id(t, "TL", de[1]["generator_id"]) == 5.0
     assert "2 câu, 4 ý" in diem_service.mo_ta_thang_diem(t)
 
 

@@ -1,5 +1,5 @@
 {
-  "_ghi_chu": "Thang diem 10 theo yeu cau cua giao vien. Diem cua MOI PHAN duoc chia DEU cho so cau co trong de o phan do; rieng cau Dung/Sai (TF) chia tiep deu cho 4 y. Trong so la CO DINH: de thieu phan nao thi diem toi da giam dung phan do (khong chia lai cho cac phan con lai).",
+  "_ghi_chu": "Thang diem 10 theo yeu cau cua giao vien. Diem cua MOI PHAN duoc chia DEU cho so cau co trong de o phan do; rieng cau Dung/Sai (TF) chia tiep deu cho 4 y. Du 4 dang thi theo trong_so chot. Thieu dang thi phan do khong ghi diem, tong van 10, chia deu cho cac cau (cau Dung/Sai tinh la 4 cau) - co Lan chot 13/12/2026.",
   "thang_diem": 10,
   "trong_so": {
     "MC": 3.0,
@@ -14,6 +14,6 @@
     "TL": "Tự luận"
   },
   "so_y_moi_cau_tf": 4,
-  "chia_lai_khi_thieu_phan": false,
+  "chia_lai_khi_thieu_phan": true,
   "lam_tron": 2
 }

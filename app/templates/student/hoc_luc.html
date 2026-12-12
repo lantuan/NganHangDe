@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Đánh giá học lực</title><script src="https://cdn.tailwindcss.com"></script>{% include "student/mathjax.html" %}<link href="/static/css/giao_dien.css?v=20261212a" rel="stylesheet"/><link href="/static/css/chu_de.css?v=20261212b" rel="stylesheet"/><script src="/static/js/chu_de.js?v=20261212b"></script></head>
+<title>Đánh giá học lực</title><script src="https://cdn.tailwindcss.com"></script>{% include "student/mathjax.html" %}<link href="/static/css/giao_dien.css?v=20261213a" rel="stylesheet"/><link href="/static/css/chu_de.css?v=20261212b" rel="stylesheet"/><script src="/static/js/chu_de.js?v=20261212b"></script></head>
 <body class="bai-vu-tru bg-slate-50 text-slate-800"><div class="vt-sky nen-vu-tru" data-vu-tru data-chi-sao aria-hidden="true"></div><main class="vt-trang max-w-2xl mx-auto p-4">
 <h1 class="text-xl font-bold my-4">Đánh giá học lực của em</h1>
 <p class="text-sm text-slate-500 vt-phu mb-4">Tính từ các bài em đã làm (quy tắc cố định, không dùng AI). Mỗi đơn vị kiến thức cần ít nhất 3 câu mới kết luận.</p>
@@ -25,8 +25,11 @@ const e = t => { const d = document.createElement("div"); d.textContent = t == n
     ["yeu", "can_cung_co", "vung"].forEach(k => { h += '<span class="px-3 py-1 rounded-full text-sm font-semibold" style="background:' + NHOM[k][1] + ';color:' + NHOM[k][2] + '">' + NHOM[k][0] + ": " + (dem[k] || 0) + "</span>"; });
     h += "</div>";
     const chuongs = [...new Set(ds.map(x => (x.don_vi.match(/^L\d+_C\d+/) || [""])[0]).filter(Boolean))];
-    h += '<div class="vt-the bg-white rounded-xl shadow p-4 mb-3"><div class="font-semibold">🎯 Luyện tập theo lỗi của em</div><div class="text-sm text-slate-500 mt-1">Hệ thống chọn câu đúng phần em còn yếu (không dùng AI).</div><div class="mt-2 flex gap-2 flex-wrap">' +
-      chuongs.map(c => '<button type="button" class="px-4 py-1 bg-blue-600 text-white rounded-full" onclick="luyenTap(\'' + c + '\', this)">Luyện tập chương ' + c.replace(/^L(\d+)_C(\d+)$/, "$2 · lớp $1") + "</button>").join("") + '</div><div id="kq-lt" class="text-sm mt-2"></div></div>';
+    h += '<div class="vt-the bg-white rounded-xl shadow p-4 mb-3"><div class="font-semibold">🎯 Luyện tập theo lỗi của em</div><div class="text-sm text-slate-500 mt-1">Hệ thống chọn câu đúng phần em còn yếu (không dùng AI). Em chọn một trong hai cách:</div>' +
+      '<div class="mt-2"><button type="button" class="px-4 py-1 bg-blue-600 text-white rounded-full" onclick="luyenTap(\'tat_ca\', this)">📚 Luyện tập tất cả các chương</button></div>' +
+      '<div class="mt-2 flex gap-2 flex-wrap items-center"><span class="text-sm">hoặc tập trung vào một chương:</span><select id="chon-chuong" class="border rounded px-2 py-1 text-sm" style="color:#1f2937;background:#fff">' +
+      chuongs.map(c => '<option value="' + c + '">' + c.replace(/^L(\d+)_C(\d+)$/, "Chương $2 · lớp $1") + "</option>").join("") +
+      '</select><button type="button" class="px-4 py-1 bg-blue-600 text-white rounded-full" onclick="luyenTap(document.getElementById(\'chon-chuong\').value, this)">Luyện tập chương này</button></div><div id="kq-lt" class="text-sm mt-2"></div></div>';
     ds.forEach(x => {
       const n = NHOM[x.nhom] || NHOM.chua_du_du_lieu, ten = TEN[x.don_vi] || x.don_vi;
       h += '<div class="vt-the bg-white rounded-xl shadow p-4 mb-3"><div class="flex justify-between gap-2"><div class="font-semibold">' + e(ten) + "</div>" +

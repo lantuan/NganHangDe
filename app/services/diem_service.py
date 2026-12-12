@@ -14,10 +14,11 @@ Cach chia:
     - Cau TF: diem cua cau duoc chia tiep DEU cho 4 y (a/b/c/d).
       Vi du de co 2 cau TF -> moi cau 2/2 = 1.0 diem -> moi y 0.25.
 
-Trong so la CO DINH (chia_lai_khi_thieu_phan = false):
-    de thieu phan nao thi diem toi da cua de giam dung phan do,
-    KHONG chia lai diem cho cac phan con lai. Vi du de chi co MC va
-    TF thi diem toi da la 5.0 chu khong phai 10.
+Thieu phan (cap nhat 13/12/2026, co Lan chot):
+    - De co DU 4 dang (MC, TF, SA, TL): diem moi phan theo ty le co dinh o tren.
+    - De KHONG du 4 dang: phan nao khong co thi khong ghi diem; tong van la 10 diem, chia
+      DEU cho tung "don vi cau", trong do mot cau TF tinh la 4 don vi (4 y) -
+      moi y bang moi cau MC/SA. Vi du 6 MC + 3 SA + 1 TF -> 10 / (6+3+4) = 0.77 diem/don vi.
 
 Lam tron:
     Moi phep cong deu dung so THUC chua lam tron; chi lam tron 2 chu
@@ -104,6 +105,15 @@ def tinh_thang_diem(danh_sach_dap_an: list[dict]) -> dict:
         so_cau_theo_phan[loai_c] += 1
         if loai_c == "TL":
             so_suat_tl += so_suat_tu_luan(cau.get("generator_id"))
+
+    # Du 4 dang -> trong so chot; thieu dang -> chia deu 10 diem theo "don vi cau" (TF = so_y_tf don vi, TL = so suat).
+    du_4_dang = all(so_cau_theo_phan[loai] > 0 for loai in CAC_LOAI_CAU)
+    if not du_4_dang:
+        so_don_vi = {"MC": so_cau_theo_phan["MC"], "TF": so_cau_theo_phan["TF"] * so_y_tf,
+                     "SA": so_cau_theo_phan["SA"], "TL": so_suat_tl}
+        tong_don_vi = sum(so_don_vi.values())
+        thang_diem = float(rules.get("thang_diem", 10))
+        trong_so = {loai: (thang_diem * so_don_vi[loai] / tong_don_vi if tong_don_vi else 0.0) for loai in CAC_LOAI_CAU}
 
     theo_phan = {}
     diem_toi_da_tong = 0.0

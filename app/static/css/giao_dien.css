@@ -468,3 +468,5 @@ body.bai-vu-tru .vt-the { background: #fbf7ea !important; color: #1f2937; border
 body.bai-vu-tru .vt-the .text-slate-500 { color: #4b5563 !important; }
 body.bai-vu-tru .vt-the a { color: #1d4ed8; }
 body.bai-vu-tru .vt-the.vt-canh-bao { background: #fff4d6 !important; }
+/* Nút dạng liên kết (nền xanh) trong thẻ ngà: giữ chữ trắng, không bị luật màu liên kết làm "chìm" */
+body.bai-vu-tru .vt-the a[class*="bg-"], body.bai-vu-tru .vt-the button[class*="bg-"] { color: #fff !important; }

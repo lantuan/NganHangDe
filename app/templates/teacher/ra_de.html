@@ -427,11 +427,13 @@ function tinhMtb() {
     // Diem moi phan chia deu cho cac cau cung phan; phan nao de khong co thi diem toi da giam (khong chia lai).
     const tongLoai = {MC: 0, TF: 0, SA: 0, TL: 0};
     dem.forEach(d => Object.keys(tongLoai).forEach(k => { tongLoai[k] += d[k]; }));
+    const du4 = !Object.keys(tongLoai).every(k => tongLoai[k] > 0), mauChia = tongLoai.MC + 4 * tongLoai.TF + tongLoai.SA + tongLoai.TL;   // du4 = đề THIẾU dạng
     const dinh = v => (Math.round(v * 10) / 10).toString().replace('.', ',') + '%';
     let tongTy = 0;
     dem.forEach(d => {
         let diem = 0;
-        Object.keys(tongLoai).forEach(k => { if (tongLoai[k]) diem += TRONG_SO[k] * d[k] / tongLoai[k]; });
+        if (du4) diem = THANG_DIEM * (d.MC + 4 * d.TF + d.SA + d.TL) / (mauChia || 1);   // thiếu dạng: chia đều, câu Đúng/Sai tính 4 câu
+        else Object.keys(tongLoai).forEach(k => { if (tongLoai[k]) diem += TRONG_SO[k] * d[k] / tongLoai[k]; });
         const ty = diem / THANG_DIEM * 100;
         tongTy += ty;
         dat(d.hc, 'ty_le', dinh(ty));
