@@ -11136,3 +11136,7 @@ Mục đích: Mô hình 2 (KH 376/KH-THPTCHV) — giao đề chẩn đoán chung
 - `/hoc-luc`, `/ly-thuyet/…`: dùng lớp `bai-vu-tru` + nền sao (`vt-sky`) như trang làm bài, nút đổi giao diện vũ trụ/sang trọng hoạt động; mỗi ô có chữ/công thức là thẻ nền ngà đặc (`.vt-the`, `#fbf7ea`) chữ đậm để nổi rõ. Giao diện "sang trọng" vẫn dùng được (lớp bị gỡ → trang sáng như cũ).
 - Khối "Em cần ôn thêm phần nào?" sau khi làm bài (`.pt-hs` trong `lam_bai.html`): đổi từ chữ sáng trên nền tối sang thẻ nền ngà, chữ tối.
 - CSS ở cuối `app/static/css/giao_dien.css`; tăng `?v=` của giao_dien.css trong `lam_bai.html`.
+
+### 12/12/2026 — Nút đổi giao diện: đổi tên "Giao diện sáng/tối"; giao diện sáng chữ đậm hơn (CLAUDE THEM 12/12/2026 — cô Lan duyệt lại)
+- `chu_de.js`: nhãn nút thành "☀ Giao diện sáng" / "☾ Giao diện tối".
+- `chu_de.css`: giao diện sáng dùng chữ gần đen, độ đậm 500 (khối lý thuyết 600), chữ xám nhạt (slate-400/500/600, secondary…) đậm lên để tăng tương phản. Tăng `?v=` của chu_de.css/js ở các trang.

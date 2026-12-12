@@ -92,3 +92,11 @@ html[data-theme="sang-trong"] .math-gradient .text-white\/80 { color: #2c3039 !i
 html[data-theme="sang-trong"] .math-gradient .border-white\/20 { border-color: #b08d57 !important; }
 html[data-theme="sang-trong"] .math-gradient .bg-white\/10 { background-color: #ffffff !important; border-color: #b08d57 !important; }
 html[data-theme="sang-trong"] .math-gradient .shadow-2xl { box-shadow: 0 24px 50px -20px rgba(27, 42, 73, .35); }
+
+/* 12/12/2026 (cô Lan): giao diện SÁNG - chữ đậm và tối hơn để tăng độ tương phản */
+html[data-theme="sang-trong"] body { color: #0b0d12; font-weight: 500; }
+html[data-theme="sang-trong"] .text-slate-400, html[data-theme="sang-trong"] .text-slate-500, html[data-theme="sang-trong"] .text-slate-600 { color: #1f2937 !important; }
+html[data-theme="sang-trong"] .text-slate-700, html[data-theme="sang-trong"] .text-slate-800 { color: #0b0d12 !important; }
+html[data-theme="sang-trong"] .text-on-surface-variant, html[data-theme="sang-trong"] .text-outline, html[data-theme="sang-trong"] .text-secondary { color: #2b2f3a !important; }
+html[data-theme="sang-trong"] .lt, html[data-theme="sang-trong"] .lt-p, html[data-theme="sang-trong"] .lt-y { color: #0b0d12; font-weight: 600; }
+html[data-theme="sang-trong"] h1, html[data-theme="sang-trong"] h2, html[data-theme="sang-trong"] h3 { color: #0b1226; }
