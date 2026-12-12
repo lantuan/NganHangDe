@@ -1,0 +1,27 @@
+### Approximate numbers
+In many cases, we do not know or cannot easily know the exact number (denoted $\overline{a}$) and can only find another value that approximates it. This value is called an approximate number, denoted $a$.
+Example: Given a square $ABCD$ with side length 3. Then
+the length of the diagonal of the square is computed by the formula $\text{side} \cdot \sqrt{2}=3\sqrt{2}$.
+• The result $3\sqrt{2}$ is the exact number when computing the diagonal of the square.
+• The results $4.2$; $4.24$; $4.23$; $\cdots$ are approximate numbers.
+### Absolute error and relative error
+• Absolute error: Let $\overline{a}$ be the exact number and $a$ an approximate number of $\overline{a}$. The value $\Delta_a=\big|a-\overline{a}\big|$ reflects the deviation between the exact number $\overline{a}$ and the approximate number $a$, and is called the absolute error of the approximate number $a$.
+• In practice, we often do not know $\overline{a}$ and so cannot know $\Delta_a$. However, we can estimate that $\Delta_a \le d$, where $d$ is some positive number.
+• If $\Delta_a \le d$ then $\big|a-\overline{a}\big|\le d \Leftrightarrow a-d \le \overline{a} \le a+d$. Then we can write $\overline{a}=a \pm d$ and understand that the exact number $\overline{a}$ lies in the interval $\left[a-d;a+d \right]$.
+• The smaller $d$ is, the closer $a$ is to $\overline{a}$, so $d$ is called the accuracy (precision) of the approximate number.
+• Relative error: The relative error of the approximate number $a$, denoted $\delta_{a}$, is computed by the formula $\delta_{a}=\dfrac{\Delta_a}{|a|}$.
+• If $\overline{a}=a \pm d$ then $\Delta_a \le d$, which gives $\delta_{a}=\dfrac{\Delta_a}{|a|} \le \dfrac{d}{|a|}$. The smaller $\dfrac{d}{|a|}$ is, the higher the quality of the measurement.
+• The relative error is usually written as a percentage.
+### Rounding approximate numbers
+The number obtained after rounding is called a rounded number. A rounded number is an approximate number of the original number.
+• Rounding rules:
+• For the digit in the rounding place:
+• Keep it unchanged if the digit immediately to its right is less than $5$;
+• Increase it by $1$ if the digit immediately to its right is greater than or equal to $5$.
+• For the digits after the rounding place:
+• Drop them if they are in the decimal part;
+• Replace them with the digit $0$ if they are in the integer part.
+• Remarks:
+• When the exact number is replaced by its rounded value at some place, the absolute error of the rounded number does not exceed half a unit of the rounding place.
+• When the exact number $\overline{a}$ is rounded to some place, we say that the resulting approximate number $a$ is accurate to that place. For example, the approximation of $\pi$ accurate to the hundredths place is $3.14$.
+• Given an approximate number $a$ with precision $d$. When asked to round $a$ without saying which place to round to, we round $a$ to the lowest place for which $d$ is less than $1$ unit of that place.

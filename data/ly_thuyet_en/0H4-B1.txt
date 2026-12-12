@@ -1,0 +1,19 @@
+### The concept of a vector
+Given a segment $AB$ . If we choose the point $A$ as the initial point and the point $B$ as the terminal point, then the segment $AB$ has direction from $A$ to $B$ . Then we say $AB$ is a directed segment.
+• Definition:
+• A vector is a directed segment, that is, of the two endpoints of the segment, the initial point and the terminal point are specified.
+• The magnitude (length) of a vector is the distance between its initial point and its terminal point.
+• Note:
+• If the initial point is $A$ and the terminal point is $B$, we have "vector $AB$", denoted $\vec{AB}$. If there is no need to specify the initial and terminal points, we use lowercase letters, for example $\vec{a}, \vec{b}, \vec{x},...$
+• The magnitude of $\vec{a}$ is denoted $|\vec{a}|$; the magnitude of $\vec{AB}$ is denoted $|\vec{AB}|$, and clearly $|\vec{AB}|=AB$.
+### Parallel vectors, vectors with the same direction
+The line through the initial point and the terminal point of a vector is called the line of action (support) of that vector.
+• Two vectors are parallel if their lines of action are parallel or coincide.
+• When two vectors are parallel, they can have the same direction or opposite directions.
+### Equal vectors
+Two vectors $\vec{a}$ and $\vec{b}$ are called equal, denoted $\vec{a}=\vec{b}$, if they have the same direction and the same magnitude.
+### The zero vector
+• Definition: The vector whose initial point and terminal point coincide.
+• Denoted $\vec{0}$, that is, $\vec{0}=\vec{AA}=\vec{BB}$...;
+• The magnitude of the zero vector is $0$, that is, $\bigg|\vec{0}\bigg|=0$.
+• Convention: The zero vector is parallel to, and has the same direction as, every vector.

@@ -1,0 +1,17 @@
+### Sign of a quadratic trinomial
+• Definition: A quadratic trinomial (in $x$ ) is an expression of the form $f(x)=ax^2+bx+c$, where $a, b, c$ are given numbers with $a\ne 0$.
+• The solutions of the equation $ax^2+bx+c=0$ are called the roots of the quadratic trinomial.
+• $ \Delta =b^2-4ac$ and $ \Delta '=b'^2-ac$ are called, respectively, the discriminant and the reduced discriminant of the quadratic trinomial.
+• Theorem on the sign of a quadratic trinomial: We know that the function $y=ax^2+bx+c$ with $a \ne 0$ has a parabola as its graph.
+• If $a>0$, we have the following cases:
+• If $a<0$:, we have the following cases:
+Corresponding to the graphs above, we have the following summary table for the sign of a quadratic trinomial:
+• If $a>0$:
+• If $a<0$:
+### Quadratic inequalities
+• Definition: A quadratic inequality in the variable $x$ is an inequality of the form $a x^{2}+b x+c>0$ (or $\left.a x^{2}+b x+c \geq 0, a x^{2}+b x+c<0, a x^{2}+b x+c \leq 0\right)$, where $a, b, c$ are given real numbers and $a \neq 0$.
+• Some results to remember: Given a quadratic trinomial $ax^2+bx+c$, with $a \ne 0$.
+• $ax^2+bx+c>0, \forall x\in \mathbb{R} \Leftrightarrow \left\{\begin{aligned} &a>0\\ & \Delta <0. \end{aligned}\right.$
+• $ax^2+bx+c<0, \forall x\in \mathbb{R} \Leftrightarrow \left\{\begin{aligned} &a<0\\ & \Delta <0. \end{aligned}\right. $
+• $ax^2+bx+c\geqslant 0, \forall x\in \mathbb{R} \Leftrightarrow \left\{\begin{aligned} &a>0\\ & \Delta \leqslant 0. \end{aligned}\right. $
+• $ax^2+bx+c\leqslant 0, \forall x\in \mathbb{R} \Leftrightarrow \left\{\begin{aligned} &a<0\\ & \Delta \leqslant 0. \end{aligned}\right. $

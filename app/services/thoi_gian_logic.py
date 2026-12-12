@@ -60,12 +60,28 @@ def thoi_gian_luot_moi(goc_phut: int, con_lai_giay_luot_truoc: int | None = None
         "cong_them": True,
         "bi_chan_boi_goc": cong > goc_giay,
         "thong_bao": thong_bao_lam_lai(goc_phut, con_lai_giay_luot_truoc, giay),
+        "thong_bao_en": thong_bao_lam_lai_en(goc_phut, con_lai_giay_luot_truoc, giay),
     }
 
 
 def _phut_giay(giay: int) -> str:
     p, s = divmod(int(giay), 60)
     return f"{p} phút {s} giây" if s else f"{p} phút"
+
+
+def _min_sec_en(giay: int) -> str:
+    p, s = divmod(int(giay), 60)
+    return f"{p} min {s} s" if s else f"{p} min"
+
+
+def thong_bao_lam_lai_en(goc_phut: int, con_lai_giay_luot_truoc: int, giay_moi: int) -> str:
+    """Ban tieng Anh cua thong_bao_lam_lai (trang English khong duoc lan chu Viet)."""
+    goc_giay = int(goc_phut) * 60
+    dau = (f"Your previous attempt was not submitted and had {_min_sec_en(max(0, con_lai_giay_luot_truoc))} left. "
+           f"The system adds 5 minutes so you can re-mark the questions you already answered.")
+    if giay_moi >= goc_giay and max(0, con_lai_giay_luot_truoc) + GIAY_CONG_THEM > goc_giay:
+        return f"{dau} The total exceeds the original time limit, so this attempt has only {_min_sec_en(goc_giay)} (the original time of the test)."
+    return f"{dau} This attempt has {_min_sec_en(giay_moi)} (not more than the {_min_sec_en(goc_giay)} of the test)."
 
 
 def thong_bao_lam_lai(goc_phut: int, con_lai_giay_luot_truoc: int, giay_moi: int) -> str:

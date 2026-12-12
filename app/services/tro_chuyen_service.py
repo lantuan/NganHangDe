@@ -143,12 +143,12 @@ def tra_loi_kien_thuc(message: str, lop: int | None, lang: str = "vi", vai_tro: 
     """{"tra_loi", "ly_thuyet"} hoặc None (không thấy đoạn tài liệu nào / chưa cấu hình / mô hình lỗi)."""
     if not gia_su_service.N8N_WEBHOOK_GIA_SU:
         return None
-    doan = tim_doan_tu_do(lop, message)
+    en = lang == "en"
+    doan = tim_doan_tu_do(lop, message, en=en)          # khung chat tu do khong gan de -> theo ngon ngu trang
     if not doan:
         return None
-    en = lang == "en"
     lenh = (LENH_KIEN_THUC_EN if en else LENH_KIEN_THUC).format(xung_ho=_xung_ho(vai_tro, en),
-                                                                 ly_thuyet=thanh_van_ban_lenh(doan))
+                                                                 ly_thuyet=thanh_van_ban_lenh(doan, en=en))
     try:
         tra_loi = gia_su_service.goi_mo_hinh_theo_ngon_ngu({"muc": "kien_thuc", "lenh_he_thong": lenh,
                                                             "cau_hoi": message, "lich_su": []}, lang)

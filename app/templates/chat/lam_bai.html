@@ -66,8 +66,7 @@
             background: var(--color-surface);
             border-bottom: 1px solid var(--color-border);
             padding: 16px 24px;
-            position: sticky;
-            top: 0;
+            position: static;   /* 13/12/2026: không dính đầu trang nữa, nhường chỗ cho thanh đồng hồ dính (#dong-ho) */
             z-index: 10;
             display: flex;
             align-items: center;
@@ -185,7 +184,8 @@
         .nut-nop:disabled { opacity: .6; cursor: not-allowed; }
 
         /* Đồng hồ đếm ngược (13/12/2026): cố định trên cùng để học sinh luôn thấy và căn giờ */
-        #dong-ho { position: sticky; top: 0; z-index: 50; margin: 0 0 8px; padding: 8px 14px; border-radius: 12px;
+        /* padding-right chừa chỗ cho hai lá cờ Việt/Anh (cố định, góc phải) để cờ không đè lên chữ */
+        #dong-ho { position: sticky; top: 0; z-index: 50; margin: 0 0 8px; padding: 8px 130px 8px 14px; border-radius: 12px;
             background: #0f3d2e; color: #fff; font-weight: 700; display: flex; justify-content: space-between;
             align-items: center; gap: 10px; flex-wrap: wrap; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
         #dong-ho .gio { font-size: 22px; font-variant-numeric: tabular-nums; letter-spacing: 1px; }
@@ -280,7 +280,7 @@
 <script src="/static/js/chu_de.js?v=20261212b"></script>
 </head>
 
-<body class="bai-vu-tru">
+<body class="bai-vu-tru" data-chv-lang="duoi">
 
 <div class="vt-sky nen-vu-tru" data-vu-tru data-chi-sao aria-hidden="true"></div>
 
@@ -1382,7 +1382,7 @@ async function batDauDongHo() {
         DONG_HO = { luot: d.data.luot_id, han: Date.now() + d.data.giay_con_lai * 1000 };
         if (d.data.thong_bao) {
             const tb = document.getElementById('dong-ho-tb');
-            tb.textContent = d.data.thong_bao;
+            tb.textContent = (document.documentElement.lang === 'en' && d.data.thong_bao_en) ? d.data.thong_bao_en : d.data.thong_bao;
             tb.hidden = false;
         }
         document.getElementById('dong-ho').hidden = false;

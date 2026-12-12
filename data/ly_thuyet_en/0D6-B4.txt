@@ -1,0 +1,14 @@
+### Solving equations of the form $\sqrt{ax^2+bx+c}=\sqrt{dx^2+ex+f}$
+Method:
+• Square both sides of the equation (to eliminate the radicals), obtaining
+$$ax^2+bx+c=dx^2+ex+f$$
+Move terms and simplify to get a quadratic equation. Solve this equation to find its roots.
+• Substitute each root found into the original equation. Accept each root that satisfies it; reject each root that does not.
+• State the solutions of the given equation.
+### Solving equations of the form $\sqrt{ax^2+bx+c}=dx+e$
+Method:
+• Square both sides of the equation (to eliminate the radical), obtaining
+$$ax^2+bx+c=(dx+e)^2$$
+Move terms and simplify to get a quadratic equation. Solve this equation to find its roots.
+• Substitute each root found into the original equation. Accept each root that satisfies it; reject each root that does not.
+• State the solutions of the given equation.

@@ -1,0 +1,22 @@
+### Law of Cosines
+Given a triangle $ ABC$ with $ BC=a$, $ AC=b$ and $ AB=c$.
+• $ a^2=b^2+c^2-2bc\cdot \cos A$.
+• $ b^2=c^2+a^2-2ca\cdot \cos B$.
+• $ c^2=a^2+b^2-2ab\cdot \cos C$.
+Applied to find angles:
+• $ \cos A=\dfrac{b^2+c^2-a^2}{2bc}$.
+• $ \cos B=\dfrac{c^2+a^2-b^2}{2ca}$.
+• $ \cos C=\dfrac{a^2+b^2-c^2}{2ab}$.
+### Law of Sines
+Given a triangle $ ABC$ with $ BC=a,AC=b$, $ AB=c$ and
+$ R$ the circumradius.
+We have
+$$ \dfrac{a}{\sin A}=\dfrac{b}{\sin B}=\dfrac{c}{\sin C}=2R$$
+Remember: The ratios "side divided by the sine of the opposite angle" are all equal.
+### Formulas for the area of a triangle
+Let $S$ be the area of triangle $ABC$. We have
+• $S=\dfrac{1}{2}a\cdot h_a=\dfrac{1}{2}b\cdot h_b=\dfrac{1}{2}c\cdot h_c$, where $ h_a$, $h_b$, $h_c$ are the lengths of the altitudes to the sides $ BC$, $CA$, $AB$, respectively.
+• $S=\dfrac{1}{2}bc\sin A=\dfrac{1}{2}ca\sin B=\dfrac{1}{2}ab\sin C$
+• $S=\dfrac{abc}{4R}$, where $ R$ is the circumradius of the triangle.
+• $S=p\cdot r$, where $ r$ is the inradius of the triangle.
+• $S=\sqrt{p(p-a)(p-b)(p-c)}$ (Heron's formula), where $ p=\dfrac{a+b+c}{2}$ is the semiperimeter of the triangle.

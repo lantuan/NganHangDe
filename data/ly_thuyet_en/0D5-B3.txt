@@ -1,0 +1,28 @@
+### Range and interquartile range
+Arrange the data set in non-decreasing order. We have
+• Range: Denoted $R$, it is the difference between the largest value and the smallest value in
+the data set.
+• Interquartile range: Denoted $ \triangle_Q $, it is the difference between the third quartile and the first quartile, that is,
+$ \triangle_ Q=Q_3-Q_1 $
+Note:
+• The range is used to measure the spread of the data set. The larger the range, the more spread out the data set.
+• The interquartile range is also a measure of the spread of the data set. The larger the interquartile range, the more spread out the data set.
+• In essence, the interquartile range is the range of the middle $50 \%$ of the sorted data set.
+• Some textbooks call the range the amplitude and the interquartile range the midspread.
+### Variance and standard deviation
+• Variance: To measure the spread (relative to the mean) we use the variance $s^{2}$. It is computed as follows:
+For a data set of size $\mathrm{n}$, $\left\{x_{1}, x_{2}, \ldots, x_{n}\right\}$, we have
+$s^{2}=\dfrac{\left(x_{1}-\overline{x}\right)^{2}+\left(x_{2}-\overline{x}\right)^{2}+\ldots+\left(x_{n}-\overline{x}\right)^{2}}{n}=\dfrac{1}{n}\left(x_1^2+x_2^2+\cdots + x_n^2\right)-\overline{x}^2$
+For a data set given by a frequency distribution table,
+$s^{2}=\dfrac{n_1\left(x_{1}-\overline{x}\right)^{2}+n_2\left(x_{2}-\overline{x}\right)^{2}+\ldots+n_k\left(x_{k}-\overline{x}\right)^{2}}{n}=\dfrac{1}{n}\left(n_1x_1^2+n_2x_2^2+\cdots + n_kx_k^2\right)-\overline{x}^2$
+where $n_k$ is the frequency of the value $x_k$ and $n_1+n_2+ \cdots + n_k=n$.
+• Standard deviation: The square root of the variance is called the standard deviation, denoted $s$. We have $s=\sqrt{s^2}$.
+Note:
+• The larger the variance and standard deviation, the greater the spread of the statistical data.
+• Both the variance $s^2$ and the standard deviation $s$ are used to assess the spread of the data (relative to the mean). But when the unit of measurement matters, we use $s$, because $s$ has the same unit as the quantity being studied.
+### Detecting unusual or inaccurate data with a box plot
+In a statistical data set, we sometimes meet values that are too large
+or too small compared with most other values. These values are called
+outliers. We can use a box plot to detect these
+outliers.
+Values greater than $Q_3+1.5 \cdot \Delta_{Q}$ or less than $Q_1-1.5 \cdot \Delta_{Q}$ are considered outliers.

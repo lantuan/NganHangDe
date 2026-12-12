@@ -293,7 +293,9 @@ def trang_ly_thuyet(request: Request, don_vi: str, ma: str | None = None):
         return RedirectResponse("/login", status_code=303)
     if not re.fullmatch(r"L\d+_C\d+_B\d+_\d{3}", don_vi) or (ma and not re.fullmatch(r"\d{2}", ma)):
         raise HTTPException(400, "Mã không hợp lệ.")
-    khoi = ly_thuyet_service.khoi_cho_don_vi(don_vi, ma)
+    # Trang nay khong gan voi mot de nao -> theo ngon ngu trang (English -> li thuyet tieng Anh, 13/12/2026).
+    from app.services.i18n_service import lay_ngon_ngu
+    khoi = ly_thuyet_service.khoi_cho_don_vi(don_vi, ma, en=(lay_ngon_ngu(request) == "en"))
     ten, loi = don_vi, None
     try:
         import json

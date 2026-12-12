@@ -11198,3 +11198,9 @@ Quy tắc cô Lan chốt: claude/quyet_dinh_thoi_gian_lam_bai.md (trong Project)
 - Sửa: `app/main.py` (đăng ký router; nâng nhóm luồng mặc định 40 -> 200 để 40 học sinh vào cùng lúc không làm đứng web), `app/routers/exam.py::grade_endpoint` (đánh dấu lượt đã nộp), `app/services/bai_giao_service.py` + `app/routers/bai_giao.py` + `teacher/de_da_tao.html` (ô ghi đè số phút), `chat/lam_bai.html` (đồng hồ).
 - Dọn dữ liệu: `scripts/cleanup_du_lieu_cu.py` (mặc định chỉ đếm; `--xoa` mới xoá): exam_history và bai_giao 183 ngày, luot_lam_bai và gia_su_hoi_dap 30 ngày, gia_su_luot và phan_tich_luot 3 ngày. Không đụng profiles, classroom_roster, classroom_oauth_gv, lop_giao_vien.
 - SỬA LỖI CŨ: `cleanup_chat_history.py` và `cleanup_classroom_coursework.py` dùng khoá anon (`supabase`) nên từ khi bật RLS (v2.47) xoá được 0 dòng mà không báo lỗi. Đã đổi sang `supabase_admin` (service_role).
+
+## 13/12/2026 (tối) — Lý thuyết tiếng Anh + chọn lớp không phụ thuộc Classroom
+- `data/ly_thuyet_en/<tệp>.txt`: bản tiếng Anh của 33 tệp lý thuyết đang được ánh xạ (khớp từng khối/dòng với bản Việt; kiểm bằng `python3 scripts/kiem_ly_thuyet_en.py`).
+- `ly_thuyet_service`: tham số `en` ở `tim_doan`, `tim_doan_tu_do`, `khoi_cho_don_vi`, `thanh_van_ban_lenh`. Gia sư chỉ dùng bản Anh khi trang English VÀ đề có bản tiếng Anh (`ngu_canh["ban_anh"]`); đề không có bản Anh vẫn ra tiếng Việt. Trang `/ly-thuyet/...` và khung chat kiến thức tự do theo ngôn ngữ trang.
+- Thông báo "làm lại +5 phút" có bản tiếng Anh (`thong_bao_en`).
+- Trang tham gia Classroom: thêm nút "Vào học ngay"; học sinh luôn thuộc lớp đã chọn trên web, Classroom chỉ là phần thêm.

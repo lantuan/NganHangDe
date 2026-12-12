@@ -1,0 +1,47 @@
+### Equal vectors, opposite vectors
+• Two vectors are equal if they have the same magnitude and the same direction.
+• Two vectors are opposite if they have the same magnitude but opposite directions.
+Example: Given a parallelogram $ABCD$ with center $O$, we have the following results
+• Equal vectors: $\overrightarrow{AB}=\overrightarrow{DC};\text{}\overrightarrow{AD}=\overrightarrow{BC};$
+$\overrightarrow{AO}=\overrightarrow{OC}$; $\overrightarrow{DO}=\overrightarrow{OB}$, ...
+• Opposite vectors: $\overrightarrow{AB}$ is opposite to $\overrightarrow{CD}$; $\overrightarrow{BC}$ is opposite to $\overrightarrow{DA}$; $\overrightarrow{OA}$ is opposite to $\overrightarrow{OC}$; $\overrightarrow{OB}$ is opposite to $\overrightarrow{OD}$; ...
+### Addition of two vectors
+Vector addition is commutative. When adding two vectors, note the following rules
+• Triangle rule (Chasles' rule):
+For any three points $A,B,C$, we always have
+$\overrightarrow{AB}+\overrightarrow{BC}=\overrightarrow{AC}$
+• How to recognize it: "consecutive points" (head to tail).
+• Similar relations
+• $\overrightarrow{BA}+\overrightarrow{AC}=\overrightarrow{BC}$
+• $\overrightarrow{CB}+\overrightarrow{BA}=\overrightarrow{CA}$
+• Parallelogram rule:
+For a parallelogram $ABCD$, we always have
+$\overrightarrow{AB}+\overrightarrow{AD}=\overrightarrow{AC}$
+• How to recognize it: "same initial point".
+• Similar relations
+• $\overrightarrow{BA}+\overrightarrow{BC}=\overrightarrow{BD}$
+• $\overrightarrow{CB}+\overrightarrow{CD}=\overrightarrow{CA}$
+• Rule for adding opposite vectors:
+• If $\overrightarrow{a}$ and $\overrightarrow{b}$ are opposite, then $\overrightarrow{a}+\overrightarrow{b}=\overrightarrow{0}$.
+• In Figure 1 above, we have
+• $\overrightarrow{AD}+\overrightarrow{CB}=\overrightarrow{0}$
+• $\overrightarrow{AB}+\overrightarrow{CD}=\overrightarrow{0}$
+• $\overrightarrow{OA}+\overrightarrow{OC}=\overrightarrow{0}$
+Properties: For any three vectors $\vec{a}$, $\vec{b}$, $\vec{c}$
+• Commutative property: $\vec{a}+\vec{b}=\vec{b}+\vec{a}$.
+• Associative property: $(\vec{a}+\vec{b})+\vec{c}=\vec{a}+(\vec{b}+\vec{c})$.
+• Property of the zero vector: $\vec{a}+\vec{0}=\vec{a}$.
+### Subtraction of two vectors
+• Opposite vector:
+• The opposite vector of $\vec{a}$ is denoted $-\vec{a}$.
+• The opposite vector of $\overrightarrow{AB}$ is $\overrightarrow{BA}$, that is, $-\overrightarrow{AB}=\overrightarrow{BA}$ (used to remove the minus sign in front of a vector).
+• The vector $\vec{0}$ is regarded as its own opposite.
+• Subtraction rule: For any three points $A,B,C$, we always have
+$\overrightarrow{BC}=\overrightarrow{AC}-\overrightarrow{AB}$
+### Midpoint and centroid formulas
+• Midpoint formula:
+• If $M$ is the midpoint of the segment $AB$ then $\overrightarrow{MA}+\overrightarrow{MB}=\overrightarrow{0}$.
+• Similarly $\overrightarrow{AM}+\overrightarrow{BM}=\overrightarrow{0}$.
+• Centroid formula:
+• If $G$ is the centroid of triangle $ABC$ then $$\overrightarrow{GA}+\overrightarrow{GB}+\overrightarrow{GC}=\overrightarrow{0}.$$
+• Similarly $\overrightarrow{AG}+\overrightarrow{BG}+\overrightarrow{CG}=\overrightarrow{0}$.

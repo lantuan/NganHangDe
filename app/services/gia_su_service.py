@@ -79,6 +79,12 @@ class GiaSuError(Exception):
 # 1. NGU CANH: de bai + dap an + loi giai CHUAN (do Python sinh)
 # ======================================================
 
+def co_ban_anh(de: dict, lang: str = "vi") -> bool:
+    """Trang English VA de nay co file dap an tieng Anh (nguoi tao de da tick "Kem ban tieng Anh")."""
+    duong_dan = (de.get("files") or {}).get("dapan_json")
+    return bool(lang == "en" and duong_dan and (TEMP_DIR_EN / Path(duong_dan).name).exists())
+
+
 def _doc_dapan_json(de: dict, lang: str = "vi") -> list[dict] | None:
     duong_dan = (de.get("files") or {}).get("dapan_json")
     if not duong_dan:
@@ -164,6 +170,7 @@ def lay_ngu_canh_cau(de_id: str, so_thu_tu: int, user_id: str | None = None, lan
                 "chuong": cau.get("chuong"),
                 "bai": cau.get("bai"),
                 "nguon": "dapan_json",
+                "ban_anh": co_ban_anh(de, lang),
             }
         raise GiaSuError(_t(lang, f"Đề này không có câu {so_thu_tu}.",
                             f"This exam has no question {so_thu_tu}."))
@@ -597,7 +604,7 @@ def dung_lenh(ngu_canh: dict, cau_hoi: str, lich_su: list[dict] | None = None, l
         khoi_ly_thuyet = ("\nYOUR TEACHER'S THEORY NOTES (only the relevant excerpts; you may also use these):\n"
                           if en else
                           "\nTÀI LIỆU LÍ THUYẾT CỦA THẦY/CÔ (chỉ trích đoạn liên quan; được dùng thêm nguồn này):\n"
-                          ) + thanh_van_ban_lenh(ly_thuyet) + "\n"
+                          ) + thanh_van_ban_lenh(ly_thuyet, en=en) + "\n"
     de_bai = ngu_canh.get("de_bai") or (LENH_KHI_MAT_DE_BAI_EN if en else LENH_KHI_MAT_DE_BAI)
     he_thong = (LENH_HE_THONG_EN if en else LENH_HE_THONG).format(
         de_bai=de_bai,
@@ -782,11 +789,11 @@ def goi_mo_hinh_theo_ngon_ngu(payload: dict, lang: str = "vi") -> str:
 # 6. HAM CHINH
 # ======================================================
 
-def tim_ly_thuyet(ngu_canh: dict, cau_hoi: str, lich_su: list[dict] | None = None) -> list[dict]:
+def tim_ly_thuyet(ngu_canh: dict, cau_hoi: str, lich_su: list[dict] | None = None, en: bool = False) -> list[dict]:
     """Muc B (docs/23 muc 8d): doan tai lieu li thuyet cua co cho cau hoi nay. Loi gi cung tra [] (Muc A van chay)."""
     try:
         from app.services.ly_thuyet_service import tim_doan
-        return tim_doan(ngu_canh.get("question_id"), cau_hoi, dang_hoi_tiep=bool(lich_su))
+        return tim_doan(ngu_canh.get("question_id"), cau_hoi, dang_hoi_tiep=bool(lich_su), en=en)
     except Exception as e:                                           # noqa: BLE001
         print("LOI TIM LY THUYET cho gia su:", e)
         return []
@@ -838,7 +845,8 @@ def hoi(user_id: str, de_id: str, so_thu_tu: int, cau_hoi: str,
             "Read the model solution below; you get new ones tomorrow."))
 
     # --- MUC B: doan tai lieu li thuyet cua co lien quan toi cau hoi (khong goi them mo hinh nao) ---
-    ly_thuyet = tim_ly_thuyet(ngu_canh, cau_hoi, lich_su)
+    # Co Lan 13/12/2026: li thuyet chi sang tieng Anh khi trang la English VA de nay CO ban tieng Anh (ngu_canh["ban_anh"]).
+    ly_thuyet = tim_ly_thuyet(ngu_canh, cau_hoi, lich_su, en=(lang == "en" and bool(ngu_canh.get("ban_anh"))))
 
     # --- Che do khong AI: chua cau hinh webhook -> van tra loi giai chuan ---
     if not N8N_WEBHOOK_GIA_SU:

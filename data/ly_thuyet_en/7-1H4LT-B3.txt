@@ -1,0 +1,10 @@
+### RELATIVE POSITION OF A LINE AND A PLANE
+Given a line $a$ and a plane $(P) $. Based on the number of common points of the line and the plane, there are three cases:
+* $a$ and $(P)$ have no common point. & * $a$ and $(P)$ have exactly 1 common point. & * $a$ and $(P)$ have infinitely many common points.
+* $a$ is parallel to $(P)$. Notation $a \parallel (P)$. & * $a$ intersects $(P)$. Notation $a \cap (P)=A $. & * $a$ lies in $(P)$. Notation $a \subset (P)$.
+### THEOREMS AND COROLLARIES TO REMEMBER
+• Theorem 1: If a line $a$ does not lie in a plane $(P)$ and is parallel to some line in $(P)$, then $a$ is parallel to $(P)$, that is,
+$$a\not\subset (P) \text{ and } \begin{cases}&a\parallel d \\&d\subset (P)\\\end{cases}\Rightarrow a\parallel (P)$$
+• Theorem 2: Given two skew lines. There is exactly one plane containing one of the lines and parallel to the other.
+• Theorem 3: If a line $a$ is parallel to a plane $(\alpha)$, and a plane $(\beta)$ contains $a$ and intersects $(\alpha)$ in the line $b$, then $b$ is parallel to $a$.
+If two distinct planes are both parallel to a line, then their line of intersection (if any) is also parallel to that line.

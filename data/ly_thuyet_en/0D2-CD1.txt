@@ -1,0 +1,18 @@
+### Linear inequalities in two variables
+• A linear inequality in two variables $x$, $y$ has the general form
+$ax+by\le c (1)$
+where $a$, $b$, $c$ are real numbers, $a$ and $b$ are not both $0$, and $x$ and $y$ are the variables.
+• A solution of the inequality is any pair of numbers $(x_0;y_0)$ satisfying (1).
+• Other forms: $ax+by<c$; $ax+by\ge c$; $ax+by>c$, ...
+### Graphing the solution set of a linear inequality in two variables
+• A linear inequality in two variables has infinitely many solutions. To describe the solution set, we use a geometric (graphical) method.
+• To graph the solution region of the inequality $ax+by \le c (2)$, follow these steps:
+• In the coordinate plane $Oxy$, draw the line $\Delta \colon ax+by=c$.
+• Take a point $M_0\left(x_0;y_0\right)$ not on $\Delta$. Substitute $(x_0;y_0)$ into (2); one of two cases occurs:
+• If the statement is true, then the solution region contains $M_0$. Hence the half-plane bounded by $\Delta$ (including the boundary line $\Delta$) that contains $M_0$ is the solution region of $(2)$.
+• If the statement is false, then the solution region does not contain $M_0$. Hence the half-plane bounded by $\Delta$ (including the boundary line $\Delta$) that does not contain $M_0$ is the solution region of $(2)$.
+The solution region of the inequality $ax+by<c$ is the solution region of $ax+by \le c$ with the line $\Delta \colon ax+by=c$ removed. In this case, when drawing the line $\Delta$, we can use a dashed line to illustrate this.
+To graph the solution set of the inequality $2x+y\le 3 (\star)$, we do the following:
+• Draw the line $\Delta\colon 2x+y=3$ through the two points $(0;3)$ and $(1.5;0)$.
+• Choose $O\notin \Delta $. Substitute the coordinates of $O$ into $(\star)$: $2 \cdot 0+0<3$ (true).
+• Hence the solution region of the inequality is the half-plane bounded by $\Delta$ that contains the origin $O$ (the region that is not shaded in the figure).

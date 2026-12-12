@@ -1,0 +1,32 @@
+### RELATIVE POSITION OF TWO PLANES
+Given two planes $(P)$ and $(Q)$. The possible cases:
+• Case 1: $(P)$ and $(Q)$ coincide.
+• Case 2: $(P)$ and $(Q)$ have a common point. Then they have other common points as well. The set of all such common points is called the line of intersection of the two planes $(P)$ and $(Q)$ (Figure 1).
+• Case 3: $(P)$ and $(Q)$ have no common point. Then we say $(P)$ is parallel to $(Q)$ (Figure 2).
+• Notation: $(P)\parallel (Q)$;
+• When $(P)\parallel (Q)$ and $a \subset (P)$ then $a \parallel (Q)$.
+### BASIC THEOREMS
+• Theorem 1:
+If a plane $(\alpha)$ contains two intersecting lines $a$, $b$ and both $a$, $b$ are parallel to a plane $(\beta)$, then $(\alpha)$ is parallel to $(\beta)$.
+• To prove that two planes are parallel, we must prove that two intersecting lines in one plane are each parallel to the other plane.
+• To prove that a line $a\parallel (Q)$, we prove that the line $a$ lies in a plane
+$(P)$ and $(P)\parallel (Q)$.
+• Theorem 2:
+Through a point outside a given plane there is one and only one plane parallel to the given plane.
+### PRISMS AND PARALLELEPIPEDS
+• Definition:
+Given two planes $(\alpha)\parallel(\alpha')$. In $(\alpha)$ take a convex polygon $A_1A_2\ldots A_n$. Through the points $A_1,A_2,\ldots,A_n$ draw parallel lines meeting $(\alpha')$ at $A'_1,A'_2,\ldots,A'_n$.
+The figure formed by the two polygons $A_1A_2\ldots A_n$, $A'_1A'_2\ldots A'_n$ together with the parallelograms $A_1A_2A'_2A'_1$, $A_2A_3A'_3A'_2$, \ldots, $A_nA_1A'_1A'_n$ is called a prism and is denoted $A_1A_2\ldots A_n.A'_1A'_2\ldots A'_n$.
+• The two polygons $A_1A_2\ldots A_n$, $A'_1A'_2\ldots A'_n$ are called the two (congruent) bases of the prism.
+• The segments $A_1A'_1$, $A_2A'_2$,\ldots, $A_nA'_n$ are called the lateral edges of the prism.
+• The parallelograms $A_1A_2A'_2A'_1$, $A_2A_3A'_3A'_2$,\ldots, $A_nA_1A'_1A'_n$ are called the lateral faces of the prism.
+• The vertices of the two base polygons are called the vertices of the prism.
+• Properties:
+• The lateral edges of a prism are parallel and equal.
+• The lateral faces of a prism are all parallelograms.
+• The two bases of a prism are two congruent polygons.
+A prism whose base is a parallelogram is called a parallelepiped.
+• The faces of a parallelepiped are parallelograms.
+• Two planes containing two opposite faces of a parallelepiped are parallel.
+• Some common examples:
+* Triangular prism & * Quadrilateral prism & * Parallelepiped & * Pentagonal prism

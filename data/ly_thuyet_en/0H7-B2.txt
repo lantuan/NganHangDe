@@ -1,0 +1,29 @@
+### Relative position of two lines
+Given two lines $\begin{cases}&{\Delta}_1\colon a_1x+b_1y+c_1=0\\&{\Delta}_2 \colon a_2x+b_2y+c_2=0\end{cases}$. To determine their relative position, we can use one of two methods:
+• Method 1: Based on the number of solutions of the system of equations.
+Consider the system $\begin{cases} & a_1x+b_1y+c_1=0 \\ & a_2x+b_2y+c_2=0 \\\end{cases}.$
+• If the system has one solution $\left(x_0;y_0\right)$ then ${\Delta}_1$ intersects ${\Delta}_2$ at the point $M_0\left(x_0;y_0\right).$
+• If the system has infinitely many solutions then ${\Delta}_1$ coincides with ${\Delta}_2$.
+• If the system has no solution then ${\Delta}_1$ and ${\Delta}_2$ have no common point, that is, ${\Delta}_1$ is parallel to ${\Delta}_2$.
+• Method 2: Compare the ratios (with $a_2$, $b_2$, $c_2$ nonzero)
+• If $\dfrac{a_1}{a_2}=\dfrac{b_1}{b_2}=\dfrac{c_1}{c_2}$ then ${\Delta}_1$ coincides with ${\Delta}_2$.
+• If $\dfrac{a_1}{a_2}=\dfrac{b_1}{b_2}\ne \dfrac{c_1}{c_2}$ then ${\Delta}_1$ is parallel to ${\Delta}_2$.
+• If $\dfrac{a_1}{a_2}\ne \dfrac{b_1}{b_2}$ then ${\Delta}_1$ intersects ${\Delta}_2$.
+### Angle between two lines
+• Formula: Given two lines
+${\Delta}_1\colon a_1x+b_1y+c_1=0$ and
+${\Delta}_2\colon a_2x+b_2y+c_2=0$. Let $\varphi $ $(0^\circ \le \varphi \le 90^\circ)$ be the angle formed by the two lines ${\Delta}_1$ and ${\Delta}_2$.
+Then
+$\cos \varphi =\left| \cos \left(\overrightarrow{n_1},\overrightarrow{n_2}\right)\right|=\dfrac{\left| \overrightarrow{n_1}\cdot\overrightarrow{n_2}\right|}{\left| \overrightarrow{n_1}\right|\cdot \left| \overrightarrow{n_2}\right|}=\dfrac{\left| a_1\cdot a_2+b_1\cdot b_2\right|}{\sqrt{a_1^2+b_1^2}\cdot\sqrt{a_2^2+b_2^2}}.$
+where $\overrightarrow{n_1}=\left(a_1;b_1\right)$, $\overrightarrow{n_2}=\left(a_2;b_2\right)$ are normal vectors of $\Delta_1$ and $\Delta_2$, respectively.
+• Note:
+• $0^\circ \le \varphi \le 90^\circ$.
+• If $\Delta_1$ is parallel or equal to $\Delta_2$ then $\varphi=0^\circ$.
+• If $\Delta_1$ is perpendicular to $\Delta_2$ then $\varphi=90^\circ$, that is, $a_1a_2+b_1b_2=0$.
+### Distance from a point to a line
+• Formula: The distance from $M_0\left(x_0;y_0\right)$ to the line $\Delta\colon ax+by+c=0$ is given by
+$d\left(M_0,\Delta \right)=M_0H=\dfrac{\left| ax_0+by_0+c\right|}{\sqrt {a^2+b^2}}$
+• Special cases: $d\left(M_0,Ox \right)=M_0H=\big|y_0\big|$, $d\left(M_0,Oy \right)=M_0K=\big|x_0\big|$.
+• Equations of the angle bisectors of two intersecting lines:
+Given two intersecting lines $\Delta_1\colon a_1x+b_1y+c_1=0$ and ${\Delta}_2\colon a_2x+b_2y+c_2=0$, the equations of the two angle bisectors of the angles formed by these lines are
+$$\dfrac{a_1x+b_1y+c_1}{\sqrt{a_1^2+b_1^2}}=\pm \dfrac{a_2x+b_2y+c_2}{\sqrt{a_2^2+b_2^2}}$$

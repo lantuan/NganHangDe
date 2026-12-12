@@ -1,0 +1,50 @@
+### INTRODUCTORY CONCEPTS
+• Plane: To represent a plane, we draw a parallelogram or an angular region
+• A point belonging to a plane:
+Given points $A$, $B$ and a plane $(\alpha)$.
+• When $A$ lies in the plane $(\alpha)$, we write $A \in (\alpha)$.
+• When $B$ does not lie in the plane $(\alpha)$, we write $B \notin (\alpha)$.
+A sign that $A \in (\alpha)$ is that the point $A$ lies on a line contained in $(\alpha)$
+• Representing a solid figure on a plane:
+• Use solid lines for visible edges and dashed lines (- - - -) for hidden edges.
+• Incidence and parallelism are preserved, that is
+• If in the real figure the point $A$ lies on the line $\Delta$, then the drawing must preserve that relation.
+• If in the real figure two lines are parallel, then the drawing must preserve that relation.
+Drawings of common solids:
+### ACCEPTED PROPERTIES (AXIOMS)
+In space, we accept the following properties:
+• Property 1: There is one and only one line through two distinct points.
+• Property 2: There is one and only one plane through three non-collinear points.
+• Property 3: There exist $4$ points that do not lie in the same plane.
+A plane is completely determined when three non-collinear points of that plane are known. We denote the plane through three non-collinear points $A$, $B$, $C$ by $(A B C)$. If several points lie in the same plane, we say they are coplanar. If no plane contains them, we say they are non-coplanar.
+• Property 4: If a line has two points in a plane, then all points of the line lie in that plane.
+Given a line $d$ and a plane $(\alpha)$.
+• When $d$ lies in $(\alpha)$, we write $d \subset (\alpha)$ or $(\alpha) \supset d$ . (do not write $d \in (\alpha)$!!!)
+• When $d$ does not lie in $(\alpha)$, we write $d \not\subset (\alpha)$.
+A sign that $d \subset (\alpha)$ is that $d$ has two distinct points in $(\alpha)$
+• Property 5:
+If two distinct planes have a common point, then their common points form a line through that common point.
+The common line $d$ (if any) of two distinct planes $(P)$ and $(Q)$ is called the line of intersection of the two planes and is denoted $d=(P) \cap(Q)$.
+• Property 6: In each plane, all known results of plane geometry hold.
+### WAYS TO DETERMINE A PLANE
+Three ways to determine a plane
+• A plane is determined if it passes through three non-collinear points $A,B,C$ of the plane, denoted $\left(ABC\right) $.
+• A plane is determined if it passes through a line $d$ and a point $A$ not on $d,$ denoted $\left(A,d\right) $.
+• A plane is determined if it passes through two intersecting lines $a,b$, denoted $\left(a,b\right) $.
+### PYRAMIDS AND TETRAHEDRA
+• Pyramid:
+• Definition: Given a polygon $A_1A_2\ldots A_n$ and a point $S$ outside the plane containing that polygon. Joining $S$ with the vertices $A_1,A_2,\ldots ,A_n$ we obtain $n$ triangular regions $SA_1A_2,SA_2A_3,\ldots ,SA_{n-1}A_n $.
+The figure consisting of these $n$ triangles and the polygon $A_1A_2A_3\ldots A_n$ is called the pyramid $S.A_1A_2A_3\ldots A_n $.
+• Terminology:
+• The point $S$ is called the apex of the pyramid.
+• The polygon $A_1A_2\ldots A_n$ is called the base of the pyramid.
+• The segments $A_{1}A_{2},A_{2}A_{3},\ldots,A_{n-1}A_{n}$ are called the base edges of the pyramid.
+• The segments $SA_{1},SA_{2},\ldots,SA_{n}$ are called the lateral edges of the pyramid.
+• The triangular regions $SA_1A_2,SA_2A_3,\ldots ,SA_{n-1}A_n$ are called the lateral faces of the pyramid.
+• Tetrahedron:
+• Definition:
+Given four non-coplanar points $A, B, C, D$. The figure consisting of the four triangles $ABC$, $ACD$, $ABD$, $BCD$ is called a tetrahedron and is denoted $ABCD$.
+• Note:
+• Two edges with no common vertex are called opposite edges; a vertex not on a face is called the vertex opposite that face.
+• A triangular pyramid is also called a tetrahedron.
+• A tetrahedron whose four faces are equilateral triangles, or all of whose edges are equal, is called a regular tetrahedron.

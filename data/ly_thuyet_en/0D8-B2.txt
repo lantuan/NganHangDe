@@ -1,0 +1,26 @@
+### Permutations
+Given a set $A$ of $n$ elements $\left(n\ge 1\right)$. Each ordered arrangement of the $n$ elements of the set $A$ is called a permutation of those $n$ elements.
+• The number of permutations of $n$ elements is denoted $\mathrm{P}_n$.
+• Formula: $\mathrm{P}_n = n! = n\cdot (n - 1)\cdot (n - 2) \cdots 3\cdot 2\cdot 1$. ($n!$ is read "$n$ factorial")
+Recognizing the problem: "Choose all the elements and arrange them"
+Seat 4 students A, B, C, D at a long table with 4 seats. Then
+• The permutations are $ABCD$, $ACDB$, ...
+• The number of permutations (or arrangements) is $P_4=4!=24$.
+### Arrangements (k-permutations)
+Given a set $A$ of $n$ elements $\left(n\ge 1\right)$. The result of choosing $k$ $\left(1\le k\le n\right)$ distinct elements from the $n$ elements of the set $A$ and arranging them in some order is called a $k$-permutation of the given $n$ elements (briefly, a $k$-permutation of $A$).
+• The number of $k$-permutations of a set of $n$ elements is denoted
+$\mathrm{A}_n^k$.
+• With the convention $0! = 1$, the formula is $\mathrm{A}_n^k = n\cdot (n - 1)\cdot (n - 2)\cdots (n - k + 1) = \dfrac{n!}{(n - k)!}\cdot$
+• $\mathrm{A}_n^n = n! = \mathrm{P}_n$.
+Recognizing the problem: "Choose $k$ elements from a set of $n$ elements and arrange them"
+### Combinations
+Given a set $A$ of $n$ elements and an integer $k$ with $1\le k\le n$. Each subset of $A$ with $k$ elements is called a $k$-combination of the $n$ elements of $A$ (briefly, a $k$-combination of $A$).
+• The number of $k$-combinations of a set of $n$ elements is denoted
+$\mathrm{C}_n^k$.
+• The number $k$ in the definition must satisfy $1 \leq k \leq n$. However, since the set with no elements is the empty set, we agree to call the $0$-combination of $n$ elements the empty set.
+• Given positive integers $n$ and $k$ with $0\le k\le n$. With the convention $0! = 1$, the number of $k$-combinations of a set of $n$ elements is
+$$\mathrm{C}_n^k=\dfrac{n!}{k!(n-k)!}=\dfrac{\mathrm{A}_n^k}{k!}\cdot$$
+Recognizing the problem: "Choose $k$ elements from a set of $n$ elements to form a subset.
+### Basic formulas for combinations
+• $\mathrm{C}_n^k=\mathrm{C}_n^{n-k}$ for all integers $n$ and $k$ with $0\le k\le n$.
+• $\mathrm{C}_{n+1}^k=\mathrm{C}_n^k+\mathrm{C}_n^{k-1}$ for all integers $n$ and $k$ with $1\le k\le n$.

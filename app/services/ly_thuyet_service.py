@@ -31,6 +31,8 @@ from pathlib import Path
 
 THU_MUC = Path(__file__).resolve().parents[2] / "data" / "ly_thuyet"
 TEP_ANH_XA = THU_MUC / "anh_xa.json"
+THU_MUC_EN = Path(__file__).resolve().parents[2] / "data" / "ly_thuyet_en"      # ban dich tieng Anh, khop tung khoi/dong voi ban Viet
+TEP_TEN_BAI_EN = Path(__file__).resolve().parents[2] / "data" / "i18n" / "ten_bai_en.json"
 
 # Ten muc li thuyet trong cac tep cua co (da dem tren 28 tep lop 10: 18 "TOM TAT", 10 "LY THUYET CAN NHO").
 _MUC_LY_THUYET = re.compile(r"\\subsection\*?\s*\{\s*(T[ÓO]M T[ẮA]T L[ÝY] THUY[ẾE]T|L[ÝY] THUY[ẾE]T C[ẦA]N NH[ỚO]"
@@ -202,6 +204,59 @@ def cac_khoi_cua_tep(ten_tep: str) -> tuple:
     return tuple((ten, tuple(lam_sach(noi).split("\n"))) for ten, noi in khoi if lam_sach(noi).strip())
 
 
+# ------------------------------------------------------------------ BAN TIENG ANH (13/12/2026)
+# Co Lan: chay ban tieng Anh thi li thuyet cung phai la tieng Anh, khong lan Anh/Viet. De CO ban lam bai tieng Anh +
+# trang English -> li thuyet tieng Anh; de KHONG co ban Anh -> van tieng Viet. Viec TIM van dung tu khoa tieng Viet
+# tren ban Viet (nhu cu); chi khi TRA RA moi doi sang ban Anh theo (tep, chi so khoi, dong dau, dong cuoi).
+# Ban Anh la data/ly_thuyet_en/<tep>.txt: dong "### <ten muc>" mo khoi, cac dong sau la noi dung; PHAI cung so khoi,
+# cung so dong moi khoi voi ban Viet (scripts/kiem_ly_thuyet_en.py kiem). Lech cau truc -> bo qua ban Anh (ra Viet).
+
+@lru_cache(maxsize=128)
+def khoi_en_cua_tep(ten_tep: str) -> tuple:
+    """((ten_muc, (dong, ...)), ...) tieng Anh cua 1 tep, hoac () neu chua dich / lech cau truc voi ban Viet."""
+    tep = THU_MUC_EN / (ten_tep.rsplit(".", 1)[0] + ".txt")
+    if not tep.exists():
+        return ()
+    khoi: list[list] = []
+    for dong in tep.read_text(encoding="utf-8").split("\n"):
+        if dong.startswith("### "):
+            khoi.append([dong[4:].strip(), []])
+        elif khoi:
+            khoi[-1][1].append(dong)
+    if khoi and khoi[-1][1] and khoi[-1][1][-1] == "":
+        khoi[-1][1].pop()
+    en = tuple((m, tuple(d)) for m, d in khoi)
+    vi = cac_khoi_cua_tep(ten_tep)
+    if len(en) != len(vi) or any(len(a[1]) != len(b[1]) for a, b in zip(en, vi)):
+        print("CANH BAO: ly thuyet tieng Anh lech cau truc voi ban Viet:", ten_tep)
+        return ()
+    return en
+
+
+@lru_cache(maxsize=1)
+def _ten_bai_en() -> dict:
+    try:
+        return json.loads(TEP_TEN_BAI_EN.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+
+
+def sang_tieng_anh(doan: list[dict]) -> list[dict]:
+    """Doi cac doan (tu tim_doan / ca_muc_cua_bai) sang tieng Anh; doan nao chua co ban Anh thi giu nguyen."""
+    ra = []
+    for d in doan:
+        d = dict(d)
+        khoi = khoi_en_cua_tep(d.get("tep") or "")
+        i = d.get("khoi")
+        if khoi and isinstance(i, int) and 0 <= i < len(khoi):
+            muc, dong = khoi[i]
+            d["muc"] = muc
+            d["noi_dung"] = "\n".join(dong[d.get("bd", 0):d.get("kt", len(dong))])
+            d["ten_bai"] = _ten_bai_en().get(d.get("ten_bai") or "", d.get("ten_bai") or "")
+        ra.append(d)
+    return ra
+
+
 def _so_chuong(ma: str | None) -> int:
     """Số chương trong mã bài / ID câu ("L10_C6_B18..." -> 6). Không đọc được -> 0 (không tìm gì)."""
     m = re.match(r"^L\d+_C(\d+)", ma or "")
@@ -254,7 +309,7 @@ def _doan_quanh(muc, truoc: int = 1, sau: int = 3) -> tuple[int, int]:
     return max(0, j - truoc), min(n, j + sau + 1)
 
 
-def tim_doan(question_id: str | None, cau_hoi: str, dang_hoi_tiep: bool = False) -> list[dict]:
+def tim_doan(question_id: str | None, cau_hoi: str, dang_hoi_tiep: bool = False, en: bool = False) -> list[dict]:
     """Cac doan tai lieu li thuyet cua co lien quan toi cau hoi:
        [{"ma_bai", "ten_bai", "tep", "muc", "noi_dung"}]. Khong co gi -> [].
 
@@ -271,15 +326,16 @@ def tim_doan(question_id: str | None, cau_hoi: str, dang_hoi_tiep: bool = False)
     ket_qua = _tim_trong_kho(kho, bai_cua_cau, cau_hoi)
     if not ket_qua and dang_hoi_tiep:
         ket_qua = ca_muc_cua_bai(bai_cua_cau[:1])
-    return ket_qua
+    return sang_tieng_anh(ket_qua) if en else ket_qua
 
 
-def tim_doan_tu_do(lop: int | None, cau_hoi: str) -> list[dict]:
+def tim_doan_tu_do(lop: int | None, cau_hoi: str, en: bool = False) -> list[dict]:
     """Câu hỏi KIẾN THỨC gõ thẳng trong khung chat, không gắn với câu nào của đề (cô Lan 23/10/2026: "nếu hỏi về kiến
     thức toán thì AI có thể đọc ngay phần lý thuyết có sẵn để trả lời, chỉ trả lời trong đó"). Tìm trong mọi bài của
     lớp (theo hồ sơ; không có thì lớp 10); mọi bài ngang nhau nên trùng một từ hiếm ("tan", "trung vị") cũng lấy."""
     lop_ma = "L%d" % (lop if lop in (10, 11, 12) else 10)
-    return _tim_trong_kho(_kho_dong(lop_ma), [], cau_hoi, tu_do=True)
+    ket = _tim_trong_kho(_kho_dong(lop_ma), [], cau_hoi, tu_do=True)
+    return sang_tieng_anh(ket) if en else ket
 
 
 def _thu_tu_bai(ma_bai: str) -> tuple:
@@ -337,7 +393,8 @@ def _tim_trong_kho(kho: tuple, bai_cua_cau: list, cau_hoi: str, tu_do: bool = Fa
                 break
             da_lay.append((khoa, bd, kt))
             tong += len(noi)
-            ket_qua.append({"ma_bai": m[0], "ten_bai": m[1], "tep": m[2], "muc": m[3], "noi_dung": noi})
+            ket_qua.append({"ma_bai": m[0], "ten_bai": m[1], "tep": m[2], "muc": m[3], "noi_dung": noi,
+                            "khoi": m[4], "bd": bd, "kt": kt})
             if len(ket_qua) >= TOI_DA_DOAN:
                 break
     return ket_qua
@@ -349,19 +406,20 @@ def ca_muc_cua_bai(cac_bai: list[str]) -> list[dict]:
     for ma in cac_bai:
         bai = _anh_xa().get(ma) or {}
         for tep in bai.get("tep") or []:
-            for ten_muc, dong in cac_khoi_cua_tep(tep):
+            for k, (ten_muc, dong) in enumerate(cac_khoi_cua_tep(tep)):
                 noi = "\n".join(dong)
                 if tong + len(noi) > TOI_DA_KY_TU_CA_MUC:
                     return ket
                 tong += len(noi)
                 ket.append({"ma_bai": ma, "ten_bai": bai.get("ten_bai") or "", "tep": tep, "muc": ten_muc,
-                            "noi_dung": noi})
+                            "noi_dung": noi, "khoi": k, "bd": 0, "kt": len(dong)})
     return ket
 
 
-def thanh_van_ban_lenh(doan: list[dict]) -> str:
+def thanh_van_ban_lenh(doan: list[dict], en: bool = False) -> str:
     """Ghep cac doan thanh mot khoi chu de dua vao cau lenh he thong."""
-    return "\n\n".join("[Bài: %s — mục: %s]\n%s" % (d["ten_bai"], d["muc"], d["noi_dung"]) for d in doan)
+    mau = "[Lesson: %s — section: %s]\n%s" if en else "[Bài: %s — mục: %s]\n%s"
+    return "\n\n".join(mau % (d["ten_bai"], d["muc"], d["noi_dung"]) for d in doan)
 
 
 # ---------------------------------------------------------------- Ôn lý thuyết theo ĐƠN VỊ / MÃ LỖI (12/12/2026, không AI)
@@ -381,13 +439,13 @@ def don_vi_co_ly_thuyet() -> list[str]:
     return sorted(_ban_do_ma_loi())
 
 
-def khoi_cho_don_vi(don_vi: str, nn: str | None = None) -> list[dict]:
+def khoi_cho_don_vi(don_vi: str, nn: str | None = None, en: bool = False) -> list[dict]:
     """Các khối lý thuyết của cô ứng với một đơn vị (hoặc riêng một mã lỗi NN nếu có khai báo). [] nếu chưa có."""
     bd = _ban_do_ma_loi()
     cac = (bd.get(f"{don_vi}.{nn}") if nn else None) or bd.get(don_vi) or []
     kq = []
     for tep, i in cac:
-        khoi = cac_khoi_cua_tep(tep)
+        khoi = (en and khoi_en_cua_tep(tep)) or cac_khoi_cua_tep(tep)      # chua co ban Anh -> ban Viet
         if 0 <= i < len(khoi):
             kq.append({"muc": khoi[i][0], "noi_dung": "\n".join(khoi[i][1]).strip()})
     return kq

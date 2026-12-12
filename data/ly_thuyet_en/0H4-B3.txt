@@ -1,0 +1,19 @@
+### Definition
+Given a real number $k \ne 0$ and $\overrightarrow{a} \ne \vec{0}$.
+Example: In the figure, $\overrightarrow{b}=3\overrightarrow{a}$; $\overrightarrow{c}=-2\overrightarrow{a}$; $\overrightarrow{c}=-\dfrac{2}{3}\overrightarrow{b}$.
+Convention: $0 \cdot \overrightarrow{a}=\overrightarrow{0}$.
+### Condition for two vectors to be parallel
+• The necessary and sufficient condition for $\overrightarrow{a}$ and $\overrightarrow{b} \ne \overrightarrow{0}$ to be parallel is that there is a real number $k$ such that $\overrightarrow{a}=k\overrightarrow{b}$.
+• Three distinct points $A$, $B$, $C$ are collinear when there is a real number $k$ such that $\overrightarrow{AB}=k\overrightarrow{AC}$.
+### Properties
+For two vectors $\vec{a}$, $\vec{b}$ and two real numbers $k$, $t$ we always have
+• $k(t\vec{a})=(k \cdot t)\vec{a}$.
+• $(k+t)\vec{a}=k\vec{a}+t\vec{a}$.
+• $k(\vec{a}+\vec{b})=k\vec{a}+k\vec{b}$.
+• $k(\vec{a}-\vec{b})=k\vec{a}-k\vec{b}$.
+• $1\cdot \vec{a})=\vec{a}$.
+• $(-1)\cdot \vec{a})=-\vec{a}$.
+### Decomposing a vector in terms of two non-parallel vectors
+Given two non-parallel vectors $\vec{a}$ and $\vec{b}$. Then every vector $\vec{c}$ can be decomposed in a unique way in terms of $\vec{a}$ and $\vec{b}$, that is, there is a unique pair of numbers $h,k$ such that $\vec{c}=h\vec{a}+k\vec{b}$
+• By the parallelogram rule, we have $$\overrightarrow{c}=\overrightarrow{OH}+\overrightarrow{OK}$$
+• Suppose $\overrightarrow{OH}= h\overrightarrow{a}$ and $\overrightarrow{OK}= k\overrightarrow{b}$; then $\vec{c}=h\vec{a}+k\vec{b}$.

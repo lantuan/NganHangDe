@@ -1,0 +1,23 @@
+### The concept of a function. Domain and range of a function
+• Definition: Suppose $x$ and $y$ are two varying quantities and $x$ takes values in a number set $\mathscr{D}$. If for each value of $x$ in $\mathscr{D}$ we can determine one and only one corresponding value $y$ in the set of real numbers $\mathbb{R}$, then we have a function.
+• We call $x$ the independent variable and $y$ a function of $x$.
+• The set $\mathscr{D}$ is called the domain of the function.
+• The set $T$ of all values $y$ (corresponding to $x$ in $\mathscr{D}$) is called the range of the function.
+• Ways to define a function: A function can be given by one formula or several formulas; it can be given by a description, by a table, or by a graph.
+The weather forecast reports the temperature at several times of day on 05/01/2021 in Ho Chi Minh City, recorded in the chart below
+Clearly, for each given hour of the day, there is exactly one forecast temperature, so this can be regarded as a function with
+• Domain $D=\{1;4;7;10;13;16;19;22\}$
+• Range $T=\{28; 27; 32;31;29\}$.
+Consider the formula $y=2x+1$. We already know this is a linear function with
+• Domain $D=\mathbb{R}$
+• Range $T=\mathbb{R}$.
+### Graph of a function
+• Definition: Given a function $y=f(x)$ with domain $\mathscr{D}$. In the coordinate plane $Oxy$, the graph $(C)$ of the function is the set of all points $M(x;y)$ with $x \in \mathscr{D}$ and $y=f(x)$. Thus $(C)=\{M(x;f(x)) \mid x \in \mathscr{D}\}$.
+• Note: The point $M\left(x_{M};y_{M}\right)$ lies on the graph of the function $y=f(x)$ if and only if $x_{M} \in \mathscr{D}$ and $y_{M}=f\left(x_{M}\right)$.
+### Increasing and decreasing functions
+• Concept: For a function $y=f(x)$ defined on an interval $(a;b)$, we say
+• The function is increasing on the interval $(a;b)$ if
+$\forall x_{1}, x_{2} \in(a ; b), x_{1}<x_{2} \Rightarrow f\left(x_{1}\right)<f\left(x_{2}\right)$
+• The function is decreasing on the interval $(a;b)$ if
+$\forall x_{1}, x_{2} \in(a ; b), x_{1}<x_{2} \Rightarrow f\left(x_{1}\right)>f\left(x_{2}\right)$
+• Note: When drawing a variation table, reading from left to right, we use a downward arrow to show an interval where the function is decreasing and an upward arrow to show an interval where it is increasing.

@@ -32,9 +32,10 @@ def _luot_cuoi(user_id: str, de_id: str) -> dict | None:
     return d
 
 
-def _tra_ve(luot: dict, giay_con_lai: int, thong_bao: str = "") -> dict:
+def _tra_ve(luot: dict, giay_con_lai: int, thong_bao: str = "", thong_bao_en: str = "") -> dict:
     return {"luot_id": luot["id"], "giay_con_lai": giay_con_lai, "goc_phut": luot.get("thoi_gian_goc_phut"),
-            "may_chu_luc_ms": int(datetime.now(timezone.utc).timestamp() * 1000), "thong_bao": thong_bao}
+            "may_chu_luc_ms": int(datetime.now(timezone.utc).timestamp() * 1000), "thong_bao": thong_bao,
+            "thong_bao_en": thong_bao_en}
 
 
 def bat_dau_luot(user_id: str, de_id: str) -> dict | None:
@@ -63,7 +64,7 @@ def bat_dau_luot(user_id: str, de_id: str) -> dict | None:
                 "bat_dau": bay_gio.isoformat(), "han_nop": tg.han_nop_luot(bay_gio, tt["giay"]).isoformat(),
                 "cong_them": tt["cong_them"]}
         moi = supabase.table("luot_lam_bai").insert(dong).execute().data[0]
-        return _tra_ve(moi, tt["giay"], tt["thong_bao"])
+        return _tra_ve(moi, tt["giay"], tt["thong_bao"], tt.get("thong_bao_en", ""))
     except Exception as e:
         print("LOI BAT DAU LUOT LAM BAI:", e)
         return None

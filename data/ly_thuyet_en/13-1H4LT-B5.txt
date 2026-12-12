@@ -1,0 +1,20 @@
+### DEFINITION
+Given a plane $(\alpha)$ and a line $\Delta$ intersecting $(\alpha)$. For each point $M$ in space we define a point $M'$ as follows:
+• If $M$ lies on $\Delta$ then $M'$ is the intersection of $\Delta$ and $(\alpha)$.
+• If $M$ does not lie on $\Delta$ then $M'$ is the intersection of $(\alpha)$ and the line through $M$ parallel to $\Delta$.
+• The point $M'$ is called the parallel projection of $M$ onto $(\alpha)$ in the direction $\Delta$.
+• The correspondence that assigns to each point $M$ its projection $M'$ is called the parallel projection onto $(\alpha)$ in the direction $\Delta$.
+• The plane $(\alpha)$ is called the projection plane; the direction $\Delta$ is called the projection direction.
+### PROPERTIES
+Parallel projection has the following properties:
+• It maps three collinear points to three collinear points.
+• It maps a line to a line, a ray to a ray, and a segment to a segment.
+• It maps two parallel lines to two parallel or coincident lines.
+• It preserves the ratio of the lengths of two segments lying on the same line or on two parallel lines.
+### REPRESENTING A SOLID FIGURE
+• A representation (drawing) of a figure in space is a parallel projection of that figure onto a plane in some projection direction, or a figure similar to that projection.
+• The representation of a solid figure (when the plane figure lies in a plane not parallel to the projection direction) has the following properties:
+• The representation of a triangle is a triangle.
+• The representation of a rectangle, square, rhombus, or parallelogram is a parallelogram.
+• The representation of a trapezoid $ABCD$ with $AB\parallel CD$ is a trapezoid $A'B'C'D'$ with $A'B'\parallel C'D'$ satisfying $\dfrac{AB}{CD}=\dfrac{A'B'}{C'D'}$.
+• The representation of a circle is an ellipse.

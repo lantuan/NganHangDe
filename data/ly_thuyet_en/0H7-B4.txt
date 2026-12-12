@@ -1,0 +1,26 @@
+### Ellipse
+• Definition: Given two distinct points $F_1$ and $F_2$. Let $F_1F_2=2c>0$. The set of all points $M$ satisfying $MF_1+MF_2=2a$, with $a>c>0$, is an ellipse.
+• Equation of an ellipse: In the plane $Oxy$, given two points $F_1(-c;0)$, $F_2(c;0)$ (the two foci lie on the $x$-axis). With $b^2=a^2-c^2$, the equation of the ellipse has the form $\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1$, with $a>b>0$.
+• Shape of the ellipse and related quantities:
+• Major axis $A_1A_2=2a$; minor axis $B_1B_2=2b$;
+• Focal distance $F_1F_2=2c$ and $a^2=b^2+c^2$.
+• Coordinates of the vertices $A_1(-a;0)$, $A_2(a;0)$, $B_1(0;-b)$, $B_2(0;b)$.
+• Foci $F_1(-c;0)$, $F_2(c;0)$.
+### Hyperbola
+• Definition: Given two distinct points $F_1$ and $F_2$. Let $F_1F_2=2c>0$. The set of all points $M$ satisfying $\big|MF_1-MF_2\big|=2a$, with $0<a<c$, is a hyperbola.
+• Equation of a hyperbola: In the plane $Oxy$, given two points $F_1(-c;0)$, $F_2(c;0)$ (the two foci lie on the $x$-axis). With $b^2=c^2-a^2$, the equation of the hyperbola has the form $\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1$, with $a,b>0$.
+• Shape of the hyperbola and related quantities:
+• The segment $A_1A_2=2a$ is called the transverse axis, and the segment $B_1B_2=2b$ is called the conjugate axis of the hyperbola.
+• Focal distance $F_1F_2=2c$ and $a^2+b^2=c^2$.
+• Coordinates of the vertices $A_1(-a;0)$, $A_2(a;0)$.
+• Foci $F_1(-c;0)$, $F_2(c;0)$.
+• The intersection $O$ of the two axes is the center of symmetry of the hyperbola.
+### Parabola
+• Definition: Given a fixed point $F$ and a fixed line $\Delta$ not passing through $F$. The set of points $M$ equidistant from $F$ and $\Delta$ is a parabola. The point $F$ is called the focus and $\Delta$ the directrix of the parabola $(P)$.
+$MF=\mathrm{d}(M,\Delta)$
+• Equation of a parabola: Let $H$ be the orthogonal projection of $F$ onto $\Delta$. Let the distance from the focus to the directrix be $p=HF$.
+Choose a coordinate system $O x y$, with $O$ the midpoint of $HF$ (as in the figure); then $F\left(\dfrac{p}{2} ; 0\right)$ and $\Delta: x=-\dfrac{p}{2}$. Then the equation of $(P)$ is $y^2=2px$, with $p>0$
+• Shape of the parabola and related quantities:
+• $O$ is the vertex; $Ox$ is called the axis of symmetry of the parabola $(P)$.
+• $p$ is called the focal parameter of the parabola $(P)$.
+• Focus $F\left(\dfrac{p}{2} ; 0\right)$ and directrix $\Delta: x=-\dfrac{p}{2}$.

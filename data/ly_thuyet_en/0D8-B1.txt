@@ -1,0 +1,16 @@
+### The addition rule and tree diagrams
+• Addition rule:
+Suppose a task can be completed by one of two different options:
+• Option 1 can be carried out in $n_1$ ways;
+• Option 2 can be carried out in $n_2$ ways, none of which coincides with any way of the first option.
+Then the number of ways to complete the task is $n_1+n_2$.
+• Tree diagram:
+A diagram that starts at a single node with branches radiating out to additional nodes.
+In counting problems, we often use a tree diagram for illustration, which makes counting convenient and avoids missing cases.
+### The multiplication rule
+• Multiplication rule:
+Suppose a task is completed in two consecutive stages:
+• Stage 1 can be carried out in $m_1$ ways,
+• For each way of carrying out stage 1, there are $m_2$ ways to carry out stage 2.
+Then the number of ways to complete the task is $m_1 \cdot m_2$.
+• Note: The multiplication rule is used to count the ways of completing a task with several stages, where the stages follow one another and are independent of each other.

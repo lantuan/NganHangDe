@@ -1094,5 +1094,15 @@
  "Ngân Hàng Đề AI · THPT Chuyên Hùng Vương Gia Lai": "AI Exam Bank · Hung Vuong Gifted High School, Gia Lai",
  "Lên đầu trang": "Back to top",
  "Hướng dẫn": "Guide",
- "Nếu báo một trong ba lỗi": "If it shows one of the three errors"
+ "Nếu báo một trong ba lỗi": "If it shows one of the three errors",
+ ", chỉ là điểm chưa đăng được lên Classroom, còn bài tập và điểm trên web vẫn đầy đủ.": ", only your scores cannot be posted to Classroom; assignments and scores on the web stay complete.",
+ ": em vẫn thuộc lớp": ": you still belong to class",
+ "Em đã thuộc lớp này trên web rồi, vào học được ngay. Tham gia thêm Classroom (không bắt buộc) để điểm và bài giải được đăng lên lớp.": "You are already in this class on the website, so you can start right away. Joining Classroom is optional; it lets your scores and solutions be posted to the class.",
+ "Không vào được Classroom (ví dụ máy đang đăng nhập nhiều tài khoản Google)? Em cứ bấm": "Cannot get into Classroom (for example, this device is signed in to several Google accounts)? Just press",
+ "Muốn tham gia Classroom, làm đúng 3 bước dưới đây bằng tài khoản Google của em (không dùng tài khoản khác):": "To join Classroom, follow these 3 steps with your own Google account (do not use any other account):",
+ "Vào học ngay": "Start learning now",
+ "Vào học ngay &rarr;": "Start learning now &rarr;",
+ "Hết giờ hệ thống tự nộp bài. Làm xong sớm thì bấm": "When time runs out the system submits automatically. If you finish early, press",
+ "Thời gian còn lại": "Time left",
+ "Thời gian làm bài (phút) - để trống thì tự tính: hệ số 1 là 45, hệ số 2-3 và đề chẩn đoán là 90": "Time limit (minutes) - leave empty to set automatically: 45 for coefficient 1, 90 for coefficients 2-3 and diagnostic tests"
 }

@@ -1,0 +1,16 @@
+### RELATIVE POSITION OF TWO LINES
+In space, given two lines $a$ and $b$.
+• The possible cases:
+• If $a$ and $b$ are coplanar (lie in the same plane) then they can be: intersecting, parallel, or coincident.
+• If $a$ and $b$ are not coplanar (no plane contains both $a$ and $b$) then we say $a$ and $b$ are skew lines.
+* $a$ intersects $b$ & * $a$ is parallel to $b$ & * $a$ coincides with $b$ & * $a$ and $b$ are skew
+* Notation $a \cap b = M$ & * Notation $a \parallel b $ & * Notation $a \equiv b$ & * $a$, $b$ have no common point
+• Note:
+Given two distinct lines $a$ and $b$.
+• To decide whether two lines $a$ and $b$ are parallel or intersecting, they must first be coplanar (lie in some plane);
+• When $a$ and $b$ have no common point, they can be parallel or skew. Students often confuse this, so pay attention.
+### THEOREMS AND COROLLARIES TO REMEMBER
+• Theorem 1: In space, through a point not on a given line there is one and only one line parallel to the given line.
+• Theorem 2: Two distinct lines that are both parallel to a third line are parallel to each other.
+• Theorem 3: If three distinct planes intersect pairwise in three distinct lines of intersection, then those three lines are either concurrent or pairwise parallel.
+Corollary: If two distinct planes contain two parallel lines respectively, then their line of intersection (if any) is also parallel to those two lines or coincides with one of them.

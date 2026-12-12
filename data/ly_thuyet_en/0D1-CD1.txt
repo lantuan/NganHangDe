@@ -1,0 +1,44 @@
+### Statements and statements containing a variable
+• Statement: A statement is a declarative sentence that is either true or false.
+• A declarative sentence that is true is called a true statement.
+• A declarative sentence that is false is called a false statement.
+• A statement cannot be both true and false.
+• Statements related to mathematics are called mathematical statements.
+• Statement containing a variable: A statement containing a variable is a declarative sentence containing a variable that takes values in some set $X$, such that for each value of the variable in $X$ we obtain a statement.
+### Negation of a statement
+• Given a statement $P$. The statement "not $P$" is called the negation of $P$.
+• Note:
+• The negation of $P$ is denoted by $\overline{P}$.
+• If $P$ is true then $\overline{P}$ is false; if $P$ is false then $\overline{P}$ is true.
+### Conditional statements and converse statements
+Given two statements $P$ and $Q$.
+• Conditional statement: The statement "If $P$ then $Q$" is called a conditional statement, denoted $P\Rightarrow Q$.
+• The statement $P\Rightarrow Q$ can also be read as "$P$ implies $Q$" or "From $P$ we deduce $Q$"
+• This statement is false only when $P$ is true and $Q$ is false.
+• Converse: Given the statement $P\Rightarrow Q$. Then $Q\Rightarrow P$ is called the converse of $P\Rightarrow Q$.
+Consider a theorem of the form $P\Rightarrow Q$. Then we can state this theorem in one of the following 2 ways:
+• $P$ is a sufficient condition for $Q$.
+• $Q$ is a necessary condition for $P$.
+### Biconditional statements
+• Given two statements $P$ and $Q$. The statement ``$P$ if and only if $Q$'' is called a biconditional statement.
+• Note:
+• The statement ``$P$ if and only if $Q$'' is denoted by $P\Leftrightarrow Q$.
+• The statement $P\Leftrightarrow Q$ is true when both $P\Rightarrow Q$ and $Q\Rightarrow P$ are true.
+Consider a theorem of the form $P \Leftrightarrow Q$. Then we can state this theorem in one of the following ways:
+• $P$ is a necessary and sufficient condition for $Q$.
+• $P$ if and only if $Q$.
+• $P$ is equivalent to $Q$.
+### Statements containing the symbols $\forall, \exists$
+• Statement with the symbol "for all": $\forall x \in X,\, P(x) $.
+• This statement is true when every value of $x \in X$ makes the statement $P(x)$ true.
+• If we can find at least one value $x \in X$ that makes $P(x)$ false, then this statement is false.
+The statement "The square of every real number is non-negative" is written as
+$\forall x \in \mathbb{R},\, x^2 \ge 0.$
+• Statement with the symbol "there exists": $\exists x \in X,\, P(x) $.
+• This statement is true when we can find at least one value of $x \in X$ that makes the statement $P(x)$ true.
+• If every value of $x \in X$ makes $P(x)$ false, then this statement is false.
+The statement "There is a natural number whose square equals 3" is written as
+$\exists x \in \mathbb{N},\, x^2=3.$
+• Negation of statements containing the symbols $\forall $, $\exists $.
+• The negation of the statement ``$\forall x\in X,P\left( x \right)"$ is the statement ``$\exists x\in X,\overline{P(x)}"$.
+• The negation of the statement ``$\exists x\in X,P\left( x \right)"$ is the statement ``$\forall x\in X,\overline{P(x)}"$.

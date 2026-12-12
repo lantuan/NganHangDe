@@ -1,0 +1,12 @@
+### Classical definition of probability
+• Formula: Given an experiment $T$ with sample space $\Omega$. Assume that the possible outcomes of $T$ are equally likely. Then, if $E$ is an event related to the experiment $T$, the probability of $E$ is given by the formula
+$\mathrm{P}(E) = \dfrac{n(E)}{n(\Omega)}$
+where $n(\omega)$ and $n(E)$ are the numbers of elements of the sample space $\omega$ and of the event $E$, respectively.
+• Remarks:
+• $0\le \mathrm{P}(E)\le 1$, for every event $E$.
+• For the certain event (the set $\Omega$), we have $\mathrm{P}(\Omega)=1$.
+• For the impossible event (the set $\varnothing$), we have $\mathrm{P}(\varnothing)=0$.
+### Principle of small probability
+If an event has a very small probability, then in a single experiment that event will not occur.
+### Practical meaning of probability
+Suppose the event $A$ has probability $\mathrm{P}$. When the experiment is carried out $n$ times ($n\ge 30$), the number of times the event $A$ occurs will be approximately $n\cdot \mathrm{P(A)}$ (the larger $n$ is, the smaller the relative error).

@@ -1,0 +1,16 @@
+### General equation of a line
+• Normal vector: A vector $\overrightarrow{n} \ne \vec{0}$ is called a normal vector of the line $\Delta $ if the line of action of $\overrightarrow{n}$ is perpendicular to $\Delta $ (see figure).
+• A line has infinitely many normal vectors, and they are all parallel to each other.
+• If $\overrightarrow{n}$ and $\overrightarrow{n'}$ are both normal vectors of $\Delta$ then $\overrightarrow{n'}$=$k \cdot \overrightarrow{n}$.
+• The line $\Delta$ is completely determined when a point on it and a normal vector are known.
+• General equation of a line:
+### Parametric equations of a line
+• Direction vector: A vector $\overrightarrow{u} \ne \vec{0}$ is called a direction vector of the line $\Delta $ if the line of action of $\overrightarrow{u}$ is parallel or equal to $\Delta $.
+• A line has infinitely many direction vectors, and they are all parallel to each other.
+• The line $\Delta$ is completely determined when a point on it and a direction vector are known.
+Relationship between direction vectors and normal vectors: Given $\vec{n}=(a;b)$ a normal vector of $\Delta$. Then $\Delta$ has a direction vector $\vec{u}=(-b;a)$ or $\vec{u}=(b;-a)$.
+• Parametric equations of a line: The line $\Delta \colon \begin{cases}& \text{ through } M(x_0;y_0) & (1)\\& \text{direction vector } \overrightarrow{u}=\left(u_1;u_2\right)& (2)\end{cases}$ has parametric equations $\begin{cases}&x=x_0+u_1t\\&y=y_0+u_2t\end{cases} (t \in \mathbb{R})$
+### Relationship between the graph of a linear function and a line
+• The graph of the linear function $y=kx+y_0$ is a line with slope $k$, and the equation can be written as $kx-y+y_0$. Hence a normal vector is $\vec{n}=(k;-1)$.
+Remember: A line with slope $k$ has a normal vector $\vec{n}=(k;-1)$.
+• Conversely, each line with equation $ax+by+c=0$, with $a,\,b \ne 0$, can be written in the form of a linear function $y=-\dfrac{a}{b}x-\dfrac{c}{b}$.

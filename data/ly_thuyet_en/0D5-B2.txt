@@ -1,0 +1,29 @@
+### Mean and median
+• Mean: Denoted $\overline{x}$.
+• For a data set of size $n$, $\{x_1; x_2;\ldots; x_{n}\}$, we have
+$\overline{x}=\dfrac{x_1+x_2+\ldots + x_n}{n}$
+• For a data set given by a frequency distribution table, $\overline{x}=\dfrac{n_1x_1+n_2x_2+\ldots+ n_kx_k}{n}$
+where $n_k$ is the frequency of the value $x_k$ and $n_1+n_2+\cdots n_k=n$.
+• For a data set given by a relative frequency distribution table,
+$\overline{x}=f_1x_1+f_2x_2+\cdots + f_kx_k$
+where $f_k=\dfrac{n_k}{n}$ is the relative frequency of the value $x_k$.
+Meaning of the mean: The mean shows the center of the data set. When the data values deviate little from the mean, we can use the mean to represent the data set.
+• Median: When a data set has unusual values (very large or very small compared with most other values), the mean is not used to measure the central tendency; the median is used instead, defined as follows:
+Suppose a sample of $n$ data values is arranged in non-decreasing (or non-increasing) order. Then the median $\mathrm{M_e}$ is
+• The value in position $\dfrac{n+1}{2}$ if $n$ is odd.
+• The mean of the two middle values (the $\dfrac{n}{2}$-th and the $\dfrac{n}{2}+1$-th) if $n$ is even.
+Meaning of the median:
+• The median is the value that splits the data set in half. The median is not affected by unusual values, whereas the mean is affected by them.
+• If the values in the data set differ greatly, we should also choose the median to represent the data set, in order to offset some limitations of the mean. Conclusions about the statistical objects drawn this way are more reliable.
+### Quartiles
+The median splits the data set into two parts. In practice we are also interested in the median of each part. These three medians are called the quartiles of the data set. To find the quartiles of a data set with $n$ values, do the following:
+• Arrange the $n$ data values in non-decreasing order.
+• Find the median. This value is $Q_2$.
+• Find the median of the half of the data to the left of $Q_2$ (not including $Q_2$ if $n$ is odd). This value is $Q_1$.
+• Find the median of the half of the data to the right of $Q_2$ (not including $Q_2$ if $n$ is odd). This value is $Q_3$.
+• $Q_1$, $Q_2$, $Q_3$ are called the quartiles of the data set.
+### Mode
+• The mode of a data set is the value that occurs with the greatest frequency, denoted $M_O$.
+• Note:
+• A data set can have more than one mode.
+• When all values in the data set occur with the same frequency, the data set has no mode.

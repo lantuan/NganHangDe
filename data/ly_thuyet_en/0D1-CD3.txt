@@ -1,0 +1,10 @@
+### Union of two sets
+• $A\cup B=\{x|x\in A$ or $x\in B \} $.
+• Remember: Take all the elements of both sets; elements that appear in both are written only once.
+### Intersection of two sets
+• $A\cap B= \{x|x\in A$ and $x\in B \}$.
+• Remember: Take the part the two sets have in common.
+### Difference of two sets, complement of a subset
+• $A\backslash B= \{x|x\in A$ and $x\notin B \} $.
+• Remember: Take the part that belongs only to A (in A but not in B).
+• In particular: If $B\subset A$ then $A\backslash B$ is denoted $C_AB$ (called the complement of $B$ in $A$).

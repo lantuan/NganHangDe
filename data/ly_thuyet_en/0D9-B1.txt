@@ -1,0 +1,15 @@
+### Random experiments, sample space
+• A random experiment (briefly, an experiment) is a trial or an action whose outcome cannot be known before the experiment is carried out.
+• The sample space of an experiment (denoted $\Omega$) is the set of all possible outcomes when the experiment is carried out.
+Note: We only consider experiments whose sample space has finitely many outcomes.
+### Events
+• An event is a subset of the sample space $\Omega $, denoted $A$, $B$, $C$, ...
+• An outcome belonging to the set $A$ is called a favorable outcome for the event $A$.
+Note:
+• A certain event is an event that always occurs, denoted $\Omega$.
+• An impossible event is an event that never occurs, denoted $\varnothing$.
+### Complementary events
+Consider an experiment $T$ with sample space $\Omega$. Suppose $E$ is an event.
+• The complement of the event $E$ is the event "$E$ does not occur". If the event $E$ is described by a mathematical statement $Q$, then the complementary event $\overline{E}$ is described by the negation of the statement $Q$ (that is, the statement $\overline{Q}$ ).
+• The complement of the event $E$ is denoted $\overline{E}$. Remark: $\overline{E}=\Omega \backslash E$.
+Remark: If the event $E$ is a subset of the sample space $\Omega$ then $\overline{E}$ is the complement of $E$ in $\Omega$.

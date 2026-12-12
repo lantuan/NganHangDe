@@ -1,0 +1,39 @@
+### Review of sets
+• Sets
+• When we want to describe objects (elements) that share some common property, we use the concept of a set.
+• Capital letters $A$, $B$, $\cdots$ are usually used to denote sets.
+• To say that $a$ belongs to the set $A$, we write $a \in A$; to say that $a$ does not belong to the set $A$, we write $a \notin A$.
+• The number of elements of the set $A$ is denoted by $n(A)$.
+• Ways to specify a set:
+• Listing the elements: write the elements of the set between two curly braces $\left\{...\right\}$.
+• Stating a property that characterizes the elements of the set.
+• Empty set: the set that contains no elements, denoted $\varnothing $.
+• Number sets
+• The set of natural numbers $\mathbb{N}$.
+• The set of integers $\mathbb{Z}$.
+• The set of rational numbers $\mathbb{Q}$.
+• The set of irrational numbers $\mathbb{I}$.
+• The set of real numbers $\mathbb{R}$.
+• The set $\mathbb{N}^{}$: the set of natural numbers other than $0$
+### Subsets and equal sets
+Given two sets $A$ and $B$
+• Subset: If every element of $A$ is in $B$, then we say that $A$ is a subset of $B$, that is, $$A\subset B\Leftrightarrow (\forall x\colon x \in A\Rightarrow x\in B)$$
+• Properties:
+• $A\subset A,\forall A$.
+• $\varnothing \subset A,\forall A$.
+• $A\subset B$ and $B\subset C$ imply $A\subset C$.
+• If $A$ is not a subset of $B$, we write $A\not\subset B$.
+• If $A \subset B$ or $B \subset A$, we say that $A$ and $B$ are related by inclusion.
+Relationships among the number sets:
+• $\mathbb{N} \subset \mathbb{Z} \subset \mathbb{Q} \subset \mathbb{R}$.
+• $\mathbb{Q} \cup \mathbb{I}=\mathbb{R}$.
+• Equal sets: $A=B\Leftrightarrow A\subset B$ and $B\subset A\Leftrightarrow (\forall x \colon x\in A\Leftrightarrow x\in B)$.
+### Some subsets of the set of real numbers
+• Open interval $\left(a;b\right)=\left\{\left. x\in \mathbb{R}\right|a<x<b\right\}$.
+• Closed interval $\left[a;b\right]=\left\{\left. x\in \mathbb{R}\right|a\le x\le b\right\}$.
+• Open interval $\left(a;+\infty \right)=\left\{\left. x\in \mathbb{R}\right|x>a\right\}$.
+• Half-open interval $\left[a;+\infty \right)=\left\{\left. x\in \mathbb{R}\right|x\ge a\right\}$.
+• Open interval $\left(-\infty;b\right)=\left\{\left. x\in \mathbb{R}\right|x<b\right\}$.
+• Half-open interval $\left(-\infty;b\right]=\left\{\left. x\in \mathbb{R}\right|x\le b\right\}$.
+• Half-open interval $\left[a;b\right)=\left\{\left. x\in \mathbb{R}\right|a\le x<b\right\}$.
+• Half-open interval $\left(a;b\right]=\left\{\left. x\in \mathbb{R}\right|a<x\le b\right\}$.

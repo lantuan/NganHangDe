@@ -1,0 +1,11 @@
+### Quadratic function $y=ax^2+bx+c$, with $a \ne 0$.
+• Domain $\mathbb{R}$.
+• Vertex coordinates $S\left(-\dfrac{b}{2a};-\dfrac{\Delta}{4a} \right)$. To find the vertex quickly, we only need to find the $x$-coordinate $x_0$. Then substitute $x_0$ into the function to compute $y_0$.
+• Variation of a quadratic function:
+### Graph of the quadratic function $y=ax^2+bx+c$, with $a \ne 0$.
+• In the plane $Oxy$, the graph is a parabola:
+• Axis of symmetry: $x=-\dfrac{b}{2a}$ (see the graph).
+• It meets the $y$-axis at the point whose $y$-coordinate is $c$, that is, the graph always passes through the point $(0;c)$.
+• Maximum value (max), minimum value (min)
+• When $a>0$, the function attains its minimum value $y_{\min} =-\dfrac{\Delta}{4a}$ at $x=-\dfrac{b}{2a}$ (at the vertex).
+• When $a<0$, the function attains its maximum value $y_{\max} =-\dfrac{\Delta}{4a}$ at $x=-\dfrac{b}{2a}$ (at the vertex).

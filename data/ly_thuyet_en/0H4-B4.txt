@@ -1,0 +1,27 @@
+### Coordinate axis
+• A coordinate axis is a line on which an origin $O$ and a unit vector $\overrightarrow{e}$ are specified, denoted $(O,\overrightarrow{e})$.
+• For a point $M$ on the axis $(O,\overrightarrow{e})$, we always have $\overrightarrow{OM}=k\overrightarrow{e}$. Then $k$ is the coordinate of $M$ on the given axis.
+### Coordinate system
+• A coordinate system consists of 2 perpendicular axes (see figure), denoted $(O,\overrightarrow{i},\overrightarrow{j})$ or $Oxy$.
+• $O$ is the origin;
+• $Ox$ is called the $x$-axis; $Oy$ is called the $y$-axis;
+• $\overrightarrow{i}$, $\overrightarrow{j}$ are unit vectors and $|\overrightarrow{i}|=|\overrightarrow{j}|=1$.
+• For a point $M$ in the system $(O,\overrightarrow{i}, \overrightarrow{j})$, we always have $\overrightarrow{OM}=x_0\overrightarrow{i}+y_0\overrightarrow{j}$. Then $(x_0,y_0)$ are the coordinates of $M$ in the given system.
+### Coordinates of a vector
+• Definition: For each vector $\vec{u}$ in the plane $Oxy$, there is a unique pair of numbers $(x_0;y_0)$ such that $\vec{u}=x_0\vec{i}+y_0\vec{j}$. We say $\vec{u}$ has coordinates $(x_0;y_0)$ and write $\vec{u}=(x_0;y_0)$ or $\vec{u}(x_0;y_0)$.
+• Note:
+• The coordinates of the two unit vectors are $\vec{i}=(1;0)$, $\vec{j}=(0;1)$.
+• $\overrightarrow{u}(x;y)=\overrightarrow{v}(x';y')\Leftrightarrow \begin{cases}&x=x'\\ & y=y'\end{cases}$.
+### Coordinate expressions of vector operations
+Given two vectors $\overrightarrow{a}=\left( a_1;a_2 \right)$ and $\overrightarrow{b}=\left( b_1;b_2\right)$. Then
+• $\overrightarrow{a}+ \overrightarrow{b}=\left( a_1+ b_1;a_2+ b_2 \right)$ .
+• $\overrightarrow{a}-\overrightarrow{b}=\left( a_1- b_1;a_2- b_2 \right)$ .
+• $k\overrightarrow{a}=\left( ka_1;ka_2\right)$, where $k$ is a constant.
+### Coordinates of points
+Given three points $A\left( x_A;y_A \right)$, $B\left( x_B;y_B\right)$ and $C\left( x_C;y_C\right)$. Then
+• $\overrightarrow{AB}=\left( x_B-x_A;y_B-y_A\right)$
+• The distance between two points $A$, $B$ is $AB=\sqrt{\left( x_B-x_A\right)^2+\left(y_B-y_A\right)^2}$.
+• The midpoint $I$ of $AB$: $x_I=\dfrac{x_A+x_B}{2}$ and $y_I=\dfrac{y_A+y_B}{2}$
+• $G$ is the centroid of triangle $ABC$:
+$x_G=\dfrac{x_A+x_B+x_C}{3}$ and $y_G=\dfrac{y_A+y_B+y_C}{3}$.
+• $ABC$ are the three vertices of a triangle $\Leftrightarrow $ $\overrightarrow{AB}$ is not parallel to $\overrightarrow{AC}$

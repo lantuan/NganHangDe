@@ -1,0 +1,26 @@
+### Trigonometric values of an angle
+• Definition: For each angle $\alpha$ $(0^\circ\le \alpha \le 180^\circ )$, there is a unique point $M$ on the unit semicircle such that $\widehat{xOM}=\alpha $. Suppose the point $M$ has coordinates $M(x_0;y_0 )$; then we define:
+• the sine of the angle $\alpha $ is $y_0$, denoted $\sin \alpha$.
+• the cosine of the angle $\alpha $ is $x_0$, denoted $\cos \alpha$.
+• the tangent of the angle $\alpha $ is $\dfrac{y_0}{x_0}\,\,(x_0\ne 0 )$ ,
+denoted $\tan \alpha$.
+• the cotangent of the angle $\alpha $ is $\dfrac{x_0}{y_0}\,\,(y_0\ne 0 )$, denoted $\cot \alpha$.
+• Table of trigonometric values of special angles:
+• Basic formulas:
+• $\tan \alpha= \dfrac{\sin\alpha}{\cos\alpha}$;
+• $\cot \alpha= \dfrac{\cos\alpha}{\sin\alpha}$;
+• $\tan \alpha=\dfrac{1}{\cot\alpha}$;
+• $\sin^2\alpha + \cos^2\alpha =1$;
+• $1+\tan^2\alpha=\dfrac{1}{\cos^2\alpha}$;
+• $1+\cot^2\alpha=\dfrac{1}{\sin^2\alpha}$.
+### Relationships between trigonometric values
+• Supplementary angles: In the figure, the chord $NM$ is parallel to the $Ox$ axis, and if $\widehat{xOM}=\alpha $ then $\widehat{xON}=180^\circ-\alpha $. We have $y_{M}=y_{N}=y_0,$ $x_{M}=-x_{N}=x_0$. Therefore
+• $\sin (180^\circ-\alpha )=\sin \alpha$
+• $\cos (180^\circ-\alpha )=-\cos \alpha$
+• $\tan (180^\circ-\alpha )=-\tan \alpha$
+• $\cot (180^\circ-\alpha )=-\cot \alpha$
+• Complementary angles: In the figure, the two points $M$ and $N$ correspond to the two complementary angles $\alpha$ and $90^\circ-\alpha$ ($\widehat{xOM}=\alpha$, $\widehat{xON}=90^\circ-\alpha$ )
+• $\cos \left( 90^\circ-\alpha \right) = \sin \alpha$
+• $\sin \left(90^\circ-\alpha \right) = \cos \alpha$
+• $\tan \left(90^\circ-\alpha \right) = \cot \alpha$
+• $\cot \left( 90^\circ-\alpha \right) = \tan \alpha$

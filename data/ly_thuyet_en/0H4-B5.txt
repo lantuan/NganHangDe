@@ -1,0 +1,28 @@
+### Angle between two vectors:
+• Construction: Given two vectors $\overrightarrow{a}$ and $\overrightarrow{b}$, both different from $\overrightarrow{0}$. From any point $O$ draw $\overrightarrow{OA}=\overrightarrow{a}$ and $\overrightarrow{OB}=\overrightarrow{b}$. The angle $\widehat{AOB}$, with measure from $0^\circ$ to $180^\circ$, is called the angle between the two vectors $\overrightarrow{a}$ and $\overrightarrow{b}$. We denote the angle between the two vectors $\overrightarrow{a}$ and $\overrightarrow{b}$ by $(\overrightarrow{a},\overrightarrow{b} )$.
+• Note:
+• $(\overrightarrow{a},\overrightarrow{b} )=(\overrightarrow{b},\overrightarrow{a} )$.
+• If $\vec{a}$ has the same direction as $\vec{b}$ then $(\overrightarrow{a},\overrightarrow{b} )=0^\circ$
+• If $\vec{a}$ has the opposite direction to $\vec{b}$ then $(\overrightarrow{a},\overrightarrow{b} )=180^\circ$
+• If $\vec{a}$ is perpendicular to $\vec{b}$ then $(\overrightarrow{a},\overrightarrow{b} )=90^\circ$
+### Dot product of two vectors
+• Definition: Given two vectors $\overrightarrow{a}$ and $\overrightarrow{b}$, both different from $\overrightarrow{0}$. The dot product of $\overrightarrow{a}$ and $\overrightarrow{b}$ is a number, denoted $\overrightarrow{a}\cdot\overrightarrow{b}$, defined by the following formula:
+$\overrightarrow{a}\cdot \overrightarrow{b}=\left|\overrightarrow{a}\right|\cdot \left|\overrightarrow{b}\right|\cos\left(\overrightarrow{a},\overrightarrow{b}\right)$
+If at least one of the vectors $\overrightarrow{a}$ and $\overrightarrow{b}$ is the vector $\vec{0}$, we agree that $\overrightarrow{a}\cdot\overrightarrow{b}=0$.
+• Note:
+• For $\overrightarrow{a}$ and $\overrightarrow{b}$ different from $\overrightarrow{0}$ we have $\overrightarrow{a}\cdot\overrightarrow{b}=0\Leftrightarrow \overrightarrow{a}\perp \overrightarrow{b}$.
+• When $\overrightarrow{a}=\overrightarrow{b}$, the dot product $\overrightarrow{a}\cdot\overrightarrow{a}$ is denoted $\overrightarrow{a^2}$ and is called the dot square of the vector $\overrightarrow{a}$. We have:
+$\overrightarrow{a}^2=|\overrightarrow{a}|\cdot|\overrightarrow{a}|\cdot \cos0^\circ=|\overrightarrow{a}|^2$
+• Properties:
+For any three vectors $\overrightarrow{a}$, $\overrightarrow{b}$, $\overrightarrow{c}$ and any number $k$ we have:
+• $\overrightarrow{a}\cdot \overrightarrow{b}=\overrightarrow{b}\cdot \overrightarrow{a}$ (commutative property);
+• $\overrightarrow{a}\left(\overrightarrow{b}+\overrightarrow{c}\right)=\overrightarrow{a}\cdot \overrightarrow{b}+\overrightarrow{a}\cdot \overrightarrow{c}$ (distributive property);
+• $(k\overrightarrow{a})\cdot \overrightarrow{b}=k(\overrightarrow{a}\cdot \overrightarrow{b})=\overrightarrow{a}\cdot (k\overrightarrow{b})$;
+• $\overrightarrow{a}^2\ge 0$; $\overrightarrow{a}^2=0\Leftrightarrow \overrightarrow{a}=0$.
+### Coordinate expression of the dot product:
+Given two vectors $\overrightarrow{a}=(a_1;a_2 )$ and $\overrightarrow{b}=(b_1;b_2 )$.
+• Coordinate expression: $\overrightarrow{a}\cdot \overrightarrow{b}=a_1b_1+a_2b_2$.
+• Applications:
+• Proving perpendicularity: $\overrightarrow{a}\perp \overrightarrow{b} \Leftrightarrow \overrightarrow{a} \cdot \overrightarrow{b}=0 \Leftrightarrow a_1b_1+a_2b_2=0$
+• Magnitude of a vector: $|\overrightarrow{a}|=\sqrt{a_1^2+a_2^2}$
+• Angle between two vectors: $\cos\left(\overrightarrow{a},\overrightarrow{b}\right)=\dfrac{\overrightarrow{a}\overrightarrow{b}}{|\overrightarrow{a}|\cdot\left|\overrightarrow{b}\right|}=\dfrac{a_1b_1+a_2b_2}{\sqrt{a_1^2+a_2^2}\cdot \sqrt{b_1^2+b_2^2}}$
