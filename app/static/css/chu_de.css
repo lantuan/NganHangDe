@@ -1,0 +1,94 @@
+/* Giao diện "Sang trọng" (11/12/2026): chỉ có hiệu lực khi <html data-theme="sang-trong"> (xem js/chu_de.js).
+   Nền sáng ngà + viền vàng đồng + chữ navy theo biến trong giao_dien.css. Giao diện "Vũ trụ" giữ nguyên, không đổi gì. */
+
+/* Nút chuyển */
+.nut-chu-de-troi {
+    position: fixed; right: 14px; bottom: 14px; z-index: 60; padding: 8px 14px; border-radius: 9999px; cursor: pointer;
+    font: 600 13px/1 system-ui, sans-serif; border: 1px solid rgba(217, 184, 114, .6);
+    background: rgba(7, 11, 26, .78); color: #efdcab; backdrop-filter: blur(6px); box-shadow: 0 6px 20px -8px rgba(0, 0, 0, .6);
+}
+.nut-chu-de-troi:hover { background: rgba(217, 184, 114, .25); }
+.nut-chu-de-sb { margin-top: 8px; cursor: pointer; border: 1px solid rgba(217, 184, 114, .35); border-radius: 12px; padding: 8px 12px; background: transparent; }
+html[data-theme="sang-trong"] .nut-chu-de-troi { background: #fffdf8; color: #1b2a49; border-color: #b08d57; box-shadow: 0 6px 20px -10px rgba(27, 42, 73, .35); }
+html[data-theme="sang-trong"] .nut-chu-de-troi:hover { background: #f1e9d6; }
+html[data-theme="sang-trong"] .nut-chu-de-sb { border-color: #b08d57; color: #1b2a49 !important; }
+
+/* Nền sao tắt hẳn (cũng giúp nhẹ máy) */
+html[data-theme="sang-trong"] .vt-sky { display: none !important; }
+html[data-theme="sang-trong"] section.nen-vu-tru { background: transparent; }
+html[data-theme="sang-trong"] body { background-color: var(--ivory); color: var(--text); }
+
+/* Thanh bên trang chat: sáng, viền vàng đồng */
+html[data-theme="sang-trong"] .app > .sidebar {
+    background: linear-gradient(180deg, #fffdf8, #f5f1e9) !important; border-right: 1px solid var(--line) !important; color: var(--text);
+}
+html[data-theme="sang-trong"] .app > .sidebar .border-b, html[data-theme="sang-trong"] .app > .sidebar .border-t { border-color: var(--line) !important; }
+html[data-theme="sang-trong"] .app > .sidebar h1 { color: var(--ink); }
+html[data-theme="sang-trong"] .app > .sidebar .text-secondary, html[data-theme="sang-trong"] .app > .sidebar .text-outline { color: var(--muted) !important; }
+html[data-theme="sang-trong"] .app > .sidebar .w-11.bg-primary {
+    background: linear-gradient(135deg, var(--ink-2), var(--ink)) !important; border: 1px solid var(--gold); box-shadow: none; color: #fff;
+}
+html[data-theme="sang-trong"] .app > .sidebar #new-chat-btn {
+    background: linear-gradient(180deg, var(--ink-2), var(--ink)) !important; color: #fff !important; box-shadow: var(--shadow-soft);
+}
+html[data-theme="sang-trong"] .app > .sidebar .history-item { background: #fff !important; color: var(--text) !important; border-color: var(--line) !important; }
+html[data-theme="sang-trong"] .app > .sidebar .history-item:hover { background: var(--gold-pale) !important; }
+html[data-theme="sang-trong"] .app > .sidebar .sidebar-link { color: var(--ink) !important; }
+html[data-theme="sang-trong"] .app > .sidebar .sidebar-link:hover { background: var(--gold-pale) !important; }
+html[data-theme="sang-trong"] .app > .sidebar ::-webkit-scrollbar-thumb { background: var(--gold-soft); }
+
+/* ===== Trang chủ (index.html): bảng màu Tailwind của trang này là bảng TỐI; ghi đè về bảng sáng (tailwind_head.html) khi chọn Sang trọng. Sinh tự động. ===== */
+html[data-theme="sang-trong"] .bg-primary { background-color: #1b2a49 !important; }
+html[data-theme="sang-trong"] .bg-primary-container { background-color: #2d3f68 !important; }
+html[data-theme="sang-trong"] .bg-primary-fixed { background-color: #f1e9d6 !important; }
+html[data-theme="sang-trong"] .bg-secondary-container { background-color: #ece5d4 !important; }
+html[data-theme="sang-trong"] .bg-surface { background-color: #faf8f4 !important; }
+html[data-theme="sang-trong"] .bg-surface\/80 { background-color: rgba(250,248,244,0.8) !important; }
+html[data-theme="sang-trong"] .bg-surface-container-low { background-color: #f5f1e9 !important; }
+html[data-theme="sang-trong"] .bg-surface-container-lowest { background-color: #ffffff !important; }
+html[data-theme="sang-trong"] .border-outline-variant\/20 { border-color: rgba(224,216,198,0.2) !important; }
+html[data-theme="sang-trong"] .border-outline-variant\/30 { border-color: rgba(224,216,198,0.3) !important; }
+html[data-theme="sang-trong"] .border-primary { border-color: #1b2a49 !important; }
+html[data-theme="sang-trong"] .text-on-primary { color: #ffffff !important; }
+html[data-theme="sang-trong"] .text-on-primary-container { color: #f7f1e3 !important; }
+html[data-theme="sang-trong"] .text-on-primary-fixed { color: #111b33 !important; }
+html[data-theme="sang-trong"] .text-on-secondary-container { color: #4f4a3f !important; }
+html[data-theme="sang-trong"] .text-on-surface { color: #1a1c22 !important; }
+html[data-theme="sang-trong"] .text-on-surface-variant { color: #4a4d57 !important; }
+html[data-theme="sang-trong"] .text-primary { color: #1b2a49 !important; }
+html[data-theme="sang-trong"] .hover\:bg-surface-container-high:hover { background-color: #e8e1d3 !important; }
+html[data-theme="sang-trong"] .hover\:text-primary:hover { color: #1b2a49 !important; }
+
+/* ===== Tăng tương phản chữ/nền (Sang trọng) — theo góp ý 11/12/2026 ===== */
+html[data-theme="sang-trong"] body { color: #14161c; }
+html[data-theme="sang-trong"] .text-on-surface { color: #14161c !important; }
+html[data-theme="sang-trong"] .text-on-surface-variant, html[data-theme="sang-trong"] .text-secondary { color: #2c3039 !important; }
+html[data-theme="sang-trong"] .text-primary, html[data-theme="sang-trong"] .text-primary-container { color: #14213d !important; }
+html[data-theme="sang-trong"] .text-outline { color: #4a4d57 !important; }
+/* nút phụ (nền nhạt + chữ navy): nền trắng, viền vàng đồng, chữ đậm hơn */
+html[data-theme="sang-trong"] button.bg-surface-container-low.text-primary, html[data-theme="sang-trong"] a.bg-surface-container-low.text-primary {
+    background-color: #ffffff !important; border: 1.5px solid #b08d57 !important; color: #14213d !important; font-weight: 700;
+    box-shadow: 0 2px 8px -4px rgba(27, 42, 73, .25);
+}
+html[data-theme="sang-trong"] button.bg-surface-container-low.text-primary:hover, html[data-theme="sang-trong"] a.bg-surface-container-low.text-primary:hover {
+    background-color: #f1e9d6 !important;
+}
+/* thẻ: viền rõ hơn để tách khỏi nền */
+html[data-theme="sang-trong"] .card, html[data-theme="sang-trong"] .bg-surface-container-lowest.border, html[data-theme="sang-trong"] .rounded-xl.border { border-color: #cfc4a8 !important; }
+/* nút chính (nền navy): chữ trắng hẳn */
+html[data-theme="sang-trong"] .bg-primary, html[data-theme="sang-trong"] .bg-primary-container { color: #ffffff !important; }
+html[data-theme="sang-trong"] .bg-primary .material-symbols-outlined { color: #ffffff; }
+
+/* ===== Trang đăng nhập: cột trái (minh hoạ) chuyển sang nền sáng ngà + vàng đồng ===== */
+html[data-theme="sang-trong"] .math-gradient {
+    background:
+        radial-gradient(60% 55% at 85% 8%, rgba(176, 141, 87, .22), transparent 70%),
+        radial-gradient(55% 50% at 8% 95%, rgba(27, 42, 73, .10), transparent 70%),
+        linear-gradient(180deg, #f5f1e9, #ebe3d0) !important;
+    border-right: 1px solid #cfc4a8;
+}
+html[data-theme="sang-trong"] .math-gradient .text-white { color: #14213d !important; }
+html[data-theme="sang-trong"] .math-gradient .text-white\/80 { color: #2c3039 !important; }
+html[data-theme="sang-trong"] .math-gradient .border-white\/20 { border-color: #b08d57 !important; }
+html[data-theme="sang-trong"] .math-gradient .bg-white\/10 { background-color: #ffffff !important; border-color: #b08d57 !important; }
+html[data-theme="sang-trong"] .math-gradient .shadow-2xl { box-shadow: 0 24px 50px -20px rgba(27, 42, 73, .35); }

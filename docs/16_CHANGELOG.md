@@ -11056,3 +11056,10 @@ CLAUDE THEM 09/12/2026 — cô Lan duyệt lại.
 - Xuất CSV: từng học sinh × lần × câu/ý, có mã năng lực + mã lỗi.
 - Chưa làm: nhập đề chẩn đoán L10/L11 C4 vào dạng `dapan_json`; mã lỗi chung `.80–.96` (chờ duyệt bản vá mã lỗi mới); luyện tập theo mã lỗi của lớp; đề từ máy giáo viên (PDF + bảng đáp án/mã).
 CLAUDE THEM 11/12/2026 — cô Lan duyệt lại.
+
+### 2026-12-11 — Nút chuyển giao diện Vũ trụ ↔ Sang trọng (học sinh + giáo viên)
+- Mới: `app/static/js/chu_de.js` (nút chuyển, lưu lựa chọn trong localStorage của từng trình duyệt, đổi ngay không tải lại trang), `app/static/css/chu_de.css` (giao diện Sang trọng: nền sáng ngà, vàng đồng, tắt nền sao).
+- Cách làm: gỡ/trả các lớp `trang-vu-tru`, `chat-vu-tru`, `bai-vu-tru`, `hd-vu-tru`, `gv-vu-tru`; `giao_dien.css` KHÔNG sửa. Mặc định vẫn là Vũ trụ.
+- Gắn vào: `index.html`, `huong_dan.html`, `chat/chat.html` (nút nằm cuối thanh bên), `chat/lam_bai.html`, `teacher/_base_gv.html` (nút nổi góc phải dưới ở các trang không có thanh bên). Không cần SQL.
+- Chưa gắn: các trang đăng nhập/đăng ký, `chat/chon_lop.html`, `student/bai_duoc_giao.html` (vốn là nền sáng).
+CLAUDE THEM 11/12/2026 — cô Lan duyệt lại.
