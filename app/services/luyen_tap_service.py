@@ -71,4 +71,8 @@ def chon_cau_luyen_tap(lop: int, chuong_so: int, ke_hoach: list[dict], da_lam: s
                                     "muc_do": it["muc_do"], "loai": it.get("Loai"), "dang": it.get("Dang")})
                     da_chon.add(it["id"])
                     can -= 1
+    # Xếp theo PHẦN của đề (trắc nghiệm trước, trả lời ngắn sau) như đề thật; sort ổn định nên thứ tự các đơn vị giữ nguyên.
+    # CLAUDE THEM 12/12/2026 - cô Lan duyệt lại (trước đây phần III có thể đứng trước phần I).
+    thu_tu_phan = {"trac_nghiem": 0, "dung_sai": 1, "tra_loi_ngan": 2}
+    ket_qua.sort(key=lambda c: thu_tu_phan.get(c["loai_cau"], 3))
     return ket_qua

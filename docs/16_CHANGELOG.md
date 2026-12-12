@@ -11153,3 +11153,6 @@ Mục đích: Mô hình 2 (KH 376/KH-THPTCHV) — giao đề chẩn đoán chung
 ### 12/12/2026 — Trang Thống kê: mỗi mã lỗi một dòng, công thức hiển thị đẹp (CLAUDE THEM 12/12/2026 — cô Lan duyệt lại)
 - `teacher/thong_ke.html` (bảng thống kê theo đơn vị kiến thức): cột "Mã lỗi phổ biến" bỏ cách nối bằng dấu `;`, mỗi mã lỗi một dòng (mã in đậm, dòng dài thụt lề treo); phần "Đề xuất cho giáo viên bộ môn" nạp MathJax để công thức `$…$` hiển thị đúng.
 - Kiểm tra ngân hàng lớp 10 chương 4: cả 25 đơn vị đều có câu MC/SA chọn được theo đơn vị (dùng cho đề ôn theo lỗi).
+
+### 12/12/2026 — Đề ôn theo lỗi: đúng thứ tự phần (CLAUDE THEM 12/12/2026 — cô Lan duyệt lại)
+- `luyen_tap_service.chon_cau_luyen_tap`: sắp câu theo phần của đề (trắc nghiệm → trả lời ngắn), sort ổn định; trước đây câu trả lời ngắn có thể đứng trước nên trang làm bài in "PHẦN III" trước "PHẦN I". Áp dụng cho cả "Luyện tập tiếp", luyện tập từ trang Học lực và "Tạo đề ôn cho lớp". Đề đã sinh trước đó vẫn giữ thứ tự cũ (tạo đề mới là đúng).
