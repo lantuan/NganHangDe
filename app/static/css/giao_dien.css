@@ -470,3 +470,17 @@ body.bai-vu-tru .vt-the a { color: #1d4ed8; }
 body.bai-vu-tru .vt-the.vt-canh-bao { background: #fff4d6 !important; }
 /* Nút dạng liên kết (nền xanh) trong thẻ ngà: giữ chữ trắng, không bị luật màu liên kết làm "chìm" */
 body.bai-vu-tru .vt-the a[class*="bg-"], body.bai-vu-tru .vt-the button[class*="bg-"] { color: #fff !important; }
+
+/* --- Cửa sổ "Giao đề cho lớp" (13/12/2026): thẻ ngà như phần lí thuyết, chữ tối để dễ đọc --- */
+body.gv-vu-tru #hop-giao { background: rgba(7, 11, 26, .68); }
+body.gv-vu-tru #hop-giao > div { background: #fbf7ea !important; color: #1f2937; border: 1px solid rgba(217, 184, 114, .55); box-shadow: 0 18px 48px -16px rgba(0, 0, 0, .75); max-height: 92vh; overflow-y: auto; }
+body.gv-vu-tru #hop-giao h2 { color: #1b2a49; }
+body.gv-vu-tru #hop-giao label { color: #4b5563 !important; font-weight: 500; }
+body.gv-vu-tru #hop-giao input, body.gv-vu-tru #hop-giao select {
+    background: #fff !important; color: #1f2937 !important; border: 1px solid #cfc4a8 !important; color-scheme: light;
+}
+body.gv-vu-tru #hop-giao input:focus, body.gv-vu-tru #hop-giao select:focus { outline: 2px solid #d9b872; outline-offset: 1px; }
+body.gv-vu-tru #hop-giao select option:checked { background: #efdcab; color: #1b2a49; }
+body.gv-vu-tru #hop-giao #giao-huy { background: #fff; color: #1f2937; border-color: #cfc4a8; }
+body.gv-vu-tru #hop-giao #giao-ok { background: #1b2a49 !important; color: #fff !important; }
+body.gv-vu-tru #hop-giao #giao-loi { color: #b91c1c; }

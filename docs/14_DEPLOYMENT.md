@@ -442,3 +442,21 @@ Toàn bộ quy trình, bản sao lưu riêng (`.env`, service, nginx) và hai n�
 `1_SAO_LUU_VPS.command` / `2_CHUYEN_VPS.command` được mô tả trong
 docs/29_CHUYEN_VPS.md. Mẫu dịch vụ systemd: deploy/nganhangde.service.
 Mẫu .env (chỉ tên biến): .env.example.
+
+
+===============================================================================
+
+# Cập nhật 2026-12-13 — Dự án Google Cloud chứa OAuth Client Classroom
+
+- Dự án: **NganHangDeWeb** (project ID `nganhangdeweb`, mã số dự án `299388243103`).
+- Tài khoản Google sở hữu: tài khoản `nganhangdetoanchv` (đăng nhập Chrome, chữ "L").
+  Không phải tài khoản logo trường trong Safari, cũng không phải `nganhangde-497106`
+  (dự án đó chỉ có khoá API Vertex AI, không có OAuth Client).
+- Mở trực tiếp: `https://console.cloud.google.com/auth/clients?project=nganhangdeweb`
+- Hai OAuth Client (đăng nhập Google qua Supabase, và Classroom) nằm chung dự án này.
+  Mã số dự án = 12 chữ số đầu của `GOOGLE_CLASSROOM_CLIENT_ID` trong `.env` trên VPS.
+- Ngày 13/12/2026 Google Cloud báo hết gói dùng thử (free trial) và nhắc nâng cấp; chỉ
+  nâng cấp nếu dự án thật sự dùng dịch vụ tính phí.
+- Thu hồi token Classroom khi cần coi token cũ đã lộ (không cần tìm trong danh sách
+  Google): `venv/bin/python3 scripts/thu_hoi_token_classroom.py` (xem trước),
+  thêm `--thu-hoi` để thu hồi thật; sau đó giáo viên vào `/gv/classroom/connect` cấp lại.
