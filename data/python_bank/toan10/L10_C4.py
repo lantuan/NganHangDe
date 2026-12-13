@@ -21,15 +21,16 @@ from math_type import *
 # CLAUDE THEM 13/12/2026 - cô Lan duyệt lại. Bảng mã lỗi MỚI (data/ma_loi/L10_C4.json, 25 đơn vị, 80 mã, làm theo đề chẩn đoán).
 # Các hàm viết trước đó gắn mã theo bảng CŨ (178 mã) qua loi(số, phương án). Để không sửa từng dòng, loi() đổi số cũ -> số mới theo
 # đơn vị của hàm đang chạy (_DOI_MA, None = bỏ mã, phương án chấm .00). Số >= 80 (lỗi chung của toán) và 98 giữ nguyên.
-#   - loi(...)      : hàm VIẾT THEO BẢNG CŨ (bị đổi số).
-#   - loi_moi(...)  : hàm VIẾT THEO BẢNG MỚI (số đúng như data/ma_loi/L10_C4.json, không đổi).
-# Hàm nào mã hoá lại theo bảng mới thì dùng loi_moi và nhớ xoá nó khỏi _HAM_MA_CU.
+# Hàm nào mã hoá lại theo bảng mới thì dùng loi(số mới) bình thường và THÊM tên hàm vào _HAM_MA_MOI (khi đó không bị đổi số).
 import functools as _ft
 import re as _re
 
 loi_moi = loi          # math_type.loi: số mã đúng như bảng mới
 _DV = None             # đơn vị (3 chữ số) của hàm sinh câu đang chạy
-_HAM_MA_CU = None      # None = mọi hàm L10_C4_B*_*; hoặc tập tên hàm còn dùng mã cũ
+_HAM_MA_MOI = {        # hàm ĐÃ mã hoá theo bảng mới (số trong loi() là số mới, KHÔNG đổi); các hàm còn lại coi là mã cũ
+    "L10_C4_B7_NB037_MC_A_01", "L10_C4_B7_NB037_MC_A_02", "L10_C4_B7_NB037_MC_A_03", "L10_C4_B7_NB037_MC_B_01",
+    "L10_C4_B7_NB037_MC_C_01", "L10_C4_B7_NB037_MC_D_01", "L10_C4_B7_NB037_MC_E_02",
+}
 _DOI_MA = {
     "037": {1: 90, 2: 90, 3: 90, 4: 90, 5: 90, 6: 2, 7: 2, 8: 83, 9: 90},
     "038": {1: 1, 2: 1, 3: 1, 4: 2, 5: 1, 6: 1, 7: 2, 8: 1, 9: 3, 10: 4, 11: 4, 12: 1},
@@ -238,20 +239,20 @@ def L10_C4_B7_NB037_MC_A_01(socau, dang=1):
         # => AB cùng hướng DC ; AD cùng hướng BC
         if cap == 0:
             dung = r"$%s$ và $%s$ cùng hướng" % (_vt(A, B), _vt(D, C))
-            nhieu = [r"$%s$ và $%s$ cùng hướng" % (_vt(A, B), _vt(C, D)),
-                     r"$%s$ và $%s$ cùng phương" % (_vt(A, B), _vt(A, D)),
-                     r"$%s$ và $%s$ cùng phương" % (_vt(A, C), _vt(B, D)),
-                     r"$%s$ và $%s$ cùng hướng" % (_vt(B, A), _vt(D, C))]
+            nhieu = [loi(1, r"$%s$ và $%s$ cùng hướng" % (_vt(A, B), _vt(C, D))),
+                     loi(2, r"$%s$ và $%s$ cùng phương" % (_vt(A, B), _vt(A, D))),
+                     loi(2, r"$%s$ và $%s$ cùng phương" % (_vt(A, C), _vt(B, D))),
+                     loi(1, r"$%s$ và $%s$ cùng hướng" % (_vt(B, A), _vt(D, C)))]
             ly_do = (r"Vì $%s%s%s%s$ là hình bình hành nên $%s$ song song và "
                      r"bằng $%s$, hơn nữa hai vectơ $%s$ và $%s$ chỉ về cùng "
                      r"một phía nên chúng \textbf{cùng hướng}."
                      % (A, B, C, D, A + B, D + C, _vt(A, B), _vt(D, C)))
         else:
             dung = r"$%s$ và $%s$ cùng hướng" % (_vt(A, D), _vt(B, C))
-            nhieu = [r"$%s$ và $%s$ cùng hướng" % (_vt(A, D), _vt(C, B)),
-                     r"$%s$ và $%s$ cùng phương" % (_vt(A, D), _vt(A, B)),
-                     r"$%s$ và $%s$ cùng phương" % (_vt(A, C), _vt(B, D)),
-                     r"$%s$ và $%s$ cùng hướng" % (_vt(D, A), _vt(B, C))]
+            nhieu = [loi(1, r"$%s$ và $%s$ cùng hướng" % (_vt(A, D), _vt(C, B))),
+                     loi(2, r"$%s$ và $%s$ cùng phương" % (_vt(A, D), _vt(A, B))),
+                     loi(2, r"$%s$ và $%s$ cùng phương" % (_vt(A, C), _vt(B, D))),
+                     loi(1, r"$%s$ và $%s$ cùng hướng" % (_vt(D, A), _vt(B, C)))]
             ly_do = (r"Vì $%s%s%s%s$ là hình bình hành nên $%s$ song song và "
                      r"bằng $%s$; hai vectơ $%s$ và $%s$ chỉ về cùng một phía "
                      r"nên chúng \textbf{cùng hướng}."
@@ -3370,7 +3371,7 @@ def L10_C4_B7_NB037_MC_A_02(socau, dang=1):
         debai = H["mo"] + r" Khẳng định nào sau đây %s?" % (r"\textbf{đúng}" if hoi_dung else r"\textbf{sai}")
         giai = (r"Hai vectơ cùng phương khi giá của chúng song song hoặc trùng nhau; hai vectơ cùng phương thì cùng hướng "
                 r"hoặc ngược hướng.\\ " + r"\\ ".join(ly))
-        cau += MC_SA_answer_text(debai, chon[0][0], [p[0] for p in chon[1:4]], giai, _c4_tikz(H), 0, dang)
+        cau += MC_SA_answer_text(debai, chon[0][0], [loi(4 if p[4] else 2, p[0]) if hoi_dung else loi(98, p[0]) for p in chon[1:4]], giai, _c4_tikz(H), 0, dang)
     return cau
 
 
@@ -3422,7 +3423,7 @@ def L10_C4_B7_NB037_MC_B_01(socau, dang=1):
     cau = ""
     for _ in range(socau):
         de, dap, ly, ung = _c4_dem_diem()
-        cau += MC_SA_answer_text(de, "$%d$" % dap, ["$%d$" % x for x in _c4_nhieu_so(dap, ung)], ly, 0, 0, dang)
+        cau += MC_SA_answer_text(de, "$%d$" % dap, [loi(5, "$%d$" % x) for x in _c4_nhieu_so(dap, ung)], ly, 0, 0, dang)
     return cau
 
 
@@ -3506,7 +3507,7 @@ def L10_C4_B7_NB037_MC_C_01(socau, dang=1):
     cau = ""
     for _ in range(socau):
         H, de, dap, ly, ung = _c4_cau_dem(["cung_phuong", "cung_huong", "nguoc_huong"], "nb037_c")
-        cau += MC_SA_answer_text(de, "$%d$" % dap, ["$%d$" % x for x in _c4_nhieu_so(dap, ung)], ly, _c4_tikz(H), 0, dang)
+        cau += MC_SA_answer_text(de, "$%d$" % dap, [loi(5, "$%d$" % x) for x in _c4_nhieu_so(dap, ung)], ly, _c4_tikz(H), 0, dang)
     return cau
 
 
@@ -3568,6 +3569,19 @@ def _c4_mc_kho(kho, ten_kho, dang, debai_mo, giai_mo, khoa=None, ma98=False):
     return _MC_khong_cham(debai, kho[d[0]][0], nh, giai, 0, 0, dang)
 
 
+# Mã lỗi (bảng MỚI, đơn vị 037) cho các khẳng định SAI của kho _C4_KN_NB037 (13/12/2026, cô Lan duyệt lại).
+_KHOA_KN_NB037 = {
+    r"Hai vectơ cùng phương thì cùng hướng": 4,
+    r"Hai vectơ có cùng độ dài thì cùng phương": 2,
+    r"Hai vectơ cùng phương thì có cùng giá": 2,
+    r"Hai vectơ $\overrightarrow{AB}$ và $\overrightarrow{BA}$ cùng hướng": 1,
+    r"Hai vectơ ngược hướng thì không cùng phương": 4,
+    r"Độ dài của vectơ $\overrightarrow{AB}$ khác độ dài của vectơ $\overrightarrow{BA}$": 1,
+    r"Hai vectơ cùng phương với một vectơ thứ ba (khác $\overrightarrow{0}$) thì cùng hướng": 4,
+    r"Ba điểm $A$, $B$, $C$ phân biệt thẳng hàng khi và chỉ khi $\overrightarrow{AB}$ và $\overrightarrow{AC}$ cùng hướng": 4,
+}
+
+
 def L10_C4_B7_NB037_MC_D_01(socau, dang=1):
     r"""Khẳng định đúng (sai) về khái niệm vectơ, giá, độ dài, cùng phương, cùng hướng, ngược hướng; kho 19 khẳng
     định lấy xoay vòng.
@@ -3577,7 +3591,7 @@ def L10_C4_B7_NB037_MC_D_01(socau, dang=1):
     """
     cau = ""
     for _ in range(socau):
-        cau += _c4_mc_kho(_C4_KN_NB037, "c4_kn_nb037", dang, "", "")
+        cau += _c4_mc_kho(_C4_KN_NB037, "c4_kn_nb037", dang, "", "", khoa=_KHOA_KN_NB037.get, ma98=True)
     return cau
 
 
@@ -5102,18 +5116,18 @@ def L10_C4_B7_NB037_MC_E_02(socau, dang=1):
         if kieu == "ki_hieu":
             de = r"Vectơ có điểm đầu $%s$ và điểm cuối $%s$ được kí hiệu là" % (X, Y)
             dung = "$%s$" % _vt(X, Y)
-            sai = ["$%s$" % (X + Y), "$%s$" % _vt(Y, X), r"$\left|%s\right|$" % _vt(X, Y)]
+            sai = ["$%s$" % (X + Y), loi(1, "$%s$" % _vt(Y, X)), loi(3, r"$\left|%s\right|$" % _vt(X, Y))]
             ly = r"Vectơ có điểm đầu $%s$, điểm cuối $%s$ được kí hiệu là $%s$." % (X, Y, _vt(X, Y))
         elif kieu in ("dau", "cuoi"):
             de = r"Điểm %s của vectơ $%s$ là" % ("đầu" if kieu == "dau" else "cuối", _vt(X, Y))
             dung = "điểm $%s$" % (X if kieu == "dau" else Y)
-            sai = ["điểm $%s$" % (Y if kieu == "dau" else X), "trung điểm của đoạn thẳng $%s$" % (X + Y),
+            sai = [loi(1, "điểm $%s$" % (Y if kieu == "dau" else X)), "trung điểm của đoạn thẳng $%s$" % (X + Y),
                    "đường thẳng $%s$" % (X + Y)]
             ly = r"Vectơ $%s$ có điểm đầu là $%s$, điểm cuối là $%s$." % (_vt(X, Y), X, Y)
         else:
             de = r"Độ dài của vectơ $%s$ được kí hiệu là" % _vt(X, Y)
             dung = r"$\left|%s\right|$" % _vt(X, Y)
-            sai = ["$%s$" % _vt(X, Y), "$%s$" % _vt(Y, X), r"$-%s$" % _vt(X, Y)]
+            sai = [loi(3, "$%s$" % _vt(X, Y)), loi(3, "$%s$" % _vt(Y, X)), loi(3, r"$-%s$" % _vt(X, Y))]
             ly = r"Độ dài của vectơ $%s$ kí hiệu là $\left|%s\right|$, và $\left|%s\right| = %s$." % (
                 _vt(X, Y), _vt(X, Y), _vt(X, Y), X + Y)
         cau += MC_SA_answer_text(de, dung, sai, ly, 0, 0, dang)
@@ -5167,7 +5181,7 @@ def L10_C4_B7_NB037_MC_A_03(socau, dang=1):
         fmt = lambda c: r"$%s$ và $%s$" % (_vt(*c[0]), _vt(*c[1]))
         de = mo + r" Cặp vectơ nào sau đây %s?" % ("cùng hướng" if hoi_cung else "ngược hướng")
         ly = r"Các vectơ đều có giá là đường thẳng chứa các điểm nên cùng phương; xét hướng: " + _b7_ly_cap(d[0], d[1], d[2], ten)
-        cau += MC_SA_answer_text(de, fmt(d), [fmt(c) for c in sai], ly, 0, 0, dang)
+        cau += MC_SA_answer_text(de, fmt(d), [loi(4, fmt(c)) for c in sai], ly, 0, 0, dang)
     return cau
 
 
@@ -10598,5 +10612,5 @@ def L10_C4_B11_VD061_SA_A_02(socau, dang=2):
 
 # ---- cuối tệp: gắn đơn vị cho từng hàm sinh câu (loi() dùng để đổi mã cũ -> mới). Không thêm mã nguồn phía dưới dòng này. ----
 for _ten in [n for n, v in list(globals().items()) if _re.match(r"L10_C4_B\d+_(?:NB|TH|VDC|VD)\d{3}", n) and callable(v)
-             and (_HAM_MA_CU is None or n in _HAM_MA_CU)]:
+             and n not in _HAM_MA_MOI]:
 	globals()[_ten] = _gan_don_vi(_ten, globals()[_ten])
