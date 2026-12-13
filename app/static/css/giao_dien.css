@@ -484,3 +484,9 @@ body.gv-vu-tru #hop-giao select option:checked { background: #efdcab; color: #1b
 body.gv-vu-tru #hop-giao #giao-huy { background: #fff; color: #1f2937; border-color: #cfc4a8; }
 body.gv-vu-tru #hop-giao #giao-ok { background: #1b2a49 !important; color: #fff !important; }
 body.gv-vu-tru #hop-giao #giao-loi { color: #b91c1c; }
+
+/* Hộp Giao đề: nằm trên thanh menu; danh sách lớp nền trắng */
+body.gv-vu-tru #hop-giao { z-index: 3000 !important; }
+body.gv-vu-tru #hop-giao select option { background: #fff; color: #1f2937; }
+body.gv-vu-tru #hop-giao select option:checked { background: #efdcab; color: #1b2a49; }
+body.gv-vu-tru #hop-giao select[multiple]:focus option:checked { background: #d9b872 linear-gradient(0deg,#d9b872,#d9b872); color: #1b2a49; }

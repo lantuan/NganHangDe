@@ -204,7 +204,7 @@
 <h4 class="flex items-center gap-2 !mt-0"><span class="material-symbols-outlined text-primary">school</span>Học sinh</h4>
 <ol class="buoc">
 <li>Bấm <b>Đăng ký</b> → chọn <b>Học sinh</b>, điền họ tên, email, mật khẩu; hoặc bấm <b>Đăng ký bằng Google</b>.</li>
-<li>Lần đầu vào, chọn <b>lớp Toán</b> em đang học. Chọn nhầm thì quay lại trang Chọn lớp để đổi.</li>
+<li>Lần đầu vào, chọn <b>lớp Toán</b> em đang học. Chọn nhầm thì quay lại trang Chọn lớp để đổi. Bước chọn lớp <b>không cần</b> tài khoản Google Classroom.</li>
 <li>Nếu lớp đã nối Google Classroom, trang tiếp theo hiện <b>mã lớp</b>: mở Classroom bằng đúng tài khoản Google của em → bấm <b>+</b> → <b>Tham gia lớp học</b> → nhập mã. Bước này có thể bỏ qua.</li>
 </ol>
 </div>
@@ -261,9 +261,15 @@
 <ul>
 <li><b>Lớp</b>: bấm <b>Lấy mã</b> để nhận mã lớp Google Classroom phát cho học sinh; <b>Mở lớp</b> để vào thẳng lớp trên Classroom. Tài khoản chưa kết nối Classroom thì bấm <b>Kết nối ngay</b> ở Trang chính.</li>
 <li>Khi học sinh nộp bài trên web, đề, lời giải và điểm tự đăng lên Google Classroom của lớp.</li>
-<li><b>Thống kê</b>: điểm trung bình và những chương, bài học sinh hay sai, lọc theo khối, lớp, từng em (đang phát triển).</li>
+<li><b>Giao đề cho lớp</b>: ở mục <b>Đề đã tạo</b> bấm <b>Giao cho lớp</b>, chọn khối, lớp (giữ Ctrl/Cmd để chọn nhiều lớp), rồi đặt các mục sau và bấm <b>Giao</b>. Kết quả theo dõi ở mục <b>Bài giao</b>.
+<ul>
+<li><b>Thời gian làm bài (phút)</b>: để trống thì hệ thống tự tính: đề hệ số 1 là <b>45 phút</b>; đề hệ số 2–3 và đề chẩn đoán là <b>90 phút</b>. Nhập số khác nếu muốn ghi đè.</li>
+<li><b>Hạn nộp</b> (bỏ trống là không giới hạn), <b>Số lần làm</b> và <b>Tính điểm</b> (lần cao nhất hoặc lần cuối).</li>
+</ul></li>
+<li><b>Thống kê</b>: điểm trung bình, các đơn vị kiến thức và mã lỗi học sinh hay sai. Lọc theo khối, lớp, từng em, <b>Loại bài</b> (hệ số 1, hệ số 2–3, chẩn đoán, khác), <b>Chương</b> (1–9) và <b>Bài đã giao</b>; các bộ lọc áp cho cả bảng đơn vị kiến thức và bảng mã lỗi. Học sinh đã chọn lớp nhưng chưa làm bài nào vẫn được tính vào sĩ số.</li>
 <li><b>Gia sư AI</b>: nhật kí mọi lượt học sinh hỏi AI, đặt cạnh đáp án Python để thầy/cô đối chiếu xem AI có nói lệch không. Mặc định 20 lượt/em/ngày; có thể nâng riêng cho một em trong ngày. Cách kiểm tra: xem <a class="text-primary underline" href="#gv-gia-su">mục 3.4</a>.</li>
 </ul>
+<figure class="anh"><img src="/static/images/huong_dan/gv_thong_ke_bo_loc.webp" alt="Trang Thống kê với các bộ lọc" loading="lazy" width="1600" height="918"/><figcaption>Trang Thống kê: bộ lọc khối, lớp, loại bài, chương, bài đã giao</figcaption></figure>
 </section>
 
 <section id="gv-gia-su" class="mb-12" data-tim>
@@ -352,11 +358,15 @@
 <h3>4.2. Làm bài và xem kết quả</h3>
 <ol class="buoc">
 <li>Bấm <b>Làm bài trực tiếp trên web</b>, làm các câu trắc nghiệm, Đúng/Sai, trả lời ngắn.</li>
+<li>Trên đầu trang có <b>đồng hồ đếm ngược</b> luôn hiện. Thời gian do thầy/cô đặt khi giao bài; nếu không đặt thì bài hệ số 1 là <b>45 phút</b>, bài hệ số 2–3 và đề chẩn đoán là <b>90 phút</b>. Còn <b>5 phút</b> đồng hồ chuyển đỏ và nhấp nháy; <b>hết giờ hệ thống tự nộp</b>. Tải lại trang hay đóng tab không làm đổi giờ. Bài tự luyện cũng đếm ngược như vậy.</li>
+<li>Làm xong sớm thì bấm <b>Nộp bài</b> bất cứ lúc nào; không cần chờ hết giờ.</li>
 <li>Bấm <b>Nộp bài</b>: có điểm ngay, kèm đáp án và <b>lời giải chuẩn của thầy/cô</b> từng câu.</li>
 <li>Phần tự luận (nếu có) em làm ra giấy và nộp cho thầy/cô như bình thường.</li>
+<li><b>Làm lại khi còn lượt</b>: nếu lượt trước chưa nộp (mất mạng, thoát giữa chừng), thời gian lượt mới bằng <b>thời gian còn lại + 5 phút</b> (để em đánh dấu lại các câu đã làm) và không vượt thời gian gốc; trang có ghi chú giải thích vì sao thời gian tăng. Nếu lượt trước đã nộp mà còn lượt, em được đủ thời gian gốc và điểm tính theo cách thầy/cô đã chọn (lần cao nhất hoặc lần cuối).</li>
 <li>Nếu lớp đã nối Classroom, đề, bài giải và điểm tự đăng lên Google Classroom của em.</li>
 <li>Bài đang làm <b>tự lưu trong máy</b>; mất mạng lúc nộp thì có mạng lại sẽ tự nộp (xem <a class="text-primary underline" href="#app-mat-mang">mục 5.4</a>).</li>
 </ol>
+<figure class="anh"><img src="/static/images/huong_dan/lam_bai_dong_ho.webp" alt="Trang làm bài có đồng hồ đếm ngược" loading="lazy" width="1600" height="949"/><figcaption>Trang làm bài: đồng hồ đếm ngược ở đầu trang</figcaption></figure>
 <figure class="anh"><img src="/static/images/huong_dan/09_ket_qua.webp" alt="Trang kết quả sau khi nộp bài" loading="lazy" width="1400" height="826"/><figcaption>Kết quả hiện ngay sau khi nộp bài</figcaption></figure>
 </section>
 
@@ -364,7 +374,7 @@
 <h3>4.3. Hỏi gia sư AI và luyện tiếp</h3>
 <ul>
 <li>Câu nào chưa hiểu, bấm <b>💬 Hỏi thầy/cô AI về câu này</b> và gõ câu hỏi. AI chỉ giảng lại theo đáp án và lời giải có sẵn; lời giải chuẩn luôn hiện ngay bên cạnh để em đối chiếu.</li>
-<li>Với các chương Lớp 10 đã học, mục <b>📚 Tài liệu lí thuyết thầy/cô đã dùng</b> chỉ đúng chỗ cần học lại.</li>
+<li>Với các chương Lớp 10 đã học, mục <b>📚 Tài liệu lí thuyết thầy/cô đã dùng</b> chỉ đúng chỗ cần học lại. Khi trang đang ở <b>English</b>, tài liệu hiện bản tiếng Anh (chương nào chưa có bản Anh thì hiện bản Việt).</li>
 <li>Mỗi em có 20 lượt hỏi mỗi ngày.</li>
 <li>Bấm <b>🔄 Làm đề khác cùng cấu trúc</b> để có đề mới cùng dạng, khác số liệu.</li>
 <li>Bấm <b>💬 Hỏi lại đề cũ</b> để mở lại đề đã làm; gõ <i>“cho tôi lời giải”</i> để nhận file lời giải của đề vừa tạo.</li>
@@ -425,6 +435,9 @@
 <details class="hoi" data-tim><summary>Hết lượt hỏi gia sư AI</summary><div>Em vẫn xem được lời giải chuẩn; lượt được cấp lại ngày hôm sau.</div></details>
 <details class="hoi" data-tim><summary>AI từ chối trả lời</summary><div>Câu hỏi nằm ngoài câu đang xem. Hỏi đúng về câu đó hoặc bước giải trong câu đó.</div></details>
 <details class="hoi" data-tim><summary>Không tải được file đề cũ</summary><div>File được dọn sau 10 ngày (.tex sau 1 ngày). Tạo lại đề hoặc tải về máy ngay sau khi tạo.</div></details>
+<details class="hoi" data-tim><summary>Hết giờ mà em chưa làm xong</summary><div>Hệ thống tự nộp phần em đã làm và chấm ngay. Nếu bài còn lượt làm, em vào làm lại: thời gian mới là thời gian còn lại của lượt trước cộng 5 phút (tối đa bằng thời gian gốc).</div></details>
+<details class="hoi" data-tim><summary>Vì sao thời gian làm lại không bằng lần đầu</summary><div>Lượt bị gián đoạn (chưa nộp) được tính lại bằng thời gian còn lại + 5 phút, không vượt thời gian gốc. Lượt trước đã nộp thì lượt mới có đủ thời gian gốc.</div></details>
+<details class="hoi" data-tim><summary>Dữ liệu cũ có bị xoá không</summary><div>Mỗi đêm hệ thống dọn dữ liệu cũ: hỏi đáp gia sư AI sau 30 ngày; lượt làm bài sau 30 ngày; điểm và bài giao sau khoảng 6 tháng (hết học kì); bộ đếm lượt hỏi của các ngày trước. Danh sách lớp không bị xoá. Cần giữ lâu hơn thì tải hoặc ghi lại trước khi hết hạn.</div></details>
 <details class="hoi" data-tim><summary>Chọn nhầm vai trò Học sinh / Giáo viên</summary><div>Vai trò chọn một lần; báo giáo viên phụ trách để đổi lại.</div></details>
 <details class="hoi" data-tim><summary>Không thấy mục Cài đặt ứng dụng</summary><div>Tải lại trang 1–2 lần. iPhone phải dùng <b>Safari</b>. Mở link trong Zalo, Facebook, Messenger thì không cài được: mở bằng Chrome hoặc Safari.</div></details>
 <details class="hoi" data-tim><summary>Mất mạng khi đang làm bài</summary><div>Cứ làm tiếp và bấm <b>Nộp bài</b>: bài lưu trong máy, có mạng lại sẽ tự nộp. Không đóng trang cho đến khi hiện điểm.</div></details>

@@ -120,6 +120,7 @@ Chưa có đề nào. <a class="text-primary-container font-semibold" href="/gv/
 (function () {
   const DS = {"10": ["C1A", "C1B", "C2A", "C2B", "C3A", "C3B", "C4", "C5A", "C5B", "C6", "C7", "C8", "C9"], "11": ["C1A", "C1B", "C2A", "C2B", "C3A", "C3B", "C4", "C5A", "C5B", "C6", "C7", "C8", "C9"]};
   const hop = document.getElementById("hop-giao"), K = document.getElementById("giao-khoi"), L = document.getElementById("giao-lop");
+  document.body.appendChild(hop); // đưa ra ngoài <main> để nằm trên thanh menu
   let deId = null;
   K.innerHTML = Object.keys(DS).map(k => `<option value="${k}">Khối ${k}</option>`).join("");
   function nap() { L.innerHTML = (DS[K.value] || []).map(l => `<option value="${l}">${K.value}${l}</option>`).join(""); }
