@@ -18,10 +18,67 @@ import random
 
 from math_type import *
 
-# CLAUDE THEM 12/12/2026 - cô Lan duyệt lại: bảng mã lỗi làm lại theo đề chẩn đoán (data/chan_doan). Mã cũ gắn qua loi(...) trong
-# chương này không còn khớp bảng mới nên TẠM VÔ HIỆU: loi() trả nguyên phương án (HS sai chấm .00). Mã hoá lại rồi xoá 2 dòng này.
+# CLAUDE THEM 13/12/2026 - cô Lan duyệt lại. Bảng mã lỗi MỚI (data/ma_loi/L10_C4.json, 25 đơn vị, 80 mã, làm theo đề chẩn đoán).
+# Các hàm viết trước đó gắn mã theo bảng CŨ (178 mã) qua loi(số, phương án). Để không sửa từng dòng, loi() đổi số cũ -> số mới theo
+# đơn vị của hàm đang chạy (_DOI_MA, None = bỏ mã, phương án chấm .00). Số >= 80 (lỗi chung của toán) và 98 giữ nguyên.
+#   - loi(...)      : hàm VIẾT THEO BẢNG CŨ (bị đổi số).
+#   - loi_moi(...)  : hàm VIẾT THEO BẢNG MỚI (số đúng như data/ma_loi/L10_C4.json, không đổi).
+# Hàm nào mã hoá lại theo bảng mới thì dùng loi_moi và nhớ xoá nó khỏi _HAM_MA_CU.
+import functools as _ft
+import re as _re
+
+loi_moi = loi          # math_type.loi: số mã đúng như bảng mới
+_DV = None             # đơn vị (3 chữ số) của hàm sinh câu đang chạy
+_HAM_MA_CU = None      # None = mọi hàm L10_C4_B*_*; hoặc tập tên hàm còn dùng mã cũ
+_DOI_MA = {
+    "037": {1: 90, 2: 90, 3: 90, 4: 90, 5: 90, 6: 2, 7: 2, 8: 83, 9: 90},
+    "038": {1: 1, 2: 1, 3: 1, 4: 2, 5: 1, 6: 1, 7: 2, 8: 1, 9: 3, 10: 4, 11: 4, 12: 1},
+    "039": {1: 2, 2: 1, 3: 1, 4: 1, 5: 1, 6: 1, 7: 1, 8: 90, 9: 1, 10: 1, 11: 1, 12: 84, 13: 83, 14: 83, 15: 84, 16: 1},
+    "040": {1: 4, 2: 2, 3: 1, 4: 1, 5: 4, 6: 2, 7: 3, 8: 3, 9: 2, 10: 1, 11: 1, 12: 90, 13: 89, 14: 84, 15: None, 16: 89, 17: 84, 18: 2, 19: 2},
+    "041": {1: 3, 2: 1, 3: 1, 4: 2, 5: 2, 6: 2, 7: 2, 8: 1, 9: 4, 10: 1, 11: 1, 12: 1},
+    "042": {1: None, 2: None, 3: 1, 4: 1, 5: 2, 6: 80, 7: 2},
+    "043": {1: 2, 2: 1, 3: 2, 4: 2, 5: 1, 6: 83, 7: 83},
+    "044": {1: 1, 2: 2, 3: 2, 4: 1, 5: 81, 6: 80, 7: None, 8: None},
+    "045": {1: 4, 2: 4, 3: 1, 4: 1, 5: 1, 6: 1, 7: 1, 8: 83},
+    "046": {1: 2, 2: 3, 3: 2, 4: 1, 5: 2},
+    "047": {1: 1, 2: 2, 3: 1, 4: 1, 5: 3, 6: 83},
+    "048": {1: 1, 2: 1, 3: 3, 4: 2, 5: 3, 6: 83},
+    "049": {1: 1, 2: 80, 3: 80, 4: 80, 5: 2},
+    "050": {1: 1, 2: 1, 3: None, 4: 4},
+    "051": {1: 1, 2: 1, 3: 1, 4: None},
+    "052": {1: 80, 2: 1, 3: 81, 4: None, 5: None, 6: None, 7: None, 8: None, 9: None},
+    "053": {1: 1, 2: 1, 3: 1, 4: None},
+    "054": {1: 1, 2: 1, 3: 1, 4: 1, 5: 1, 6: 1, 7: 2, 8: 1},
+    "055": {1: 2, 2: 2, 3: 2, 4: None},
+    "056": {1: 1, 2: 1, 3: None, 4: 1},
+    "057": {1: 1, 2: 1, 3: 3, 4: 3},
+    "058": {1: 1, 2: 1, 3: 1, 4: 1, 5: 89},
+    "059": {1: 3, 2: 3, 3: None, 4: 2},
+    "060": {1: 1, 2: 1, 3: 3, 4: None},
+    "061": {1: 1, 2: 1, 3: 1, 4: None},
+}
+
+
 def loi(khoa, gia_tri):
-	return gia_tri
+	n = int(khoa)
+	if n >= 80:
+		return loi_moi(n, gia_tri)
+	moi = _DOI_MA.get(_DV, {}).get(n, n if _DV not in _DOI_MA else None)
+	return gia_tri if moi is None else loi_moi(moi, gia_tri)
+
+
+def _gan_don_vi(ten, ham):
+	dv = _re.match(r"L10_C4_B\d+_(?:NB|TH|VDC|VD)(\d{3})", ten).group(1)
+
+	@_ft.wraps(ham)
+	def bao(*a, **k):
+		global _DV
+		cu, _DV = _DV, dv
+		try:
+			return ham(*a, **k)
+		finally:
+			_DV = cu
+	return bao
 
 DAU_THAP_PHAN = ","
 
@@ -10537,3 +10594,9 @@ def L10_C4_B11_VD061_SA_A_02(socau, dang=2):
         nhieu = [s for s in (_cd10_sa4(t) for t in cand) if s and s != dap] + [str(i) for i in range(1, 12)]
         cau += MC_SA_answer_const(debai, dap, nhieu, giai, 0, 0, dang)
     return cau
+
+
+# ---- cuối tệp: gắn đơn vị cho từng hàm sinh câu (loi() dùng để đổi mã cũ -> mới). Không thêm mã nguồn phía dưới dòng này. ----
+for _ten in [n for n, v in list(globals().items()) if _re.match(r"L10_C4_B\d+_(?:NB|TH|VDC|VD)\d{3}", n) and callable(v)
+             and (_HAM_MA_CU is None or n in _HAM_MA_CU)]:
+	globals()[_ten] = _gan_don_vi(_ten, globals()[_ten])

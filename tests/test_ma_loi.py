@@ -115,7 +115,8 @@ def test_khoa_trong_l10_c4_deu_co_trong_bang_ma_loi():
             random.seed(seed)
             b = fn(1)
             gap |= set(re.findall(r"\\khoaloi(?:SA)?\{[^\n]*?\}\{?(\d{2})\}", b)) | set(re.findall(r"\\khoaloi\{(\d{2})\}", b))
-    assert gap <= set(bang), gap - set(bang)     # 12/12/2026: mã cũ trong ngân hàng đã vô hiệu (gap rỗng)
+    gap = {k for k in gap if int(k) < 80 and int(k) != 98}      # 80-96: lỗi chung của toán (CHUNG_TOAN.json), 98: đọc đề
+    assert gap <= set(bang), gap - set(bang)     # 13/12/2026: mã trong hàm đã đổi sang bảng mới
     for k, v in bang.items():
         assert {"loai", "ten", "mo_ta", "cach_sua", "bai_bo_tro", "ngoai_yccd"} <= set(v), k
 
@@ -170,7 +171,7 @@ def test_khoa_loi_038_042_deu_co_trong_bang_json():
             t = getattr(m, ten)(1)
             dung |= set(re.findall(r"\\khoaloi\{([^}]*)\}", t)) | set(re.findall(r"\\khoaloiSA\{[^}]*\}\{([^}]*)\}", t))
         so_ham_co_ma += bool(dung)
-        thieu += [(ten, k) for k in dung if k.split(".")[-1] not in ma and k.split(".")[-1] != "98"]
+        thieu += [(ten, k) for k in dung if k.split(".")[-1] not in ma and k.split(".")[-1] != "98" and int(k.split(".")[-1]) < 80]   # 80-96: lỗi chung
     assert not thieu, thieu
     # 12/12/2026: mã cũ trong ngân hàng L10_C4 đã vô hiệu (loi() trả nguyên phương án) - không còn đòi số hàm có mã
 
@@ -194,6 +195,6 @@ def test_khoa_loi_l11_c4_deu_co_trong_bang_json():
             t = getattr(m, ten)(1)
             dung |= set(re.findall(r"\\khoaloi\{([^}]*)\}", t)) | set(re.findall(r"\\khoaloiSA\{[^}]*\}\{([^}]*)\}", t))
         co += bool(dung)
-        thieu += [(ten, k) for k in dung if k.split(".")[-1] not in ma and k.split(".")[-1] != "98"]
+        thieu += [(ten, k) for k in dung if k.split(".")[-1] not in ma and k.split(".")[-1] != "98" and int(k.split(".")[-1]) < 80]   # 80-96: lỗi chung
     assert not thieu, thieu
     # 12/12/2026: mã cũ trong ngân hàng L11_C4 đã vô hiệu - không còn đòi số hàm có mã
