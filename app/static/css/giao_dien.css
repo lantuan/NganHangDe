@@ -490,3 +490,11 @@ body.gv-vu-tru #hop-giao { z-index: 3000 !important; }
 body.gv-vu-tru #hop-giao select option { background: #fff; color: #1f2937; }
 body.gv-vu-tru #hop-giao select option:checked { background: #efdcab; color: #1b2a49; }
 body.gv-vu-tru #hop-giao select[multiple]:focus option:checked { background: #d9b872 linear-gradient(0deg,#d9b872,#d9b872); color: #1b2a49; }
+
+/* Hộp "Cần hỗ trợ thêm?" trang hướng dẫn: đọc rõ ở cả 2 giao diện */
+.hop-ho-tro { background: #1b2a49 !important; }
+.hop-ho-tro p, .hop-ho-tro p.font-bold { color: #fff !important; opacity: 1; }
+.hop-ho-tro a { background: #fff !important; color: #1b2a49 !important; }
+body.hd-vu-tru .hop-ho-tro { background: rgba(20, 28, 66, .85) !important; background-image: none !important; border: 1px solid rgba(217, 184, 114, .45); box-shadow: none; }
+body.hd-vu-tru .hop-ho-tro p { color: #f6f1e3 !important; }
+body.hd-vu-tru .hop-ho-tro a { background: linear-gradient(135deg, #d9b872, #efdcab) !important; color: #1b2a49 !important; backdrop-filter: none; }
