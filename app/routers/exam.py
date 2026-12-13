@@ -6,7 +6,7 @@ from pathlib import Path
 import re
 
 from fastapi import APIRouter, HTTPException, Request
-from fastapi.responses import FileResponse, Response
+from fastapi.responses import FileResponse, JSONResponse, Response
 from pydantic import BaseModel
 
 from app.services.exam_scope_service import load_scope_heso1, load_scope_heso23
@@ -673,9 +673,18 @@ def _zip_song_ngu(de_id: str, pdf_vi: Path, pdf_en: Path | None, ten: str) -> Re
     return _zip_cac_tep(cac, "%s_%s" % (ten, de_id[:8]))
 
 
+def _chan_neu_bai_khoa(request: Request, de_id: str) -> None:
+    """Bai giao da bi giao vien khoa (13/12/2026): hoc sinh cua lop do khong lay duoc de / loi giai nua."""
+    from app.core.deps import get_current_user
+    user = get_current_user(request)
+    if user is not None and bai_giao_service.bai_khoa_cua_hoc_sinh(de_id, user.id):
+        raise HTTPException(403, "Bài này đã hết thời gian làm bài.")
+
+
 @router.get("/tai-de/{de_id}")
 def tai_de_endpoint(request: Request, de_id: str, ngon_ngu: str | None = None):
     """ngon_ngu=vi|en|ca-hai. Mac dinh theo ngon ngu trang dang chon (cookie lang); ca-hai -> .zip co ca hai ban."""
+    _chan_neu_bai_khoa(request, de_id)
     de = history_service.lay_de_theo_id(de_id)
     if de is None:
         raise HTTPException(404, "Khong tim thay de nay.")
@@ -1000,6 +1009,7 @@ def tai_loigiai_endpoint(request: Request, de_id: str, ngon_ngu: str | None = No
     "de moi nhat". Hoc sinh lam 2-3 de lien tiep van xin duoc dung loi
     giai cua de minh muon.
     """
+    _chan_neu_bai_khoa(request, de_id)
     de = history_service.lay_de_theo_id(de_id)
     if de is None:
         raise HTTPException(404, "Khong tim thay de nay.")
@@ -1350,6 +1360,10 @@ def xem_hinh_ve_endpoint(ma: str):
 
 @router.get("/quiz/{de_id}")
 def xem_de_lam_bai_endpoint(request: Request, de_id: str):
+    from app.core.deps import get_current_user
+    _u = get_current_user(request)
+    if _u is not None and bai_giao_service.bai_khoa_cua_hoc_sinh(de_id, _u.id):   # bai giao da khoa (13/12/2026)
+        return JSONResponse({"success": False, "message": "Bài này đã hết thời gian làm bài."}, status_code=403)
     de = history_service.lay_de_theo_id(de_id)
     if de is None:
         raise HTTPException(404, "Khong tim thay de.")

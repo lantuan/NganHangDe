@@ -320,6 +320,11 @@ def lam_bai_page(request: Request, de_id: str):
     if user is None:
         return RedirectResponse("/login", status_code=303)
 
+    # Bài giao đã bị giáo viên khoá: học sinh không vào trang làm bài, về danh sách (có thông báo hết thời gian)
+    from app.services import bai_giao_service
+    if bai_giao_service.bai_khoa_cua_hoc_sinh(de_id, user.id):
+        return RedirectResponse("/bai-giao", status_code=303)
+
     metadata = user.user_metadata or {}
     ten_hien_thi = (
         metadata.get("fullname")

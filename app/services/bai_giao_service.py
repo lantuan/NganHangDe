@@ -110,6 +110,24 @@ def ket_qua_lop(bai: dict) -> dict:
     return {"hoc_sinh": hs, "lan_theo_hs": theo_hs, **logic.tong_hop_lop(hs, theo_hs, bai["cach_tinh_diem"])}
 
 
+# ---------------------------------------------------------------- khoá bài (13/12/2026)
+def dat_khoa(bai_id: str, khoa: bool) -> dict:
+    """Khoá / mở khoá một bài giao. Cần cột da_khoa, khoa_luc (file SQL 2026_12_13_khoa_bai_giao.sql)."""
+    gia_tri = {"da_khoa": bool(khoa), "khoa_luc": datetime.now(timezone.utc).isoformat() if khoa else None}
+    return supabase.table("bai_giao").update(gia_tri).eq("id", bai_id).execute().data[0]
+
+
+def bai_khoa_cua_hoc_sinh(de_id: str, user_id: str) -> dict | None:
+    """Đề này là bài giao ĐÃ KHOÁ cho lớp của học sinh `user_id` -> trả bài đó; ngược lại None.
+    Giáo viên giao đề thì không bị chặn (tự xem lại đề). Lỗi đọc -> None (không chặn nhầm)."""
+    cac_bai = lay_cac_bai_theo_de(de_id)
+    if not cac_bai or any(b["giao_vien_id"] == user_id for b in cac_bai):
+        return None
+    khoi, lop = lop_cua_hoc_sinh(user_id)
+    bai = next((b for b in cac_bai if (b["khoi"], b["lop"]) == (str(khoi), lop)), None)
+    return bai if bai and bai.get("da_khoa") else None
+
+
 # ---------------------------------------------------------------- giao bài
 def _giao_vien_duoc_giao(gv_id: str, khoi: str, lop: str) -> bool:
     """Lớp đã gán cho giáo viên KHÁC (bảng lop_giao_vien) thì không giao được. Lớp chưa gán / bảng chưa có: cho qua."""
