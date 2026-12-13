@@ -8,6 +8,8 @@ giáo viên xem kết quả cả lớp và xuất CSV (kèm mã năng lực, mã
   GET  /gv/bai-giao/{id}             - kết quả cả lớp
   GET  /gv/bai-giao/{id}/xuat.csv    - xuất CSV từng học sinh x từng câu
   GET  /bai-giao                     - học sinh: bài được giao cho lớp mình
+  POST /api/bai-giao/{id}/khoa       - giáo viên khoá bài: học sinh không vào làm / xem đề được nữa
+  POST /api/bai-giao/{id}/mo-khoa    - mở khoá
 
 Không dùng AI. Không động tới n8n.
 """
@@ -67,6 +69,30 @@ async def tao_bai_giao(request: Request):
     return {"success": bool(da_giao) and not loi, "da_giao": da_giao, "loi": loi,
             "message": ("Đã giao cho lớp " + ", ".join(f"{d['khoi']}{x}" for x in da_giao) + ". " if da_giao else "")
                        + " ".join(loi)}
+
+
+async def _doi_khoa(request: Request, bai_id: str, khoa: bool):
+    user, bai, chan = await run_in_threadpool(_bai_cua_toi, request, bai_id)
+    if chan is not None:
+        return chan
+    try:
+        moi = await run_in_threadpool(svc.dat_khoa, bai["id"], khoa)
+    except Exception as e:
+        print("LOI KHOA BAI GIAO:", e)
+        return JSONResponse({"success": False, "message": "Chưa khoá được (đã chạy file SQL 2026_12_13_khoa_bai_giao.sql chưa?)."},
+                            status_code=500)
+    return {"success": True, "da_khoa": bool(moi.get("da_khoa")),
+            "message": "Đã khoá bài. Học sinh không vào làm bài được nữa." if khoa else "Đã mở khoá bài."}
+
+
+@router.post("/api/bai-giao/{bai_id}/khoa")
+async def khoa_bai_giao(request: Request, bai_id: str):
+    return await _doi_khoa(request, bai_id, True)
+
+
+@router.post("/api/bai-giao/{bai_id}/mo-khoa")
+async def mo_khoa_bai_giao(request: Request, bai_id: str):
+    return await _doi_khoa(request, bai_id, False)
 
 
 @router.get("/gv/bai-giao", response_class=HTMLResponse)

@@ -22,6 +22,9 @@ async def bat_dau(request: Request):
     de_id = str(d.get("de_id") or "") if isinstance(d, dict) else ""
     if not de_id:
         return JSONResponse({"success": False, "message": "Thiếu de_id."}, status_code=400)
+    from app.services import bai_giao_service
+    if await run_in_threadpool(bai_giao_service.bai_khoa_cua_hoc_sinh, de_id, user.id):   # bài giao đã khoá (13/12/2026)
+        return JSONResponse({"success": False, "message": "Bài này đã hết thời gian làm bài."}, status_code=403)
     kq = await run_in_threadpool(svc.bat_dau_luot, user.id, de_id)
     return {"success": kq is not None, "data": kq}
 

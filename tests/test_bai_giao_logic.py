@@ -27,6 +27,15 @@ def test_cua_so_thoi_gian_va_luot():
     assert bl.kiem_tra_duoc_nop(khong_han, 0, t("2027-01-01T00:00:00"))[0] is True   # khong dat han
 
 
+def test_khoa_bai_chan_moi_thu():
+    t = datetime.fromisoformat("2026-12-13T00:00:00").replace(tzinfo=UTC)
+    khoa = dict(BAI, da_khoa=True)
+    assert bl.kiem_tra_duoc_nop(khoa, 0, t) == (False, "Bài này đã hết thời gian làm bài.")   # còn hạn, còn lượt vẫn bị chặn
+    assert bl.kiem_tra_duoc_nop(dict(BAI, han_nop=None, da_khoa=True), 0, t)[0] is False
+    assert bl.kiem_tra_duoc_nop(dict(BAI, da_khoa=False), 0, t) == (True, "")                 # mở khoá -> làm lại được
+    assert bl.kiem_tra_duoc_nop(BAI, 0, t) == (True, "")                                      # bài cũ chưa có cột da_khoa
+
+
 def test_gio_viet_nam_khi_khong_co_mui_gio():
     t = bl.doc_thoi_gian("2026-12-15T21:00")            # giao vien nhap gio Viet Nam
     assert t.utcoffset() == timedelta(hours=7)

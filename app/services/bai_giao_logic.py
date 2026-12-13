@@ -25,6 +25,8 @@ def doc_thoi_gian(gia_tri) -> datetime | None:
 
 def kiem_tra_duoc_nop(bai: dict, so_lan_da_nop: int, bay_gio: datetime) -> tuple[bool, str]:
     """Bài còn mở, chưa quá hạn, còn lượt? Lượt chỉ tính các lần ĐÃ nộp thành công (mất mạng không mất lượt)."""
+    if bai.get("da_khoa"):      # giáo viên đã khoá (13/12/2026): không vào làm, không nộp được nữa
+        return False, "Bài này đã hết thời gian làm bài."
     mo, han = doc_thoi_gian(bai.get("mo_luc")), doc_thoi_gian(bai.get("han_nop"))
     if mo and bay_gio < mo:
         return False, "Bài này chưa đến giờ mở."
