@@ -258,3 +258,29 @@ async def word_sang_excel(request: Request, file: UploadFile = File(...), chuong
     ten = (file.filename or "de").rsplit(".", 1)[0].replace('"', "").replace(" ", "_")
     return Response(xlsx, media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
                     headers={"Content-Disposition": f'attachment; filename="{ten}_dien_san.xlsx"'})
+
+
+@router.post("/gv/nap-de-excel/tu-latex")
+async def latex_sang_excel_route(request: Request, file: UploadFile = File(...), chuong: str = Form(...)):
+    """Bước 1 (LaTeX): file .tex theo ex_test -> phiếu Excel gắn mã lỗi; cô điền đơn vị + mã lỗi rồi tải lên."""
+    user = get_current_user(request)
+    chan = yeu_cau_giao_vien(request, user)
+    if chan is not None:
+        return chan
+    from urllib.parse import quote
+    from app.services import de_excel_service, de_nguon_service
+    if chuong not in de_excel_service.CHUONG_HO_TRO:
+        return RedirectResponse("/gv/nap-de-excel?loi=" + quote("Chương chưa hỗ trợ."), status_code=303)
+    noi_dung = await file.read()
+    if len(noi_dung) > 3_000_000:
+        return RedirectResponse("/gv/nap-de-excel?loi=" + quote("File LaTeX quá lớn (tối đa 3 MB)."), status_code=303)
+    try:
+        xlsx = await run_in_threadpool(de_nguon_service.latex_sang_phieu, noi_dung, chuong, file.filename or "")
+    except ValueError as e:
+        return RedirectResponse("/gv/nap-de-excel?loi=" + quote(str(e)), status_code=303)
+    except Exception as e:
+        print("LOI LATEX SANG EXCEL:", e)
+        return RedirectResponse("/gv/nap-de-excel?loi=" + quote("Không chuyển được file LaTeX."), status_code=303)
+    ten = (file.filename or "de").rsplit(".", 1)[0].replace('"', "").replace(" ", "_")
+    return Response(xlsx, media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                    headers={"Content-Disposition": f'attachment; filename="{ten}_dien_san.xlsx"'})

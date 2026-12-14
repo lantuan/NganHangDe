@@ -1,0 +1,39 @@
+% FILE LATEX MẪU (gói ex_test). Web chỉ đọc các khối \begin{ex} ... \end{ex}.
+% \True đặt TRƯỚC phương án (hoặc ý) ĐÚNG. \choice = trắc nghiệm 4 phương án, \choiceTF = đúng/sai 4 ý.
+\documentclass[12pt]{article}
+\usepackage[utf8]{vietnam}
+\usepackage{amsmath,amssymb}
+\usepackage[loigiai]{ex_test}
+\begin{document}
+
+% ---------- PHẦN I: TRẮC NGHIỆM ----------
+\begin{ex}
+Cho hình bình hành $ABCD$. Vectơ $\overrightarrow{AB}+\overrightarrow{AD}$ bằng
+\choice
+{$\overrightarrow{BD}$}
+{\True $\overrightarrow{AC}$}
+{$\overrightarrow{CA}$}
+{$\overrightarrow{DB}$}
+\loigiai{Quy tắc hình bình hành.}
+\end{ex}
+
+\begin{ex}
+Cho hai vectơ $\vec{a}=(1;2)$ và $\vec{b}=(3;-1)$. Tọa độ của $\vec{a}+\vec{b}$ là
+\choice
+{$(2;3)$}
+{$(4;-3)$}
+{\True $(4;1)$}
+{$(-2;3)$}
+\end{ex}
+
+% ---------- PHẦN II: ĐÚNG / SAI ----------
+\begin{ex}
+Cho tam giác $ABC$ đều cạnh $a$. Xét các khẳng định:
+\choiceTF
+{\True $\overrightarrow{AB}\cdot\overrightarrow{AC}=\dfrac{a^2}{2}$}
+{$\left|\overrightarrow{AB}+\overrightarrow{AC}\right|=a$}
+{$\overrightarrow{AB}=\overrightarrow{AC}$}
+{\True $\left|\overrightarrow{AB}-\overrightarrow{AC}\right|=a$}
+\end{ex}
+
+\end{document}

@@ -275,6 +275,9 @@ def doc_file(noi_dung: bytes):
 # ---------------------------------------------------------------- NẠP
 def nap(user_id: str, noi_dung: bytes) -> dict:
     """Trả {'de_id', 'so_cau', 'tieu_de'} hoặc ném ValueError(danh sách lỗi, mỗi dòng một lỗi)."""
+    from app.services import de_nguon_service
+    if de_nguon_service.la_phieu(noi_dung):   # phiếu gắn mã lỗi do web tạo từ Word/LaTeX
+        return de_nguon_service.nap_phieu(user_id, noi_dung)
     tieu, chuong, ds, loi = doc_file(noi_dung)
     if loi:
         raise ValueError("\n".join(loi[:15]) + (f"\n… còn {len(loi) - 15} lỗi nữa." if len(loi) > 15 else ""))
@@ -353,7 +356,8 @@ def doc_word(noi_dung: bytes, ten_file: str = "") -> dict:
     import tempfile
     with tempfile.TemporaryDirectory() as td:
         goc = Path(td)
-        tex = _pandoc_latex(noi_dung, goc)
+        from app.services import de_nguon_service
+        tex = _pandoc_latex(de_nguon_service.danh_dau_dap_an_docx(noi_dung), goc)
         tex = tex.replace("\\(", "$").replace("\\)", "$").replace("\\[", "$").replace("\\]", "$")
         tex = re.sub(r"^\\hypertarget\{[^\n]*$", "", tex, flags=re.M)
         phan, dong, canh_bao = None, {"I": [], "II": [], "III": [], "DA": []}, []
@@ -382,6 +386,7 @@ def doc_word(noi_dung: bytes, ten_file: str = "") -> dict:
         mc = []
         for n, body in cac_cau(dong["I"]):
             body, ids = _tach_hinh(body, goc)
+            body, dau = de_nguon_service.tach_dau(body)
             m = re.search(r"(?m)^\s*A\.\s", body)
             ops = {}
             if m:
@@ -397,12 +402,18 @@ def doc_word(noi_dung: bytes, ten_file: str = "") -> dict:
                     ops[ch] = _don(re.sub(r"^\s*[A-D]\.\s*", "", phan_op[a:b]))
             else:
                 stem = body
-            mc.append({"n": n, "de_bai": _don(stem), "ops": ops, "hinh": ids, "dap": dap_mc.get(n, "")})
+            dd = {x.upper() for x in dau}
+            if len(dd) > 1:
+                canh_bao.append(f"Phần I câu {n}: có {len(dd)} phương án được đánh dấu, cô điền lại cột Đáp án trong Excel.")
+            mc.append({"n": n, "de_bai": _don(stem), "ops": ops, "hinh": ids,
+                       "dap": next(iter(dd)) if len(dd) == 1 else ("" if dd else dap_mc.get(n, ""))})
             if len(ops) < 4:
                 canh_bao.append(f"Phần I câu {n}: chỉ tách được {len(ops)} phương án, cô kiểm tra lại trong Excel.")
         tf = []
         for n, body in cac_cau(dong["II"]):
             body, ids = _tach_hinh(body, goc)
+            body, dau = de_nguon_service.tach_dau(body)
+            dd_tf = {x.lower() for x in dau}
             m = re.search(r"(?m)^\s*a\)\s", body)
             y = {}
             stem = body[:m.start()] if m else body
@@ -416,7 +427,8 @@ def doc_word(noi_dung: bytes, ten_file: str = "") -> dict:
                 ks = list(seen)
                 for i, ch in enumerate(ks):
                     a = seen[ch]; b = seen[ks[i + 1]] if i + 1 < len(ks) else len(ph)
-                    y[ch] = (_don(re.sub(r"^\s*[a-d]\)\s*", "", ph[a:b])), dap_tf.get(n, {}).get(ch))
+                    y[ch] = (_don(re.sub(r"^\s*[a-d]\)\s*", "", ph[a:b])),
+                             (ch in dd_tf) if dd_tf else dap_tf.get(n, {}).get(ch))
             tf.append({"n": n, "de_bai": _don(stem), "y": y, "hinh": ids})
             if len(y) != 4:
                 canh_bao.append(f"Phần II câu {n}: chỉ tách được {len(y)} ý.")
@@ -426,6 +438,11 @@ def doc_word(noi_dung: bytes, ten_file: str = "") -> dict:
 
 
 def word_sang_excel(noi_dung: bytes, chuong: str, ten_file: str = "") -> bytes:
+    from app.services import de_nguon_service
+    return de_nguon_service.word_sang_phieu(noi_dung, chuong, ten_file)
+
+
+def _word_sang_excel_cu(noi_dung: bytes, chuong: str, ten_file: str = "") -> bytes:
     de = doc_word(noi_dung, ten_file)
     if not de["mc"] and not de["tf"]:
         raise ValueError("Không thấy câu nào trong file Word (cần có “PHẦN I…” và “Câu 1.”).")
