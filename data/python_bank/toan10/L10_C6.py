@@ -21,8 +21,10 @@
 # dùng tkz-tab. Lý do: tkz-tab cần tabvar.sty, máy cô Lan không có gói
 # này (đã gặp khi dịch PDF), còn TikZ thuần thì chạy ở mọi nơi.
 # ==========================================================
+import functools
 import math
 import random
+import re
 
 from math_type import *
 from sa_bon_ki_tu import sa_bon_ki_tu  # trả lời ngắn: đáp số tối đa 4 kí tự (cô Lan 28/10/2026)
@@ -46,21 +48,33 @@ def _toa6(x):
     return s.rstrip("0").rstrip(".") or "0"
 
 
-def _ba_nhieu6(dapso, ung_vien, buoc=None):
-    """Ba phương án nhiễu đôi một khác nhau và khác đáp số."""
+def _ba_nhieu6(dapso, ung_vien, buoc=None, ma=None, dinh_dang=None):
+    """Ba phương án nhiễu đôi một khác nhau và khác đáp số.
+
+    ma: {giá trị nhiễu: mã lỗi NN} (CLAUDE THEM 14/12/2026 - cô Lan duyệt lại) - nhiễu nào có trong ma
+    thì gắn mã lỗi (bảng data/ma_loi/L10_C6.json, NN đếm riêng từng đơn vị kiến thức).
+    dinh_dang: hàm đổi giá trị thành chuỗi hiển thị (vd lambda v: r"$%d$" % v); không có thì giữ nguyên
+    giá trị (nhiễu có mã khi đó là chuỗi str(giá trị))."""
+    ma = ma or {}
     ds = []
     for v in ung_vien:
         if v != dapso and v not in ds:
             ds.append(v)
         if len(ds) == 3:
-            return ds
+            break
     k = 1
     while len(ds) < 3:
         v = buoc(k) if buoc else str(k)
         if v != dapso and v not in ds:
             ds.append(v)
         k += 1
-    return ds
+    kq = []
+    for v in ds:
+        hien = dinh_dang(v) if dinh_dang else v
+        if v in ma:
+            hien = loi(ma[v], str(hien))
+        kq.append(hien)
+    return kq
 
 
 def _tam_thuc(a, b, c):
@@ -447,9 +461,11 @@ def L10_C6_B15_TH088_MC_A_01(socau, dang=1):
     for a, b, x0 in gt:
         kq = a * x0 * x0 + b
         dung = r"$%d$" % kq
-        nhieu = [r"$%d$" % x for x in _ba_nhieu6(
+        nhieu = _ba_nhieu6(
             kq, [a * x0 + b, (a * x0) ** 2 + b, a * x0 * x0 - b, -kq],
-            buoc=lambda t: kq + 3 * t)]
+            buoc=lambda t: kq + 3 * t,
+            ma={a * x0 + b: 1, (a * x0) ** 2 + b: 2, a * x0 * x0 - b: 3, -kq: 4},
+            dinh_dang=lambda v: r"$%d$" % v)
         debai = (r"Cho hàm số được cho bằng công thức "
                  r"$f(x) = %dx^2 %s %d$. Tính $f\left(%d\right)$."
                  % (a, "+" if b >= 0 else "-", abs(b), x0))
@@ -559,9 +575,11 @@ def L10_C6_B15_TH091_MC_A_01(socau, dang=1):
         hoi_lon = random.choice([True, False])
         kq = lon if hoi_lon else nho
         dung = r"$%d$" % kq
-        nhieu = [r"$%d$" % x for x in _ba_nhieu6(
+        nhieu = _ba_nhieu6(
             kq, [nho if hoi_lon else lon, x_lon, min(xs), max(xs)],
-            buoc=lambda t: kq + t)]
+            buoc=lambda t: kq + t,
+            ma={(nho if hoi_lon else lon): 1, x_lon: 2, min(xs): 2, max(xs): 2},
+            dinh_dang=lambda v: r"$%d$" % v)
         debai = (r"Cho đồ thị hàm số $y = f(x)$ xác định trên đoạn "
                  r"$\left[%d;\ %d\right]$ như hình vẽ. Giá trị %s nhất của "
                  r"hàm số trên đoạn đó bằng bao nhiêu?"
@@ -582,10 +600,12 @@ def L10_C6_B15_TH091_MC_A_01(socau, dang=1):
 
 
 @sa_bon_ki_tu
-def L10_C6_B15_TH091_SA_A_01(socau):
-    r"""Giá trị lớn nhất của hàm số trên một đoạn - trả lời ngắn.
+def L10_C6_B15_TH091_SA_B_01(socau):
+    r"""Giá trị lớn nhất của hàm bậc hai trên một đoạn - trả lời ngắn (cặp với TH091_MC_B).
 
     CLAUDE THEM 28/09/2026 - co Lan kiem tra lai ID va mo ta.
+    SUA 14/12/2026: đổi tên SA_A -> SA_B vì đây là bài ĐẠI SỐ, không phải đọc
+    từ đồ thị như YCCĐ và như MC_A; NGOÀI YCCĐ (luyện tập thêm).
     """
     gt = []
     while len(gt) < socau:
@@ -625,7 +645,8 @@ def L10_C6_B15_TH091_SA_A_01(socau):
                 r"Vậy giá trị lớn nhất bằng $%s$." % _xx6(kq))
         nhieu = _ba_nhieu6(_xx6(kq), [_xx6(min(cac_y)), _xx6(xi),
                                       _xx6(kq + 1)],
-                           buoc=lambda t: _xx6(kq + 2 * t))
+                           buoc=lambda t: _xx6(kq + 2 * t),
+                           ma={_xx6(min(cac_y)): 1, _xx6(xi): 2})
         cau += MC_SA_answer_text(debai, _xx6(kq), nhieu, giai, 0, 0, 2)
     return cau
 
@@ -1117,7 +1138,8 @@ def L10_C6_B16_NB096_SA_A_01(socau):
         giai = (r"$x_I = -\dfrac{b}{2a} = -\dfrac{%d}{2\cdot %d} = %s$."
                 % (b, a, _xx6(xi)))
         nhieu = _ba_nhieu6(_xx6(xi), [_xx6(-xi), _xx6(yi), _xx6(xi + 1)],
-                           buoc=lambda t: _xx6(xi + t))
+                           buoc=lambda t: _xx6(xi + t),
+                           ma={_xx6(-xi): 1, _xx6(yi): 2})
         cau += MC_SA_answer_text(debai, _xx6(xi), nhieu, giai, 0, 0, 2)
     return cau
 
@@ -1496,6 +1518,10 @@ def L10_C6_B17_TH100_MC_A_01(socau, dang=1):
         hinh = _hinh_bang_xet_dau(
             "f(x)", [r"-\infty", _xx6(x1), _xx6(x2), r"+\infty"],
             [ngoai, trong, ngoai])
+        # SUA 14/12/2026: "+"/"-" chỉ dành cho BẢNG xét dấu; trong lời văn phải là "<"/">"
+        # (bản cũ in "f(x) - 0" thay vì "f(x) < 0").
+        ngoai = ">" if a > 0 else "<"
+        trong = "<" if a > 0 else ">"
         dung = (r"$f(x) %s 0$ khi $x \in \left(%s;\ %s\right)$ và "
                 r"$f(x) %s 0$ khi $x$ ở ngoài đoạn $\left[%s;\ %s\right]$"
                 % (trong, _xx6(x1), _xx6(x2), ngoai, _xx6(x1), _xx6(x2)))
@@ -2060,7 +2086,10 @@ def L10_C6_B18_TH105_SA_A_01(socau):
 def L10_C6_TF_A_01(socau, socot=1):
     r"""Đúng/Sai - hàm số; hàm số bậc hai.
 
-    CLAUDE THEM 28/09/2026 - co Lan kiem tra lai ID va mo ta.
+    Mỗi ý có kho 4 câu ĐÚNG và 4 câu SAI (>= 3 mỗi loại, cô Lan 01/10/2026);
+    mỗi lần ra đề chọn ngẫu nhiên một câu cho từng ý.
+    SUA 14/12/2026: nở kho từ 1 đúng + 1 sai lên 4 + 4; chặn các trường hợp
+    câu "sai" vô tình đúng (đỉnh có hoành độ bằng tung độ, b = 0, c = 0).
     """
     gt = []
     while len(gt) < socau:
@@ -2072,74 +2101,245 @@ def L10_C6_TF_A_01(socau, socot=1):
     cauTF = ''
     for a, b, c, x1, x2 in gt:
         xi, yi = _dinh(a, b, c)
+        xi_n, yi_n = int(round(xi)), int(round(yi))
         cuc = "nhỏ" if a > 0 else "lớn"
+        ngc = "lớn" if a > 0 else "nhỏ"
+        lom = "lên trên" if a > 0 else "xuống dưới"
+        lom_sai = "xuống dưới" if a > 0 else "lên trên"
+        dau_a = ">" if a > 0 else "<"
+        bien = "đồng biến" if a > 0 else "nghịch biến"
+        bien_sai = "nghịch biến" if a > 0 else "đồng biến"
+        d_ab = x2 - x1                              # AB
+        dien_tich = d_ab * abs(yi_n) // 2           # diện tích tam giác IAB (nguyên)
+        tong = x1 + x2
+        tong_sai = -tong if tong != 0 else 1
+        c_sai = a if a != c else c + 1
+        f1 = a + b + c
+        f1_sai = a + b - c if c != 0 else f1 + 1
+        fm1 = a - b + c
+        fm1_sai = f1 if b != 0 else fm1 + 1       # b != 0 thì a+b+c khác a-b+c
         debai = (r"Cho hàm số $y = f(x) = %s$." % _tam_thuc(a, b, c))
 
-        ds_abcd = (
-            # a) NB - nhắc lại một tính chất
-            [
-                (r"{\True Tập xác định của hàm số là $\mathbb{R}$}",
-                 r"Đúng. Hàm số bậc hai là đa thức nên xác định với mọi số "
-                 r"thực $x$."),
-                (r"{Tập xác định của hàm số là $\mathbb{R}\setminus"
-                 r"\left\{0\right\}$}",
-                 r"Sai. Không có mẫu và không có căn nên không phải loại "
-                 r"giá trị nào; tập xác định là $\mathbb{R}$."),
-            ],
-            # b) TH - thay số vào đúng một công thức
-            [
-                (r"{\True Đỉnh của parabol là $I\left(%s;\ %s\right)$}"
-                 % (_xx6(xi), _xx6(yi)),
-                 r"Đúng. $x_I = -\dfrac{b}{2a} = -\dfrac{%d}{2\cdot %d} = "
-                 r"%s$ và $y_I = f\left(%s\right) = %s$."
-                 % (b, a, _xx6(xi), _xx6(xi), _xx6(yi))),
-                (r"{Đỉnh của parabol là $I\left(%s;\ %s\right)$}"
-                 % (_xx6(yi), _xx6(xi)),
-                 r"Sai. Hai toạ độ bị viết ngược: đỉnh là "
-                 r"$I\left(%s;\ %s\right)$." % (_xx6(xi), _xx6(yi))),
-            ],
-            # c) VD - phải có đỉnh mới kết luận được
-            [
-                (r"{\True Hàm số đạt giá trị %s nhất bằng $%s$}"
-                 % (cuc, _xx6(yi)),
-                 r"Đúng. Vì $a = %d %s 0$ nên bề lõm quay %s, hàm số đạt "
-                 r"giá trị %s nhất tại đỉnh, bằng $y_I = %s$."
-                 % (a, ">" if a > 0 else "<",
-                    "lên trên" if a > 0 else "xuống dưới", cuc, _xx6(yi))),
-                (r"{Hàm số đạt giá trị %s nhất bằng $%s$}"
-                 % ("lớn" if a > 0 else "nhỏ", _xx6(yi)),
-                 r"Sai. Với $a = %d %s 0$ thì hàm số chỉ có giá trị %s "
-                 r"nhất, KHÔNG có giá trị %s nhất."
-                 % (a, ">" if a > 0 else "<", cuc,
-                    "lớn" if a > 0 else "nhỏ")),
-            ],
-            # d) VDC - phải tự nghĩ ra cách, không có công thức sẵn
-            [
-                (r"{\True Đồ thị hàm số cắt trục hoành tại hai điểm có "
-                 r"hoành độ $%s$ và $%s$}" % (_xx6(x1), _xx6(x2)),
-                 r"Đúng. Hoành độ giao điểm với trục hoành là nghiệm của "
-                 r"$f(x) = 0$."
-                 "\\\\\n"
-                 r"Giải $%s = 0$ được $x = %s$ và $x = %s$."
-                 % (_tam_thuc(a, b, c), _xx6(x1), _xx6(x2)) +
-                 "\\\\\n"
-                 r"Kiểm lại: trung bình cộng hai nghiệm bằng $%s$, đúng "
-                 r"bằng hoành độ đỉnh - phù hợp với tính đối xứng của "
-                 r"parabol." % _xx6(xi)),
-                (r"{Đồ thị hàm số không cắt trục hoành}",
-                 r"Sai. $\Delta = \left(%d\right)^2 - 4\cdot %d\cdot %d = %d > 0$ nên "
-                 r"phương trình $f(x) = 0$ có hai nghiệm phân biệt, đồ thị "
-                 r"cắt trục hoành tại hai điểm."
-                 % (b, a, c, b * b - 4 * a * c)),
-            ])
+        # a) NB - nhắc lại tính chất, công thức
+        ya_dung = [
+            (r"{\True Tập xác định của hàm số là $\mathbb{R}$}",
+             r"Đúng. Hàm số bậc hai là đa thức nên xác định với mọi số thực $x$."),
+            (r"{\True Đồ thị của hàm số là một đường parabol}",
+             r"Đúng. Đồ thị của hàm số bậc hai $y = ax^2 + bx + c$ $(a \ne 0)$ "
+             r"là một parabol."),
+            (r"{\True Đồ thị của hàm số có bề lõm quay %s}" % lom,
+             r"Đúng. Hệ số $a = %d %s 0$ nên bề lõm của parabol quay %s."
+             % (a, dau_a, lom)),
+            (r"{\True Đồ thị của hàm số nhận đường thẳng $x = -\dfrac{b}{2a}$ "
+             r"làm trục đối xứng}",
+             r"Đúng. Đây là phương trình trục đối xứng của parabol "
+             r"$y = ax^2 + bx + c$."),
+            (r"{\True Đây là hàm số bậc hai}",
+             r"Đúng. Hàm số có dạng $y = ax^2 + bx + c$ với $a = %d \ne 0$." % a),
+        ]
+        ya_sai = [
+            (r"{Đây là hàm số bậc nhất}",
+             r"Sai. Hàm số chứa $x^2$ với hệ số $a = %d \ne 0$ nên là hàm số "
+             r"bậc hai." % a),
+            (r"{Tập xác định của hàm số là $\mathbb{R}\setminus\left\{0\right\}$}",
+             r"Sai. Không có mẫu và không có căn nên không loại giá trị nào; "
+             r"tập xác định là $\mathbb{R}$."),
+            (r"{Đồ thị của hàm số là một đường thẳng}",
+             r"Sai. Vì $a = %d \ne 0$ nên đây là hàm số bậc hai, đồ thị là "
+             r"parabol chứ không phải đường thẳng." % a),
+            (r"{Đồ thị của hàm số có bề lõm quay %s}" % lom_sai,
+             r"Sai. Vì $a = %d %s 0$ nên bề lõm quay %s, không phải %s."
+             % (a, dau_a, lom, lom_sai)),
+        ]
+        if b != 0:
+            ya_sai.append(
+                (r"{Đồ thị của hàm số nhận đường thẳng $x = \dfrac{b}{2a}$ "
+                 r"làm trục đối xứng}",
+                 r"Sai. Trục đối xứng là $x = -\dfrac{b}{2a}$ (có dấu trừ)."))
+        else:
+            ya_sai.append(
+                (r"{Đồ thị của hàm số nhận trục hoành làm trục đối xứng}",
+                 r"Sai. Parabol nhận đường thẳng $x = -\dfrac{b}{2a}$ làm "
+                 r"trục đối xứng, không phải trục hoành."))
+
+        # b) TH - thay số vào đúng một công thức
+        yb_dung = [
+            (r"{\True Đỉnh của parabol là $I\left(%s;\ %s\right)$}"
+             % (_xx6(xi), _xx6(yi)),
+             r"Đúng. $x_I = -\dfrac{b}{2a} = -\dfrac{%d}{2\cdot %d} = %s$ và "
+             r"$y_I = f\left(%s\right) = %s$."
+             % (b, a, _xx6(xi), _xx6(xi), _xx6(yi))),
+            (r"{\True Trục đối xứng của đồ thị là đường thẳng $x = %s$}"
+             % _xx6(xi),
+             r"Đúng. Trục đối xứng đi qua đỉnh: $x = -\dfrac{b}{2a} = %s$."
+             % _xx6(xi)),
+            (r"{\True Đồ thị cắt trục tung tại điểm $\left(0;\ %d\right)$}" % c,
+             r"Đúng. Cho $x = 0$ được $y = f(0) = %d$." % c),
+            (r"{\True Điểm $M\left(1;\ %d\right)$ thuộc đồ thị của hàm số}" % f1,
+             r"Đúng. $f(1) = a + b + c = %d$." % f1),
+            (r"{\True Giá trị của hàm số tại $x = -1$ bằng $%d$}" % fm1,
+             r"Đúng. $f(-1) = a - b + c = %d$." % fm1),
+        ]
+        yb_sai = [
+            ((r"{Đỉnh của parabol là $I\left(%s;\ %s\right)$}"
+              % (_xx6(yi), _xx6(xi))) if xi_n != yi_n else
+             (r"{Đỉnh của parabol là $I\left(%s;\ %s\right)$}"
+              % (_xx6(xi), _xx6(yi + 1))),
+             (r"Sai. Hai toạ độ bị viết ngược: đỉnh là "
+              r"$I\left(%s;\ %s\right)$." % (_xx6(xi), _xx6(yi)))
+             if xi_n != yi_n else
+             (r"Sai. Tung độ đỉnh là $y_I = f\left(%s\right) = %s$."
+              % (_xx6(xi), _xx6(yi)))),
+            ((r"{Trục đối xứng của đồ thị là đường thẳng $x = %s$}" % _xx6(-xi))
+             if xi_n != 0 else
+             r"{Trục đối xứng của đồ thị là trục hoành}",
+             (r"Sai. Trục đối xứng là $x = -\dfrac{b}{2a} = %s$, không đổi dấu."
+              % _xx6(xi)) if xi_n != 0 else
+             r"Sai. Trục đối xứng là $x = -\dfrac{b}{2a} = 0$, tức trục tung."),
+            (r"{Đồ thị cắt trục tung tại điểm $\left(0;\ %d\right)$}" % c_sai,
+             r"Sai. Cho $x = 0$ được $y = f(0) = %d$, không phải $%d$."
+             % (c, c_sai)),
+            (r"{Điểm $M\left(1;\ %d\right)$ thuộc đồ thị của hàm số}" % f1_sai,
+             r"Sai. $f(1) = a + b + c = %d$, không phải $%d$." % (f1, f1_sai)),
+            (r"{Giá trị của hàm số tại $x = -1$ bằng $%d$}" % fm1_sai,
+             r"Sai. $f(-1) = a - b + c = %d$, không phải $%d$." % (fm1, fm1_sai)),
+        ]
+
+        # c) VD - phải dùng đỉnh, chiều bề lõm
+        yc_dung = [
+            (r"{\True Hàm số đạt giá trị %s nhất bằng $%s$}" % (cuc, _xx6(yi)),
+             r"Đúng. Vì $a = %d %s 0$ nên bề lõm quay %s, hàm số đạt giá trị "
+             r"%s nhất tại đỉnh, bằng $y_I = %s$."
+             % (a, dau_a, lom, cuc, _xx6(yi))),
+            (r"{\True Hàm số %s trên khoảng $\left(%s;\ +\infty\right)$}"
+             % (bien, _xx6(xi)),
+             r"Đúng. Vì $a = %d %s 0$ nên hàm số %s trên khoảng "
+             r"$\left(%s;\ +\infty\right)$ (bên phải đỉnh)."
+             % (a, dau_a, bien, _xx6(xi))),
+            (r"{\True Tập giá trị của hàm số là $%s$}"
+             % (r"\left[%s;\ +\infty\right)" % _xx6(yi) if a > 0
+                else r"\left(-\infty;\ %s\right]" % _xx6(yi)),
+             r"Đúng. Hàm số đạt giá trị %s nhất bằng $%s$ tại đỉnh nên tập "
+             r"giá trị là $%s$."
+             % (cuc, _xx6(yi),
+                r"\left[%s;\ +\infty\right)" % _xx6(yi) if a > 0
+                else r"\left(-\infty;\ %s\right]" % _xx6(yi))),
+            (r"{\True $f\left(%s\right) = f\left(%s\right)$}"
+             % (_xx6(xi + 1), _xx6(xi - 1)),
+             r"Đúng. Hai điểm $x = %s$ và $x = %s$ đối xứng nhau qua trục "
+             r"đối xứng $x = %s$ nên $f$ nhận cùng một giá trị."
+             % (_xx6(xi + 1), _xx6(xi - 1), _xx6(xi))),
+            (r"{\True Với mọi $x$ ta có $f(x) %s %s$}"
+             % (r"\ge" if a > 0 else r"\le", _xx6(yi)),
+             r"Đúng. Hàm số đạt giá trị %s nhất bằng $%s$ nên $f(x) %s %s$ "
+             r"với mọi $x$."
+             % (cuc, _xx6(yi), r"\ge" if a > 0 else r"\le", _xx6(yi))),
+        ]
+        yc_sai = [
+            (r"{Với mọi $x$ ta có $f(x) %s %s$}"
+             % (r"\le" if a > 0 else r"\ge", _xx6(yi)),
+             r"Sai. Vì $a = %d %s 0$ nên $f(x) %s %s$ với mọi $x$, bất đẳng "
+             r"thức đã cho bị ngược." % (a, dau_a, r"\ge" if a > 0 else r"\le",
+                                         _xx6(yi))),
+            (r"{Hàm số đạt giá trị %s nhất bằng $%s$}" % (ngc, _xx6(yi)),
+             r"Sai. Với $a = %d %s 0$ thì hàm số chỉ có giá trị %s nhất, "
+             r"KHÔNG có giá trị %s nhất." % (a, dau_a, cuc, ngc)),
+            (r"{Hàm số %s trên khoảng $\left(%s;\ +\infty\right)$}"
+             % (bien_sai, _xx6(xi)),
+             r"Sai. Vì $a = %d %s 0$ nên bên phải đỉnh hàm số %s, không phải "
+             r"%s." % (a, dau_a, bien, bien_sai)),
+            (r"{Tập giá trị của hàm số là $%s$}"
+             % (r"\left(-\infty;\ %s\right]" % _xx6(yi) if a > 0
+                else r"\left[%s;\ +\infty\right)" % _xx6(yi)),
+             r"Sai. Với $a = %d %s 0$ hàm số chỉ có giá trị %s nhất bằng "
+             r"$%s$ nên tập giá trị là $%s$."
+             % (a, dau_a, cuc, _xx6(yi),
+                r"\left[%s;\ +\infty\right)" % _xx6(yi) if a > 0
+                else r"\left(-\infty;\ %s\right]" % _xx6(yi))),
+            (r"{$f\left(%s\right) > f\left(%s\right)$}"
+             % (_xx6(xi + 1), _xx6(xi - 1)),
+             r"Sai. Hai điểm $x = %s$ và $x = %s$ đối xứng nhau qua trục đối "
+             r"xứng $x = %s$ nên $f\left(%s\right) = f\left(%s\right)$."
+             % (_xx6(xi + 1), _xx6(xi - 1), _xx6(xi),
+                _xx6(xi + 1), _xx6(xi - 1))),
+        ]
+
+        # d) VDC - phải tự nghĩ cách, nhiều bước
+        yd_dung = [
+            (r"{\True Đồ thị hàm số cắt trục hoành tại hai điểm có hoành độ "
+             r"$%s$ và $%s$}" % (_xx6(x1), _xx6(x2)),
+             r"Đúng. Hoành độ giao điểm với trục hoành là nghiệm của $f(x) = 0$."
+             "\\\\\n"
+             r"Giải $%s = 0$ được $x = %s$ và $x = %s$."
+             % (_tam_thuc(a, b, c), _xx6(x1), _xx6(x2)) +
+             "\\\\\n"
+             r"Kiểm lại: trung bình cộng hai nghiệm bằng $%s$, đúng bằng "
+             r"hoành độ đỉnh - phù hợp với tính đối xứng của parabol."
+             % _xx6(xi)),
+            (r"{\True Gọi $A$, $B$ là hai giao điểm của đồ thị với trục hoành "
+             r"thì $AB = %d$}" % d_ab,
+             r"Đúng. Hai giao điểm là $A\left(%d;\ 0\right)$ và "
+             r"$B\left(%d;\ 0\right)$."
+             "\\\\\n"
+             r"Vậy $AB = \left|%d - \left(%d\right)\right| = %d$."
+             % (x1, x2, x2, x1, d_ab)),
+            (r"{\True Gọi $I$ là đỉnh, $A$, $B$ là hai giao điểm của đồ thị "
+             r"với trục hoành thì tam giác $IAB$ có diện tích bằng $%d$}"
+             % dien_tich,
+             r"Đúng. $AB = %d$ và khoảng cách từ $I\left(%s;\ %s\right)$ đến "
+             r"trục hoành là $\left|%s\right| = %d$."
+             "\\\\\n"
+             r"Diện tích $S = \dfrac{1}{2}\cdot %d\cdot %d = %d$."
+             % (d_ab, _xx6(xi), _xx6(yi), _xx6(yi), abs(yi_n),
+                d_ab, abs(yi_n), dien_tich)),
+            (r"{\True Tổng các hoành độ giao điểm của đồ thị với trục hoành "
+             r"bằng $%d$}" % tong,
+             r"Đúng. Theo định lí Viète, $x_1 + x_2 = -\dfrac{b}{a} = "
+             r"-\dfrac{%d}{%d} = %d$." % (b, a, tong)),
+            (r"{\True Phương trình $f(x) = %s$ có nghiệm kép $x = %s$}"
+             % (_xx6(yi), _xx6(xi)),
+             r"Đúng. $f(x) = %s$ chính là phương trình hoành độ giao điểm của "
+             r"parabol với đường thẳng $y = %s$ đi qua đỉnh nên có đúng một "
+             r"nghiệm $x = %s$." % (_xx6(yi), _xx6(yi), _xx6(xi))),
+        ]
+        yd_sai = [
+            (r"{Phương trình $f(x) = %s$ có hai nghiệm phân biệt}" % _xx6(yi),
+             r"Sai. Đường thẳng $y = %s$ đi qua đỉnh của parabol nên chỉ có "
+             r"một điểm chung, phương trình có nghiệm kép $x = %s$."
+             % (_xx6(yi), _xx6(xi))),
+            (r"{Đồ thị hàm số không cắt trục hoành}",
+             r"Sai. $\Delta = \left(%d\right)^2 - 4\cdot %d\cdot %d = %d > 0$ "
+             r"nên phương trình $f(x) = 0$ có hai nghiệm phân biệt, đồ thị "
+             r"cắt trục hoành tại hai điểm." % (b, a, c, b * b - 4 * a * c)),
+            (r"{Gọi $A$, $B$ là hai giao điểm của đồ thị với trục hoành thì "
+             r"$AB = %d$}" % (d_ab // 2),
+             r"Sai. Hai giao điểm là $A\left(%d;\ 0\right)$ và "
+             r"$B\left(%d;\ 0\right)$ nên $AB = %d$ (không phải một nửa)."
+             % (x1, x2, d_ab)),
+            (r"{Gọi $I$ là đỉnh, $A$, $B$ là hai giao điểm của đồ thị với "
+             r"trục hoành thì tam giác $IAB$ có diện tích bằng $%d$}"
+             % (d_ab * abs(yi_n)),
+             r"Sai. $S = \dfrac{1}{2}\cdot AB\cdot d\left(I,\ Ox\right) = "
+             r"\dfrac{1}{2}\cdot %d\cdot %d = %d$ (đã quên hệ số "
+             r"$\dfrac{1}{2}$)." % (d_ab, abs(yi_n), dien_tich)),
+            (r"{Tổng các hoành độ giao điểm của đồ thị với trục hoành bằng "
+             r"$%d$}" % tong_sai,
+             r"Sai. Theo định lí Viète, $x_1 + x_2 = -\dfrac{b}{a} = %d$, "
+             r"không phải $%d$." % (tong, tong_sai)),
+        ]
+        ds_abcd = (ya_dung + ya_sai, yb_dung + yb_sai,
+                   yc_dung + yc_sai, yd_dung + yd_sai)
         cauTF += TF_baitoan_du(debai, ds_abcd, 0, 0, socot)
     return cauTF
 
 
 def L10_C6_TF_B_01(socau, socot=1):
-    r"""Đúng/Sai - dấu tam thức bậc hai; phương trình quy về bậc hai.
+    r"""Đúng/Sai - dấu tam thức bậc hai; bất phương trình bậc hai.
 
-    CLAUDE THEM 28/09/2026 - co Lan kiem tra lai ID va mo ta.
+    Mỗi ý có kho >= 4 câu ĐÚNG và >= 4 câu SAI (>= 3 mỗi loại, cô Lan
+    01/10/2026); mỗi lần ra đề chọn ngẫu nhiên một câu cho từng ý.
+    SUA 14/12/2026: nở kho từ 1 đúng + 1 sai lên 5 + 5; chặn các trường hợp
+    câu "sai" vô tình đúng (c = 0 làm b^2 + 4ac = b^2 - 4ac).
     """
     gt = []
     while len(gt) < socau:
@@ -2151,74 +2351,212 @@ def L10_C6_TF_B_01(socau, socot=1):
     cauTF = ''
     for a, b, c, x1, x2 in gt:
         delta = b * b - 4 * a * c
+        delta_sai = (b * b + 4 * a * c) if c != 0 else -delta
         ngoai = "cùng dấu với $a$"
         trong = "trái dấu với $a$"
-        if a > 0:
-            S_am = r"\left(%s;\ %s\right)" % (_xx6(x1), _xx6(x2))
-            dau_trong = "<"
-        else:
-            S_am = (r"\left(-\infty;\ %s\right) \cup \left(%s;\ +\infty"
-                    r"\right)" % (_xx6(x1), _xx6(x2)))
-            dau_trong = "<"
-
+        dau_a = ">" if a > 0 else "<"
+        s1, s2 = _xx6(x1), _xx6(x2)
+        xi = (x1 + x2) // 2
+        tong, tich = x1 + x2, x1 * x2
+        tong_sai = -tong if tong != 0 else 1
+        tich_sai = -tich if tich != 0 else 1
+        # Các tập nghiệm (x1 < x2)
+        trong_mo = r"\left(%s;\ %s\right)" % (s1, s2)
+        trong_dong = r"\left[%s;\ %s\right]" % (s1, s2)
+        ngoai_mo = (r"\left(-\infty;\ %s\right) \cup \left(%s;\ +\infty\right)"
+                    % (s1, s2))
+        ngoai_dong = (r"\left(-\infty;\ %s\right] \cup \left[%s;\ +\infty\right)"
+                      % (s1, s2))
+        # f(x) < 0 | f(x) > 0 | f(x) <= 0 | f(x) >= 0
+        S_lt = trong_mo if a > 0 else ngoai_mo
+        S_gt = ngoai_mo if a > 0 else trong_mo
+        S_le = trong_dong if a > 0 else ngoai_dong
+        S_ge = ngoai_dong if a > 0 else trong_dong
+        S_lt_sai = S_gt          # nhầm sang tập bù
+        # Bất phương trình có tập nghiệm BỊ CHẶN: f<0 (a>0) hoặc f>0 (a<0)
+        op = "<" if a > 0 else ">"
+        op_le = r"\le" if a > 0 else r"\ge"
+        N = x2 - x1 - 1                       # số nghiệm nguyên trong (x1; x2)
         debai = (r"Cho tam thức bậc hai $f(x) = %s$." % _tam_thuc(a, b, c))
 
-        ds_abcd = (
-            # a) NB - nhắc lại một công thức
-            [
-                (r"{\True Biệt thức của tam thức là $\Delta = %d$}" % delta,
-                 r"Đúng. $\Delta = b^2 - 4ac = \left(%d\right)^2 - "
-                 r"4\cdot %d\cdot\left(%d\right) = %d$."
-                 % (b, a, c, delta)),
-                (r"{Biệt thức của tam thức là $\Delta = %d$}"
-                 % (b * b + 4 * a * c),
-                 r"Sai. Công thức là $b^2 - 4ac$ chứ không phải "
-                 r"$b^2 + 4ac$; giá trị đúng là $%d$." % delta),
-            ],
-            # b) TH - thay số vào đúng một quy tắc
-            [
-                (r"{\True Tam thức có hai nghiệm phân biệt $%s$ và $%s$}"
-                 % (_xx6(x1), _xx6(x2)),
-                 r"Đúng. Vì $\Delta = %d > 0$ nên có hai nghiệm phân biệt; "
-                 r"giải ra được $x = %s$ và $x = %s$."
-                 % (delta, _xx6(x1), _xx6(x2))),
-                (r"{Tam thức vô nghiệm}",
-                 r"Sai. $\Delta = %d > 0$ nên tam thức có hai nghiệm phân "
-                 r"biệt." % delta),
-            ],
-            # c) VD - phải dùng quy tắc dấu, có kết quả ý trước
-            [
-                (r"{\True $f(x)$ %s khi $x$ nằm trong khoảng hai nghiệm}"
-                 % trong,
-                 r"Đúng. Khi tam thức có hai nghiệm phân biệt, $f(x)$ trái "
-                 r"dấu với hệ số $a$ ở TRONG khoảng hai nghiệm và cùng dấu "
-                 r"với $a$ ở NGOÀI khoảng hai nghiệm."
-                 "\\\\\n"
-                 r"Ở đây $a = %d$ nên trong khoảng "
-                 r"$\left(%s;\ %s\right)$ thì $f(x)$ %s."
-                 % (a, _xx6(x1), _xx6(x2), trong)),
-                (r"{$f(x)$ %s khi $x$ nằm trong khoảng hai nghiệm}" % ngoai,
-                 r"Sai. Trong khoảng hai nghiệm thì $f(x)$ %s, còn ngoài "
-                 r"khoảng hai nghiệm mới %s." % (trong, ngoai)),
-            ],
-            # d) VDC - phải tự lập luận, không có công thức sẵn
-            [
-                (r"{\True Tập nghiệm của bất phương trình $f(x) %s 0$ là "
-                 r"$%s$}" % (dau_trong, S_am),
-                 r"Đúng. Ta xét dấu của $f(x)$ theo quy tắc dấu tam thức."
-                 "\\\\\n"
-                 r"Với $a = %d %s 0$, tam thức %s trong khoảng hai nghiệm "
-                 r"và %s ngoài khoảng ấy."
-                 % (a, ">" if a > 0 else "<",
-                    "âm" if a > 0 else "dương",
-                    "dương" if a > 0 else "âm") +
-                 "\\\\\n"
-                 r"Do đó $f(x) < 0$ khi $x \in %s$." % S_am),
-                (r"{Bất phương trình $f(x) %s 0$ vô nghiệm}" % dau_trong,
-                 r"Sai. Tam thức có hai nghiệm phân biệt nên nó đổi dấu, "
-                 r"chắc chắn có khoảng làm $f(x) < 0$; tập nghiệm là $%s$."
-                 % S_am),
-            ])
+        # a) NB - nhắc lại công thức, định lí
+        ya_dung = [
+            (r"{\True Biệt thức của tam thức là $\Delta = %d$}" % delta,
+             r"Đúng. $\Delta = b^2 - 4ac = \left(%d\right)^2 - "
+             r"4\cdot %d\cdot\left(%d\right) = %d$." % (b, a, c, delta)),
+            (r"{\True Vì $\Delta = %d > 0$ nên $f(x) = 0$ có hai nghiệm phân "
+             r"biệt}" % delta,
+             r"Đúng. Phương trình bậc hai có $\Delta > 0$ thì có hai nghiệm "
+             r"phân biệt."),
+            (r"{\True Nếu $\Delta < 0$ thì $f(x)$ cùng dấu với hệ số $a$ với "
+             r"mọi $x \in \mathbb{R}$}",
+             r"Đúng. Tam thức vô nghiệm thì không đổi dấu và luôn cùng dấu "
+             r"với $a$."),
+            (r"{\True Nếu $\Delta = 0$ thì $f(x)$ cùng dấu với hệ số $a$ với "
+             r"mọi $x \ne -\dfrac{b}{2a}$}",
+             r"Đúng. Tam thức có nghiệm kép $x_0 = -\dfrac{b}{2a}$ thì cùng "
+             r"dấu với $a$ với mọi $x \ne x_0$."),
+            (r"{\True Hệ số $a$ của tam thức bằng $%d$}" % a,
+             r"Đúng. $f(x) = %s$ có hệ số của $x^2$ là $a = %d$."
+             % (_tam_thuc(a, b, c), a)),
+        ]
+        ya_sai = [
+            (r"{Biệt thức của tam thức là $\Delta = %d$}" % delta_sai,
+             r"Sai. Công thức là $b^2 - 4ac$ chứ không phải $b^2 + 4ac$; "
+             r"giá trị đúng là $%d$." % delta),
+            (r"{Vì $\Delta = %d > 0$ nên $f(x) = 0$ có nghiệm kép}" % delta,
+             r"Sai. Nghiệm kép chỉ xảy ra khi $\Delta = 0$; ở đây $\Delta > 0$ "
+             r"nên có hai nghiệm phân biệt."),
+            (r"{Nếu $\Delta < 0$ thì $f(x)$ trái dấu với hệ số $a$ với mọi "
+             r"$x \in \mathbb{R}$}",
+             r"Sai. Khi $\Delta < 0$ tam thức luôn cùng dấu với $a$."),
+            (r"{Nếu $\Delta = 0$ thì $f(x)$ trái dấu với hệ số $a$ với mọi "
+             r"$x \ne -\dfrac{b}{2a}$}",
+             r"Sai. Khi $\Delta = 0$ tam thức cùng dấu với $a$ với mọi "
+             r"$x \ne -\dfrac{b}{2a}$."),
+            (r"{Hệ số $a$ của tam thức bằng $%d$}" % b if b != a else
+             r"{Hệ số $a$ của tam thức bằng $%d$}" % (a + 1),
+             r"Sai. $a$ là hệ số của $x^2$, bằng $%d$." % a),
+        ]
+
+        # b) TH - thay số vào đúng một quy tắc
+        yb_dung = [
+            (r"{\True Tam thức có hai nghiệm phân biệt $%s$ và $%s$}" % (s1, s2),
+             r"Đúng. Vì $\Delta = %d > 0$ nên có hai nghiệm phân biệt; giải ra "
+             r"được $x = %s$ và $x = %s$." % (delta, s1, s2)),
+            (r"{\True Tổng hai nghiệm của tam thức bằng $%d$}" % tong,
+             r"Đúng. Theo định lí Viète, $x_1 + x_2 = -\dfrac{b}{a} = %d$."
+             % tong),
+            (r"{\True Tích hai nghiệm của tam thức bằng $%d$}" % tich,
+             r"Đúng. Theo định lí Viète, $x_1 x_2 = \dfrac{c}{a} = %d$." % tich),
+            (r"{\True Tại $x = %s$ thì $f(x)$ cùng dấu với $a$}" % _xx6(x2 + 1),
+             r"Đúng. $x = %s$ nằm ngoài khoảng hai nghiệm $\left(%s;\ %s\right)$ "
+             r"nên $f(x)$ cùng dấu với $a$." % (_xx6(x2 + 1), s1, s2)),
+            (r"{\True $x = %s$ là một nghiệm của tam thức}" % s1,
+             r"Đúng. Thay $x = %s$ vào $f(x)$ được $0$." % s1),
+        ]
+        yb_sai = [
+            (r"{Tam thức vô nghiệm}",
+             r"Sai. $\Delta = %d > 0$ nên tam thức có hai nghiệm phân biệt."
+             % delta),
+            (r"{Tổng hai nghiệm của tam thức bằng $%d$}" % tong_sai,
+             r"Sai. Theo định lí Viète, $x_1 + x_2 = -\dfrac{b}{a} = %d$, "
+             r"không phải $%d$." % (tong, tong_sai)),
+            (r"{Tích hai nghiệm của tam thức bằng $%d$}" % tich_sai,
+             r"Sai. Theo định lí Viète, $x_1 x_2 = \dfrac{c}{a} = %d$, "
+             r"không phải $%d$." % (tich, tich_sai)),
+            (r"{Tại $x = %s$ thì $f(x)$ cùng dấu với $a$}" % _xx6(x1 + 1),
+             r"Sai. $x = %s$ nằm trong khoảng hai nghiệm $\left(%s;\ %s\right)$ "
+             r"nên $f(x)$ trái dấu với $a$." % (_xx6(x1 + 1), s1, s2)),
+            (r"{$x = %s$ là một nghiệm của tam thức}" % _xx6(x1 - 1),
+             r"Sai. Hai nghiệm của tam thức là $%s$ và $%s$, không có $%s$."
+             % (s1, s2, _xx6(x1 - 1))),
+        ]
+
+        # c) VD - phải dùng quy tắc dấu, có kết quả ý trước
+        yc_dung = [
+            (r"{\True $f(x)$ %s khi $x$ nằm trong khoảng hai nghiệm}" % trong,
+             r"Đúng. Khi tam thức có hai nghiệm phân biệt, $f(x)$ trái dấu với "
+             r"hệ số $a$ ở TRONG khoảng hai nghiệm và cùng dấu với $a$ ở "
+             r"NGOÀI khoảng hai nghiệm."
+             "\\\\\n"
+             r"Ở đây $a = %d$ nên trong khoảng $\left(%s;\ %s\right)$ thì "
+             r"$f(x)$ %s." % (a, s1, s2, trong)),
+            (r"{\True $f\left(%s\right)$ %s}" % (_xx6(xi), trong),
+             r"Đúng. $x = %s$ nằm giữa hai nghiệm $%s$ và $%s$ nên $f(x)$ %s."
+             % (_xx6(xi), s1, s2, trong)),
+            (r"{\True Bất phương trình $f(x) %s 0$ có đúng $%d$ nghiệm nguyên}"
+             % (op, N),
+             r"Đúng. Tập nghiệm là $%s$, các số nguyên thuộc tập này là "
+             r"$%s, \dots, %s$, gồm $%d$ số." % (trong_mo, _xx6(x1 + 1),
+                                                  _xx6(x2 - 1), N)),
+            (r"{\True Bất phương trình $f(x) %s 0$ có đúng $%d$ nghiệm "
+             r"nguyên}" % (op_le, N + 2),
+             r"Đúng. Tập nghiệm là $%s$ (lấy cả hai đầu mút), gồm các số "
+             r"nguyên từ $%s$ đến $%s$, tức $%d$ số."
+             % (trong_dong, s1, s2, N + 2)),
+            (r"{\True Bất phương trình $f(x) %s 0$ có tập nghiệm khác tập "
+             r"nghiệm của $f(x) %s 0$}" % (op, op_le),
+             r"Đúng. Hai tập nghiệm khác nhau đúng hai đầu mút $%s$ và $%s$, "
+             r"vì $f\left(%s\right) = f\left(%s\right) = 0$."
+             % (s1, s2, s1, s2)),
+        ]
+        yc_sai = [
+            (r"{$f(x)$ %s khi $x$ nằm trong khoảng hai nghiệm}" % ngoai,
+             r"Sai. Trong khoảng hai nghiệm thì $f(x)$ %s, còn ngoài khoảng "
+             r"hai nghiệm mới %s." % (trong, ngoai)),
+            (r"{$f\left(%s\right)$ %s}" % (_xx6(xi), ngoai),
+             r"Sai. $x = %s$ nằm giữa hai nghiệm $%s$ và $%s$ nên $f(x)$ %s."
+             % (_xx6(xi), s1, s2, trong)),
+            (r"{Bất phương trình $f(x) %s 0$ có đúng $%d$ nghiệm nguyên}"
+             % (op, N + 2),
+             r"Sai. Dấu $%s$ không lấy hai đầu mút nên chỉ có $%d$ số nguyên "
+             r"trong khoảng $%s$." % (op, N, trong_mo)),
+            (r"{Bất phương trình $f(x) %s 0$ có đúng $%d$ nghiệm nguyên}"
+             % (op_le, N),
+             r"Sai. Dấu $%s$ lấy cả hai đầu mút $%s$ và $%s$ nên có $%d$ số "
+             r"nguyên, không phải $%d$." % (op_le, s1, s2, N + 2, N)),
+            (r"{Bất phương trình $f(x) %s 0$ và $f(x) %s 0$ có cùng tập "
+             r"nghiệm}" % (op, op_le),
+             r"Sai. Tập nghiệm của $f(x) %s 0$ lấy thêm hai đầu mút $%s$ và "
+             r"$%s$ là nghiệm của $f(x) = 0$." % (op_le, s1, s2)),
+        ]
+
+        # d) VDC - phải tự lập luận, nhiều bước
+        yd_dung = [
+            (r"{\True Tập nghiệm của bất phương trình $f(x) < 0$ là $%s$}"
+             % S_lt,
+             r"Đúng. Ta xét dấu của $f(x)$ theo quy tắc dấu tam thức."
+             "\\\\\n"
+             r"Với $a = %d %s 0$, tam thức %s trong khoảng hai nghiệm và %s "
+             r"ngoài khoảng ấy."
+             % (a, dau_a, "âm" if a > 0 else "dương",
+                "dương" if a > 0 else "âm") +
+             "\\\\\n"
+             r"Do đó $f(x) < 0$ khi $x \in %s$." % S_lt),
+            (r"{\True Tập nghiệm của bất phương trình $f(x) \ge 0$ là $%s$}"
+             % S_ge,
+             r"Đúng. Với $a = %d %s 0$, $f(x) \ge 0$ khi $x$ ở %s khoảng hai "
+             r"nghiệm, kể cả hai đầu mút (vì $f(x) = 0$ tại đó); tập nghiệm "
+             r"là $%s$." % (a, dau_a, "ngoài" if a > 0 else "trong", S_ge)),
+            (r"{\True Tập nghiệm của bất phương trình $f(x) > 0$ là $%s$}"
+             % S_gt,
+             r"Đúng. Với $a = %d %s 0$, $f(x) > 0$ khi $x$ ở %s khoảng hai "
+             r"nghiệm, không lấy hai đầu mút; tập nghiệm là $%s$."
+             % (a, dau_a, "ngoài" if a > 0 else "trong", S_gt)),
+            (r"{\True Tập nghiệm của bất phương trình $f(x) \le 0$ là $%s$}"
+             % S_le,
+             r"Đúng. Với $a = %d %s 0$, $f(x) \le 0$ khi $x$ ở %s khoảng hai "
+             r"nghiệm, kể cả hai đầu mút; tập nghiệm là $%s$."
+             % (a, dau_a, "trong" if a > 0 else "ngoài", S_le)),
+            (r"{\True Bất phương trình $f(x) \ge 0$ không nghiệm đúng với mọi "
+             r"$x \in \mathbb{R}$}",
+             r"Đúng. $\Delta = %d > 0$ nên tam thức đổi dấu, có $x$ làm "
+             r"$f(x)$ trái dấu với $a$." % delta),
+        ]
+        yd_sai = [
+            (r"{Bất phương trình $f(x) < 0$ vô nghiệm}",
+             r"Sai. Tam thức có hai nghiệm phân biệt nên nó đổi dấu, chắc "
+             r"chắn có khoảng làm $f(x) < 0$; tập nghiệm là $%s$." % S_lt),
+            (r"{Tập nghiệm của bất phương trình $f(x) < 0$ là $%s$}"
+             % S_lt_sai,
+             r"Sai. Với $a = %d %s 0$, $f(x) < 0$ khi $x \in %s$; tập đã cho "
+             r"là tập của $f(x) > 0$." % (a, dau_a, S_lt)),
+            (r"{Tập nghiệm của bất phương trình $f(x) \ge 0$ là $%s$}"
+             % (ngoai_mo if a > 0 else trong_mo),
+             r"Sai. Bất phương trình có dấu $\ge$ nên phải lấy cả hai đầu "
+             r"mút $%s$ và $%s$; tập nghiệm đúng là $%s$." % (s1, s2, S_ge)),
+            (r"{Tập nghiệm của bất phương trình $f(x) \le 0$ là $%s$}"
+             % (trong_mo if a > 0 else ngoai_mo),
+             r"Sai. Bất phương trình có dấu $\le$ nên phải lấy cả hai đầu "
+             r"mút $%s$ và $%s$; tập nghiệm đúng là $%s$." % (s1, s2, S_le)),
+            (r"{Bất phương trình $f(x) \ge 0$ nghiệm đúng với mọi $x \in "
+             r"\mathbb{R}$}",
+             r"Sai. $\Delta = %d > 0$ nên tam thức đổi dấu, không thể "
+             r"$f(x) \ge 0$ với mọi $x$." % delta),
+        ]
+        ds_abcd = (ya_dung + ya_sai, yb_dung + yb_sai,
+                   yc_dung + yc_sai, yd_dung + yd_sai)
         cauTF += TF_baitoan_du(debai, ds_abcd, 0, 0, socot)
     return cauTF
 
@@ -2356,3 +2694,1039 @@ def _MC_khong_cham(debai, dung, nhieu, *con_lai):
     """Nhu MC_SA_answer_text nhung bo dau "." cuoi cua 4 phuong an."""
     return MC_SA_answer_text(debai, _bo_cham_cuoi(dung),
                              [_bo_cham_cuoi(x) for x in nhieu], *con_lai)
+
+
+# ======================================================================
+# CLAUDE THEM 14/12/2026 - co Lan duyet lai.
+# Kiem tra chuong 6 lop 10 theo yeu cau cua co: (1) moi dang MC co ban SA
+# tuong dong (cung chu, cung "Dang"); (2) dung/sai moi y >= 3 dung, >= 3 sai;
+# (3) cau dung YCCD. Phan nay bo sung cac ban SA con thieu va sua loi in.
+# ======================================================================
+
+@sa_bon_ki_tu
+def L10_C6_B15_TH088_SA_A_01(socau):
+    r"""Cách cho hàm số bằng công thức: tính f(x0) - trả lời ngắn (cặp với TH088_MC_A)."""
+    gt = []
+    while len(gt) < socau:
+        a = random.randint(2, 6)
+        b = random.randint(-8, 8)
+        x0 = random.randint(-4, 5)
+        if (a, b, x0) not in gt:
+            gt.append((a, b, x0))
+
+    cau = ""
+    for a, b, x0 in gt:
+        kq = a * x0 * x0 + b
+        debai = (r"Cho hàm số được cho bằng công thức $f(x) = %s$. Tính "
+                 r"$f\left(%d\right)$." % (_tam_thuc(a, 0, b), x0))
+        giai = (r"Thay $x = %d$ vào công thức:" % x0 +
+                "\\\\\n"
+                r"$f\left(%d\right) = %d\cdot\left(%d\right)^2 %s %d = "
+                r"%d\cdot %d %s %d = %d$."
+                % (x0, a, x0, "+" if b >= 0 else "-", abs(b),
+                   a, x0 * x0, "+" if b >= 0 else "-", abs(b), kq) +
+                "\\\\\n"
+                r"Chú ý phải bình phương \textbf{trước} rồi mới nhân với "
+                r"hệ số.")
+        nhieu = _ba_nhieu6(kq, [a * x0 + b, (a * x0) ** 2 + b,
+                                a * x0 * x0 - b, -kq],
+                           buoc=lambda t: kq + 3 * t,
+                           ma={a * x0 + b: 1, (a * x0) ** 2 + b: 2,
+                               a * x0 * x0 - b: 3, -kq: 4})
+        cau += MC_SA_answer_const(debai, kq, nhieu, giai, 0, 0, 2)
+    return cau
+
+
+@sa_bon_ki_tu
+def L10_C6_B15_TH090_SA_A_01(socau):
+    r"""Đọc khoảng đồng biến, nghịch biến từ ĐỒ THỊ - trả lời ngắn (cặp với TH090_MC_A).
+
+    Hỏi TỔNG ĐỘ DÀI các khoảng đồng biến (hoặc nghịch biến); khoảng cách
+    giữa các điểm gãy được sinh ngẫu nhiên (1 hoặc 2 đơn vị) nên đáp số
+    không đoán được.
+    """
+    gt = []
+    while len(gt) < socau:
+        xs = [random.randint(-4, -3)]
+        for _ in range(4):
+            xs.append(xs[-1] + random.randint(1, 2))
+        len_truoc = random.choice([True, False])      # đoạn đầu đi lên?
+        ys = [(random.randint(-3, -1) if (i % 2 == 0) == len_truoc
+               else random.randint(1, 3)) for i in range(5)]
+        v = tuple(zip(xs, ys))
+        if v not in gt:
+            gt.append(v)
+
+    cau = ""
+    for diem in gt:
+        diem = list(diem)
+        hinh = _hinh_gap_khuc(diem)
+        hoi_tang = random.choice([True, False])
+        cac_doan = []
+        for i in range(4):
+            (x1, y1), (x2, y2) = diem[i], diem[i + 1]
+            cac_doan.append((x1, x2, y2 > y1))
+        dai = [(x2 - x1) for x1, x2, tang in cac_doan if tang == hoi_tang]
+        dai_kia = [(x2 - x1) for x1, x2, tang in cac_doan if tang != hoi_tang]
+        kq = sum(dai)
+        tuong = "đồng biến" if hoi_tang else "nghịch biến"
+        debai = (r"Cho đồ thị hàm số $y = f(x)$ xác định trên đoạn "
+                 r"$\left[%d;\ %d\right]$ như hình vẽ. Tính tổng độ dài các "
+                 r"khoảng mà trên đó hàm số %s." % (diem[0][0], diem[-1][0],
+                                                    tuong))
+        khoang = "; ".join(r"$\left(%d;\ %d\right)$" % (x1, x2)
+                           for x1, x2, tang in cac_doan if tang == hoi_tang)
+        giai = (r"Hàm số \textbf{đồng biến} trên khoảng mà đồ thị đi "
+                r"\textbf{lên}, \textbf{nghịch biến} trên khoảng mà đồ thị "
+                r"đi \textbf{xuống} (từ trái sang phải)."
+                "\\\\\n"
+                r"Hàm số %s trên các khoảng: %s." % (tuong, khoang) +
+                "\\\\\n"
+                r"Tổng độ dài là $%s = %d$."
+                % (" + ".join(str(d) for d in dai), kq))
+        nhieu = _ba_nhieu6(kq, [sum(dai_kia), len(dai), kq + sum(dai_kia)],
+                           buoc=lambda t: kq + t,
+                           ma={sum(dai_kia): 1, len(dai): 2, kq + sum(dai_kia): 3})
+        cau += MC_SA_answer_const(debai, kq, nhieu, giai, hinh, 0, 2)
+    return cau
+
+
+@sa_bon_ki_tu
+def L10_C6_B15_TH091_SA_A_01(socau):
+    r"""Đọc giá trị lớn nhất, nhỏ nhất từ ĐỒ THỊ - trả lời ngắn (cặp với TH091_MC_A).
+
+    SUA 14/12/2026: bản cũ của ID này là bài ĐẠI SỐ (tìm GTLN của hàm bậc hai
+    trên đoạn), không phải đọc từ đồ thị như MC_A và như YCCĐ - đã chuyển
+    thành TH091_SA_B (cùng MC_B), còn SA_A nay đọc từ đồ thị cho khớp MC_A.
+    """
+    gt = []
+    while len(gt) < socau:
+        diem = _do_thi_gap_khuc_ngau_nhien()
+        ys = [p[1] for p in diem]
+        if len(set(ys)) < 4:
+            continue
+        v = tuple(diem)
+        if v not in gt:
+            gt.append(v)
+
+    cau = ""
+    for diem in gt:
+        diem = list(diem)
+        hinh = _hinh_gap_khuc(diem)
+        ys = [p[1] for p in diem]
+        xs = [p[0] for p in diem]
+        lon, nho = max(ys), min(ys)
+        x_lon = xs[ys.index(lon)]
+        hoi_lon = random.choice([True, False])
+        kq = lon if hoi_lon else nho
+        nhieu = _ba_nhieu6(kq, [nho if hoi_lon else lon, x_lon, min(xs),
+                                max(xs)], buoc=lambda t: kq + t,
+                           ma={(nho if hoi_lon else lon): 1, x_lon: 2,
+                               min(xs): 2, max(xs): 2})
+        debai = (r"Cho đồ thị hàm số $y = f(x)$ xác định trên đoạn "
+                 r"$\left[%d;\ %d\right]$ như hình vẽ. Giá trị %s nhất của "
+                 r"hàm số trên đoạn đó bằng bao nhiêu?"
+                 % (min(xs), max(xs), "lớn" if hoi_lon else "nhỏ"))
+        giai = (r"Giá trị lớn nhất (nhỏ nhất) của hàm số trên một đoạn là "
+                r"tung độ của điểm \textbf{cao nhất} (thấp nhất) trên đồ "
+                r"thị ứng với đoạn ấy."
+                "\\\\\n"
+                r"Nhìn đồ thị, điểm cao nhất có tung độ $%d$, điểm thấp "
+                r"nhất có tung độ $%d$." % (lon, nho) +
+                "\\\\\n"
+                r"Vậy giá trị %s nhất bằng $%d$." % ("lớn" if hoi_lon
+                                                    else "nhỏ", kq))
+        cau += MC_SA_answer_const(debai, kq, nhieu, giai, hinh, 0, 2)
+    return cau
+
+
+def L10_C6_B15_TH091_MC_B_01(socau, dang=1):
+    r"""Giá trị lớn nhất của hàm bậc hai trên một đoạn - trắc nghiệm (cặp với TH091_SA_B).
+
+    NGOÀI YCCĐ (YCCĐ chỉ đọc từ đồ thị): luyện tập thêm, đã đánh dấu ngoai_yccd.
+    """
+    gt = []
+    while len(gt) < socau:
+        a = random.choice([-3, -2, -1, 1, 2, 3])
+        b = random.randint(-6, 6)
+        c = random.randint(-8, 8)
+        xt = random.randint(-4, 0)
+        xp = random.randint(1, 5)
+        v = (a, b, c, xt, xp)
+        if v not in gt:
+            gt.append(v)
+
+    cau = ""
+    for a, b, c, xt, xp in gt:
+        xi, _yi = _dinh(a, b, c)
+        cac_x = [xt, xp] + ([xi] if xt <= xi <= xp else [])
+        cac_y = [a * t * t + b * t + c for t in cac_x]
+        kq = max(cac_y)
+        debai = (r"Cho hàm số $y = %s$. Tìm giá trị lớn nhất của hàm số "
+                 r"trên đoạn $\left[%d;\ %d\right]$."
+                 % (_tam_thuc(a, b, c), xt, xp))
+        dong = [r"$f\left(%s\right) = %s$" % (_xx6(t), _xx6(y))
+                for t, y in zip(cac_x, cac_y)]
+        giai = (r"Đỉnh của parabol có hoành độ "
+                r"$x_I = -\dfrac{b}{2a} = %s$." % _xx6(xi) +
+                "\\\\\n" +
+                (r"Hoành độ đỉnh \textbf{thuộc} đoạn nên phải xét cả đỉnh "
+                 r"lẫn hai đầu mút."
+                 if xt <= xi <= xp else
+                 r"Hoành độ đỉnh \textbf{không thuộc} đoạn nên hàm số đơn "
+                 r"điệu trên đoạn, chỉ cần xét hai đầu mút.") +
+                "\\\\\n" + ", ".join(dong) + "." +
+                "\\\\\n"
+                r"Vậy giá trị lớn nhất bằng $%s$." % _xx6(kq))
+        nhieu = _ba_nhieu6(
+            _xx6(kq), [_xx6(min(cac_y)), _xx6(xi), _xx6(kq + 1)],
+            buoc=lambda t: _xx6(kq + 2 * t),
+            ma={_xx6(min(cac_y)): 1, _xx6(xi): 2},
+            dinh_dang=lambda v: r"$%s$" % v)
+        cau += MC_SA_answer_text(debai, r"$%s$" % _xx6(kq), nhieu, giai,
+                                 0, 0, dang)
+    return cau
+
+
+@sa_bon_ki_tu
+def L10_C6_B16_TH093_SA_A_01(socau):
+    r"""Lập bảng giá trị của hàm số bậc hai - trả lời ngắn (cặp với TH093_MC_A)."""
+    gt = []
+    while len(gt) < socau:
+        v = _bo_bac_hai_dep()
+        if v is None or v in gt:
+            continue
+        gt.append(v)
+
+    cau = ""
+    for a, b, c, _x1, _x2 in gt:
+        xi, _yi = _dinh(a, b, c)
+        cac_x = [int(xi) - 2, int(xi) - 1, int(xi), int(xi) + 1, int(xi) + 2]
+        cac_y = [a * t * t + b * t + c for t in cac_x]
+        kq = sum(cac_y)
+        debai = (r"Cho hàm số $y = %s$. Lập bảng giá trị của hàm số khi $x$ "
+                 r"nhận lần lượt các giá trị $%s$. Tổng các giá trị của $y$ "
+                 r"trong bảng bằng bao nhiêu?"
+                 % (_tam_thuc(a, b, c), r";\ ".join(str(t) for t in cac_x)))
+        dong = ["$f\\left(%d\\right) = %s$" % (t, _xx6(y))
+                for t, y in zip(cac_x, cac_y)]
+        giai = (r"Thay lần lượt từng giá trị của $x$ vào công thức "
+                r"$y = %s$:" % _tam_thuc(a, b, c) +
+                "\\\\\n" + "; ".join(dong) + "." +
+                "\\\\\n"
+                r"Tổng các giá trị của $y$ là $%s = %d$."
+                % (" + ".join("(%d)" % y if y < 0 else str(y)
+                              for y in cac_y), kq))
+        nhieu = _ba_nhieu6(kq, [-kq, sum(abs(y) for y in cac_y), kq + 1,
+                                sum(a * t + b for t in cac_x)],
+                           buoc=lambda t: kq + 2 * t,
+                           ma={sum(a * t + b for t in cac_x): 1,
+                               sum(abs(y) for y in cac_y): 2})
+        cau += MC_SA_answer_const(debai, kq, nhieu, giai, 0, 0, 2)
+    return cau
+
+
+@sa_bon_ki_tu
+def L10_C6_B16_TH094_SA_A_01(socau):
+    r"""Lập bảng biến thiên của hàm số bậc hai - trả lời ngắn (cặp với TH094_MC_A).
+
+    Không vẽ sẵn bảng biến thiên: học sinh phải tự lập (tìm đỉnh) rồi đọc
+    khoảng đơn điệu, đúng YCCĐ "lập được bảng biến thiên".
+    """
+    gt = []
+    while len(gt) < socau:
+        v = _bo_bac_hai_dep()
+        if v is None or v in gt:
+            continue
+        gt.append(v)
+
+    cau = ""
+    for a, b, c, _x1, _x2 in gt:
+        xi, yi = _dinh(a, b, c)
+        kq = int(xi)
+        bien = "đồng biến" if a > 0 else "nghịch biến"
+        debai = (r"Lập bảng biến thiên của hàm số $y = %s$. Biết hàm số %s "
+                 r"trên khoảng $\left(m;\ +\infty\right)$ và %s trên khoảng "
+                 r"$\left(-\infty;\ m\right)$. Tìm $m$."
+                 % (_tam_thuc(a, b, c), bien,
+                    "nghịch biến" if a > 0 else "đồng biến"))
+        giai = (r"Hoành độ đỉnh $x_I = -\dfrac{b}{2a} = %d$." % kq +
+                "\\\\\n"
+                r"Vì $a = %d %s 0$ nên hàm số %s trên $\left(%d;\ +\infty"
+                r"\right)$ và %s trên $\left(-\infty;\ %d\right)$."
+                % (a, ">" if a > 0 else "<", bien, kq,
+                   "nghịch biến" if a > 0 else "đồng biến", kq) +
+                "\\\\\n"
+                r"Vậy $m = %d$." % kq)
+        nhieu = _ba_nhieu6(kq, [-kq, int(yi), kq + 1, kq - 1],
+                           buoc=lambda t: kq + 2 * t,
+                           ma={-kq: 1, int(yi): 2})
+        cau += MC_SA_answer_const(debai, kq, nhieu, giai, 0, 0, 2)
+    return cau
+
+
+@sa_bon_ki_tu
+def L10_C6_B16_TH097_SA_A_01(socau):
+    r"""Đọc tính chất của hàm số bậc hai từ ĐỒ THỊ - trả lời ngắn (cặp với TH097_MC_A)."""
+    gt = []
+    while len(gt) < socau:
+        v = _bo_bac_hai_dep()
+        if v is None or v in gt:
+            continue
+        gt.append(v)
+
+    cau = ""
+    for a, b, c, x1, x2 in gt:
+        xi, yi = _dinh(a, b, c)
+        hinh = _hinh_parabola(a, b, c)
+        cuc = "nhỏ" if a > 0 else "lớn"
+        hoi_vi_tri = random.choice([True, False])
+        kq = int(xi) if hoi_vi_tri else int(yi)
+        debai = (r"Cho đồ thị hàm số $y = %s$ như hình bên. Hàm số đạt giá "
+                 r"trị %s nhất %s?"
+                 % (_tam_thuc(a, b, c), cuc,
+                    "tại $x$ bằng bao nhiêu" if hoi_vi_tri
+                    else "bằng bao nhiêu"))
+        giai = (r"Hệ số $a = %d %s 0$ nên bề lõm quay %s, do đó hàm số đạt "
+                r"giá trị %s nhất tại \textbf{đỉnh}."
+                % (a, ">" if a > 0 else "<",
+                   "lên trên" if a > 0 else "xuống dưới", cuc) +
+                "\\\\\n"
+                r"Đỉnh $I\left(%s;\ %s\right)$, trong đó $%s$ là "
+                r"\textbf{vị trí} $x$ còn $%s$ là \textbf{giá trị} của hàm "
+                r"số." % (_xx6(xi), _xx6(yi), _xx6(xi), _xx6(yi)) +
+                "\\\\\n"
+                r"Vậy đáp số là $%d$." % kq)
+        nhieu = _ba_nhieu6(kq, [int(yi) if hoi_vi_tri else int(xi), -kq,
+                                x1, x2], buoc=lambda t: kq + t,
+                           ma={(int(yi) if hoi_vi_tri else int(xi)): 1,
+                               -kq: 2, x1: 3, x2: 3})
+        cau += MC_SA_answer_const(debai, kq, nhieu, giai, hinh, 0, 2)
+    return cau
+
+
+@sa_bon_ki_tu
+def L10_C6_B17_TH100_SA_A_01(socau):
+    r"""Xét dấu của tam thức bậc hai - trả lời ngắn, CÓ BẢNG XÉT DẤU (cặp với TH100_MC_A)."""
+    gt = []
+    while len(gt) < socau:
+        v = _bo_bac_hai_dep()
+        if v is None or v in gt:
+            continue
+        gt.append(v)
+
+    cau = ""
+    for a, b, c, x1, x2 in gt:
+        ngoai = "+" if a > 0 else "-"
+        trong = "-" if a > 0 else "+"
+        hinh = _hinh_bang_xet_dau(
+            "f(x)", [r"-\infty", _xx6(x1), _xx6(x2), r"+\infty"],
+            [ngoai, trong, ngoai])
+        dau_hoi = "<" if a > 0 else ">"        # tập nghiệm là khoảng (x1; x2)
+        kq = x2 - x1 - 1
+        debai = (r"Cho tam thức bậc hai $f(x) = %s$ có bảng xét dấu như "
+                 r"hình bên. Có bao nhiêu số nguyên $x$ thoả mãn "
+                 r"$f(x) %s 0$?" % (_tam_thuc(a, b, c), dau_hoi))
+        giai = (r"Từ bảng xét dấu, $f(x) %s 0$ khi $x \in "
+                r"\left(%s;\ %s\right)$ (dấu ngặt nên không lấy hai đầu mút)."
+                % (dau_hoi, _xx6(x1), _xx6(x2)) +
+                "\\\\\n"
+                r"Các số nguyên thuộc khoảng là $%d;\ \ldots;\ %d$, gồm "
+                r"$%d$ số." % (x1 + 1, x2 - 1, kq))
+        nhieu = _ba_nhieu6(kq, [kq + 1, kq + 2, kq - 1 if kq > 1 else kq + 3],
+                           buoc=lambda t: kq + 3 + t, ma={kq + 1: 1, kq + 2: 2})
+        cau += MC_SA_answer_const(debai, kq, nhieu, giai, hinh, 0, 2)
+    return cau
+
+
+@sa_bon_ki_tu
+def L10_C6_B17_TH102_SA_A_01(socau):
+    r"""Đọc tập nghiệm của bất phương trình bậc hai từ ĐỒ THỊ - trả lời ngắn (cặp với TH102_MC_A)."""
+    gt = []
+    while len(gt) < socau:
+        v = _bo_bac_hai_dep()
+        if v is None or v in gt:
+            continue
+        gt.append(v)
+
+    cau = ""
+    for a, b, c, x1, x2 in gt:
+        hinh = _hinh_parabola(a, b, c)
+        dau = "<" if a > 0 else ">"            # tập nghiệm là khoảng (x1; x2)
+        phia = "dưới" if a > 0 else "trên"
+        kq = x2 - x1 - 1
+        debai = (r"Cho đồ thị hàm số $y = f(x) = %s$ như hình bên. Dựa vào "
+                 r"đồ thị, bất phương trình $f(x) %s 0$ có bao nhiêu nghiệm "
+                 r"nguyên?" % (_tam_thuc(a, b, c), dau))
+        giai = (r"$f(x) %s 0$ nghĩa là đồ thị nằm \textbf{phía %s} trục "
+                r"hoành." % (dau, phia) +
+                "\\\\\n"
+                r"Đồ thị cắt trục hoành tại $x = %s$ và $x = %s$; phần nằm "
+                r"phía %s trục hoành ứng với $x \in \left(%s;\ %s\right)$ "
+                r"(dấu ngặt nên không lấy hai nghiệm)."
+                % (_xx6(x1), _xx6(x2), phia, _xx6(x1), _xx6(x2)) +
+                "\\\\\n"
+                r"Các số nguyên thuộc khoảng là $%d;\ \ldots;\ %d$, gồm "
+                r"$%d$ số." % (x1 + 1, x2 - 1, kq))
+        nhieu = _ba_nhieu6(kq, [kq + 1, kq + 2, kq - 1 if kq > 1 else kq + 3],
+                           buoc=lambda t: kq + 3 + t, ma={kq + 1: 1, kq + 2: 2})
+        cau += MC_SA_answer_const(debai, kq, nhieu, giai, hinh, 0, 2)
+    return cau
+
+
+# ----------------------------------------------------------------------
+# LÀM SẠCH LATEX (14/12/2026): nhiều hàm cũ in "1x", "x - 0", "x^2 + 0",
+# "+ -3", "0x". Gói mọi hàm L10_C6_* để chuỗi trả về luôn gọn, đúng toán học.
+# ----------------------------------------------------------------------
+def _lam_sach_latex(s):
+    s = re.sub(r"(?<![\d.,^{])1x(?![A-Za-z0-9])", "x", s)
+    s = re.sub(r"(?:(?<=[x)}])|(?<=\^\d)) [+-] 0(?![\d.,A-Za-z])", "", s)
+    s = re.sub(r" [+-] 0x(?![\^A-Za-z])", "", s)
+    s = re.sub(r"\+ -(?=\d)", "- ", s)
+    s = re.sub(r"- -(?=\d)", "+ ", s)
+    return s
+
+
+def _boc_lam_sach(ham):
+    @functools.wraps(ham)
+    def boc(*a, **k):
+        return _lam_sach_latex(ham(*a, **k))
+    return boc
+
+
+for _ten, _ham in list(globals().items()):
+    if re.match(r"^L10_C6_.*_\d\d$", _ten) and callable(_ham):
+        globals()[_ten] = _boc_lam_sach(_ham)
+
+
+# ======================================================================
+# ĐÚNG/SAI TF_C..TF_F lấy từ NGÂN HÀNG ĐỀ CỐ ĐỊNH (CLAUDE THEM 14/12/2026 - cô Lan duyệt lại).
+# Nguồn: NganHangDe_CoDinh/python_web/L10_C6_TF_bosung.py (01/12/2026). Mỗi ý có >= 3 đúng và >= 3 sai.
+# Đặt SAU vòng bọc _lam_sach_latex vì các hàm này tự định dạng số ({,} và \, ) - không bọc lại.
+# ======================================================================
+from fractions import Fraction as Fr
+
+_R = r"\mathbb{R}"
+_D = r"\mathscr{D}"
+
+
+def _f(x):
+    """Số (int/Fraction) -> chuỗi LaTeX: dấu phẩy thập phân {,}, nghìn cách \\,."""
+    if isinstance(x, str):
+        return x
+    x = Fr(x)
+    t = x * 10000
+    assert t.denominator == 1, "khong huu han"
+    neg = x < 0
+    x = abs(x)
+    ng, le = divmod(x.numerator * 10000 // x.denominator, 10000)
+    s = format(ng, ",d").replace(",", r"\,")
+    if le:
+        s += "{,}" + ("%04d" % le).rstrip("0")
+    return ("-" if neg else "") + s
+
+
+def _fr(x):
+    """Số hữu tỉ bất kỳ: nguyên -> số; phân số -> \\dfrac{p}{q}."""
+    x = Fr(x)
+    if x.denominator == 1:
+        return _f(x)
+    return r"%s\dfrac{%d}{%d}" % ("-" if x < 0 else "", abs(x.numerator), x.denominator)
+
+
+def _Y(T, F):
+    """T: [(mẫu, giá trị, lời giải)] ; F: [(mẫu, giá trị sai, giá trị đúng, lý do)]. {v} -> $giá trị$."""
+    F = [x for x in F if ("{v}" not in x[0]) or x[1] != x[2]]
+    assert len(T) >= 3 and len(F) >= 3
+    out = []
+    for tpl, v, g in T:
+        out.append((r"{\True %s}" % tpl.replace("{v}", "$%s$" % _f(v)), "Đúng. " + g))
+    for tpl, v, d, g in F:
+        out.append((r"{%s}" % tpl.replace("{v}", "$%s$" % _f(v)), ("Sai. %s Kết quả đúng là $%s$." % (g, _f(d))) if "{v}" in tpl else ("Sai. " + g)))
+    return out
+
+
+def _T(t, g):
+    return (t, 0, g)
+
+
+def _F(t, g):
+    return (t, 0, 0, g)
+
+
+def _lap(xay):
+    for _ in range(2000):
+        try:
+            return xay()
+        except AssertionError:
+            continue
+    raise RuntimeError("khong xay duoc cau TF")
+
+
+def _lin(a, b):
+    """ax+b dạng LaTeX."""
+    a, b = Fr(a), Fr(b)
+    s = ""
+    if a != 0:
+        s = ("" if a == 1 else "-" if a == -1 else _f(a)) + "x"
+    if b != 0:
+        s += ("+" if (b > 0 and s) else "") + _f(b)
+    return s or "0"
+
+
+def _quad(a, b, c):
+    """ax^2+bx+c dạng LaTeX."""
+    a, b, c = Fr(a), Fr(b), Fr(c)
+    s = ""
+    if a != 0:
+        s = ("" if a == 1 else "-" if a == -1 else _f(a)) + "x^2"
+    if b != 0:
+        s += ("-" if b < 0 else ("+" if s else "")) + ("" if abs(b) == 1 else _f(abs(b))) + "x"
+    if c != 0:
+        s += ("-" if c < 0 else ("+" if s else "")) + _f(abs(c))
+    return s or "0"
+
+
+def _sq(h):
+    """(x-h) dạng LaTeX."""
+    return "x" if h == 0 else ("x-%s" % _f(h) if h > 0 else "x+%s" % _f(-h))
+
+
+def _pt(x, y):
+    return "(%s;%s)" % (_f(x), _f(y))
+
+
+def _half(b0, right, closed=True):
+    b = _f(b0)
+    if right:
+        return (r"[%s;+\infty)" if closed else r"(%s;+\infty)") % b
+    return (r"(-\infty;%s]" if closed else r"(-\infty;%s)") % b
+
+
+# ---------- TF_C: tập xác định của hàm số ----------
+def L10_C6_TF_C_01(socau, socot=1):
+    r"""Đúng/Sai - tập xác định của hàm số: phân thức bậc nhất, căn bậc nhất, căn chia nhị thức, phân thức có tham số."""
+    cauTF = ''
+    for _ in range(socau):
+        def xay():
+            # a) NB: phân thức bậc nhất
+            A = random.choice([1, 2, 3, 4, -1, -2, -3])
+            B = random.choice([-5, -3, -2, -1, 1, 2, 3, 5])
+            r = random.choice([-4, -3, -2, -1, 1, 2, 3, 4])
+            t = random.choice([x for x in range(-5, 6) if x not in (r, -r)])
+            ya = r"\dfrac{%s}{%s}" % (_lin(A, B), _lin(1, -r))
+            ma = _lin(1, -r)
+            sa = [
+                _T(r"Tập xác định của hàm số $y=%s$ là $%s=%s\setminus\{%s\}$" % (ya, _D, _R, _f(r)),
+                   r"Hàm số xác định khi $%s\ne0\Leftrightarrow x\ne %s$." % (ma, _f(r))),
+                _T(r"Hàm số $y=%s$ xác định tại $x=%s$" % (ya, _f(t)),
+                   r"Tại $x=%s$ mẫu bằng $%s\ne0$." % (_f(t), _f(t - r))),
+                _T(r"Hàm số $y=%s$ không xác định tại $x=%s$" % (ya, _f(r)),
+                   r"Tại $x=%s$ mẫu $%s=0$." % (_f(r), ma)),
+            ]
+            fa = [
+                _F(r"Tập xác định của hàm số $y=%s$ là $%s=%s\setminus\{%s\}$" % (ya, _D, _R, _f(-r)),
+                   r"Mẫu bằng $0$ khi $x=%s$ nên phải loại $x=%s$, \textbf{không phải} $x=%s$." % (_f(r), _f(r), _f(-r))),
+                _F(r"Hàm số $y=%s$ xác định tại $x=%s$" % (ya, _f(r)),
+                   r"Tại $x=%s$ mẫu bằng $0$ nên hàm số \textbf{không xác định}." % _f(r)),
+                _F(r"Tập xác định của hàm số $y=%s$ là $%s=%s$" % (ya, _D, _R),
+                   r"Hàm số phân thức còn phải loại điểm làm mẫu bằng $0$, đó là $x=%s$." % _f(r)),
+                _F(r"Hàm số $y=%s$ không xác định tại $x=%s$" % (ya, _f(t)),
+                   r"Tại $x=%s$ mẫu bằng $%s\ne0$ nên hàm số xác định." % (_f(t), _f(t - r))),
+            ]
+            # b) TH: căn thức bậc nhất
+            p = random.choice([1, 2, -1, -2])
+            q = random.choice([-5, -4, -3, -2, -1, 1, 2, 3, 4, 5])
+            b0 = Fr(-q, p)
+            assert b0 != 0
+            right = p > 0
+            sg = 1 if right else -1
+            yb = r"\sqrt{%s}" % _lin(p, q)
+            dok = _half(b0, right)
+            dsai = [_half(b0, right, False), _half(b0, not right), _half(-b0, right)]
+            cmp_ = r"\ge" if right else r"\le"
+            sb = [
+                _T(r"Tập xác định của hàm số $y=%s$ là $%s=%s$" % (yb, _D, dok),
+                   r"Hàm số xác định khi $%s\ge0\Leftrightarrow x%s%s$, nên $%s=%s$." % (_lin(p, q), cmp_, _f(b0), _D, dok)),
+                _T(r"Hàm số $y=%s$ xác định tại $x=%s$" % (yb, _f(b0)),
+                   r"Tại $x=%s$ biểu thức dưới căn bằng $0\ge0$." % _f(b0)),
+                _T(r"Hàm số $y=%s$ không xác định tại $x=%s$" % (yb, _f(b0 - sg)),
+                   r"Tại $x=%s$ biểu thức dưới căn bằng $%s<0$." % (_f(b0 - sg), _f(p * (b0 - sg) + q))),
+            ]
+            fb = [
+                _F(r"Tập xác định của hàm số $y=%s$ là $%s=%s$" % (yb, _D, dsai[0]),
+                   r"Biểu thức dưới căn được phép bằng $0$ nên phải lấy cả $x=%s$: $%s=%s$." % (_f(b0), _D, dok)),
+                _F(r"Tập xác định của hàm số $y=%s$ là $%s=%s$" % (yb, _D, dsai[1]),
+                   r"Giải $%s\ge0$ ra $x%s%s$ nên $%s=%s$." % (_lin(p, q), cmp_, _f(b0), _D, dok)),
+                _F(r"Tập xác định của hàm số $y=%s$ là $%s=%s$" % (yb, _D, dsai[2]),
+                   r"Đầu mút của tập xác định là nghiệm của $%s=0$, tức $x=%s$ (không phải $x=%s$)." % (_lin(p, q), _f(b0), _f(-b0))),
+                _F(r"Hàm số $y=%s$ xác định tại $x=%s$" % (yb, _f(b0 - sg)),
+                   r"Tại $x=%s$ biểu thức dưới căn bằng $%s<0$ nên hàm số không xác định." % (_f(b0 - sg), _f(p * (b0 - sg) + q))),
+            ]
+            # c) VD: căn chia nhị thức
+            p2 = random.choice([1, 2])
+            c0 = random.randint(-3, 3)
+            q2 = -p2 * c0
+            r2 = c0 + random.randint(1, 3)
+            t2 = random.choice([c0 + k for k in range(0, 5) if c0 + k != r2])
+            yc = r"\dfrac{\sqrt{%s}}{%s}" % (_lin(p2, q2), _lin(1, -r2))
+            dok2 = r"%s\setminus\{%s\}" % (_half(c0, True), _f(r2))
+            sc = [
+                _T(r"Tập xác định của hàm số $y=%s$ là $%s=%s$" % (yc, _D, dok2),
+                   r"Điều kiện: $%s\ge0$ và $%s\ne0$, tức $x\ge%s$ và $x\ne%s$ (và $%s>%s$ nên $x=%s$ là điểm bị loại thật sự)." % (_lin(p2, q2), _lin(1, -r2), _f(c0), _f(r2), _f(r2), _f(c0), _f(r2))),
+                _T(r"Hàm số $y=%s$ xác định tại $x=%s$" % (yc, _f(c0)),
+                   r"Tại $x=%s$: biểu thức dưới căn bằng $0$ và mẫu bằng $%s\ne0$." % (_f(c0), _f(c0 - r2))),
+                _T(r"Hàm số $y=%s$ không xác định tại $x=%s$" % (yc, _f(r2)),
+                   r"Tại $x=%s$ mẫu bằng $0$." % _f(r2)),
+                _T(r"Hàm số $y=%s$ xác định tại $x=%s$" % (yc, _f(t2)),
+                   r"Tại $x=%s$: $%s\ge0$ và mẫu bằng $%s\ne0$." % (_f(t2), _f(p2 * t2 + q2), _f(t2 - r2))),
+            ]
+            fc = [
+                _F(r"Tập xác định của hàm số $y=%s$ là $%s=%s$" % (yc, _D, _half(c0, True)),
+                   r"Còn phải loại $x=%s$ vì làm mẫu bằng $0$: $%s=%s$." % (_f(r2), _D, dok2)),
+                _F(r"Tập xác định của hàm số $y=%s$ là $%s=%s\setminus\{%s\}$" % (yc, _D, _half(c0, True, False), _f(r2)),
+                   r"Tại $x=%s$ biểu thức dưới căn bằng $0$ vẫn xác định nên phải lấy cả $x=%s$." % (_f(c0), _f(c0))),
+                _F(r"Hàm số $y=%s$ xác định tại $x=%s$" % (yc, _f(r2)),
+                   r"Tại $x=%s$ mẫu bằng $0$ nên hàm số không xác định." % _f(r2)),
+                _F(r"Tập xác định của hàm số $y=%s$ là $%s=%s\setminus\{%s\}$" % (yc, _D, _R, _f(r2)),
+                   r"Phải thêm điều kiện của căn: $x\ge%s$." % _f(c0)),
+                _F(r"Hàm số $y=%s$ không xác định tại $x=%s$" % (yc, _f(c0)),
+                   r"Tại $x=%s$ biểu thức dưới căn bằng $0$, mẫu bằng $%s\ne0$ nên hàm số xác định." % (_f(c0), _f(c0 - r2))),
+            ]
+            # d) VDC: phân thức chứa tham số m
+            pa = random.choice([1, 2, 3])
+            u = random.randint(1, 3)
+            m1 = pa * pa + u
+            s2 = random.choice([1, 2])
+            m2 = pa * pa - s2 * s2
+            yd = r"\dfrac{1}{x^2-%sx+m}" % _f(2 * pa)
+            sd = [
+                _T(r"Hàm số $y=%s$ có tập xác định là $%s$ khi và chỉ khi $m>%s$" % (yd, _R, _f(pa * pa)),
+                   r"Xác định trên $%s$ $\Leftrightarrow x^2-%sx+m\ne0$ với mọi $x$ $\Leftrightarrow \Delta'=%s-m<0\Leftrightarrow m>%s$." % (_R, _f(2 * pa), _f(pa * pa), _f(pa * pa))),
+                _T(r"Với $m=%s$, hàm số $y=%s$ có tập xác định là $%s$" % (_f(m1), yd, _R),
+                   r"Có $m=%s>%s$ nên $\Delta'=%s-%s<0$, mẫu không bao giờ bằng $0$." % (_f(m1), _f(pa * pa), _f(pa * pa), _f(m1))),
+                _T(r"Với $m=%s$, hàm số $y=%s$ có tập xác định là $%s\setminus\{%s\}$" % (_f(pa * pa), yd, _R, _f(pa)),
+                   r"Với $m=%s$ mẫu là $(x-%s)^2$, chỉ bằng $0$ tại $x=%s$." % (_f(pa * pa), _f(pa), _f(pa))),
+                _T(r"Với $m=%s$, hàm số $y=%s$ có tập xác định là $%s\setminus\{%s;%s\}$" % (_f(m2), yd, _R, _f(pa - s2), _f(pa + s2)),
+                   r"Với $m=%s$ mẫu là $(x-%s)^2-%s=(x-%s)(x-%s)$, bằng $0$ tại $x=%s$ hoặc $x=%s$." % (_f(m2), _f(pa), _f(s2 * s2), _f(pa - s2), _f(pa + s2), _f(pa - s2), _f(pa + s2))),
+            ]
+            fd = [
+                _F(r"Hàm số $y=%s$ có tập xác định là $%s$ khi và chỉ khi $m\ge%s$" % (yd, _R, _f(pa * pa)),
+                   r"Với $m=%s$ mẫu bằng $(x-%s)^2$ triệt tiêu tại $x=%s$, nên $m=%s$ \textbf{không} thoả; điều kiện đúng là $m>%s$." % (_f(pa * pa), _f(pa), _f(pa), _f(pa * pa), _f(pa * pa))),
+                _F(r"Hàm số $y=%s$ có tập xác định là $%s$ khi và chỉ khi $m<%s$" % (yd, _R, _f(pa * pa)),
+                   r"Khi $m<%s$ thì $\Delta'>0$, mẫu có nghiệm nên phải loại các điểm đó; điều kiện đúng là $m>%s$." % (_f(pa * pa), _f(pa * pa))),
+                _F(r"Với $m=%s$, hàm số $y=%s$ có tập xác định là $%s\setminus\{%s\}$" % (_f(m1), yd, _R, _f(pa)),
+                   r"Với $m=%s>%s$ mẫu luôn khác $0$ nên tập xác định là $%s$." % (_f(m1), _f(pa * pa), _R)),
+                _F(r"Với $m=%s$, hàm số $y=%s$ có tập xác định là $%s$" % (_f(pa * pa), yd, _R),
+                   r"Với $m=%s$ mẫu là $(x-%s)^2=0$ tại $x=%s$ nên phải loại $x=%s$." % (_f(pa * pa), _f(pa), _f(pa), _f(pa))),
+                _F(r"Với $m=%s$, hàm số $y=%s$ có tập xác định là $%s$" % (_f(m2), yd, _R),
+                   r"Với $m=%s<%s$ thì $\Delta'>0$, mẫu bằng $0$ tại $x=%s$ và $x=%s$." % (_f(m2), _f(pa * pa), _f(pa - s2), _f(pa + s2))),
+            ]
+            ds = [_Y(sa, fa), _Y(sb, fb), _Y(sc, fc), _Y(sd, fd)]
+            debai = r"Xét tính đúng, sai của các khẳng định sau về tập xác định của hàm số."
+            return debai, ds
+        debai, ds = _lap(xay)
+        cauTF += TF_baitoan_du(debai, ds, 0, 0, socot)
+    return cauTF
+
+
+# ---------- TF_D: hàm số bậc hai cho bằng công thức ----------
+def L10_C6_TF_D_01(socau, socot=1):
+    r"""Đúng/Sai - hàm số bậc hai y=ax^2+bx+c: đỉnh, trục đối xứng, tính đơn điệu, giá trị cực trị, giao điểm với Ox và y=m, GTLN/GTNN trên đoạn."""
+    cauTF = ''
+    for _ in range(socau):
+        def xay():
+            a = random.choice([1, 2, 3, -1, -2, -3])
+            h = random.choice([-3, -2, -1, 1, 2, 3])
+            k = random.randint(-6, 6)
+            assert k != 0
+            b, c = -2 * a * h, a * h * h + k
+            assert b != c and c != 0
+            f = lambda x: a * x * x + b * x + c
+            assert f(h) == k
+            up = a > 0
+            ct = "lên" if up else "xuống"
+            ct2 = "xuống" if up else "lên"
+            yq = _quad(a, b, c)
+            debai = r"Cho hàm số $y=%s$ có đồ thị là parabol $(P)$." % yq
+            I = _pt(h, k)
+            # a) NB
+            sa = [
+                _T(r"Đỉnh của $(P)$ là điểm $I%s$" % I,
+                   r"$x_I=-\dfrac{b}{2a}=-\dfrac{%s}{%s}=%s$; $y_I=f(%s)=%s$." % (_f(b), _f(2 * a), _f(h), _f(h), _f(k))),
+                _T(r"Trục đối xứng của $(P)$ là đường thẳng $x=%s$" % _f(h),
+                   r"Trục đối xứng là $x=-\dfrac{b}{2a}=%s$." % _f(h)),
+                _T(r"$(P)$ cắt trục tung tại điểm $%s$" % _pt(0, c),
+                   r"Cho $x=0$ được $y=%s$." % _f(c)),
+                _T(r"Parabol $(P)$ có bề lõm hướng %s" % ct,
+                   r"Hệ số $a=%s%s0$ nên bề lõm hướng %s." % (_f(a), ">" if up else "<", ct)),
+            ]
+            fa = [
+                _F(r"Đỉnh của $(P)$ là điểm $I%s$" % _pt(-h, k),
+                   r"Hoành độ đỉnh $x_I=-\dfrac{b}{2a}=%s$ (không phải $%s$); đỉnh là $I%s$." % (_f(h), _f(-h), I)),
+                _F(r"Đỉnh của $(P)$ là điểm $I%s$" % _pt(h, -k),
+                   r"Tung độ đỉnh $y_I=f(%s)=%s$ (không phải $%s$)." % (_f(h), _f(k), _f(-k))),
+                _F(r"Trục đối xứng của $(P)$ là đường thẳng $x=%s$" % _f(-h),
+                   r"Trục đối xứng là $x=-\dfrac{b}{2a}=%s$." % _f(h)),
+                _F(r"$(P)$ cắt trục tung tại điểm $%s$" % _pt(0, b),
+                   r"Giao điểm với $Oy$ có tung độ $c=%s$, không phải hệ số $b$." % _f(c)),
+                _F(r"Parabol $(P)$ có bề lõm hướng %s" % ct2,
+                   r"Hệ số $a=%s%s0$ nên bề lõm hướng %s." % (_f(a), ">" if up else "<", ct)),
+            ]
+            # b) TH: đơn điệu, cực trị
+            right_t = r"đồng biến" if up else r"nghịch biến"
+            right_f = r"nghịch biến" if up else r"đồng biến"
+            ext_t = r"nhỏ nhất" if up else r"lớn nhất"
+            ext_f = r"lớn nhất" if up else r"nhỏ nhất"
+            sb = [
+                _T(r"Hàm số %s trên khoảng $(%s;+\infty)$" % (right_t, _f(h)),
+                   r"Vì $a%s0$ nên hàm số %s trên $(%s;+\infty)$." % (">" if up else "<", right_t, _f(h))),
+                _T(r"Hàm số %s trên khoảng $(-\infty;%s)$" % (right_f, _f(h)),
+                   r"Vì $a%s0$ nên hàm số %s trên $(-\infty;%s)$." % (">" if up else "<", right_f, _f(h))),
+                _T(r"Hàm số đạt giá trị %s bằng $%s$ tại $x=%s$" % (ext_t, _f(k), _f(h)),
+                   r"Vì $a%s0$ nên giá trị %s là $y_I=%s$ tại $x=%s$." % (">" if up else "<", ext_t, _f(k), _f(h))),
+            ]
+            fb = [
+                _F(r"Hàm số %s trên khoảng $(%s;+\infty)$" % (right_f, _f(h)),
+                   r"Vì $a%s0$ nên hàm số %s (không phải %s) trên $(%s;+\infty)$." % (">" if up else "<", right_t, right_f, _f(h))),
+                _F(r"Hàm số %s trên khoảng $(-\infty;%s)$" % (right_t, _f(h)),
+                   r"Vì $a%s0$ nên hàm số %s (không phải %s) trên $(-\infty;%s)$." % (">" if up else "<", right_f, right_t, _f(h))),
+                _F(r"Hàm số đạt giá trị %s bằng $%s$ tại $x=%s$" % (ext_f, _f(k), _f(h)),
+                   r"Vì $a%s0$ nên $y_I=%s$ là giá trị %s, hàm số không có giá trị %s." % (">" if up else "<", _f(k), ext_t, ext_f)),
+                _F(r"Hàm số đạt giá trị %s bằng $%s$ tại $x=%s$" % (ext_t, _f(k), _f(-h)),
+                   r"Giá trị %s đạt tại đỉnh, tức $x=%s$ (không phải $x=%s$)." % (ext_t, _f(h), _f(-h))),
+                _F(r"Hàm số đồng biến trên $%s$" % _R,
+                   r"Hàm số bậc hai đổi chiều biến thiên tại hoành độ đỉnh $x=%s$ nên không đơn điệu trên toàn $%s$." % (_f(h), _R)),
+            ]
+            # c) VD: điểm thuộc đồ thị, giao Ox, tập giá trị
+            t = random.choice([x for x in range(-4, 5) if x != h])
+            yt = f(t)
+            disc = b * b - 4 * a * c
+            assert disc == -4 * a * k
+            n_ox = 2 if disc > 0 else (1 if disc == 0 else 0)
+            n_bad = random.choice([n for n in (0, 1, 2) if n != n_ox])
+            dd = random.choice([1, 2])
+            rng_t = r"[%s;+\infty)" % _f(k) if up else r"(-\infty;%s]" % _f(k)
+            rng_f = r"(-\infty;%s]" % _f(k) if up else r"[%s;+\infty)" % _f(k)
+            sc = [
+                _T(r"Điểm $M%s$ thuộc đồ thị $(P)$" % _pt(t, yt),
+                   r"Thay $x=%s$: $y=%s$." % (_f(t), _f(yt))),
+                _T(r"Đồ thị $(P)$ có đúng $%d$ điểm chung với trục hoành" % n_ox,
+                   r"$\Delta=b^2-4ac=%s$, %s." % (_f(disc), "$\\Delta>0$ nên có hai nghiệm" if n_ox == 2 else ("$\\Delta=0$ nên có nghiệm kép" if n_ox == 1 else "$\\Delta<0$ nên vô nghiệm"))),
+                _T(r"Tập giá trị của hàm số là $%s$" % rng_t,
+                   r"Vì $a%s0$ và $y_I=%s$ nên tập giá trị là $%s$." % (">" if up else "<", _f(k), rng_t)),
+            ]
+            fc = [
+                _F(r"Điểm $N%s$ thuộc đồ thị $(P)$" % _pt(t, yt + dd),
+                   r"Với $x=%s$ thì $y=%s\ne%s$." % (_f(t), _f(yt), _f(yt + dd))),
+                _F(r"Đồ thị $(P)$ có đúng $%d$ điểm chung với trục hoành" % n_bad,
+                   r"$\Delta=%s$ nên số điểm chung là $%d$, không phải $%d$." % (_f(disc), n_ox, n_bad)),
+                _F(r"Tập giá trị của hàm số là $%s$" % rng_f,
+                   r"Vì $a%s0$ nên tập giá trị là $%s$." % (">" if up else "<", rng_t)),
+                _F(r"Tập giá trị của hàm số là $%s$" % _R,
+                   r"Hàm số bậc hai có giá trị cực trị tại đỉnh nên tập giá trị không phải toàn $%s$." % _R),
+            ]
+            # d) VDC: y=m, đoạn
+            M = random.randint(6, 9)
+            cnt = sum(1 for m in range(-M, M + 1) if (m > k if up else m < k))
+            assert cnt >= 1
+            pp, qq = random.randint(1, 3), random.randint(1, 3)
+            u, v = h - pp, h + qq
+            # kiểm vét cạn trên lưới nửa đơn vị
+            grid = [Fr(u) + Fr(i, 2) for i in range(int((v - u) * 2) + 1)]
+            vals = [a * g * g + b * g + c for g in grid]
+            val = max(vals) if up else min(vals)
+            assert val == max(f(u), f(v)) if up else val == min(f(u), f(v))
+            ext_e = "lớn nhất" if up else "nhỏ nhất"
+            ext_o = "nhỏ nhất" if up else "lớn nhất"
+            ineq = (">" if up else "<")
+            ineq_f = ("<" if up else ">")
+            ineq_e = (r"\ge" if up else r"\le")
+            sd = [
+                _T(r"Đường thẳng $y=m$ cắt $(P)$ tại hai điểm phân biệt khi và chỉ khi $m%s%s$" % (ineq, _f(k)),
+                   r"Phương trình $%s=m$ có hai nghiệm phân biệt $\Leftrightarrow$ $m$ nằm %s giá trị cực trị $y_I=%s$, tức $m%s%s$." % (yq, "trên" if up else "dưới", _f(k), ineq, _f(k))),
+                _T(r"Đường thẳng $y=%s$ có đúng một điểm chung với $(P)$" % _f(k),
+                   r"Đường thẳng $y=%s$ đi qua đỉnh $I%s$ và song song với trục hoành nên tiếp xúc với $(P)$ tại $I$." % (_f(k), I)),
+                _T(r"Có đúng $%d$ giá trị nguyên của $m$ thuộc đoạn $[%s;%s]$ để đường thẳng $y=m$ cắt $(P)$ tại hai điểm phân biệt" % (cnt, _f(-M), _f(M)),
+                   r"Điều kiện $m%s%s$ với $m\in\mathbb{Z}$, $-%s\le m\le %s$ cho $%d$ giá trị." % (ineq, _f(k), _f(M), _f(M), cnt)),
+                _T(r"Giá trị %s của hàm số trên đoạn $[%s;%s]$ bằng $%s$" % (ext_e, _f(u), _f(v), _f(val)),
+                   r"Đỉnh $x=%s\in[%s;%s]$; so sánh $f(%s)=%s$ và $f(%s)=%s$ (đỉnh cho giá trị %s $%s$) nên giá trị %s là $%s$." % (_f(h), _f(u), _f(v), _f(u), _f(f(u)), _f(v), _f(f(v)), ext_o, _f(k), ext_e, _f(val))),
+            ]
+            fd = [
+                _F(r"Đường thẳng $y=m$ cắt $(P)$ tại hai điểm phân biệt khi và chỉ khi $m%s%s$" % (ineq_f, _f(k)),
+                   r"Với $m%s%s$ đường thẳng $y=m$ nằm ngoài miền giá trị nên không cắt $(P)$; điều kiện đúng là $m%s%s$." % (ineq_f, _f(k), ineq, _f(k))),
+                _F(r"Đường thẳng $y=m$ cắt $(P)$ tại hai điểm phân biệt khi và chỉ khi $m%s%s$" % (ineq_e, _f(k)),
+                   r"Với $m=%s$ đường thẳng chỉ có một điểm chung với $(P)$ nên phải là $m%s%s$." % (_f(k), ineq, _f(k))),
+                _F(r"Có đúng $%d$ giá trị nguyên của $m$ thuộc đoạn $[%s;%s]$ để đường thẳng $y=m$ cắt $(P)$ tại hai điểm phân biệt" % (cnt + 1, _f(-M), _f(M)),
+                   r"Điều kiện $m%s%s$ chỉ cho $%d$ giá trị nguyên (không tính $m=%s$)." % (ineq, _f(k), cnt, _f(k))),
+                _F(r"Giá trị %s của hàm số trên đoạn $[%s;%s]$ bằng $%s$" % (ext_e, _f(u), _f(v), _f(val + dd)),
+                   r"Giá trị %s là $%s$ (so sánh $f(%s)=%s$ và $f(%s)=%s$)." % (ext_e, _f(val), _f(u), _f(f(u)), _f(v), _f(f(v)))),
+                _F(r"Đường thẳng $y=%s$ không có điểm chung với $(P)$" % _f(k),
+                   r"Đường thẳng $y=%s$ chạm $(P)$ tại đỉnh $I%s$." % (_f(k), I)),
+            ]
+            ds = [_Y(sa, fa), _Y(sb, fb), _Y(sc, fc), _Y(sd, fd)]
+            return debai, ds
+        debai, ds = _lap(xay)
+        cauTF += TF_baitoan_du(debai, ds, 0, 0, socot)
+    return cauTF
+
+
+# ---------- TF_E: tam thức bậc hai - dấu, bất phương trình, tham số ----------
+def L10_C6_TF_E_01(socau, socot=1):
+    r"""Đúng/Sai - dấu của tam thức bậc hai, bất phương trình bậc hai (tập nghiệm, nghiệm nguyên), tam thức chứa tham số."""
+    cauTF = ''
+    for _ in range(socau):
+        def xay():
+            r1 = random.randint(-4, 1)
+            r2 = r1 + random.randint(3, 6)
+            a = random.choice([1, 2, 3, -1, -2, -3])
+            assert r1 + r2 != 0 and r1 * r2 != 0
+            b, c = -a * (r1 + r2), a * r1 * r2
+            f = lambda x: a * x * x + b * x + c
+            assert f(r1) == 0 and f(r2) == 0
+            D0 = b * b - 4 * a * c
+            assert D0 == a * a * (r2 - r1) ** 2
+            fx = _quad(a, b, c)
+            pm = random.choice([1, 2, 3])
+            gx = r"x^2-%sx+m" % _f(2 * pm)
+            debai = r"Cho tam thức bậc hai $f(x)=%s$ và $g(x)=%s$ ($m$ là tham số)." % (fx, gx)
+            # a) NB
+            Dsai = D0 + random.choice([a * a, -a * a, 4 * abs(a)])
+            assert Dsai != D0
+            sa = [
+                _T(r"Tam thức $f(x)$ có hai nghiệm phân biệt $x=%s$ và $x=%s$" % (_f(r1), _f(r2)),
+                   r"Ta có $f(%s)=0$ và $f(%s)=0$, mà $f$ bậc hai nên chỉ có hai nghiệm này." % (_f(r1), _f(r2))),
+                _T(r"Biệt thức của $f(x)$ là $\Delta=%s$" % _f(D0),
+                   r"$\Delta=b^2-4ac=(%s)^2-4\cdot(%s)\cdot(%s)=%s$." % (_f(b), _f(a), _f(c), _f(D0))),
+                _T(r"Tổng hai nghiệm của $f(x)$ bằng $%s$" % _f(r1 + r2),
+                   r"Theo Vi-ét: $x_1+x_2=-\dfrac{b}{a}=%s$." % _f(r1 + r2)),
+            ]
+            fa = [
+                _F(r"Tam thức $f(x)$ có hai nghiệm phân biệt $x=%s$ và $x=%s$" % (_f(-r1), _f(-r2)),
+                   r"Nghiệm của $f(x)$ là $%s$ và $%s$ (thử: $f(%s)=0$)." % (_f(r1), _f(r2), _f(r1))),
+                _F(r"Biệt thức của $f(x)$ là $\Delta=%s$" % _f(Dsai),
+                   r"$\Delta=b^2-4ac=%s$." % _f(D0)),
+                _F(r"Tam thức $f(x)$ vô nghiệm",
+                   r"$\Delta=%s>0$ nên $f(x)$ có hai nghiệm phân biệt." % _f(D0)),
+                _F(r"Tổng hai nghiệm của $f(x)$ bằng $%s$" % _f(-(r1 + r2)),
+                   r"Theo Vi-ét: $x_1+x_2=-\dfrac{b}{a}=%s$." % _f(r1 + r2)),
+            ]
+            # b) TH: xét dấu
+            t_in = random.randint(r1 + 1, r2 - 1)
+            t_in2 = random.choice([x for x in range(r1 + 1, r2) if x != t_in] or [t_in])
+            t_l = r1 - random.randint(1, 2)
+            t_r = r2 + random.randint(1, 2)
+            sg = lambda x: ">" if f(x) > 0 else "<"
+            op = lambda x: "<" if f(x) > 0 else ">"
+            assert all(f(x) != 0 for x in (t_in, t_in2, t_l, t_r))
+            same = ("dương" if a > 0 else "âm")
+            opp = ("âm" if a > 0 else "dương")
+            sb = [
+                _T(r"$f(%s)%s0$" % (_f(t_in), sg(t_in)),
+                   r"$f(%s)=%s$." % (_f(t_in), _f(f(t_in)))),
+                _T(r"$f(%s)%s0$" % (_f(t_l), sg(t_l)),
+                   r"$f(%s)=%s$." % (_f(t_l), _f(f(t_l)))),
+                _T(r"$f(x)$ cùng dấu với hệ số $a$ khi $x\in(-\infty;%s)\cup(%s;+\infty)$" % (_f(r1), _f(r2)),
+                   r"Ngoài đoạn hai nghiệm, $f(x)$ cùng dấu với $a=%s$ (tức $f(x)$ mang dấu %s)." % (_f(a), same)),
+            ]
+            fb = [
+                _F(r"$f(%s)%s0$" % (_f(t_in2), op(t_in2)),
+                   r"$f(%s)=%s$ nên $f(%s)%s0$." % (_f(t_in2), _f(f(t_in2)), _f(t_in2), sg(t_in2))),
+                _F(r"$f(%s)%s0$" % (_f(t_r), op(t_r)),
+                   r"$f(%s)=%s$ nên $f(%s)%s0$." % (_f(t_r), _f(f(t_r)), _f(t_r), sg(t_r))),
+                _F(r"$f(x)$ cùng dấu với hệ số $a$ khi $x\in(%s;%s)$" % (_f(r1), _f(r2)),
+                   r"Trong khoảng hai nghiệm, $f(x)$ trái dấu với $a=%s$ (mang dấu %s)." % (_f(a), opp)),
+                _F(r"$f(x)$ trái dấu với hệ số $a$ khi $x\in(-\infty;%s)$" % _f(r1),
+                   r"Với $x<%s$ thì $f(x)$ cùng dấu với $a$." % _f(r1)),
+            ]
+            # c) VD: bất phương trình
+            leq = a > 0
+            sym = r"\le" if leq else r"\ge"
+            sol = [x for x in range(r1 - 3, r2 + 4) if (f(x) <= 0 if leq else f(x) >= 0)]
+            assert sol == list(range(r1, r2 + 1))
+            N = len(sol)
+            S = sum(sol)
+            S2 = S + random.choice([1, 2, -1, -2, r2])
+            assert S2 != S
+            sc = [
+                _T(r"Tập nghiệm của bất phương trình $f(x)%s0$ là $[%s;%s]$" % (sym, _f(r1), _f(r2)),
+                   r"$f(x)=0\Leftrightarrow x\in\{%s;%s\}$ và $a%s0$ nên $f(x)%s0\Leftrightarrow %s\le x\le %s$." % (_f(r1), _f(r2), ">" if leq else "<", sym, _f(r1), _f(r2))),
+                _T(r"Bất phương trình $f(x)%s0$ có đúng $%d$ nghiệm nguyên" % (sym, N),
+                   r"Các nghiệm nguyên là $%s,\ldots,%s$, gồm $%s-%s+1=%d$ số." % (_f(r1), _f(r2), _f(r2), _f(r1) if r1 >= 0 else "(%s)" % _f(r1), N)),
+                _T(r"Tổng các nghiệm nguyên của bất phương trình $f(x)%s0$ bằng $%s$" % (sym, _f(S)),
+                   r"Cộng các số nguyên từ $%s$ đến $%s$ được $%s$." % (_f(r1), _f(r2), _f(S))),
+                _T(r"$x=%s$ là một nghiệm của bất phương trình $f(x)%s0$" % (_f(t_in), sym),
+                   r"$f(%s)=%s$ %s $0$." % (_f(t_in), _f(f(t_in)), "$\\le$" if leq else "$\\ge$")),
+            ]
+            fc = [
+                _F(r"Tập nghiệm của bất phương trình $f(x)%s0$ là $(%s;%s)$" % (sym, _f(r1), _f(r2)),
+                   r"Dấu $%s$ cho phép lấy cả hai nghiệm $%s$ và $%s$: tập nghiệm là $[%s;%s]$." % (sym, _f(r1), _f(r2), _f(r1), _f(r2))),
+                _F(r"Bất phương trình $f(x)%s0$ có đúng $%d$ nghiệm nguyên" % (sym, N + 1),
+                   r"Có $%d$ nghiệm nguyên từ $%s$ đến $%s$." % (N, _f(r1), _f(r2))),
+                _F(r"Tổng các nghiệm nguyên của bất phương trình $f(x)%s0$ bằng $%s$" % (sym, _f(S2)),
+                   r"Tổng các số nguyên từ $%s$ đến $%s$ bằng $%s$." % (_f(r1), _f(r2), _f(S))),
+                _F(r"$x=%s$ là một nghiệm của bất phương trình $f(x)%s0$" % (_f(r2 + 1), sym),
+                   r"$f(%s)=%s$ không thoả $f(x)%s0$." % (_f(r2 + 1), _f(f(r2 + 1)), sym)),
+            ]
+            # d) VDC: tham số m
+            u = random.randint(1, 3)
+            m1 = pm * pm + u
+            M = random.randint(6, 10)
+            assert M >= pm * pm
+            cnt = sum(1 for m in range(-M, M + 1) if pm * pm - m <= 0)
+            assert cnt == M - pm * pm + 1
+            sd = [
+                _T(r"$g(x)>0$ với mọi $x\in%s$ khi và chỉ khi $m>%s$" % (_R, _f(pm * pm)),
+                   r"$a=1>0$ nên $g(x)>0,\forall x\Leftrightarrow\Delta'=%s-m<0\Leftrightarrow m>%s$." % (_f(pm * pm), _f(pm * pm))),
+                _T(r"Với $m=%s$ thì $g(x)>0$ với mọi $x\in%s$" % (_f(m1), _R),
+                   r"Có $m=%s>%s$ nên $\Delta'=%s<0$." % (_f(m1), _f(pm * pm), _f(pm * pm - m1))),
+                _T(r"Với $m=%s$ thì $g(x)\ge0$ với mọi $x\in%s$ và $g(%s)=0$" % (_f(pm * pm), _R, _f(pm)),
+                   r"$g(x)=(x-%s)^2\ge0$, bằng $0$ tại $x=%s$." % (_f(pm), _f(pm))),
+                _T(r"Có đúng $%d$ giá trị nguyên của $m$ thuộc đoạn $[%s;%s]$ để $g(x)\ge0$ với mọi $x\in%s$" % (cnt, _f(-M), _f(M), _R),
+                   r"$g(x)\ge0,\forall x\Leftrightarrow\Delta'\le0\Leftrightarrow m\ge%s$; các giá trị nguyên $%s,\ldots,%s$ gồm $%d$ số." % (_f(pm * pm), _f(pm * pm), _f(M), cnt)),
+            ]
+            fd = [
+                _F(r"$g(x)>0$ với mọi $x\in%s$ khi và chỉ khi $m\ge%s$" % (_R, _f(pm * pm)),
+                   r"Với $m=%s$ thì $g(%s)=0$ nên $g(x)>0$ không còn đúng với mọi $x$; điều kiện đúng là $m>%s$." % (_f(pm * pm), _f(pm), _f(pm * pm))),
+                _F(r"$g(x)>0$ với mọi $x\in%s$ khi và chỉ khi $m<%s$" % (_R, _f(pm * pm)),
+                   r"Với $m<%s$ thì $\Delta'>0$, $g$ đổi dấu; điều kiện đúng là $m>%s$." % (_f(pm * pm), _f(pm * pm))),
+                _F(r"Với $m=%s$ thì $g(x)>0$ với mọi $x\in%s$" % (_f(pm * pm), _R),
+                   r"Với $m=%s$ thì $g(%s)=0$, không phải $>0$." % (_f(pm * pm), _f(pm))),
+                _F(r"Với $m=%s$ thì $g(x)\ge0$ với mọi $x\in%s$" % (_f(pm * pm - 1), _R),
+                   r"Với $m=%s$ thì $\Delta'=1>0$ nên $g$ nhận cả giá trị âm (vd $g(%s)=-1$)." % (_f(pm * pm - 1), _f(pm))),
+                _F(r"Có đúng $%d$ giá trị nguyên của $m$ thuộc đoạn $[%s;%s]$ để $g(x)\ge0$ với mọi $x\in%s$" % (cnt + 1, _f(-M), _f(M), _R),
+                   r"Điều kiện $m\ge%s$ cho $%d$ giá trị nguyên trong đoạn." % (_f(pm * pm), cnt)),
+            ]
+            ds = [_Y(sa, fa), _Y(sb, fb), _Y(sc, fc), _Y(sd, fd)]
+            return debai, ds
+        debai, ds = _lap(xay)
+        cauTF += TF_baitoan_du(debai, ds, 0, 0, socot)
+    return cauTF
+
+
+# ---------- TF_F: phương trình chứa căn thức quy về bậc hai ----------
+def L10_C6_TF_F_01(socau, socot=1):
+    r"""Đúng/Sai - phương trình căn(ax+b)=x-s: nghiệm, nghiệm ngoại lai, tập nghiệm, số nghiệm, biện luận theo tham số."""
+    cauTF = ''
+    for _ in range(socau):
+        def xay():
+            s = random.choice([-3, -2, -1, 1, 2, 3])
+            u = random.randint(2, 5)
+            w = random.randint(1, u - 1)           # u>w => a>0
+            rg, rb = s + u, s - w                  # nghiệm thật, nghiệm ngoại lai
+            a = rg + rb - 2 * s
+            b = s * s - rg * rb
+            assert a > 0
+            # kiểm: bình phương hai vế cho đúng hai nghiệm rg, rb
+            for x0 in (rg, rb):
+                assert a * x0 + b == (x0 - s) ** 2
+            rad = _lin(a, b)
+            P1 = r"\sqrt{%s}=%s" % (rad, _lin(1, -s))
+            debai = r"Cho các phương trình $%s$ (1) và $\sqrt{%s}=x-m$ (2) với $m$ là tham số." % (P1, rad)
+            hq = _quad(1, -(2 * s + a), s * s - b)
+            hq_sai = _quad(1, -(a - 2 * s), s * s - b)
+            assert hq != hq_sai
+            # a) NB
+            sa = [
+                _T(r"$x=%s$ là nghiệm của phương trình (1)" % _f(rg),
+                   r"Thay $x=%s$: vế trái $\sqrt{%s}=%s$, vế phải $%s-%s=%s$ (bằng nhau)." % (_f(rg), _f(a * rg + b), _f(u), _f(rg), _f(s) if s >= 0 else "(%s)" % _f(s), _f(u))),
+                _T(r"$x=%s$ không là nghiệm của phương trình (1)" % _f(rb),
+                   r"Thay $x=%s$: vế trái $\sqrt{%s}=%s\ge0$ nhưng vế phải $%s-%s=%s<0$ nên không thoả (nghiệm ngoại lai)." % (_f(rb), _f(a * rb + b), _f(w), _f(rb), _f(s) if s >= 0 else "(%s)" % _f(s), _f(-w))),
+                _T(r"Nghiệm của phương trình (1) (nếu có) phải thoả $x\ge%s$" % _f(s),
+                   r"Vế trái là căn bậc hai nên $\ge0$, suy ra vế phải $x-%s\ge0$, tức $x\ge%s$." % (_f(s) if s >= 0 else "(%s)" % _f(s), _f(s))),
+            ]
+            fa = [
+                _F(r"$x=%s$ là nghiệm của phương trình (1)" % _f(rb),
+                   r"Với $x=%s$ vế phải bằng $%s<0$ trong khi vế trái $\ge0$ nên không thoả." % (_f(rb), _f(-w))),
+                _F(r"$x=%s$ không là nghiệm của phương trình (1)" % _f(rg),
+                   r"Thay $x=%s$ hai vế cùng bằng $%s$ nên $x=%s$ là nghiệm." % (_f(rg), _f(u), _f(rg))),
+                _F(r"Nghiệm của phương trình (1) (nếu có) phải thoả $x\le%s$" % _f(s),
+                   r"Cần vế phải $x-%s\ge0$, tức $x\ge%s$." % (_f(s) if s >= 0 else "(%s)" % _f(s), _f(s))),
+                _F(r"Phương trình (1) có hai nghiệm là $x=%s$ và $x=%s$" % (_f(rg), _f(rb)),
+                   r"$x=%s$ là nghiệm ngoại lai, (1) chỉ có nghiệm $x=%s$." % (_f(rb), _f(rg))),
+            ]
+            # b) TH
+            sb = [
+                _T(r"Bình phương hai vế của (1) ta được phương trình hệ quả $%s=0$" % hq,
+                   r"$%s=(x-%s)^2\Leftrightarrow %s=0$." % (rad, _f(s), hq)),
+                _T(r"Phương trình hệ quả $%s=0$ có hai nghiệm $x=%s$ và $x=%s$" % (hq, _f(rb), _f(rg)),
+                   r"Giải phương trình bậc hai được $x=%s$ hoặc $x=%s$." % (_f(rb), _f(rg))),
+                _T(r"Tập nghiệm của phương trình (1) là $S=\{%s\}$" % _f(rg),
+                   r"Trong hai nghiệm của phương trình hệ quả, chỉ $x=%s$ thoả $x\ge%s$; $x=%s$ bị loại." % (_f(rg), _f(s), _f(rb))),
+            ]
+            fb = [
+                _F(r"Bình phương hai vế của (1) ta được phương trình hệ quả $%s=0$" % hq_sai,
+                   r"Khai triển $(x-%s)^2$ đúng sẽ được $%s=0$." % (_f(s), hq)),
+                _F(r"Tập nghiệm của phương trình (1) là $S=\{%s;%s\}$" % (_f(rb), _f(rg)),
+                   r"$x=%s$ không thoả điều kiện $x\ge%s$ nên bị loại; $S=\{%s\}$." % (_f(rb), _f(s), _f(rg))),
+                _F(r"Tập nghiệm của phương trình (1) là $S=\{%s\}$" % _f(rb),
+                   r"Chính $x=%s$ mới thoả (1), còn $x=%s$ là nghiệm ngoại lai." % (_f(rg), _f(rb))),
+                _F(r"Phương trình (1) vô nghiệm",
+                   r"Phương trình có nghiệm $x=%s$." % _f(rg)),
+            ]
+            # c) VD
+            s_ = _f(s) if s >= 0 else "(%s)" % _f(s)
+            sc = [
+                _T(r"Phương trình (1) có đúng một nghiệm",
+                   r"Hệ quả có hai nghiệm nhưng chỉ $x=%s$ thoả $x\ge%s$." % (_f(rg), _f(s))),
+                _T(r"Tổng các nghiệm của phương trình (1) bằng $%s$" % _f(rg),
+                   r"(1) chỉ có nghiệm $x=%s$ nên tổng bằng $%s$." % (_f(rg), _f(rg))),
+                _T(r"Phương trình $\sqrt{%s}=|%s|$ có hai nghiệm là $x=%s$ và $x=%s$" % (rad, _lin(1, -s), _f(rb), _f(rg)),
+                   r"Vì $|%s|\ge0$ nên chỉ cần bình phương: $%s=(x-%s)^2$, hai nghiệm $%s$ và $%s$ đều thoả." % (_lin(1, -s), rad, s_, _f(rb), _f(rg))),
+            ]
+            fc = [
+                _F(r"Phương trình (1) có đúng hai nghiệm",
+                   r"Nghiệm $x=%s$ bị loại do vế phải âm, (1) chỉ có một nghiệm." % _f(rb)),
+                _F(r"Tổng các nghiệm của phương trình (1) bằng $%s$" % _f(rg + rb),
+                   r"$%s$ là tổng hai nghiệm của phương trình hệ quả; (1) chỉ có nghiệm $x=%s$ nên tổng bằng $%s$." % (_f(rg + rb), _f(rg), _f(rg))),
+                _F(r"Phương trình $\sqrt{%s}=%s$ có nghiệm $x=%s$" % (rad, _lin(-1, s), _f(rg)),
+                   r"Với $x=%s$ vế phải bằng $%s<0$ nên không thoả; phương trình này chỉ có nghiệm $x=%s$." % (_f(rg), _f(-u), _f(rb))),
+                _F(r"Phương trình (1) vô nghiệm",
+                   r"$x=%s$ là nghiệm của (1)." % _f(rg)),
+            ]
+            # d) VDC: tham số m, (2) có nghiệm
+            # (2): căn(ax+b)=x-m ; hệ quả x^2-(2m+a)x+m^2-b=0, Delta2=4am+a^2+4b
+            m0 = Fr(-(a * a + 4 * b), 4 * a)
+            M = random.randint(7, 10)
+
+            def co_nghiem(m):
+                D2 = 4 * a * m + a * a + 4 * b
+                if D2 < 0:
+                    return False
+                sq = math.sqrt(D2)
+                for x0 in (((2 * m + a) + sq) / 2, ((2 * m + a) - sq) / 2):
+                    if x0 - m >= -1e-9 and a * x0 + b >= -1e-9:
+                        return True
+                return False
+            cnt = sum(1 for m in range(-M, M + 1) if co_nghiem(m))
+            ceil_m0 = -((-m0.numerator) // m0.denominator)
+            assert cnt == max(0, min(M, M) - max(-M, ceil_m0) + 1)
+            assert 1 <= cnt <= 2 * M
+            m_in = ceil_m0 + random.randint(0, 2)
+            assert co_nghiem(m_in) and not co_nghiem(ceil_m0 - 1)
+            assert co_nghiem(s)
+            sd = [
+                _T(r"Phương trình (2) có nghiệm khi và chỉ khi $m\ge%s$" % _fr(m0),
+                   r"Hệ quả $x^2-(2m+%s)x+m^2-%s=0$ có $\Delta=4\cdot%s\cdot m+%s=%s\ge0\Leftrightarrow m\ge%s$; khi đó nghiệm lớn $x=\dfrac{2m+%s+\sqrt\Delta}{2}>m$ nên thoả điều kiện $x\ge m$." % (_f(a), _f(b) if b >= 0 else "(%s)" % _f(b), _f(a), _f(a * a + 4 * b) if a * a + 4 * b >= 0 else "(%s)" % _f(a * a + 4 * b), _lin(4 * a, a * a + 4 * b).replace("x", "m"), _fr(m0), _f(a))),
+                _T(r"Có đúng $%d$ giá trị nguyên của $m$ thuộc đoạn $[%s;%s]$ để phương trình (2) có nghiệm" % (cnt, _f(-M), _f(M)),
+                   r"Điều kiện $m\ge%s$, $m\in\mathbb{Z}$, $-%s\le m\le %s$ cho $%d$ giá trị." % (_fr(m0), _f(M), _f(M), cnt)),
+                _T(r"Với $m=%s$ thì phương trình (2) có nghiệm" % _f(m_in),
+                   r"Có $m=%s\ge%s$ nên (2) có nghiệm." % (_f(m_in), _fr(m0))),
+                _T(r"Phương trình (1) là trường hợp riêng của phương trình (2) ứng với $m=%s$" % _f(s),
+                   r"Thay $m=%s$ vào (2) được $\sqrt{%s}=%s$, chính là (1)." % (_f(s), rad, _lin(1, -s))),
+            ]
+            fd = [
+                _F(r"Phương trình (2) có nghiệm khi và chỉ khi $m\le%s$" % _fr(m0),
+                   r"Điều kiện đúng là $m\ge%s$." % _fr(m0)),
+                _F(r"Có đúng $%d$ giá trị nguyên của $m$ thuộc đoạn $[%s;%s]$ để phương trình (2) có nghiệm" % (cnt + 1, _f(-M), _f(M)),
+                   r"Điều kiện $m\ge%s$ cho $%d$ giá trị nguyên trong đoạn." % (_fr(m0), cnt)),
+                _F(r"Với $m=%s$ thì phương trình (2) có nghiệm" % _f(ceil_m0 - 1),
+                   r"Có $m=%s<%s$ nên $\Delta<0$, (2) vô nghiệm." % (_f(ceil_m0 - 1), _fr(m0))),
+                _F(r"Phương trình (2) có nghiệm với mọi giá trị của $m$",
+                   r"Với $m<%s$ phương trình (2) vô nghiệm." % _fr(m0)),
+            ]
+            ds = [_Y(sa, fa), _Y(sb, fb), _Y(sc, fc), _Y(sd, fd)]
+            return debai, ds
+        debai, ds = _lap(xay)
+        cauTF += TF_baitoan_du(debai, ds, 0, 0, socot)
+    return cauTF

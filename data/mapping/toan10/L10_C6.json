@@ -15,7 +15,7 @@
     "id": "L10_C6_B15_NB087_SA_A",
     "content": "Nhận biết được các khái niệm về hàm số, tập xác định, tập giá trị của hàm số.",
     "Loai": "Trả lời ngắn",
-    "Dang": "Số phần tử nguyên của tập xác định"
+    "Dang": "Tìm tập xác định của hàm số"
   },
   {
     "id": "L10_C6_B15_NB089_MC_A",
@@ -30,9 +30,21 @@
     "Dang": "Cách cho hàm số bằng bảng, bằng biểu đồ, bằng công thức"
   },
   {
+    "id": "L10_C6_B15_TH088_SA_A",
+    "content": "Mô tả được các cách cho hàm số bằng bảng, bằng biểu đồ, bằng công thức.",
+    "Loai": "Trả lời ngắn",
+    "Dang": "Cách cho hàm số bằng bảng, bằng biểu đồ, bằng công thức"
+  },
+  {
     "id": "L10_C6_B15_TH090_MC_A",
     "content": "Giải thích được các tính chất của hàm số dựa vào đồ thị: khoảng đồng biến, khoảng nghịch biến.",
     "Loai": "Trắc nghiệm nhiều lựa chọn",
+    "Dang": "Đọc khoảng đồng biến, nghịch biến từ đồ thị"
+  },
+  {
+    "id": "L10_C6_B15_TH090_SA_A",
+    "content": "Giải thích được các tính chất của hàm số dựa vào đồ thị: khoảng đồng biến, khoảng nghịch biến.",
+    "Loai": "Trả lời ngắn",
     "Dang": "Đọc khoảng đồng biến, nghịch biến từ đồ thị"
   },
   {
@@ -45,7 +57,23 @@
     "id": "L10_C6_B15_TH091_SA_A",
     "content": "Giải thích được các tính chất của hàm số dựa vào đồ thị: giá trị lớn nhất, giá trị nhỏ nhất của hàm số trên một khoảng.",
     "Loai": "Trả lời ngắn",
-    "Dang": "Giá trị lớn nhất của hàm số trên một đoạn"
+    "Dang": "Đọc giá trị lớn nhất, nhỏ nhất từ đồ thị"
+  },
+  {
+    "id": "L10_C6_B15_TH091_MC_B",
+    "content": "Giải thích được các tính chất của hàm số dựa vào đồ thị: giá trị lớn nhất, giá trị nhỏ nhất của hàm số trên một khoảng.",
+    "Loai": "Trắc nghiệm nhiều lựa chọn",
+    "Dang": "Giá trị lớn nhất của hàm bậc hai trên một đoạn - luyện tập thêm",
+    "ghi_chu": "LUYEN TAP THEM - bai DAI SO tim GTLN cua ham bac hai tren doan; YCCD TH091 chi yeu cau doc tu do thi (scope: thong qua do thi tren mot khoang hoac doan). CLAUDE THEM 14/12/2026 (co Lan uy quyen quyet); co Lan duyet lai",
+    "ngoai_yccd": true
+  },
+  {
+    "id": "L10_C6_B15_TH091_SA_B",
+    "content": "Giải thích được các tính chất của hàm số dựa vào đồ thị: giá trị lớn nhất, giá trị nhỏ nhất của hàm số trên một khoảng.",
+    "Loai": "Trả lời ngắn",
+    "Dang": "Giá trị lớn nhất của hàm bậc hai trên một đoạn - luyện tập thêm",
+    "ghi_chu": "LUYEN TAP THEM - bai DAI SO tim GTLN cua ham bac hai tren doan; YCCD TH091 chi yeu cau doc tu do thi (scope: thong qua do thi tren mot khoang hoac doan). CLAUDE THEM 14/12/2026 (co Lan uy quyen quyet); co Lan duyet lai",
+    "ngoai_yccd": true
   },
   {
     "id": "L10_C6_B15_VD092_MC_A",
@@ -106,7 +134,7 @@
     "id": "L10_C6_B16_NB096_SA_A",
     "content": "Nhận biết được các tính chất cơ bản của Parabola như đỉnh, trục đối xứng.",
     "Loai": "Trả lời ngắn",
-    "Dang": "Hoành độ đỉnh của Parabola"
+    "Dang": "Toạ độ đỉnh và trục đối xứng của Parabola"
   },
   {
     "id": "L10_C6_B16_TH093_MC_A",
@@ -115,9 +143,21 @@
     "Dang": "Lập bảng giá trị của hàm số bậc hai"
   },
   {
+    "id": "L10_C6_B16_TH093_SA_A",
+    "content": "Thiết lập được bảng giá trị của hàm số bậc hai.",
+    "Loai": "Trả lời ngắn",
+    "Dang": "Lập bảng giá trị của hàm số bậc hai"
+  },
+  {
     "id": "L10_C6_B16_TH094_MC_A",
     "content": "Lập được bảng biến thiên của hàm số bậc hai.",
     "Loai": "Trắc nghiệm nhiều lựa chọn",
+    "Dang": "Lập bảng biến thiên của hàm số bậc hai"
+  },
+  {
+    "id": "L10_C6_B16_TH094_SA_A",
+    "content": "Lập được bảng biến thiên của hàm số bậc hai.",
+    "Loai": "Trả lời ngắn",
     "Dang": "Lập bảng biến thiên của hàm số bậc hai"
   },
   {
@@ -130,6 +170,12 @@
     "id": "L10_C6_B16_TH097_MC_A",
     "content": "Nhận biết được các tính chất của hàm số bậc hai từ đồ thị.",
     "Loai": "Trắc nghiệm nhiều lựa chọn",
+    "Dang": "Đọc tính chất của hàm số bậc hai từ đồ thị"
+  },
+  {
+    "id": "L10_C6_B16_TH097_SA_A",
+    "content": "Nhận biết được các tính chất của hàm số bậc hai từ đồ thị.",
+    "Loai": "Trả lời ngắn",
     "Dang": "Đọc tính chất của hàm số bậc hai từ đồ thị"
   },
   {
@@ -148,7 +194,7 @@
     "id": "L10_C6_B16_VD098_SA_A",
     "content": "Vận dụng được hàm số bậc hai và đồ thị vào giải quyết một số bài toán thực tiễn.",
     "Loai": "Trả lời ngắn",
-    "Dang": "Chiều cao cổng parabol tại một vị trí",
+    "Dang": "Bài toán cổng, cầu dạng Parabola",
     "ghi_chu": "CLAUDE THEM 28/09/2026 - co Lan kiem tra lai ID va mo ta"
   },
   {
@@ -164,6 +210,12 @@
     "Dang": "Xét dấu của tam thức bậc hai"
   },
   {
+    "id": "L10_C6_B17_TH100_SA_A",
+    "content": "Xét được dấu của tam thức bậc hai.",
+    "Loai": "Trả lời ngắn",
+    "Dang": "Xét dấu của tam thức bậc hai"
+  },
+  {
     "id": "L10_C6_B17_TH101_MC_A",
     "content": "Giải được bất phương trình bậc hai một ẩn.",
     "Loai": "Trắc nghiệm nhiều lựa chọn",
@@ -173,12 +225,18 @@
     "id": "L10_C6_B17_TH101_SA_A",
     "content": "Giải được bất phương trình bậc hai một ẩn.",
     "Loai": "Trả lời ngắn",
-    "Dang": "Số nghiệm nguyên của bất phương trình bậc hai"
+    "Dang": "Giải bất phương trình bậc hai một ẩn"
   },
   {
     "id": "L10_C6_B17_TH102_MC_A",
     "content": "Giải thích được khoảng nghiệm của bất phương trình bậc hai một ẩn dựa vào đồ thị của hàm số bậc hai tương ứng.",
     "Loai": "Trắc nghiệm nhiều lựa chọn",
+    "Dang": "Đọc tập nghiệm của bất phương trình bậc hai từ đồ thị"
+  },
+  {
+    "id": "L10_C6_B17_TH102_SA_A",
+    "content": "Giải thích được khoảng nghiệm của bất phương trình bậc hai một ẩn dựa vào đồ thị của hàm số bậc hai tương ứng.",
+    "Loai": "Trả lời ngắn",
     "Dang": "Đọc tập nghiệm của bất phương trình bậc hai từ đồ thị"
   },
   {
@@ -197,7 +255,7 @@
     "id": "L10_C6_B17_VD103_SA_A",
     "content": "Vận dụng được bất phương trình bậc hai một ẩn vào giải quyết bài toán thực tiễn.",
     "Loai": "Trả lời ngắn",
-    "Dang": "Khoảng thời gian vật ở trên một độ cao cho trước",
+    "Dang": "Bài toán thực tiễn dẫn đến bất phương trình bậc hai",
     "ghi_chu": "CLAUDE THEM 28/09/2026 - co Lan kiem tra lai ID va mo ta"
   },
   {
@@ -210,7 +268,7 @@
     "id": "L10_C6_B18_TH104_SA_A",
     "content": "Giải được phương trình chứa căn thức có dạng $\\sqrt{ax^2+bx+c}=\\sqrt{dx^2+ex+f}$.",
     "Loai": "Trả lời ngắn",
-    "Dang": "Tổng các nghiệm của phương trình"
+    "Dang": "Giải phương trình dạng hai căn thức bằng nhau"
   },
   {
     "id": "L10_C6_B18_TH105_MC_A",
@@ -222,7 +280,7 @@
     "id": "L10_C6_B18_TH105_SA_A",
     "content": "Giải được phương trình chứa căn thức có dạng $\\sqrt{ax^2+bx+c}=dx+e$.",
     "Loai": "Trả lời ngắn",
-    "Dang": "Số nghiệm của phương trình chứa căn"
+    "Dang": "Giải phương trình dạng căn thức bằng nhị thức bậc nhất"
   },
   {
     "id": "L10_C6_TF_A",
@@ -235,5 +293,33 @@
     "content": "Hàm số, đồ thị và ứng dụng",
     "Loai": "Đúng sai",
     "Dang": "Dấu của tam thức bậc hai; Phương trình quy về phương trình b"
+  },
+  {
+    "id": "L10_C6_TF_C",
+    "content": "Hàm số, đồ thị và ứng dụng",
+    "Loai": "Đúng sai",
+    "Dang": "Tập xác định của hàm số: phân thức bậc nhất, căn bậc nhất, căn chia nhị thức, phân thức chứa tham số m",
+    "ghi_chu": "CLAUDE THEM 14/12/2026 - chuyen tu ngan hang co dinh (python_web/L10_C6_TF_bosung), co Lan duyet lai"
+  },
+  {
+    "id": "L10_C6_TF_D",
+    "content": "Hàm số, đồ thị và ứng dụng",
+    "Loai": "Đúng sai",
+    "Dang": "Hàm số bậc hai cho bằng công thức: đỉnh, trục đối xứng, đơn điệu, cực trị, giao Ox/Oy, tập giá trị, đường thẳng y=m, GTLN/GTNN trên đoạn",
+    "ghi_chu": "CLAUDE THEM 14/12/2026 - chuyen tu ngan hang co dinh (python_web/L10_C6_TF_bosung), co Lan duyet lai"
+  },
+  {
+    "id": "L10_C6_TF_E",
+    "content": "Hàm số, đồ thị và ứng dụng",
+    "Loai": "Đúng sai",
+    "Dang": "Tam thức bậc hai: nghiệm, biệt thức, xét dấu, bất phương trình bậc hai (tập nghiệm, nghiệm nguyên), tam thức chứa tham số m",
+    "ghi_chu": "CLAUDE THEM 14/12/2026 - chuyen tu ngan hang co dinh (python_web/L10_C6_TF_bosung), co Lan duyet lai"
+  },
+  {
+    "id": "L10_C6_TF_F",
+    "content": "Hàm số, đồ thị và ứng dụng",
+    "Loai": "Đúng sai",
+    "Dang": "Phương trình chứa căn căn(ax+b)=x-s: nghiệm, nghiệm ngoại lai, tập nghiệm, số nghiệm, biện luận theo tham số m",
+    "ghi_chu": "CLAUDE THEM 14/12/2026 - chuyen tu ngan hang co dinh (python_web/L10_C6_TF_bosung), co Lan duyet lai"
   }
 ]

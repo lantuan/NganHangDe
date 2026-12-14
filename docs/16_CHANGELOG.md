@@ -11204,3 +11204,10 @@ Quy tắc cô Lan chốt: claude/quyet_dinh_thoi_gian_lam_bai.md (trong Project)
 - `ly_thuyet_service`: tham số `en` ở `tim_doan`, `tim_doan_tu_do`, `khoi_cho_don_vi`, `thanh_van_ban_lenh`. Gia sư chỉ dùng bản Anh khi trang English VÀ đề có bản tiếng Anh (`ngu_canh["ban_anh"]`); đề không có bản Anh vẫn ra tiếng Việt. Trang `/ly-thuyet/...` và khung chat kiến thức tự do theo ngôn ngữ trang.
 - Thông báo "làm lại +5 phút" có bản tiếng Anh (`thong_bao_en`).
 - Trang tham gia Classroom: thêm nút "Vào học ngay"; học sinh luôn thuộc lớp đã chọn trên web, Classroom chỉ là phần thêm.
+
+## 14/12/2026 — Rà soát và bổ sung L10 chương 6 (CLAUDE THEM, cô Lan duyệt lại)
+- `data/python_bank/toan10/L10_C6.py`: TF_A, TF_B mỗi ý có 5 đúng và 5 sai (trước 1 đúng 1 sai). Thêm TF_C..TF_F lấy từ ngân hàng cố định (mỗi ý >= 3 đúng, >= 3 sai).
+- Thêm 8 câu trả lời ngắn còn thiếu: TH088, TH090, TH091 (đọc từ đồ thị), TH093, TH094, TH097, TH100, TH102. TH091: bản đại số cũ chuyển thành SA_B, thêm MC_B (ngoài YCCĐ, luyện tập thêm).
+- Sửa lỗi in LaTeX: TH100 in "f(x) - 0" thay vì "<"; bọc `_lam_sach_latex` bỏ "1x", "x - 0", "+ -N" ở mọi hàm chương 6.
+- Mapping: thêm hàng mới, thống nhất "Dang" cho các cặp MC-SA; `id_mc_sa_ngoai_le.json` thêm NB086, NB089, TH095, NB099; `tests/id_mc_sa_ton_dong.json` xoá phần L10_C6 (không còn lỗi).
+- Mã lỗi: `data/ma_loi/L10_C6.json` (9/20 đơn vị đã mã hoá), `_ba_nhieu6(..., ma={...})` gắn mã vào nhiễu của 13 hàm; test mới `tests/test_ma_loi_l10_c6.py`.

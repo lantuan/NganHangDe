@@ -225,7 +225,7 @@
     placeholder="••••••••"
     required
 />
-<button class="absolute right-4 top-1/2 -translate-y-1/2 text-outline hover:text-primary" type="button">
+<button class="absolute right-4 top-1/2 -translate-y-1/2 text-outline hover:text-primary" type="button" aria-label="Hiện/ẩn mật khẩu" onclick="var i=document.getElementById('password');var h=i.type==='password';i.type=h?'text':'password';this.firstElementChild.textContent=h?'visibility_off':'visibility';">
 <span class="material-symbols-outlined">visibility</span>
 </button>
 </div>

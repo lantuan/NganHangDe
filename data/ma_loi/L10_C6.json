@@ -1,0 +1,378 @@
+{
+ "_meta": {
+  "mo_ta": "Bảng mã lỗi L10_C6 (Hàm số, đồ thị và ứng dụng) theo ĐƠN VỊ KIẾN THỨC. Mã đầy đủ = <mã năng lực CÓ mức>.<NN>; NN đếm riêng từng đơn vị (01,02,...). Mã chung .80-.96 xem CHUNG_TOAN.json; 98 = đọc đề chưa kĩ, 99 = bỏ trống, 00 = sai chưa xác định, 97 = hiếm gặp/ngưng. CLAUDE THEM 14/12/2026 (cô Lan ủy quyền quyết khi cô ngủ) - cô Lan duyệt lại. Mới mã hoá các đơn vị đã gắn mã vào phương án nhiễu trong hàm Python; đơn vị còn lại để trạng thái chua_ma_hoa.",
+  "loai": {
+   "KN": "khái niệm",
+   "CT": "công thức",
+   "TT": "quy trình giải",
+   "TD": "tính toán/biến đổi/dấu",
+   "DK": "điều kiện/trường hợp",
+   "DC": "đọc đề/mô hình hóa",
+   "TB": "trình bày/lập luận"
+  },
+  "ma_chung": {
+   "00": "Sai, chưa xác định nguyên nhân",
+   "99": "Bỏ trống, không làm",
+   "98": {
+    "ten": "Đọc đề chưa kĩ (nhầm yêu cầu của đề)",
+    "mo_ta": "Học sinh chọn một khẳng định ĐÚNG khi đề hỏi khẳng định SAI (hoặc không đúng). Lỗi đọc yêu cầu, không gắn với một đơn vị kiến thức cụ thể.",
+    "vi_du_sai": "Đề hỏi 'khẳng định nào SAI' nhưng chọn khẳng định đúng.",
+    "nang_luc": "Giao tiếp toán học - đọc hiểu thông tin toán học trong văn bản viết (Chương trình môn Toán 2018, cấp THPT)",
+    "pham_chat": "Trách nhiệm",
+    "cach_sua": "Gạch chân từ khoá của yêu cầu (đúng / sai / không / khác vectơ đã cho) trước khi chọn đáp án; đọc lại yêu cầu sau khi chọn.",
+    "ghi_chu": "Không tính là hổng kiến thức của đơn vị; chỉ gán khi chắc chắn (chọn khẳng định đúng trong câu hỏi 'sai')."
+   },
+   "97": {
+    "ten": "Lỗi đã phân loại nhưng hiếm gặp (đã ngưng theo dữ liệu)",
+    "mo_ta": "Mã lỗi này đã được phân dạng nhưng qua nhiều lần làm bài không học sinh nào mắc nên đã ngưng (quy tắc 30 lần, 03/12/2026). Khác .00: .00 là sai CHƯA phân loại nguyên nhân.",
+    "cach_sua": "Xem lại phần kiến thức của đơn vị theo đáp án đúng và lời giải của câu.",
+    "ghi_chu": "Chỉ gán tự động cho mã đã có đánh dấu ngung trong bảng mã lỗi; không dùng cho lỗi chưa phân loại (dùng .00)."
+   }
+  }
+ },
+ "L10_C6_B15_086": {
+  "trang_thai": "chua_ma_hoa",
+  "ten_don_vi": "Đơn vị 086 (Bài 15): Nhận biết được những mô hình thực tế (dạng bảng, biểu đồ, công thức) dẫn đến khái niệm hàm số.",
+  "ma_nang_luc": [
+   "L10_C6_B15_NB086"
+  ],
+  "ma": {}
+ },
+ "L10_C6_B15_087": {
+  "trang_thai": "chua_ma_hoa",
+  "ten_don_vi": "Đơn vị 087 (Bài 15): Nhận biết được các khái niệm về hàm số, tập xác định, tập giá trị của hàm số.",
+  "ma_nang_luc": [
+   "L10_C6_B15_NB087"
+  ],
+  "ma": {}
+ },
+ "L10_C6_B15_088": {
+  "trang_thai": "da_ma_hoa",
+  "ten_don_vi": "Đơn vị 088 (Bài 15): Mô tả được các cách cho hàm số bằng bảng, bằng biểu đồ, bằng công thức.",
+  "ma_nang_luc": [
+   "L10_C6_B15_TH088"
+  ],
+  "ma": {
+   "01": {
+    "loai": "TD",
+    "ten": "Quên bình phương x khi tính f(x)",
+    "mo_ta": "Tính $a x_0 + b$ thay cho $a x_0^2 + b$.",
+    "cach_sua": "Luỹ thừa trước, nhân hệ số sau: $f(x_0) = a\\cdot x_0^2 + b$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "02": {
+    "loai": "TD",
+    "ten": "Bình phương cả hệ số với x",
+    "mo_ta": "Tính $(a x_0)^2 + b$ thay vì $a x_0^2 + b$.",
+    "cach_sua": "$x^2$ chỉ bình phương $x$; $a x^2 = a\\cdot(x^2)$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "03": {
+    "loai": "TD",
+    "ten": "Nhầm dấu của hằng số b",
+    "mo_ta": "Thay số xong lại đổi dấu hằng số: $a x_0^2 - b$ thay cho $a x_0^2 + b$.",
+    "cach_sua": "Giữ nguyên dấu của $b$ trong công thức; viết b trong ngoặc khi $b<0$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "04": {
+    "loai": "TD",
+    "ten": "Nhầm dấu kết quả",
+    "mo_ta": "Tính đúng độ lớn nhưng đảo dấu kết quả.",
+    "cach_sua": "Tính $x_0^2 \\ge 0$ trước rồi mới nhân dấu của hệ số $a$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   }
+  }
+ },
+ "L10_C6_B15_089": {
+  "trang_thai": "chua_ma_hoa",
+  "ten_don_vi": "Đơn vị 089 (Bài 15): Nhận biết được đồ thị của hàm số.",
+  "ma_nang_luc": [
+   "L10_C6_B15_NB089"
+  ],
+  "ma": {}
+ },
+ "L10_C6_B15_090": {
+  "trang_thai": "da_ma_hoa",
+  "ten_don_vi": "Đơn vị 090 (Bài 15): Giải thích được các tính chất của hàm số dựa vào đồ thị: khoảng đồng biến, khoảng nghịch biến.",
+  "ma_nang_luc": [
+   "L10_C6_B15_TH090"
+  ],
+  "ma": {
+   "01": {
+    "loai": "KN",
+    "ten": "Nhầm đồng biến với nghịch biến",
+    "mo_ta": "Lấy các khoảng đồ thị đi xuống làm khoảng đồng biến (hoặc ngược lại).",
+    "cach_sua": "Đi từ trái sang phải: đồ thị đi LÊN là đồng biến, đi XUỐNG là nghịch biến.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "02": {
+    "loai": "TT",
+    "ten": "Đếm số khoảng thay vì tính tổng độ dài",
+    "mo_ta": "Trả lời số khoảng đơn điệu thay cho tổng độ dài các khoảng.",
+    "cach_sua": "Đọc kĩ yêu cầu: cộng độ dài từng khoảng $(x_2 - x_1)$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "03": {
+    "loai": "TT",
+    "ten": "Cộng cả khoảng đồng biến và nghịch biến",
+    "mo_ta": "Cộng độ dài của cả hai loại khoảng.",
+    "cach_sua": "Chỉ cộng các khoảng đúng loại mà đề hỏi.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   }
+  }
+ },
+ "L10_C6_B15_091": {
+  "trang_thai": "da_ma_hoa",
+  "ten_don_vi": "Đơn vị 091 (Bài 15): Giải thích được các tính chất của hàm số dựa vào đồ thị: giá trị lớn nhất, giá trị nhỏ nhất của hàm số trên một khoảng.",
+  "ma_nang_luc": [
+   "L10_C6_B15_TH091"
+  ],
+  "ma": {
+   "01": {
+    "loai": "KN",
+    "ten": "Nhầm giá trị lớn nhất với giá trị nhỏ nhất",
+    "mo_ta": "Lấy điểm thấp nhất khi đề hỏi giá trị lớn nhất (hoặc ngược lại).",
+    "cach_sua": "Lớn nhất = tung độ điểm CAO nhất, nhỏ nhất = tung độ điểm THẤP nhất trên đồ thị (hoặc so các giá trị ở đỉnh, đầu mút).",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "02": {
+    "loai": "KN",
+    "ten": "Lấy hoành độ thay vì giá trị của hàm số",
+    "mo_ta": "Trả lời toạ độ $x$ của điểm cao (thấp) nhất hoặc đầu mút của đoạn.",
+    "cach_sua": "Giá trị của hàm số là tung độ $y$, không phải hoành độ $x$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   }
+  }
+ },
+ "L10_C6_B15_092": {
+  "trang_thai": "chua_ma_hoa",
+  "ten_don_vi": "Đơn vị 092 (Bài 15): Vận dụng được kiến thức của hàm số vào giải quyết bài toán thực tiễn.",
+  "ma_nang_luc": [
+   "L10_C6_B15_VD092"
+  ],
+  "ma": {}
+ },
+ "L10_C6_B16_093": {
+  "trang_thai": "da_ma_hoa",
+  "ten_don_vi": "Đơn vị 093 (Bài 16): Thiết lập được bảng giá trị của hàm số bậc hai.",
+  "ma_nang_luc": [
+   "L10_C6_B16_TH093"
+  ],
+  "ma": {
+   "01": {
+    "loai": "TD",
+    "ten": "Quên bình phương x khi lập bảng giá trị",
+    "mo_ta": "Tính $a x + b$ thay cho $a x^2 + b x + c$ (bỏ số hạng bậc hai).",
+    "cach_sua": "Thay $x$ vào đủ ba số hạng: $a x^2 + b x + c$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "02": {
+    "loai": "TD",
+    "ten": "Bỏ dấu âm của giá trị y",
+    "mo_ta": "Cộng giá trị tuyệt đối thay vì giá trị thật của $y$.",
+    "cach_sua": "Giữ nguyên dấu từng giá trị $y$ trong bảng khi cộng.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   }
+  }
+ },
+ "L10_C6_B16_094": {
+  "trang_thai": "da_ma_hoa",
+  "ten_don_vi": "Đơn vị 094 (Bài 16): Lập được bảng biến thiên của hàm số bậc hai.",
+  "ma_nang_luc": [
+   "L10_C6_B16_TH094"
+  ],
+  "ma": {
+   "01": {
+    "loai": "CT",
+    "ten": "Nhầm dấu hoành độ đỉnh",
+    "mo_ta": "Tính $\\dfrac{b}{2a}$ thay cho $-\\dfrac{b}{2a}$.",
+    "cach_sua": "$x_I = -\\dfrac{b}{2a}$; thử lại bằng cách thay vào $f(x)$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "02": {
+    "loai": "KN",
+    "ten": "Lấy tung độ đỉnh thay cho hoành độ",
+    "mo_ta": "Trả lời $y_I$ khi đề hỏi vị trí $x$ đổi chiều biến thiên.",
+    "cach_sua": "Hàm số đổi chiều biến thiên tại hoành độ đỉnh $x_I$, còn $y_I$ là giá trị cực trị.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   }
+  }
+ },
+ "L10_C6_B16_095": {
+  "trang_thai": "chua_ma_hoa",
+  "ten_don_vi": "Đơn vị 095 (Bài 16): Vẽ được đồ thị hàm số bậc hai.",
+  "ma_nang_luc": [
+   "L10_C6_B16_TH095"
+  ],
+  "ma": {}
+ },
+ "L10_C6_B16_096": {
+  "trang_thai": "da_ma_hoa",
+  "ten_don_vi": "Đơn vị 096 (Bài 16): Nhận biết được các tính chất cơ bản của Parabola như đỉnh, trục đối xứng.",
+  "ma_nang_luc": [
+   "L10_C6_B16_NB096"
+  ],
+  "ma": {
+   "01": {
+    "loai": "CT",
+    "ten": "Nhầm dấu hoành độ đỉnh",
+    "mo_ta": "Tính $\\dfrac{b}{2a}$ thay cho $-\\dfrac{b}{2a}$.",
+    "cach_sua": "$x_I = -\\dfrac{b}{2a}$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "02": {
+    "loai": "KN",
+    "ten": "Lấy tung độ đỉnh thay cho hoành độ",
+    "mo_ta": "Trả lời $y_I$ khi đề hỏi hoành độ đỉnh (trục đối xứng).",
+    "cach_sua": "Đỉnh $I(x_I; y_I)$: trục đối xứng là $x = x_I$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   }
+  }
+ },
+ "L10_C6_B16_097": {
+  "trang_thai": "da_ma_hoa",
+  "ten_don_vi": "Đơn vị 097 (Bài 16): Nhận biết được các tính chất của hàm số bậc hai từ đồ thị.",
+  "ma_nang_luc": [
+   "L10_C6_B16_TH097"
+  ],
+  "ma": {
+   "01": {
+    "loai": "KN",
+    "ten": "Nhầm hoành độ với tung độ của đỉnh",
+    "mo_ta": "Trả lời $x_I$ khi hỏi giá trị cực trị, hoặc ngược lại.",
+    "cach_sua": "Giá trị lớn nhất (nhỏ nhất) là $y_I$, đạt tại $x = x_I$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "02": {
+    "loai": "TD",
+    "ten": "Nhầm dấu khi đọc đồ thị",
+    "mo_ta": "Đọc đúng độ lớn nhưng đảo dấu.",
+    "cach_sua": "Quan sát đỉnh nằm bên trái hay bên phải trục tung, phía trên hay dưới trục hoành.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "03": {
+    "loai": "KN",
+    "ten": "Lấy hoành độ giao điểm với trục hoành thay cho đỉnh",
+    "mo_ta": "Trả lời nghiệm của $f(x)=0$ khi đề hỏi về đỉnh.",
+    "cach_sua": "Giao điểm với $Ox$ là nghiệm của $f(x)=0$, còn đỉnh có hoành độ $-\\dfrac{b}{2a}$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   }
+  }
+ },
+ "L10_C6_B16_098": {
+  "trang_thai": "chua_ma_hoa",
+  "ten_don_vi": "Đơn vị 098 (Bài 16): Vận dụng được hàm số bậc hai và đồ thị vào giải quyết một số bài toán thực tiễn.",
+  "ma_nang_luc": [
+   "L10_C6_B16_VD098"
+  ],
+  "ma": {}
+ },
+ "L10_C6_B17_099": {
+  "trang_thai": "chua_ma_hoa",
+  "ten_don_vi": "Đơn vị 099 (Bài 17): Nhận biết được tam thức bậc hai.",
+  "ma_nang_luc": [
+   "L10_C6_B17_NB099"
+  ],
+  "ma": {}
+ },
+ "L10_C6_B17_100": {
+  "trang_thai": "da_ma_hoa",
+  "ten_don_vi": "Đơn vị 100 (Bài 17): Xét được dấu của tam thức bậc hai.",
+  "ma_nang_luc": [
+   "L10_C6_B17_TH100"
+  ],
+  "ma": {
+   "01": {
+    "loai": "TT",
+    "ten": "Đếm thừa một số nguyên (lấy $x_2 - x_1$)",
+    "mo_ta": "Đếm số nguyên trong khoảng $(x_1; x_2)$ ra $x_2 - x_1$ thay cho $x_2 - x_1 - 1$.",
+    "cach_sua": "Số nguyên trong khoảng mở $(x_1; x_2)$ là $x_1+1, \\dots, x_2-1$, gồm $x_2 - x_1 - 1$ số.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "02": {
+    "loai": "DK",
+    "ten": "Quên bỏ hai đầu mút khi dấu ngặt",
+    "mo_ta": "Đếm cả hai đầu mút $x_1, x_2$ dù bất phương trình có dấu ngặt.",
+    "cach_sua": "Dấu $<$ hoặc $>$ không lấy nghiệm của tam thức; chỉ dấu $\\le$, $\\ge$ mới lấy.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   }
+  }
+ },
+ "L10_C6_B17_101": {
+  "trang_thai": "chua_ma_hoa",
+  "ten_don_vi": "Đơn vị 101 (Bài 17): Giải được bất phương trình bậc hai một ẩn.",
+  "ma_nang_luc": [
+   "L10_C6_B17_TH101"
+  ],
+  "ma": {}
+ },
+ "L10_C6_B17_102": {
+  "trang_thai": "da_ma_hoa",
+  "ten_don_vi": "Đơn vị 102 (Bài 17): Giải thích được khoảng nghiệm của bất phương trình bậc hai một ẩn dựa vào đồ thị của hàm số bậc hai tương ứng.",
+  "ma_nang_luc": [
+   "L10_C6_B17_TH102"
+  ],
+  "ma": {
+   "01": {
+    "loai": "TT",
+    "ten": "Đếm thừa một số nguyên (lấy $x_2 - x_1$)",
+    "mo_ta": "Đếm số nghiệm nguyên trong $(x_1; x_2)$ ra $x_2 - x_1$.",
+    "cach_sua": "Số nguyên trong khoảng mở $(x_1; x_2)$ là $x_2 - x_1 - 1$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "02": {
+    "loai": "DK",
+    "ten": "Quên bỏ hai đầu mút khi dấu ngặt",
+    "mo_ta": "Đếm cả hai giao điểm với trục hoành.",
+    "cach_sua": "Bất phương trình ngặt: đồ thị chỉ ở một phía, KHÔNG lấy giao điểm với trục hoành.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   }
+  }
+ },
+ "L10_C6_B17_103": {
+  "trang_thai": "chua_ma_hoa",
+  "ten_don_vi": "Đơn vị 103 (Bài 17): Vận dụng được bất phương trình bậc hai một ẩn vào giải quyết bài toán thực tiễn.",
+  "ma_nang_luc": [
+   "L10_C6_B17_VD103"
+  ],
+  "ma": {}
+ },
+ "L10_C6_B18_104": {
+  "trang_thai": "chua_ma_hoa",
+  "ten_don_vi": "Đơn vị 104 (Bài 18): Giải được phương trình chứa căn thức có dạng $\\sqrt{ax^2+bx+c}=\\sqrt{dx^2+ex+f}$.",
+  "ma_nang_luc": [
+   "L10_C6_B18_TH104"
+  ],
+  "ma": {}
+ },
+ "L10_C6_B18_105": {
+  "trang_thai": "chua_ma_hoa",
+  "ten_don_vi": "Đơn vị 105 (Bài 18): Giải được phương trình chứa căn thức có dạng $\\sqrt{ax^2+bx+c}=dx+e$.",
+  "ma_nang_luc": [
+   "L10_C6_B18_TH105"
+  ],
+  "ma": {}
+ }
+}
