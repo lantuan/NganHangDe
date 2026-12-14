@@ -501,3 +501,34 @@ body.hd-vu-tru .hop-ho-tro a { background: linear-gradient(135deg, #d9b872, #efd
 
 /* Trang chủ, giao diện sáng: tiêu đề khối Liên hệ phải trắng trên nền navy */
 body:not(.trang-vu-tru) #lien-he h3, body:not(.trang-vu-tru) #lien-he h2 { color: #fff !important; }
+
+/* ==========================================================================
+   NỀN MỜ CHO CHỮ (cô Lan 14/12/2026): chữ nằm trực tiếp trên nền sao khó đọc -> mọi nội dung chính của
+   khu giáo viên và các trang học sinh nằm trên một tấm KÍNH MỜ tối (nền ~85%, làm nhoè sao phía sau).
+   Chỉ giao diện "Vũ trụ" (tối); giao diện "Sang trọng" (data-theme="sang-trong") giữ nguyên nền sáng.
+   ========================================================================== */
+html:not([data-theme="sang-trong"]) body.gv-vu-tru > main,
+html:not([data-theme="sang-trong"]) body.bai-vu-tru > main {
+    background: rgba(7, 11, 26, .86);
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    border: 1px solid rgba(217, 184, 114, .22); border-radius: 16px;
+    box-shadow: 0 18px 50px -24px rgba(0, 0, 0, .8);
+    margin-top: 14px; margin-bottom: 14px;
+}
+/* chữ chính và chữ phụ trong tấm kính: đủ sáng (chỉ đặt màu thừa kế, không đè màu riêng của từng thành phần) */
+html:not([data-theme="sang-trong"]) body.gv-vu-tru > main .text-on-surface-variant,
+html:not([data-theme="sang-trong"]) body.gv-vu-tru > main .text-outline,
+html:not([data-theme="sang-trong"]) body.gv-vu-tru > main .text-secondary { color: #d3d7ee; }
+/* thẻ trắng/ngà trong trang học sinh giữ chữ tối (không thừa kế chữ sáng của tấm kính) */
+html:not([data-theme="sang-trong"]) body.bai-vu-tru > main .bg-white,
+html:not([data-theme="sang-trong"]) body.bai-vu-tru > main .bg-slate-50,
+html:not([data-theme="sang-trong"]) body.bai-vu-tru > main .cau-hoi,
+html:not([data-theme="sang-trong"]) body.bai-vu-tru > main .ket-qua { color: #1f2937; }
+/* bảng: thêm nền mờ riêng để dòng chữ luôn có nền (kể cả khi nằm ngoài thẻ) */
+html:not([data-theme="sang-trong"]) body.gv-vu-tru > main table { background: rgba(20, 28, 66, .55); }
+html:not([data-theme="sang-trong"]) body.gv-vu-tru > main table th { background: rgba(217, 184, 114, .18); color: #fff3cf; }
+/* trang học sinh: chữ phụ (vt-phu) và dòng chữ trần đủ sáng trên kính */
+html:not([data-theme="sang-trong"]) body.bai-vu-tru > main .text-slate-500,
+html:not([data-theme="sang-trong"]) body.bai-vu-tru > main .text-slate-600,
+html:not([data-theme="sang-trong"]) body.bai-vu-tru > main .text-gray-500,
+html:not([data-theme="sang-trong"]) body.bai-vu-tru > main .text-gray-600 { color: #d3d7ee !important; }

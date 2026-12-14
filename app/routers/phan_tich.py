@@ -14,7 +14,7 @@ from pydantic import BaseModel
 from app.core import config
 from app.core.lop_config import DANH_SACH_LOP
 from app.core.deps import get_current_user, yeu_cau_giao_vien
-from app.services import han_muc_service, history_service, luyen_tap_service, ma_loi_en, phan_tich_service, profile_service
+from app.services import danh_gia_service, han_muc_service, history_service, luyen_tap_service, ma_loi_en, phan_tich_service, profile_service
 from app.services.i18n_service import lay_ngon_ngu
 from app.services.exam_assembler_service import AssembleError, generate_exam_tu_danh_sach
 
@@ -105,6 +105,31 @@ def phan_tich_lop_endpoint(request: Request, khoi: str | None = None, lop: str |
     tk, goi_y = _thong_ke_lop(khoi, lop, chuong, loai, bai_giao_id)
     return ma_loi_en.dich_phan_hoi({"success": True, "thong_ke": tk, "goi_y": goi_y,
             "luot_hoi_ai": han_muc_service.lay_luot(user.id, "hoi_ai", True)}, lay_ngon_ngu(request))
+
+
+@router.get("/gv/danh-gia", response_class=HTMLResponse)
+def danh_gia_page(request: Request):
+    user = get_current_user(request)
+    chan = yeu_cau_giao_vien(request, user)
+    if chan is not None:
+        return chan
+    return templates.TemplateResponse(request=request, name="teacher/danh_gia.html",
+                                      context={"danh_sach_lop": DANH_SACH_LOP})
+
+
+@router.get("/gv/danh-gia/data")
+def danh_gia_data(request: Request, khoi: str | None = None, lop: str | None = None, chuong: str | None = None,
+                  bai_giao_id: str | None = None, de_id: str | None = None, lan: str = "1"):
+    """4 bảng đánh giá (học sinh / câu / đơn vị / ma trận) cho một lớp, một đề, lần 1 hoặc lần mới nhất. Quy tắc cố định."""
+    user = get_current_user(request)
+    chan = yeu_cau_giao_vien(request, user)
+    if chan is not None:
+        return chan
+    chuong = _chuong_hop_le(chuong)
+    rows = history_service.lay_thong_ke_nang_luc(khoi=khoi or None, lop=lop or None, bai_giao_id=bai_giao_id or None,
+                                                  loai=None if (bai_giao_id or de_id) else "chan_doan")
+    kq = danh_gia_service.tinh(rows, de_id=de_id or None, lan=lan, chuong=chuong)
+    return ma_loi_en.dich_phan_hoi({"success": True, **kq}, lay_ngon_ngu(request))
 
 
 class HoiThemRequest(BaseModel):

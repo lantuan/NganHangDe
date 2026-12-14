@@ -1,0 +1,168 @@
+{% extends "teacher/_base_gv.html" %}
+{% block title %}Đánh giá theo bảng{% endblock %}
+{% block content %}
+<style>
+  .dg-khung { background: rgba(7, 11, 26, .88); border: 1px solid rgba(217, 184, 114, .3); border-radius: 12px; padding: 16px; margin-bottom: 20px; }
+  .dg-bang { width: 100%; border-collapse: collapse; font-size: 14px; color: #f6f1e3; }
+  .dg-bang th { background: rgba(217, 184, 114, .22); color: #fff3cf; text-align: left; padding: 8px 10px; position: sticky; top: 0; white-space: nowrap; }
+  .dg-bang td { padding: 7px 10px; border-top: 1px solid rgba(255, 255, 255, .14); vertical-align: top; }
+  .dg-bang tr:hover td { background: rgba(255, 255, 255, .06); }
+  .dg-cuon { overflow-x: auto; max-height: 70vh; }
+  .dg-yeu { background: #fecaca; color: #1f2937; font-weight: 600; }
+  .dg-cung { background: #fde68a; color: #1f2937; font-weight: 600; }
+  .dg-vung { background: #bbf7d0; color: #1f2937; font-weight: 600; }
+  .dg-trong { color: #8f96bd; text-align: center; }
+  .dg-ct { text-align: center; white-space: nowrap; }
+  .dg-nut { padding: 5px 14px; border: 1px solid rgba(217, 184, 114, .6); border-radius: 9999px; color: #efdcab; background: rgba(7, 11, 26, .6); cursor: pointer; }
+  .dg-nut:hover { background: rgba(217, 184, 114, .22); }
+  .dg-loc { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .dg-loc label { color: #eae6d6; font-weight: 600; }
+  .dg-tab { padding: 7px 16px; border-radius: 9999px; border: 1px solid rgba(217, 184, 114, .5); color: #efdcab; background: rgba(7, 11, 26, .75); cursor: pointer; }
+  .dg-tab.dang { background: #d9b872; color: #1b1405; font-weight: 700; }
+  .dg-ghi-chu { color: #eae6d6; }
+</style>
+
+<h1 class="font-headline-lg text-headline-lg mb-stack-sm">Đánh giá theo bảng</h1>
+<div class="dg-khung dg-ghi-chu">
+Bốn bảng tính bằng quy tắc cố định từ bài làm đã chấm (không dùng AI). Nhóm màu theo tỉ lệ đúng:
+<span class="dg-yeu" style="padding:1px 8px;border-radius:4px">Yếu &lt; 50%</span>
+<span class="dg-cung" style="padding:1px 8px;border-radius:4px">Cần củng cố 50&ndash;75%</span>
+<span class="dg-vung" style="padding:1px 8px;border-radius:4px">Vững &ge; 75%</span>.
+Câu Đúng/Sai tính theo từng ý (19a, 19b, ...). Chọn &ldquo;Lần 1&rdquo; để xem kết quả lần làm đầu tiên của mỗi học sinh.
+</div>
+
+<div class="dg-khung">
+  <div class="dg-loc">
+    <label for="khoi">Khối</label>
+    <select id="khoi"><option value="">Tất cả</option>{% for khoi in danh_sach_lop.keys() %}<option value="{{ khoi }}">{{ khoi }}</option>{% endfor %}</select>
+    <label for="lop">Lớp</label>
+    <select id="lop"><option value="">Tất cả</option></select>
+    <label for="bg">Bài giao</label>
+    <select id="bg" style="max-width:300px"><option value="">Đề chẩn đoán có nhiều bạn làm nhất</option></select>
+    <label for="chuong">Chương</label>
+    <input id="chuong" placeholder="vd L10_C4" value="L10_C4" size="10">
+    <label for="lan">Lần</label>
+    <select id="lan"><option value="1">Lần 1 (lần đầu)</option><option value="moi">Lần mới nhất</option></select>
+    <button type="button" class="dg-nut" onclick="tai()">Xem</button>
+  </div>
+</div>
+
+<div id="tong" class="dg-khung dg-ghi-chu" style="display:none"></div>
+
+<div class="dg-loc" style="margin-bottom:12px" id="tabs" hidden>
+  <button type="button" class="dg-tab dang" data-t="hs" onclick="chonTab('hs')">1. Từng học sinh</button>
+  <button type="button" class="dg-tab" data-t="mt" onclick="chonTab('mt')">2. Ma trận học sinh × đơn vị</button>
+  <button type="button" class="dg-tab" data-t="dv" onclick="chonTab('dv')">3. Từng đơn vị kiến thức</button>
+  <button type="button" class="dg-tab" data-t="cau" onclick="chonTab('cau')">4. Từng câu</button>
+</div>
+
+<div id="thong-bao" class="dg-khung dg-ghi-chu">Chọn lớp rồi bấm Xem.</div>
+<div id="p-hs" class="dg-khung" style="display:none"></div>
+<div id="p-mt" class="dg-khung" style="display:none"></div>
+<div id="p-dv" class="dg-khung" style="display:none"></div>
+<div id="p-cau" class="dg-khung" style="display:none"></div>
+{% include "student/mathjax.html" %}
+<script>
+const DS_LOP = {{ danh_sach_lop | tojson }};
+const NHOM = {yeu: ["dg-yeu", "Yếu"], can_cung_co: ["dg-cung", "Cần củng cố"], vung: ["dg-vung", "Vững"], trong: ["dg-trong", "-"]};
+let DU_LIEU = null;
+function e(s) { const d = document.createElement("div"); d.textContent = s == null ? "" : String(s); return d.innerHTML; }
+function pc(x) { return x == null ? "-" : Math.round(x * 100) + "%"; }
+function loi(l) { return (l || []).map(x => e(x.ma) + (x.ten ? " - " + e(x.ten) : "") + " (" + x.so + ")").join("<br>"); }
+function loiText(l) { return (l || []).map(x => x.ma + (x.ten ? " - " + x.ten : "") + " (" + x.so + ")").join(" | "); }
+function dvNgan(d) { return String(d || "").replace(/^L\d+_C\d+_/, ""); }
+
+const khoiEl = document.getElementById("khoi"), lopEl = document.getElementById("lop"), bgEl = document.getElementById("bg");
+khoiEl.addEventListener("change", function () {
+  lopEl.innerHTML = '<option value="">Tất cả</option>';
+  (DS_LOP[this.value] || []).forEach(l => lopEl.insertAdjacentHTML("beforeend", '<option value="' + e(l) + '">' + e(l) + "</option>"));
+  napBaiGiao();
+});
+lopEl.addEventListener("change", napBaiGiao);
+async function napBaiGiao() {
+  bgEl.innerHTML = '<option value="">Đề chẩn đoán có nhiều bạn làm nhất</option>';
+  const q = new URLSearchParams({khoi: khoiEl.value, lop: lopEl.value});
+  [...q.keys()].forEach(k => { if (!q.get(k)) q.delete(k); });
+  try {
+    const d = await (await fetch("/gv/thong-ke/bai-giao?" + q)).json();
+    (d.bai_giao || []).forEach(b => bgEl.insertAdjacentHTML("beforeend",
+      '<option value="' + e(b.id) + '">' + e(b.tieu_de) + " (" + e(b.khoi) + e(b.lop) + ", " + e(b.ngay) + ")</option>"));
+  } catch (x) { /* bỏ qua: vẫn xem được theo đề chẩn đoán */ }
+}
+
+function chonTab(t) {
+  document.querySelectorAll(".dg-tab").forEach(b => b.classList.toggle("dang", b.dataset.t === t));
+  ["hs", "mt", "dv", "cau"].forEach(k => document.getElementById("p-" + k).style.display = (k === t ? "block" : "none"));
+}
+function csv(ten, hang) {
+  const q = v => '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"';
+  const blob = new Blob(["﻿" + hang.map(r => r.map(q).join(",")).join("\r\n")], {type: "text/csv;charset=utf-8"});
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = ten + ".csv";
+  document.body.appendChild(a); a.click(); a.remove();
+}
+window.CSV_HANG = {};
+function nutCsv(khoa, ten) { return '<button type="button" class="dg-nut" style="margin-bottom:8px" onclick="csv(\'' + ten + '\', CSV_HANG[\'' + khoa + '\'])">Tải bảng này (.csv, mở bằng Excel)</button>'; }
+
+async function tai() {
+  const q = new URLSearchParams({khoi: khoiEl.value, lop: lopEl.value, bai_giao_id: bgEl.value, chuong: chuong.value.trim(), lan: lan.value});
+  [...q.keys()].forEach(k => { if (!q.get(k)) q.delete(k); });
+  const tb = document.getElementById("thong-bao"); tb.style.display = "block"; tb.textContent = "Đang tải...";
+  const r = await fetch("/gv/danh-gia/data?" + q);
+  if (!r.ok) { tb.textContent = "Không tải được (" + r.status + ")."; return; }
+  const d = await r.json(); DU_LIEU = d;
+  if (!d.co_du_lieu) { tb.textContent = "Chưa có bài làm đã chấm cho lựa chọn này."; return; }
+  tb.style.display = "none"; document.getElementById("tabs").hidden = false;
+  const tong = document.getElementById("tong"); tong.style.display = "block";
+  tong.innerHTML = "<b>" + d.so_hs + " học sinh</b> · " + (d.lan === "1" ? "kết quả lần làm đầu tiên" : "kết quả lần làm gần nhất") +
+    (d.diem_tb != null ? " · điểm trung bình <b>" + d.diem_tb + "</b>" : "") + (d.chuong ? " · chương " + e(d.chuong) : "");
+  veHs(d); veMt(d); veDv(d); veCau(d); chonTab("hs");
+  if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise();
+}
+
+function veHs(d) {
+  const csvH = [["STT", "Họ tên", "Điểm", "Số ý/câu đúng", "Tổng", "Tỉ lệ", "Đơn vị yếu", "Lỗi hay gặp", "Nên ôn trước"]];
+  let h = '<h2 class="font-headline-md mb-2">Bảng 1. Từng học sinh</h2>' + nutCsv("hs", "bang_hoc_sinh") + '<div class="dg-cuon"><table class="dg-bang"><tr><th>STT</th><th>Họ tên</th><th>Điểm</th><th>Đúng/Tổng</th><th>Tỉ lệ</th><th>Đơn vị yếu</th><th>Lỗi hay gặp</th><th>Nên ôn trước</th></tr>';
+  d.theo_hoc_sinh.forEach((x, i) => {
+    const nh = x.ti_le == null ? "trong" : (x.ti_le < 0.5 ? "yeu" : x.ti_le < 0.75 ? "can_cung_co" : "vung");
+    h += "<tr><td>" + (i + 1) + "</td><td><b>" + e(x.ho_ten) + "</b></td><td class='dg-ct'>" + (x.diem == null ? "-" : e(x.diem)) + "</td><td class='dg-ct'>" + x.so_dung + "/" + x.so_muc +
+      "</td><td class='dg-ct " + NHOM[nh][0] + "'>" + pc(x.ti_le) + "</td><td>" + e(x.don_vi_yeu.map(dvNgan).join(", ")) + "</td><td>" + (loi(x.loi_hay_gap) || "-") + "</td><td>" + e(x.nen_on.map(dvNgan).join(", ")) + "</td></tr>";
+    csvH.push([i + 1, x.ho_ten, x.diem, x.so_dung, x.so_muc, pc(x.ti_le), x.don_vi_yeu.map(dvNgan).join(", "), loiText(x.loi_hay_gap), x.nen_on.map(dvNgan).join(", ")]);
+  });
+  CSV_HANG.hs = csvH; document.getElementById("p-hs").innerHTML = h + "</table></div>";
+}
+
+function veMt(d) {
+  const m = d.ma_tran, csvH = [["Họ tên"].concat(m.cot.map(dvNgan))];
+  let h = '<h2 class="font-headline-md mb-2">Bảng 2. Ma trận học sinh × đơn vị kiến thức</h2><p class="dg-ghi-chu" style="margin-bottom:8px">Mỗi ô là số ý/câu đúng / tổng số ý/câu của đơn vị đó. Ô trống: học sinh không có câu thuộc đơn vị này.</p>' + nutCsv("mt", "ma_tran_hoc_sinh_don_vi") + '<div class="dg-cuon"><table class="dg-bang"><tr><th>Họ tên</th>' + m.cot.map(c => "<th class='dg-ct'>" + e(dvNgan(c)) + "</th>").join("") + "</tr>";
+  m.hang.forEach(x => {
+    h += "<tr><td><b>" + e(x.ho_ten) + "</b></td>";
+    const dong = [x.ho_ten];
+    x.o.forEach(o => { if (!o) { h += "<td class='dg-trong'>-</td>"; dong.push(""); } else { h += "<td class='dg-ct " + NHOM[o[2]][0] + "'>" + o[0] + "/" + o[1] + "</td>"; dong.push(o[0] + "/" + o[1]); } });
+    csvH.push(dong); h += "</tr>";
+  });
+  CSV_HANG.mt = csvH; document.getElementById("p-mt").innerHTML = h + "</table></div>";
+}
+
+function veDv(d) {
+  const csvH = [["Đơn vị", "Đúng", "Tổng", "Tỉ lệ đúng", "Nhóm", "Số HS", "Số HS yếu", "HS yếu", "Lỗi gốc"]];
+  let h = '<h2 class="font-headline-md mb-2">Bảng 3. Từng đơn vị kiến thức (yếu nhất xếp trước)</h2>' + nutCsv("dv", "bang_don_vi") + '<div class="dg-cuon"><table class="dg-bang"><tr><th>Đơn vị</th><th>Đúng/Tổng</th><th>Tỉ lệ đúng</th><th>Nhóm</th><th>HS yếu</th><th>Tên các bạn yếu</th><th>Lỗi gốc phổ biến</th></tr>';
+  d.theo_don_vi.forEach(x => {
+    h += "<tr><td><b>" + e(dvNgan(x.don_vi)) + "</b></td><td class='dg-ct'>" + x.so_dung + "/" + x.so_muc + "</td><td class='dg-ct " + NHOM[x.nhom][0] + "'>" + pc(x.ti_le) + "</td><td class='dg-ct'>" + NHOM[x.nhom][1] +
+      "</td><td class='dg-ct'>" + x.so_hs_yeu + "/" + x.so_hs + "</td><td>" + e(x.hs_yeu.join(", ") || "-") + "</td><td>" + (loi(x.loi_goc) || "-") + "</td></tr>";
+    csvH.push([dvNgan(x.don_vi), x.so_dung, x.so_muc, pc(x.ti_le), NHOM[x.nhom][1], x.so_hs, x.so_hs_yeu, x.hs_yeu.join(", "), loiText(x.loi_goc)]);
+  });
+  CSV_HANG.dv = csvH; document.getElementById("p-dv").innerHTML = h + "</table></div>";
+}
+
+function veCau(d) {
+  const csvH = [["Câu/ý", "Loại", "Đơn vị", "Mức", "Đáp án đúng", "Đúng", "Tổng", "Tỉ lệ đúng", "Đáp án sai nhiều nhất", "Lỗi phổ biến"]];
+  let h = '<h2 class="font-headline-md mb-2">Bảng 4. Từng câu (Đúng/Sai: từng ý)</h2>' + nutCsv("cau", "bang_tung_cau") + '<div class="dg-cuon"><table class="dg-bang"><tr><th>Câu/ý</th><th>Loại</th><th>Đơn vị</th><th>Mức</th><th>Đáp án đúng</th><th>Đúng/Tổng</th><th>Tỉ lệ đúng</th><th>Học sinh chọn sai nhiều nhất</th><th>Lỗi phổ biến</th></tr>';
+  d.theo_cau.forEach(x => {
+    h += "<tr><td><b>" + e(x.nhan) + "</b></td><td class='dg-ct'>" + e(x.loai) + "</td><td>" + e(dvNgan(x.don_vi)) + "</td><td class='dg-ct'>" + e(x.muc) + "</td><td class='dg-ct'>" + e(x.dap_an) +
+      "</td><td class='dg-ct'>" + x.so_dung + "/" + x.so_hs + "</td><td class='dg-ct " + NHOM[x.nhom][0] + "'>" + pc(x.ti_le) + "</td><td>" + e(x.sai_nhieu_nhat || "-") + "</td><td>" + (loi(x.loi_pho_bien) || "-") + "</td></tr>";
+    csvH.push([x.nhan, x.loai, dvNgan(x.don_vi), x.muc, x.dap_an, x.so_dung, x.so_hs, pc(x.ti_le), x.sai_nhieu_nhat, loiText(x.loi_pho_bien)]);
+  });
+  CSV_HANG.cau = csvH; document.getElementById("p-cau").innerHTML = h + "</table></div>";
+}
+</script>
+{% endblock %}
