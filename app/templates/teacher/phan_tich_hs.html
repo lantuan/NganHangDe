@@ -4,16 +4,18 @@
 {# Lớp -> Phân tích học sinh (gói 2, 15/12/2026). Quy tắc cố định, không AI.
    Dữ liệu: /gv/lop/hoc-sinh/ds, /gv/lop/hoc-sinh/data, /gv/lop/hoc-sinh/lan (xem app/routers/phan_tich.py). #}
 <style>
-  :root { --k-bg: rgba(255, 255, 255, .97); --k-bd: #d9c9a0; --k-tx: #1f2937; --k-td: #6b4e0f; --k-th: #efe3c2; --k-thx: #3b2f0b; --k-line: #e5e7eb; --k-hov: #f7f3e6;
+  :root { --k-bg: rgba(255, 255, 255, .97); --k-bd: #d9c9a0; --k-tx: #1f2937; --k-td: #6b4e0f; --k-th: #efe3c2; --k-thx: #3b2f0b; --k-line: #9ca3af; --k-hov: #f7f3e6;
           --k-nbd: #b8923a; --k-ntx: #6b4e0f; --k-nbg: #fff; --k-mute: #6b7280; --k-lnk: #1d4ed8; --k-the: rgba(128, 128, 128, .07); --k-theb: rgba(128, 128, 128, .35); }
-  html:not([data-theme="sang-trong"]) { --k-bg: rgba(7, 11, 26, .88); --k-bd: rgba(217, 184, 114, .3); --k-tx: #f6f1e3; --k-td: #fff3cf; --k-th: #3a3526; --k-thx: #fff3cf; --k-line: rgba(255, 255, 255, .14);
+  html:not([data-theme="sang-trong"]) { --k-bg: rgba(7, 11, 26, .88); --k-bd: rgba(217, 184, 114, .3); --k-tx: #f6f1e3; --k-td: #fff3cf; --k-th: #3a3526; --k-thx: #fff3cf; --k-line: rgba(255, 255, 255, .38);
           --k-hov: rgba(255, 255, 255, .06); --k-nbd: rgba(217, 184, 114, .6); --k-ntx: #efdcab; --k-nbg: rgba(7, 11, 26, .6); --k-mute: #8f96bd; --k-lnk: #fff3cf; --k-the: rgba(255, 255, 255, .04); --k-theb: rgba(255, 255, 255, .18); }
   .hs-khung { background: var(--k-bg); border: 1px solid var(--k-bd); border-radius: 12px; padding: 16px; margin-bottom: 20px; color: var(--k-tx); }
   .hs-khung select, .hs-khung input { background: #fff; color: #111; border: 1px solid #b9b9c4; border-radius: 6px; padding: 3px 6px; }
   .hs-bang { width: 100%; border-collapse: collapse; font-size: 14px; color: var(--k-tx); }
   .hs-bang th { background: var(--k-th); color: var(--k-thx); text-align: left; padding: 8px 10px; position: sticky; top: 0; z-index: 1; white-space: nowrap; }
-  .hs-bang td { padding: 7px 10px; border-top: 1px solid var(--k-line); vertical-align: top; }
-  .hs-bang tr:hover td { background: var(--k-hov); }
+  .hs-bang th, .hs-bang td { border: 1px solid var(--k-line); }
+  .hs-bang td { padding: 7px 10px; vertical-align: top; }
+  /* Rê chuột chỉ làm đậm nhẹ (phủ lớp xám mờ lên trên), KHÔNG thay màu nền nên ô Yếu/Cần củng cố/Vững vẫn giữ màu */
+  .hs-bang tr:hover td { box-shadow: inset 0 0 0 999px rgba(128, 128, 128, .2); }
   .hs-cuon { overflow-x: auto; max-height: 66vh; }
   .m-yeu { background: #fecaca; color: #1f2937; font-weight: 600; }
   .m-cung { background: #fde68a; color: #1f2937; font-weight: 600; }
