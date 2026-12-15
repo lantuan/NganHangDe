@@ -83,6 +83,15 @@ def _khong_latex(t):
     return t.replace("$", "").replace("{", "").replace("}", "").replace("  ", " ").strip()
 
 
+def _sua_bieu_do(ch, ngang=True):
+    """Tiêu đề không đè lên trục; biểu đồ ngang đảo thứ tự dòng thì đưa trục số xuống dưới."""
+    if ch.title is not None:
+        ch.title.overlay = False
+    if ngang:
+        ch.y_axis.crosses = "max"
+    ch.y_axis.majorGridlines = None
+
+
 class _Trang:
     """Một sheet đọc từ trên xuống: tiêu đề, biểu đồ, rồi các bảng nhỏ nối tiếp nhau."""
 
@@ -202,6 +211,7 @@ def lop_xlsx(kq: dict, khoi: str = "", lop: str = "", chua_lam=None, ma: dict | 
         pt.graphicalProperties.solidFill = "E0605A" if isinstance(dm, (int, float)) and dm < 5 else ("E3A23C" if isinstance(dm, (int, float)) and dm < 6.5 else ("C9A85C" if isinstance(dm, (int, float)) and dm < 8 else "4CAE74"))
         sr.dPt.append(pt)
     ch.width = 26; ch.height = 9
+    _sua_bieu_do(ch, ngang=False)
     t.ws.add_chart(ch, "H4")
     t.xong()
 
@@ -223,6 +233,7 @@ def lop_xlsx(kq: dict, khoi: str = "", lop: str = "", chua_lam=None, ma: dict | 
     for i, x in enumerate(dv):
         pt = DataPoint(idx=i); pt.graphicalProperties.solidFill = _MAU_DAM.get(x["nhom"], "9CA3AF"); chd.series[0].dPt.append(pt)
     chd.gapWidth = 40; chd.width = 22; chd.height = max(7, min(0.55 * len(dv) + 3, 16))
+    _sua_bieu_do(chd)
     t.ws.add_chart(chd, "A4")
     mt = kq.get("ma_tran") or {}
     cot = mt.get("cot") or []
@@ -249,6 +260,7 @@ def lop_xlsx(kq: dict, khoi: str = "", lop: str = "", chua_lam=None, ma: dict | 
     chl.dataLabels = DataLabelList(); chl.dataLabels.showVal = True
     chl.dataLabels.showSerName = False; chl.dataLabels.showCatName = False; chl.dataLabels.showLegendKey = False
     chl.series[0].graphicalProperties.solidFill = "D9566F"; chl.gapWidth = 40; chl.width = 22; chl.height = 9
+    _sua_bieu_do(chl)
     t.ws.add_chart(chl, "A4")
     ml = kq.get("ma_tran_loi") or {}
     t.bang([ten_cot] + [_ma(x) for x in ml.get("cot") or []],
@@ -274,9 +286,39 @@ def lop_xlsx(kq: dict, khoi: str = "", lop: str = "", chua_lam=None, ma: dict | 
         for i, x in enumerate(dh):
             pt = DataPoint(idx=i); pt.graphicalProperties.solidFill = _MAU_DAM.get(x["nhom"], "9CA3AF"); cho.series[0].dPt.append(pt)
         cho.gapWidth = 40; cho.width = 22; cho.height = max(6, min(0.6 * len(dh) + 3, 14))
+        _sua_bieu_do(cho)
         t.ws.add_chart(cho, f"A{t.dong}")
     t.xong()
 
+    # ---- Phương án học sinh chọn: cột là câu/ý, hàng là học sinh
+    pa = kq.get("phuong_an") or {}
+    cot_pa = pa.get("cot") or []
+    hang_pa = sorted(pa.get("hang") or [], key=lambda h: T(h["ho_ten"]))
+    t = _Trang(wb, "Phương án chọn", "Phương án từng học sinh chọn",
+               "Ô xanh = chọn đúng, ô hồng = chọn sai. Câu nhiều lựa chọn/trả lời ngắn: ghi đáp án em chọn; câu Đúng/Sai: Đ hoặc S theo từng ý (ví dụ 5a, 5b).")
+    t.ws.cell(4, 1, ten_cot)
+    t.ws.cell(5, 1, "Đáp án đúng")
+    t.ws.cell(6, 1, "Tỉ lệ đúng")
+    for j, cc in enumerate(cot_pa):
+        t.ws.cell(4, j + 2, cc["nhan"]); t.ws.cell(5, j + 2, cc["dap_an"])
+        so_dung = sum(1 for h in hang_pa if h["o"][j] and h["o"][j][1]); so_hs = sum(1 for h in hang_pa if h["o"][j])
+        t.ws.cell(6, j + 2, so_dung / so_hs if so_hs else None).number_format = "0%"
+    for i, h in enumerate(hang_pa):
+        t.ws.cell(7 + i, 1, T(h["ho_ten"]))
+        for j, o in enumerate(h["o"]):
+            c = t.ws.cell(7 + i, j + 2, None if not o else ("-" if o[0] == "(bỏ trống)" else o[0]))
+            if o:
+                c.fill = PatternFill("solid", fgColor="DCFCE7" if o[1] else "FEE2E2")
+    for r in range(4, 7 + len(hang_pa)):
+        for j in range(len(cot_pa) + 1):
+            c = t.ws.cell(r, j + 1)
+            c.border = _KHUNG; c.alignment = Alignment(horizontal="center" if j else "left")
+            if r <= 6:
+                c.font = Font(bold=(r in (4, 5) or j == 0)); c.fill = _TIEU_DE if r == 4 else (PatternFill("solid", fgColor="F3F4F6") if r < 7 else c.fill)
+    t.ws.column_dimensions["A"].width = 16
+    for j in range(len(cot_pa)):
+        t.ws.column_dimensions[get_column_letter(j + 2)].width = 6.5
+    t.ws.freeze_panes = "B7"
     # ---- Phụ lục: từng câu
     cau = kq.get("theo_cau") or []
     t = _Trang(wb, "Phụ lục từng câu", "Phụ lục: tỉ lệ đúng từng câu/ý", "Dùng khi cần xem câu nào cả lớp làm yếu.")
@@ -304,6 +346,7 @@ def _thanh(t, tieu, d, c, cot_nhan, cot_gt, anchor, mau=None, phan_tram=False, d
             pt = DataPoint(idx=i); pt.graphicalProperties.solidFill = m; ch.series[0].dPt.append(pt)
     n = c - d + 1
     ch.gapWidth = 40; ch.width = rong; ch.height = max(6, min(0.55 * n + 3, 14))
+    _sua_bieu_do(ch, ngang=not doc)
     t.ws.add_chart(ch, anchor)
     return int(ch.height * 2) + 2
 

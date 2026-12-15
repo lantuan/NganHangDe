@@ -106,12 +106,14 @@ def tinh(rows: list[dict], de_id: str | None = None, lan: str = "1", chuong: str
     ma_tran, hang_hs = {}, []
     so_lan_lam = Counter(r["student_id"] for r in rows if r.get("de_thi_id") == de_id)
     loi_lop = defaultdict(lambda: {"so": 0, "hs": set(), "dv": Counter()})      # mã lỗi -> thống kê cả lớp
+    pa_hs = {}                                                                    # student_id -> {nhãn câu/ý: [lựa chọn, đúng?]}
     ma_hs_tat_ca = {}                                                             # student_id -> Counter mã lỗi
 
     for r in sorted(lan_lam, key=lambda r: ((r["ho_ten"] or "").split() or [""])[-1:] + [r["ho_ten"] or ""]):
         muc = [m for c in (r.get("chi_tiet_bai_lam") or []) for m in _muc_cau(c) if trong_chuong(m["mnl"])]
         dv_hs = defaultdict(lambda: [0, 0])          # đơn vị -> [đúng, tổng]
         ma_hs = Counter()
+        pa_hs[r["student_id"]] = {m["nhan"]: [m["tra_loi"], bool(m["dung"])] for m in muc}
         for m in muc:
             q = theo_cau[m["nhan"]]
             q.update(mnl=m["mnl"], loai=m["loai"], dap_an=m["dap_an"], stt=m["stt"], y=m["y"])
@@ -220,6 +222,9 @@ def tinh(rows: list[dict], de_id: str | None = None, lan: str = "1", chuong: str
         "co_du_lieu": True, "de_id": de_id, "lan": "moi" if lan == "moi" else "1", "chuong": chuong,
         "so_hs": len(hang_hs), "diem_tb": round(sum(diem) / len(diem), 2) if diem else None,
         "theo_hoc_sinh": hang_hs, "theo_cau": cau, "theo_don_vi": don_vi,
+        "phuong_an": {"cot": [{"nhan": c["nhan"], "dap_an": c["dap_an"]} for c in cau],
+                      "hang": [{"student_id": h["student_id"], "ho_ten": h["ho_ten"], "o": [pa_hs.get(h["student_id"], {}).get(c["nhan"]) for c in cau]}
+                               for h in hang_hs]},
         "loi_chung": loi_chung, "ma_tran_loi": ma_tran_loi, "dv_loi": dv_loi, "dinh_huong": dinh_huong,
         "ma_tran": {"cot": cot, "hang": [{"ho_ten": h["ho_ten"], "o": [ma_tran[h["student_id"]].get(dv) for dv in cot]}
                                          for h in hang_hs]},
