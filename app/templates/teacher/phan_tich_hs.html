@@ -71,6 +71,7 @@
     <label for="hs">Học sinh</label>
     <select id="hs" style="min-width:220px"><option value="">Chọn học sinh</option></select>
     <button type="button" class="hs-nut hs-chinh" onclick="taiHs()">Xem</button>
+    <button type="button" class="hs-nut" onclick="xuatExcelHs()">Xuất Excel</button>
   </div>
 </div>
 
@@ -123,6 +124,13 @@ window.addEventListener("load", async function () {
 function chonBuoc(n) {
   document.querySelectorAll(".hs-buoc").forEach(b => b.classList.toggle("dang", +b.dataset.b === n));
   [1, 2, 3].forEach(k => document.getElementById("b" + k).style.display = (k === n ? "block" : "none"));
+}
+
+function xuatExcelHs() {
+  if (!hE.value) { alert("Hãy chọn một học sinh."); return; }
+  const q = new URLSearchParams({student_id: hE.value, ten: hE.options[hE.selectedIndex].text, lop: (kE.value + " " + lE.value).trim()});
+  const ch = document.getElementById("ch"); if (ch && ch.value) q.set("chuong", ch.value);
+  window.location.href = "/gv/lop/hoc-sinh/xlsx?" + q;
 }
 
 async function taiHs(chuong) {

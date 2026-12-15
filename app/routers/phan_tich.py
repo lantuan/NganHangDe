@@ -7,14 +7,14 @@ Hàm khai báo `def` (không `async def`) để FastAPI chạy trong thread pool
 """
 import httpx
 from fastapi import APIRouter, HTTPException, Request
-from fastapi.responses import RedirectResponse, HTMLResponse
+from fastapi.responses import RedirectResponse, HTMLResponse, Response
 from fastapi.templating import Jinja2Templates
 from pydantic import BaseModel
 
 from app.core import config
 from app.core.lop_config import DANH_SACH_LOP
 from app.core.deps import get_current_user, yeu_cau_giao_vien
-from app.services import danh_gia_service, phan_tich_hs_service, han_muc_service, history_service, luyen_tap_service, ma_loi_en, phan_tich_service, profile_service
+from app.services import ma_hoc_sinh_service, xuat_excel_service, danh_gia_service, phan_tich_hs_service, han_muc_service, history_service, luyen_tap_service, ma_loi_en, phan_tich_service, profile_service
 from app.services.i18n_service import lay_ngon_ngu
 from app.services.exam_assembler_service import AssembleError, generate_exam_tu_danh_sach
 
@@ -214,6 +214,41 @@ def hs_mot_lan(request: Request, id: str):
         traceback.print_exc()
         return {"success": False, "loi": f"{type(e).__name__}: {e}"}
     return ma_loi_en.dich_phan_hoi({"success": True, **kq}, lay_ngon_ngu(request))
+
+
+def _tra_xlsx(noi_dung: bytes, ten_file: str):
+    from urllib.parse import quote
+    return Response(noi_dung, media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                    headers={"Content-Disposition": "attachment; filename*=UTF-8''" + quote(ten_file)})
+
+
+@router.get("/gv/lop/phan-tich/xlsx")
+def xuat_excel_lop(request: Request, khoi: str | None = None, lop: str | None = None, chuong: str | None = None,
+                   bai_giao_id: str | None = None, de_id: str | None = None, lan: str = "1"):
+    """Excel đầy đủ của trang Phân tích lớp (cùng số liệu với màn hình)."""
+    kq = danh_gia_data(request, khoi, lop, chuong, bai_giao_id, de_id, lan)
+    if not isinstance(kq, dict):
+        return kq
+    if not kq.get("co_du_lieu"):
+        raise HTTPException(404, kq.get("loi") or "Chưa có dữ liệu để xuất.")
+    data = xuat_excel_service.lop_xlsx(kq, khoi or "", lop or "", ma=ma_hoc_sinh_service.bang_ma(kq.get("theo_hoc_sinh") or [], khoi or "", lop or ""))
+    return _tra_xlsx(data, f"Phan_tich_lop_{khoi or ''}{lop or ''}.xlsx")
+
+
+@router.get("/gv/lop/hoc-sinh/xlsx")
+def xuat_excel_hoc_sinh(request: Request, student_id: str, chuong: str | None = None, ten: str = "", lop: str = ""):
+    """Excel đầy đủ của trang Phân tích học sinh (kèm từng câu của mọi lần làm)."""
+    kq = hs_du_lieu(request, student_id, chuong)
+    if not isinstance(kq, dict):
+        return kq
+    if not kq.get("co_du_lieu"):
+        raise HTTPException(404, kq.get("loi") or "Học sinh này chưa có bài làm.")
+    rows = history_service.lay_lich_su_day_du(student_id)
+    tieu_de = history_service.lay_tieu_de_cac_de([r.get("de_thi_id") for r in rows])
+    khoi_l, _, lop_l = lop.partition(" ")
+    ma = ma_hoc_sinh_service.ma_cua(student_id, khoi_l, lop_l)
+    data = xuat_excel_service.hs_xlsx(kq, rows, tieu_de, ten, lop, ma)
+    return _tra_xlsx(data, "Phan_tich_" + (ma or (ten or "hoc_sinh").replace(" ", "_")) + ".xlsx")
 
 
 @router.get("/gv/danh-gia/data")

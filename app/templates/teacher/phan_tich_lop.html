@@ -67,6 +67,7 @@
     <label for="lan">Lần</label>
     <select id="lan"><option value="1">Lần 1</option><option value="moi">Lần mới nhất</option></select>
     <button type="button" class="pt-nut pt-chinh" onclick="tai()">Xem</button>
+    <button type="button" class="pt-nut" onclick="xuatExcel()">Xuất Excel</button>
   </div>
 </div>
 
@@ -123,6 +124,12 @@ window.addEventListener("load", async function () {
 function chonBuoc(n) {
   document.querySelectorAll(".pt-buoc").forEach(b => b.classList.toggle("dang", +b.dataset.b === n));
   [1, 2, 3, 4].forEach(k => document.getElementById("b" + k).style.display = (k === n ? "block" : "none"));
+}
+
+function xuatExcel() {
+  const q = new URLSearchParams({khoi: kE.value, lop: lE.value, bai_giao_id: bE.value, chuong: document.getElementById("chuong").value.trim(), lan: document.getElementById("lan").value});
+  [...q.keys()].forEach(k => { if (!q.get(k)) q.delete(k); });
+  window.location.href = "/gv/lop/phan-tich/xlsx?" + q;   // tải thẳng file, không mở tab mới
 }
 
 async function tai() {
