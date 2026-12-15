@@ -207,18 +207,26 @@ function bangDv(ds) {
   });
   return h + "</table></div>";
 }
+function bangChuong(ds) {
+  let h = '<div class="hs-cuon"><table class="hs-bang"><tr><th>Chương</th><th>Đúng/Tổng</th><th>Tỉ lệ</th><th>Nhóm</th><th>Lỗi hay gặp (gộp cả chương)</th></tr>';
+  ds.forEach(x => {
+    const n = NHOM[x.nhom] || NHOM.chua_du_du_lieu;
+    h += "<tr><td><b>" + e(x.chuong) + "</b></td><td class='ct'>" + x.so_dung + "/" + x.so_tong + "</td><td class='ct " + n[0] + "'>" + pc(x.ti_le) + "</td><td class='ct " + n[0] + "'>" + n[1] + "</td><td>" + loi(x.loi) + "</td></tr>";
+  });
+  return h + "</table></div>";
+}
 function b2(d) {
   let h = '<h2 class="hs-td">Năng lực theo chương</h2><div id="bd2a"></div><div class="hs-hang" style="margin-bottom:8px"><label for="ch">Chương</label><select id="ch" onchange="taiHs(this.value)">' +
     d.cac_chuong.map(c => '<option value="' + e(c) + '"' + (c === d.chuong ? " selected" : "") + ">" + e(c) + "</option>").join("") + "</select></div>" +
     '<p class="hs-ghi">Tính trên mọi lần làm; lần càng cũ càng ít trọng số. Mỗi đơn vị cần ít nhất 3 câu/ý mới kết luận. Màu: <span class="m-yeu" style="padding:1px 8px;border-radius:4px">Yếu &lt; 50%</span> <span class="m-cung" style="padding:1px 8px;border-radius:4px">Cần củng cố 50&ndash;75%</span> <span class="m-vung" style="padding:1px 8px;border-radius:4px">Vững &ge; 75%</span></p>' +
-    bangDv(d.theo_chuong) + '<h2 class="hs-td">Tổng hợp mọi chương, mọi lần làm</h2><div id="bd2b"></div>' + bangDv(d.tat_ca);
+    bangDv(d.theo_chuong) + '<h2 class="hs-td">Tổng hợp theo chương, mọi lần làm</h2><div id="bd2b"></div>' + bangChuong(d.tat_ca);
   document.getElementById("b2").innerHTML = h;
   const tc = [{mau: BD.MAU.yeu, nhan: "Yếu"}, {mau: BD.MAU.can_cung_co, nhan: "Cần củng cố"}, {mau: BD.MAU.vung, nhan: "Vững"}, {mau: "#9ca3af", nhan: "Chưa đủ dữ liệu"}];
   const mauNhom = x => x === "chua_du_du_lieu" ? "#9ca3af" : BD.MAU[x];
   const ve = (id, tt, ds) => BD.thanh(document.getElementById(id), {tieu_de: tt, ghi: "Đường nét đứt: mức 50% (dưới là Yếu) và 75% (từ đó là Vững).", max: 1, vach: [{v: 0.5, nhan: "50%"}, {v: 0.75, nhan: "75%"}],
-    muc: ds.map(x => ({nhan: dvN(x.don_vi), v: x.ti_le == null ? 0 : x.ti_le, chu: pc(x.ti_le) + " (" + x.so_dung + "/" + x.so_tong + ")", mau: mauNhom(x.nhom)})), chu_thich: tc});
+    muc: ds.map(x => ({nhan: x.chuong || dvN(x.don_vi), v: x.ti_le == null ? 0 : x.ti_le, chu: pc(x.ti_le) + " (" + x.so_dung + "/" + x.so_tong + ")", mau: mauNhom(x.nhom)})), chu_thich: tc});
   ve("bd2a", "Tỉ lệ đúng theo từng đơn vị, chương " + d.chuong, d.theo_chuong);
-  ve("bd2b", "Tỉ lệ đúng theo từng đơn vị, mọi chương", d.tat_ca);
+  ve("bd2b", "Tỉ lệ đúng theo từng chương, mọi lần làm", d.tat_ca.map(x => Object.assign({don_vi: x.chuong}, x)));
 }
 
 /* ---------- 3. Mã lỗi và định hướng ôn ---------- */

@@ -47,7 +47,16 @@ def tong_hop(rows: list[dict], chuong: str | None = None) -> dict:
         chuong = "_".join(su_kien[0]["don_vi"].split("_")[:2])
     sk_chuong = [e for e in su_kien if e["don_vi"].startswith(chuong + "_")]
 
-    tat_ca, _ = _bang_don_vi(su_kien)
+    # Mọi chương: gộp theo chương (không tách đơn vị), lỗi gộp chung
+    tat_ca = []
+    for c in cac_chuong:
+        sk = [e for e in su_kien if e["don_vi"].startswith(c + "_")]
+        n_dung = sum(1 for e in sk if e["dung"]); n = len(sk)
+        ti = n_dung / n if n else None
+        nhom = "chua_du_du_lieu" if n < 3 else ("yeu" if ti < 0.5 else ("can_cung_co" if ti < 0.75 else "vung"))
+        dm = Counter(e["ma_loi"] for e in sk if e["ma_loi"])
+        tat_ca.append({"chuong": c, "so_dung": n_dung, "so_tong": n, "ti_le": ti, "nhom": nhom,
+                       "loi": [{"ma": m, "so": k, "ten": _ten_ma(m)} for m, k in sorted(dm.items(), key=lambda kv: (-kv[1], kv[0]))[:5]]})
     theo_chuong, pt_chuong = _bang_don_vi(sk_chuong)
 
     # Ma trận đơn vị x mã lỗi (mọi lần làm của chương đang chọn)
