@@ -4,30 +4,37 @@
 {# Lớp -> Phân tích lớp (gói 1, 15/12/2026). MỘT trang, bốn bước, mỗi bước là bảng thật. Quy tắc cố định, không AI.
    Dữ liệu: GET /gv/danh-gia/data (danh_gia_service). Ra đề: POST /api/gv/de-on-lop (có phan_bo). #}
 <style>
-  .pt-khung { background: rgba(7, 11, 26, .88); border: 1px solid rgba(217, 184, 114, .3); border-radius: 12px; padding: 16px; margin-bottom: 20px; color: #f6f1e3; }
-  .pt-bang { width: 100%; border-collapse: collapse; font-size: 14px; color: #f6f1e3; }
-  .pt-bang th { background: rgba(217, 184, 114, .22); color: #fff3cf; text-align: left; padding: 8px 10px; position: sticky; top: 0; white-space: nowrap; }
-  .pt-bang td { padding: 7px 10px; border-top: 1px solid rgba(255, 255, 255, .14); vertical-align: top; }
-  .pt-bang tr:hover td { background: rgba(255, 255, 255, .06); }
-  .pt-cuon { overflow-x: auto; max-height: 68vh; }
+  :root { --k-bg: rgba(255, 255, 255, .97); --k-bd: #d9c9a0; --k-tx: #1f2937; --k-td: #6b4e0f; --k-th: #efe3c2; --k-thx: #3b2f0b; --k-line: #e5e7eb; --k-hov: #f7f3e6;
+          --k-nbd: #b8923a; --k-ntx: #6b4e0f; --k-nbg: #fff; --k-mute: #6b7280; --k-lnk: #1d4ed8; --k-the: rgba(128, 128, 128, .07); --k-theb: rgba(128, 128, 128, .35); }
+  html:not([data-theme="sang-trong"]) { --k-bg: rgba(7, 11, 26, .88); --k-bd: rgba(217, 184, 114, .3); --k-tx: #f6f1e3; --k-td: #fff3cf; --k-th: #3a3526; --k-thx: #fff3cf; --k-line: rgba(255, 255, 255, .14);
+          --k-hov: rgba(255, 255, 255, .06); --k-nbd: rgba(217, 184, 114, .6); --k-ntx: #efdcab; --k-nbg: rgba(7, 11, 26, .6); --k-mute: #8f96bd; --k-lnk: #fff3cf; --k-the: rgba(255, 255, 255, .04); --k-theb: rgba(255, 255, 255, .18); }
+  .pt-khung { background: var(--k-bg); border: 1px solid var(--k-bd); border-radius: 12px; padding: 16px; margin-bottom: 20px; color: var(--k-tx); }
+  .pt-khung select, .pt-khung input { background: #fff; color: #111; border: 1px solid #b9b9c4; border-radius: 6px; padding: 3px 6px; }
+  .pt-bang { width: 100%; border-collapse: collapse; font-size: 14px; color: var(--k-tx); }
+  .pt-bang th { background: var(--k-th); color: var(--k-thx); text-align: left; padding: 8px 10px; position: sticky; top: 0; z-index: 1; white-space: nowrap; }
+  .pt-bang td { padding: 7px 10px; border-top: 1px solid var(--k-line); vertical-align: top; }
+  .pt-bang tr:hover td { background: var(--k-hov); }
+  .pt-cuon { overflow-x: auto; max-height: 66vh; }
   .m-yeu { background: #fecaca; color: #1f2937; font-weight: 600; }
   .m-cung { background: #fde68a; color: #1f2937; font-weight: 600; }
   .m-vung { background: #bbf7d0; color: #1f2937; font-weight: 600; }
   .m-nhe { background: #fef3c7; color: #1f2937; font-weight: 600; }
-  .m-trong { color: #8f96bd; text-align: center; }
+  .m-trong { color: var(--k-mute); text-align: center; }
   .ct { text-align: center; white-space: nowrap; }
-  .pt-nut { padding: 5px 14px; border: 1px solid rgba(217, 184, 114, .6); border-radius: 9999px; color: #efdcab; background: rgba(7, 11, 26, .6); cursor: pointer; }
-  .pt-nut:hover { background: rgba(217, 184, 114, .22); }
+  .pt-nut { padding: 5px 14px; border: 1px solid var(--k-nbd); border-radius: 9999px; color: var(--k-ntx); background: var(--k-nbg); cursor: pointer; }
+  .pt-nut:hover { background: rgba(217, 184, 114, .28); }
   .pt-nut:disabled { opacity: .5; cursor: wait; }
   .pt-chinh { background: #d9b872; color: #1b1405; font-weight: 700; border-color: #d9b872; }
   .pt-hang { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-  .pt-hang label { font-weight: 600; color: #eae6d6; }
-  .pt-buoc { padding: 8px 18px; border-radius: 9999px; border: 1px solid rgba(217, 184, 114, .5); color: #efdcab; background: rgba(7, 11, 26, .75); cursor: pointer; }
-  .pt-buoc.dang { background: #d9b872; color: #1b1405; font-weight: 700; }
-  .pt-ten a { color: #fff3cf; text-decoration: underline; }
-  .pt-ghi { color: #eae6d6; }
-  .pt-so { width: 64px; text-align: center; color: #111; border-radius: 6px; padding: 2px 4px; }
-  h2.pt-tieude { font-size: 1.15rem; font-weight: 700; color: #fff3cf; margin: 14px 0 6px; }
+  .pt-hang label { font-weight: 600; color: var(--k-tx); }
+  .pt-buoc { padding: 8px 18px; border-radius: 9999px; border: 1px solid var(--k-nbd); color: var(--k-ntx); background: var(--k-nbg); cursor: pointer; }
+  .pt-buoc.dang { background: #d9b872; color: #1b1405; font-weight: 700; border-color: #d9b872; }
+  .pt-ghi { color: var(--k-tx); }
+  h2.pt-tieude { font-size: 1.15rem; font-weight: 700; color: var(--k-td); margin: 14px 0 6px; }
+  h3.pt-tieude { color: var(--k-td); }
+  .pt-khung a { color: var(--k-lnk); }
+  .pt-ten a { text-decoration: underline; }
+  .pt-so { width: 64px; text-align: center; }
 </style>
 
 <h1 class="font-headline-lg text-headline-lg mb-stack-sm">Phân tích lớp</h1>
@@ -243,7 +250,7 @@ async function raDe() {
       body: JSON.stringify({chuong: D.chuong || document.getElementById("chuong").value.trim(), khoi: kE.value || null, lop: lE.value || null, phan_bo: pb})});
     const d = await r.json().catch(() => ({success: false, message: "Lỗi (" + r.status + ")"}));
     o.innerHTML = d.success
-      ? '<b>Đã tạo: ' + e(d.tieu_de) + '</b> (' + e(d.so_cau_da_sinh) + ' câu). <a href="' + d.url_giao + '" style="text-decoration:underline;color:#fff3cf">Mở Đề đã tạo để bấm Giao cho lớp</a>'
+      ? '<b>Đã tạo: ' + e(d.tieu_de) + '</b> (' + e(d.so_cau_da_sinh) + ' câu). <a href="' + d.url_giao + '" style="text-decoration:underline">Mở Đề đã tạo để bấm Giao cho lớp</a>'
       : e(d.message || d.detail || "Chưa tạo được đề.");
   } catch (x) { o.textContent = "Lỗi: " + x; }
   capNhatTong();

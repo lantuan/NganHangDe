@@ -1,0 +1,252 @@
+{% extends "teacher/_base_gv.html" %}
+{% block title %}Phân tích lớp{% endblock %}
+{% block content %}
+{# Lớp -> Phân tích lớp (gói 1, 15/12/2026). MỘT trang, bốn bước, mỗi bước là bảng thật. Quy tắc cố định, không AI.
+   Dữ liệu: GET /gv/danh-gia/data (danh_gia_service). Ra đề: POST /api/gv/de-on-lop (có phan_bo). #}
+<style>
+  .pt-khung { background: rgba(7, 11, 26, .88); border: 1px solid rgba(217, 184, 114, .3); border-radius: 12px; padding: 16px; margin-bottom: 20px; color: #f6f1e3; }
+  .pt-bang { width: 100%; border-collapse: collapse; font-size: 14px; color: #f6f1e3; }
+  .pt-bang th { background: rgba(217, 184, 114, .22); color: #fff3cf; text-align: left; padding: 8px 10px; position: sticky; top: 0; white-space: nowrap; }
+  .pt-bang td { padding: 7px 10px; border-top: 1px solid rgba(255, 255, 255, .14); vertical-align: top; }
+  .pt-bang tr:hover td { background: rgba(255, 255, 255, .06); }
+  .pt-cuon { overflow-x: auto; max-height: 68vh; }
+  .m-yeu { background: #fecaca; color: #1f2937; font-weight: 600; }
+  .m-cung { background: #fde68a; color: #1f2937; font-weight: 600; }
+  .m-vung { background: #bbf7d0; color: #1f2937; font-weight: 600; }
+  .m-nhe { background: #fef3c7; color: #1f2937; font-weight: 600; }
+  .m-trong { color: #8f96bd; text-align: center; }
+  .ct { text-align: center; white-space: nowrap; }
+  .pt-nut { padding: 5px 14px; border: 1px solid rgba(217, 184, 114, .6); border-radius: 9999px; color: #efdcab; background: rgba(7, 11, 26, .6); cursor: pointer; }
+  .pt-nut:hover { background: rgba(217, 184, 114, .22); }
+  .pt-nut:disabled { opacity: .5; cursor: wait; }
+  .pt-chinh { background: #d9b872; color: #1b1405; font-weight: 700; border-color: #d9b872; }
+  .pt-hang { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .pt-hang label { font-weight: 600; color: #eae6d6; }
+  .pt-buoc { padding: 8px 18px; border-radius: 9999px; border: 1px solid rgba(217, 184, 114, .5); color: #efdcab; background: rgba(7, 11, 26, .75); cursor: pointer; }
+  .pt-buoc.dang { background: #d9b872; color: #1b1405; font-weight: 700; }
+  .pt-ten a { color: #fff3cf; text-decoration: underline; }
+  .pt-ghi { color: #eae6d6; }
+  .pt-so { width: 64px; text-align: center; color: #111; border-radius: 6px; padding: 2px 4px; }
+  h2.pt-tieude { font-size: 1.15rem; font-weight: 700; color: #fff3cf; margin: 14px 0 6px; }
+</style>
+
+<h1 class="font-headline-lg text-headline-lg mb-stack-sm">Phân tích lớp</h1>
+
+<div class="pt-khung">
+  <div class="pt-hang">
+    <label for="khoi">Khối</label>
+    <select id="khoi"><option value="">Chọn</option>{% for khoi in danh_sach_lop.keys() %}<option value="{{ khoi }}">{{ khoi }}</option>{% endfor %}</select>
+    <label for="lop">Lớp</label>
+    <select id="lop"><option value="">Tất cả</option></select>
+    <label for="bg">Đề</label>
+    <select id="bg" style="max-width:300px"><option value="">Đề chẩn đoán có nhiều bạn làm nhất</option></select>
+    <label for="chuong">Chương</label>
+    <input id="chuong" value="L10_C4" size="9">
+    <label for="lan">Lần</label>
+    <select id="lan"><option value="1">Lần 1</option><option value="moi">Lần mới nhất</option></select>
+    <button type="button" class="pt-nut pt-chinh" onclick="tai()">Xem</button>
+  </div>
+</div>
+
+<div class="pt-hang" style="margin-bottom:12px" id="buoc" hidden>
+  <button type="button" class="pt-buoc dang" data-b="1" onclick="chonBuoc(1)">1. Ai đã làm</button>
+  <button type="button" class="pt-buoc" data-b="2" onclick="chonBuoc(2)">2. Năng lực</button>
+  <button type="button" class="pt-buoc" data-b="3" onclick="chonBuoc(3)">3. Mã lỗi</button>
+  <button type="button" class="pt-buoc" data-b="4" onclick="chonBuoc(4)">4. Định hướng ra đề</button>
+</div>
+<div id="tong" class="pt-khung" style="display:none"></div>
+<div id="tb" class="pt-khung">Chọn khối, lớp rồi bấm Xem.</div>
+<div id="b1" class="pt-khung" style="display:none"></div>
+<div id="b2" class="pt-khung" style="display:none"></div>
+<div id="b3" class="pt-khung" style="display:none"></div>
+<div id="b4" class="pt-khung" style="display:none"></div>
+
+{% include "student/mathjax.html" %}
+<script>
+const DS_LOP = {{ danh_sach_lop | tojson }};
+const NHOM = {yeu: ["m-yeu", "Yếu"], can_cung_co: ["m-cung", "Cần củng cố"], vung: ["m-vung", "Vững"], trong: ["m-trong", "-"]};
+let D = null;
+function e(s) { const d = document.createElement("div"); d.textContent = s == null ? "" : String(s); return d.innerHTML; }
+function pc(x) { return x == null ? "-" : Math.round(x * 100) + "%"; }
+function dvN(d) { return String(d || "").replace(/^L\d+_C\d+_/, ""); }
+function maN(m) { return String(m || "").replace(/^L\d+_C\d+_/, ""); }
+function nhomTi(t) { return t == null ? "trong" : (t < 0.5 ? "yeu" : t < 0.75 ? "can_cung_co" : "vung"); }
+function mauDem(n) { return n >= 3 ? "m-yeu" : n === 2 ? "m-cung" : "m-nhe"; }
+function loi(l) { return (l || []).map(x => e(maN(x.ma)) + (x.ten ? " - " + e(x.ten) : "") + " (" + x.so + ")").join("<br>") || "-"; }
+
+const kE = document.getElementById("khoi"), lE = document.getElementById("lop"), bE = document.getElementById("bg");
+kE.addEventListener("change", function () {
+  lE.innerHTML = '<option value="">Tất cả</option>';
+  (DS_LOP[this.value] || []).forEach(l => lE.insertAdjacentHTML("beforeend", '<option value="' + e(l) + '">' + e(l) + "</option>"));
+  napDe();
+});
+lE.addEventListener("change", napDe);
+async function napDe() {
+  bE.innerHTML = '<option value="">Đề chẩn đoán có nhiều bạn làm nhất</option>';
+  const q = new URLSearchParams({khoi: kE.value, lop: lE.value});
+  [...q.keys()].forEach(k => { if (!q.get(k)) q.delete(k); });
+  try {
+    const d = await (await fetch("/gv/thong-ke/bai-giao?" + q)).json();
+    (d.bai_giao || []).forEach(b => bE.insertAdjacentHTML("beforeend",
+      '<option value="' + e(b.id) + '">' + e(b.tieu_de) + " (" + e(b.khoi) + e(b.lop) + ", " + e(b.ngay) + ")</option>"));
+  } catch (x) { /* vẫn xem được theo đề chẩn đoán */ }
+}
+window.addEventListener("load", async function () {
+  const u = new URLSearchParams(location.search);
+  kE.value = u.get("khoi") || "10"; kE.dispatchEvent(new Event("change"));
+  lE.value = u.get("lop") || "C3B"; await napDe(); tai();
+});
+
+function chonBuoc(n) {
+  document.querySelectorAll(".pt-buoc").forEach(b => b.classList.toggle("dang", +b.dataset.b === n));
+  [1, 2, 3, 4].forEach(k => document.getElementById("b" + k).style.display = (k === n ? "block" : "none"));
+}
+
+async function tai() {
+  const q = new URLSearchParams({khoi: kE.value, lop: lE.value, bai_giao_id: bE.value, chuong: document.getElementById("chuong").value.trim(), lan: document.getElementById("lan").value});
+  [...q.keys()].forEach(k => { if (!q.get(k)) q.delete(k); });
+  const tb = document.getElementById("tb"); tb.style.display = "block"; tb.textContent = "Đang tải...";
+  let d;
+  try {
+    const r = await fetch("/gv/danh-gia/data?" + q);
+    if (!r.ok) { tb.textContent = "Không tải được (mã " + r.status + "): " + (await r.text()).slice(0, 300); return; }
+    d = await r.json();
+  } catch (x) { tb.textContent = "Lỗi khi tải: " + x; return; }
+  D = d;
+  if (d.loi) { tb.textContent = "Máy chủ báo lỗi: " + d.loi; return; }
+  if (!d.co_du_lieu) { tb.textContent = "Chưa có bài làm đã chấm cho lựa chọn này (" + (d.so_dong_goc || 0) + " dòng gốc). Thử đổi lớp hoặc bỏ trống ô Chương."; return; }
+  try {
+    tb.style.display = "none"; document.getElementById("buoc").hidden = false;
+    const t = document.getElementById("tong"); t.style.display = "block";
+    t.innerHTML = "<b>" + d.so_hs + " học sinh đã làm</b>" + (d.chua_lam && d.chua_lam.length ? " · " + d.chua_lam.length + " chưa làm" : "") +
+      " · " + (d.lan === "1" ? "kết quả lần làm đầu tiên" : "kết quả lần làm gần nhất") + (d.diem_tb != null ? " · điểm trung bình <b>" + d.diem_tb + "</b>" : "") +
+      (d.chuong ? " · chương " + e(d.chuong) : "") +
+      '<br>Màu: <span class="m-yeu" style="padding:1px 8px;border-radius:4px">Yếu &lt; 50%</span> <span class="m-cung" style="padding:1px 8px;border-radius:4px">Cần củng cố 50&ndash;75%</span> <span class="m-vung" style="padding:1px 8px;border-radius:4px">Vững &ge; 75%</span>';
+    buoc1(d); buoc2(d); buoc3(d); buoc4(d); chonBuoc(1);
+    if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise();
+  } catch (x) { tb.style.display = "block"; tb.textContent = "Lỗi khi vẽ bảng: " + x; }
+}
+
+function linkHs(id, ten) {
+  const q = new URLSearchParams({student_id: id, khoi: kE.value, lop: lE.value});
+  return '<a href="/gv/lop/hoc-sinh?' + q + '">' + e(ten) + "</a>";
+}
+
+/* ---------- Bước 1: Ai đã làm ---------- */
+function buoc1(d) {
+  let h = '<h2 class="pt-tieude">Bước 1. Ai đã làm</h2><p class="pt-ghi">Bấm tên học sinh để mở phân tích của em đó.</p><div class="pt-cuon"><table class="pt-bang"><tr><th>STT</th><th>Họ tên</th><th>Điểm</th><th>Số lần làm</th><th>Ngày làm</th><th>Đúng/Tổng</th><th>Tỉ lệ</th></tr>';
+  d.theo_hoc_sinh.forEach((x, i) => {
+    h += "<tr><td>" + (i + 1) + "</td><td class='pt-ten'><b>" + linkHs(x.student_id, x.ho_ten) + "</b></td><td class='ct'>" + (x.diem == null ? "-" : e(x.diem)) +
+      "</td><td class='ct'>" + (x.so_lan || 1) + "</td><td class='ct'>" + e(x.ngay) + "</td><td class='ct'>" + x.so_dung + "/" + x.so_muc +
+      "</td><td class='ct " + NHOM[nhomTi(x.ti_le)][0] + "'>" + pc(x.ti_le) + "</td></tr>";
+  });
+  h += "</table></div>";
+  if (d.chua_lam && d.chua_lam.length) h += '<h2 class="pt-tieude">Chưa làm đề này (' + d.chua_lam.length + ')</h2><p class="pt-ghi">' + d.chua_lam.map(e).join(", ") + "</p>";
+  document.getElementById("b1").innerHTML = h;
+}
+
+/* ---------- Bước 2: Năng lực ---------- */
+function buoc2(d) {
+  const m = d.ma_tran;
+  let h = '<h2 class="pt-tieude">Bước 2. Năng lực</h2><h3 class="pt-tieude" style="font-size:1rem">Ma trận học sinh × đơn vị kiến thức</h3><p class="pt-ghi">Mỗi ô là số ý/câu đúng / tổng của đơn vị đó.</p><div class="pt-cuon"><table class="pt-bang"><tr><th>Họ tên</th>' +
+    m.cot.map(c => "<th class='ct'>" + e(dvN(c)) + "</th>").join("") + "</tr>";
+  m.hang.forEach(x => {
+    h += "<tr><td><b>" + e(x.ho_ten) + "</b></td>";
+    x.o.forEach(o => { h += o ? "<td class='ct " + NHOM[o[2]][0] + "'>" + o[0] + "/" + o[1] + "</td>" : "<td class='m-trong'>-</td>"; });
+    h += "</tr>";
+  });
+  h += '</table></div><h3 class="pt-tieude" style="font-size:1rem">Bảng từng đơn vị (yếu nhất xếp trước)</h3><div class="pt-cuon"><table class="pt-bang"><tr><th>Đơn vị</th><th>Đúng/Tổng</th><th>Tỉ lệ đúng</th><th>Nhóm</th><th>HS yếu</th><th>Tên các bạn yếu</th></tr>';
+  d.theo_don_vi.forEach(x => {
+    h += "<tr><td><b>" + e(dvN(x.don_vi)) + "</b></td><td class='ct'>" + x.so_dung + "/" + x.so_muc + "</td><td class='ct " + NHOM[x.nhom][0] + "'>" + pc(x.ti_le) + "</td><td class='ct'>" + NHOM[x.nhom][1] +
+      "</td><td class='ct'>" + x.so_hs_yeu + "/" + x.so_hs + "</td><td>" + e(x.hs_yeu.join(", ") || "-") + "</td></tr>";
+  });
+  document.getElementById("b2").innerHTML = h + "</table></div>";
+}
+
+/* ---------- Bước 3: Mã lỗi ---------- */
+function buoc3(d) {
+  const m = d.ma_tran_loi;
+  let h = '<h2 class="pt-tieude">Bước 3. Mã lỗi</h2>';
+  if (!m.cot.length) { document.getElementById("b3").innerHTML = h + '<p class="pt-ghi">Chưa có lỗi nào được mã hoá trong bài làm này (câu sai chưa gắn mã lỗi).</p>'; return; }
+  h += '<h3 class="pt-tieude" style="font-size:1rem">Ma trận học sinh × mã lỗi (số lần mắc)</h3><p class="pt-ghi">Chỉ hiện ' + m.cot.length + ' mã lỗi gặp nhiều nhất. Ô trống: chưa mắc.</p><div class="pt-cuon"><table class="pt-bang"><tr><th>Họ tên</th>' +
+    m.cot.map(c => "<th class='ct' title='" + e(c) + "'>" + e(maN(c)) + "</th>").join("") + "</tr>";
+  m.hang.forEach(x => {
+    h += "<tr><td class='pt-ten'><b>" + linkHs(x.student_id, x.ho_ten) + "</b></td>";
+    x.o.forEach(n => { h += n ? "<td class='ct " + mauDem(n) + "'>" + n + "</td>" : "<td class='m-trong'>-</td>"; });
+    h += "</tr>";
+  });
+  h += '</table></div><h3 class="pt-tieude" style="font-size:1rem">Lỗi phổ biến của cả lớp</h3><div class="pt-cuon"><table class="pt-bang"><tr><th>Mã lỗi</th><th>Tên lỗi</th><th>Đơn vị</th><th>Số lần</th><th>Số HS mắc</th><th>Cách sửa</th></tr>';
+  d.loi_chung.slice(0, 20).forEach(x => {
+    h += "<tr><td><b>" + e(maN(x.ma)) + "</b></td><td>" + e(x.ten || "-") + "</td><td>" + e(dvN(x.don_vi)) + "</td><td class='ct'>" + x.so + "</td><td class='ct'>" + x.so_hs + "/" + d.so_hs +
+      " (" + pc(x.ti_le_hs) + ")</td><td>" + e(x.cach_sua || "-") + "</td></tr>";
+  });
+  document.getElementById("b3").innerHTML = h + "</table></div>";
+}
+
+/* ---------- Bước 4: Định hướng ra đề ---------- */
+function chiaSoCau(ds, n) {
+  const k = ds.length, kq = {};
+  if (!k) return kq;
+  const xep = ds.slice().sort((a, b) => b.trong_so - a.trong_so);
+  if (n <= k) { xep.slice(0, n).forEach(x => kq[x.don_vi] = 1); return kq; }
+  const tong = xep.reduce((s, x) => s + x.trong_so, 0), du = n - k;
+  let dung = 0; const phan = xep.map(x => { const v = du * x.trong_so / tong; return {id: x.don_vi, nguyen: Math.floor(v), le: v - Math.floor(v)}; });
+  phan.forEach(p => { kq[p.id] = 1 + p.nguyen; dung += p.nguyen; });
+  phan.sort((a, b) => b.le - a.le).slice(0, du - dung).forEach(p => kq[p.id] += 1);
+  return kq;
+}
+function buoc4(d) {
+  const dh = d.dinh_huong;
+  let h = '<h2 class="pt-tieude">Bước 4. Định hướng ra đề</h2>';
+  if (!dh.length) { document.getElementById("b4").innerHTML = h + '<p class="pt-ghi">Lớp chưa có đơn vị nào ở mức yếu hoặc cần củng cố (cần ít nhất 3 câu mỗi đơn vị để kết luận).</p>'; return; }
+  h += '<p class="pt-ghi">Đơn vị cần ra đề, mức đề gợi ý, mã lỗi cần nhắm tới và số câu gợi ý (chia theo mức yếu và số bạn yếu). Có thể sửa số câu trước khi ra đề.</p>' +
+    '<div class="pt-hang" style="margin:8px 0"><label for="tong-cau">Tổng số câu</label><input id="tong-cau" type="number" min="3" max="30" value="20" class="pt-so" onchange="chiaLai()"> ' +
+    '<button type="button" class="pt-nut pt-chinh" id="nut-ra-de" onclick="raDe()">Ra đề giao cho lớp</button> <span id="tong-hien" class="pt-ghi"></span></div><div id="kq-ra-de" class="pt-ghi" style="margin-bottom:8px"></div>' +
+    '<div class="pt-cuon"><table class="pt-bang"><tr><th>Đơn vị</th><th>Nhóm</th><th>Tỉ lệ đúng</th><th>HS yếu</th><th>Mức gợi ý</th><th>Mã lỗi cần nhắm</th><th>Số câu</th></tr>';
+  dh.forEach((x, i) => {
+    h += "<tr><td><b>" + e(dvN(x.don_vi)) + "</b></td><td class='ct " + NHOM[x.nhom][0] + "'>" + NHOM[x.nhom][1] + "</td><td class='ct'>" + pc(x.ti_le) + "</td><td class='ct'>" + x.so_hs_yeu + "/" + x.so_hs +
+      "</td><td class='ct'>" + e(x.muc_goi_y) + "</td><td>" + loi(x.loi_nham) + "</td><td class='ct'><input class='pt-so so-cau' type='number' min='0' max='30' data-dv='" + e(x.don_vi) + "' onchange='capNhatTong()'></td></tr>";
+  });
+  h += "</table></div>";
+  const m = d.dv_loi;
+  if (m.cot.length) {
+    h += '<h3 class="pt-tieude" style="font-size:1rem">Ma trận đơn vị × mã lỗi (số lần cả lớp mắc)</h3><div class="pt-cuon"><table class="pt-bang"><tr><th>Đơn vị</th>' +
+      m.cot.map(c => "<th class='ct' title='" + e(c) + "'>" + e(maN(c)) + "</th>").join("") + "</tr>";
+    m.hang.forEach(x => {
+      h += "<tr><td class='" + NHOM[x.nhom][0] + "'><b>" + e(dvN(x.don_vi)) + "</b></td>";
+      x.o.forEach(n => { h += n ? "<td class='ct " + mauDem(n >= 6 ? 3 : n >= 3 ? 2 : 1) + "'>" + n + "</td>" : "<td class='m-trong'>-</td>"; });
+      h += "</tr>";
+    });
+    h += "</table></div>";
+  }
+  document.getElementById("b4").innerHTML = h;
+  chiaLai();
+}
+function chiaLai() {
+  let n = parseInt(document.getElementById("tong-cau").value, 10); if (!(n >= 3)) n = 3; if (n > 30) n = 30;
+  document.getElementById("tong-cau").value = n;
+  const kq = chiaSoCau(D.dinh_huong, n);
+  document.querySelectorAll(".so-cau").forEach(i => { i.value = kq[i.dataset.dv] || 0; });
+  capNhatTong();
+}
+function capNhatTong() {
+  let s = 0; document.querySelectorAll(".so-cau").forEach(i => { s += parseInt(i.value, 10) || 0; });
+  const t = document.getElementById("tong-hien"); t.textContent = "Tổng đang chọn: " + s + " câu" + (s < 3 || s > 30 ? " (cần từ 3 đến 30)" : "");
+  document.getElementById("nut-ra-de").disabled = s < 3 || s > 30;
+}
+async function raDe() {
+  const pb = {}; document.querySelectorAll(".so-cau").forEach(i => { const v = parseInt(i.value, 10) || 0; if (v > 0) pb[i.dataset.dv] = v; });
+  const nut = document.getElementById("nut-ra-de"), o = document.getElementById("kq-ra-de");
+  nut.disabled = true; o.textContent = "Đang chọn câu và sinh đề (có thể mất vài chục giây)...";
+  try {
+    const r = await fetch("/api/gv/de-on-lop", {method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({chuong: D.chuong || document.getElementById("chuong").value.trim(), khoi: kE.value || null, lop: lE.value || null, phan_bo: pb})});
+    const d = await r.json().catch(() => ({success: false, message: "Lỗi (" + r.status + ")"}));
+    o.innerHTML = d.success
+      ? '<b>Đã tạo: ' + e(d.tieu_de) + '</b> (' + e(d.so_cau_da_sinh) + ' câu). <a href="' + d.url_giao + '" style="text-decoration:underline;color:#fff3cf">Mở Đề đã tạo để bấm Giao cho lớp</a>'
+      : e(d.message || d.detail || "Chưa tạo được đề.");
+  } catch (x) { o.textContent = "Lỗi: " + x; }
+  capNhatTong();
+}
+</script>
+{% endblock %}
