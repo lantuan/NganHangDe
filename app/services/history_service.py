@@ -452,3 +452,41 @@ def lay_lich_su_hoc_sinh(student_id, limit=30):
     except Exception as e:
         print("LOI LAY LICH SU HOC SINH:", e)
         return []
+
+
+def lay_lich_su_day_du(student_id, limit=60):
+    """Mọi lần chấm của MỘT học sinh, MỚI NHẤT TRƯỚC, kèm id/de_thi_id/bai_giao_id/lan_lam (khác lay_lich_su_hoc_sinh).
+    Dùng cho Lớp -> Phân tích học sinh. Dòng exam_history giữ mã lỗi đến hết học kì (xem cleanup_du_lieu_cu). [] nếu lỗi."""
+    try:
+        kq = (supabase.table("exam_history")
+              .select("id, de_thi_id, diem, chi_tiet_bai_lam, created_at, bai_giao_id, lan_lam")
+              .eq("student_id", student_id).order("created_at", desc=True).limit(limit).execute())
+        return kq.data or []
+    except Exception as e:
+        print("LOI LAY LICH SU DAY DU:", e)
+        return []
+
+
+def lay_mot_lan_lam(exam_history_id):
+    """Một dòng exam_history theo id (kèm student_id). None nếu không có/lỗi."""
+    try:
+        kq = (supabase.table("exam_history")
+              .select("id, student_id, de_thi_id, diem, chi_tiet_bai_lam, created_at, bai_giao_id, lan_lam")
+              .eq("id", exam_history_id).limit(1).execute())
+        return (kq.data or [None])[0]
+    except Exception as e:
+        print("LOI LAY MOT LAN LAM:", e)
+        return None
+
+
+def lay_tieu_de_cac_de(de_ids):
+    """{de_id: tiêu đề} từ de_da_sinh.blueprint.tieu_de (đề đã bị dọn thì không có). {} nếu lỗi."""
+    ids = [i for i in dict.fromkeys(de_ids) if i]
+    if not ids:
+        return {}
+    try:
+        kq = supabase.table("de_da_sinh").select("id, blueprint").in_("id", ids).execute().data or []
+        return {d["id"]: ((d.get("blueprint") or {}).get("tieu_de") or "") for d in kq}
+    except Exception as e:
+        print("LOI LAY TIEU DE CAC DE:", e)
+        return {}
