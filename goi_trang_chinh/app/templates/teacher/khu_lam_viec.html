@@ -1,0 +1,96 @@
+{% extends "teacher/_base_gv.html" %}
+{% block title %}Trang chính{% endblock %}
+{% block content %}
+
+<h1 class="font-headline-lg text-headline-lg mb-stack-sm">
+Chào {{ ho_so.ho_ten or "thầy/cô" }}
+</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mb-stack-lg">
+Khu làm việc dành cho giáo viên: ra đề nhiều mã, tải mã nguồn LaTeX, giao bài
+qua Google Classroom và xem thống kê lớp.
+</p>
+
+{% if not da_ket_noi_classroom %}
+<div class="mb-stack-lg p-stack-md bg-error-container border border-outline-variant rounded-xl flex flex-wrap items-center gap-stack-md">
+<span class="material-symbols-outlined text-on-error-container">link_off</span>
+<p class="font-body-md text-body-md text-on-error-container flex-1">
+Tài khoản này chưa kết nối Google Classroom, nên đề và điểm chưa tự đăng về lớp được.
+</p>
+<a href="/gv/classroom/connect" class="px-stack-lg py-stack-sm bg-primary-container text-white rounded-full font-label-md text-label-md">Kết nối ngay</a>
+</div>
+{% endif %}
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-stack-md mb-stack-lg">
+
+<a href="/gv/ra-de" class="p-stack-lg bg-surface-container-lowest border border-outline-variant rounded-xl soft-shadow hover:bg-surface-container-low transition-all">
+<span class="material-symbols-outlined text-primary-container text-[32px]">post_add</span>
+<h2 class="font-headline-sm text-headline-sm mt-stack-sm mb-unit">Ra đề</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Chọn lớp, phạm vi và <strong>số mã đề</strong>. Các mã đề cùng cấu trúc, chỉ khác số liệu.</p>
+</a>
+
+<a href="/gv/lop" class="p-stack-lg bg-surface-container-lowest border border-outline-variant rounded-xl soft-shadow hover:bg-surface-container-low transition-all">
+<span class="material-symbols-outlined text-primary-container text-[32px]">groups</span>
+<h2 class="font-headline-sm text-headline-sm mt-stack-sm mb-unit">Lớp</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Danh sách lớp, <strong>phân tích lớp</strong> và phân tích từng học sinh.</p>
+</a>
+
+<a href="/gv/gia-su" class="p-stack-lg bg-surface-container-lowest border border-outline-variant rounded-xl soft-shadow hover:bg-surface-container-low transition-all">
+<span class="material-symbols-outlined text-primary-container text-[32px]">school</span>
+<h2 class="font-headline-sm text-headline-sm mt-stack-sm mb-unit">Giáo viên</h2>
+<p class="font-body-md text-body-md text-on-surface-variant"><strong>Gia sư AI</strong>, gửi dạng bài mới và Chat AI.</p>
+</a>
+
+</div>
+
+<h2 class="font-headline-sm text-headline-sm mb-stack-md">Đề tạo gần đây</h2>
+{% if de_gan_day %}
+<label class="flex items-start gap-2 mb-stack-md font-body-md text-body-md text-on-surface-variant">
+<input type="checkbox" class="chk-ca-hai-gv mt-1"/>
+<span>Tải kèm bản tiếng Anh: tệp tải về là .zip có cả bản Việt và bản Anh (PDF đề, PDF lời giải, Word, .tex), áp dụng cho đề đã tạo kèm tiếng Anh.</span>
+</label>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-x-auto">
+<table class="w-full text-left font-body-md text-body-md">
+<thead class="bg-surface-container-low">
+<tr>
+<th class="p-stack-md">Tiêu đề</th><th class="p-stack-md">Lớp</th>
+<th class="p-stack-md">Phạm vi</th><th class="p-stack-md">Tải về</th>
+<th class="p-stack-md"></th>
+</tr>
+</thead>
+<tbody>
+{% for de in de_gan_day %}
+<tr class="border-t border-outline-variant" data-de-id="{{ de.id }}">
+<td class="p-stack-md">{{ (de.blueprint or {}).get("tieu_de") or "Đề không tên" }}</td>
+<td class="p-stack-md">{{ de.lop }}</td>
+<td class="p-stack-md">{{ de.ki_thi or de.pham_vi_chuong or "—" }}</td>
+<td class="p-stack-md">
+<a class="text-primary-container font-semibold" href="/api/exam/tai-de/{{ de.id }}" {% if (de.blueprint or {}).get("kem_tieng_anh") and not (de.blueprint or {}).get("tieng_anh_loi") %}data-ca-hai="1"{% endif %}>Đề</a>
+ · <a class="text-primary-container font-semibold" href="/api/exam/tai-loigiai/{{ de.id }}" {% if (de.blueprint or {}).get("kem_tieng_anh") and not (de.blueprint or {}).get("tieng_anh_loi") %}data-ca-hai="1"{% endif %}>Lời giải</a>
+ · <a class="text-primary-container font-semibold" href="/api/exam/tai-word/{{ de.id }}?ban=de" {% if (de.blueprint or {}).get("kem_tieng_anh") and not (de.blueprint or {}).get("tieng_anh_loi") %}data-ca-hai="1"{% endif %}>Word đề</a>
+ · <a class="text-primary-container font-semibold" href="/api/exam/tai-word/{{ de.id }}?ban=loigiai" {% if (de.blueprint or {}).get("kem_tieng_anh") and not (de.blueprint or {}).get("tieng_anh_loi") %}data-ca-hai="1"{% endif %}>Word lời giải</a> · <a class="text-primary-container font-semibold" href="/api/exam/tai-tex/{{ de.id }}" {% if (de.blueprint or {}).get("kem_tieng_anh") and not (de.blueprint or {}).get("tieng_anh_loi") %}data-ca-hai="1"{% endif %}>.tex</a>
+
+{% if (de.blueprint or {}).get("kem_tieng_anh") and not (de.blueprint or {}).get("tieng_anh_loi") %}
+<div class="mt-1">
+<span class="text-sm text-on-surface-variant">Tiếng Anh:</span>
+<a class="text-primary-container font-semibold" href="/api/exam/tai-de-en/{{ de.id }}">PDF đề</a>
+ · <a class="text-primary-container font-semibold" href="/api/exam/tai-loigiai-en/{{ de.id }}">PDF lời giải</a>
+ · <a class="text-primary-container font-semibold" href="/api/exam/tai-word/{{ de.id }}?ban=de&ngon_ngu=en">Word đề</a>
+ · <a class="text-primary-container font-semibold" href="/api/exam/tai-word/{{ de.id }}?ban=loigiai&ngon_ngu=en">Word lời giải</a>
+ · <a class="text-primary-container font-semibold" href="/api/exam/tai-tex-en/{{ de.id }}">.tex</a>
+</div>
+{% endif %}
+</td>
+<td class="p-stack-md"><button type="button" class="nut-xoa-de text-error font-semibold hover:underline" data-ten="{{ (de.blueprint or {}).get('tieu_de') or 'Đề không tên' }}">Xoá</button></td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+<p class="mt-stack-md"><a class="text-primary-container font-semibold" href="/gv/de-da-tao">Xem tất cả →</a></p>
+{% else %}
+<p class="font-body-md text-body-md text-on-surface-variant">Chưa tạo đề nào. <a class="text-primary-container font-semibold" href="/gv/ra-de">Ra đề đầu tiên →</a></p>
+{% endif %}
+
+{% if de_gan_day %}{% include "teacher/_hop_xoa_de.html" %}{% endif %}
+
+{% endblock %}
