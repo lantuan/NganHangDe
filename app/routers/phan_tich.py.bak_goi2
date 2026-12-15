@@ -14,7 +14,7 @@ from pydantic import BaseModel
 from app.core import config
 from app.core.lop_config import DANH_SACH_LOP
 from app.core.deps import get_current_user, yeu_cau_giao_vien
-from app.services import danh_gia_service, han_muc_service, history_service, luyen_tap_service, ma_loi_en, phan_tich_service, profile_service
+from app.services import danh_gia_service, phan_tich_hs_service, han_muc_service, history_service, luyen_tap_service, ma_loi_en, phan_tich_service, profile_service
 from app.services.i18n_service import lay_ngon_ngu
 from app.services.exam_assembler_service import AssembleError, generate_exam_tu_danh_sach
 
@@ -137,6 +137,83 @@ def phan_tich_hs_page(request: Request):
         return chan
     return templates.TemplateResponse(request=request, name="teacher/phan_tich_hs.html",
                                       context={"danh_sach_lop": DANH_SACH_LOP})
+
+
+def _gv_hoac_chan(request: Request):
+    user = get_current_user(request)
+    return user, yeu_cau_giao_vien(request, user)
+
+
+@router.get("/gv/lop/hoc-sinh/ds")
+def hs_danh_sach(request: Request, khoi: str, lop: str):
+    """Học sinh của một lớp (kể cả em chưa làm bài), xếp theo tên."""
+    _, chan = _gv_hoac_chan(request)
+    if chan is not None:
+        return chan
+    ds = history_service.lay_hoc_sinh_theo_lop(khoi, lop)
+    ds.sort(key=lambda p: (((p.get("ho_ten") or "").split() or [""])[-1], p.get("ho_ten") or ""))
+    return {"success": True, "hoc_sinh": [{"id": p["id"], "ho_ten": p.get("ho_ten") or "(chưa có tên)"} for p in ds]}
+
+
+@router.get("/gv/lop/hoc-sinh/data")
+def hs_du_lieu(request: Request, student_id: str, chuong: str | None = None):
+    """Một học sinh: danh sách các lần làm + bảng năng lực (theo chương, tất cả) + ma trận mã lỗi + định hướng ôn."""
+    _, chan = _gv_hoac_chan(request)
+    if chan is not None:
+        return chan
+    try:
+        chuong = _chuong_hop_le(chuong)
+        rows = history_service.lay_lich_su_day_du(student_id)
+        if not rows:
+            return {"success": True, "co_du_lieu": False, "cac_lan": []}
+        tieu_de = history_service.lay_tieu_de_cac_de([r.get("de_thi_id") for r in rows])
+        so_lan_cua_de = {}
+        cac_lan = []
+        for r in reversed(rows):                          # cũ -> mới để đánh số lần làm của từng đề
+            so_lan_cua_de[r.get("de_thi_id")] = so_lan_cua_de.get(r.get("de_thi_id"), 0) + 1
+            ct = r.get("chi_tiet_bai_lam") or []
+            dung = sum(1 for c in ct if c.get("dung_sai_hoac_diem") is True)
+            cac_lan.append({"id": r["id"], "de_id": r.get("de_thi_id"), "tieu_de": tieu_de.get(r.get("de_thi_id")) or "(đề đã được dọn)",
+                            "diem": r.get("diem"), "ngay": (r.get("created_at") or "")[:16].replace("T", " "),
+                            "lan_cua_de": so_lan_cua_de[r.get("de_thi_id")], "so_cau": len(ct), "so_cau_dung": dung})
+        cac_lan.reverse()                                 # mới nhất trước
+        kq = phan_tich_hs_service.tong_hop(rows, chuong)
+        kq["cac_lan"] = cac_lan
+    except HTTPException:
+        raise
+    except Exception as e:
+        import traceback
+        traceback.print_exc()
+        return {"success": False, "co_du_lieu": False, "loi": f"{type(e).__name__}: {e}"}
+    return ma_loi_en.dich_phan_hoi({"success": True, **kq}, lay_ngon_ngu(request))
+
+
+@router.get("/gv/lop/hoc-sinh/lan")
+def hs_mot_lan(request: Request, id: str):
+    """Từng câu của một lần làm: đề bài, phương án em chọn, đáp án đúng, mã lỗi. Đề đã bị dọn thì vẫn có phương án chọn và mã lỗi."""
+    import json
+    from pathlib import Path
+    _, chan = _gv_hoac_chan(request)
+    if chan is not None:
+        return chan
+    row = history_service.lay_mot_lan_lam(id)
+    if not row:
+        raise HTTPException(404, "Không tìm thấy lần làm này.")
+    dapan = None
+    try:
+        de = history_service.lay_de_theo_id(row.get("de_thi_id")) if row.get("de_thi_id") else None
+        duong = ((de or {}).get("files") or {}).get("dapan_json")
+        if duong and Path(duong).exists():
+            dapan = json.loads(Path(duong).read_text(encoding="utf-8"))
+    except Exception as e:
+        print("LOI DOC NOI DUNG DE:", e)
+    try:
+        kq = phan_tich_hs_service.chi_tiet_lan(row, dapan)
+    except Exception as e:
+        import traceback
+        traceback.print_exc()
+        return {"success": False, "loi": f"{type(e).__name__}: {e}"}
+    return ma_loi_en.dich_phan_hoi({"success": True, **kq}, lay_ngon_ngu(request))
 
 
 @router.get("/gv/danh-gia/data")
