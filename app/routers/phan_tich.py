@@ -117,6 +117,28 @@ def danh_gia_page(request: Request):
                                       context={"danh_sach_lop": DANH_SACH_LOP})
 
 
+@router.get("/gv/lop/phan-tich", response_class=HTMLResponse)
+def phan_tich_lop_page(request: Request):
+    """Lớp -> Phân tích lớp: một trang, 4 bước (Ai đã làm / Năng lực / Mã lỗi / Định hướng ra đề). Dữ liệu lấy từ /gv/danh-gia/data."""
+    user = get_current_user(request)
+    chan = yeu_cau_giao_vien(request, user)
+    if chan is not None:
+        return chan
+    return templates.TemplateResponse(request=request, name="teacher/phan_tich_lop.html",
+                                      context={"danh_sach_lop": DANH_SACH_LOP})
+
+
+@router.get("/gv/lop/hoc-sinh", response_class=HTMLResponse)
+def phan_tich_hs_page(request: Request):
+    """Lớp -> Phân tích học sinh (gói 2). Tạm thời trang giữ chỗ để menu không bị gãy."""
+    user = get_current_user(request)
+    chan = yeu_cau_giao_vien(request, user)
+    if chan is not None:
+        return chan
+    return templates.TemplateResponse(request=request, name="teacher/phan_tich_hs.html",
+                                      context={"danh_sach_lop": DANH_SACH_LOP})
+
+
 @router.get("/gv/danh-gia/data")
 def danh_gia_data(request: Request, khoi: str | None = None, lop: str | None = None, chuong: str | None = None,
                   bai_giao_id: str | None = None, de_id: str | None = None, lan: str = "1"):
@@ -125,10 +147,24 @@ def danh_gia_data(request: Request, khoi: str | None = None, lop: str | None = N
     chan = yeu_cau_giao_vien(request, user)
     if chan is not None:
         return chan
-    chuong = _chuong_hop_le(chuong)
-    rows = history_service.lay_thong_ke_nang_luc(khoi=khoi or None, lop=lop or None, bai_giao_id=bai_giao_id or None,
-                                                  loai=None if (bai_giao_id or de_id) else "chan_doan")
-    kq = danh_gia_service.tinh(rows, de_id=de_id or None, lan=lan, chuong=chuong)
+    try:
+        chuong = _chuong_hop_le(chuong)
+        rows = history_service.lay_thong_ke_nang_luc(khoi=khoi or None, lop=lop or None, bai_giao_id=bai_giao_id or None,
+                                                      loai=None if (bai_giao_id or de_id) else "chan_doan")
+        if not rows and not (bai_giao_id or de_id):      # đề chưa được phân loại "chẩn đoán" -> xem mọi đề của lớp
+            rows = history_service.lay_thong_ke_nang_luc(khoi=khoi or None, lop=lop or None)
+        kq = danh_gia_service.tinh(rows, de_id=de_id or None, lan=lan, chuong=chuong)
+        kq["so_dong_goc"] = len(rows)
+        if lop and kq.get("co_du_lieu"):                 # học sinh trong lớp CHƯA làm đề này (cho bước 1 "Ai đã làm")
+            da = {h["student_id"] for h in kq["theo_hoc_sinh"]}
+            kq["chua_lam"] = sorted(p["ho_ten"] or "" for p in history_service.lay_hoc_sinh_theo_lop(khoi or None, lop)
+                                    if p["id"] not in da)
+    except HTTPException:
+        raise
+    except Exception as e:                                # không để trang trắng: báo lỗi cho cô thấy
+        import traceback
+        traceback.print_exc()
+        return {"success": False, "co_du_lieu": False, "loi": f"{type(e).__name__}: {e}"}
     return ma_loi_en.dich_phan_hoi({"success": True, **kq}, lay_ngon_ngu(request))
 
 
@@ -223,7 +259,8 @@ def luyen_tap_tiep_endpoint(request: Request, payload: LuyenTapRequest):
         lop, chuong_so = (int(x) for x in _re.fullmatch(r"L(\d+)_C(\d+)", chuong).groups())
         if lop not in (10, 11, 12):
             raise HTTPException(400, "Lớp phải là 10, 11 hoặc 12.")
-    so_cau = payload.so_cau or config.LUYEN_TAP_SO_CAU_MAC_DINH
+    phan_bo = {k: int(v) for k, v in (payload.phan_bo or {}).items() if int(v) > 0 and k.startswith(chuong + "_")}
+    so_cau = sum(phan_bo.values()) if phan_bo else (payload.so_cau or config.LUYEN_TAP_SO_CAU_MAC_DINH)
     if not 3 <= so_cau <= 30:
         raise HTTPException(400, "Số câu luyện tập từ 3 đến 30.")
 
@@ -347,6 +384,7 @@ class DeOnLopRequest(BaseModel):
     khoi: str | None = None
     lop: str | None = None
     so_cau: int | None = None
+    phan_bo: dict[str, int] | None = None   # {"L10_C4_B7": 4, ...}: số câu cho từng đơn vị (từ bảng Định hướng ra đề)
 
 
 @router.post("/api/gv/de-on-lop")
@@ -366,16 +404,24 @@ def tao_de_on_lop(request: Request, payload: DeOnLopRequest):
     lop_so, chuong_so = (int(x) for x in _re.fullmatch(r"L(\d+)_C(\d+)", chuong).groups())
     if lop_so not in (10, 11, 12):
         raise HTTPException(400, "Lớp phải là 10, 11 hoặc 12.")
-    so_cau = payload.so_cau or config.LUYEN_TAP_SO_CAU_MAC_DINH
+    phan_bo = {k: int(v) for k, v in (payload.phan_bo or {}).items() if int(v) > 0 and k.startswith(chuong + "_")}
+    so_cau = sum(phan_bo.values()) if phan_bo else (payload.so_cau or config.LUYEN_TAP_SO_CAU_MAC_DINH)
     if not 3 <= so_cau <= 30:
         raise HTTPException(400, "Số câu từ 3 đến 30.")
     tk, _ = _thong_ke_lop(payload.khoi, payload.lop, chuong)
-    dv = [d for d in tk["don_vi"] if d["so_hs_yeu"] > 0][:5]
+    if phan_bo:                                           # giáo viên đã chốt số câu từng đơn vị ở bảng Định hướng
+        theo_dv = {d["don_vi"]: d for d in tk["don_vi"]}
+        ke_hoach = [{"don_vi": k, "nhom": "yeu", "so_cau": n, "muc": "NB",
+                     "ma_loi_uu_tien": [m["ma"] for m in (theo_dv.get(k) or {}).get("ma_loi_pho_bien", [])]} for k, n in phan_bo.items()]
+        dv = ke_hoach
+    else:
+        dv = [d for d in tk["don_vi"] if d["so_hs_yeu"] > 0][:5]
     if not dv:
         return {"success": False, "message": "Lớp chưa có đơn vị kiến thức nào ở mức yếu trong chương này (cần ít nhất 3 câu mỗi đơn vị)."}
-    co, du = divmod(so_cau, len(dv))
-    ke_hoach = [{"don_vi": d["don_vi"], "nhom": "yeu", "so_cau": co + (1 if i < du else 0), "muc": "NB",
-                 "ma_loi_uu_tien": [m["ma"] for m in d["ma_loi_pho_bien"]]} for i, d in enumerate(dv) if co + (1 if i < du else 0) > 0]
+    if not phan_bo:
+        co, du = divmod(so_cau, len(dv))
+        ke_hoach = [{"don_vi": d["don_vi"], "nhom": "yeu", "so_cau": co + (1 if i < du else 0), "muc": "NB",
+                     "ma_loi_uu_tien": [m["ma"] for m in d["ma_loi_pho_bien"]]} for i, d in enumerate(dv) if co + (1 if i < du else 0) > 0]
     ds = luyen_tap_service.chon_cau_luyen_tap(lop_so, chuong_so, ke_hoach, set())
     if len(ds) < 3:
         return {"success": False, "message": "Ngân hàng chưa đủ câu cho các đơn vị yếu của lớp trong chương này "

@@ -14,6 +14,7 @@ from collections import Counter, defaultdict
 from app.services import phan_tich_service as P
 
 NGUONG_YEU, NGUONG_VUNG = P.NGUONG_YEU, P.NGUONG_VUNG
+TOI_DA_COT_LOI = 12      # ma trận mã lỗi chỉ lấy 12 mã lỗi gặp nhiều nhất để bảng không quá rộng
 
 
 def _nhom(dung: int, tong: int) -> str:
@@ -26,6 +27,10 @@ def _nhom(dung: int, tong: int) -> str:
 def _ten_ma(ma: str | None) -> str:
     if not ma:
         return ""
+    if ma.endswith(".99"):
+        return "Bỏ trống"
+    if ma.endswith(".00"):
+        return "Chưa phân loại"
     return ((P.tra_ma_loi(ma) or {}).get("ten")) or ""
 
 
@@ -99,6 +104,9 @@ def tinh(rows: list[dict], de_id: str | None = None, lan: str = "1", chuong: str
                                     "dap_an": "", "stt": 0, "y": ""})
     theo_dv = defaultdict(lambda: {"dung": 0, "tong": 0, "hs_yeu": [], "ma": Counter(), "hs": {}})
     ma_tran, hang_hs = {}, []
+    so_lan_lam = Counter(r["student_id"] for r in rows if r.get("de_thi_id") == de_id)
+    loi_lop = defaultdict(lambda: {"so": 0, "hs": set(), "dv": Counter()})      # mã lỗi -> thống kê cả lớp
+    ma_hs_tat_ca = {}                                                             # student_id -> Counter mã lỗi
 
     for r in sorted(lan_lam, key=lambda r: ((r["ho_ten"] or "").split() or [""])[-1:] + [r["ho_ten"] or ""]):
         muc = [m for c in (r.get("chi_tiet_bai_lam") or []) for m in _muc_cau(c) if trong_chuong(m["mnl"])]
@@ -115,6 +123,12 @@ def tinh(rows: list[dict], de_id: str | None = None, lan: str = "1", chuong: str
                 if ma:
                     q["ma"][ma] += 1
                     ma_hs[ma] += 1
+                    ll = loi_lop[ma]
+                    ll["so"] += 1
+                    ll["hs"].add(r["student_id"])
+                    tt = P.tach_ma_nang_luc(m["mnl"])
+                    if tt:
+                        ll["dv"][tt[0]] += 1
             t = P.tach_ma_nang_luc(m["mnl"])
             if t:
                 dv = t[0]
@@ -125,6 +139,7 @@ def tinh(rows: list[dict], de_id: str | None = None, lan: str = "1", chuong: str
                 d["dung"] += 1 if m["dung"] else 0
                 if not m["dung"] and ma:
                     d["ma"][ma] += 1
+        ma_hs_tat_ca[r["student_id"]] = ma_hs
         dung_tong = sum(1 for m in muc if m["dung"])
         yeu = [dv for dv, (d, n) in dv_hs.items() if _nhom(d, n) == "yeu"]
         for dv, (d, n) in dv_hs.items():
@@ -142,6 +157,7 @@ def tinh(rows: list[dict], de_id: str | None = None, lan: str = "1", chuong: str
             "nen_on": yeu_sx[:3] or [dv for dv, (d, n) in sorted(dv_hs.items(), key=lambda kv: kv[1][0] / max(kv[1][1], 1))
                                      if _nhom(d, n) == "can_cung_co"][:3],
             "ngay": (r.get("created_at") or "")[:10],
+            "so_lan": so_lan_lam.get(r["student_id"], 1),
         })
 
     cau = []
@@ -167,11 +183,44 @@ def tinh(rows: list[dict], de_id: str | None = None, lan: str = "1", chuong: str
     don_vi.sort(key=lambda x: (x["ti_le"], x["don_vi"]))
 
     cot = [x["don_vi"] for x in sorted(don_vi, key=lambda x: x["don_vi"])]
+
+    # --- Mã lỗi: bảng lỗi chung của lớp + 2 ma trận (học sinh x mã lỗi, đơn vị x mã lỗi) ---
+    ma_xep = sorted(loi_lop, key=lambda m: (-loi_lop[m]["so"], m))
+    cot_loi = ma_xep[:TOI_DA_COT_LOI]
+    loi_chung = []
+    for ma in ma_xep:
+        ll = loi_lop[ma]
+        info = (P.tra_ma_loi(ma) or {})
+        dv_chinh = ll["dv"].most_common(1)
+        loi_chung.append({"ma": ma, "ten": _ten_ma(ma), "cach_sua": info.get("cach_sua") or "", "so": ll["so"],
+                          "so_hs": len(ll["hs"]), "ti_le_hs": round(len(ll["hs"]) / len(hang_hs), 3),
+                          "don_vi": dv_chinh[0][0] if dv_chinh else ""})
+    ma_tran_loi = {"cot": cot_loi, "hang": [
+        {"student_id": h["student_id"], "ho_ten": h["ho_ten"],
+         "o": [ma_hs_tat_ca[h["student_id"]].get(ma, 0) for ma in cot_loi]} for h in hang_hs]}
+    dv_loi = {"cot": cot_loi, "hang": [
+        {"don_vi": x["don_vi"], "nhom": x["nhom"],
+         "o": [loi_lop[ma]["dv"].get(x["don_vi"], 0) for ma in cot_loi]} for x in don_vi]}
+
+    # --- Định hướng ra đề: đơn vị yếu / cần củng cố, mã lỗi cần nhắm, trọng số để chia số câu ---
+    dinh_huong = []
+    for x in don_vi:
+        if x["nhom"] not in ("yeu", "can_cung_co"):
+            continue
+        yeu = x["nhom"] == "yeu"
+        dinh_huong.append({
+            "don_vi": x["don_vi"], "nhom": x["nhom"], "ti_le": x["ti_le"],
+            "so_hs_yeu": x["so_hs_yeu"], "so_hs": x["so_hs"],
+            "muc_goi_y": "NB" if yeu else "TH",
+            "loi_nham": x["loi_goc"],
+            "trong_so": round((3 if yeu else 2) * (0.5 + x["so_hs_yeu"] / max(x["so_hs"], 1)), 3),
+        })
     diem = [h["diem"] for h in hang_hs if isinstance(h["diem"], (int, float))]
     return {
         "co_du_lieu": True, "de_id": de_id, "lan": "moi" if lan == "moi" else "1", "chuong": chuong,
         "so_hs": len(hang_hs), "diem_tb": round(sum(diem) / len(diem), 2) if diem else None,
         "theo_hoc_sinh": hang_hs, "theo_cau": cau, "theo_don_vi": don_vi,
+        "loi_chung": loi_chung, "ma_tran_loi": ma_tran_loi, "dv_loi": dv_loi, "dinh_huong": dinh_huong,
         "ma_tran": {"cot": cot, "hang": [{"ho_ten": h["ho_ten"], "o": [ma_tran[h["student_id"]].get(dv) for dv in cot]}
                                          for h in hang_hs]},
     }

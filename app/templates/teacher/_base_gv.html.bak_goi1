@@ -1,0 +1,160 @@
+{# Khung chung cho khu lam viec giao vien. Cac trang /gv/* extends file nay. #}
+<!DOCTYPE html>
+<html class="light" lang="vi">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>{% block title %}Khu làm việc Giáo viên{% endblock %} - Ngân Hàng Đề AI</title>
+{% include "layouts/tailwind_head.html" %}
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet"/>
+<link href="/static/css/giao_dien.css?v=20261214a" rel="stylesheet"/>
+<link href="/static/css/chu_de.css?v=20261212b" rel="stylesheet"/>
+<script src="/static/js/chu_de.js?v=20261212b"></script>
+</head>
+<body class="min-h-screen flex flex-col bg-background text-on-surface gv-vu-tru" data-chv-lang="duoi">
+
+<!-- Nền sao nhẹ (03/12/2026), cùng tông trang chủ/chat/hướng dẫn -->
+<div class="vt-sky nen-vu-tru" data-vu-tru data-chi-sao aria-hidden="true"></div>
+
+<header class="bg-surface-container-lowest border-b border-outline-variant sticky top-0 z-50">
+<div class="flex flex-wrap justify-between items-center gap-stack-sm w-full px-margin-mobile md:px-margin-desktop py-stack-md max-w-7xl mx-auto">
+<a href="/gv" class="font-headline-md text-headline-md font-bold text-primary-container">Ngân Hàng Đề AI · Giáo viên</a>
+<nav class="flex flex-wrap items-center gap-stack-md font-label-md text-label-md">
+<a href="/" class="trang-chu-web inline-flex items-center gap-1" title="Về trang chủ Ngân Hàng Đề AI"><span class="material-symbols-outlined" style="font-size:18px">home</span>Trang chủ</a>
+<a href="/gv" class="text-on-surface-variant hover:text-primary-container">Trang chính</a>
+<a href="/gv/ra-de" class="text-on-surface-variant hover:text-primary-container">Ra đề</a>
+<a href="/gv/de-da-tao" class="text-on-surface-variant hover:text-primary-container">Đề đã tạo</a>
+<a href="/gv/bai-giao" class="text-on-surface-variant hover:text-primary-container">Bài giao</a>
+<a href="/gv/lop" class="text-on-surface-variant hover:text-primary-container">Lớp</a>
+<a href="/gv/thong-ke" class="text-on-surface-variant hover:text-primary-container">Thống kê</a>
+<a href="/gv/phan-tich" class="text-on-surface-variant hover:text-primary-container">Phân tích lớp</a>
+<a href="/gv/danh-gia" class="text-on-surface-variant hover:text-primary-container">Đánh giá bảng</a>
+<a href="/gv/gia-su" class="text-on-surface-variant hover:text-primary-container">Gia sư AI</a>
+<a href="/gv/gui-dang" class="text-on-surface-variant hover:text-primary-container">Gửi dạng</a>
+<a href="/chat" class="text-on-surface-variant hover:text-primary-container">Chat AI</a>
+<a href="/huong-dan#giao-vien" class="text-on-surface-variant hover:text-primary-container">Hướng dẫn</a>
+{# Hien email dang dang nhap: co the co NHIEU tai khoan trung ten
+   (vd 2 tai khoan "Lan Mai" - mot giao vien, mot hoc sinh), nhin ten
+   thi khong biet dang la ai. #}
+{% if email_dang_nhap %}
+<span class="text-on-surface-variant" title="Tài khoản đang đăng nhập">{{ email_dang_nhap }}</span>
+{% endif %}
+<a href="/logout" class="px-stack-md py-stack-sm text-primary-container border border-primary-container rounded-full hover:bg-surface-container">Đăng xuất</a>
+</nav>
+</div>
+</header>
+
+<main class="flex-grow w-full max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop py-stack-lg">
+{% block content %}{% endblock %}
+</main>
+
+<footer class="bg-surface-container-low border-t border-outline-variant mt-auto">
+<div class="w-full py-stack-md px-margin-mobile md:px-margin-desktop max-w-7xl mx-auto text-center font-body-md text-body-md text-on-surface-variant">
+Ngân Hàng Đề AI
+</div>
+</footer>
+<!-- Hop thong bao giua man hinh khi tai tep that bai (CLAUDE THEM 09/10/2026, co Lan duyet).
+     Trang giu nguyen, khong chuyen sang trang JSON loi. -->
+<div id="hop-loi-tai" class="hidden fixed inset-0 z-[100] items-center justify-center bg-black/40 px-margin-mobile" role="dialog" aria-modal="true" aria-labelledby="hop-loi-tai-tieu-de">
+<div class="bg-surface-container-lowest rounded-xl shadow-xl max-w-md w-full p-stack-lg">
+<h2 id="hop-loi-tai-tieu-de" class="font-headline-md text-headline-md font-bold text-primary-container mb-stack-sm">Không tải được tệp</h2>
+<p id="hop-loi-tai-noidung" class="font-body-md text-body-md text-on-surface mb-stack-lg"></p>
+<div class="text-right">
+<button type="button" id="hop-loi-tai-dong" class="px-stack-lg py-stack-sm bg-primary-container text-on-primary rounded-full font-label-md text-label-md">Đóng</button>
+</div>
+</div>
+</div>
+<script>
+/* Tick "Tải kèm bản tiếng Anh": các liên kết có data-ca-hai (đề đã có bản tiếng Anh) trả về .zip gồm cả
+   bản Việt lẫn bản Anh (PDF đề, PDF lời giải, Word, .tex). Chỉ là tiện ích riêng của người dùng: lưu trong
+   localStorage, mặc định tắt, trình duyệt chặn localStorage thì vẫn chạy. */
+(function () {
+  function bat() { try { return localStorage.getItem("chv_gv_ca_hai") === "1"; } catch (e) { return false; } }
+  function dongBo() {
+    document.querySelectorAll(".chk-ca-hai-gv").forEach(function (c) { c.checked = bat(); });
+  }
+  document.addEventListener("DOMContentLoaded", dongBo);
+  document.addEventListener("change", function (e) {
+    const c = e.target;
+    if (!c || !c.classList || !c.classList.contains("chk-ca-hai-gv")) return;
+    try { localStorage.setItem("chv_gv_ca_hai", c.checked ? "1" : "0"); } catch (err) { /* bo qua */ }
+    document.querySelectorAll(".chk-ca-hai-gv").forEach(function (x) { x.checked = c.checked; });
+  });
+  document.addEventListener("click", function (e) {
+    const a = e.target.closest ? e.target.closest("a[data-ca-hai]") : null;
+    if (!a) return;
+    if (!a.dataset.goc) a.dataset.goc = a.getAttribute("href");
+    const goc = a.dataset.goc;
+    a.setAttribute("href", bat() ? goc + (goc.indexOf("?") < 0 ? "?" : "&") + "ngon_ngu=ca-hai" : goc);
+  });
+
+  /* ---- Tải tệp (PDF / Word / .tex / .zip): lỗi hiện HỘP THÔNG BÁO giữa màn hình, trang giữ nguyên ---- */
+  const hop = document.getElementById("hop-loi-tai");
+  function hienLoi(noiDung) {
+    document.getElementById("hop-loi-tai-noidung").textContent = noiDung;
+    hop.classList.remove("hidden");
+    hop.classList.add("flex");
+    document.getElementById("hop-loi-tai-dong").focus();
+  }
+  function dongLoi() { hop.classList.add("hidden"); hop.classList.remove("flex"); }
+  document.getElementById("hop-loi-tai-dong").addEventListener("click", dongLoi);
+  hop.addEventListener("click", function (e) { if (e.target === hop) dongLoi(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") dongLoi(); });
+
+  function tenTep(res, macDinh) {
+    const cd = res.headers.get("Content-Disposition") || "";
+    let m = cd.match(/filename\*=(?:UTF-8|utf-8)''([^;]+)/);
+    if (m) { try { return decodeURIComponent(m[1]); } catch (err) { /* bo qua */ } }
+    m = cd.match(/filename="?([^";]+)"?/);
+    return m ? m[1] : macDinh;
+  }
+  function thongBaoLoi(status, detail) {
+    if (status === 410) return "Tệp của đề này đã bị dọn (hệ thống tự xoá sau 1 ngày). Hãy tạo lại đề rồi tải ngay trong phiên đó.";
+    if (status === 404) return "Không tìm thấy đề hoặc tệp này.";
+    if (status === 401 || status === 403) return "Phiên đăng nhập đã hết hoặc tài khoản không có quyền tải. Hãy đăng nhập lại.";
+    return detail ? ("Máy chủ báo lỗi: " + detail) : ("Máy chủ báo lỗi (mã " + status + ").");
+  }
+  document.addEventListener("click", async function (e) {
+    const a = e.target.closest ? e.target.closest('a[href^="/api/exam/tai-"]') : null;
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button === 1) return;
+    e.preventDefault();
+    if (a.dataset.dangTai === "1") return;
+    a.dataset.dangTai = "1";
+    const chuGoc = a.textContent;
+    a.textContent = "Đang tạo tệp…";
+    try {
+      const res = await fetch(a.getAttribute("href"), { credentials: "same-origin" });
+      if (!res.ok) {
+        let detail = "";
+        try { const j = await res.json(); detail = (j && j.detail) ? String(j.detail) : ""; } catch (err) { /* khong phai JSON */ }
+        hienLoi(thongBaoLoi(res.status, detail));
+        return;
+      }
+      // Bi chuyen ve trang dang nhap (hoac server tra HTML thay vi tep): KHONG luu thanh tep .html
+      const loai = (res.headers.get("Content-Type") || "").toLowerCase();
+      if (res.redirected || loai.indexOf("text/html") === 0) {
+        hienLoi("Phiên đăng nhập đã hết hoặc máy chủ không trả về tệp. Hãy đăng nhập lại rồi tải lại.");
+        return;
+      }
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      const t = document.createElement("a");
+      t.href = url;
+      t.download = tenTep(res, "de_tai_ve");
+      document.body.appendChild(t);
+      t.click();
+      t.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 10000);
+    } catch (err) {
+      hienLoi("Không kết nối được máy chủ. Hãy kiểm tra mạng rồi thử lại.");
+    } finally {
+      a.textContent = chuGoc;
+      delete a.dataset.dangTai;
+    }
+  });
+})();
+</script>
+<script src="/static/js/luu_y_tieng_anh.js"></script>
+<script src="/static/js/vu_tru.js?v=20261203m" defer></script>
+</body>
+</html>
