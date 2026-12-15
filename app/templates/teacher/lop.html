@@ -1,36 +1,5 @@
 {% extends "teacher/_base_gv.html" %}
-{% block title %}Lớp<script>
-// Lay ma lop (enrollment code) cua tung lop khi bam nut - khong lay ca
-// loat luc mo trang vi moi lop la mot luot goi sang Google.
-document.querySelectorAll('.nut-lay-ma').forEach(nut => {
-    nut.addEventListener('click', async () => {
-        const o = nut.nextElementSibling;
-        const nhan = nut.textContent;
-        nut.disabled = true;
-        nut.textContent = 'Đang lấy…';
-        try {
-            const res = await fetch(`/gv/lop/ma?khoi=${encodeURIComponent(nut.dataset.khoi)}`
-                                  + `&lop=${encodeURIComponent(nut.dataset.lop)}`);
-            const d = await res.json();
-            if (d.thanh_cong) {
-                o.innerHTML = `<strong class="text-tertiary">${d.ma_lop}</strong>`
-                    + ` &nbsp;<a class="text-primary-container font-semibold" href="${d.link}" target="_blank">Mở lớp</a>`;
-                nut.remove();
-            } else {
-                o.innerHTML = `<span class="text-error">${d.thong_bao || 'Không lấy được mã'}</span>`;
-                nut.disabled = false;
-                nut.textContent = nhan;
-            }
-        } catch (e) {
-            o.innerHTML = '<span class="text-error">Lỗi kết nối</span>';
-            nut.disabled = false;
-            nut.textContent = nhan;
-        }
-    });
-});
-</script>
-
-{% endblock %}
+{% block title %}Lớp{% endblock %}
 {% block content %}
 
 <h1 class="font-headline-lg text-headline-lg mb-stack-sm">Lớp học</h1>
@@ -92,4 +61,34 @@ chính là mã học sinh nhập ở bước "Tham gia lớp". Bấm <strong>M�
 </table>
 </div>
 
+<script>
+// Lay ma lop (enrollment code) cua tung lop khi bam nut - khong lay ca
+// loat luc mo trang vi moi lop la mot luot goi sang Google.
+document.querySelectorAll('.nut-lay-ma').forEach(nut => {
+    nut.addEventListener('click', async () => {
+        const o = nut.nextElementSibling;
+        const nhan = nut.textContent;
+        nut.disabled = true;
+        nut.textContent = 'Đang lấy…';
+        try {
+            const res = await fetch(`/gv/lop/ma?khoi=${encodeURIComponent(nut.dataset.khoi)}`
+                                  + `&lop=${encodeURIComponent(nut.dataset.lop)}`);
+            const d = await res.json();
+            if (d.thanh_cong) {
+                o.innerHTML = `<strong class="text-tertiary">${d.ma_lop}</strong>`
+                    + ` &nbsp;<a class="text-primary-container font-semibold" href="${d.link}" target="_blank">Mở lớp</a>`;
+                nut.remove();
+            } else {
+                o.innerHTML = `<span class="text-error">${d.thong_bao || 'Không lấy được mã'}</span>`;
+                nut.disabled = false;
+                nut.textContent = nhan;
+            }
+        } catch (e) {
+            o.innerHTML = '<span class="text-error">Lỗi kết nối</span>';
+            nut.disabled = false;
+            nut.textContent = nhan;
+        }
+    });
+});
+</script>
 {% endblock %}
