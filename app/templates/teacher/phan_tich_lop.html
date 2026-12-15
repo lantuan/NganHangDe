@@ -4,23 +4,32 @@
 {# Lớp -> Phân tích lớp (gói 1, 15/12/2026). MỘT trang, bốn bước, mỗi bước là bảng thật. Quy tắc cố định, không AI.
    Dữ liệu: GET /gv/danh-gia/data (danh_gia_service). Ra đề: POST /api/gv/de-on-lop (có phan_bo). #}
 <style>
-  :root { --k-bg: rgba(255, 255, 255, .97); --k-bd: #d9c9a0; --k-tx: #1f2937; --k-td: #6b4e0f; --k-th: #efe3c2; --k-thx: #3b2f0b; --k-line: #9ca3af; --k-hov: #f7f3e6;
-          --k-nbd: #b8923a; --k-ntx: #6b4e0f; --k-nbg: #fff; --k-mute: #6b7280; --k-lnk: #1d4ed8; --k-the: rgba(128, 128, 128, .07); --k-theb: rgba(128, 128, 128, .35); }
-  html:not([data-theme="sang-trong"]) { --k-bg: rgba(7, 11, 26, .88); --k-bd: rgba(217, 184, 114, .3); --k-tx: #f6f1e3; --k-td: #fff3cf; --k-th: #3a3526; --k-thx: #fff3cf; --k-line: rgba(255, 255, 255, .38);
-          --k-hov: rgba(255, 255, 255, .06); --k-nbd: rgba(217, 184, 114, .6); --k-ntx: #efdcab; --k-nbg: rgba(7, 11, 26, .6); --k-mute: #8f96bd; --k-lnk: #fff3cf; --k-the: rgba(255, 255, 255, .04); --k-theb: rgba(255, 255, 255, .18); }
+  :root { --k-bg: rgba(255, 255, 255, .97); --k-bd: #cfd6e4; --k-tx: #1f2937; --k-td: #243a73; --k-th: #e8edf7; --k-thx: #1f2a44; --k-line: #b6bfd0; --k-hov: #f1f4fa;
+          --k-nbd: #8a97b8; --k-ntx: #243a73; --k-nbg: #fff; --k-mute: #6b7280; --k-lnk: #1d4ed8; --k-the: rgba(36, 58, 115, .05); --k-theb: #b6bfd0; --k-sol: #ffffff;
+          --k-yeu-bg: #fee2e2; --k-yeu-tx: #991b1b; --k-cung-bg: #fef3c7; --k-cung-tx: #92400e; --k-vung-bg: #dcfce7; --k-vung-tx: #166534; --k-nhe-bg: #fffbeb; --k-nhe-tx: #92400e; }
+  html:not([data-theme="sang-trong"]) { --k-bg: rgba(8, 12, 30, .90); --k-bd: rgba(148, 163, 255, .28); --k-tx: #e6e9f8; --k-td: #e8d9a8; --k-th: #25305a; --k-thx: #e8ecff; --k-line: rgba(148, 163, 255, .34);
+          --k-hov: rgba(255, 255, 255, .06); --k-nbd: rgba(217, 184, 114, .6); --k-ntx: #efdcab; --k-nbg: rgba(8, 12, 30, .6); --k-mute: #8f96bd; --k-lnk: #bcd0ff; --k-the: rgba(148, 163, 255, .07); --k-theb: rgba(148, 163, 255, .30); --k-sol: #141a33;
+          --k-yeu-bg: rgba(239, 68, 68, .32); --k-yeu-tx: #fecaca; --k-cung-bg: rgba(245, 158, 11, .30); --k-cung-tx: #fde68a; --k-vung-bg: rgba(34, 197, 94, .28); --k-vung-tx: #bbf7d0; --k-nhe-bg: rgba(250, 204, 21, .14); --k-nhe-tx: #fde68a; }
   .pt-khung { background: var(--k-bg); border: 1px solid var(--k-bd); border-radius: 12px; padding: 16px; margin-bottom: 20px; color: var(--k-tx); }
   .pt-khung select, .pt-khung input { background: #fff; color: #111; border: 1px solid #b9b9c4; border-radius: 6px; padding: 3px 6px; }
   .pt-bang { width: 100%; border-collapse: collapse; font-size: 14px; color: var(--k-tx); }
   .pt-bang th { background: var(--k-th); color: var(--k-thx); text-align: left; padding: 8px 10px; position: sticky; top: 0; z-index: 1; white-space: nowrap; }
   .pt-bang th, .pt-bang td { border: 1px solid var(--k-line); }
+  /* Cột Họ tên đứng yên khi cuộn ngang; tên viết đủ, không xuống dòng; hàng tiêu đề luôn nổi trên các ô màu */
+  .pt-bang th { z-index: 3; }
+  .pt-bang td:first-child, .pt-bang th:first-child { position: sticky; left: 0; white-space: nowrap; }
+  .pt-bang.cot-ten td:first-child, .pt-bang.cot-ten th:first-child { min-width: 210px; }
+  .pt-bang td:first-child { z-index: 2; background: var(--k-sol); }
+  .pt-bang th:first-child { z-index: 4; }
+  .pt-bang td.pt-ten { white-space: nowrap; }
   .pt-bang td { padding: 7px 10px; vertical-align: top; }
   /* Rê chuột chỉ làm đậm nhẹ (phủ lớp xám mờ lên trên), KHÔNG thay màu nền nên ô Yếu/Cần củng cố/Vững vẫn giữ màu */
   .pt-bang tr:hover td { box-shadow: inset 0 0 0 999px rgba(128, 128, 128, .2); }
   .pt-cuon { overflow-x: auto; max-height: 66vh; }
-  .m-yeu { background: #fecaca; color: #1f2937; font-weight: 600; }
-  .m-cung { background: #fde68a; color: #1f2937; font-weight: 600; }
-  .m-vung { background: #bbf7d0; color: #1f2937; font-weight: 600; }
-  .m-nhe { background: #fef3c7; color: #1f2937; font-weight: 600; }
+  .m-yeu { background: var(--k-yeu-bg); color: var(--k-yeu-tx); font-weight: 600; }
+  .m-cung { background: var(--k-cung-bg); color: var(--k-cung-tx); font-weight: 600; }
+  .m-vung { background: var(--k-vung-bg); color: var(--k-vung-tx); font-weight: 600; }
+  .m-nhe { background: var(--k-nhe-bg); color: var(--k-nhe-tx); font-weight: 600; }
   .m-trong { color: var(--k-mute); text-align: center; }
   .ct { text-align: center; white-space: nowrap; }
   .pt-nut { padding: 5px 14px; border: 1px solid var(--k-nbd); border-radius: 9999px; color: var(--k-ntx); background: var(--k-nbg); cursor: pointer; }
@@ -71,6 +80,7 @@
 <div id="b4" class="pt-khung" style="display:none"></div>
 
 {% include "student/mathjax.html" %}
+<script src="/static/js/bieu_do_gv.js?v=20261215a"></script>
 <script>
 const DS_LOP = {{ danh_sach_lop | tojson }};
 const NHOM = {yeu: ["m-yeu", "Yếu"], can_cung_co: ["m-cung", "Cần củng cố"], vung: ["m-vung", "Vững"], trong: ["m-trong", "-"]};
@@ -143,7 +153,7 @@ function linkHs(id, ten) {
 
 /* ---------- Bước 1: Ai đã làm ---------- */
 function buoc1(d) {
-  let h = '<h2 class="pt-tieude">Bước 1. Ai đã làm</h2><p class="pt-ghi">Bấm tên học sinh để mở phân tích của em đó.</p><div class="pt-cuon"><table class="pt-bang"><tr><th>STT</th><th>Họ tên</th><th>Điểm</th><th>Số lần làm</th><th>Ngày làm</th><th>Đúng/Tổng</th><th>Tỉ lệ</th></tr>';
+  let h = '<h2 class="pt-tieude">Bước 1. Ai đã làm</h2><div id="bd1a"></div><div id="bd1b"></div><p class="pt-ghi">Bấm tên học sinh để mở phân tích của em đó.</p><div class="pt-cuon"><table class="pt-bang"><tr><th>STT</th><th>Họ tên</th><th>Điểm</th><th>Số lần làm</th><th>Ngày làm</th><th>Đúng/Tổng</th><th>Tỉ lệ</th></tr>';
   d.theo_hoc_sinh.forEach((x, i) => {
     h += "<tr><td>" + (i + 1) + "</td><td class='pt-ten'><b>" + linkHs(x.student_id, x.ho_ten) + "</b></td><td class='ct'>" + (x.diem == null ? "-" : e(x.diem)) +
       "</td><td class='ct'>" + (x.so_lan || 1) + "</td><td class='ct'>" + e(x.ngay) + "</td><td class='ct'>" + x.so_dung + "/" + x.so_muc +
@@ -152,12 +162,19 @@ function buoc1(d) {
   h += "</table></div>";
   if (d.chua_lam && d.chua_lam.length) h += '<h2 class="pt-tieude">Chưa làm đề này (' + d.chua_lam.length + ')</h2><p class="pt-ghi">' + d.chua_lam.map(e).join(", ") + "</p>";
   document.getElementById("b1").innerHTML = h;
+  const bin = [["Dưới 5", 0, 5, "yeu"], ["5 đến dưới 6,5", 5, 6.5, "can_cung_co"], ["6,5 đến dưới 8", 6.5, 8, "trung"], ["8 đến dưới 9", 8, 9, "vung"], ["9 đến 10", 9, 10.01, "vung"]];
+  BD.thanh(document.getElementById("bd1a"), {tieu_de: "Phân bố điểm của lớp", ghi: "Số học sinh ở mỗi khoảng điểm.", max: Math.max(1, d.so_hs),
+    muc: bin.map(b => { const n = d.theo_hoc_sinh.filter(x => typeof x.diem === "number" && x.diem >= b[1] && x.diem < b[2]).length; return {nhan: b[0], v: n, chu: n + " học sinh", mau: BD.MAU[b[3]]}; })});
+  const mauDiem = x => x < 5 ? BD.MAU.yeu : x < 6.5 ? BD.MAU.can_cung_co : x < 8 ? BD.MAU.trung : BD.MAU.vung;
+  BD.thanh(document.getElementById("bd1b"), {tieu_de: "Điểm từng học sinh", ghi: "Đường nét đứt: mức 5 và mức 8 điểm.", max: 10, vach: [{v: 5, nhan: "5"}, {v: 8, nhan: "8"}],
+    muc: d.theo_hoc_sinh.filter(x => typeof x.diem === "number").slice().sort((a, b) => b.diem - a.diem).map(x => ({nhan: x.ho_ten, v: x.diem, chu: x.diem, mau: mauDiem(x.diem)})),
+    chu_thich: [{mau: BD.MAU.yeu, nhan: "Dưới 5"}, {mau: BD.MAU.can_cung_co, nhan: "5 đến dưới 6,5"}, {mau: BD.MAU.trung, nhan: "6,5 đến dưới 8"}, {mau: BD.MAU.vung, nhan: "Từ 8"}]});
 }
 
 /* ---------- Bước 2: Năng lực ---------- */
 function buoc2(d) {
   const m = d.ma_tran;
-  let h = '<h2 class="pt-tieude">Bước 2. Năng lực</h2><h3 class="pt-tieude" style="font-size:1rem">Ma trận học sinh × đơn vị kiến thức</h3><p class="pt-ghi">Mỗi ô là số ý/câu đúng / tổng của đơn vị đó.</p><div class="pt-cuon"><table class="pt-bang"><tr><th>Họ tên</th>' +
+  let h = '<h2 class="pt-tieude">Bước 2. Năng lực</h2><div id="bd2a"></div><div id="bd2b"></div><h3 class="pt-tieude" style="font-size:1rem">Ma trận học sinh × đơn vị kiến thức</h3><p class="pt-ghi">Mỗi ô là số ý/câu đúng / tổng của đơn vị đó.</p><div class="pt-cuon"><table class="pt-bang cot-ten"><tr><th>Họ tên</th>' +
     m.cot.map(c => "<th class='ct'>" + e(dvN(c)) + "</th>").join("") + "</tr>";
   m.hang.forEach(x => {
     h += "<tr><td><b>" + e(x.ho_ten) + "</b></td>";
@@ -170,14 +187,20 @@ function buoc2(d) {
       "</td><td class='ct'>" + x.so_hs_yeu + "/" + x.so_hs + "</td><td>" + e(x.hs_yeu.join(", ") || "-") + "</td></tr>";
   });
   document.getElementById("b2").innerHTML = h + "</table></div>";
+  const tc = [{mau: BD.MAU.yeu, nhan: "Yếu"}, {mau: BD.MAU.can_cung_co, nhan: "Cần củng cố"}, {mau: BD.MAU.vung, nhan: "Vững"}];
+  BD.thanh(document.getElementById("bd2a"), {tieu_de: "Tỉ lệ đúng của cả lớp theo từng đơn vị", ghi: "Đường nét đứt: mức 50% (dưới là Yếu) và 75% (từ đó là Vững). Đơn vị yếu nhất ở trên cùng.", max: 1, vach: [{v: 0.5, nhan: "50%"}, {v: 0.75, nhan: "75%"}],
+    muc: d.theo_don_vi.map(x => ({nhan: dvN(x.don_vi), v: x.ti_le, chu: pc(x.ti_le) + " (" + x.so_dung + "/" + x.so_muc + ")", mau: BD.MAU[x.nhom]})), chu_thich: tc});
+  BD.chong(document.getElementById("bd2b"), {tieu_de: "Số học sinh ở từng nhóm, theo từng đơn vị", ghi: "Mỗi thanh gồm các học sinh của lớp chia theo nhóm Yếu, Cần củng cố, Vững (học sinh không có câu thuộc đơn vị đó không tính).", max: d.so_hs,
+    muc: m.cot.map((c, i) => { const dem = {yeu: 0, can_cung_co: 0, vung: 0}; m.hang.forEach(h => { if (h.o[i]) dem[h.o[i][2]]++; });
+      return {nhan: dvN(c), phan: [{v: dem.yeu, mau: BD.MAU.yeu}, {v: dem.can_cung_co, mau: BD.MAU.can_cung_co}, {v: dem.vung, mau: BD.MAU.vung}], chu: dem.yeu + " yếu"}; }), chu_thich: tc});
 }
 
 /* ---------- Bước 3: Mã lỗi ---------- */
 function buoc3(d) {
   const m = d.ma_tran_loi;
-  let h = '<h2 class="pt-tieude">Bước 3. Mã lỗi</h2>';
+  let h = '<h2 class="pt-tieude">Bước 3. Mã lỗi</h2><div id="bd3a"></div>';
   if (!m.cot.length) { document.getElementById("b3").innerHTML = h + '<p class="pt-ghi">Chưa có lỗi nào được mã hoá trong bài làm này (câu sai chưa gắn mã lỗi).</p>'; return; }
-  h += '<h3 class="pt-tieude" style="font-size:1rem">Ma trận học sinh × mã lỗi (số lần mắc)</h3><p class="pt-ghi">Chỉ hiện ' + m.cot.length + ' mã lỗi gặp nhiều nhất. Ô trống: chưa mắc.</p><div class="pt-cuon"><table class="pt-bang"><tr><th>Họ tên</th>' +
+  h += '<h3 class="pt-tieude" style="font-size:1rem">Ma trận học sinh × mã lỗi (số lần mắc)</h3><p class="pt-ghi">Chỉ hiện ' + m.cot.length + ' mã lỗi gặp nhiều nhất. Ô trống: chưa mắc.</p><div class="pt-cuon"><table class="pt-bang cot-ten"><tr><th>Họ tên</th>' +
     m.cot.map(c => "<th class='ct' title='" + e(c) + "'>" + e(maN(c)) + "</th>").join("") + "</tr>";
   m.hang.forEach(x => {
     h += "<tr><td class='pt-ten'><b>" + linkHs(x.student_id, x.ho_ten) + "</b></td>";
@@ -190,6 +213,8 @@ function buoc3(d) {
       " (" + pc(x.ti_le_hs) + ")</td><td>" + e(x.cach_sua || "-") + "</td></tr>";
   });
   document.getElementById("b3").innerHTML = h + "</table></div>";
+  BD.thanh(document.getElementById("bd3a"), {tieu_de: "Mã lỗi nhiều học sinh mắc nhất", ghi: "Độ dài thanh: số học sinh mắc lỗi đó trên tổng số học sinh đã làm.", max: d.so_hs,
+    muc: d.loi_chung.slice(0, 10).map(x => ({nhan: maN(x.ma) + (x.ten ? " - " + x.ten : ""), v: x.so_hs, chu: x.so_hs + "/" + d.so_hs + " học sinh, " + x.so + " lần", mau: BD.MAU.loi}))});
 }
 
 /* ---------- Bước 4: Định hướng ra đề ---------- */
@@ -208,7 +233,7 @@ function buoc4(d) {
   const dh = d.dinh_huong;
   let h = '<h2 class="pt-tieude">Bước 4. Định hướng ra đề</h2>';
   if (!dh.length) { document.getElementById("b4").innerHTML = h + '<p class="pt-ghi">Lớp chưa có đơn vị nào ở mức yếu hoặc cần củng cố (cần ít nhất 3 câu mỗi đơn vị để kết luận).</p>'; return; }
-  h += '<p class="pt-ghi">Đơn vị cần ra đề, mức đề gợi ý, mã lỗi cần nhắm tới và số câu gợi ý (chia theo mức yếu và số bạn yếu). Có thể sửa số câu trước khi ra đề.</p>' +
+  h += '<div id="bd4a"></div><p class="pt-ghi">Đơn vị cần ra đề, mức đề gợi ý, mã lỗi cần nhắm tới và số câu gợi ý (chia theo mức yếu và số bạn yếu). Có thể sửa số câu trước khi ra đề.</p>' +
     '<div class="pt-hang" style="margin:8px 0"><label for="tong-cau">Tổng số câu</label><input id="tong-cau" type="number" min="3" max="30" value="20" class="pt-so" onchange="chiaLai()"> ' +
     '<button type="button" class="pt-nut pt-chinh" id="nut-ra-de" onclick="raDe()">Ra đề giao cho lớp</button> <span id="tong-hien" class="pt-ghi"></span></div><div id="kq-ra-de" class="pt-ghi" style="margin-bottom:8px"></div>' +
     '<div class="pt-cuon"><table class="pt-bang"><tr><th>Đơn vị</th><th>Nhóm</th><th>Tỉ lệ đúng</th><th>HS yếu</th><th>Mức gợi ý</th><th>Mã lỗi cần nhắm</th><th>Số câu</th></tr>';
@@ -242,6 +267,15 @@ function capNhatTong() {
   let s = 0; document.querySelectorAll(".so-cau").forEach(i => { s += parseInt(i.value, 10) || 0; });
   const t = document.getElementById("tong-hien"); t.textContent = "Tổng đang chọn: " + s + " câu" + (s < 3 || s > 30 ? " (cần từ 3 đến 30)" : "");
   document.getElementById("nut-ra-de").disabled = s < 3 || s > 30;
+  veBd4();
+}
+function veBd4() {
+  if (!D || !document.getElementById("bd4a")) return;
+  const nhom = {}; D.dinh_huong.forEach(x => nhom[x.don_vi] = x.nhom);
+  const ds = [...document.querySelectorAll(".so-cau")].map(i => ({dv: i.dataset.dv, n: parseInt(i.value, 10) || 0}));
+  BD.thanh(document.getElementById("bd4a"), {tieu_de: "Số câu đề xuất cho từng đơn vị", ghi: "Cập nhật ngay khi chị sửa số câu ở bảng bên dưới.", max: Math.max(1, ...ds.map(x => x.n)),
+    muc: ds.map(x => ({nhan: dvN(x.dv), v: x.n, chu: x.n + " câu", mau: BD.MAU[nhom[x.dv]] || BD.MAU.trung})),
+    chu_thich: [{mau: BD.MAU.yeu, nhan: "Đơn vị yếu"}, {mau: BD.MAU.can_cung_co, nhan: "Đơn vị cần củng cố"}]});
 }
 async function raDe() {
   const pb = {}; document.querySelectorAll(".so-cau").forEach(i => { const v = parseInt(i.value, 10) || 0; if (v > 0) pb[i.dataset.dv] = v; });
