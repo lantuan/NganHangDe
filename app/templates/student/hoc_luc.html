@@ -25,20 +25,28 @@ const e = t => { const d = document.createElement("div"); d.textContent = t == n
     ["yeu", "can_cung_co", "vung"].forEach(k => { h += '<span class="px-3 py-1 rounded-full text-sm font-semibold" style="background:' + NHOM[k][1] + ';color:' + NHOM[k][2] + '">' + NHOM[k][0] + ": " + (dem[k] || 0) + "</span>"; });
     h += "</div>";
     const chuongs = [...new Set(ds.map(x => (x.don_vi.match(/^L\d+_C\d+/) || [""])[0]).filter(Boolean))];
-    h += '<div class="vt-the bg-white rounded-xl shadow p-4 mb-3"><div class="font-semibold">🎯 Luyện tập theo lỗi của em</div><div class="text-sm text-slate-500 mt-1">Hệ thống chọn câu đúng phần em còn yếu (không dùng AI). Em chọn một trong hai cách:</div>' +
+    h += '<div class="vt-the bg-white rounded-xl shadow p-4 mb-3"><div class="font-semibold">🎯 Luyện tập phần em còn yếu</div><div class="text-sm text-slate-500 mt-1">Hệ thống chọn câu đúng phần em còn yếu (không dùng AI). Em chọn một trong hai cách:</div>' +
       '<div class="mt-2"><button type="button" class="px-4 py-1 bg-blue-600 text-white rounded-full" onclick="luyenTap(\'tat_ca\', this)">📚 Luyện tập tất cả các chương</button></div>' +
       '<div class="mt-2 flex gap-2 flex-wrap items-center"><span class="text-sm">hoặc tập trung vào một chương:</span><select id="chon-chuong" class="border rounded px-2 py-1 text-sm" style="color:#1f2937;background:#fff">' +
       chuongs.map(c => '<option value="' + c + '">' + c.replace(/^L(\d+)_C(\d+)$/, "Chương $2 · lớp $1") + "</option>").join("") +
       '</select><button type="button" class="px-4 py-1 bg-blue-600 text-white rounded-full" onclick="luyenTap(document.getElementById(\'chon-chuong\').value, this)">Luyện tập chương này</button></div><div id="kq-lt" class="text-sm mt-2"></div></div>';
-    ds.forEach(x => {
-      const n = NHOM[x.nhom] || NHOM.chua_du_du_lieu, ten = TEN[x.don_vi] || x.don_vi;
-      h += '<div class="vt-the bg-white rounded-xl shadow p-4 mb-3"><div class="flex justify-between gap-2"><div class="font-semibold">' + e(ten) + "</div>" +
-           '<span class="px-3 py-0.5 rounded-full text-xs font-semibold whitespace-nowrap" style="background:' + n[1] + ";color:" + n[2] + '">' + n[0] + "</span></div>" +
-           '<div class="text-sm text-slate-500 mt-1">Đúng ' + Math.round((x.ti_le || 0) * 100) + "% · " + (x.so_su_kien || 0) + " lần làm" +
-           (LT.has(x.don_vi) ? ' · <a class="text-blue-600 underline" href="/ly-thuyet/' + x.don_vi + '">📖 Ôn lý thuyết đơn vị này</a>' : "") + "</div>";
-      (x.ma_loi_hay_gap || []).filter(m => m.ten).slice(0, 2).forEach(m => {
-        h += '<div class="mt-2 text-sm"><b>Hay mắc lỗi:</b> ' + e(m.ten) + (m.cach_sua ? '<br><b>Cách sửa:</b> ' + e(m.cach_sua) : "") +
-          (LT.has(x.don_vi) ? ' <a class="text-blue-600 underline" href="/ly-thuyet/' + x.don_vi + '?ma=' + String(m.ma || "").split(".").pop() + '">📖 Ôn lý thuyết</a>' : "") + "</div>";
+    // Gom theo chương -> bài -> đơn vị. Học sinh chỉ thấy mình yếu ở đâu, KHÔNG có mã lỗi (mã lỗi chỉ ở khu giáo viên).
+    const thanh = (p) => { const n = Math.round(p * 100); return '<div style="height:6px;background:#e2e8f0;border-radius:3px;margin-top:4px"><div style="height:6px;width:' + n + '%;background:#3b82f6;border-radius:3px"></div></div>'; };
+    chuongs.forEach(c => {
+      const trong = ds.filter(x => x.don_vi.indexOf(c + "_") === 0);
+      let dung = 0, tong = 0; trong.forEach(x => { dung += (x.ti_le || 0) * (x.so_su_kien || 0); tong += (x.so_su_kien || 0); });
+      const tl = tong ? dung / tong : 0, m = c.match(/^L(\d+)_C(\d+)$/);
+      h += '<div class="vt-the bg-white rounded-xl shadow p-4 mb-3"><div class="font-bold">Chương ' + m[2] + ' · lớp ' + m[1] + '</div><div class="text-sm text-slate-500">Đúng ' + Math.round(tl * 100) + '% (' + tong + ' lần làm)</div>' + thanh(tl);
+      const baiMa = [...new Set(trong.map(x => (x.don_vi.match(/_B(\d+)_/) || [0, "?"])[1]))];
+      baiMa.forEach(bm => {
+        h += '<div class="mt-3 font-semibold text-sm">Bài ' + bm + '</div>';
+        trong.filter(x => (x.don_vi.match(/_B(\d+)_/) || [0, "?"])[1] === bm).forEach(x => {
+          const n = NHOM[x.nhom] || NHOM.chua_du_du_lieu, ten = TEN[x.don_vi] || x.don_vi;
+          h += '<div class="mt-2 pl-2" style="border-left:3px solid ' + n[2] + '"><div class="flex justify-between gap-2"><div class="text-sm">' + e(ten) + "</div>" +
+               '<span class="px-3 py-0.5 rounded-full text-xs font-semibold whitespace-nowrap" style="background:' + n[1] + ";color:" + n[2] + '">' + n[0] + "</span></div>" +
+               '<div class="text-xs text-slate-500 mt-1">Đúng ' + Math.round((x.ti_le || 0) * 100) + "% · " + (x.so_su_kien || 0) + " lần làm" +
+               (LT.has(x.don_vi) ? ' · <a class="text-blue-600 underline" href="/ly-thuyet/' + x.don_vi + '">📖 Ôn lý thuyết</a>' : "") + "</div></div>";
+        });
       });
       h += "</div>";
     });

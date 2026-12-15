@@ -977,6 +977,7 @@ function _chuongTuKetQua(ketQua) {
     const ds = Object.keys(dem).sort((a, b) => dem[b] - dem[a]);
     return ds.length ? ds[0] : null;
 }
+function _nhanDonVi(id) { const m = /^L(\d+)_C(\d+)_B(\d+)_(\d+)$/.exec(id || ''); return m ? 'Lớp ' + m[1] + ' · Chương ' + m[2] + ' · Bài ' + m[3] + ' · Đơn vị ' + m[4] : id; }
 function _thoat(s) { const d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }
 async function taiPhanTichHs(ketQua) {
     const o = document.getElementById('phan-tich-hs');
@@ -994,10 +995,7 @@ async function taiPhanTichHs(ketQua) {
         const ds = d.phan_tich.don_vi.filter(x => NHOM[x.nhom]);
         if (!ds.length) h += '<div class="ghi-chu-tl">Chưa đủ dữ liệu (mỗi đơn vị kiến thức cần ít nhất 3 câu) để kết luận.</div>';
         ds.forEach(x => {
-            h += '<div style="margin:4px 0;">• <strong>' + _thoat(x.don_vi) + '</strong> - ' + NHOM[x.nhom] + ' (đúng ' + Math.round(x.ti_le * 100) + '%)';
-            (x.ma_loi_hay_gap || []).filter(m => m.ten).slice(0, 1).forEach(m => {
-                h += '<br><span class="pt-loi" style="color:#4f4a3f">Hay mắc lỗi: ' + _thoat(m.ten) + '. Cách sửa: ' + _thoat(m.cach_sua || '') + '</span>';
-            });
+            h += '<div style="margin:4px 0;">• <strong>' + _thoat(_nhanDonVi(x.don_vi)) + '</strong> - ' + NHOM[x.nhom] + ' (đúng ' + Math.round(x.ti_le * 100) + '%)';
             h += '</div>';
         });
         h += '<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">' +

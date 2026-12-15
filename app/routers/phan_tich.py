@@ -43,17 +43,11 @@ def _phan_tich_cua_hoc_sinh(student_id: str, chuong: str | None) -> dict:
 
 
 def _van_ban_hoc_sinh(pt: dict) -> str:
-    """Văn bản quy tắc cố định cho học sinh: đơn vị yếu + cách sửa."""
+    """Văn bản quy tắc cố định cho học sinh: chỉ nói đơn vị nào yếu (KHÔNG có mã lỗi; mã lỗi chỉ dành cho giáo viên)."""
     dong = []
     for d in [x for x in pt["don_vi"] if x["nhom"] in ("yeu", "can_cung_co")][:5]:
         ten = "yếu" if d["nhom"] == "yeu" else "cần củng cố"
-        s = f"Đơn vị {d['don_vi']} ({ten}, đúng {round(d['ti_le'] * 100)}%)."
-        if d["ma_loi_hay_gap"] and d["ma_loi_hay_gap"][0]["ten"]:
-            m = d["ma_loi_hay_gap"][0]
-            s += f" Em hay mắc lỗi: {m['ten']}."
-            if m["cach_sua"]:
-                s += f" Cách sửa: {m['cach_sua']}"
-        dong.append(s)
+        dong.append(f"Đơn vị {d['don_vi']} ({ten}, đúng {round(d['ti_le'] * 100)}%).")
     return "\n".join(dong) or "Chưa có đơn vị kiến thức nào ở mức yếu hoặc cần củng cố."
 
 
@@ -78,6 +72,8 @@ def phan_tich_hoc_sinh_endpoint(request: Request, chuong: str | None = None):
         raise HTTPException(401, "Em cần đăng nhập.")
     chuong = _chuong_hop_le(chuong)
     pt = _phan_tich_cua_hoc_sinh(user.id, chuong)
+    # Học sinh KHÔNG nhận mã lỗi / tên lỗi (chỉ giáo viên xem ở /gv/...): bỏ khỏi phản hồi ngay tại máy chủ.
+    pt = {**pt, "don_vi": [{k: v for k, v in d.items() if k not in ("ma_loi_hay_gap", "chi_ngoai_yccd")} for d in pt["don_vi"]]}
     la_gv = profile_service.la_giao_vien(user.id)
     return ma_loi_en.dich_phan_hoi({"success": True, "phan_tich": pt, "nhan_xet": _van_ban_hoc_sinh(pt),
             "luot_hoi_ai": han_muc_service.lay_luot(user.id, "hoi_ai", la_gv),
@@ -289,7 +285,7 @@ class HoiThemRequest(BaseModel):
 
 _LENH_DIEN_DAT = {
     "hoc_sinh": ("Bạn là thầy/cô dạy Toán THPT ở Việt Nam. Dưới đây là nhận xét TỰ ĐỘNG về phần kiến thức học sinh còn yếu. "
-                 "Hãy diễn đạt lại bằng tiếng Việt thật dễ hiểu, thân thiện, ngắn gọn (tối đa 8 câu), giải thích vì sao hay sai và cách sửa. "
+                 "Hãy diễn đạt lại bằng tiếng Việt thật dễ hiểu, thân thiện, ngắn gọn (tối đa 8 câu), gợi ý cách ôn lại phần đó (xem lại lý thuyết, làm lại bài tập cùng đơn vị). "
                  "KHÔNG thêm số liệu, tên đơn vị kiến thức hay kết luận mới ngoài văn bản được đưa."),
     "giao_vien": ("Bạn là tổ trưởng chuyên môn Toán THPT ở Việt Nam. Dưới đây là thống kê TỰ ĐỘNG về kiến thức yếu của một lớp. "
                   "Hãy diễn đạt lại thành đề xuất ngắn gọn, thực tế cho giáo viên bộ môn (tối đa 10 câu): trọng tâm cần bổ trợ và cách dạy bù. "
@@ -488,7 +484,7 @@ def trang_ly_thuyet(request: Request, don_vi: str, ma: str | None = None):
                 loi = {**loi, **{k: en[k] for k in ("ten", "mo_ta", "cach_sua") if en.get(k)}}
     except Exception:
         pass
-    return templates.TemplateResponse(request=request, name="student/ly_thuyet.html", context={"ten": ten, "khoi": khoi, "loi": loi})
+    return templates.TemplateResponse(request=request, name="student/ly_thuyet.html", context={"ten": ten, "khoi": khoi, "loi": None})   # học sinh không xem tên/mô tả lỗi
 
 
 class DeOnLopRequest(BaseModel):

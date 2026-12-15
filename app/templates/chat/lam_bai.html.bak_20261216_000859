@@ -1,0 +1,1430 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Làm bài - Ngân Hàng Đề AI</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- MathJax (cau hinh giong chat.html de dong bo) -->
+    {% raw %}
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                // Cac lenh RIENG cua de, dinh nghia trong
+                // data/config/latex_template.tex. MathJax khong biet
+                // chung nen truoc day cau co he bat phuong trinh hien ra
+                // o do "Misplaced &" (29/09/2026): \heva chua duoc dinh
+                // nghia -> \begin{aligned} khong bao gio mo -> dau & tro
+                // thanh & tran. Sua o day thi MOI cau dung \heva/\hoac
+                // deu hien dung, khong phai sua tung ham trong ngan hang.
+                // tests/test_macro_latex_web.py soi cho hai ben khong lech.
+                macros: {
+                    heva: ['\\left\\{\\begin{aligned}#1\\end{aligned}\\right.', 1],
+                    hoac: ['\\left[\\begin{aligned}#1\\end{aligned}\\right.', 1],
+                    vv: ['\\overrightarrow{#1}', 1]
+                }
+            },
+            svg: { fontCache: "global" }
+        };
+    </script>
+    {% endraw %}
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+    <!-- marked: cau tra loi cua AI la MARKDOWN (**dam**, * dau dong).
+         Truoc day trang nay khong co marked nen hien ra chu tho, khong xuong dong. -->
+    <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
+
+    <style>
+        :root {
+            --color-primary: #1b2a49;
+            --color-success: #16a34a;
+            --color-danger: #dc2626;
+            --color-background: #faf8f4;
+            --color-surface: #ffffff;
+            --color-border: #e7e0d1;
+            --radius-xl: 12px;
+            --radius-2xl: 16px;
+            --shadow-card: 0 10px 30px rgba(26, 28, 34, .08);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: "Inter", sans-serif;
+            background: var(--color-background);
+            color: #1a1c22;
+            padding-bottom: 80px;
+        }
+
+        header {
+            background: var(--color-surface);
+            border-bottom: 1px solid var(--color-border);
+            padding: 16px 24px;
+            position: static;   /* 13/12/2026: không dính đầu trang nữa, nhường chỗ cho thanh đồng hồ dính (#dong-ho) */
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        header h1 { margin: 0; font-size: 18px; }
+        header .chao { font-size: 13px; color: #6b6557; }
+        header a { color: var(--color-primary); text-decoration: none; font-size: 14px; font-weight: 600; }
+
+        main { max-width: 720px; margin: 24px auto; padding: 0 16px; }
+
+        .cau-hoi {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-2xl);
+            padding: 20px;
+            margin-bottom: 16px;
+            box-shadow: var(--shadow-card);
+        }
+
+        .cau-hoi-so { font-weight: 700; color: var(--color-primary); margin-bottom: 8px; }
+        .tieu-de-phan {
+            font-weight: 700; font-size: 17px; margin: 22px 0 10px;
+            padding-bottom: 6px; border-bottom: 2px solid var(--color-primary);
+        }
+        .cau-hoi-debai { margin-bottom: 14px; line-height: 1.6; }
+
+        .lua-chon {
+            display: block;
+            padding: 10px 14px;
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-xl);
+            margin-bottom: 8px;
+            cursor: pointer;
+        }
+        .lua-chon:hover { border-color: var(--color-primary); background: #f6f1e6; }
+        .lua-chon input { margin-right: 10px; }
+
+        .tf-hang {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 14px;
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-xl);
+            margin-bottom: 8px;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .tf-hang .noi-dung { flex: 1; min-width: 200px; }
+        .tf-nut { display: flex; gap: 8px; }
+        .tf-nut label {
+            display: flex; align-items: center; gap: 4px;
+            padding: 6px 10px; border: 1px solid var(--color-border);
+            border-radius: 8px; cursor: pointer; font-size: 14px;
+        }
+
+        input[type="text"].sa-input {
+            width: 100%; padding: 10px 14px;
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-xl); font-size: 15px;
+        }
+
+        .ghi-chu-tl, .ghi-chu-hinh {
+            color: #9a9484; font-style: italic; font-size: 14px;
+            padding: 10px 14px; background: #faf8f4; border-radius: var(--radius-xl);
+        }
+
+        /* Hinh ve cua cau hoi, da dich san tu TikZ ra anh */
+        .hinh-ve { margin: 12px 0; text-align: center; }
+        .can-giua { text-align: center; margin: 10px 0; line-height: 2; }
+        /* Nhan danh sach: listEX -> a) b) ; enumerate -> 1. 2. (dam, giong PDF) */
+        ol.ds-chu, ol.ds-so { list-style: none; padding-left: 2em; margin: 8px 0; }
+        ol.ds-chu > li, ol.ds-so > li { position: relative; margin: 6px 0; }
+        ol.ds-chu { counter-reset: y-chu; }
+        ol.ds-chu > li { counter-increment: y-chu; }
+        ol.ds-chu > li::before { content: counter(y-chu, lower-alpha) ")"; font-weight: 700; position: absolute; left: -1.8em; }
+        ol.ds-so { counter-reset: y-so; }
+        ol.ds-so > li { counter-increment: y-so; }
+        ol.ds-so > li::before { content: counter(y-so) "."; font-weight: 700; position: absolute; left: -1.8em; }
+        .bang-lx { border-collapse: collapse; margin: 10px auto; max-width: 100%; }
+        .bang-lx td { border: 1px solid #d5cdbb; padding: 6px 10px; text-align: center; }
+        .bang-lx tr:first-child td { background: #f3eee4; font-weight: 600; }
+        .hinh-o { margin: 6px 0 0 0; text-align: left; }
+        .hinh-ve.hinh-o img { max-width: 240px; }
+        .hinh-ve img {
+            max-width: 100%; height: auto; background: #fff;
+            border-radius: var(--radius-xl); padding: 8px;
+            border: 1px solid var(--color-border);
+        }
+
+        .upload-tl {
+            background: var(--color-surface); border: 1px solid var(--color-border);
+            border-radius: var(--radius-2xl); padding: 16px 20px; margin-bottom: 16px;
+            box-shadow: var(--shadow-card);
+        }
+        .upload-tl label { display: block; margin-bottom: 10px; font-size: 14px; color: #38352d; }
+        .upload-tl input[type="file"] { width: 100%; font-size: 14px; }
+        /* Khung bao "chuc nang cham tu luan dang xay dung" - thay cho o
+           tai anh, de hoc sinh khong mat cong chup roi cho cham. */
+        .upload-tl.dang-xay-dung { background: #fffbeb; border-color: #fcd34d; }
+        .upload-tl.dang-xay-dung .tieu-de {
+            font-weight: 600; font-size: 14px; color: #92400e; margin-bottom: 6px;
+        }
+        .upload-tl.dang-xay-dung .noi-dung { font-size: 14px; color: #78350f; line-height: 1.5; }
+
+        .nut-nop {
+            display: block; width: 100%; padding: 14px;
+            background: var(--color-primary); color: white;
+            border: none; border-radius: var(--radius-xl);
+            font-size: 16px; font-weight: 600; cursor: pointer;
+            margin-top: 8px;
+        }
+        .nut-nop:disabled { opacity: .6; cursor: not-allowed; }
+
+        /* Đồng hồ đếm ngược (13/12/2026): cố định trên cùng để học sinh luôn thấy và căn giờ */
+        /* padding-right chừa chỗ cho hai lá cờ Việt/Anh (cố định, góc phải) để cờ không đè lên chữ */
+        #dong-ho { position: sticky; top: 0; z-index: 50; margin: 0 0 8px; padding: 8px 130px 8px 14px; border-radius: 12px;
+            background: #0f3d2e; color: #fff; font-weight: 700; display: flex; justify-content: space-between;
+            align-items: center; gap: 10px; flex-wrap: wrap; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
+        #dong-ho .gio { font-size: 22px; font-variant-numeric: tabular-nums; letter-spacing: 1px; }
+        #dong-ho .phu { font-size: 12px; font-weight: 500; opacity: .85; }
+        #dong-ho.sap-het { background: #b91c1c; animation: nhap-nhay 1s steps(2, start) infinite; }
+        @keyframes nhap-nhay { 50% { opacity: .75; } }
+        #dong-ho-tb { margin: 0 0 8px; padding: 8px 12px; border-radius: 10px; background: #fef3c7; color: #78350f; font-size: 14px; line-height: 1.5; }
+
+        .ket-qua {
+            background: var(--color-surface); border-radius: var(--radius-2xl);
+            padding: 24px; text-align: center; box-shadow: var(--shadow-card);
+            margin-bottom: 16px;
+        }
+        .ket-qua-diem { font-size: 48px; font-weight: 800; color: var(--color-primary); }
+
+        .dung { color: var(--color-success); font-weight: 700; }
+        .sai { color: var(--color-danger); font-weight: 700; }
+
+        .chi-tiet-tung-y { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 6px; font-size: 14px; }
+        .chi-tiet-tung-y .y-dung { color: var(--color-success); }
+        .chi-tiet-tung-y .y-sai { color: var(--color-danger); }
+
+        .loading, .loi { text-align: center; padding: 60px 16px; color: #6b6557; }
+
+        /* ---- GIA SU AI (muc A) ---- */
+        .nut-gia-su {
+            margin-top: 12px; padding: 8px 14px; font-size: 14px; font-weight: 600;
+            color: var(--color-primary); background: #f6f1e6;
+            border: 1px solid #e3d6b8; border-radius: var(--radius-xl); cursor: pointer;
+        }
+        .nut-gia-su:hover { background: #ece3cd; }
+        .nut-gia-su:disabled { opacity: .6; cursor: not-allowed; }
+
+        .gia-su {
+            margin-top: 14px; padding: 14px;
+            background: #faf8f4; border: 1px solid var(--color-border);
+            border-radius: var(--radius-xl);
+        }
+        .gia-su .luot { font-size: 13px; color: #6b6557; margin-bottom: 10px; }
+        .gia-su .o-nhap { display: flex; gap: 8px; }
+        .gia-su .o-nhap input {
+            flex: 1; padding: 10px 12px; font-size: 15px;
+            border: 1px solid var(--color-border); border-radius: var(--radius-xl);
+        }
+        .gia-su .o-nhap button {
+            padding: 10px 16px; font-weight: 600; color: #fff;
+            background: var(--color-primary); border: none;
+            border-radius: var(--radius-xl); cursor: pointer;
+        }
+        .gia-su .o-nhap button:disabled { opacity: .6; cursor: not-allowed; }
+
+        .gia-su-bong { margin: 10px 0; line-height: 1.6; font-size: 15px; }
+        .gia-su-bong.hs {
+            background: #f1ebdc; padding: 10px 14px;
+            border-radius: var(--radius-xl); margin-left: 32px;
+        }
+        .gia-su-bong.ai {
+            background: var(--color-surface); padding: 12px 14px;
+            border: 1px solid var(--color-border); border-radius: var(--radius-xl);
+        }
+        .gia-su-bong.loi { background: #fef2f2; color: #991b1b; padding: 10px 14px;
+            border-radius: var(--radius-xl); text-align: left; }
+
+        /* Lop khoa 2: dap an + loi giai do Python sinh, LUON hien canh cau
+           tra loi cua AI. Neu AI noi lech, hoc sinh thay ngay. */
+        /* Muc B gia su: doan tai lieu li thuyet cua thay/co da dua cho AI (cho can hoc lai) */
+        details.ly-thuyet { margin-top: 10px; padding: 8px 12px; background: #f6f1e6; border: 1px solid #e3d6b8; border-radius: 12px; }
+        details.ly-thuyet summary { cursor: pointer; font-weight: 600; color: #1b2a49; font-size: 14px; }
+        .ly-thuyet-doan { margin-top: 8px; padding: 8px 10px; background: #fff; border-radius: 10px; line-height: 1.6; overflow-x: auto; }
+        .ly-thuyet-nguon { font-size: 12px; font-weight: 700; color: #6b6557; text-transform: uppercase; margin-bottom: 4px; }
+        .dap-an-chuan {
+            margin-top: 10px; padding: 12px 14px;
+            background: #f0fdf4; border: 1px solid #bbf7d0;
+            border-radius: var(--radius-xl); font-size: 14px; line-height: 1.6;
+        }
+        .dap-an-chuan .de-bai-chuan {
+            background: #fff; border: 1px solid #d1fae5; border-radius: 10px;
+            padding: 10px 12px; margin-bottom: 10px;
+        }
+        .dap-an-chuan .de-bai-chuan > strong {
+            display: block; font-size: 12px; text-transform: uppercase;
+            letter-spacing: .3px; color: #6b6557; margin-bottom: 4px;
+        }
+        .dap-an-chuan .nhan {
+            font-weight: 700; color: #15803d; font-size: 13px;
+            text-transform: uppercase; letter-spacing: .3px; margin-bottom: 6px;
+        }
+    </style>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet"/>
+<link href="/static/css/giao_dien.css?v=20261214a" rel="stylesheet"/>
+<link href="/static/css/chu_de.css?v=20261212b" rel="stylesheet"/>
+<script src="/static/js/chu_de.js?v=20261212b"></script>
+</head>
+
+<body class="bai-vu-tru" data-chv-lang="duoi">
+
+<div class="vt-sky nen-vu-tru" data-vu-tru data-chi-sao aria-hidden="true"></div>
+
+<header>
+    <div>
+        <h1>📝 Làm bài trực tiếp</h1>
+        <div class="chao">Xin chào, {{ user_display_name }}</div>
+    </div>
+    <a href="/chat" id="link-ve-chat">← Về Chat AI</a>
+</header>
+
+<div id="dong-ho" hidden>
+    <div><div class="phu">Thời gian còn lại</div><div class="gio" id="dong-ho-gio">--:--</div></div>
+    <div class="phu" id="dong-ho-phu">Hết giờ hệ thống tự nộp bài. Làm xong sớm thì bấm "Nộp bài".</div>
+</div>
+<div id="dong-ho-tb" hidden></div>
+
+<main id="main">
+    <div class="loading">Đang tải đề...</div>
+</main>
+
+<script>
+const DE_ID = "{{ de_id }}";
+const USER_ID = "{{ user_id }}";
+let DANH_SACH_CAU = [];
+
+// Giu lai dung hoi thoai da tao ra de nay khi bam "Ve Chat AI" (thay vi
+// mo mot hoi thoai moi tinh) - xem chat.html doc lai tham so nay.
+const CID_TU_URL = new URLSearchParams(window.location.search).get("cid");
+if (CID_TU_URL) {
+    document.getElementById("link-ve-chat").href = "/chat?cid=" + encodeURIComponent(CID_TU_URL);
+}
+
+// ============================================================
+// Chuyen doi nhe cac macro LaTeX thuong gap (textbf, enumerate,
+// itemize, \\) sang HTML, GIU NGUYEN phan $...$ de MathJax tu render.
+// Khong xu ly het moi macro LaTeX - chi cover cac truong hop hay gap
+// trong ngan hang de hien tai.
+// ============================================================
+// Nhan danh sach (co Lan chot 29/09/2026): cac y cua cau tu luan (listEX)
+// la a), b), c)...; cac y liet ke trong cau trac nghiem (enumerate) la
+// 1., 2., ...; itemize la dau cham tron. KHONG dung gach dau dong "-".
+function xuLyDanhSach(text, theBao, cheDo) {
+    const re = new RegExp('\\\\begin\\{' + cheDo + '\\}([\\s\\S]*?)\\\\end\\{' + cheDo + '\\}', 'g');
+    return text.replace(re, function (match, noiDung) {
+        // Bo doi so tuy chon ngay sau \begin{...}, vi du \begin{listEX}[1].
+        // Truoc day khong bo nen "[1]" tro thanh mot muc, hien ra thanh
+        // dong "1." thua o dau danh sach (29/09/2026).
+        noiDung = noiDung.replace(/^\s*\[[^\]]*\]/, '');
+        const items = noiDung.split('\\item').map(function (x) { return x.trim(); }).filter(Boolean);
+        const lis = items.map(function (it) { return '<li>' + it + '</li>'; }).join('');
+        const lop = cheDo === 'listEX' ? ' class="ds-chu"' : (cheDo === 'enumerate' ? ' class="ds-so"' : '');
+        return '<' + theBao + lop + '>' + lis + '</' + theBao + '>';
+    });
+}
+
+// Tach chuoi thanh cac doan TOAN ($...$, $$...$$, \( \), \[ \]) va cac
+// doan CHU. Phai tach vi trong doan toan, "\\" la dau xuong dong CUA
+// CONG THUC (\begin{aligned}, cases, array...) - doi no thanh <br> la vo
+// het cong thuc. Loi that 29/09/2026: he bat phuong trinh hien ra mot
+// mach "x >= -6x <= 34x - 9y <= 12x + 9y <= 39".
+function tachDoanToan(s) {
+    const doan = [];
+    const re = /\$\$[\s\S]*?\$\$|\\\[[\s\S]*?\\\]|\$[^$]*\$|\\\([\s\S]*?\\\)/g;
+    let i = 0, m;
+    while ((m = re.exec(s)) !== null) {
+        if (m.index > i) doan.push({ toan: false, chu: s.slice(i, m.index) });
+        doan.push({ toan: true, chu: m[0] });
+        i = m.index + m[0].length;
+    }
+    if (i < s.length) doan.push({ toan: false, chu: s.slice(i) });
+    return doan;
+}
+
+// Cau tra loi cua AI la MARKDOWN, KHAC voi loi giai chuan (LaTeX tu
+// Python). Hai loai noi dung, hai ham render khac nhau - dung nham thi
+// hoac hien ra chu tho (**dam**), hoac mat dinh dang.
+// Cong thuc ($...$, $$...$$, \(...\), \[...\]) PHAI duoc cat ra truoc khi qua marked: marked coi "\{" va "\}"
+// la ky tu thoat markdown va xoa dau "\", nen "\left\{ 3, 9 \right\}" thanh "\left{ 3, 9 \right}" va MathJax bao
+// "Missing or unrecognized delimiter for \left" (loi 03/10/2026 o cau tra loi cua gia su tieng Anh).
+// Cat cong thuc -> thay bang moc -> marked -> tra cong thuc nguyen ban (chi thoat & < >) vao cho cu.
+function markdownGiuCongThuc(raw) {
+    const kho = [];
+    const thoat = function (s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); };
+    const t = String(raw).replace(/\$\$[\s\S]+?\$\$|\\\[[\s\S]+?\\\]|\\\([\s\S]+?\\\)|\$(?:\\.|[^$\\\n])+\$/g, function (m) {
+        kho.push(m);
+        return "@@TOAN" + (kho.length - 1) + "@@";
+    });
+    return window.marked.parse(t).replace(/@@TOAN(\d+)@@/g, function (_, i) { return thoat(kho[Number(i)]); });
+}
+
+function renderMarkdownAI(raw) {
+    if (!raw) return "";
+    if (window.marked && window.marked.parse) {
+        try { return markdownGiuCongThuc(raw); } catch (e) { /* roi xuong duoi */ }
+    }
+    // marked chua tai xong/chan mang: it nhat cung phai xuong dong duoc.
+    return renderLatexText(raw).replace(/\n/g, "<br>");
+}
+
+// Giu lai cho tuong thich: tu 29/09/2026 chinh renderLatexText da doi
+// \n thanh <br> (o doan chu, khong dong vao cong thuc) nen hai ham nay
+// lam mot viec.
+function renderXuongDong(raw) {
+    return renderLatexText(raw);
+}
+
+// Moi truong "center" va "tabular" MathJax KHONG hieu. Truoc 29/09/2026
+// cau thong ke (bang so lieu dat trong \begin{center}) hien ra dong chu
+// do "Unknown environment 'center'" - hoc sinh khong thay so lieu nao ca
+// (25 ham lop 10 chuong 5 dinh). Doi ra HTML truoc khi tach vung toan;
+// phan $...$ ben trong o bang van de nguyen cho MathJax.
+// (Dung \x7d thay cho dau dong ngoac trong [^...] de so ngoac luon can,
+//  cong cu doc ma va bai kiem tra dem ngoac khong bi lech.)
+function xuLyCanGiuaVaBang(s) {
+    s = s.replace(/\\begin\{tabular\}\s*\{[^\x7d]*\}([\s\S]*?)\\end\{tabular\}/g, function (m, than) {
+        const hang = than.replace(/\\hline/g, '').split(/\\\\/)
+            .map(function (h) { return h.trim(); }).filter(Boolean);
+        const tr = hang.map(function (h) {
+            return '<tr>' + h.split('&').map(function (o) {
+                return '<td>' + o.trim() + '</td>';
+            }).join('') + '</tr>';
+        }).join('');
+        return '<table class="bang-lx">' + tr + '</table>';
+    });
+    s = s.replace(/\\begin\{center\}([\s\S]*?)\\end\{center\}/g, function (m, than) {
+        return '<div class="can-giua">' + than.trim() + '</div>';
+    });
+    return s;
+}
+
+function renderLatexText(raw) {
+    if (!raw) return "";
+    let s = String(raw);
+    // Danh sach xu ly TRUOC (\item nam ngoai vung toan). listEX la moi
+    // truong danh sach ma ngan hang de dung that - truoc day khong xu ly
+    // nen cac y cua cau tu luan dinh lien mot mach (29/09/2026).
+    s = xuLyDanhSach(s, 'ol', 'enumerate');
+    s = xuLyDanhSach(s, 'ul', 'itemize');
+    s = xuLyDanhSach(s, 'ol', 'listEX');
+    s = xuLyCanGiuaVaBang(s);
+    return tachDoanToan(s).map(function (d) {
+        // Doan toan GIU NGUYEN TUNG KY TU cho MathJax tu render.
+        // Ngoai le DUY NHAT: dau phay THAP PHAN. Trong che do toan,
+        // MathJax hieu dau phay la dau ngan cach nen chen them khoang
+        // trang, "0,7" bi in thanh "0, 7". Boc lai thanh "0{,}7" thi
+        // MathJax coi la mot ky tu thuong, khong chen khoang trang.
+        // Chi doi CACH HIEN THI, khong dong den chuoi dap an hoc sinh go.
+        // SUA 29/09/2026 (co Lan bao cau 7 hien "$\forall x\in\mathbb R,\ x"
+        // bi cut): dau "<" trong cong thuc (vd "x<0") bi trinh duyet hieu
+        // la MO THE HTML nen nuot mat phan con lai cua cong thuc va ca cac
+        // phuong an sau. Doi < > thanh &lt; &gt; - MathJax doc van ban
+        // SAU khi HTML da giai ma nen van hien dung dau be hon/lon hon.
+        if (d.toan) return d.chu.replace(/(\d),(?=\d)/g, '$1{,}')
+            .replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        let t = d.chu;
+        t = t.replace(/\\textbf\{([^{}]*)\}/g, '<strong>$1</strong>');
+        t = t.replace(/\\textit\{([^{}]*)\}/g, '<em>$1</em>');
+        // \quad o NGOAI vung toan truoc day hien nguyen chu "\quad".
+        t = t.replace(/\\qquad\b/g, '&emsp;&emsp;').replace(/\\quad\b/g, '&emsp;');
+        // Ngoac kep kieu LaTeX ``...'' -> “...”. Truoc day web in nguyen
+        // hai dau huyen: ``Neu hai goc ... ''.
+        t = t.replace(/``/g, '“').replace(/''/g, '”');
+        t = t.replace(/\\\\/g, '<br>');
+        // Xuong dong THAT cung phai thanh <br>. Bo phan tich de bai da
+        // doi \item thanh "\n- " (xem answer_parser_service.py), truoc
+        // day renderLatexText khong doi \n nen cac y cua cau tu luan
+        // dinh lien mot mach tren web (29/09/2026).
+        // Lam o DAY chu khong lam sau cung, de khong dong vao \n nam
+        // ben trong cong thuc.
+        t = t.replace(/\r?\n/g, '<br>');
+        return t;
+    }).join('')
+        // Bo phan tich de bai de lai nhieu dong trong giua cac y; gop
+        // lai nhiều nhất MOT dong trong cho de bai khong bi thua thot.
+        .replace(/(?:<br>\s*){3,}/g, '<br><br>')
+        .replace(/^(?:<br>\s*)+|(?:<br>\s*)+$/g, '');
+}
+
+async function taiDe() {
+    const main = document.getElementById('main');
+    try {
+        const res = await fetch('/api/exam/quiz/' + DE_ID);
+        const data = await res.json();
+        if (!data.success) {
+            main.innerHTML = '<div class="loi">' + (data.message || 'Không tải được đề. Có thể đề đã hết hạn, thử tạo đề mới nhé!') + '</div>';
+            return;
+        }
+        DANH_SACH_CAU = data.data.cau_hoi;
+        THONG_BAO_BAN_ANH = data.data.thong_bao_ban_anh || '';
+        CO_BAN_ANH = !!data.data.co_ban_tieng_anh;
+        veTrangLamBai();
+        batDauDongHo();
+    } catch (e) {
+        main.innerHTML = '<div class="loi">Lỗi kết nối, thử tải lại trang nhé.</div>';
+    }
+}
+
+// So cau de HIEN THI: danh lai tu 1 trong moi phan, y het file PDF
+// (co Lan chot 28/09/2026). Con cau.so_thu_tu la so 1 mach dung lam
+// khoa nop bai / cham diem / hoi gia su - tuyet doi khong doi.
+// De cu sinh truoc ban sua nay khong co so_trong_phan -> lui ve so cu.
+function soHienThi(cau) {
+    return (cau && cau.so_trong_phan) ? cau.so_trong_phan : (cau ? cau.so_thu_tu : '');
+}
+
+// Anh hinh ve tai khong duoc (sai duong dan, file bi don dep...) thi
+// PHAI noi ro cho hoc sinh, dung de tro anh hong im lang - cau co hinh
+// ma mat hinh la doi luon muc do cua cau, em ay se lam sai ma khong
+// hieu vi sao. Loi that da gap: API tra "/hinh/<ma>" trong khi dia chi
+// that la "/api/exam/hinh/<ma>" -> Safari chi hien o vuong dau hoi.
+function baoHinhHong(img) {
+    const o = img.parentNode;
+    if (!o) return;
+    o.innerHTML = '<div class="ghi-chu-hinh">📎 Câu này có hình vẽ nhưng web '
+        + 'chưa tải được — em xem hình trong file PDF đề nhé!</div>';
+}
+
+// Tra cuu phan cua mot cau theo so_thu_tu (dung cho man hinh ket qua,
+// vi API cham diem chi tra ve so_thu_tu).
+function timCau(soThuTu) {
+    for (let i = 0; i < DANH_SACH_CAU.length; i++) {
+        if (DANH_SACH_CAU[i].so_thu_tu === soThuTu) return DANH_SACH_CAU[i];
+    }
+    return null;
+}
+
+// Cau co hinh nam TRONG tung phuong an / y (vd "Hinh nao bieu dien mien nghiem").
+function coAnhTrongO(cau) {
+    return Object.keys(cau.hinh_phuong_an || {}).length > 0 ||
+           Object.keys(cau.hinh_phat_bieu || {}).length > 0;
+}
+
+function veMotCau(cau) {
+    let noiDung = '<div class="cau-hoi">';
+    noiDung += '<div class="cau-hoi-so">Câu ' + soHienThi(cau) + '</div>';
+    noiDung += '<div class="cau-hoi-debai">' + renderLatexText(cau.de_bai) + '</div>';
+
+    // Hinh ve da duoc dich san ra anh luc sinh de (xem hinh_ve_service.py).
+    // Khong duoc bo hinh: bo hinh la doi luon muc do cua cau.
+    const coAnh = cau.hinh && cau.hinh.length > 0;
+    if (coAnh) {
+        cau.hinh.forEach(function (duong) {
+            noiDung += '<div class="hinh-ve"><img src="' + duong + '" alt="Hình vẽ của câu ' + soHienThi(cau) + '" loading="lazy" onerror="baoHinhHong(this)"></div>';
+        });
+    }
+
+    if (cau.co_hinh_ve && !coAnh && !coAnhTrongO(cau)) {
+        noiDung += '<div class="ghi-chu-hinh">📎 Câu này có hình vẽ, web chưa hiển thị được — xem trong file PDF đề nhé!</div>';
+    } else if (cau.loai_cau === 'MC') {
+        ['A', 'B', 'C', 'D'].forEach(function (nhan) {
+            const noi = cau.phuong_an && cau.phuong_an[nhan] ? cau.phuong_an[nhan] : '';
+            const anhO = cau.hinh_phuong_an && cau.hinh_phuong_an[nhan]
+                ? '<div class="hinh-ve hinh-o"><img src="' + cau.hinh_phuong_an[nhan] + '" alt="Hình phương án ' + nhan + '" loading="lazy" onerror="baoHinhHong(this)"></div>' : '';
+            noiDung += '<label class="lua-chon"><input type="radio" name="cau_' + cau.so_thu_tu + '" value="' + nhan + '"> ' + nhan + '. ' + renderLatexText(noi) + anhO + '</label>';
+        });
+    } else if (cau.loai_cau === 'TF') {
+        ['a', 'b', 'c', 'd'].forEach(function (y) {
+            const noi = cau.phat_bieu && cau.phat_bieu[y] ? cau.phat_bieu[y] : '';
+            noiDung += '<div class="tf-hang">';
+            const anhY = cau.hinh_phat_bieu && cau.hinh_phat_bieu[y]
+                ? '<div class="hinh-ve hinh-o"><img src="' + cau.hinh_phat_bieu[y] + '" alt="Hình ý ' + y + '" loading="lazy" onerror="baoHinhHong(this)"></div>' : '';
+            noiDung += '<div class="noi-dung">' + y + ') ' + renderLatexText(noi) + anhY + '</div>';
+            noiDung += '<div class="tf-nut">';
+            // CHU Y: sau chu "Đúng" ben duoi co 1 ky tu rong U+200B (khong nhin thay) de tu dien i18n dich nut nay
+            // la "True" (cau Đúng/Sai) tach khoi chu "Đúng" o ket qua ("Correct"). Dung xoa.
+            noiDung += '<label><input type="radio" name="cau_' + cau.so_thu_tu + '_' + y + '" value="true"> Đúng​</label>';
+            noiDung += '<label><input type="radio" name="cau_' + cau.so_thu_tu + '_' + y + '" value="false"> Sai</label>';
+            noiDung += '</div></div>';
+        });
+    } else if (cau.loai_cau === 'SA') {
+        noiDung += '<input type="text" class="sa-input" id="cau_' + cau.so_thu_tu + '" placeholder="Nhập đáp án...">';
+    } else {
+        noiDung += '<div class="ghi-chu-tl">✍️ ' + (cau.ghi_chu || 'Câu tự luận - làm ra giấy, chụp ảnh gửi để được chấm.') + '</div>';
+    }
+
+    noiDung += '</div>';
+    return noiDung;
+}
+
+// Trang English nhung de khong co ban Anh: chu thich mot dong o dau de (khong de nguoi dung tuong la loi).
+var THONG_BAO_BAN_ANH = '';
+var CO_BAN_ANH = false;      // de dang lam da co ban Anh song sinh: o tick "Lam de khac" mac dinh giu nguyen
+
+function veTrangLamBai() {
+    const main = document.getElementById('main');
+    let html = '';
+    if (THONG_BAO_BAN_ANH) {
+        html += '<div style="background:#fffbeb;color:#92400e;border:1px solid #fcd34d;border-radius:10px;padding:10px 14px;margin-bottom:14px;font-size:.92rem">' + THONG_BAO_BAN_ANH + '</div>';
+    }
+    // In tieu de "PHAN I/II/III/IV" moi khi sang phan moi, giong het file
+    // PDF. Truoc day trang nay chi in "Cau 1, Cau 2..." lien mach nen hoc
+    // sinh khong biet cau nao thuoc phan nao, cach cham diem cung khac.
+    let phanDangVe = null;
+    DANH_SACH_CAU.forEach(function (cau) {
+        if (cau.ten_phan && cau.ma_phan !== phanDangVe) {
+            phanDangVe = cau.ma_phan;
+            html += '<div class="tieu-de-phan">' + cau.ten_phan + '</div>';
+        }
+        html += veMotCau(cau);
+    });
+
+    const coTuLuan = DANH_SACH_CAU.some(function (cau) {
+        const chuaHienDuocHinh = cau.co_hinh_ve && !(cau.hinh && cau.hinh.length) && !coAnhTrongO(cau);
+        return !chuaHienDuocHinh && ['MC', 'TF', 'SA'].indexOf(cau.loai_cau) === -1;
+    });
+    if (coTuLuan) {
+        // Chuc nang cham tu luan bang anh (CHV_Grader) DANG XAY DUNG -
+        // tam an o tai anh, chi hien thong bao. Khi nao lam xong thi bo
+        // khoi if(false) nay va dung lai 2 dong html o duoi (luong goi
+        // /grade-photo trong nopBai() van con nguyen, tu dong bo qua khi
+        // khong tim thay #anh-tuluan).
+        if (false) {
+            html += '<div class="upload-tl">';
+            html += '<label for="anh-tuluan">📷 Đề có câu tự luận - chụp hoặc tải ảnh bài làm (viết tay) trước khi nộp để được chấm luôn:</label>';
+            html += '<input type="file" accept="image/*" capture="environment" id="anh-tuluan">';
+            html += '</div>';
+        } else {
+            html += '<div class="upload-tl dang-xay-dung">';
+            html += '<div class="tieu-de">🚧 Chức năng chấm tự luận đang được xây dựng</div>';
+            html += '<div class="noi-dung">Phần tự luận (3 điểm) chưa chấm tự động được, em <strong>chưa cần chụp ảnh bài làm</strong> gửi lên. ';
+            html += 'Em cứ làm ra giấy và nộp cho thầy/cô như bình thường. ';
+            html += 'Bấm <strong>Nộp bài</strong> để được chấm ngay phần trắc nghiệm (7 điểm).</div>';
+            html += '</div>';
+        }
+    }
+
+    html += '<div id="trang-thai-luu" style="font-size:13px;color:#6b6557;margin:8px 0;"></div>';
+    html += '<button class="nut-nop" id="nut-nop" onclick="nopBai()">Nộp bài</button>';
+    main.innerHTML = html;
+    khoiPhucBaiLam();
+    main.addEventListener('change', luuNhapBaiLam);
+    main.addEventListener('input', luuNhapBaiLam);
+    if (window.MathJax && MathJax.typesetPromise) { MathJax.typesetPromise([main]); }   // mất mạng chưa tải được MathJax: vẫn hiện đề
+}
+
+// ===== TỰ LƯU BÀI LÀM TRONG MÁY (cô Lan 28/10/2026, PWA) =====
+// Mỗi lần chọn / gõ đáp án là lưu ngay vào máy (localStorage, theo đề + tài khoản): lỡ tắt trình duyệt, rớt mạng, tải
+// lại trang thì mở lại vẫn còn bài đang làm. Nộp bài thành công thì xoá. Lỗi lưu (trình duyệt chặn) thì bỏ qua.
+const KHOA_LUU_BAI = 'bai_lam_' + DE_ID + '_' + USER_ID;
+
+function luuNhapBaiLam() {
+    try { localStorage.setItem(KHOA_LUU_BAI, JSON.stringify({ luc: Date.now(), bai_lam: thuThapBaiLam() })); } catch (e) { }
+}
+
+function xoaNhapBaiLam() {
+    try { localStorage.removeItem(KHOA_LUU_BAI); } catch (e) { }
+}
+
+function khoiPhucBaiLam() {
+    let nhap = null;
+    try { nhap = JSON.parse(localStorage.getItem(KHOA_LUU_BAI) || 'null'); } catch (e) { nhap = null; }
+    if (!nhap || !Array.isArray(nhap.bai_lam)) return;
+    let co = false;
+    nhap.bai_lam.forEach(function (c) {
+        if (c.cau_tra_loi === null || c.cau_tra_loi === '' || c.cau_tra_loi === undefined) return;
+        if (typeof c.cau_tra_loi === 'string') {
+            const o = document.getElementById('cau_' + c.so_thu_tu);
+            if (o && o.tagName === 'INPUT' && o.type !== 'radio') { o.value = c.cau_tra_loi; co = true; return; }
+            document.querySelectorAll('input[name="cau_' + c.so_thu_tu + '"]').forEach(function (r) {
+                if (r.value === c.cau_tra_loi) { r.checked = true; co = true; }
+            });
+        } else if (typeof c.cau_tra_loi === 'object') {
+            Object.keys(c.cau_tra_loi).forEach(function (y) {
+                const v = c.cau_tra_loi[y];
+                if (v === null) return;
+                document.querySelectorAll('input[name="cau_' + c.so_thu_tu + '_' + y + '"]').forEach(function (r) {
+                    if (r.value === String(v)) { r.checked = true; co = true; }
+                });
+            });
+        }
+    });
+    const o = document.getElementById('trang-thai-luu');
+    if (co && o) o.textContent = '💾 Đã khôi phục bài em đang làm dở (lưu trong máy).';
+}
+
+// Mất mạng lúc nộp: bài đã lưu trong máy, có mạng lại thì TỰ NỘP (một lần), không phải làm lại.
+let DA_CHAM_XONG = false;
+function choMangRoiNop() {
+    luuNhapBaiLam();
+    const nutNop = document.getElementById('nut-nop');
+    if (nutNop) { nutNop.disabled = true; nutNop.textContent = 'Đang chờ có mạng để nộp...'; }
+    const o = document.getElementById('trang-thai-luu');
+    if (o) o.textContent = '📶 Mất mạng: bài làm đã lưu trong máy, có mạng lại sẽ tự nộp. Em đừng đóng trang này.';
+    window.addEventListener('online', function () { setTimeout(nopBai, 1500); }, { once: true });
+}
+
+function docFileBase64(file) {
+    return new Promise(function (resolve, reject) {
+        const reader = new FileReader();
+        reader.onload = function () { resolve(reader.result.split(',')[1]); };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+    });
+}
+
+function thuThapBaiLam() {
+    const baiLam = [];
+    DANH_SACH_CAU.forEach(function (cau) {
+        const chuaHienDuocHinh = cau.co_hinh_ve && !(cau.hinh && cau.hinh.length) && !coAnhTrongO(cau);
+        if (cau.loai_cau === 'TL') return;
+        // Cau co hinh ma web chua hien duoc: VAN gui len, kem co chua_hien_hinh -> may chu khong tinh diem cau nay
+        // (khong tru diem oan) nhung van tra ve dong ket qua co nut hoi thay/co AI (co Lan 24/10/2026).
+        // Truoc day bo qua han -> cau bien mat khoi bang ket qua ma diem toi da van tinh ca cau do.
+        if (chuaHienDuocHinh) {
+            baiLam.push({ so_thu_tu: cau.so_thu_tu, cau_tra_loi: null, chua_hien_hinh: true });
+            return;
+        }
+        if (cau.loai_cau === 'MC') {
+            const checked = document.querySelector('input[name="cau_' + cau.so_thu_tu + '"]:checked');
+            baiLam.push({ so_thu_tu: cau.so_thu_tu, cau_tra_loi: checked ? checked.value : '' });
+        } else if (cau.loai_cau === 'SA') {
+            const input = document.getElementById('cau_' + cau.so_thu_tu);
+            baiLam.push({ so_thu_tu: cau.so_thu_tu, cau_tra_loi: input ? input.value : '' });
+        } else if (cau.loai_cau === 'TF') {
+            const traLoi = {};
+            ['a', 'b', 'c', 'd'].forEach(function (y) {
+                const checked = document.querySelector('input[name="cau_' + cau.so_thu_tu + '_' + y + '"]:checked');
+                traLoi[y] = checked ? (checked.value === 'true') : null;
+            });
+            baiLam.push({ so_thu_tu: cau.so_thu_tu, cau_tra_loi: traLoi });
+        }
+    });
+    return baiLam;
+}
+
+// Diem toi da dang hien thi cho hoc sinh: KHONG phai luon la 10.
+// Phan tu luan (3d) hien dang xay dung nen chua duoc cong vao mau so;
+// backend tra ve diem_toi_da_tu_dong (MC+TF+SA co trong de).
+function diemToiDaHienThi(ketQua) {
+    if (typeof ketQua.diem_toi_da_tu_dong === 'number') return ketQua.diem_toi_da_tu_dong;
+    return 10;
+}
+
+function ghiChuThangDiem(ketQua) {
+    const phanTL = ketQua.diem_phan_tu_luan;
+    let dong = ketQua.mo_ta_thang_diem ? 'Thang điểm: ' + ketQua.mo_ta_thang_diem + '.' : '';
+    if (phanTL) {
+        dong += ' Phần tự luận (' + phanTL + 'đ): đang xây dựng.';
+    }
+    return dong.trim();
+}
+
+// ======================================================
+// GIA SU AI - MUC A: giang lai dung 1 cau trong de vua lam.
+// Xem app/services/gia_su_service.py va docs/23_GIA_SU_AI.md.
+// LUU Y: loi giai chuan (do Python sinh) LUON duoc ve ra man hinh canh
+// cau tra loi cua AI - day la lop khoa thu 2 chong "AI tu tinh toan".
+// ======================================================
+const GIA_SU_LICH_SU = {};   // so_thu_tu -> [{vai, noi}]
+const GIA_SU_DA_VE_LOI_GIAI = {};
+
+function moGiaSu(soThuTu) {
+    const khung = document.getElementById('gia-su-' + soThuTu);
+    if (!khung) return;
+    if (khung.style.display !== 'none') { khung.style.display = 'none'; return; }
+    khung.style.display = 'block';
+    if (!khung.innerHTML) {
+        khung.innerHTML =
+            '<div class="luot" id="gia-su-luot-' + soThuTu + '">Em hỏi thầy/cô về câu này nhé.</div>' +
+            '<div id="gia-su-hoi-thoai-' + soThuTu + '"></div>' +
+            '<div class="o-nhap">' +
+            '  <input type="text" id="gia-su-nhap-' + soThuTu + '" maxlength="500" ' +
+            '         placeholder="Ví dụ: em chưa hiểu tại sao lại ra bước này..." ' +
+            '         onkeydown="if(event.key===\'Enter\'){guiCauHoiGiaSu(' + soThuTu + ');}">' +
+            '  <button id="gia-su-gui-' + soThuTu + '" onclick="guiCauHoiGiaSu(' + soThuTu + ')">Gửi</button>' +
+            '</div>';
+        GIA_SU_LICH_SU[soThuTu] = [];
+    }
+    const o = document.getElementById('gia-su-nhap-' + soThuTu);
+    if (o) o.focus();
+}
+
+function themBongGiaSu(soThuTu, lop, noiDung) {
+    const hoiThoai = document.getElementById('gia-su-hoi-thoai-' + soThuTu);
+    if (!hoiThoai) return null;
+    const bong = document.createElement('div');
+    bong.className = 'gia-su-bong ' + lop;
+    // Bong cua AI la Markdown; bong cua hoc sinh la van ban thuong.
+    bong.innerHTML = (lop === 'ai') ? renderMarkdownAI(noiDung) : renderLatexText(noiDung);
+    hoiThoai.appendChild(bong);
+    if (window.MathJax) { MathJax.typesetPromise([bong]); }
+    return bong;
+}
+
+// Ve dap an + loi giai CHUAN (Python). Chi ve 1 lan cho moi cau.
+// Ve khoi "Loi giai chuan": DE BAI -> DAP AN -> LOI GIAI, dung thu tu
+// nhu trong tep .tex cua co. Truoc day khong co de bai nen hoc sinh doc
+// loi giai ma khong biet dang giai cai gi (co Lan 24/09/2026).
+function veLoiGiaiChuan(soThuTu, duLieu) {
+    if (!duLieu || GIA_SU_DA_VE_LOI_GIAI[soThuTu]) return;
+    if (!duLieu.loi_giai_python && !duLieu.dap_an_python) return;
+    const hoiThoai = document.getElementById('gia-su-hoi-thoai-' + soThuTu);
+    if (!hoiThoai) return;
+    const khoi = document.createElement('div');
+    khoi.className = 'dap-an-chuan';
+    let html = '<div class="nhan">Lời giải chuẩn của thầy/cô</div>';
+    if (duLieu.de_bai_python) {
+        html += '<div class="de-bai-chuan"><strong>Đề bài</strong><div>' +
+            renderXuongDong(duLieu.de_bai_python) + '</div></div>';
+    }
+    if (duLieu.dap_an_python) {
+        html += '<div><strong>Đáp án:</strong> ' + renderXuongDong(String(duLieu.dap_an_python)) + '</div>';
+    }
+    if (duLieu.loi_giai_python) {
+        html += '<div style="margin-top:6px;">' + renderXuongDong(String(duLieu.loi_giai_python)) + '</div>';
+    }
+    khoi.innerHTML = html;
+    hoiThoai.appendChild(khoi);
+    if (window.MathJax) { MathJax.typesetPromise([khoi]); }
+    GIA_SU_DA_VE_LOI_GIAI[soThuTu] = true;
+}
+
+// ===== GIA SU MUC B (co Lan 22/10/2026): doan tai lieu li thuyet cua thay/co ma AI duoc dung them =====
+// Hien ngay duoi cau tra loi (thu gon, bam de mo): hoc sinh biet bai nao, muc nao can hoc lai, va thay ngay neu AI
+// noi lech tai lieu. Noi dung la chu + cong thuc $...$ (da lam sach o ly_thuyet_service) - thoat HTML roi de MathJax ve.
+function thoatHtmlLyThuyet(s) {
+    return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+function htmlLyThuyet(ds) {
+    if (!ds || !ds.length) return "";
+    let html = '<details class="ly-thuyet"><summary>📚 Tài liệu lí thuyết thầy/cô đã dùng - chỗ cần học lại</summary>';
+    ds.forEach(function (d) {
+        html += '<div class="ly-thuyet-doan"><div class="ly-thuyet-nguon">' + thoatHtmlLyThuyet(d.ten_bai) +
+            ' · ' + thoatHtmlLyThuyet(d.muc) + '</div><div>' +
+            thoatHtmlLyThuyet(d.noi_dung).replace(/\n/g, "<br>") + '</div></div>';
+    });
+    return html + '</details>';
+}
+
+function veLyThuyet(soThuTu, ds) {
+    const hoiThoai = document.getElementById('gia-su-hoi-thoai-' + soThuTu);
+    const html = htmlLyThuyet(ds);
+    if (!hoiThoai || !html) return;
+    const khoi = document.createElement('div');
+    khoi.innerHTML = html;
+    hoiThoai.appendChild(khoi);
+    if (window.MathJax) { MathJax.typesetPromise([khoi]); }
+}
+
+async function guiCauHoiGiaSu(soThuTu) {
+    const o = document.getElementById('gia-su-nhap-' + soThuTu);
+    const nut = document.getElementById('gia-su-gui-' + soThuTu);
+    if (!o || !nut) return;
+    const cauHoi = (o.value || '').trim();
+    if (!cauHoi) return;
+
+    o.value = '';
+    o.disabled = true;
+    nut.disabled = true;
+    themBongGiaSu(soThuTu, 'hs', cauHoi);
+    const dangCho = themBongGiaSu(soThuTu, 'ai', 'Thầy/cô đang xem lại bài của em...');
+
+    try {
+        const res = await fetch('/api/giasu/hoi', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                de_id: DE_ID,
+                so_thu_tu: soThuTu,
+                cau_hoi: cauHoi,
+                lich_su: (GIA_SU_LICH_SU[soThuTu] || []).slice(-6)
+            })
+        });
+        const data = await res.json();
+        if (dangCho) dangCho.remove();
+
+        if (!data.success) {
+            themBongGiaSu(soThuTu, 'loi', data.message || 'Chưa hỏi được, em thử lại nhé.');
+            veLoiGiaiChuan(soThuTu, data.data);
+        } else {
+            const d = data.data || {};
+            if (d.tra_loi) {
+                themBongGiaSu(soThuTu, 'ai', d.tra_loi);
+                (GIA_SU_LICH_SU[soThuTu] = GIA_SU_LICH_SU[soThuTu] || []).push({ vai: 'hs', noi: cauHoi });
+                GIA_SU_LICH_SU[soThuTu].push({ vai: 'ai', noi: d.tra_loi });
+            } else if (d.che_do === 'khong_ai') {
+                themBongGiaSu(soThuTu, 'ai',
+                    'Phần trò chuyện chưa được bật, em đọc lời giải chuẩn của thầy/cô bên dưới nhé.');
+            }
+            // LOP KHOA 2: luon ve loi giai chuan canh cau tra loi cua AI.
+            veLoiGiaiChuan(soThuTu, d);
+            veLyThuyet(soThuTu, d.ly_thuyet);
+            const nhanLuot = document.getElementById('gia-su-luot-' + soThuTu);
+            if (nhanLuot && d.luot) {
+                nhanLuot.textContent = 'Hôm nay em còn ' + d.luot.con_lai + '/' + d.luot.gioi_han + ' lượt hỏi.';
+            }
+        }
+    } catch (e) {
+        if (dangCho) dangCho.remove();
+        themBongGiaSu(soThuTu, 'loi', 'Lỗi kết nối, em thử lại sau nhé.');
+    } finally {
+        o.disabled = false;
+        nut.disabled = false;
+        o.focus();
+    }
+}
+
+function veKetQua(ketQua) {
+    const main = document.getElementById('main');
+    let html = '<div class="ket-qua">';
+    html += '<div>Điểm của em</div>';
+    html += '<div class="ket-qua-diem">' + ketQua.diem_tren_10_tam_tinh +
+        '<span style="font-size:20px;color:#9a9484;">/' + diemToiDaHienThi(ketQua) + '</span></div>';
+    // Cho hien ket qua dang bai len Classroom. Truoc day ham
+    // dangKetQuaLenClassroom() goi API roi VUT BO hoan toan phan hoi,
+    // nen dang that bai (vd thieu scope Drive) cung khong ai biet - phai
+    // vao VPS doc log moi thay. Gio hien thang tai day.
+    html += '<div id="trang-thai-classroom" class="ghi-chu-tl" style="display:none;margin-top:12px;"></div>';
+
+    const ghiChu = ghiChuThangDiem(ketQua);
+    if (ghiChu) {
+        html += '<div style="color:#6b6557;font-size:13px;margin-top:6px;">' + ghiChu + '</div>';
+    }
+    html += '<div style="color:#6b6557;font-size:14px;margin-top:8px;">' + (ketQua.ghi_chu || '') + '</div>';
+    html += '</div>';
+
+    let phanDangVe = null;
+    ketQua.chi_tiet.forEach(function (cau) {
+        const goc = timCau(cau.so_thu_tu);
+        if (goc && goc.ten_phan && goc.ma_phan !== phanDangVe) {
+            phanDangVe = goc.ma_phan;
+            html += '<div class="tieu-de-phan">' + goc.ten_phan + '</div>';
+        }
+        html += '<div class="cau-hoi">';
+        html += '<div class="cau-hoi-so">Câu ' + soHienThi(goc || cau) + (cau.loai_cau ? ' (' + cau.loai_cau + ')' : '') + '</div>';
+        if (cau.trang_thai === 'chua_hien_hinh') {
+            html += '<div class="ghi-chu-tl">📎 Web chưa hiện được hình của câu này nên câu này <strong>không tính điểm</strong> ' +
+                '(em không bị trừ điểm). Em <a href="/api/exam/tai-de/' + DE_ID + '" target="_blank" rel="noopener">mở file PDF đề</a> ' +
+                'để xem hình và làm thử, chỗ nào chưa biết thì bấm nút hỏi thầy/cô AI bên dưới, thầy/cô sẽ cho em xem đề, ' +
+                'đáp án và lời giải.</div>';
+        } else if (cau.loai_cau === 'TF') {
+            const lop = cau.so_y_dung === 4 ? 'dung' : 'sai';
+            html += '<div class="' + lop + '">Đúng ' + cau.so_y_dung + '/4 ý — ' + cau.diem_dat_duoc +
+                '/' + (cau.diem_toi_da || 0) + ' điểm' +
+                (cau.diem_moi_y ? ' (mỗi ý ' + cau.diem_moi_y + 'đ)' : '') + '</div>';
+            // Hien chi tiet dung/sai tung y a/b/c/d (chi_tiet_tung_y da co
+            // san tu backend, xem app/routers/exam.py) - de hoc sinh biet
+            // ro y nao dung y nao sai thay vi chi thay ti le chung.
+            if (cau.chi_tiet_tung_y && typeof cau.chi_tiet_tung_y === 'object') {
+                html += '<div class="chi-tiet-tung-y">';
+                Object.keys(cau.chi_tiet_tung_y).sort().forEach(function (y) {
+                    const dungY = cau.chi_tiet_tung_y[y];
+                    html += '<span class="y-' + (dungY ? 'dung' : 'sai') + '">' +
+                        (dungY ? '✅' : '❌') + ' ý ' + y.toUpperCase() + '</span>';
+                });
+                html += '</div>';
+            }
+        } else if (cau.dung_sai_hoac_diem === true) {
+            html += '<div class="dung">✅ Đúng (' + cau.diem_toi_da + ' điểm)</div>';
+        } else if (cau.dung_sai_hoac_diem === false) {
+            html += '<div class="sai">❌ Sai — đáp án đúng: ' + renderLatexText(String(cau.dap_an_dung || '')) + '</div>';
+        } else if (typeof cau.dung_sai_hoac_diem === 'number') {
+            html += '<div>📝 ' + cau.dung_sai_hoac_diem + '/' + cau.diem_toi_da + ' điểm' + (cau.nhan_xet ? ' — ' + renderLatexText(cau.nhan_xet) : '') + '</div>';
+        } else {
+            html += '<div class="ghi-chu-tl">' + (cau.nhan_xet || 'Chưa chấm được tự động.') + '</div>';
+        }
+        // Gia su AI muc A: hoi lai dung cau nay. Chi hien cho cau da co
+        // loi giai chuan (cau TL chua cham tu dong thi chua co gi de giang).
+        if (cau.loai_cau !== 'TL') {
+            html += '<button class="nut-gia-su" id="nut-gia-su-' + cau.so_thu_tu + '" ' +
+                'onclick="moGiaSu(' + cau.so_thu_tu + ')">💬 Hỏi thầy/cô AI về câu này</button>';
+            html += '<div class="gia-su" id="gia-su-' + cau.so_thu_tu + '" style="display:none;"></div>';
+        }
+        html += '</div>';
+    });
+
+    // Nut lam de khac: goi thang POST /api/exam/lam-de-khac (khong qua
+    // AI/n8n) de sinh 1 de moi cung cau truc voi de vua lam - hoc sinh
+    // khong phai go "cho toi them de nua" roi bi CHV_Fun hieu nham.
+    // O tick "Kem ban tieng Anh": khong tick thi de moi chi co ban Viet (do ton cong sinh ban Anh).
+    // Mac dinh giu nhu de vua lam; hien o moi trang, du trang dang o tieng Viet hay tieng Anh.
+    html += '<label style="display:block;margin:12px 0 6px;font-size:.95rem;color:#4f4a3f">' +
+        '<input type="checkbox" id="chk-kem-anh-khac"' + (CO_BAN_ANH ? ' checked' : '') + '> ' +
+        'Kèm bản tiếng Anh (đề mới có cả Việt và Anh)</label>' +
+        '<div class="luu-y-pham-vi-anh" data-pham-vi-anh style="font-size:.82rem;color:#b45309;margin:2px 0 6px;max-width:46rem"></div>';
+    html += '<button class="nut-nop" id="nut-de-khac" onclick="lamDeKhac()">' +
+        '🔄 Làm đề khác cùng cấu trúc</button>';
+    html += '<div id="loi-de-khac" class="ghi-chu-tl" style="display:none;margin-top:10px;"></div>';
+
+    html += '<div id="phan-tich-hs" class="pt-hs" style="margin-top:18px;"></div>';
+    main.innerHTML = html;
+    if (window.MathJax && MathJax.typesetPromise) { MathJax.typesetPromise([main]); }   // mất mạng chưa tải được MathJax: vẫn hiện đề
+    taiPhanTichHs(ketQua);
+}
+
+// ---- Phan tich sau cham bai (docs/31, buoc 4-5): quy tac co dinh, khong AI. "Hoi them" va "Luyen tap tiep" co han muc/ngay.
+function _chuongTuKetQua(ketQua) {
+    const dem = {};
+    (ketQua.chi_tiet || []).forEach(c => {
+        const m = /^(L\d+_C\d+)_/.exec(c.ma_nang_luc || '');
+        if (m) dem[m[1]] = (dem[m[1]] || 0) + 1;
+    });
+    const ds = Object.keys(dem).sort((a, b) => dem[b] - dem[a]);
+    return ds.length ? ds[0] : null;
+}
+function _nhanDonVi(id) { const m = /^L(\d+)_C(\d+)_B(\d+)_(\d+)$/.exec(id || ''); return m ? 'Lớp ' + m[1] + ' · Chương ' + m[2] + ' · Bài ' + m[3] + ' · Đơn vị ' + m[4] : id; }
+function _thoat(s) { const d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }
+async function taiPhanTichHs(ketQua) {
+    const o = document.getElementById('phan-tich-hs');
+    const chuong = _chuongTuKetQua(ketQua);
+    if (!o) return;
+    // 03/12/2026: không im lặng nữa - khu vực luôn hiện và nói rõ lý do khi chưa có phân tích (cô Lan duyệt lại)
+    const _ghi = t => { o.innerHTML = '<h3 style="margin:0 0 6px;">Em cần ôn thêm phần nào?</h3><div class="ghi-chu-tl">' + t + '</div>'; };
+    if (!chuong) { _ghi('Đề này chưa gắn mã đơn vị kiến thức (đề cũ hoặc câu ngoài Ngân hàng đề) nên chưa phân tích được. Em làm một đề tạo mới nhé.'); return; }
+    try {
+        const res = await fetch('/api/phan-tich/hoc-sinh?chuong=' + encodeURIComponent(chuong));
+        if (!res.ok) { _ghi('Chưa tải được phân tích (mã ' + res.status + '). Em đăng nhập lại hoặc thử lại sau nhé.'); return; }
+        const d = await res.json();
+        const NHOM = {yeu: 'Yếu', can_cung_co: 'Cần củng cố', vung: 'Vững'};
+        let h = '<h3 style="margin:0 0 6px;">Em cần ôn thêm phần nào?</h3>';
+        const ds = d.phan_tich.don_vi.filter(x => NHOM[x.nhom]);
+        if (!ds.length) h += '<div class="ghi-chu-tl">Chưa đủ dữ liệu (mỗi đơn vị kiến thức cần ít nhất 3 câu) để kết luận.</div>';
+        ds.forEach(x => {
+            h += '<div style="margin:4px 0;">• <strong>' + _thoat(x.don_vi) + '</strong> - ' + NHOM[x.nhom] + ' (đúng ' + Math.round(x.ti_le * 100) + '%)';
+            (x.ma_loi_hay_gap || []).filter(m => m.ten).slice(0, 1).forEach(m => {
+                h += '<br><span class="pt-loi" style="color:#4f4a3f">Hay mắc lỗi: ' + _thoat(m.ten) + '. Cách sửa: ' + _thoat(m.cach_sua || '') + '</span>';
+            });
+            h += '</div>';
+        });
+        h += '<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">' +
+            '<button class="nut-nop" id="nut-luyen-tap" onclick="luyenTapTiep(\'' + chuong + '\')">📚 Luyện tập tiếp (còn ' + d.luot_luyen_tap.con_lai + ' lần hôm nay)</button>' +
+            '<button class="nut-nop" id="nut-hoi-them" style="background:#6b6557" onclick="hoiThemNhanXet(\'' + chuong + '\')">❓ Hỏi thêm (AI giải thích lại, còn ' + d.luot_hoi_ai.con_lai + ' lượt)</button></div>' +
+            '<div id="tra-loi-hoi-them" class="ghi-chu-tl" style="margin-top:8px;white-space:pre-wrap;"></div>';
+        o.innerHTML = h;
+        if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([o]);
+    } catch (e) { _ghi('Chưa tải được phân tích (lỗi kết nối hoặc dữ liệu). Em thử lại sau nhé.'); }
+}
+async function hoiThemNhanXet(chuong) {
+    const nut = document.getElementById('nut-hoi-them'), o = document.getElementById('tra-loi-hoi-them');
+    nut.disabled = true; o.textContent = 'Đang nhờ AI giải thích lại...';
+    try {
+        const res = await fetch('/api/phan-tich/hoi-them', {method: 'POST', headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({pham_vi: 'hoc_sinh', chuong: chuong})});
+        const d = await res.json().catch(() => ({}));
+        o.textContent = d.success ? d.tra_loi : (d.message || d.detail || 'Chưa hỏi được, em thử lại sau nhé.');
+    } catch (e) { o.textContent = 'Lỗi kết nối, em thử lại sau nhé.'; }
+    nut.disabled = false;
+}
+async function luyenTapTiep(chuong) {
+    const nut = document.getElementById('nut-luyen-tap'), o = document.getElementById('tra-loi-hoi-them');
+    nut.disabled = true; nut.textContent = 'Đang tạo đề luyện tập...';
+    try {
+        const res = await fetch('/api/luyen-tap-tiep', {method: 'POST', headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({chuong: chuong})});
+        const d = await res.json().catch(() => ({}));
+        if (d.success && d.url_lam_bai) { window.location.href = d.url_lam_bai + window.location.search; return; }
+        o.textContent = d.message || d.detail || 'Chưa tạo được đề, em thử lại sau nhé.';
+    } catch (e) { o.textContent = 'Lỗi kết nối, em thử lại sau nhé.'; }
+    nut.disabled = false; nut.textContent = '📚 Luyện tập tiếp';
+}
+
+// Sinh 1 de MOI cung cau truc voi de vua lam roi chuyen thang sang
+// trang lam bai cua de do. Giu nguyen ?cid= de nut "Ve Chat AI" va
+// viec luu ket qua vao chat van hoat dong nhu cu.
+async function lamDeKhac() {
+    const nut = document.getElementById('nut-de-khac');
+    const oLoi = document.getElementById('loi-de-khac');
+    nut.disabled = true;
+    nut.textContent = 'Đang tạo đề mới...';
+    oLoi.style.display = 'none';
+    try {
+        const res = await fetch('/api/exam/lam-de-khac', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                de_id: DE_ID,
+                user_id: USER_ID,
+                conversation_id: CID_TU_URL || null,
+                kem_tieng_anh: (document.getElementById('chk-kem-anh-khac') || {}).checked === true
+            })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.success) {
+            throw new Error(data.detail || data.message || 'Không tạo được đề mới.');
+        }
+        const deIdMoi = data.data.de_id;
+
+        // Ghi de moi vao hoi thoai giong het luong chat binh thuong, neu
+        // khong thi de nay khong de lai dau vet nao trong chat: khong co
+        // link tai file, quay lai chat cung khong thay. Dung chung
+        // endpoint /api/chat/luu-de-truc-tiep + file_url nhu form tao de
+        // nhanh, de moHoiThoai() ve lai duoc link tai file.
+        if (CID_TU_URL && deIdMoi) {
+            const linkTaiDe = '/api/exam/tai-de/' + deIdMoi;
+            try {
+                await fetch('/api/chat/luu-de-truc-tiep', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        conversation_id: CID_TU_URL,
+                        user_message: 'Làm đề khác cùng cấu trúc.',
+                        ai_caption: 'Đã tạo đề mới cùng cấu trúc với đề vừa làm.',
+                        file_url: linkTaiDe
+                    })
+                });
+            } catch (e) {
+                // Khong chan viec sang de moi neu luu chat that bai.
+                console.error('Loi luu de moi vao chat:', e);
+            }
+        }
+
+        let url = data.data.url_lam_bai;
+        if (CID_TU_URL) { url += '?cid=' + encodeURIComponent(CID_TU_URL); }
+        window.location.href = url;
+    } catch (e) {
+        oLoi.textContent = '❌ ' + e.message + ' Em thử lại, hoặc quay về Chat AI để tạo đề mới.';
+        oLoi.style.display = 'block';
+        nut.disabled = false;
+        nut.textContent = '🔄 Làm đề khác cùng cấu trúc';
+    }
+}
+
+// Xay HTML bang tom tat ket qua (diem tung cau: dung/sai/diem dat
+// duoc) - dung y het cau truc thong tin cua veKetQua() o tren nhung
+// gon hon, phu hop hien trong 1 bubble chat. Dung the <div>/<strong>
+// thay vi CSS class rieng (vi chat.html khong co san cac class .ket-
+// qua/.cau-hoi/.dung/.sai cua trang lam-bai) de hien thi dung ngay ca
+// khi khong co CSS phu tro.
+function xayHtmlTomTatKetQua(ketQua) {
+    let html = '<p><strong>📊 Kết quả: ' + ketQua.diem_tren_10_tam_tinh +
+        '/' + diemToiDaHienThi(ketQua) + ' điểm</strong>' +
+        (ketQua.ghi_chu ? ' <span style="color:#6b6557;font-size:13px;">(' + ketQua.ghi_chu + ')</span>' : '') +
+        '</p>';
+    html += '<div style="display:flex;flex-direction:column;gap:4px;margin-top:4px;font-size:14px;">';
+    (ketQua.chi_tiet || []).forEach(function (cau) {
+        let dong = '<strong>Câu ' + soHienThi(timCau(cau.so_thu_tu) || cau) + (cau.loai_cau ? ' (' + cau.loai_cau + ')' : '') + ':</strong> ';
+        if (cau.trang_thai === 'chua_hien_hinh') {
+            dong += '📎 Không tính điểm — web chưa hiện được hình của câu này.';
+        } else if (cau.loai_cau === 'TF') {
+            dong += (cau.so_y_dung === 4 ? '✅' : '⚠️') +
+                ' đúng ' + cau.so_y_dung + '/4 ý (' + cau.diem_dat_duoc + ' điểm)';
+            if (cau.chi_tiet_tung_y && typeof cau.chi_tiet_tung_y === 'object') {
+                const yStr = Object.keys(cau.chi_tiet_tung_y).sort().map(function (y) {
+                    return (cau.chi_tiet_tung_y[y] ? '✅' : '❌') + y.toUpperCase();
+                }).join(' ');
+                dong += ' — ' + yStr;
+            }
+        } else if (cau.dung_sai_hoac_diem === true) {
+            dong += '✅ Đúng (' + (cau.diem_toi_da || 0) + ' điểm)';
+        } else if (cau.dung_sai_hoac_diem === false) {
+            dong += '❌ Sai — đáp án đúng: ' + (cau.dap_an_dung || '');
+        } else if (typeof cau.dung_sai_hoac_diem === 'number') {
+            dong += '📝 ' + cau.dung_sai_hoac_diem + '/' + (cau.diem_toi_da || 0) + ' điểm' +
+                (cau.nhan_xet ? ' — ' + cau.nhan_xet : '');
+        } else {
+            dong += '⏳ ' + (cau.nhan_xet || 'Chưa chấm được tự động.');
+        }
+        html += '<div>' + dong + '</div>';
+    });
+    html += '</div>';
+    return html;
+}
+
+// Sau khi cham xong, day bang ket qua chi tiet vao chat_history cua
+// dung hoi thoai da tao ra de nay (neu co ?cid= tren URL) - de giao
+// vien quay lai trang chat van thay duoc DUNG bang cau dung/cau sai
+// giong het trang /lam-bai, khong phai chi 1 dong tom tat (giao vien
+// yeu cau ro: "toi can cau dung, cau sai... bang cham diem y nhu cai
+// xuat ra luc lam bai"). Dung lai endpoint /api/chat/luu-de-truc-tiep
+// da co san (Version 2.28) - khong can API moi, chi ghep dung dinh
+// dang user_message/ai_caption phu hop; ai_caption o day la HTML (marked
+// khong sanitize theo mac dinh nen HTML nay hien thi dung khi chat.html
+// tai lai lich su qua marked.parse()).
+async function luuKetQuaVaoChat(ketQua) {
+    if (!CID_TU_URL) return;
+    try {
+        await fetch('/api/chat/luu-de-truc-tiep', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                conversation_id: CID_TU_URL,
+                user_message: "Đã nộp bài làm trực tiếp trên web.",
+                ai_caption: xayHtmlTomTatKetQua(ketQua)
+            })
+        });
+    } catch (e) {
+        // Khong chan luong hien ket qua neu luu lich su that bai.
+        console.error("Loi luu ket qua vao chat:", e);
+    }
+}
+
+// Dang de + loi giai + diem cua lan lam bai nay len "Bai tap tren lop"
+// cua Classroom, rieng cho dung hoc sinh nay (cac ban khac trong lop
+// khong thay duoc). Tien ich them - KHONG chan/lam gian doan viec xem
+// ket qua neu Classroom loi (vd chua ket noi, chua co ma lop...).
+function hienTrangThaiClassroom(noiDung) {
+    const o = document.getElementById('trang-thai-classroom');
+    if (!o) return;
+    o.innerHTML = noiDung;
+    o.style.display = 'block';
+}
+
+let KET_QUA_CHO_DANG_LAI = null;
+
+function escapeHtmlCls(t) {
+    return String(t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+}
+
+async function dangKetQuaLenClassroom(ketQua) {
+    hienTrangThaiClassroom('⏳ Đang đăng đề, bài giải và điểm lên Classroom...');
+    try {
+        const res = await fetch('/api/chat/dang-classroom', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                de_id: DE_ID,
+                diem_html: xayHtmlTomTatKetQua(ketQua),
+                diem_so: ketQua.diem_tren_10_tam_tinh,
+                diem_toi_da: diemToiDaHienThi(ketQua)
+            })
+        });
+        const data = await res.json();
+        if (data && data.success) {
+            hienTrangThaiClassroom('✅ Đã đăng đề, bài giải và điểm lên Google Classroom của em.');
+        } else {
+            // Day la tien ich THEM - dang that bai KHONG anh huong diem
+            // da cham, nen chi bao nhe nhang, khong dung chu "Loi".
+            // Cau chi tiet tu may chu (vd "Khong lam moi duoc access token") la
+            // thong tin ky thuat cho giao vien -> chi ghi console, KHONG hien cho hoc sinh.
+            console.warn("Dang Classroom that bai:", data && (data.message || data.detail));
+            // Co Lan 22/10/2026: giao vien can biet VI SAO chua dang duoc -> may chu tra la_giao_vien, hien li do.
+            if (data && data.la_giao_vien) {
+                hienTrangThaiClassroom(
+                    '📤 Chưa đăng lên Classroom:' + ' ' + (data.message || data.detail || 'không rõ lí do') + '.' +
+                    '<br><span style="font-size:13px;">' +
+                    'Cô/thầy đang dùng tài khoản giáo viên: Classroom chỉ giao bài riêng cho tài khoản học sinh có trong lớp.' +
+                    ' ' + 'Muốn thử việc đẩy điểm lên lớp, hãy làm bài bằng một tài khoản học sinh.' + '</span>'
+                );
+                return;
+            }
+            // Cô Lan 23/10/2026: em mới đăng kí lớp trên web, CHƯA bấm link tham gia lớp trên Classroom -> Google không
+            // cho giao bài riêng. Đưa link tham gia + nút đăng lại (không cần làm lại bài).
+            if (data && data.chua_vao_lop) {
+                KET_QUA_CHO_DANG_LAI = ketQua;
+                hienTrangThaiClassroom(
+                    '📤 Em chưa tham gia lớp trên Google Classroom nên chưa đăng được điểm lên lớp.' +
+                    '<br><span style="font-size:13px;">Điểm của em vẫn được lưu bình thường, không ảnh hưởng gì.</span>' +
+                    (data.link_tham_gia
+                        ? '<br><a href="' + escapeHtmlCls(data.link_tham_gia) + '" target="_blank" rel="noopener" ' +
+                          'style="display:inline-block;margin-top:8px;font-weight:600;">' +
+                          '👉 Bấm vào đây để tham gia lớp (đăng nhập đúng tài khoản Google của em, bấm Tham gia)' + '</a>'
+                        : '') +
+                    '<br><button type="button" onclick="dangKetQuaLenClassroom(KET_QUA_CHO_DANG_LAI)" ' +
+                    'style="margin-top:8px;padding:6px 14px;border-radius:8px;border:1px solid #1b2a49;' +
+                    'background:#f6f1e6;color:#1b2a49;cursor:pointer;">' +
+                    '🔁 Tham gia xong, đăng lại lên Classroom' + '</button>'
+                );
+                return;
+            }
+            // Cô Lan 23/10/2026 ("vẫn không tải được lên Classroom, cần kiểm tra lại"): ghi kèm LÍ DO máy chủ trả về
+            // (chữ nhỏ) để thầy/cô nhìn màn hình học sinh là biết sửa ở đâu.
+            const liDo = (data && (data.message || data.detail)) ? String(data.message || data.detail) : '';
+            hienTrangThaiClassroom(
+                '📤 Chưa đăng được lên Classroom lần này (thầy/cô cần kiểm tra lại kết nối Classroom của lớp).' +
+                '<br><span style="font-size:13px;">Điểm của em vẫn được lưu bình thường, không ảnh hưởng gì.</span>' +
+                (liDo ? '<br><span style="font-size:12px;color:#9a9484;">' + 'Lí do:' + ' ' + escapeHtmlCls(liDo) + '</span>' : '')
+            );
+        }
+    } catch (e) {
+        console.error("Loi dang ket qua len Classroom:", e);
+        hienTrangThaiClassroom(
+            '📤 Chưa đăng được lên Classroom (lỗi kết nối).' +
+            '<br><span style="font-size:13px;">Điểm của em vẫn được lưu bình thường, không ảnh hưởng gì.</span>'
+        );
+    }
+}
+
+async function nopBai() {
+    const nutNop = document.getElementById('nut-nop');
+    nutNop.disabled = true;
+    nutNop.textContent = 'Đang chấm...';
+    try {
+        const res = await fetch('/api/exam/grade', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                de_id: DE_ID,
+                user_id: USER_ID,
+                bai_lam: thuThapBaiLam()
+            })
+        });
+        const data = await res.json();
+        if (!data.success) {
+            alert(data.message || 'Có lỗi khi chấm bài.');
+            nutNop.disabled = false;
+            nutNop.textContent = 'Nộp bài';
+            return;
+        }
+        DA_CHAM_XONG = true;
+        xoaNhapBaiLam();
+
+        let ketQua = data.data;
+
+        // Neu co dinh kem anh bai lam tu luan, goi them /grade-photo (da
+        // co san, dung CHV_Grader that) de cham rieng phan tu luan, roi
+        // gop vao ket qua MC/TF/SA da cham o tren.
+        const inputAnh = document.getElementById('anh-tuluan');
+        if (inputAnh && inputAnh.files && inputAnh.files[0]) {
+            nutNop.textContent = 'Đang chấm phần tự luận...';
+            try {
+                const anhBase64 = await docFileBase64(inputAnh.files[0]);
+                const resAnh = await fetch('/api/exam/grade-photo', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        de_id: DE_ID,
+                        user_id: USER_ID,
+                        anh_tuluan_base64: anhBase64
+                    })
+                });
+                const dataAnh = await resAnh.json();
+                if (dataAnh.success) {
+                    ketQua = gopKetQua(ketQua, dataAnh.data);
+                } else {
+                    alert('Chấm phần tự luận thất bại: ' + (dataAnh.message || 'lỗi không rõ') + '. Phần trắc nghiệm/đúng sai vẫn đã được chấm bình thường.');
+                }
+            } catch (e) {
+                alert('Lỗi gửi ảnh bài tự luận, phần còn lại vẫn đã được chấm. Có thể thử gửi lại ảnh qua khung chat.');
+            }
+        }
+
+        veKetQua(ketQua);
+        luuKetQuaVaoChat(ketQua);
+        dangKetQuaLenClassroom(ketQua);
+    } catch (e) {
+        if (!DA_CHAM_XONG && navigator.onLine === false) {   // mất mạng thật: chờ có mạng rồi tự nộp
+            choMangRoiNop();
+            return;
+        }
+        if (DA_CHAM_XONG) { console.error(e); return; }      // đã chấm xong, lỗi khi vẽ kết quả: không nộp lại
+        luuNhapBaiLam();
+        alert('Lỗi kết nối, thử lại nhé.');
+        nutNop.disabled = false;
+        nutNop.textContent = 'Nộp bài';
+    }
+}
+
+// Gop ket qua /grade (MC/TF/SA) va /grade-photo (TL qua CHV_Grader).
+// Tu 2026-09: hai ben deu dung CHUNG mot thang diem (MC 3d - TF 2d -
+// SA 2d - TL 3d, xem app/services/diem_service.py) nen diem_toi_da cua
+// tung cau da nam san tren thang 10 chung - chi can CONG DON, khong
+// con phai chuan hoa lai ve 10 nhu truoc.
+function gopKetQua(ketQuaChinh, ketQuaAnh) {
+    const theoStt = {};
+    (ketQuaChinh.chi_tiet || []).forEach(function (c) { theoStt[c.so_thu_tu] = c; });
+    (ketQuaAnh.chi_tiet || []).forEach(function (c) {
+        if (c.dung_sai_hoac_diem !== null && c.dung_sai_hoac_diem !== undefined) {
+            theoStt[c.so_thu_tu] = c;
+        }
+    });
+
+    let diemDat = 0, diemToiDaDaCham = 0;
+    Object.keys(theoStt).forEach(function (stt) {
+        const c = theoStt[stt];
+        const gt = c.dung_sai_hoac_diem;
+        if (gt === null || gt === undefined) return;
+        diemToiDaDaCham += c.diem_toi_da || 0;
+        // Cau TF: dung_sai_hoac_diem chi la true/false (het 4/4 y hay
+        // khong), diem THAT SU (theo ty le so_y_dung/4) nam o
+        // diem_dat_duoc - phai uu tien truong nay truoc, khong duoc coi
+        // TF nhu true/false toan phan/khong diem.
+        if (c.loai_cau === 'TF' && typeof c.diem_dat_duoc === 'number') {
+            diemDat += c.diem_dat_duoc;
+        } else if (typeof gt === 'boolean') {
+            diemDat += gt ? (c.diem_toi_da || 0) : 0;
+        } else if (typeof gt === 'number') {
+            diemDat += gt;
+        }
+    });
+
+    const diemTren10 = Math.round(diemDat * 100) / 100;
+    const diemToiDa = Math.round(diemToiDaDaCham * 100) / 100;
+
+    return {
+        tong_so_cau: ketQuaChinh.tong_so_cau,
+        diem_tren_10_tam_tinh: diemTren10,
+        diem_toi_da_tu_dong: diemToiDa,
+        diem_toi_da_tong: ketQuaChinh.diem_toi_da_tong,
+        diem_phan_tu_luan: ketQuaChinh.diem_phan_tu_luan,
+        mo_ta_thang_diem: ketQuaChinh.mo_ta_thang_diem,
+        ghi_chu: 'Điểm tính trên các câu đã chấm được (MC/TF/SA tự động + tự luận qua CHV_Grader nếu có ảnh). Câu còn lại cần cô/thầy chấm tay.',
+        chi_tiet: Object.keys(theoStt).map(function (k) { return theoStt[k]; }).sort(function (a, b) { return a.so_thu_tu - b.so_thu_tu; })
+    };
+}
+
+// ===== ĐỒNG HỒ ĐẾM NGƯỢC (cô Lan chốt 13/12/2026) =====
+// Giờ do MÁY CHỦ giữ (bảng luot_lam_bai): đóng/tải lại trang không đổi hạn nộp. Trình duyệt chỉ hiển thị, mỗi phút
+// hỏi lại máy chủ cho khớp, và tự nộp khi hết giờ. Lỗi ở đây KHÔNG được chặn việc làm bài: lỗi thì không hiện đồng hồ.
+let DONG_HO = null;          // {luot, han} han = mốc hết giờ tính theo đồng hồ máy học sinh (ms)
+let DONG_HO_DA_TU_NOP = false;
+
+async function batDauDongHo() {
+    try {
+        const res = await fetch('/api/thoi-gian/bat-dau', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ de_id: DE_ID })
+        });
+        const d = await res.json();
+        if (!d.success || !d.data) return;
+        DONG_HO = { luot: d.data.luot_id, han: Date.now() + d.data.giay_con_lai * 1000 };
+        if (d.data.thong_bao) {
+            const tb = document.getElementById('dong-ho-tb');
+            tb.textContent = (document.documentElement.lang === 'en' && d.data.thong_bao_en) ? d.data.thong_bao_en : d.data.thong_bao;
+            tb.hidden = false;
+        }
+        document.getElementById('dong-ho').hidden = false;
+        capNhatDongHo();
+        setInterval(capNhatDongHo, 1000);
+        setInterval(dongBoDongHo, 60000);
+    } catch (e) { console.error('dong ho:', e); }
+}
+
+function dinhDangGio(giay) {
+    const h = Math.floor(giay / 3600), p = Math.floor((giay % 3600) / 60), s = giay % 60;
+    const hai = function (n) { return String(n).padStart(2, '0'); };
+    return (h ? h + ':' : '') + hai(p) + ':' + hai(s);
+}
+
+function capNhatDongHo() {
+    if (!DONG_HO || DA_CHAM_XONG) { document.getElementById('dong-ho').hidden = true; return; }
+    const con = Math.max(0, Math.ceil((DONG_HO.han - Date.now()) / 1000));
+    document.getElementById('dong-ho-gio').textContent = dinhDangGio(con);
+    document.getElementById('dong-ho').classList.toggle('sap-het', con <= 300);
+    if (con <= 0 && !DONG_HO_DA_TU_NOP) {
+        DONG_HO_DA_TU_NOP = true;
+        document.getElementById('dong-ho-phu').textContent = 'Hết giờ - đang tự nộp bài...';
+        const nut = document.getElementById('nut-nop');
+        if (nut && !nut.disabled) { nopBai(); }
+    }
+}
+
+async function dongBoDongHo() {
+    if (!DONG_HO || DA_CHAM_XONG || DONG_HO_DA_TU_NOP) return;
+    try {
+        const res = await fetch('/api/thoi-gian/con-lai/' + DONG_HO.luot);
+        const d = await res.json();
+        if (d.success && d.data) { DONG_HO.han = Date.now() + d.data.giay_con_lai * 1000; }
+    } catch (e) { /* mất mạng: cứ đếm theo đồng hồ máy */ }
+}
+
+taiDe();
+</script>
+
+<script src="/static/js/luu_y_tieng_anh.js"></script>
+<script src="/static/js/vu_tru.js?v=20261203m" defer></script>
+</body>
+</html>

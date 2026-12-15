@@ -10,7 +10,7 @@
 <body class="bai-vu-tru bg-slate-50 text-slate-800"><div class="vt-sky nen-vu-tru" data-vu-tru data-chi-sao aria-hidden="true"></div><main class="vt-trang max-w-2xl mx-auto p-4">
 <h1 class="text-xl font-bold my-4">Ôn lý thuyết</h1>
 <div class="text-slate-600 vt-phu mb-3">{{ ten }}</div>
-{% if loi %}<div class="vt-the vt-canh-bao bg-amber-50 border border-amber-200 rounded-xl p-3 mb-4 text-sm"><b>Lỗi em hay gặp:</b> {{ loi.ten }}<br>{{ loi.mo_ta }}<br><b>Cách sửa:</b> {{ loi.cach_sua }}</div>{% endif %}
+{% if false %}<div class="vt-the vt-canh-bao bg-amber-50 border border-amber-200 rounded-xl p-3 mb-4 text-sm"><b>Lỗi em hay gặp:</b> {{ loi.ten }}<br>{{ loi.mo_ta }}<br><b>Cách sửa:</b> {{ loi.cach_sua }}</div>{% endif %}
 {% for k in khoi %}
 <div class="vt-the bg-white rounded-xl shadow p-4 mb-3"><div class="font-semibold mb-2">{{ k.muc }}</div>
 <div class="lt">{% for d in k.noi_dung.split("\n") %}{% set d = d.strip() %}{% if not d %}{% elif d.startswith("• ") %}<div class="lt-y">{{ d[2:] }}</div>{% elif d.startswith("$") and d.endswith("$") and d.count("$") == 2 %}<div class="lt-ct">{{ d }}</div>{% else %}<p class="lt-p">{{ d }}</p>{% endif %}{% endfor %}</div></div>
