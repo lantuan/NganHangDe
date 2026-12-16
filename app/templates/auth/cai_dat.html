@@ -6,9 +6,11 @@
 <title>Cài đặt tài khoản - Ngân Hàng Đề AI</title>
 {% include "layouts/tailwind_head.html" %}
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet"/>
-<link href="/static/css/giao_dien.css?v=20261214a" rel="stylesheet"/>
+<link href="/static/css/giao_dien.css?v=20261216a" rel="stylesheet"/>
+<link href="/static/css/chu_de.css?v=20261212b" rel="stylesheet"/>
+<script src="/static/js/chu_de.js?v=20261212b"></script>
 </head>
-<body class="min-h-screen flex flex-col bg-background text-on-surface">
+<body class="bai-vu-tru min-h-screen flex flex-col bg-background text-on-surface"><div class="vt-sky nen-vu-tru" data-vu-tru data-chi-sao aria-hidden="true"></div>
 
 <header class="bg-surface-container-lowest border-b border-outline-variant">
 <div class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-stack-md max-w-7xl mx-auto">
@@ -20,25 +22,25 @@
 </div>
 </header>
 
-<main class="flex-grow px-margin-mobile py-stack-lg">
-<div class="max-w-2xl w-full mx-auto space-y-stack-md">
+<main class="vt-trang flex-grow w-full max-w-2xl mx-auto p-4">
+<div class="space-y-stack-md">
 
-<h1 class="font-headline-lg text-headline-lg">Cài đặt tài khoản</h1>
+<h1 class="font-headline-lg text-headline-lg mb-stack-md">Cài đặt tài khoản</h1>
 
 {% if tb %}
-<div class="rounded-[16px] p-stack-md border {{ 'bg-error-container border-error/30 text-on-error-container' if loai_tb == 'loi' else 'bg-tertiary-fixed border-tertiary/30 text-on-tertiary-fixed' }}" role="status">
+<div class="rounded-[16px] p-stack-md border font-semibold" style="{{ 'background:#fee2e2;color:#7f1d1d;border-color:#fca5a5' if loai_tb == 'loi' else 'background:#dcfce7;color:#14532d;border-color:#86efac' }}" role="status">
 {{ tb }}
 </div>
 {% endif %}
 
-<section class="rounded-[16px] border border-outline-variant p-stack-lg" style="background:#fff;color:#1a1c22">
+<section class="vt-the bg-white rounded-[16px] border border-outline-variant p-stack-lg" style="color:#1f2937">
 <h2 class="font-headline-sm text-headline-sm mb-stack-sm">Tài khoản</h2>
-<p class="text-sm"><span style="color:#4a4d57">Họ tên:</span> <strong>{{ ten }}</strong></p>
-<p class="text-sm"><span style="color:#4a4d57">Email đăng nhập:</span> <strong>{{ email }}</strong></p>
+<p class="text-sm"><span style="color:#374151">Họ tên:</span> <strong>{{ ten }}</strong></p>
+<p class="text-sm"><span style="color:#374151">Email đăng nhập:</span> <strong>{{ email }}</strong></p>
 </section>
 
 {% if not la_giao_vien %}
-<section class="rounded-[16px] border border-outline-variant p-stack-lg" style="background:#fff;color:#1a1c22">
+<section class="vt-the bg-white rounded-[16px] border border-outline-variant p-stack-lg" style="color:#1f2937">
 <h2 class="font-headline-sm text-headline-sm mb-stack-sm">Chia sẻ dữ liệu cho mô hình AI</h2>
 <p class="text-sm mb-stack-md">Hiện tại: <strong>{{ 'Đã đồng ý chia sẻ' if dong_y else 'Chưa đồng ý chia sẻ' }}</strong>
 {% if not dong_y %}— chức năng hỏi thầy/cô AI đang bị khóa.{% endif %}</p>
@@ -51,7 +53,7 @@
 {% endif %}
 
 {% if co_mat_khau %}
-<section class="rounded-[16px] border border-outline-variant p-stack-lg" style="background:#fff;color:#1a1c22">
+<section class="vt-the bg-white rounded-[16px] border border-outline-variant p-stack-lg" style="color:#1f2937">
 <h2 class="font-headline-sm text-headline-sm mb-stack-sm">Đổi mật khẩu</h2>
 <form action="/cai-dat/doi-mat-khau" method="post" class="space-y-stack-md" autocomplete="off">
 <div>
@@ -73,5 +75,6 @@
 
 </div>
 </main>
+<script src="/static/js/vu_tru.js?v=20261203m" defer></script>
 </body>
 </html>

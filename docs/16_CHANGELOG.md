@@ -11271,3 +11271,13 @@ Cô Lan yêu cầu. CLAUDE THÊM, cô duyệt lại.
 2. Lưu ý: học sinh đang dùng (cột `null`) sẽ bị khoá hỏi AI cho tới khi vào Cài đặt tick đồng ý. Muốn bật sẵn cho cả lớp thì dùng câu lệnh tuỳ chọn trong file SQL (cân nhắc: chưa có sự đồng ý rõ ràng của từng em).
 3. Kiểm trên web: đăng ký học sinh thử (tick / không tick), vào chat hỏi "giải thích câu 3" -> bị khoá/hoạt động đúng; vào `/cai-dat` bằng tài khoản mật khẩu (có mục đổi mật khẩu) và tài khoản Google (không có mục đó).
 4. Chưa chạy trên web thật: đã kiểm cú pháp Python, render Jinja của 4 trang và test hàm.
+
+## 16/12/2026 (đêm) — Sửa lỗi 500 Luyện tập, chữ mờ trang học sinh, giao diện tối trang Cài đặt, thanh bên GV
+
+Cô Lan báo sau khi thử trên web. CLAUDE SỬA, cô kiểm lại.
+
+- LỖI 500 "Luyện tập chương này / tất cả các chương" (`POST /api/luyen-tap-tiep`): hàm đọc `payload.phan_bo` nhưng `LuyenTapRequest` không có trường này (chỉ `DeOnLopRequest` có; hai dòng bị chép nhầm) -> `AttributeError` mỗi lần bấm. Đã bỏ hai dòng, số câu = `payload.so_cau` hoặc `LUYEN_TAP_SO_CAU_MAC_DINH`. File: `app/routers/phan_tich.py`.
+- Chữ mờ trên thẻ ngà ở `/hoc-luc`, `/bai-giao`, `/ly-thuyet` (giao diện Vũ trụ): luật "chữ phụ sáng trên kính mờ" (`.text-slate-500` -> #d3d7ee, 14/12) đè lên luật chữ tối trong thẻ -> chữ trắng trên nền ngà. Đã thêm luật có độ ưu tiên cao hơn cho `.vt-the` (chữ phụ #374151, báo lỗi đỏ đậm, liên kết xanh đậm) ở cuối `app/static/css/giao_dien.css`; đổi `?v=` của giao_dien.css thành 20261216a ở mọi trang để trình duyệt tải lại.
+- Trang `/cai-dat` có giao diện tối/sáng như các trang học sinh khác (nền sao, thẻ ngà chữ tối, nút chuyển giao diện góc dưới); thông báo thành công/lỗi dùng màu tương phản cao.
+- Thanh bên trang chat của GIÁO VIÊN: bỏ "Đánh giá học lực", "Thống kê năng lực (GV)", "Bài được giao"; chỉ còn "Khu vực giáo viên" (đổi tên từ "Khu giáo viên"), Hướng dẫn, Cài đặt, Đăng xuất. Học sinh vẫn thấy Đánh giá học lực và Bài được giao. Trang Thống kê năng lực vẫn vào được từ trong khu giáo viên.
+- Chưa chạy trên web: đã kiểm cú pháp Python và render Jinja. Cần thử: tài khoản học sinh bấm "Luyện tập chương này" (cần đã có bài chấm trong chương), xem `/hoc-luc`, `/bai-giao`, `/cai-dat` ở cả hai giao diện, và tài khoản giáo viên xem thanh bên.

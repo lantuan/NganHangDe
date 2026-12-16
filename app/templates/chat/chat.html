@@ -592,7 +592,7 @@
     </style>
 
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet"/>
-<link href="/static/css/giao_dien.css?v=20261214a" rel="stylesheet"/>
+<link href="/static/css/giao_dien.css?v=20261216a" rel="stylesheet"/>
 <link href="/static/css/chu_de.css?v=20261212b" rel="stylesheet"/>
 <script src="/static/js/chu_de.js?v=20261212b"></script>
 </head>
@@ -639,10 +639,12 @@
 
             <!-- Bottom -->
             <div class="border-t p-3 space-y-1">
+                {% if not la_giao_vien %}
                 <a href="/hoc-luc" class="sidebar-link w-full flex items-center gap-3 rounded-xl px-4 py-3" style="text-decoration:none;color:inherit;">
                     <span class="material-symbols-outlined">analytics</span>
                     Đánh giá học lực
                 </a>
+                {% endif %}
                 {# Chi giao vien moi thay 2 muc nay. Truoc day "Thong ke nang
                    luc (GV)" hien cho CA HOC SINH - bam vao la bi chan 403.
                    Va khong co loi nao quay lai khu giao vien: dang nhap xong
@@ -651,18 +653,16 @@
                 {% if la_giao_vien %}
                 <a href="/gv" class="sidebar-link w-full flex items-center gap-3 rounded-xl px-4 py-3" style="text-decoration:none;color:inherit;">
                     <span class="material-symbols-outlined">school</span>
-                    Khu giáo viên
-                </a>
-                <a href="/gv/thong-ke" class="sidebar-link w-full flex items-center gap-3 rounded-xl px-4 py-3" style="text-decoration:none;color:inherit;">
-                    <span class="material-symbols-outlined">bar_chart</span>
-                    Thống kê năng lực (GV)
+                    Khu vực giáo viên
                 </a>
                 {% endif %}
                 {# Bai giao chung cho lop (12/12/2026): hoc sinh vao day lam bai giao vien giao cho lop #}
+                {% if not la_giao_vien %}
                 <a href="/bai-giao" class="sidebar-link w-full flex items-center gap-3 rounded-xl px-4 py-3" style="text-decoration:none;color:inherit;">
                     <span class="material-symbols-outlined">assignment</span>
                     Bài được giao
                 </a>
+                {% endif %}
                 <a href="/huong-dan" class="sidebar-link w-full flex items-center gap-3 rounded-xl px-4 py-3" style="text-decoration:none;color:inherit;">
                     <span class="material-symbols-outlined">help</span>
                     Hướng dẫn sử dụng

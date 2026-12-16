@@ -532,3 +532,21 @@ html:not([data-theme="sang-trong"]) body.bai-vu-tru > main .text-slate-500,
 html:not([data-theme="sang-trong"]) body.bai-vu-tru > main .text-slate-600,
 html:not([data-theme="sang-trong"]) body.bai-vu-tru > main .text-gray-500,
 html:not([data-theme="sang-trong"]) body.bai-vu-tru > main .text-gray-600 { color: #d3d7ee !important; }
+
+
+/* 16/12/2026 (cô Lan): chữ phụ TRONG thẻ ngà (/hoc-luc, /bai-giao, /ly-thuyet) bị luật "chữ sáng trên kính" ở trên đè thành
+   gần trắng -> trắng trên nền ngà, không đọc được. Thẻ ngà luôn dùng chữ tối (đặt sau luật trên, độ ưu tiên cao hơn). */
+html:not([data-theme="sang-trong"]) body.bai-vu-tru > main .vt-the .text-slate-400,
+html:not([data-theme="sang-trong"]) body.bai-vu-tru > main .vt-the .text-slate-500,
+html:not([data-theme="sang-trong"]) body.bai-vu-tru > main .vt-the .text-slate-600,
+html:not([data-theme="sang-trong"]) body.bai-vu-tru > main .vt-the .text-gray-500,
+html:not([data-theme="sang-trong"]) body.bai-vu-tru > main .vt-the .text-gray-600 { color: #374151 !important; }
+html:not([data-theme="sang-trong"]) body.bai-vu-tru > main .vt-the .text-red-600 { color: #b91c1c !important; font-weight: 600; }
+html:not([data-theme="sang-trong"]) body.bai-vu-tru > main .vt-the, 
+html:not([data-theme="sang-trong"]) body.bai-vu-tru > main .vt-the .text-sm,
+html:not([data-theme="sang-trong"]) body.bai-vu-tru > main .vt-the .font-semibold,
+html:not([data-theme="sang-trong"]) body.bai-vu-tru > main .vt-the .font-bold { color: #1f2937; }
+html:not([data-theme="sang-trong"]) body.bai-vu-tru > main .vt-the a[class*="bg-"],
+html:not([data-theme="sang-trong"]) body.bai-vu-tru > main .vt-the button[class*="bg-"] { color: #fff !important; }
+/* Ôn lý thuyết (liên kết xanh trong thẻ ngà): xanh đậm hơn cho rõ */
+body.bai-vu-tru .vt-the a.text-blue-600 { color: #1d4ed8 !important; font-weight: 600; }

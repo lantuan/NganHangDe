@@ -369,8 +369,9 @@ def luyen_tap_tiep_endpoint(request: Request, payload: LuyenTapRequest):
         lop, chuong_so = (int(x) for x in _re.fullmatch(r"L(\d+)_C(\d+)", chuong).groups())
         if lop not in (10, 11, 12):
             raise HTTPException(400, "Lớp phải là 10, 11 hoặc 12.")
-    phan_bo = {k: int(v) for k, v in (payload.phan_bo or {}).items() if int(v) > 0 and k.startswith(chuong + "_")}
-    so_cau = sum(phan_bo.values()) if phan_bo else (payload.so_cau or config.LUYEN_TAP_SO_CAU_MAC_DINH)
+    # (16/12/2026) Truoc day dong nay doc payload.phan_bo - truong KHONG co trong LuyenTapRequest (chi DeOnLopRequest co)
+    # -> AttributeError -> 500 moi lan hoc sinh bam "Luyen tap". Hoc sinh khong tu chia so cau tung don vi.
+    so_cau = payload.so_cau or config.LUYEN_TAP_SO_CAU_MAC_DINH
     if not 3 <= so_cau <= 30:
         raise HTTPException(400, "Số câu luyện tập từ 3 đến 30.")
 
