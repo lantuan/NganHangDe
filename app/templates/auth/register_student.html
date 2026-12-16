@@ -199,6 +199,8 @@ type="text"
 <input class="w-full pl-12 pr-stack-md py-3 bg-surface border border-outline-variant rounded-2xl focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-all font-body" id="confirm_password" name="confirm_password" placeholder="••••••••" required="" type="password"/>
 </div>
 </div>
+{% set form_id = None %}{% set dang_tick = dong_y_chia_se %}
+{% include "auth/_dong_y_chia_se.html" %}
 <div class="pt-stack-md">
 <button class="w-full bg-primary-container text-white py-stack-md px-stack-lg rounded-2xl font-semibold text-lg hover:opacity-90 active:opacity-80 transition-all shadow-md shadow-primary-container/20" type="submit">
                                 Đăng ký

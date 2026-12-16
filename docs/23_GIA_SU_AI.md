@@ -497,3 +497,9 @@ vừa dễ đọc.
 | Thêm nút tra cứu vào nhánh n8n | Phá lớp khoá 1 (mục 6, bước 2). |
 | Sửa `LENH_HE_THONG` mà quên `LENH_HE_THONG_EN` | Trang English mất lớp khoá 1. `tests/test_ngan_hang_anh.py` kiểm lệnh tiếng Anh nhận đúng đề bài/đáp án/lời giải bản Anh. |
 | Dọn `data/temp/*_dapan.json` sớm hơn | Đó là nguồn lời giải chuẩn số 1. Dọn sớm thì Mức A phải lùi về `exam_history` (không còn đề bài gốc). |
+
+---
+
+## Điều kiện dùng gia sư: đồng ý chia sẻ dữ liệu (16/12/2026)
+
+Học sinh chỉ được hỏi thầy/cô AI khi `profiles.dong_y_chia_se = true` (đồng ý chia sẻ họ tên và kết quả bài làm để đánh giá năng lực cho mô hình AI). `false` hoặc `null` (chưa trả lời) thì bị khoá; giáo viên không bị khoá. Chi tiết, danh sách chỗ bị khoá và cách đổi lựa chọn (`/cai-dat`): xem docs/16_CHANGELOG.md mục 16/12/2026 (tối).

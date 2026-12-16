@@ -118,3 +118,66 @@ def lay_ho_so(user_id: str) -> dict | None:
     except Exception as e:
         print("LOI DOC HO SO:", e)
         return None
+
+
+# ======================================================================
+# DONG Y CHIA SE HO TEN VA KET QUA BAI LAM (16/12/2026, co Lan yeu cau)
+#
+# Hoc sinh dong y cho dung ho ten + ket qua cac bai lam de danh gia nang luc
+# cho mo hinh AI thi duoc dung "Hoi thay/co AI". Khong dong y (hoac chua tra
+# loi) thi van dung web binh thuong, chi KHOA cac cho hoi AI.
+# Cot profiles.dong_y_chia_se: true / false / null (chua tra loi). Xem
+# scripts/sql/2026_12_16_dong_y_chia_se.sql. Giao vien khong bi khoa.
+# ======================================================================
+_DONG_Y = BoNhoTam(120)
+
+
+def lay_dong_y(user_id: str):
+    """True / False / None (chua tra loi hoac doc loi - doc loi thi coi nhu chua dong y, an toan cho hoc sinh)."""
+    if not user_id:
+        return None
+    co, v = _DONG_Y.lay(user_id)
+    if co:
+        return v
+    try:
+        kq = (supabase.table("profiles").select("dong_y_chia_se").eq("id", user_id).single().execute())
+    except Exception as e:
+        print("LOI DOC dong_y_chia_se (da chay scripts/sql/2026_12_16_dong_y_chia_se.sql chua?):", e)
+        return None
+    v = (kq.data or {}).get("dong_y_chia_se")
+    _DONG_Y.dat(user_id, v)
+    return v
+
+
+def dat_dong_y(user_id: str, dong_y: bool) -> bool:
+    """Ghi lua chon dong y / khong dong y (kem thoi diem). Tra ve True neu ghi duoc."""
+    from datetime import datetime, timezone
+    _DONG_Y.xoa(user_id)
+    gia_tri = {"dong_y_chia_se": bool(dong_y), "ngay_dong_y": datetime.now(timezone.utc).isoformat()}
+    try:
+        kq = supabase.table("profiles").update(gia_tri).eq("id", user_id).execute()
+        if not kq.data and tao_ho_so_thieu(user_id):          # chua co dong profiles -> tao roi ghi lai
+            kq = supabase.table("profiles").update(gia_tri).eq("id", user_id).execute()
+        return bool(kq.data)
+    except Exception as e:
+        print(f"LOI GHI dong_y_chia_se ({user_id}):", e)
+        return False
+
+
+def gia_su_bi_khoa(user_id: str) -> bool:
+    """True = hoc sinh CHUA dong y chia se -> khoa moi cho hoi AI. Giao vien / quan tri khong bi khoa."""
+    if la_giao_vien(user_id):
+        return False
+    return lay_dong_y(user_id) is not True
+
+
+THONG_BAO_KHOA_VI = ("Chức năng hỏi thầy/cô AI đang bị khóa vì bạn chưa đồng ý chia sẻ họ tên và kết quả bài làm để đánh "
+                     "giá năng lực cho mô hình AI. Bạn vẫn tạo đề, làm bài, xem điểm bình thường. Muốn mở lại, vào "
+                     "**Cài đặt tài khoản** (/cai-dat) và bật phần chia sẻ.")
+THONG_BAO_KHOA_EN = ("Asking the AI teacher is locked because you have not agreed to share your name and exam results "
+                     "for evaluating the AI model. You can still create exams, take them and see scores as usual. To "
+                     "unlock, open **Account settings** (/cai-dat) and turn sharing on.")
+
+
+def thong_bao_khoa(lang: str = "vi") -> str:
+    return THONG_BAO_KHOA_EN if lang == "en" else THONG_BAO_KHOA_VI

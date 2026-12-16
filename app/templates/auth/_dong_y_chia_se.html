@@ -1,0 +1,14 @@
+{# Khoi "Dong y chia se ho ten + ket qua bai lam" (16/12/2026). Dung chung: dang ky hoc sinh, chon vai tro (Google),
+   Cai dat tai khoan. Bien: form_id (tuy chon - gan o tick vao form khac), dang_tick (True neu da dong y). #}
+<div class="rounded-2xl border border-outline-variant bg-surface-container-lowest p-4 text-left" style="background:#fff;color:#1a1c22">
+<label class="flex items-start gap-3 cursor-pointer">
+<input type="checkbox" name="dong_y_chia_se" value="1" {% if form_id %}form="{{ form_id }}"{% endif %} {% if dang_tick %}checked{% endif %}
+       class="mt-1 h-5 w-5 rounded border-outline"/>
+<span class="text-sm leading-relaxed">
+<strong>Tôi đồng ý chia sẻ họ tên và kết quả các bài làm</strong> của tôi để đánh giá năng lực cho mô hình AI.
+<span class="block mt-1" style="color:#4a4d57">Nếu không tick, bạn vẫn dùng web bình thường (tạo đề, làm bài, xem điểm),
+nhưng chức năng <strong>Hỏi thầy/cô AI</strong> sẽ bị khóa vì không thể hỏi AI. Có thể đổi lại bất cứ lúc nào
+trong Cài đặt tài khoản.</span>
+</span>
+</label>
+</div>

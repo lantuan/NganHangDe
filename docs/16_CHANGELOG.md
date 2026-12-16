@@ -11245,3 +11245,29 @@ Quy tắc cô Lan chốt: claude/quyet_dinh_thoi_gian_lam_bai.md (trong Project)
 - `app/templates/student/hoc_luc.html`: trang "Đánh giá học lực" gom Chương → Bài → Đơn vị, có % đúng của chương (trung bình có trọng số theo số lần làm), nhóm Yếu/Cần củng cố/Vững, liên kết "Ôn lý thuyết"; nút luyện tập đổi tên "Luyện tập phần em còn yếu". Chọn câu luyện tập vẫn dùng mã lỗi ở phía máy chủ (`ma_loi_uu_tien`), học sinh không nhìn thấy.
 - `app/templates/chat/lam_bai.html`: mục "Em cần ôn thêm phần nào?" sau khi nộp bài hiện "Lớp · Chương · Bài · Đơn vị" thay cho mã thô, bỏ dòng "Hay mắc lỗi/Cách sửa".
 - Chưa kiểm trên web (sandbox thiếu fastapi): chỉ kiểm cú pháp Python, Jinja và JS (`node --check`). Cần: `day web`, Cmd+Shift+R, đăng nhập tài khoản học sinh thử vào `/hoc-luc` và nộp một bài để xem mục "Em cần ôn thêm".
+
+
+===============================================================================
+
+## 16/12/2026 (tối) — Đồng ý chia sẻ dữ liệu khi đăng ký + Cài đặt tài khoản (đổi mật khẩu)
+
+Cô Lan yêu cầu. CLAUDE THÊM, cô duyệt lại.
+
+### 1. Nút đồng ý chia sẻ họ tên và kết quả bài làm
+- Khi đăng ký (`/register/student`) có ô tick (mặc định KHÔNG tick): "Tôi đồng ý chia sẻ họ tên và kết quả các bài làm để đánh giá năng lực cho mô hình AI". Tài khoản đăng ký bằng Google chọn ở màn hình `/chon-vai-tro` (tick rồi bấm ô "Học sinh").
+- Cột mới `profiles.dong_y_chia_se` (true / false / null) và `profiles.ngay_dong_y`. `null` = chưa trả lời (tài khoản cũ) -> tính như CHƯA đồng ý.
+- Không đồng ý: dùng web bình thường (tạo đề, làm bài, xem điểm, đánh giá học lực) nhưng KHOÁ mọi chỗ hỏi AI. Giáo viên / quản trị không bị khoá.
+- Chỗ bị khoá (máy chủ chặn, không chỉ ẩn nút): `POST /api/giasu/hoi` (vẫn trả lời giải chuẩn có sẵn, không qua AI), `GET /api/giasu/de-gan-nhat`, `POST /chat` khi câu hỏi là hỏi kiến thức / hỏi bài (`chat.py::_khoa_chua_dong_y`), `POST /api/phan-tich/hoi-them` với `pham_vi=hoc_sinh` (gửi kết quả học sinh cho AI). `GET /api/giasu/luot` trả thêm `khoa`.
+- Hàm: `profile_service.lay_dong_y`, `dat_dong_y`, `gia_su_bi_khoa`, `thong_bao_khoa` (Việt/Anh). Tạo chat thường (tạo đề qua n8n) KHÔNG bị khoá.
+- Đọc lỗi cột (chưa chạy SQL) -> coi như chưa đồng ý (khoá), có in cảnh báo trong log.
+
+### 2. Cài đặt tài khoản (`/cai-dat`)
+- File mới: `app/routers/cai_dat.py`, `app/templates/auth/cai_dat.html`, `app/templates/auth/_dong_y_chia_se.html` (khối tick dùng chung), `tests/test_cai_dat.py`. Liên kết: thanh bên chat ("Cài đặt tài khoản"), thanh trên khu giáo viên ("Cài đặt").
+- Học sinh: xem họ tên/email, bật/tắt chia sẻ (`POST /cai-dat/chia-se`, ghi lại thời điểm).
+- Đổi mật khẩu (`POST /cai-dat/doi-mat-khau`): CHỈ hiện và chỉ chấp nhận với tài khoản có đăng nhập bằng mật khẩu (`app_metadata.providers` có `email`); tài khoản chỉ đăng nhập Google/email-liên-kết-Google không có mật khẩu thì không hiện mục này (máy chủ cũng từ chối). Phải nhập đúng mật khẩu hiện tại (kiểm bằng `sign_in`), mật khẩu mới >= 6 ký tự, khác mật khẩu cũ, nhập lại khớp; ghi bằng `supabase_admin.auth.admin.update_user_by_id`. Log chỉ ghi email, không ghi mật khẩu.
+
+### 3. Việc cần làm khi triển khai
+1. Chạy `scripts/sql/2026_12_16_dong_y_chia_se.sql` trên Supabase TRƯỚC khi deploy.
+2. Lưu ý: học sinh đang dùng (cột `null`) sẽ bị khoá hỏi AI cho tới khi vào Cài đặt tick đồng ý. Muốn bật sẵn cho cả lớp thì dùng câu lệnh tuỳ chọn trong file SQL (cân nhắc: chưa có sự đồng ý rõ ràng của từng em).
+3. Kiểm trên web: đăng ký học sinh thử (tick / không tick), vào chat hỏi "giải thích câu 3" -> bị khoá/hoạt động đúng; vào `/cai-dat` bằng tài khoản mật khẩu (có mục đổi mật khẩu) và tài khoản Google (không có mục đó).
+4. Chưa chạy trên web thật: đã kiểm cú pháp Python, render Jinja của 4 trang và test hàm.

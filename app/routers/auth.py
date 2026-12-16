@@ -278,15 +278,23 @@ def register_student(
     fullname: str = Form(...),
     email: str = Form(...),
     password: str = Form(...),
+    dong_y_chia_se: str | None = Form(default=None),
 ):
 
     try:
 
-        supabase_service.sign_up(
+        ket_qua = supabase_service.sign_up(
             fullname=fullname,
             email=email,
             password=password,
         )
+
+        # Nut dong y chia se ho ten + ket qua bai lam (16/12/2026): tick = dong y,
+        # khong tick = khong dong y (van dung web, nhung khoa hoi thay/co AI).
+        # Ghi o tang ung dung, khong phu thuoc trigger handle_new_user.
+        user = getattr(ket_qua, "user", None)
+        if user is not None and getattr(user, "id", None):
+            profile_service.dat_dong_y(user.id, dong_y_chia_se == "1")
 
         return RedirectResponse(
             "/login",
@@ -305,6 +313,7 @@ def register_student(
                 "error": str(e),
                 "fullname": fullname,
                 "email": email,
+                "dong_y_chia_se": dong_y_chia_se == "1",
                 "supabase_url": SUPABASE_URL,
                 "supabase_anon_key": SUPABASE_KEY,
             },
@@ -437,7 +446,7 @@ def chon_vai_tro_page(request: Request):
 
 
 @router.post("/chon-vai-tro")
-def chon_vai_tro(request: Request, vai_tro: str = Form(...)):
+def chon_vai_tro(request: Request, vai_tro: str = Form(...), dong_y_chia_se: str | None = Form(default=None)):
     user = get_current_user(request)
     if user is None:
         return RedirectResponse("/login", status_code=303)
@@ -457,6 +466,8 @@ def chon_vai_tro(request: Request, vai_tro: str = Form(...)):
                          "error": "Không lưu được lựa chọn, thử lại sau ít phút."},
                 status_code=500,
             )
+        # Tai khoan Google chua qua trang dang ky nen duoc hoi dong y chia se o day (16/12/2026).
+        profile_service.dat_dong_y(user.id, dong_y_chia_se == "1")
         return RedirectResponse("/chon-lop", status_code=303)
 
     return templates.TemplateResponse(

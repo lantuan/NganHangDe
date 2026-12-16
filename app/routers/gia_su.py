@@ -46,7 +46,9 @@ def luot_con_lai_endpoint(request: Request):
     user = get_current_user(request)
     if user is None:
         raise HTTPException(401, "Em cần đăng nhập để dùng phần này.")
-    return {"success": True, "message": "", "data": gia_su_service.lay_luot(user.id)}
+    du_lieu = gia_su_service.lay_luot(user.id)
+    du_lieu["khoa"] = profile_service.gia_su_bi_khoa(user.id)      # chua dong y chia se -> khoa (16/12/2026)
+    return {"success": True, "message": "", "data": du_lieu}
 
 
 @router.get("/de-gan-nhat")
@@ -62,6 +64,8 @@ def de_gan_nhat_endpoint(request: Request, conversation_id: str):
     user = get_current_user(request)
     if user is None:
         raise HTTPException(401, "Em cần đăng nhập để dùng phần này.")
+    if profile_service.gia_su_bi_khoa(user.id):
+        return {"success": False, "message": profile_service.thong_bao_khoa(lay_ngon_ngu(request)), "data": None}
     try:
         du_lieu = gia_su_service.liet_ke_cau_de_gan_nhat(user.id, conversation_id, lay_ngon_ngu(request))
     except GiaSuError as e:
@@ -75,6 +79,12 @@ def hoi_endpoint(request: Request, payload: HoiRequest):
     user = get_current_user(request)
     if user is None:
         raise HTTPException(401, "Em cần đăng nhập để hỏi thầy/cô AI.")
+
+    # Chua dong y chia se ho ten + ket qua bai lam -> khoa hoi AI (16/12/2026). Van kem loi giai chuan co san.
+    if profile_service.gia_su_bi_khoa(user.id):
+        lang = lay_ngon_ngu(request)
+        return {"success": False, "message": profile_service.thong_bao_khoa(lang),
+                "data": _loi_giai_du_phong(payload.de_id, payload.so_thu_tu, user.id, lang)}
 
     try:
         ket_qua = gia_su_service.hoi(

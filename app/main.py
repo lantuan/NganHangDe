@@ -21,6 +21,7 @@ from app.routers import gia_su
 from app.routers import phan_tich
 from app.routers import bai_giao
 from app.routers import thoi_gian
+from app.routers import cai_dat
 
 app = FastAPI(title="Ngân Hàng Đề AI")
 
@@ -79,6 +80,7 @@ app.include_router(gia_su.router)
 app.include_router(phan_tich.router)
 app.include_router(bai_giao.router)
 app.include_router(thoi_gian.router)
+app.include_router(cai_dat.router)
 
 
 # ======================================================

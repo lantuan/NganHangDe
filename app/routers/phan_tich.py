@@ -332,6 +332,8 @@ def hoi_them_endpoint(request: Request, payload: HoiThemRequest):
         _, goi_y = _thong_ke_lop(payload.khoi, payload.lop, chuong)
         van_ban, doi_tuong = "\n".join(goi_y), "giao_vien"
     elif payload.pham_vi == "hoc_sinh":
+        if profile_service.gia_su_bi_khoa(user.id):      # chua dong y chia se ket qua -> khong gui cho AI (16/12/2026)
+            return {"success": False, "message": profile_service.thong_bao_khoa(lay_ngon_ngu(request))}
         van_ban, doi_tuong = _van_ban_hoc_sinh(_phan_tich_cua_hoc_sinh(user.id, chuong)), "hoc_sinh"
     else:
         raise HTTPException(400, "pham_vi phải là 'hoc_sinh' hoặc 'lop'.")

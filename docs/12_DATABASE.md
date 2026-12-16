@@ -272,3 +272,9 @@ Ba chữ `role` trong hệ thống mang ba nghĩa khác nhau, đừng nhầm:
 | `chat_history.role` | `user` / `assistant` | Ai nói câu đó |
 
 Vai trò người dùng thật nằm ở **`profiles.vai_tro`**.
+
+---
+
+## profiles: cột đồng ý chia sẻ (16/12/2026)
+
+`dong_y_chia_se boolean` (true / false / null = chưa trả lời) và `ngay_dong_y timestamptz`. SQL: `scripts/sql/2026_12_16_dong_y_chia_se.sql`. Dùng để khoá/mở chức năng hỏi thầy/cô AI của học sinh.

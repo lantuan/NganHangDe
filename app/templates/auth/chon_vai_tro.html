@@ -36,7 +36,7 @@ Chọn một lần duy nhất cho tài khoản <strong>{{ email }}</strong>.
 
 <div class="grid grid-cols-1 sm:grid-cols-2 gap-stack-md">
 
-<form action="/chon-vai-tro" method="post">
+<form action="/chon-vai-tro" method="post" id="form-hoc-sinh">
 <input type="hidden" name="vai_tro" value="hoc_sinh"/>
 <button type="submit"
   class="w-full h-full text-center p-stack-lg bg-surface-container-lowest border-2 border-outline-variant rounded-xl soft-shadow hover:border-primary-container hover:bg-surface-container-low transition-all">
@@ -68,6 +68,12 @@ Chọn một lần duy nhất cho tài khoản <strong>{{ email }}</strong>.
 </button>
 </form>
 
+</div>
+
+<div class="mt-stack-lg">
+<p class="font-label-md text-label-md text-on-surface-variant mb-stack-sm text-center">Dành cho học sinh (tick rồi bấm ô "Học sinh" ở trên):</p>
+{% set form_id = "form-hoc-sinh" %}{% set dang_tick = False %}
+{% include "auth/_dong_y_chia_se.html" %}
 </div>
 
 <p class="text-center font-body-md text-body-md text-on-surface-variant mt-stack-lg">

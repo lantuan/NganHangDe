@@ -132,6 +132,17 @@ def _du_phong_tao_de(request, message: str, user_id: str, conversation_id: str,
     return None
 
 
+def _khoa_chua_dong_y(request, user_id: str, conversation_id: str) -> dict | None:
+    """Hoc sinh chua dong y chia se ho ten + ket qua bai lam -> khong goi AI (hoi kien thuc / hoi bai), tra cau bao
+    (cô Lan 16/12/2026). Giao vien khong bi khoa. Con dong y -> None."""
+    if not profile_service.gia_su_bi_khoa(user_id):
+        return None
+    loi = profile_service.thong_bao_khoa(lay_ngon_ngu(request))
+    history_service.luu_tin_nhan(user_id=user_id, conversation_id=conversation_id, role="assistant", noi_dung=loi,
+                                 loai_phan_hoi="text")
+    return {"success": True, "message": loi, "data": {"type": "gia_su_khoa"}}
+
+
 def _mien_luot(vai_tro: str | None) -> bool:
     """Giáo viên / quản trị không giới hạn lượt hỏi AI."""
     return vai_tro in profile_service.VAI_TRO_GIAO_VIEN
@@ -556,6 +567,9 @@ async def chat_post(
                 "data": {"type": "ngoai_pham_vi" if ly_do else "chon_chuong", "ly_do": ly_do}}
 
     if tro_chuyen_service.la_cau_hoi_kien_thuc(message):
+        khoa = await run_in_threadpool(_khoa_chua_dong_y, request, user.id, conversation_id)
+        if khoa:
+            return khoa
         het = await run_in_threadpool(_het_luot, request, user.id, vai_tro, conversation_id)
         if het:
             return het
@@ -580,6 +594,9 @@ async def chat_post(
             return {"success": True, "message": loi_nhan, "data": {"type": "ngoai_tai_lieu"}}
 
     if gia_su_service.la_cau_hoi_toan(message):
+        khoa = await run_in_threadpool(_khoa_chua_dong_y, request, user.id, conversation_id)
+        if khoa:
+            return khoa
         en = lay_ngon_ngu(request) == "en"
         de_gan = await run_in_threadpool(history_service.lay_de_gan_nhat, conversation_id)
         if de_gan is None:

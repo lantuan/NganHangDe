@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html class="light" lang="vi">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Cài đặt tài khoản - Ngân Hàng Đề AI</title>
+{% include "layouts/tailwind_head.html" %}
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet"/>
+<link href="/static/css/giao_dien.css?v=20261214a" rel="stylesheet"/>
+</head>
+<body class="min-h-screen flex flex-col bg-background text-on-surface">
+
+<header class="bg-surface-container-lowest border-b border-outline-variant">
+<div class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-stack-md max-w-7xl mx-auto">
+<a href="/" class="font-headline-md text-headline-md font-bold text-primary-container">Ngân Hàng Đề AI</a>
+<nav class="flex items-center gap-stack-md font-label-md text-label-md">
+<a href="{{ '/gv' if la_giao_vien else '/chat' }}" class="text-on-surface-variant hover:text-primary-container">Quay lại</a>
+<a href="/logout" class="text-on-surface-variant hover:text-primary-container">Đăng xuất</a>
+</nav>
+</div>
+</header>
+
+<main class="flex-grow px-margin-mobile py-stack-lg">
+<div class="max-w-2xl w-full mx-auto space-y-stack-md">
+
+<h1 class="font-headline-lg text-headline-lg">Cài đặt tài khoản</h1>
+
+{% if tb %}
+<div class="rounded-[16px] p-stack-md border {{ 'bg-error-container border-error/30 text-on-error-container' if loai_tb == 'loi' else 'bg-tertiary-fixed border-tertiary/30 text-on-tertiary-fixed' }}" role="status">
+{{ tb }}
+</div>
+{% endif %}
+
+<section class="rounded-[16px] border border-outline-variant p-stack-lg" style="background:#fff;color:#1a1c22">
+<h2 class="font-headline-sm text-headline-sm mb-stack-sm">Tài khoản</h2>
+<p class="text-sm"><span style="color:#4a4d57">Họ tên:</span> <strong>{{ ten }}</strong></p>
+<p class="text-sm"><span style="color:#4a4d57">Email đăng nhập:</span> <strong>{{ email }}</strong></p>
+</section>
+
+{% if not la_giao_vien %}
+<section class="rounded-[16px] border border-outline-variant p-stack-lg" style="background:#fff;color:#1a1c22">
+<h2 class="font-headline-sm text-headline-sm mb-stack-sm">Chia sẻ dữ liệu cho mô hình AI</h2>
+<p class="text-sm mb-stack-md">Hiện tại: <strong>{{ 'Đã đồng ý chia sẻ' if dong_y else 'Chưa đồng ý chia sẻ' }}</strong>
+{% if not dong_y %}— chức năng hỏi thầy/cô AI đang bị khóa.{% endif %}</p>
+<form action="/cai-dat/chia-se" method="post" class="space-y-stack-md">
+{% set form_id = None %}{% set dang_tick = dong_y %}
+{% include "auth/_dong_y_chia_se.html" %}
+<button type="submit" class="h-12 px-stack-lg bg-primary-container text-on-primary rounded-xl font-semibold hover:opacity-90">Lưu lựa chọn</button>
+</form>
+</section>
+{% endif %}
+
+{% if co_mat_khau %}
+<section class="rounded-[16px] border border-outline-variant p-stack-lg" style="background:#fff;color:#1a1c22">
+<h2 class="font-headline-sm text-headline-sm mb-stack-sm">Đổi mật khẩu</h2>
+<form action="/cai-dat/doi-mat-khau" method="post" class="space-y-stack-md" autocomplete="off">
+<div>
+<label class="block text-sm font-medium mb-1" for="mat_khau_cu">Mật khẩu hiện tại</label>
+<input class="w-full h-12 px-4 bg-surface-container-low border border-outline-variant rounded-xl outline-none focus:border-primary-container" id="mat_khau_cu" name="mat_khau_cu" type="password" autocomplete="current-password" required/>
+</div>
+<div>
+<label class="block text-sm font-medium mb-1" for="mat_khau_moi">Mật khẩu mới</label>
+<input class="w-full h-12 px-4 bg-surface-container-low border border-outline-variant rounded-xl outline-none focus:border-primary-container" id="mat_khau_moi" name="mat_khau_moi" type="password" minlength="{{ mat_khau_toi_thieu }}" placeholder="Ít nhất {{ mat_khau_toi_thieu }} ký tự" autocomplete="new-password" required/>
+</div>
+<div>
+<label class="block text-sm font-medium mb-1" for="nhap_lai">Nhập lại mật khẩu mới</label>
+<input class="w-full h-12 px-4 bg-surface-container-low border border-outline-variant rounded-xl outline-none focus:border-primary-container" id="nhap_lai" name="nhap_lai" type="password" minlength="{{ mat_khau_toi_thieu }}" autocomplete="new-password" required/>
+</div>
+<button type="submit" class="h-12 px-stack-lg bg-primary-container text-on-primary rounded-xl font-semibold hover:opacity-90">Đổi mật khẩu</button>
+</form>
+</section>
+{% endif %}
+
+</div>
+</main>
+</body>
+</html>
