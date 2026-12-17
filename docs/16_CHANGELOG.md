@@ -11281,3 +11281,10 @@ Cô Lan báo sau khi thử trên web. CLAUDE SỬA, cô kiểm lại.
 - Trang `/cai-dat` có giao diện tối/sáng như các trang học sinh khác (nền sao, thẻ ngà chữ tối, nút chuyển giao diện góc dưới); thông báo thành công/lỗi dùng màu tương phản cao.
 - Thanh bên trang chat của GIÁO VIÊN: bỏ "Đánh giá học lực", "Thống kê năng lực (GV)", "Bài được giao"; chỉ còn "Khu vực giáo viên" (đổi tên từ "Khu giáo viên"), Hướng dẫn, Cài đặt, Đăng xuất. Học sinh vẫn thấy Đánh giá học lực và Bài được giao. Trang Thống kê năng lực vẫn vào được từ trong khu giáo viên.
 - Chưa chạy trên web: đã kiểm cú pháp Python và render Jinja. Cần thử: tài khoản học sinh bấm "Luyện tập chương này" (cần đã có bài chấm trong chương), xem `/hoc-luc`, `/bai-giao`, `/cai-dat` ở cả hai giao diện, và tài khoản giáo viên xem thanh bên.
+
+## 16/12/2026 (đêm, tiếp) — Đề luyện tập 20 câu; sửa chữ đề bài tối trên nền tối ở trang làm bài
+
+- Đề "Luyện tập phần em còn yếu": mặc định 20 câu (`config.LUYEN_TAP_SO_CAU_MAC_DINH` 10 -> 20; biến môi trường cùng tên trong `.env` trên VPS, nếu có, vẫn ghi đè). Cô Lan: 10 câu quá ít để đánh giá.
+- `luyen_tap_service.chon_cau_luyen_tap`: BÙ CÂU THIẾU. Đơn vị yếu ít dạng trong ngân hàng thì kế hoạch không đủ số câu; nay lấy thêm dạng chưa chọn trong cùng chương (ưu tiên đơn vị có trong kế hoạch, dạng chưa làm gần đây, mức thấp), không lặp một dạng trong cùng đề. Kiểm bằng dữ liệu giả L10 chương 4 (8 đơn vị yếu): đủ 20 câu, 20 dạng khác nhau. Chương mà ngân hàng không đủ dạng thì đề vẫn ngắn hơn 20.
+- Nguồn đề luyện tập: các hàm sinh Python trong `data/python_bank/toan<lớp>/L<lớp>_C<chương>.py` (chỉ MC và trả lời ngắn), chọn theo kế hoạch của `phan_tich_service.ke_hoach_luyen_tap` từ kết quả chấm của chính học sinh; không AI tự nghĩ đề.
+- CSS: luật nền mờ 14/12 ép chữ tối (#1f2937) lên `.cau-hoi`, `.ket-qua` ở trang làm bài, vốn là thẻ TỐI -> đề bài tối trên nền tối. Đã bỏ hai lớp này khỏi luật ép chữ tối, đặt chữ sáng #eae6d6. `giao_dien.css?v=20261216b`.

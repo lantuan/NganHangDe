@@ -194,3 +194,41 @@ def test_ma_ngung_doi_thanh_97_khong_lan_voi_00(monkeypatch):
     assert PT.chuan_ma_loi("L10_C4_B7_NB038.01") == "L10_C4_B7_NB038.01"
     assert PT.chuan_ma_loi("L10_C4_B7_NB038.00") == "L10_C4_B7_NB038.00"
 
+
+
+# --- Bỏ trống bất thường (17/12/2026, cô Lan duyệt): >= 25% số mục hoặc >= 4 mục liên tiếp ---
+def _lan(dung_sai):
+    """dung_sai: chuỗi 'D' (đúng), 'S' (sai), 'T' (bỏ trống) theo thứ tự câu."""
+    ct = []
+    for k in dung_sai:
+        if k == "D":
+            ct.append(mc("L10_C4_B7_TH037", True))
+        elif k == "S":
+            ct.append(mc("L10_C4_B7_TH037", False, "L10_C4_B7_TH037.01"))
+        else:
+            ct.append(mc("L10_C4_B7_TH037", False, "L10_C4_B7_TH037.99"))
+    return {"chi_tiet_bai_lam": ct, "created_at": "2026-12-07"}
+
+
+def test_bo_trong_rai_rac_khong_bi_co():
+    bc = []
+    ev = PT.su_kien_tu_lich_su([_lan("DDDDDDDDDT" * 3 + "DD")], bc)
+    assert bc == [] and len(ev) == 32
+
+
+def test_bo_trong_chuoi_lien_tiep_bi_co():
+    bc = []
+    ev = PT.su_kien_tu_lich_su([_lan("D" * 10 + "TTTT" + "D" * 20)], bc)      # 4 mục liên tiếp, 4/34 < 25%
+    assert ev == [] and bc[0]["chuoi_max"] == 4 and bc[0]["bat_thuong"]
+
+
+def test_bo_trong_ty_le_bi_co_va_phan_da_lam():
+    bc = []
+    ev = PT.su_kien_tu_lich_su([_lan("DTDTDTDTDTDTDDDDDD")], bc)               # 6/18 = 33% nhưng không có chuỗi
+    assert ev == [] and bc[0]["so_trong"] == 6 and bc[0]["so_da_lam"] == 12 and bc[0]["so_dung_phan_da_lam"] == 12
+
+
+def test_lan_bi_co_khong_anh_huong_lan_khac():
+    bc = []
+    ev = PT.su_kien_tu_lich_su([_lan("D" * 8), _lan("DDDD" + "T" * 12)], bc)
+    assert len(ev) == 8 and bc[0]["lan_lam"] == 1

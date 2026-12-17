@@ -23,6 +23,11 @@ HE_SO_CU = 0.7          # lần làm càng cũ càng ít trọng số: 1, 0.7, 0
 # mà thuộc năng lực giao tiếp toán học / phẩm chất trách nhiệm. Tính SAI khi chấm, nhưng KHÔNG tính vào tỉ lệ đúng của đơn vị
 # (không làm đơn vị bị xếp Yếu / Cần củng cố) và không vào "lỗi hay gặp"; báo riêng là "thói quen ẩu".
 MA_DOC_DE = "98"
+# Bỏ trống bất thường (CLAUDE THEM 17/12/2026, cô Lan duyệt): một lần làm bỏ trống >= 25% số mục hoặc >= 4 mục liên tiếp
+# (thường do hết giờ / sự cố / nguyên nhân ngoại cảnh) thì KHÔNG dùng để xếp nhóm năng lực; báo riêng để giáo viên rà soát.
+MA_BO_TRONG = "99"
+NGUONG_BO_TRONG_TY_LE = 0.25
+NGUONG_BO_TRONG_LIEN_TIEP = 4
 MA_HIEM = "97"      # đã phân loại nhưng hiếm gặp (mã ngưng) - KHÁC 00 (chưa phân loại)
 NGUONG_AU_SO_CAU_MOT_BAI = 2       # >= 2 câu .98 trong MỘT lần làm bài
 NGUONG_AU_TY_LE_SAI = 1 / 3        # hoặc .98 chiếm >= 1/3 số câu sai
@@ -87,18 +92,47 @@ def tach_su_kien(chi_tiet: list[dict] | None, lan_lam: int = 0, thoi_gian: str |
     return kq
 
 
-def su_kien_tu_lich_su(cac_lan_lam: list[dict]) -> list[dict]:
+def _la_bo_trong(e: dict) -> bool:
+    t = tach_ma_loi(e.get("ma_loi"))
+    return (not e["dung"]) and bool(t) and t[1] == MA_BO_TRONG
+
+
+def danh_gia_bo_trong(su_kien_mot_lan: list[dict]) -> dict:
+    """Một lần làm: {tong, so_trong, chuoi_max, bat_thuong, so_dung_phan_da_lam, so_da_lam}. Sự kiện theo thứ tự câu."""
+    tong = len(su_kien_mot_lan)
+    chuoi = max_chuoi = so_trong = 0
+    for e in su_kien_mot_lan:
+        if _la_bo_trong(e):
+            so_trong += 1
+            chuoi += 1
+            max_chuoi = max(max_chuoi, chuoi)
+        else:
+            chuoi = 0
+    da_lam = [e for e in su_kien_mot_lan if not _la_bo_trong(e)]
+    bat_thuong = tong > 0 and (so_trong / tong >= NGUONG_BO_TRONG_TY_LE or max_chuoi >= NGUONG_BO_TRONG_LIEN_TIEP)
+    return {"tong": tong, "so_trong": so_trong, "chuoi_max": max_chuoi, "bat_thuong": bat_thuong,
+            "so_da_lam": len(da_lam), "so_dung_phan_da_lam": sum(1 for e in da_lam if e["dung"])}
+
+
+def su_kien_tu_lich_su(cac_lan_lam: list[dict], bao_cao_bo_trong: list | None = None) -> list[dict]:
     """
     cac_lan_lam: các dòng exam_history của MỘT học sinh, MỚI NHẤT TRƯỚC (như history_service trả về);
     mỗi dòng có chi_tiet_bai_lam, created_at. Lần mới nhất có lan_lam=0.
+    Lần làm bỏ trống bất thường (xem NGUONG_BO_TRONG_*) bị loại khỏi sự kiện (không xếp nhóm năng lực, không vào mã lỗi);
+    thông tin của lần đó được thêm vào bao_cao_bo_trong (nếu truyền list) để hiển thị cho giáo viên.
     """
     kq = []
     for i, r in enumerate(cac_lan_lam):
-        kq += tach_su_kien(r.get("chi_tiet_bai_lam"), lan_lam=i, thoi_gian=r.get("created_at"))
+        ev = tach_su_kien(r.get("chi_tiet_bai_lam"), lan_lam=i, thoi_gian=r.get("created_at"))
+        dg = danh_gia_bo_trong(ev)
+        if dg["bat_thuong"]:
+            if bao_cao_bo_trong is not None:
+                bao_cao_bo_trong.append({"lan_lam": i, "thoi_gian": r.get("created_at"), **dg})
+            continue
+        kq += ev
     return kq
 
 
-@lru_cache(maxsize=None)
 def _bang_ma_loi_chuong(chuong: str) -> dict:
     """data/ma_loi/L10_C4.json -> {don_vi: {'ma': {NN: {...}}, ...}}; chưa có file thì {}."""
     p = GOC / "data" / "ma_loi" / f"{chuong}.json"

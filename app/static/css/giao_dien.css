@@ -521,9 +521,11 @@ html:not([data-theme="sang-trong"]) body.gv-vu-tru > main .text-outline,
 html:not([data-theme="sang-trong"]) body.gv-vu-tru > main .text-secondary { color: #d3d7ee; }
 /* thẻ trắng/ngà trong trang học sinh giữ chữ tối (không thừa kế chữ sáng của tấm kính) */
 html:not([data-theme="sang-trong"]) body.bai-vu-tru > main .bg-white,
-html:not([data-theme="sang-trong"]) body.bai-vu-tru > main .bg-slate-50,
+html:not([data-theme="sang-trong"]) body.bai-vu-tru > main .bg-slate-50 { color: #1f2937; }
+/* 16/12/2026: .cau-hoi / .ket-qua (trang làm bài) là thẻ TỐI (nền xanh đêm, chữ #eae6d6 ở trên) - trước đây bị ép chữ tối
+   #1f2937 -> đề bài tối trên nền tối, không đọc được. */
 html:not([data-theme="sang-trong"]) body.bai-vu-tru > main .cau-hoi,
-html:not([data-theme="sang-trong"]) body.bai-vu-tru > main .ket-qua { color: #1f2937; }
+html:not([data-theme="sang-trong"]) body.bai-vu-tru > main .ket-qua { color: #eae6d6; }
 /* bảng: thêm nền mờ riêng để dòng chữ luôn có nền (kể cả khi nằm ngoài thẻ) */
 html:not([data-theme="sang-trong"]) body.gv-vu-tru > main table { background: rgba(20, 28, 66, .55); }
 html:not([data-theme="sang-trong"]) body.gv-vu-tru > main table th { background: rgba(217, 184, 114, .18); color: #fff3cf; }

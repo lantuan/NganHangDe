@@ -71,6 +71,27 @@ def chon_cau_luyen_tap(lop: int, chuong_so: int, ke_hoach: list[dict], da_lam: s
                                     "muc_do": it["muc_do"], "loai": it.get("Loai"), "dang": it.get("Dang")})
                     da_chon.add(it["id"])
                     can -= 1
+    # BÙ CÂU THIẾU (16/12/2026, cô Lan: đề luyện tập 20 câu cho đủ để đánh giá): đơn vị yếu có ít dạng trong ngân hàng
+    # thì kế hoạch không đủ số câu. Lấy thêm dạng CHƯA CHỌN trong cùng chương: đơn vị có trong kế hoạch trước, dạng chưa
+    # làm gần đây trước, mức thấp trước. Hết dạng thì thôi (không lặp lại một dạng trong cùng đề).
+    thieu = sum(k["so_cau"] for k in ke_hoach) - len(ket_qua)
+    if thieu > 0:
+        trong_kh = {k["don_vi"] for k in ke_hoach}
+        thu_tu_muc = {"NB": 0, "TH": 1, "VD": 2, "VDC": 3}
+        con_lai = []
+        for it in mapping:
+            if it["id"] in da_chon:
+                continue
+            t = phan_tich_service.tach_ma_nang_luc(re.sub(r"_(?:MC|SA|TL)_[A-Z]$", "", it["id"]))
+            if not t:
+                continue
+            con_lai.append(((0 if t[0] in trong_kh else 1, 1 if it["id"] in da_lam else 0, thu_tu_muc.get(t[1], 4)), it))
+        rng.shuffle(con_lai)
+        con_lai.sort(key=lambda x: x[0])
+        for _, it in con_lai[:thieu]:
+            ket_qua.append({"generator_id": it["id"], "chuong_so": chuong_so, "loai_cau": phan_loai_cau(it),
+                            "muc_do": it["muc_do"], "loai": it.get("Loai"), "dang": it.get("Dang")})
+            da_chon.add(it["id"])
     # Xếp theo PHẦN của đề (trắc nghiệm trước, trả lời ngắn sau) như đề thật; sort ổn định nên thứ tự các đơn vị giữ nguyên.
     # CLAUDE THEM 12/12/2026 - cô Lan duyệt lại (trước đây phần III có thể đứng trước phần I).
     thu_tu_phan = {"trac_nghiem": 0, "dung_sai": 1, "tra_loi_ngan": 2}

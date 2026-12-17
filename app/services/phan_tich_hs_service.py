@@ -39,9 +39,10 @@ def _bang_don_vi(su_kien: list[dict]) -> list[dict]:
 
 def tong_hop(rows: list[dict], chuong: str | None = None) -> dict:
     """rows MỚI NHẤT TRƯỚC. chuong (vd 'L10_C4') chọn bảng 'theo chương' + định hướng; mặc định chương của lần làm mới nhất."""
-    su_kien = P.su_kien_tu_lich_su(rows)
+    bo_trong = []
+    su_kien = P.su_kien_tu_lich_su(rows, bo_trong)
     if not su_kien:
-        return {"co_du_lieu": False}
+        return {"co_du_lieu": False, "bo_trong_bat_thuong": bo_trong}
     cac_chuong = sorted({"_".join(e["don_vi"].split("_")[:2]) for e in su_kien})
     if not chuong or chuong not in cac_chuong:
         chuong = "_".join(su_kien[0]["don_vi"].split("_")[:2])
@@ -74,7 +75,7 @@ def tong_hop(rows: list[dict], chuong: str | None = None) -> dict:
     ke_hoach = P.ke_hoach_luyen_tap(pt_chuong, so_cau=SO_CAU_ON, chuong=chuong)
     dinh_huong = [{"don_vi": k["don_vi"], "nhom": k["nhom"], "muc": k["muc"], "so_cau": k["so_cau"],
                    "loi_nham": [{"ma": m, "ten": _ten_ma(m)} for m in k["ma_loi_uu_tien"]]} for k in ke_hoach]
-    return {"co_du_lieu": True, "chuong": chuong, "cac_chuong": cac_chuong, "so_lan": len(rows),
+    return {"co_du_lieu": True, "bo_trong_bat_thuong": bo_trong, "chuong": chuong, "cac_chuong": cac_chuong, "so_lan": len(rows),
             "tat_ca": tat_ca, "theo_chuong": theo_chuong, "ma_tran_loi": ma_tran, "dinh_huong": dinh_huong,
             "so_cau_on": SO_CAU_ON}
 
