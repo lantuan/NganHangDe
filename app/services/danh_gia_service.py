@@ -88,6 +88,11 @@ def _ma_loi_chuan(ma: str | None, dung: bool) -> str | None:
     return None if dung else P.chuan_ma_loi(ma)
 
 
+def _bo_trong(muc: list[dict]) -> dict:
+    """Quy tắc bỏ trống bất thường (≥25% mục hoặc ≥4 mục liên tiếp) - dùng đúng hàm của phan_tich_service để hai trang khớp nhau."""
+    return P.danh_gia_bo_trong([{"dung": bool(m["dung"]), "ma_loi": _ma_loi_chuan(m["ma_loi"], m["dung"])} for m in muc])
+
+
 def tinh(rows: list[dict], de_id: str | None = None, lan: str = "1", chuong: str | None = None) -> dict:
     de_id = _chon_de(rows, de_id)
     if not de_id:
@@ -107,6 +112,7 @@ def tinh(rows: list[dict], de_id: str | None = None, lan: str = "1", chuong: str
     so_lan_lam = Counter(r["student_id"] for r in rows if r.get("de_thi_id") == de_id)
     loi_lop = defaultdict(lambda: {"so": 0, "hs": set(), "dv": Counter()})      # mã lỗi -> thống kê cả lớp
     pa_hs = {}                                                                    # student_id -> {nhãn câu/ý: [lựa chọn, đúng?]}
+    so_bt = 0                                                                     # số lần làm bị gắn cờ bỏ trống bất thường
     ma_hs_tat_ca = {}                                                             # student_id -> Counter mã lỗi
 
     for r in sorted(lan_lam, key=lambda r: ((r["ho_ten"] or "").split() or [""])[-1:] + [r["ho_ten"] or ""]):
@@ -114,7 +120,10 @@ def tinh(rows: list[dict], de_id: str | None = None, lan: str = "1", chuong: str
         dv_hs = defaultdict(lambda: [0, 0])          # đơn vị -> [đúng, tổng]
         ma_hs = Counter()
         pa_hs[r["student_id"]] = {m["nhan"]: [m["tra_loi"], bool(m["dung"])] for m in muc}
-        for m in muc:
+        bt = _bo_trong(muc)
+        if bt["bat_thuong"]:
+            so_bt += 1
+        for m in ([] if bt["bat_thuong"] else muc):   # lần làm bỏ trống bất thường: không vào tỉ lệ đơn vị, mã lỗi, năng lực
             q = theo_cau[m["nhan"]]
             q.update(mnl=m["mnl"], loai=m["loai"], dap_an=m["dap_an"], stt=m["stt"], y=m["y"])
             q["tong"] += 1
@@ -154,6 +163,7 @@ def tinh(rows: list[dict], de_id: str | None = None, lan: str = "1", chuong: str
         hang_hs.append({
             "student_id": r["student_id"], "ho_ten": r["ho_ten"], "diem": r.get("diem"),
             "so_dung": dung_tong, "so_muc": len(muc),
+            "bo_trong": {"so_trong": bt["so_trong"], "chuoi_max": bt["chuoi_max"], "bat_thuong": bt["bat_thuong"]},
             "ti_le": round(dung_tong / len(muc), 3) if muc else None,
             "don_vi_yeu": yeu_sx, "loi_hay_gap": top_loi,
             "nen_on": yeu_sx[:3] or [dv for dv, (d, n) in sorted(dv_hs.items(), key=lambda kv: kv[1][0] / max(kv[1][1], 1))
@@ -195,7 +205,7 @@ def tinh(rows: list[dict], de_id: str | None = None, lan: str = "1", chuong: str
         info = (P.tra_ma_loi(ma) or {})
         dv_chinh = ll["dv"].most_common(1)
         loi_chung.append({"ma": ma, "ten": _ten_ma(ma), "cach_sua": info.get("cach_sua") or "", "so": ll["so"],
-                          "so_hs": len(ll["hs"]), "ti_le_hs": round(len(ll["hs"]) / len(hang_hs), 3),
+                          "so_hs": len(ll["hs"]), "ti_le_hs": round(len(ll["hs"]) / max(len(hang_hs) - so_bt, 1), 3),
                           "don_vi": dv_chinh[0][0] if dv_chinh else ""})
     ma_tran_loi = {"cot": cot_loi, "hang": [
         {"student_id": h["student_id"], "ho_ten": h["ho_ten"],
@@ -220,7 +230,7 @@ def tinh(rows: list[dict], de_id: str | None = None, lan: str = "1", chuong: str
     diem = [h["diem"] for h in hang_hs if isinstance(h["diem"], (int, float))]
     return {
         "co_du_lieu": True, "de_id": de_id, "lan": "moi" if lan == "moi" else "1", "chuong": chuong,
-        "so_hs": len(hang_hs), "diem_tb": round(sum(diem) / len(diem), 2) if diem else None,
+        "so_hs": len(hang_hs), "so_bo_trong_bat_thuong": so_bt, "diem_tb": round(sum(diem) / len(diem), 2) if diem else None,
         "theo_hoc_sinh": hang_hs, "theo_cau": cau, "theo_don_vi": don_vi,
         "phuong_an": {"cot": [{"nhan": c["nhan"], "dap_an": c["dap_an"]} for c in cau],
                       "hang": [{"student_id": h["student_id"], "ho_ten": h["ho_ten"], "o": [pa_hs.get(h["student_id"], {}).get(c["nhan"]) for c in cau]}

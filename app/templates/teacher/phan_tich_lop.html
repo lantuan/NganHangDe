@@ -163,14 +163,20 @@ function linkHs(id, ten) {
 }
 
 /* ---------- Bước 1: Ai đã làm ---------- */
+function oTrong(b) {
+  if (!b || !b.so_trong) return "<td class='ct'>-</td>";
+  const t = b.so_trong + " ô, chuỗi dài nhất " + b.chuoi_max;
+  return b.bat_thuong ? "<td class='ct' style='background:#fde8e8;color:#9b1c1c'><b>⚑ Bỏ trống bất thường</b><br>" + t + "</td>" : "<td class='ct'>" + t + "</td>";
+}
 function buoc1(d) {
-  let h = '<h2 class="pt-tieude">Bước 1. Ai đã làm</h2><div id="bd1a"></div><div id="bd1b"></div><p class="pt-ghi">Bấm tên học sinh để mở phân tích của em đó.</p><div class="pt-cuon"><table class="pt-bang"><tr><th>STT</th><th>Họ tên</th><th>Điểm</th><th>Số lần làm</th><th>Ngày làm</th><th>Đúng/Tổng</th><th>Tỉ lệ</th></tr>';
+  let h = '<h2 class="pt-tieude">Bước 1. Ai đã làm</h2><div id="bd1a"></div><div id="bd1b"></div><p class="pt-ghi">Bấm tên học sinh để mở phân tích của em đó.</p><div class="pt-cuon"><table class="pt-bang"><tr><th>STT</th><th>Họ tên</th><th>Điểm</th><th>Số lần làm</th><th>Ngày làm</th><th>Đúng/Tổng</th><th>Tỉ lệ</th><th>Ô trống</th></tr>';
   d.theo_hoc_sinh.forEach((x, i) => {
     h += "<tr><td>" + (i + 1) + "</td><td class='pt-ten'><b>" + linkHs(x.student_id, x.ho_ten) + "</b></td><td class='ct'>" + (x.diem == null ? "-" : e(x.diem)) +
       "</td><td class='ct'>" + (x.so_lan || 1) + "</td><td class='ct'>" + e(x.ngay) + "</td><td class='ct'>" + x.so_dung + "/" + x.so_muc +
-      "</td><td class='ct " + NHOM[nhomTi(x.ti_le)][0] + "'>" + pc(x.ti_le) + "</td></tr>";
+      "</td><td class='ct " + NHOM[nhomTi(x.ti_le)][0] + "'>" + pc(x.ti_le) + "</td>" + oTrong(x.bo_trong) + "</tr>";
   });
   h += "</table></div>";
+  if (d.so_bo_trong_bat_thuong) h += '<p class="pt-ghi">Cờ "Bỏ trống bất thường" (từ 25% số mục trở lên hoặc từ 4 mục liên tiếp): lần làm này không tính vào năng lực, tỉ lệ đơn vị và mã lỗi; cần rà soát nguyên nhân (thời gian làm bài, lí do ngoại cảnh).</p>';
   if (d.chua_lam && d.chua_lam.length) h += '<h2 class="pt-tieude">Chưa làm đề này (' + d.chua_lam.length + ')</h2><p class="pt-ghi">' + d.chua_lam.map(e).join(", ") + "</p>";
   document.getElementById("b1").innerHTML = h;
   const bin = [["Dưới 5", 0, 5, "yeu"], ["5 đến dưới 6,5", 5, 6.5, "can_cung_co"], ["6,5 đến dưới 8", 6.5, 8, "trung"], ["8 đến dưới 9", 8, 9, "vung"], ["9 đến 10", 9, 10.01, "vung"]];
