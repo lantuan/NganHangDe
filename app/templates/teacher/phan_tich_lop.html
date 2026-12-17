@@ -162,6 +162,10 @@ function linkHs(id, ten) {
   return '<a href="/gv/lop/hoc-sinh?' + q + '">' + e(ten) + "</a>";
 }
 
+function luuYBoTrong(d) {
+  return d.so_bo_trong_bat_thuong ? '<p class="pt-ghi" style="background:#fff4e5;padding:8px 10px;border-radius:6px">⚑ Chưa tính ' + d.so_bo_trong_bat_thuong + " bạn bỏ trống bất thường (" + d.ten_bo_trong_bat_thuong.map(e).join(", ") + "): các bạn này không vào năng lực, mã lỗi và định hướng ra đề; cần rà soát nguyên nhân (thời gian làm bài, lí do ngoại cảnh).</p>" : "";
+}
+
 /* ---------- Bước 1: Ai đã làm ---------- */
 function oTrong(b) {
   if (!b || !b.so_trong) return "<td class='ct'>-</td>";
@@ -191,7 +195,7 @@ function buoc1(d) {
 /* ---------- Bước 2: Năng lực ---------- */
 function buoc2(d) {
   const m = d.ma_tran;
-  let h = '<h2 class="pt-tieude">Bước 2. Năng lực</h2><div id="bd2a"></div><div id="bd2b"></div><h3 class="pt-tieude" style="font-size:1rem">Ma trận học sinh × đơn vị kiến thức</h3><p class="pt-ghi">Mỗi ô là số ý/câu đúng / tổng của đơn vị đó.</p><div class="pt-cuon"><table class="pt-bang cot-ten"><tr><th>Họ tên</th>' +
+  let h = '<h2 class="pt-tieude">Bước 2. Năng lực</h2>' + luuYBoTrong(d) + '<div id="bd2a"></div><div id="bd2b"></div><h3 class="pt-tieude" style="font-size:1rem">Ma trận học sinh × đơn vị kiến thức</h3><p class="pt-ghi">Mỗi ô là số ý/câu đúng / tổng của đơn vị đó.</p><div class="pt-cuon"><table class="pt-bang cot-ten"><tr><th>Họ tên</th>' +
     m.cot.map(c => "<th class='ct'>" + e(dvN(c)) + "</th>").join("") + "</tr>";
   m.hang.forEach(x => {
     h += "<tr><td><b>" + e(x.ho_ten) + "</b></td>";
@@ -215,7 +219,7 @@ function buoc2(d) {
 /* ---------- Bước 3: Mã lỗi ---------- */
 function buoc3(d) {
   const m = d.ma_tran_loi;
-  let h = '<h2 class="pt-tieude">Bước 3. Mã lỗi</h2><div id="bd3a"></div>';
+  let h = '<h2 class="pt-tieude">Bước 3. Mã lỗi</h2>' + luuYBoTrong(d) + '<div id="bd3a"></div>';
   if (!m.cot.length) { document.getElementById("b3").innerHTML = h + '<p class="pt-ghi">Chưa có lỗi nào được mã hoá trong bài làm này (câu sai chưa gắn mã lỗi).</p>'; return; }
   h += '<h3 class="pt-tieude" style="font-size:1rem">Ma trận học sinh × mã lỗi (số lần mắc)</h3><p class="pt-ghi">Chỉ hiện ' + m.cot.length + ' mã lỗi gặp nhiều nhất. Ô trống: chưa mắc.</p><div class="pt-cuon"><table class="pt-bang cot-ten"><tr><th>Họ tên</th>' +
     m.cot.map(c => "<th class='ct' title='" + e(c) + "'>" + e(maN(c)) + "</th>").join("") + "</tr>";
@@ -248,7 +252,7 @@ function chiaSoCau(ds, n) {
 }
 function buoc4(d) {
   const dh = d.dinh_huong;
-  let h = '<h2 class="pt-tieude">Bước 4. Định hướng ra đề</h2>';
+  let h = '<h2 class="pt-tieude">Bước 4. Định hướng ra đề</h2>' + luuYBoTrong(d) + '';
   if (!dh.length) { document.getElementById("b4").innerHTML = h + '<p class="pt-ghi">Lớp chưa có đơn vị nào ở mức yếu hoặc cần củng cố (cần ít nhất 3 câu mỗi đơn vị để kết luận).</p>'; return; }
   h += '<div id="bd4a"></div><p class="pt-ghi">Đơn vị cần ra đề, mức đề gợi ý, mã lỗi cần nhắm tới và số câu gợi ý (chia theo mức yếu và số bạn yếu). Có thể sửa số câu trước khi ra đề.</p>' +
     '<div class="pt-hang" style="margin:8px 0"><label for="tong-cau">Tổng số câu</label><input id="tong-cau" type="number" min="3" max="30" value="20" class="pt-so" onchange="chiaLai()"> ' +
