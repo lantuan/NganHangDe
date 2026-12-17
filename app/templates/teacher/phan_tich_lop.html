@@ -163,7 +163,7 @@ function linkHs(id, ten) {
 }
 
 function luuYBoTrong(d) {
-  return d.so_bo_trong_bat_thuong ? '<p class="pt-ghi" style="background:#fff4e5;padding:8px 10px;border-radius:6px">⚑ Chưa tính ' + d.so_bo_trong_bat_thuong + " bạn bỏ trống bất thường (" + d.ten_bo_trong_bat_thuong.map(e).join(", ") + "): các bạn này không vào năng lực, mã lỗi và định hướng ra đề; cần rà soát nguyên nhân (thời gian làm bài, lí do ngoại cảnh).</p>" : "";
+  return d.so_bo_trong_bat_thuong ? '<p class="pt-ghi" style="background:#fff4e5;color:#5c3300;padding:8px 10px;border-radius:6px">⚑ Chưa tính ' + d.so_bo_trong_bat_thuong + " bạn bỏ trống bất thường (" + d.ten_bo_trong_bat_thuong.map(e).join(", ") + "): các bạn này không vào năng lực, mã lỗi và định hướng ra đề; cần rà soát nguyên nhân (thời gian làm bài, lí do ngoại cảnh).</p>" : "";
 }
 
 /* ---------- Bước 1: Ai đã làm ---------- */
