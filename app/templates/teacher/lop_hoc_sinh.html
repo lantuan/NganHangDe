@@ -15,6 +15,13 @@
 {% if la_quan_tri %}<a href="/gv/quan-tri/tai-excel-tat-ca" class="px-stack-md py-stack-sm border border-primary-container text-primary-container rounded-full font-label-md">Tải tất cả các lớp (mỗi lớp một sheet)</a>{% endif %}
 </div>
 
+{% if khoi and la_quan_tri and hoc_sinh %}
+<div class="mb-stack-md">
+<button type="button" id="nut-reset-lop" class="px-stack-md py-stack-sm border border-primary-container text-primary-container rounded-full font-label-md hover:bg-surface-container">Đặt mật khẩu tạm cho cả lớp (tải Excel)</button>
+<span id="reset-lop-kq" class="ml-stack-sm"></span>
+</div>
+{% endif %}
+
 {% if la_quan_tri and not khoi %}
 <form method="get" action="/gv/quan-tri/tim" class="mb-stack-lg flex flex-wrap items-center gap-stack-sm p-stack-md bg-surface-container-low border border-outline-variant rounded-xl">
 <input name="q" value="{{ q }}" placeholder="Tên hoặc email" class="px-stack-md py-stack-sm rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface" style="min-width:16rem"/>
@@ -37,7 +44,7 @@
 {% for h in hoc_sinh %}
 <tr class="border-t border-outline-variant" data-id="{{ h.id }}">
 <td class="p-stack-md">{{ loop.index }}</td>
-<td class="p-stack-md font-semibold">{{ h.ho_ten or '—' }}{% if h.bi_khoa %} <span class="text-error">(đã khoá)</span>{% endif %}</td>
+<td class="p-stack-md font-semibold">{{ h.ho_ten or '—' }}{% if h.bi_khoa %} <span style="color:#b3261e">(đã khoá)</span>{% endif %}</td>
 <td class="p-stack-md">{{ h.email }}</td>
 {% if not khoi %}<td class="p-stack-md">{% if h.khoi and h.lop %}{{ h.khoi }}{{ h.lop }}{% else %}<span class="text-on-surface-variant">Chưa có</span>{% endif %}</td>
 <td class="p-stack-md">{{ h.vai_tro }}</td>{% endif %}
@@ -62,13 +69,16 @@
 {% if la_quan_tri %}
 {# Hop thoai dung chung: hien mat khau tam (1 lan) / form sua #}
 <div id="hop" style="display:none;position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.6);align-items:center;justify-content:center">
-<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-lg" style="max-width:28rem;width:92%">
-<div id="hop-nd" class="font-body-md text-body-md text-on-surface"></div>
-<div class="mt-stack-md text-right"><button type="button" onclick="dong()" class="px-stack-md py-stack-sm border border-primary-container text-primary-container rounded-full font-label-md">Đóng</button></div>
+<div style="max-width:28rem;width:92%;background:#fdf8ea;color:#1f2937;border:1px solid #d9b872;border-radius:16px;padding:24px;box-shadow:0 10px 40px rgba(0,0,0,.5)">
+<div id="hop-nd" class="font-body-md text-body-md" style="color:#1f2937"></div>
+<div class="mt-stack-md text-right"><button type="button" onclick="dong()" class="px-stack-md py-stack-sm rounded-full font-label-md" style="background:#1b1405;color:#efdcab">Đóng</button></div>
 </div>
 </div>
 
 <script>
+const NEN_HOP = 1;
+const O_NHAP = 'width:100%;padding:8px 12px;border-radius:8px;border:1px solid #9ca3af;background:#fff;color:#1f2937';
+const NUT_HOP = 'padding:8px 16px;border-radius:9999px;background:#1b1405;color:#efdcab;font-weight:600';
 const DS_LOP = {{ danh_sach_lop | tojson }};
 const hop = document.getElementById('hop'), nd = document.getElementById('hop-nd');
 function mo(html){ nd.innerHTML = html; hop.style.display = 'flex'; }
@@ -85,34 +95,51 @@ document.querySelectorAll('.nut-reset').forEach(n => n.addEventListener('click',
   n.disabled = true;
   const j = await gui('/gv/quan-tri/tai-khoan/' + n.dataset.id + '/reset-mat-khau', {});
   n.disabled = false;
-  if (!j.ok) { mo('<span class="text-error">' + esc(j.thong_bao || 'Lỗi') + '</span>'); return; }
+  if (!j.ok) { mo('<span style="color:#b3261e">' + esc(j.thong_bao || 'Lỗi') + '</span>'); return; }
   mo('<p><strong>' + esc(j.ho_ten || j.email) + '</strong><br>' + esc(j.email) + '</p>'
    + '<p class="mt-stack-sm">Mật khẩu tạm (chỉ hiện lần này):</p>'
-   + '<p class="font-mono text-headline-sm font-bold my-stack-sm" id="mk">' + esc(j.mat_khau_tam) + '</p>'
-   + '<button type="button" class="px-stack-md py-stack-sm bg-primary-container text-on-primary-container rounded-full font-label-md" onclick="navigator.clipboard.writeText(document.getElementById(\'mk\').textContent);this.textContent=\'Đã chép\'">Chép mật khẩu</button>'
-   + '<p class="mt-stack-sm text-on-surface-variant">Gửi cho em, dặn em vào <span class="font-mono">/cai-dat</span> đổi mật khẩu ngay.</p>');
+   + '<p style="font-family:monospace;font-size:26px;font-weight:700;margin:12px 0;letter-spacing:2px" id="mk">' + esc(j.mat_khau_tam) + '</p>'
+   + '<button type="button" style="' + NUT_HOP + '" onclick="navigator.clipboard.writeText(document.getElementById(\'mk\').textContent);this.textContent=\'Đã chép\'">Chép mật khẩu</button>'
+   + '<p style="margin-top:8px;color:#4b5563">Gửi cho em, dặn em vào <span class="font-mono">/cai-dat</span> đổi mật khẩu ngay.</p>');
 }));
 
 document.querySelectorAll('.nut-khoa').forEach(n => n.addEventListener('click', async () => {
   const khoa = n.dataset.khoa === '1';
   if (!confirm(khoa ? 'Khoá đăng nhập của tài khoản này?' : 'Mở khoá tài khoản này?')) return;
   const j = await gui('/gv/quan-tri/tai-khoan/' + n.dataset.id + '/khoa', {khoa: khoa ? 1 : 0});
-  if (j.ok) location.reload(); else mo('<span class="text-error">' + esc(j.thong_bao || 'Lỗi') + '</span>');
+  if (j.ok) location.reload(); else mo('<span style="color:#b3261e">' + esc(j.thong_bao || 'Lỗi') + '</span>');
 }));
 
 document.querySelectorAll('.nut-sua').forEach(n => n.addEventListener('click', () => {
   let opt = '<option value="|">— Chưa có lớp —</option>';
   for (const k in DS_LOP) for (const l of DS_LOP[k])
     opt += '<option value="' + esc(k) + '|' + esc(l) + '"' + (k === n.dataset.khoi && l === n.dataset.lop ? ' selected' : '') + '>' + k + ' ' + esc(l) + '</option>';
-  mo('<label class="block mb-stack-sm">Họ tên<input id="s-ten" class="w-full px-stack-md py-stack-sm rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface" value="' + esc(n.dataset.ten) + '"/></label>'
-   + '<label class="block mb-stack-sm">Lớp<select id="s-lop" class="w-full px-stack-md py-stack-sm rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface">' + opt + '</select></label>'
-   + '<button type="button" id="s-luu" class="px-stack-md py-stack-sm bg-primary-container text-on-primary-container rounded-full font-label-md">Lưu</button><span id="s-kq" class="ml-stack-sm text-error"></span>');
+  mo('<label class="block mb-stack-sm">Họ tên<input id="s-ten" style="' + O_NHAP + '" value="' + esc(n.dataset.ten) + '"/></label>'
+   + '<label class="block mb-stack-sm">Lớp<select id="s-lop" style="' + O_NHAP + '">' + opt + '</select></label>'
+   + '<button type="button" id="s-luu" style="' + NUT_HOP + '">Lưu</button><span id="s-kq" style="margin-left:8px;color:#b3261e"></span>');
   document.getElementById('s-luu').onclick = async () => {
     const [k, l] = document.getElementById('s-lop').value.split('|');
     const j = await gui('/gv/quan-tri/tai-khoan/' + n.dataset.id + '/sua', {ho_ten: document.getElementById('s-ten').value, khoi: k, lop: l});
     if (j.ok) location.reload(); else document.getElementById('s-kq').textContent = j.thong_bao || 'Lỗi';
   };
 }));
+
+const nutLop = document.getElementById('nut-reset-lop');
+if (nutLop) nutLop.addEventListener('click', async () => {
+  if (!confirm('Đặt mật khẩu tạm MỚI cho TẤT CẢ học sinh lớp {{ khoi }}{{ lop }}? Mật khẩu cũ của cả lớp sẽ không dùng được nữa.')) return;
+  if ((prompt('Gõ  DONG Y  để xác nhận:') || '').trim().toUpperCase() !== 'DONG Y') return;
+  const kq = document.getElementById('reset-lop-kq');
+  nutLop.disabled = true; kq.textContent = 'Đang đặt…';
+  try {
+    const r = await fetch('/gv/quan-tri/lop/{{ khoi }}/{{ lop | urlencode }}/reset-ca-lop', {method: 'POST'});
+    if (!r.ok) throw new Error();
+    const b = await r.blob(), a = document.createElement('a');
+    a.href = URL.createObjectURL(b); a.download = 'MatKhauTam_{{ khoi }}{{ lop }}.xlsx';
+    document.body.appendChild(a); a.click(); a.remove();
+    kq.textContent = 'Xong — file Excel đã tải về (chứa mật khẩu tạm, chỉ gửi cho học sinh rồi xoá).';
+  } catch (e) { kq.textContent = 'Lỗi, thử lại sau.'; }
+  nutLop.disabled = false;
+});
 </script>
 {% endif %}
 {% endblock %}

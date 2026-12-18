@@ -361,3 +361,48 @@ def tai_excel_tim(request: Request, q: str = "", chua_lop: int = 0):
         print("LOI XUAT EXCEL TIM:", e)
         ds = []
     return _tra_xlsx(_xlsx({"Danh sách": ds}), "DanhSach_TimKiem.xlsx")
+
+
+@router.post("/gv/quan-tri/lop/{khoi}/{lop}/reset-ca-lop")
+def reset_ca_lop(request: Request, khoi: str, lop: str):
+    """Dat mat khau tam MOI cho tung hoc sinh trong lop; tra ve file Excel
+    (STT, Ho ten, Email, Mat khau tam, Ket qua). Mat khau chi co trong file
+    nay, KHONG ghi log. Chi hoc_sinh cua lop; khong dong toi giao vien/quan tri."""
+    user = get_current_user(request)
+    chan = yeu_cau_quan_tri(request, user)
+    if chan is not None:
+        return chan
+    if not _lop_hop_le(khoi, lop):
+        return JSONResponse({"ok": False}, status_code=400)
+    from openpyxl import Workbook
+    from openpyxl.styles import Font, PatternFill, Alignment
+    try:
+        ds = _hoc_sinh_lop(khoi, lop)
+    except Exception as e:
+        print("LOI DOC DS LOP:", e)
+        return JSONResponse({"ok": False}, status_code=500)
+    wb = Workbook()
+    ws = wb.active
+    ws.title = f"{khoi}{lop}"[:31]
+    ws.append(["STT", "Họ tên", "Email", "Mật khẩu tạm", "Kết quả"])
+    for c in ws[1]:
+        c.font = Font(bold=True)
+        c.fill = PatternFill("solid", fgColor="D9E1F2")
+        c.alignment = Alignment(horizontal="center")
+    so_ok = 0
+    for i, h in enumerate(ds, 1):
+        mk = "".join(secrets.choice(_KY_TU_MK) for _ in range(8))
+        try:
+            supabase.auth.admin.update_user_by_id(h["id"], {"password": mk})
+            ws.append([i, h.get("ho_ten") or "", h.get("email") or "", mk, "Đã đặt"])
+            so_ok += 1
+        except Exception as e:
+            print("LOI DAT MAT KHAU TAM CA LOP:", h.get("email"), type(e).__name__)
+            ws.append([i, h.get("ho_ten") or "", h.get("email") or "", "", "LỖI - đặt lại riêng"])
+    for cot, rong in zip("ABCDE", (6, 30, 38, 16, 22)):
+        ws.column_dimensions[cot].width = rong
+    ws.freeze_panes = "A2"
+    buf = io.BytesIO()
+    wb.save(buf)
+    print(f"QUAN TRI {user.email}: DAT MAT KHAU TAM CA LOP {khoi}{lop} ({so_ok}/{len(ds)})")
+    return _tra_xlsx(buf.getvalue(), f"MatKhauTam_{khoi}{lop}.xlsx")

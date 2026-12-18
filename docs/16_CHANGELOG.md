@@ -11264,6 +11264,7 @@ Cô Lan yêu cầu (học sinh dùng email không thật nên không tự lấy 
 - Giao diện: `/gv/lop` — quản trị có ô chọn giáo viên cho từng lớp, ô tìm học sinh; bấm tên lớp mở danh sách. Trang mới `teacher/lop_hoc_sinh.html`.
 - Quy trình khi học sinh quên mật khẩu (email không thật): em liên hệ quản trị viên → bấm "Mật khẩu tạm" → gửi em → em vào `/cai-dat` đổi lại. (Tài khoản chỉ đăng nhập Google không có mật khẩu: đặt mật khẩu tạm sẽ thêm cách đăng nhập bằng email + mật khẩu cho tài khoản đó.)
 - Xuất Excel danh sách học sinh (18/12/2026, CLAUDE THÊM): `GET /gv/lop/{khoi}/{lop}/tai-excel` (quản trị mọi lớp; giáo viên lớp mình phụ trách), `GET /gv/quan-tri/tai-excel-tat-ca` (mỗi lớp một sheet + sheet "Chưa có lớp"), `GET /gv/quan-tri/tai-excel-tim`. Cột: STT, Họ tên, Email, Khối, Lớp, Chia sẻ dữ liệu. Không có mật khẩu. File: `app/routers/quan_tri.py`.
+- Sửa lỗi hộp thoại (Sửa / Mật khẩu tạm) trong suốt trên giao diện tối, không thấy gì (18/12/2026): nay nền ngà chữ tối. Thêm nút "Đặt mật khẩu tạm cả lớp": `POST /gv/quan-tri/lop/{khoi}/{lop}/reset-ca-lop` trả file Excel (họ tên, email, mật khẩu tạm mỗi em một mật khẩu); chỉ học sinh của lớp; mật khẩu không vào log. CLAUDE THÊM.
 - Test: `tests/test_quan_tri.py`. Chưa chạy trên web thật (cần Supabase): đã kiểm cú pháp, chặn quyền, render 2 trang. Cần thử: đăng nhập quản trị, gán lớp, mở lớp, đặt mật khẩu tạm cho 1 học sinh thử rồi đăng nhập bằng mật khẩu đó.
 
 ## 16/12/2026 (tối) — Đồng ý chia sẻ dữ liệu khi đăng ký + Cài đặt tài khoản (đổi mật khẩu)
