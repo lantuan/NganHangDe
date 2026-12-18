@@ -9,6 +9,12 @@
 {% if la_quan_tri %}Học sinh dùng email không thật thì không tự lấy lại mật khẩu được: em liên hệ quản trị viên, bấm <strong>Mật khẩu tạm</strong> ở dòng của em, gửi mật khẩu cho em, em vào <span class="font-mono">/cai-dat</span> để đổi lại.{% endif %}
 </p>
 
+<div class="mb-stack-md flex flex-wrap gap-stack-sm">
+{% if khoi %}<a href="/gv/lop/{{ khoi }}/{{ lop | urlencode }}/tai-excel" class="px-stack-md py-stack-sm bg-primary-container text-on-primary-container rounded-full font-label-md">Tải Excel lớp này</a>
+{% elif la_quan_tri %}<a href="/gv/quan-tri/tai-excel-tim?q={{ q | urlencode }}&chua_lop={{ 1 if chua_lop else 0 }}" class="px-stack-md py-stack-sm bg-primary-container text-on-primary-container rounded-full font-label-md">Tải Excel danh sách này</a>{% endif %}
+{% if la_quan_tri %}<a href="/gv/quan-tri/tai-excel-tat-ca" class="px-stack-md py-stack-sm border border-primary-container text-primary-container rounded-full font-label-md">Tải tất cả các lớp (mỗi lớp một sheet)</a>{% endif %}
+</div>
+
 {% if la_quan_tri and not khoi %}
 <form method="get" action="/gv/quan-tri/tim" class="mb-stack-lg flex flex-wrap items-center gap-stack-sm p-stack-md bg-surface-container-low border border-outline-variant rounded-xl">
 <input name="q" value="{{ q }}" placeholder="Tên hoặc email" class="px-stack-md py-stack-sm rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface" style="min-width:16rem"/>

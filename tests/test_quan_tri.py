@@ -6,7 +6,7 @@ from pathlib import Path
 def test_moi_route_quan_tri_deu_chan_quyen():
     nguon = Path("app/routers/quan_tri.py").read_text(encoding="utf-8")
     cac = re.split(r"\n@router\.", nguon)[1:]
-    assert len(cac) == 6
+    assert len(cac) == 9
     for r in cac:
         assert "yeu_cau_quan_tri(request, user)" in r or "yeu_cau_giao_vien(request, user)" in r, r[:60]
     # Cac thao tac ghi/dat lai mat khau CHI quan tri
