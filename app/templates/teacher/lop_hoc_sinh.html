@@ -67,9 +67,20 @@
 </div>
 
 {% if la_quan_tri %}
+<style>
+/* Hộp thoại quản trị: ép nền ngà + chữ tối bằng !important để giao diện tối (gv-vu-tru) không đè mất */
+#hop { background: rgba(7, 11, 26, .78) !important; z-index: 3000 !important; }
+#hop .hop-hop { background: #fdf8ea !important; color: #1f2937 !important; border: 1px solid #d9b872 !important; }
+#hop .hop-hop, #hop .hop-hop p, #hop .hop-hop label, #hop .hop-hop strong, #hop .hop-hop span, #hop .hop-hop br { color: #1f2937 !important; }
+#hop .hop-hop #mk { color: #1b2a49 !important; }
+#hop .hop-hop input, #hop .hop-hop select { background: #fff !important; color: #1f2937 !important; border: 1px solid #9ca3af !important; color-scheme: light; }
+#hop .hop-hop select option { background: #fff !important; color: #1f2937 !important; }
+#hop .hop-hop button { background: #1b2a49 !important; color: #fff !important; border: 0 !important; }
+#hop .hop-hop #s-kq, #hop .hop-hop [style*="b3261e"] { color: #b3261e !important; }
+</style>
 {# Hop thoai dung chung: hien mat khau tam (1 lan) / form sua #}
 <div id="hop" style="display:none;position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.6);align-items:center;justify-content:center">
-<div style="max-width:28rem;width:92%;background:#fdf8ea;color:#1f2937;border:1px solid #d9b872;border-radius:16px;padding:24px;box-shadow:0 10px 40px rgba(0,0,0,.5)">
+<div class="hop-hop" style="max-width:28rem;width:92%;background:#fdf8ea;color:#1f2937;border:1px solid #d9b872;border-radius:16px;padding:24px;box-shadow:0 10px 40px rgba(0,0,0,.5)">
 <div id="hop-nd" class="font-body-md text-body-md" style="color:#1f2937"></div>
 <div class="mt-stack-md text-right"><button type="button" onclick="dong()" class="px-stack-md py-stack-sm rounded-full font-label-md" style="background:#1b1405;color:#efdcab">Đóng</button></div>
 </div>
