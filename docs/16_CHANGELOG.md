@@ -11249,6 +11249,22 @@ Quy tắc cô Lan chốt: claude/quyet_dinh_thoi_gian_lam_bai.md (trong Project)
 
 ===============================================================================
 
+## 18/12/2026 — Tài khoản quản trị: danh sách lớp, gán giáo viên, mật khẩu tạm
+
+Cô Lan yêu cầu (học sinh dùng email không thật nên không tự lấy lại mật khẩu được). CLAUDE THÊM, cô duyệt lại. Không dùng AI.
+
+- Vai trò `quan_tri` (đã có trong `profiles.vai_tro` từ docs/21) nay có quyền riêng. SQL nâng tài khoản: `scripts/sql/2026_12_18_quan_tri.sql`. Hàm mới `deps.yeu_cau_quan_tri` (chặn ở máy chủ, giáo viên thường nhận 403).
+- Router mới `app/routers/quan_tri.py`:
+  - `GET /gv/lop/{khoi}/{lop}` — danh sách học sinh của lớp (họ tên, email, đã đồng ý chia sẻ chưa). Quản trị xem mọi lớp; giáo viên chỉ xem lớp mình phụ trách (`lop_giao_vien`).
+  - `GET /gv/quan-tri/tim?q=` và `?chua_lop=1` — tìm theo tên/email, hoặc liệt kê học sinh chưa có lớp.
+  - `POST /gv/quan-tri/gan-lop` — gán / bỏ giáo viên phụ trách lớp (ghi bảng `lop_giao_vien`; chỉ gán cho tài khoản giáo viên/quản trị). Thay cho việc chạy SQL bằng tay.
+  - `POST /gv/quan-tri/tai-khoan/{uid}/reset-mat-khau` — đặt mật khẩu tạm 8 ký tự (bỏ ký tự dễ nhầm 0/O/1/l/I), hiện MỘT lần trên màn hình; ghi qua `auth.admin.update_user_by_id`. Log chỉ ghi email quản trị và email học sinh, KHÔNG ghi mật khẩu.
+  - `POST .../sua` đổi họ tên / khối / lớp; `POST .../khoa` khoá/mở khoá đăng nhập (`ban_duration`).
+  - Không thao tác được lên tài khoản `quan_tri` (kể cả chính mình).
+- Giao diện: `/gv/lop` — quản trị có ô chọn giáo viên cho từng lớp, ô tìm học sinh; bấm tên lớp mở danh sách. Trang mới `teacher/lop_hoc_sinh.html`.
+- Quy trình khi học sinh quên mật khẩu (email không thật): em liên hệ quản trị viên → bấm "Mật khẩu tạm" → gửi em → em vào `/cai-dat` đổi lại. (Tài khoản chỉ đăng nhập Google không có mật khẩu: đặt mật khẩu tạm sẽ thêm cách đăng nhập bằng email + mật khẩu cho tài khoản đó.)
+- Test: `tests/test_quan_tri.py`. Chưa chạy trên web thật (cần Supabase): đã kiểm cú pháp, chặn quyền, render 2 trang. Cần thử: đăng nhập quản trị, gán lớp, mở lớp, đặt mật khẩu tạm cho 1 học sinh thử rồi đăng nhập bằng mật khẩu đó.
+
 ## 16/12/2026 (tối) — Đồng ý chia sẻ dữ liệu khi đăng ký + Cài đặt tài khoản (đổi mật khẩu)
 
 Cô Lan yêu cầu. CLAUDE THÊM, cô duyệt lại.

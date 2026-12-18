@@ -9,12 +9,22 @@ Classroom của <strong>đúng giáo viên phụ trách lớp đó</strong> đ�
 và điểm. Lớp chưa gán giáo viên sẽ dùng kết nối cũ dùng chung.
 </p>
 
-<div class="mb-stack-lg p-stack-md bg-surface-container-low border border-outline-variant rounded-xl font-body-md text-body-md text-on-surface-variant">
-Việc gán lớp cho giáo viên hiện làm bằng câu lệnh SQL trong Supabase (bảng
-<span class="font-mono">lop_giao_vien</span>) — xem
-<span class="font-mono">docs/21_TAI_KHOAN_GIAO_VIEN.md</span>. Màn hình tự gán
-sẽ làm ở bước sau.
+{% if thong_bao %}
+<div class="mb-stack-lg p-stack-md bg-surface-container-low border border-outline-variant rounded-xl font-body-md text-body-md">
+{% if thong_bao == 'Đã lưu.' %}<span class="text-tertiary font-semibold">Đã lưu.</span>{% else %}<span class="text-error font-semibold">Không lưu được — kiểm tra lại giáo viên đã chọn rồi thử lại.</span>{% endif %}
 </div>
+{% endif %}
+
+{% if la_quan_tri %}
+<div class="mb-stack-lg p-stack-md bg-surface-container-low border border-outline-variant rounded-xl font-body-md text-body-md text-on-surface-variant">
+<form method="get" action="/gv/quan-tri/tim" class="flex flex-wrap items-center gap-stack-sm">
+<strong class="text-on-surface">Quản trị:</strong>
+<input name="q" placeholder="Tìm học sinh theo tên hoặc email" class="px-stack-md py-stack-sm rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface" style="min-width:16rem"/>
+<button class="px-stack-md py-stack-sm border border-primary-container text-primary-container rounded-full font-label-md hover:bg-surface-container" type="submit">Tìm</button>
+<a class="px-stack-md py-stack-sm text-primary-container font-semibold" href="/gv/quan-tri/tim?chua_lop=1">Học sinh chưa có lớp</a>
+</form>
+</div>
+{% endif %}
 
 <div class="mb-stack-lg p-stack-md bg-surface-container-low border border-outline-variant rounded-xl font-body-md text-body-md text-on-surface-variant">
 Bấm <strong>Lấy mã</strong> ở cột cuối để nhận mã lớp Google Classroom — đây
@@ -37,12 +47,22 @@ chính là mã học sinh nhập ở bước "Tham gia lớp". Bấm <strong>M�
 {% for d in danh_sach %}
 <tr class="border-t border-outline-variant">
 <td class="p-stack-md">{{ d.khoi }}</td>
-<td class="p-stack-md">{{ d.lop }}</td>
+<td class="p-stack-md">
+{% if la_quan_tri or d.la_lop_cua_toi %}<a class="text-primary-container font-semibold underline" href="/gv/lop/{{ d.khoi }}/{{ d.lop | urlencode }}" title="Xem danh sách học sinh">{{ d.lop }}</a>{% else %}{{ d.lop }}{% endif %}
+</td>
 <td class="p-stack-md">
 {% if d.co_ma_classroom %}<span class="text-tertiary font-semibold">Đã có</span>{% else %}<span class="text-on-surface-variant">Chưa có</span>{% endif %}
 </td>
 <td class="p-stack-md">
-{% if d.la_lop_cua_toi %}<span class="text-primary-container font-semibold">Lớp của tôi</span>
+{% if la_quan_tri %}
+<form method="post" action="/gv/quan-tri/gan-lop" class="flex items-center gap-stack-sm">
+<input type="hidden" name="khoi" value="{{ d.khoi }}"/><input type="hidden" name="lop" value="{{ d.lop }}"/>
+<select name="user_id" onchange="this.form.submit()" class="px-stack-sm py-1 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface">
+<option value="">— Chưa gán —</option>
+{% for g in ds_giao_vien %}<option value="{{ g.id }}" {{ 'selected' if g.id == d.gv_id }}>{{ g.ho_ten or g.email }}{% if g.ho_ten %} ({{ g.email }}){% endif %}</option>{% endfor %}
+</select>
+</form>
+{% elif d.la_lop_cua_toi %}<span class="text-primary-container font-semibold">Lớp của tôi</span>
 {% elif d.da_gan_giao_vien %}<span class="text-on-surface-variant">Giáo viên khác</span>
 {% else %}<span class="text-on-surface-variant">Chưa gán</span>{% endif %}
 </td>

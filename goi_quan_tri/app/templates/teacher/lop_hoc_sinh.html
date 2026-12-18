@@ -1,0 +1,112 @@
+{% extends "teacher/_base_gv.html" %}
+{% block title %}{{ tieu_de }}{% endblock %}
+{% block content %}
+
+<a href="/gv/lop" class="font-label-md text-label-md text-primary-container">← Danh sách lớp</a>
+<h1 class="font-headline-lg text-headline-lg mb-stack-sm mt-stack-sm">{{ tieu_de }}</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mb-stack-lg">
+{{ hoc_sinh | length }} tài khoản.
+{% if la_quan_tri %}Học sinh dùng email không thật thì không tự lấy lại mật khẩu được: em liên hệ quản trị viên, bấm <strong>Mật khẩu tạm</strong> ở dòng của em, gửi mật khẩu cho em, em vào <span class="font-mono">/cai-dat</span> để đổi lại.{% endif %}
+</p>
+
+{% if la_quan_tri and not khoi %}
+<form method="get" action="/gv/quan-tri/tim" class="mb-stack-lg flex flex-wrap items-center gap-stack-sm p-stack-md bg-surface-container-low border border-outline-variant rounded-xl">
+<input name="q" value="{{ q }}" placeholder="Tên hoặc email" class="px-stack-md py-stack-sm rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface" style="min-width:16rem"/>
+<button class="px-stack-md py-stack-sm border border-primary-container text-primary-container rounded-full font-label-md" type="submit">Tìm</button>
+<a class="text-primary-container font-semibold" href="/gv/quan-tri/tim?chua_lop=1">Học sinh chưa có lớp</a>
+</form>
+{% endif %}
+
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-x-auto">
+<table class="w-full text-left font-body-md text-body-md">
+<thead class="bg-surface-container-low"><tr>
+<th class="p-stack-md">#</th>
+<th class="p-stack-md">Họ tên</th>
+<th class="p-stack-md">Email</th>
+{% if not khoi %}<th class="p-stack-md">Lớp</th><th class="p-stack-md">Vai trò</th>{% endif %}
+<th class="p-stack-md">Chia sẻ dữ liệu</th>
+{% if la_quan_tri %}<th class="p-stack-md">Quản trị</th>{% endif %}
+</tr></thead>
+<tbody>
+{% for h in hoc_sinh %}
+<tr class="border-t border-outline-variant" data-id="{{ h.id }}">
+<td class="p-stack-md">{{ loop.index }}</td>
+<td class="p-stack-md font-semibold">{{ h.ho_ten or '—' }}{% if h.bi_khoa %} <span class="text-error">(đã khoá)</span>{% endif %}</td>
+<td class="p-stack-md">{{ h.email }}</td>
+{% if not khoi %}<td class="p-stack-md">{% if h.khoi and h.lop %}{{ h.khoi }}{{ h.lop }}{% else %}<span class="text-on-surface-variant">Chưa có</span>{% endif %}</td>
+<td class="p-stack-md">{{ h.vai_tro }}</td>{% endif %}
+<td class="p-stack-md">{% if h.dong_y_chia_se %}Đã đồng ý{% elif h.dong_y_chia_se == false %}Không đồng ý{% else %}Chưa trả lời{% endif %}</td>
+{% if la_quan_tri %}
+<td class="p-stack-md whitespace-nowrap">
+{% if h.vai_tro != 'quan_tri' %}
+<button type="button" class="nut-reset px-stack-md py-stack-sm border border-primary-container text-primary-container rounded-full font-label-md hover:bg-surface-container" data-id="{{ h.id }}" data-ten="{{ h.ho_ten or h.email }}">Mật khẩu tạm</button>
+<button type="button" class="nut-sua px-stack-md py-stack-sm border border-outline-variant rounded-full font-label-md hover:bg-surface-container" data-id="{{ h.id }}" data-ten="{{ h.ho_ten or '' }}" data-khoi="{{ h.khoi or '' }}" data-lop="{{ h.lop or '' }}">Sửa</button>
+<button type="button" class="nut-khoa px-stack-md py-stack-sm border border-outline-variant rounded-full font-label-md hover:bg-surface-container" data-id="{{ h.id }}" data-khoa="{{ 0 if h.bi_khoa else 1 }}">{{ 'Mở khoá' if h.bi_khoa else 'Khoá' }}</button>
+{% else %}<span class="text-on-surface-variant">—</span>{% endif %}
+</td>
+{% endif %}
+</tr>
+{% else %}
+<tr><td class="p-stack-md text-on-surface-variant" colspan="8">Không có tài khoản nào.</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+
+{% if la_quan_tri %}
+{# Hop thoai dung chung: hien mat khau tam (1 lan) / form sua #}
+<div id="hop" style="display:none;position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.6);align-items:center;justify-content:center">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-lg" style="max-width:28rem;width:92%">
+<div id="hop-nd" class="font-body-md text-body-md text-on-surface"></div>
+<div class="mt-stack-md text-right"><button type="button" onclick="dong()" class="px-stack-md py-stack-sm border border-primary-container text-primary-container rounded-full font-label-md">Đóng</button></div>
+</div>
+</div>
+
+<script>
+const DS_LOP = {{ danh_sach_lop | tojson }};
+const hop = document.getElementById('hop'), nd = document.getElementById('hop-nd');
+function mo(html){ nd.innerHTML = html; hop.style.display = 'flex'; }
+function dong(){ hop.style.display = 'none'; nd.innerHTML = ''; }   // xoa mat khau khoi trang khi dong
+function esc(t){ const d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+async function gui(url, data){
+  const r = await fetch(url, {method:'POST', body: new URLSearchParams(data)});
+  let j = {}; try { j = await r.json(); } catch(e) {}
+  return j;
+}
+
+document.querySelectorAll('.nut-reset').forEach(n => n.addEventListener('click', async () => {
+  if (!confirm('Đặt mật khẩu tạm mới cho ' + n.dataset.ten + '? Mật khẩu cũ sẽ không dùng được nữa.')) return;
+  n.disabled = true;
+  const j = await gui('/gv/quan-tri/tai-khoan/' + n.dataset.id + '/reset-mat-khau', {});
+  n.disabled = false;
+  if (!j.ok) { mo('<span class="text-error">' + esc(j.thong_bao || 'Lỗi') + '</span>'); return; }
+  mo('<p><strong>' + esc(j.ho_ten || j.email) + '</strong><br>' + esc(j.email) + '</p>'
+   + '<p class="mt-stack-sm">Mật khẩu tạm (chỉ hiện lần này):</p>'
+   + '<p class="font-mono text-headline-sm font-bold my-stack-sm" id="mk">' + esc(j.mat_khau_tam) + '</p>'
+   + '<button type="button" class="px-stack-md py-stack-sm bg-primary-container text-on-primary-container rounded-full font-label-md" onclick="navigator.clipboard.writeText(document.getElementById(\'mk\').textContent);this.textContent=\'Đã chép\'">Chép mật khẩu</button>'
+   + '<p class="mt-stack-sm text-on-surface-variant">Gửi cho em, dặn em vào <span class="font-mono">/cai-dat</span> đổi mật khẩu ngay.</p>');
+}));
+
+document.querySelectorAll('.nut-khoa').forEach(n => n.addEventListener('click', async () => {
+  const khoa = n.dataset.khoa === '1';
+  if (!confirm(khoa ? 'Khoá đăng nhập của tài khoản này?' : 'Mở khoá tài khoản này?')) return;
+  const j = await gui('/gv/quan-tri/tai-khoan/' + n.dataset.id + '/khoa', {khoa: khoa ? 1 : 0});
+  if (j.ok) location.reload(); else mo('<span class="text-error">' + esc(j.thong_bao || 'Lỗi') + '</span>');
+}));
+
+document.querySelectorAll('.nut-sua').forEach(n => n.addEventListener('click', () => {
+  let opt = '<option value="|">— Chưa có lớp —</option>';
+  for (const k in DS_LOP) for (const l of DS_LOP[k])
+    opt += '<option value="' + esc(k) + '|' + esc(l) + '"' + (k === n.dataset.khoi && l === n.dataset.lop ? ' selected' : '') + '>' + k + ' ' + esc(l) + '</option>';
+  mo('<label class="block mb-stack-sm">Họ tên<input id="s-ten" class="w-full px-stack-md py-stack-sm rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface" value="' + esc(n.dataset.ten) + '"/></label>'
+   + '<label class="block mb-stack-sm">Lớp<select id="s-lop" class="w-full px-stack-md py-stack-sm rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface">' + opt + '</select></label>'
+   + '<button type="button" id="s-luu" class="px-stack-md py-stack-sm bg-primary-container text-on-primary-container rounded-full font-label-md">Lưu</button><span id="s-kq" class="ml-stack-sm text-error"></span>');
+  document.getElementById('s-luu').onclick = async () => {
+    const [k, l] = document.getElementById('s-lop').value.split('|');
+    const j = await gui('/gv/quan-tri/tai-khoan/' + n.dataset.id + '/sua', {ho_ten: document.getElementById('s-ten').value, khoi: k, lop: l});
+    if (j.ok) location.reload(); else document.getElementById('s-kq').textContent = j.thong_bao || 'Lỗi';
+  };
+}));
+</script>
+{% endif %}
+{% endblock %}

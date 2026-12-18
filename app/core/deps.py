@@ -128,3 +128,20 @@ def yeu_cau_giao_vien(request: Request, user=None):
         )
 
     return None
+
+
+def yeu_cau_quan_tri(request: Request, user=None):
+    """
+    Nhu yeu_cau_giao_vien nhung CHI cho vai_tro = 'quan_tri' (18/12/2026).
+    Dung cho cac thao tac quan tri: gan lop cho giao vien, dat lai mat khau
+    hoc sinh, doi ho ten/lop, khoa tai khoan. Tra ve None neu du quyen.
+    """
+    from fastapi import HTTPException
+    from app.services import profile_service
+
+    chan = yeu_cau_giao_vien(request, user)
+    if chan is not None:
+        return chan
+    if lay_vai_tro(request, user) != "quan_tri":
+        raise HTTPException(status_code=403, detail="Chuc nang nay danh rieng cho tai khoan quan tri.")
+    return None

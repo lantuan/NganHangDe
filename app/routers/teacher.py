@@ -31,7 +31,7 @@ from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import RedirectResponse, HTMLResponse, JSONResponse
 from fastapi.templating import Jinja2Templates
 
-from app.core.deps import get_current_user, yeu_cau_giao_vien
+from app.core.deps import get_current_user, yeu_cau_giao_vien, lay_vai_tro
 from app.core.lop_config import DANH_SACH_LOP, MA_LOP_CLASSROOM
 from app.services import classroom_service, gia_su_service, history_service, profile_service
 import threading
@@ -279,6 +279,11 @@ async def xoa_de_da_tao(request: Request):
     return await run_in_threadpool(history_service.xoa_de_cua_giao_vien, user.id, ds)
 
 
+def _ds_giao_vien_quan_tri() -> list:
+    from app.routers.quan_tri import _ds_giao_vien
+    return _ds_giao_vien()
+
+
 @router.get("/gv/lop", response_class=HTMLResponse)
 def danh_sach_lop(request: Request):
     user = get_current_user(request)
@@ -287,6 +292,8 @@ def danh_sach_lop(request: Request):
         return chan
 
     # Moi lop: co ma Classroom chua, va dang do giao vien nao phu trach.
+    la_quan_tri = lay_vai_tro(request, user) == "quan_tri"
+    ds_gv = {g["id"]: g for g in _ds_giao_vien_quan_tri()} if la_quan_tri else {}
     dong = []
     for khoi, ds_lop in DANH_SACH_LOP.items():
         for lop in ds_lop:
@@ -297,13 +304,17 @@ def danh_sach_lop(request: Request):
                 "co_ma_classroom": (khoi, lop) in MA_LOP_CLASSROOM,
                 "la_lop_cua_toi": gv_id == user.id,
                 "da_gan_giao_vien": gv_id is not None,
+                "gv_id": gv_id,
+                "gv_ten": (ds_gv.get(gv_id, {}).get("ho_ten") or ds_gv.get(gv_id, {}).get("email")) if gv_id else None,
             })
 
     return templates.TemplateResponse(
         request=request,
         name="teacher/lop.html",
         context={
-            **_ngu_canh_chung(user),"danh_sach": dong},
+            **_ngu_canh_chung(user), "danh_sach": dong,
+            "la_quan_tri": la_quan_tri, "ds_giao_vien": list(ds_gv.values()),
+            "thong_bao": request.query_params.get("ok") and "Đã lưu." or request.query_params.get("loi")},
     )
 
 

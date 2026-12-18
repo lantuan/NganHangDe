@@ -391,3 +391,11 @@ từng câu, câu hỏng được thay bằng dòng *"[Câu này chưa chuyển 
 bản PDF.]"*, các câu khác vẫn ra đủ. Khi chạy thử toàn bộ ngân hàng (lớp 10, 11,
 12) đã tìm và sửa 3 lỗi gõ ở hàm sinh câu (xem CHANGELOG 3.54);
 `tests/test_xuat_word.py` quét mọi hàm để không lọt lại `%d`, `%s`, `\%%`.
+
+
+---
+
+# 8. Tài khoản quản trị (18/12/2026)
+
+`vai_tro = 'quan_tri'` nay có quyền riêng (xem docs/16_CHANGELOG.md, mục 18/12/2026): gán giáo viên cho lớp ngay trên `/gv/lop` (hết cần SQL — mục "Chưa làm" ở trên đã xong), xem danh sách học sinh mọi lớp, đặt mật khẩu tạm, sửa họ tên/lớp, khoá tài khoản. Giáo viên thường chỉ xem danh sách lớp mình phụ trách. Nâng tài khoản: `scripts/sql/2026_12_18_quan_tri.sql`.
+
