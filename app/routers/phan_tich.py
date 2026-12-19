@@ -14,7 +14,7 @@ from pydantic import BaseModel
 from app.core import config
 from app.core.lop_config import DANH_SACH_LOP
 from app.core.deps import get_current_user, yeu_cau_giao_vien
-from app.services import ma_hoc_sinh_service, xuat_excel_service, danh_gia_service, phan_tich_hs_service, han_muc_service, history_service, luyen_tap_service, ma_loi_en, phan_tich_service, profile_service
+from app.services import nang_luc_chuong_service, ma_hoc_sinh_service, xuat_excel_service, danh_gia_service, phan_tich_hs_service, han_muc_service, history_service, luyen_tap_service, ma_loi_en, phan_tich_service, profile_service
 from app.services.i18n_service import lay_ngon_ngu
 from app.services.exam_assembler_service import AssembleError, generate_exam_tu_danh_sach
 
@@ -122,6 +122,55 @@ def phan_tich_lop_page(request: Request):
         return chan
     return templates.TemplateResponse(request=request, name="teacher/phan_tich_lop.html",
                                       context={"danh_sach_lop": DANH_SACH_LOP})
+
+
+# ---- Lớp -> Năng lực từng chương (19/12/2026, cô Lan duyệt): gộp MỌI lần làm của lớp, kể cả tự "Luyện tập tiếp" ----
+def _nang_luc_chuong(khoi, lop, chuong, nguon):
+    rows = history_service.lay_thong_ke_nang_luc(khoi=khoi or None, lop=lop or None)
+    nguon_de = nang_luc_chuong_service.phan_loai_nguon([r.get("de_thi_id") for r in rows])
+    return nang_luc_chuong_service.tinh(rows, nguon_de, chuong=chuong, nguon=nguon)
+
+
+@router.get("/gv/lop/nang-luc-chuong", response_class=HTMLResponse)
+def nang_luc_chuong_page(request: Request):
+    user = get_current_user(request)
+    chan = yeu_cau_giao_vien(request, user)
+    if chan is not None:
+        return chan
+    return templates.TemplateResponse(request=request, name="teacher/nang_luc_chuong.html",
+                                      context={"danh_sach_lop": DANH_SACH_LOP})
+
+
+@router.get("/gv/lop/nang-luc-chuong/data")
+def nang_luc_chuong_data(request: Request, khoi: str | None = None, lop: str | None = None, chuong: str | None = None,
+                         nguon: str = "tat_ca"):
+    user = get_current_user(request)
+    chan = yeu_cau_giao_vien(request, user)
+    if chan is not None:
+        return chan
+    try:
+        kq = _nang_luc_chuong(khoi, lop, _chuong_hop_le(chuong), nguon)
+    except HTTPException:
+        raise
+    except Exception as e:
+        import traceback
+        traceback.print_exc()
+        return {"success": False, "co_du_lieu": False, "loi": f"{type(e).__name__}: {e}"}
+    return ma_loi_en.dich_phan_hoi({"success": True, **kq}, lay_ngon_ngu(request))
+
+
+@router.get("/gv/lop/nang-luc-chuong/xlsx")
+def nang_luc_chuong_xlsx(request: Request, khoi: str | None = None, lop: str | None = None, chuong: str | None = None,
+                         nguon: str = "tat_ca"):
+    """Excel họ tên ĐẦY ĐỦ (trang cá nhân của cô; khi đưa đi nơi khác cô tự đổi tên)."""
+    user = get_current_user(request)
+    chan = yeu_cau_giao_vien(request, user)
+    if chan is not None:
+        return chan
+    kq = _nang_luc_chuong(khoi, lop, _chuong_hop_le(chuong), nguon)
+    if not kq.get("co_du_lieu"):
+        raise HTTPException(404, "Lớp này chưa có bài làm.")
+    return _tra_xlsx(xuat_excel_service.nang_luc_chuong_xlsx(kq, khoi or "", lop or ""), f"Nang_luc_chuong_{khoi or ''}{lop or ''}.xlsx")
 
 
 @router.get("/gv/lop/hoc-sinh", response_class=HTMLResponse)

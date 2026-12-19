@@ -416,3 +416,50 @@ def hs_xlsx(kq: dict, rows: list, tieu_de_de: dict, ho_ten: str = "", lop: str =
     t.bang(["Ngày làm", "Đề", "Lần của đề", "Câu", "Loại", "Đơn vị", "Kết quả", "Em chọn", "Đáp án đúng", "Mã lỗi"], ct_rows)
     t.xong()
     return _luu(wb)
+
+
+def nang_luc_chuong_xlsx(kq: dict, khoi: str = "", lop: str = "") -> bytes:
+    """Lớp -> Năng lực từng chương (19/12/2026). Nhận đúng dict của nang_luc_chuong_service.tinh. GIỮ HỌ TÊN ĐẦY ĐỦ
+    (cô Lan dùng nội bộ; khi đưa đi nơi khác cô tự đổi tên -> mã). Mỗi bước một sheet, biểu đồ rồi mới đến bảng."""
+    wb = Workbook()
+    nguon = {"tat_ca": "mọi bài làm (kể cả tự luyện tập)", "luyen_tap": "chỉ bài tự luyện tập", "chan_doan": "chỉ đề chẩn đoán"}[kq.get("nguon") or "tat_ca"]
+    mo_ta = f"Lớp {khoi}{lop}  |  {nguon}  |  {kq.get('so_hs')} học sinh có bài làm, {kq.get('so_hs_luyen_tap')} em đã tự luyện tập ({kq.get('so_lan_luyen_tap')} lần)"
+
+    # ---- 1. Theo chương
+    ch = kq.get("theo_chuong") or []
+    t = _Trang(wb, "1 Theo chương", "1. Năng lực từng chương", mo_ta)
+    t.dong = 4 + 18
+    d, c = t.bang(["Chương", "Số HS có dữ liệu", "Tỉ lệ đúng TB", "Yếu", "Cần củng cố", "Vững"],
+                  [[x["chuong"], x["so_hs"], _pc(x["ti_le_tb"]), x["yeu"], x["can_cung_co"], x["vung"]] for x in ch], pc=(2,),
+                  tieu="Số học sinh theo nhóm năng lực của từng chương")
+    if ch:
+        _thanh(t, "Tỉ lệ đúng trung bình theo chương", d, c, 1, 3, "A4", phan_tram=True, doc=True, rong=18)
+    t.xong()
+
+    # ---- 2. Đơn vị kiến thức của chương đang chọn
+    dv = kq.get("don_vi") or []
+    t = _Trang(wb, "2 Đơn vị", f"2. Đơn vị kiến thức - chương {kq.get('chuong') or ''}", "Đơn vị có nhiều học sinh Yếu xếp trước.")
+    t.dong = 4 + (2 + int(min(0.55 * len(dv) + 3, 16) * 2))
+    d, c = t.bang(["Đơn vị", "Số HS có dữ liệu", "Tỉ lệ đúng TB", "Yếu", "Cần củng cố", "Vững", "Mã lỗi hay gặp (số HS)"],
+                  [[_dv(x["don_vi"]), x["so_hs"], _pc(x["ti_le_tb"]), x["yeu"], x["can_cung_co"], x["vung"],
+                    "\n".join(f"{_ma(m['ma'])} - {_khong_latex(m['ten'])} ({m['so_hs']})" for m in x["loi"])] for x in dv], pc=(2,), gop=6)
+    if dv:
+        _thanh(t, "Tỉ lệ đúng trung bình theo đơn vị", d, c, 1, 3, "A4",
+               mau=[_MAU_DAM.get("yeu" if (x["ti_le_tb"] or 0) < 0.5 else "can_cung_co" if (x["ti_le_tb"] or 0) < 0.75 else "vung") for x in dv], phan_tram=True)
+    t.xong()
+
+    # ---- 3. Từng học sinh
+    cac = kq.get("cac_chuong") or []
+    hang, nhom = [], [[] for _ in cac]
+    for h in kq.get("hoc_sinh") or []:
+        r = [h["ho_ten"], f"{h.get('khoi') or ''}{h.get('lop') or ''}", h["so_lan_chan_doan"], h["so_lan_luyen_tap"], h["luyen_gan_nhat"] or None]
+        for k, cc in enumerate(cac):
+            o = h["theo_chuong"].get(cc)
+            r.append(f"{_TEN_NHOM.get(o['nhom'], '-')} ({round(o['ti_le'] * 100)}%)" if o and o["ti_le"] is not None and o["nhom"] != "chua_du_du_lieu" else None)
+            nhom[k].append(o["nhom"] if o else "")
+        hang.append(r)
+    t = _Trang(wb, "3 Từng học sinh", "3. Từng học sinh", "Nhóm năng lực theo từng chương (cần >= 3 câu/ý mới kết luận). Ô trống = chưa đủ dữ liệu.")
+    t.bang(["Họ và tên", "Lớp", "Số lần chẩn đoán", "Số lần tự luyện tập", "Luyện tập gần nhất"] + cac, hang,
+           nhom={5 + k: nhom[k] for k in range(len(cac))})
+    t.xong()
+    return _luu(wb)

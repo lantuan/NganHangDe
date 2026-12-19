@@ -11306,3 +11306,9 @@ Cô Lan báo sau khi thử trên web. CLAUDE SỬA, cô kiểm lại.
 - `luyen_tap_service.chon_cau_luyen_tap`: BÙ CÂU THIẾU. Đơn vị yếu ít dạng trong ngân hàng thì kế hoạch không đủ số câu; nay lấy thêm dạng chưa chọn trong cùng chương (ưu tiên đơn vị có trong kế hoạch, dạng chưa làm gần đây, mức thấp), không lặp một dạng trong cùng đề. Kiểm bằng dữ liệu giả L10 chương 4 (8 đơn vị yếu): đủ 20 câu, 20 dạng khác nhau. Chương mà ngân hàng không đủ dạng thì đề vẫn ngắn hơn 20.
 - Nguồn đề luyện tập: các hàm sinh Python trong `data/python_bank/toan<lớp>/L<lớp>_C<chương>.py` (chỉ MC và trả lời ngắn), chọn theo kế hoạch của `phan_tich_service.ke_hoach_luyen_tap` từ kết quả chấm của chính học sinh; không AI tự nghĩ đề.
 - CSS: luật nền mờ 14/12 ép chữ tối (#1f2937) lên `.cau-hoi`, `.ket-qua` ở trang làm bài, vốn là thẻ TỐI -> đề bài tối trên nền tối. Đã bỏ hai lớp này khỏi luật ép chữ tối, đặt chữ sáng #eae6d6. `giao_dien.css?v=20261216b`.
+
+## 19/12/2026 - Lớp -> Năng lực từng chương (cô Lan duyệt)
+- Trang mới `/gv/lop/nang-luc-chuong` (+ `/data`, `/xlsx`): gộp MỌI lần làm của lớp, kể cả em tự bấm "Luyện tập tiếp" (không có bài giao), xếp Yếu / Cần củng cố / Vững cho từng chương và từng đơn vị. Chọn nguồn: mọi bài làm / chỉ tự luyện tập / chỉ đề chẩn đoán.
+- `app/services/nang_luc_chuong_service.py` (quy tắc cố định, không AI): dùng lại `phan_tich_hs_service.tong_hop` nên khớp trang Phân tích học sinh và nút "Củng cố". Phân loại đề: blueprint.chan_doan / loai_he_so=LuyenTap.
+- Excel `xuat_excel_service.nang_luc_chuong_xlsx` (3 sheet: Theo chương, Đơn vị, Từng học sinh) GIỮ HỌ TÊN ĐẦY ĐỦ vì đây là trang cá nhân của cô; khi đưa đi nơi khác cô tự đổi tên. KHÁC Phân tích lớp (xuất mã Lớp_STT).
+- Menu Lớp thêm "Năng lực từng chương". Test: `tests/test_nang_luc_chuong.py` (4). Không đổi bảng/SQL.
