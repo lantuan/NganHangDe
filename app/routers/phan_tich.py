@@ -128,7 +128,13 @@ def phan_tich_lop_page(request: Request):
 def _nang_luc_chuong(khoi, lop, chuong, nguon):
     rows = history_service.lay_thong_ke_nang_luc(khoi=khoi or None, lop=lop or None)
     nguon_de = nang_luc_chuong_service.phan_loai_nguon([r.get("de_thi_id") for r in rows])
-    return nang_luc_chuong_service.tinh(rows, nguon_de, chuong=chuong, nguon=nguon)
+    ds = history_service.lay_hoc_sinh_theo_lop(khoi or None, lop or None) if lop else []
+    stt = {}
+    for p in ds + [{"id": r["student_id"], "khoi": r.get("khoi"), "lop": r.get("lop")} for r in rows]:
+        ma = ma_hoc_sinh_service.ma_cua(p["id"], p.get("khoi") or "", p.get("lop") or "")
+        if ma:
+            stt[p["id"]] = int(ma.rsplit("_", 1)[1])          # STT theo danh sách lớp (từ tên đăng nhập 03_...@)
+    return nang_luc_chuong_service.tinh(rows, nguon_de, chuong=chuong, nguon=nguon, danh_sach=ds, stt=stt)
 
 
 @router.get("/gv/lop/nang-luc-chuong", response_class=HTMLResponse)

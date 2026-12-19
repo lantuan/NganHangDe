@@ -55,7 +55,11 @@ def _tb(ds):
     return round(sum(ds) / len(ds), 3) if ds else None
 
 
-def tinh(rows: list[dict], nguon_de: dict, chuong: str | None = None, nguon: str = "tat_ca") -> dict:
+def tinh(rows: list[dict], nguon_de: dict, chuong: str | None = None, nguon: str = "tat_ca",
+         danh_sach: list[dict] | None = None, stt: dict | None = None) -> dict:
+    """danh_sach: học sinh của lớp (profiles: id, ho_ten, khoi, lop) - em chưa làm bài vẫn có dòng (để STT không lệch).
+    stt: {student_id: số thứ tự theo danh sách lớp}. Xếp theo STT; em chưa có STT xếp cuối theo tên."""
+    stt = stt or {}
     nguon = nguon if nguon in NGUON_HOP_LE else "tat_ca"
     theo_hs = defaultdict(list)
     for r in rows:                                     # rows mới nhất trước -> giữ thứ tự
@@ -101,7 +105,14 @@ def tinh(rows: list[dict], nguon_de: dict, chuong: str | None = None, nguon: str
                     for m in d["loi"]:
                         g["ma"][(m["ma"], m["ten"])].add(sid)
         hoc_sinh.append(mot)
-    hoc_sinh.sort(key=lambda h: h["ho_ten"])
+    co_mat = {h["student_id"] for h in hoc_sinh}
+    for p in danh_sach or []:                      # em chưa làm bài nào: vẫn liệt kê, các ô để trống
+        if p["id"] not in co_mat:
+            hoc_sinh.append({"student_id": p["id"], "ho_ten": p.get("ho_ten") or "", "khoi": p.get("khoi"), "lop": p.get("lop"),
+                             "so_lan_chan_doan": 0, "so_lan_luyen_tap": 0, "so_lan_khac": 0, "luyen_gan_nhat": "", "theo_chuong": {}})
+    for h in hoc_sinh:
+        h["stt"] = stt.get(h["student_id"])
+    hoc_sinh.sort(key=lambda h: (h["stt"] is None, h["stt"] or 0, h["ho_ten"]))
 
     bang_chuong = [{"chuong": c, "so_hs": gom_chuong[c]["co"], "ti_le_tb": _tb(gom_chuong[c]["ti_le"]),
                     **{n: gom_chuong[c]["nhom"].get(n, 0) for n in NHOM}} for c in sorted(cac_chuong)]
@@ -113,6 +124,6 @@ def tinh(rows: list[dict], nguon_de: dict, chuong: str | None = None, nguon: str
                         "loi": [{"ma": m, "ten": ten, "so_hs": len(s)} for (m, ten), s in ma]})
     bang_dv.sort(key=lambda x: (-x["yeu"], x["ti_le_tb"] if x["ti_le_tb"] is not None else 2, x["don_vi"]))
     return {"co_du_lieu": bool(hoc_sinh), "nguon": nguon, "chuong": chuong, "cac_chuong": sorted(cac_chuong),
-            "so_hs": len(hoc_sinh), "so_hs_luyen_tap": sum(1 for h in hoc_sinh if h["so_lan_luyen_tap"]),
+            "so_hs": sum(1 for h in hoc_sinh if h["theo_chuong"] or h["so_lan_chan_doan"] or h["so_lan_luyen_tap"] or h["so_lan_khac"]), "si_so": len(hoc_sinh), "so_hs_luyen_tap": sum(1 for h in hoc_sinh if h["so_lan_luyen_tap"]),
             "so_lan_luyen_tap": sum(h["so_lan_luyen_tap"] for h in hoc_sinh),
             "theo_chuong": bang_chuong, "don_vi": bang_dv, "hoc_sinh": hoc_sinh}

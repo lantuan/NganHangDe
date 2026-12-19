@@ -55,5 +55,17 @@ def test_excel_giu_ho_ten_day_du():
     kq = N.tinh(ROWS, NGUON)
     wb = load_workbook(io.BytesIO(X.nang_luc_chuong_xlsx(kq, "10", "C3B")))
     assert wb.sheetnames == ["1 Theo chương", "2 Đơn vị", "3 Từng học sinh"]
-    ten = [c.value for c in wb["3 Từng học sinh"]["A"]]
+    ten = [c.value for c in wb["3 Từng học sinh"]["B"]]
     assert "Nguyễn Văn A" in ten and "Trần Thị B" in ten
+
+
+def test_du_si_so_va_xep_theo_stt():
+    ds = [{"id": "s1", "ho_ten": "Nguyễn Văn A", "khoi": "10", "lop": "C3B"}, {"id": "s2", "ho_ten": "Trần Thị B", "khoi": "10", "lop": "C3B"},
+          {"id": "s3", "ho_ten": "Lê Văn C", "khoi": "10", "lop": "C3B"}]
+    kq = N.tinh(ROWS, NGUON, danh_sach=ds, stt={"s1": 2, "s2": 1, "s3": 3})
+    assert [h["stt"] for h in kq["hoc_sinh"]] == [1, 2, 3]
+    assert kq["si_so"] == 3 and kq["so_hs"] == 2           # em s3 chưa làm: có dòng, ô trống
+    wb = load_workbook(io.BytesIO(X.nang_luc_chuong_xlsx(kq, "10", "C3B")))
+    ws = wb["3 Từng học sinh"]
+    stt = [c.value for c in ws["A"]][4:]
+    assert stt == [1, 2, 3] and [c.value for c in ws["B"]][4:][2] == "Lê Văn C"

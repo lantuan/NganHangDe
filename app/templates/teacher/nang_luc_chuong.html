@@ -111,7 +111,7 @@ async function tai() {
   const giu = cE.value;
   cE.innerHTML = '<option value="">Tự chọn chương nhiều dữ liệu nhất</option>' + d.cac_chuong.map(c => '<option value="' + e(c) + '">' + e(c) + "</option>").join("");
   cE.value = giu;
-  document.getElementById("tong").innerHTML = "<b>" + d.so_hs + "</b> học sinh có bài làm; <b>" + d.so_hs_luyen_tap + "</b> em đã tự luyện tập (<b>" + d.so_lan_luyen_tap + "</b> lần). Quy tắc cố định: Yếu &lt; 50%, Cần củng cố 50–75%, Vững ≥ 75%; mỗi mục cần ≥ 3 câu/ý mới kết luận.";
+  document.getElementById("tong").innerHTML = "<b>" + d.so_hs + "/" + d.si_so + "</b> học sinh có bài làm; <b>" + d.so_hs_luyen_tap + "</b> em đã tự luyện tập (<b>" + d.so_lan_luyen_tap + "</b> lần). Quy tắc cố định: Yếu &lt; 50%, Cần củng cố 50–75%, Vững ≥ 75%; mỗi mục cần ≥ 3 câu/ý mới kết luận.";
   const dem = (x) => '<td class="ct">' + x.yeu + '</td><td class="ct">' + x.can_cung_co + '</td><td class="ct">' + x.vung + "</td>";
   document.getElementById("b1").innerHTML = '<table class="pt-bang"><tr><th>Chương</th><th>Số HS có dữ liệu</th><th>Tỉ lệ đúng TB</th><th>Yếu</th><th>Cần củng cố</th><th>Vững</th></tr>' +
     d.theo_chuong.map(x => "<tr><td>" + e(x.chuong) + '</td><td class="ct">' + x.so_hs + '</td><td class="ct">' + pc(x.ti_le_tb) + "</td>" + dem(x) + "</tr>").join("") + "</table>";
@@ -119,8 +119,8 @@ async function tai() {
   document.getElementById("b2").innerHTML = '<table class="pt-bang"><tr><th>Đơn vị</th><th>Số HS có dữ liệu</th><th>Tỉ lệ đúng TB</th><th>Yếu</th><th>Cần củng cố</th><th>Vững</th><th>Mã lỗi hay gặp (số HS)</th></tr>' +
     (d.don_vi.map(x => "<tr><td>" + e(dvN(x.don_vi)) + '</td><td class="ct">' + x.so_hs + '</td><td class="ct">' + pc(x.ti_le_tb) + "</td>" + dem(x) +
       "<td>" + (x.loi.map(m => e(dvN(m.ma)) + (m.ten ? " - " + e(m.ten) : "") + " (" + m.so_hs + ")").join("<br>") || "-") + "</td></tr>").join("") || '<tr><td colspan="7" class="m-trong">Chưa đủ dữ liệu</td></tr>') + "</table>";
-  document.getElementById("b3").innerHTML = '<table class="pt-bang cot-ten"><tr><th>Họ và tên</th><th>Lớp</th><th>Chẩn đoán</th><th>Tự luyện tập</th><th>Luyện gần nhất</th>' + d.cac_chuong.map(c => "<th>" + e(c) + "</th>").join("") + "</tr>" +
-    d.hoc_sinh.map(h => '<tr><td class="pt-ten">' + e(h.ho_ten) + '</td><td class="ct">' + e((h.khoi || "") + (h.lop || "")) + '</td><td class="ct">' + h.so_lan_chan_doan + '</td><td class="ct">' + h.so_lan_luyen_tap + '</td><td class="ct">' + e(h.luyen_gan_nhat || "-") + "</td>" +
+  document.getElementById("b3").innerHTML = '<table class="pt-bang cot-ten"><tr><th>STT</th><th>Họ và tên</th><th>Lớp</th><th>Chẩn đoán</th><th>Tự luyện tập</th><th>Luyện gần nhất</th>' + d.cac_chuong.map(c => "<th>" + e(c) + "</th>").join("") + "</tr>" +
+    d.hoc_sinh.map(h => '<tr><td class="ct">' + e(h.stt == null ? "" : h.stt) + '</td><td class="pt-ten">' + e(h.ho_ten) + '</td><td class="ct">' + e((h.khoi || "") + (h.lop || "")) + '</td><td class="ct">' + h.so_lan_chan_doan + '</td><td class="ct">' + h.so_lan_luyen_tap + '</td><td class="ct">' + e(h.luyen_gan_nhat || "-") + "</td>" +
       d.cac_chuong.map(c => { const o = h.theo_chuong[c]; return o && o.nhom !== "chua_du_du_lieu" ? oNhom(o.nhom, o.ti_le) : '<td class="m-trong">-</td>'; }).join("") + "</tr>").join("") + "</table>";
 }
 </script>

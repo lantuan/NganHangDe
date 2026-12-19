@@ -423,7 +423,7 @@ def nang_luc_chuong_xlsx(kq: dict, khoi: str = "", lop: str = "") -> bytes:
     (cô Lan dùng nội bộ; khi đưa đi nơi khác cô tự đổi tên -> mã). Mỗi bước một sheet, biểu đồ rồi mới đến bảng."""
     wb = Workbook()
     nguon = {"tat_ca": "mọi bài làm (kể cả tự luyện tập)", "luyen_tap": "chỉ bài tự luyện tập", "chan_doan": "chỉ đề chẩn đoán"}[kq.get("nguon") or "tat_ca"]
-    mo_ta = f"Lớp {khoi}{lop}  |  {nguon}  |  {kq.get('so_hs')} học sinh có bài làm, {kq.get('so_hs_luyen_tap')} em đã tự luyện tập ({kq.get('so_lan_luyen_tap')} lần)"
+    mo_ta = f"Lớp {khoi}{lop}  |  {nguon}  |  {kq.get('so_hs')}/{kq.get('si_so')} học sinh có bài làm, {kq.get('so_hs_luyen_tap')} em đã tự luyện tập ({kq.get('so_lan_luyen_tap')} lần)"
 
     # ---- 1. Theo chương
     ch = kq.get("theo_chuong") or []
@@ -452,14 +452,14 @@ def nang_luc_chuong_xlsx(kq: dict, khoi: str = "", lop: str = "") -> bytes:
     cac = kq.get("cac_chuong") or []
     hang, nhom = [], [[] for _ in cac]
     for h in kq.get("hoc_sinh") or []:
-        r = [h["ho_ten"], f"{h.get('khoi') or ''}{h.get('lop') or ''}", h["so_lan_chan_doan"], h["so_lan_luyen_tap"], h["luyen_gan_nhat"] or None]
+        r = [h.get("stt"), h["ho_ten"], f"{h.get('khoi') or ''}{h.get('lop') or ''}", h["so_lan_chan_doan"], h["so_lan_luyen_tap"], h["luyen_gan_nhat"] or None]
         for k, cc in enumerate(cac):
             o = h["theo_chuong"].get(cc)
             r.append(f"{_TEN_NHOM.get(o['nhom'], '-')} ({round(o['ti_le'] * 100)}%)" if o and o["ti_le"] is not None and o["nhom"] != "chua_du_du_lieu" else None)
             nhom[k].append(o["nhom"] if o else "")
         hang.append(r)
-    t = _Trang(wb, "3 Từng học sinh", "3. Từng học sinh", "Nhóm năng lực theo từng chương (cần >= 3 câu/ý mới kết luận). Ô trống = chưa đủ dữ liệu.")
-    t.bang(["Họ và tên", "Lớp", "Số lần chẩn đoán", "Số lần tự luyện tập", "Luyện tập gần nhất"] + cac, hang,
-           nhom={5 + k: nhom[k] for k in range(len(cac))})
+    t = _Trang(wb, "3 Từng học sinh", "3. Từng học sinh", "STT theo danh sách lớp; đủ sĩ số, em chưa làm bài để trống. Nhóm năng lực theo chương cần >= 3 câu/ý; ô trống = chưa đủ dữ liệu.")
+    t.bang(["STT", "Họ và tên", "Lớp", "Số lần chẩn đoán", "Số lần tự luyện tập", "Luyện tập gần nhất"] + cac, hang,
+           nhom={6 + k: nhom[k] for k in range(len(cac))})
     t.xong()
     return _luu(wb)
