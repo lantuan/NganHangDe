@@ -1,0 +1,356 @@
+\documentclass[12pt,a4paper,oneside]{book}
+\usepackage{amsmath, amssymb, fancyhdr, wasysym,tabvar}
+\usepackage{tkz-euclide,tikz-3dplot, tikz,tkz-tab}
+\usepackage[many]{tcolorbox}
+\usepackage{pgf}
+\usetikzlibrary{shapes.geometric,arrows,snakes,calc,intersections,angles}
+\usepackage[tikz]{bclogo}
+\usepackage{pgfplots}
+\usepgfplotslibrary{fillbetween}
+\usetikzlibrary{patterns}
+\pgfplotsset{compat=1.9}
+\usepackage[top=1cm, bottom=1.5cm, left=1cm, right=1cm]{geometry}
+\usepackage[hidelinks,unicode]{hyperref}
+% Dau phay thap phan kieu Viet Nam: $0,7$ in ra "0,7" chu khong
+% phai "0, 7". Goi icomma thuoc bo 'was' cua TeX Live.
+% Boc trong IfFileExists de neu may nao thieu goi thi van dich duoc.
+\IfFileExists{icomma.sty}{\usepackage{icomma}}{}
+\usepackage{esvect}
+\def\vec{\vv}
+\def\overrightarrow{\vv}
+
+\usepackage{esvect,pgfplots,mathrsfs,tkz-euclide}
+
+%Lenh cua goi mathrsfs
+\DeclareSymbolFont{rsfs}{U}{rsfs}{m}{n}
+\DeclareSymbolFontAlphabet{\mathscr}{rsfs}
+%Lenh cung
+\DeclareSymbolFont{largesymbols}{OMX}{yhex}{m}{n}
+\DeclareMathAccent{\wideparen}{\mathord}{largesymbols}{"F3}
+%Lenh song song
+\DeclareSymbolFont{symbolsC}{U}{txsyc}{m}{n}
+\DeclareMathSymbol{\varparallel}{\mathrel}{symbolsC}{9}
+\DeclareMathSymbol{\parallel}{\mathrel}{symbolsC}{9}
+%He hoac, he va
+\newcommand{\hoac}[1]{
+\left[\begin{aligned}#1\end{aligned}\right.}
+\newcommand{\heva}[1]{
+\left\{\begin{aligned}#1\end{aligned}\right.}
+%Gian dong
+\renewcommand{\baselinestretch}{1.4}
+%Goi ex_test - option truyen dong theo yeu cau (dethi | loigiai)
+\usepackage[loigiai]{ex_test}
+
+% Cau TU LUAN khong duoc co o dien dap an.
+% ex_test dinh nghia \SA[n]{dapan} = \shortans[n]{dapan}, tuc la ve ra
+% day o vuong "KQ: []{}[][]" - thu do chi danh cho cau TRA LOI NGAN.
+% Nhung TL_answer_const / TL_answer_text trong data/python_bank/math_type.py
+% lai gan \SA[4]{...} vao sau moi y cua cau tu luan, nen cau tu luan cung
+% moc ra cai o ay (co Lan bao 29/09/2026). Hoc sinh lam tu luan tren giay,
+% khong dien vao o; hon nua dap an tu luan hay la chu ("Dung", "Sai", mot
+% tap hop) ma o vuong thi chi vua may chu so - nhin rat sai.
+% KHONG sua math_type.py (quy tac cua co Lan). Chi can o DAY bao LaTeX
+% nuot lenh \SA di la xong, ca de lan ban co loi giai:
+%   - \shortans van nguyen ven -> PHAN III (tra loi ngan) van co o nhu cu.
+%   - Chuoi "\SA[4]{...}" van con trong tep .tex nen web va bo cham bai
+%     (app/services/answer_parser_service.py) van doc duoc dap an.
+% Dap an tu luan van hien day du trong phan \loigiai.
+\renewcommand{\SA}[2][]{}
+
+% Cac y cua cau TU LUAN phai la a), b), c)... (co Lan chot 29/09/2026).
+% TL_answer_const / TL_answer_text (math_type.py - KHONG sua) viet
+% \begin{listEX}[dong]; trong ex_test.sty so 1 o day lai nghia la "danh so
+% 1, 2, 3" (dong=1 -> "1", "2") con so khac la so COT voi nhan a). Hai y
+% nghia chong nhau nen tu luan 1 cot bi danh so 1, 2. Dinh nghia lai: doi
+% so dau = so cot, nhan luon la a), b) in dam. listEX chi co math_type
+% dung (cau tu luan + loi giai cua no) nen khong anh huong cau khac.
+\RenewDocumentEnvironment{listEX}{ O{1} O{} }{\GiamKhoangTrangThua\begin{taskEX}[counter-format=tsk[a]), label-bold](#1)}{\end{taskEX}}
+
+\newcommand{\hetde}{\centerline{\rule[0.5ex]{2cm}{1pt} HẾT \rule[0.5ex]{2cm}{1pt}}}
+
+%Tieu de - ban rut gon cho web tu dong sinh de
+%#1: tong so trang | #2: tieu de rieng | #3: lop
+\newcommand{\tieude}[3]{
+\noindent
+%Trai
+\begin{minipage}[b]{8.5cm}
+\centerline{\textbf{\fontsize{11}{0}\selectfont TRƯỜNG THPT CHUYÊN HÙNG VƯƠNG}}
+\centerline{(\textit{Đề thi có #1\ trang})}
+\end{minipage}\hspace{1.5cm}
+%Phai
+\begin{minipage}[b]{9cm}
+\centerline{\textbf{\fontsize{11}{0}\selectfont #2}}
+\centerline{\textbf{\fontsize{11}{0}\selectfont NĂM HỌC 2026-2027}}
+\centerline{\textbf{\fontsize{11}{0}\selectfont MÔN TOÁN, LỚP #3}}
+\end{minipage}\\
+\vspace{0.4cm}
+}
+
+%Lenh dung cho trac nghiem cham tay
+\newcommand*\circletext[1]{\tikz[baseline=(char.base)]{
+\node[shape=circle,draw,inner sep=0.5pt] (char) {\fontsize{10}{0}\selectfont\textcolor{gray!40}#1};}}
+\newcommand*\fillcircletext[1]{\tikz[baseline=(char.base)]{
+\node[shape=circle,draw,fill=black,inner sep=0.6pt] (char) {\fontsize{10}{0}\selectfont#1};}}
+%chan trang - #1: tong trang, #2: chuoi ma de da ghep san (rong neu hoc sinh)
+\newcommand{\chantrang}[2]{\rfoot{Trang \thepage/#1#2}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+
+% SUA 2026-09-15: phan tieu de / ho ten - ma de / chan trang / het de
+% da chuyen HET sang Python (exam_assembler_service.py) de mot tep .tex
+% chua duoc NHIEU MA DE, moi ma de mot khoi day du va tu sang trang.
+% O day chi con cho dat noi dung.
+\begin{document}
+
+\tieude{4}{ĐỀ KIỂM TRA CUỐI KÌ 1 – TOÁN 10 CHUYÊN (ĐỀ 2)}{10}
+
+\noindent\textit{Thời gian làm bài: 90 phút (không kể thời gian phát đề)} \hfill Họ và tên: \dotfill\ Lớp: \dotfill
+
+\vspace{0.2cm}
+\noindent\textbf{PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn.} \textit{Thí sinh trả lời từ câu 1 đến câu 12. Mỗi câu chỉ chọn một phương án.}
+\setcounter{ex}{0}
+
+\begin{ex}%%[L10_C1_B1_NB013_MC_B]
+Mệnh đề phủ định của mệnh đề ``$\exists x\in\mathbb{R},\ x^2-2x+2<0$'' là
+\choice
+{$\exists x\in\mathbb{R},\ x^2-2x+2\ge 0$}
+{\True $\forall x\in\mathbb{R},\ x^2-2x+2\ge 0$}
+{$\forall x\in\mathbb{R},\ x^2-2x+2>0$}
+{$\exists x\in\mathbb{R},\ x^2-2x+2> 0$}
+\loigiai{Phủ định của $\exists$ là $\forall$, phủ định của ``$<$'' là ``$\ge$''.}
+\end{ex}
+
+\begin{ex}%%[L10_C1_B2_NB017_MC_B]
+Cho $A=\left\{x\in\mathbb{R}\mid (x-1)(x^2-3x+2)=0\right\}$ và $B=\{1;2\}$. Mệnh đề nào sau đây đúng?
+\choice
+{$A\subset B$ và $A\ne B$}
+{$B\subset A$ và $B\ne A$}
+{\True $A=B$}
+{$A\cap B=\varnothing$}
+\loigiai{$(x-1)(x-1)(x-2)=0\Leftrightarrow x\in\{1;2\}$ (nghiệm $x=1$ là nghiệm kép, chỉ tính một lần), nên $A=B=\{1;2\}$.}
+\end{ex}
+
+\begin{ex}%%[L10_C2_B3_NB023_MC_A]
+Cặp số $(x;y)$ nào sau đây là nghiệm của bất phương trình $2x-y+3>0$?
+\choice
+{$(0;3)$}
+{$(-1;1)$}
+{\True $(1;4)$}
+{$(2;8)$}
+\loigiai{Thay vào: $(1;4)$ cho $2-4+3=1>0$. Các cặp còn lại cho $0$, $0$, $-1$.}
+\end{ex}
+
+\begin{ex}%%[L10_C2_B4_NB026_MC_B]
+Hệ nào sau đây là hệ bất phương trình bậc nhất hai ẩn?
+\choice
+{$\heva{\sqrt{x}+y&>1\\ x-y&<2}$}
+{$\heva{x+\dfrac1y&\ge 2\\ y&>0}$}
+{\True $\heva{x+y&>1\\ 3x-2y&<6}$}
+{$\heva{x^2+y^2&\le 4\\ x+y&\ge 0}$}
+\loigiai{Chỉ hệ ở phương án C gồm hai bất phương trình bậc nhất hai ẩn.}
+\end{ex}
+
+\begin{ex}%%[L10_C3_B5_NB029_MC_B]
+Cho $0^\circ<\alpha<90^\circ$. Khẳng định nào sau đây đúng?
+\choice
+{$\cos(180^\circ-\alpha)=\cos\alpha$}
+{\True $\sin(180^\circ-\alpha)=\sin\alpha$}
+{$\sin(180^\circ-\alpha)=-\sin\alpha$}
+{$\tan(180^\circ-\alpha)=\tan\alpha$}
+\loigiai{Hai góc bù nhau có $\sin$ bằng nhau, còn $\cos$, $\tan$ đối nhau.}
+\end{ex}
+
+\begin{ex}%%[L10_C3_B6_NB033_MC_A]
+Cho tam giác $ABC$ có $BC=a$, $CA=b$, $AB=c$ và bán kính đường tròn ngoại tiếp $R$. Khẳng định nào sau đây đúng?
+\choice
+{$\dfrac{a}{\sin A}=R$}
+{\True $\dfrac{a}{\sin A}=2R$}
+{$\dfrac{a}{\cos A}=2R$}
+{$a\sin A=2R$}
+\loigiai{Định lí sin: $\dfrac{a}{\sin A}=\dfrac{b}{\sin B}=\dfrac{c}{\sin C}=2R$.}
+\end{ex}
+
+\begin{ex}%%[L10_C4_B7_NB038_MC_B]
+Cho hình bình hành $ABCD$. Vectơ nào sau đây bằng vectơ $\overrightarrow{AB}$?
+\choice
+{$\overrightarrow{BA}$}
+{\True $\overrightarrow{DC}$}
+{$\overrightarrow{CD}$}
+{$\overrightarrow{AD}$}
+\loigiai{$ABCD$ là hình bình hành nên $\overrightarrow{AB}=\overrightarrow{DC}$ (cùng hướng, cùng độ dài).}
+\end{ex}
+
+\begin{ex}%%[L10_C4_B8_NB041_MC_A]
+Với ba điểm $A,B,C$ bất kì, vectơ $\overrightarrow{AB}-\overrightarrow{AC}$ bằng
+\choice
+{$\overrightarrow{BC}$}
+{\True $\overrightarrow{CB}$}
+{$\overrightarrow{BA}$}
+{$\overrightarrow{CA}$}
+\loigiai{Quy tắc trừ: $\overrightarrow{AB}-\overrightarrow{AC}=\overrightarrow{CB}$.}
+\end{ex}
+
+\begin{ex}%%[L10_C4_B9_NB047_MC_A]
+Cho $I$ là trung điểm của đoạn $AB$ và $M$ là điểm bất kì. Khẳng định nào sau đây đúng?
+\choice
+{$\overrightarrow{MA}+\overrightarrow{MB}=\overrightarrow{MI}$}
+{\True $\overrightarrow{MA}+\overrightarrow{MB}=2\overrightarrow{MI}$}
+{$\overrightarrow{MA}+\overrightarrow{MB}=2\overrightarrow{IM}$}
+{$\overrightarrow{MA}+\overrightarrow{MB}=\vec 0$}
+\loigiai{Hệ thức trung điểm: $\overrightarrow{MA}+\overrightarrow{MB}=2\overrightarrow{MI}$.}
+\end{ex}
+
+\begin{ex}%%[L10_C4_B10_NB049_MC_B]
+Trong mặt phẳng $Oxy$, cho $\vec u=(4;-3)$. Khẳng định nào sau đây đúng?
+\choice
+{$\vec u=-3\vec i+4\vec j$}
+{$\vec u=4\vec i+3\vec j$}
+{\True $\vec u=4\vec i-3\vec j$}
+{$\vec u=3\vec i-4\vec j$}
+\loigiai{$\vec u=(x;y)\Leftrightarrow\vec u=x\vec i+y\vec j$.}
+\end{ex}
+
+\begin{ex}%%[L10_C5_B12_NB063_MC_A]
+Giá trị đúng của một đại lượng là $\overline{a}=2{,}5$, giá trị gần đúng là $a=2{,}46$. Sai số tuyệt đối $\Delta_a$ bằng
+\choice
+{$0{,}4$}
+{\True $0{,}04$}
+{$0{,}016$}
+{$0{,}4\%$}
+\loigiai{$\Delta_a=|\overline{a}-a|=|2{,}5-2{,}46|=0{,}04$.}
+\end{ex}
+
+\begin{ex}%%[L10_C5_B12_NB065_MC_B]
+Số gần đúng $a=250$ có sai số tuyệt đối $\Delta_a=2$. Sai số tương đối $\delta_a$ bằng
+\choice
+{$0{,}08\%$}
+{\True $0{,}8\%$}
+{$8\%$}
+{$1{,}25\%$}
+\loigiai{$\delta_a=\dfrac{\Delta_a}{|a|}=\dfrac{2}{250}=0{,}008=0{,}8\%$.}
+\end{ex}
+
+\vspace{0.3cm}
+\noindent\textbf{PHẦN II. Câu trắc nghiệm đúng sai.} \textit{Thí sinh trả lời câu 1 và câu 2. Trong mỗi ý a), b), c), d) ở mỗi câu, thí sinh chọn đúng hoặc sai.}
+\setcounter{ex}{0}
+
+\begin{ex}%%[L10_C4_TF_B | a: NB049 · b: TH050 · c: TH053 · d: VD055 (thực tế)]
+Trong mặt phẳng toạ độ $Oxy$ (đơn vị: km), ba trạm quan sát được đặt tại $A(4;0)$, $B(1;1)$, $C(4;5)$. Một máy bay không người lái bay thẳng từ $B$ đến $C$.
+\choiceTFt
+{\True $\overrightarrow{AC}=(0;5)$, nên trạm $C$ cách trạm $A$ đúng $5$ km}
+{Trung điểm $M$ của $BC$ có toạ độ $(5;6)$}
+{\True $\overrightarrow{AB}\cdot\overrightarrow{AC}=5$}
+{\True Khoảng cách ngắn nhất từ trạm $A$ đến đường bay $BC$ của máy bay bằng $3$ km}
+\loigiai{
+\begin{itemchoice}
+\itemch Đúng. $\overrightarrow{AC}=(4-4;5-0)=(0;5)$, $AC=5$.
+\itemch Sai. $M\left(\dfrac{1+4}{2};\dfrac{1+5}{2}\right)=\left(\dfrac52;3\right)$.
+\itemch Đúng. $\overrightarrow{AB}=(-3;1)$, $\overrightarrow{AB}\cdot\overrightarrow{AC}=(-3)\cdot0+1\cdot5=5$.
+\itemch Đúng. Gọi $H$ là chân đường vuông góc kẻ từ $A$ xuống $BC$, $\overrightarrow{BH}=t\overrightarrow{BC}=t(3;4)$. $\overrightarrow{AH}=\overrightarrow{AB}+\overrightarrow{BH}=(-3+3t;1+4t)$. $\overrightarrow{AH}\cdot\overrightarrow{BC}=0\Leftrightarrow3(-3+3t)+4(1+4t)=0\Leftrightarrow t=0{,}2$. Khi đó $\overrightarrow{AH}=(-2{,}4;1{,}8)$, $AH=\sqrt{2{,}4^2+1{,}8^2}=3$ (km).
+\end{itemchoice}}
+\end{ex}
+
+\begin{ex}%%[L10_C5_TF_B | a: TH072 (ma trận: Biết) · b: TH079 · c: TH083 · d: VD078]
+Thời gian đi từ nhà đến trường (đơn vị: phút) của $10$ học sinh lớp 10C1A được ghi lại như sau: $10;\ 12;\ 12;\ 14;\ 15;\ 15;\ 15;\ 16;\ 17;\ 34$.
+\choiceTFt
+{\True Thời gian trung bình là $16$ phút và mốt là $15$ phút}
+{\True Khoảng tứ phân vị của mẫu số liệu bằng $4$ phút}
+{Khoảng biến thiên ($24$ phút) phản ánh tốt độ phân tán của đa số học sinh hơn khoảng tứ phân vị}
+{\True Giá trị $34$ là giá trị ngoại lệ duy nhất của mẫu; nếu loại bỏ giá trị này thì thời gian trung bình giảm $2$ phút}
+\loigiai{
+\begin{itemchoice}
+\itemch Đúng. $\overline{x}=\dfrac{160}{10}=16$; giá trị $15$ xuất hiện nhiều nhất.
+\itemch Đúng. $Q_1=12$, $Q_3=16$, $\Delta_Q=4$.
+\itemch Sai. Giá trị $34$ làm khoảng biến thiên $R=34-10=24$ rất lớn, trong khi đa số học sinh đi $10$ đến $17$ phút; khoảng tứ phân vị ($4$) không bị ảnh hưởng bởi giá trị đó nên phản ánh tốt hơn.
+\itemch Đúng. $Q_3+1{,}5\Delta_Q=16+6=22$ và $Q_1-1{,}5\Delta_Q=6$. Chỉ có $34>22$ là ngoại lệ. Bỏ $34$: trung bình của $9$ giá trị còn lại là $\dfrac{126}{9}=14$, giảm $2$ phút.
+\end{itemchoice}}
+\end{ex}
+
+\vspace{0.3cm}
+\noindent\textbf{PHẦN III. Câu trắc nghiệm trả lời ngắn.} \textit{Thí sinh trả lời từ câu 1 đến câu 4.}
+\setcounter{ex}{0}
+
+\begin{ex}%%[L10_C1_B2_TH021_SA_B]
+Cho $A=(-3;5]$ và $B=[1;8)$. Có bao nhiêu số nguyên thuộc tập $(A\cup B)\setminus(A\cap B)$?
+\shortans{5}
+\loigiai{$A\cup B=(-3;8)$, $A\cap B=[1;5]$ nên $(A\cup B)\setminus(A\cap B)=(-3;1)\cup(5;8)$. Các số nguyên: $-2;-1;0;6;7$. Có $5$ số.}
+\end{ex}
+
+\begin{ex}%%[L10_C3_B6_VD036_SA_B_01]
+Để đo chiều cao của một toà tháp mà không thể đến chân tháp, người ta đặt giác kế (cao $1{,}5$ m so với mặt đất) tại hai điểm $A$, $B$ thẳng hàng với chân tháp và cách nhau $30$ m ($B$ nằm giữa $A$ và chân tháp). Từ $A$ nhìn đỉnh tháp với góc nâng $30^\circ$, từ $B$ nhìn đỉnh tháp với góc nâng $45^\circ$. Chiều cao của toà tháp là bao nhiêu mét? (làm tròn kết quả đến hàng phần mười)
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\draw[thick] (-1,0)--(9,0);
+\coordinate (A) at (0,0); \coordinate (B) at (3.4,0); \coordinate (H) at (7,0); \coordinate (T) at (7,3.6);
+\draw (7,0)--(T); \draw (A)--(T); \draw (B)--(T); \draw[dashed] (H)--(7,0);
+\fill (A) circle(1.5pt) node[below]{$A$}; \fill (B) circle(1.5pt) node[below]{$B$}; \fill (T) circle(1.5pt) node[above]{$T$}; \fill (H) circle(1.5pt) node[below]{$H$};
+\end{tikzpicture}
+\end{center}
+\shortans{42,5}
+\loigiai{Gọi $T$ là đỉnh tháp, $H$ là điểm cùng độ cao với giác kế trên đường thẳng $AB$, $TH=h'$. Khi đó $AH=h'\cot30^\circ=h'\sqrt3$, $BH=h'\cot45^\circ=h'$. Do $AB=AH-BH$ nên $30=h'(\sqrt3-1)$, suy ra $h'=\dfrac{30}{\sqrt3-1}\approx40{,}98$.\\
+Chiều cao toà tháp: $40{,}98+1{,}5\approx42{,}5$ (m).}
+\end{ex}
+
+\begin{ex}%%[L10_C4_B11_TH058_SA_B]
+Cho tam giác $ABC$ có $AB=3$, $AC=5$, $\widehat{BAC}=120^\circ$. Điểm $D$ thuộc đoạn $BC$ sao cho $DB=2DC$. Tính $\overrightarrow{AB}\cdot\overrightarrow{AD}$.
+\shortans{-2}
+\loigiai{$DB=2DC\Rightarrow\overrightarrow{BD}=\dfrac23\overrightarrow{BC}$, nên $\overrightarrow{AD}=\dfrac13\overrightarrow{AB}+\dfrac23\overrightarrow{AC}$. $\overrightarrow{AB}\cdot\overrightarrow{AC}=3\cdot5\cos120^\circ=-7{,}5$.\\
+$\overrightarrow{AB}\cdot\overrightarrow{AD}=\dfrac13\cdot9+\dfrac23\cdot(-7{,}5)=3-5=-2$.}
+\end{ex}
+
+\begin{ex}%%[L10_C5_B14_TH081_SA_B]
+Mẫu số liệu gồm năm số $1;\ 3;\ 5;\ 7;\ x$ có số trung bình bằng $5$. Tính độ lệch chuẩn của mẫu số liệu (làm tròn kết quả đến hàng phần trăm).
+\shortans{2,83}
+\loigiai{$\dfrac{1+3+5+7+x}{5}=5\Rightarrow x=9$. Phương sai $s^2=\dfrac{(-4)^2+(-2)^2+0^2+2^2+4^2}{5}=8$. Độ lệch chuẩn $s=\sqrt8\approx2{,}83$.}
+\end{ex}
+
+\vspace{0.3cm}
+\noindent\textbf{PHẦN IV. Tự luận.}
+\setcounter{bt}{0}
+
+\begin{bt}%%[L10_C4_B10_TH051 · TH053 · TH050_TL_B] \textit{(1,0 điểm)}
+Trong mặt phẳng $Oxy$, cho ba điểm $A(1;1)$, $B(4;5)$, $C(-3;4)$.
+\begin{listEX}[1]
+\item Chứng minh tam giác $ABC$ vuông cân tại $A$. \textit{(0,5 điểm)}
+\item Tìm toạ độ tâm $I$ và tính bán kính $R$ của đường tròn ngoại tiếp tam giác $ABC$. \textit{(0,5 điểm)}
+\end{listEX}
+\loigiai{
+\begin{listEX}[1]
+\item $\overrightarrow{AB}=(3;4)$, $\overrightarrow{AC}=(-4;3)$. $\overrightarrow{AB}\cdot\overrightarrow{AC}=-12+12=0$ nên $AB\perp AC$; $AB=AC=5$. Vậy tam giác $ABC$ vuông cân tại $A$.
+\item Tam giác vuông tại $A$ nên tâm $I$ là trung điểm $BC$: $I\left(\dfrac12;\dfrac92\right)$. $\overrightarrow{BC}=(-7;-1)$, $BC=\sqrt{50}$, nên $R=\dfrac{BC}{2}=\dfrac{5\sqrt2}{2}$.
+\end{listEX}}
+\end{bt}
+
+\begin{bt}%%[L10_C4_B11_VD060_TL_B] \textit{(1,0 điểm)}
+Hai người dùng hai sợi dây kéo một chiếc thuyền, hai lực kéo $\overrightarrow{F_1}$, $\overrightarrow{F_2}$ có độ lớn lần lượt là $300$ N và $500$ N, góc giữa hai lực là $60^\circ$.
+\begin{listEX}[1]
+\item Tính độ lớn của hợp lực $\overrightarrow{F}=\overrightarrow{F_1}+\overrightarrow{F_2}$. \textit{(0,5 điểm)}
+\item Thuyền dịch chuyển thẳng một đoạn $20$ m theo hướng của lực $\overrightarrow{F_1}$ (vectơ dịch chuyển $\vec s$). Tính công của hợp lực $\overrightarrow{F}$ trên đoạn dịch chuyển đó, biết công $A=\overrightarrow{F}\cdot\vec s$ (đơn vị: J). \textit{(0,5 điểm)}
+\end{listEX}
+\loigiai{
+\begin{listEX}[1]
+\item $\left|\overrightarrow{F}\right|^2=F_1^2+F_2^2+2\overrightarrow{F_1}\cdot\overrightarrow{F_2}=300^2+500^2+2\cdot300\cdot500\cos60^\circ=490000$. Vậy $\left|\overrightarrow{F}\right|=700$ N.
+\item $A=\left(\overrightarrow{F_1}+\overrightarrow{F_2}\right)\cdot\vec s=\overrightarrow{F_1}\cdot\vec s+\overrightarrow{F_2}\cdot\vec s$. Vì $\vec s$ cùng hướng $\overrightarrow{F_1}$ nên $\overrightarrow{F_1}\cdot\vec s=300\cdot20=6000$; $\overrightarrow{F_2}\cdot\vec s=500\cdot20\cdot\cos60^\circ=5000$. Vậy $A=11000$ J.
+\end{listEX}}
+\end{bt}
+
+\begin{bt}%%[Ma trận: Định lí Ceva – Menelaus (ngoài YCCĐ của ngân hàng)] \textit{(1,0 điểm)}
+Cho tam giác $ABC$. Điểm $D$ thuộc cạnh $BC$ sao cho $BD=2DC$, điểm $E$ thuộc đoạn $AD$ sao cho $AE=2ED$. Đường thẳng $BE$ cắt $AC$ tại $F$, đường thẳng $CE$ cắt $AB$ tại $K$.
+\begin{listEX}[1]
+\item Tính tỉ số $\dfrac{FA}{FC}$. \textit{(0,5 điểm)}
+\item Tính tỉ số $\dfrac{KA}{KB}$. \textit{(0,5 điểm)}
+\end{listEX}
+\loigiai{
+\begin{listEX}[1]
+\item Áp dụng định lí Menelaus cho tam giác $ADC$ và ba điểm thẳng hàng $B,E,F$: $\dfrac{AE}{ED}\cdot\dfrac{DB}{BC}\cdot\dfrac{CF}{FA}=1$. Vì $\dfrac{AE}{ED}=2$, $\dfrac{DB}{BC}=\dfrac23$ nên $\dfrac{CF}{FA}=\dfrac34$, tức $\dfrac{FA}{FC}=\dfrac43$.
+\item $AD,BF,CK$ đồng quy tại $E$ nên theo định lí Ceva: $\dfrac{KA}{KB}\cdot\dfrac{DB}{DC}\cdot\dfrac{FC}{FA}=1$. Vì $\dfrac{DB}{DC}=2$, $\dfrac{FC}{FA}=\dfrac34$ nên $\dfrac{KA}{KB}=\dfrac23$.
+\end{listEX}}
+\end{bt}
+
+\vspace{0.3cm}
+\hetde
+
+
+\end{document}

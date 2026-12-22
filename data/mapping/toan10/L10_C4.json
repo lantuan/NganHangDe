@@ -1358,5 +1358,12 @@
     "Loai": "Đúng sai",
     "Dang": "Các khái niệm mở đầu; Tổng và hiệu của hai vectơ - câu dẫn hình bình hành tâm O, lục giác đều tâm O cạnh a hoặc tam giác có ba trung điểm: a) bằng nhau, cùng/ngược hướng; b) cùng phương, vectơ đối, tỉ số độ dài; c) tổng, hiệu; d) độ dài tổng, hiệu",
     "ghi_chu": "CLAUDE THEM 16/10/2026 - theo 3 cau mau Dung/Sai co Lan gui (hbh tam O, luc giac deu, tam giac trung diem); moi y >= 3 dung, >= 3 sai, chan tri tinh tu toa do hinh; y c, d lay Bai 8 de bon y tang dan NB, TH, VD, VDC; co Lan duyet lai"
+  },
+  {
+    "id": "L10_C4_TF_E",
+    "content": "Vectơ",
+    "Loai": "Đúng sai",
+    "Dang": "Tích của một vectơ với một số; Vectơ trong mặt phẳng toạ độ; Tích vô hướng của hai vectơ - câu dẫn hình chữ nhật ABCD (AD = a, AB = 2a), M, N trung điểm AB, CD, E = BN cắt AD: a) vectơ bằng, đối, bội nhau; b) phân tích vectơ theo hai vectơ không cùng phương; c) tích vô hướng hai vectơ không chung gốc (góc 45° hoặc 135°); d) toạ độ đỉnh F của hình bình hành hoặc toạ độ trực tâm tam giác không vuông",
+    "ghi_chu": "CLAUDE THEM 22/12/2026 - theo cau mau Dung/Sai co Lan gui (hinh chu nhat ABCD, AD = a, AB = 2a, M, N trung diem, E = BN cat AD); moi y >= 3 dung, >= 3 sai, chan tri tinh tu toa do (phan so chinh xac); y d: F khong nam tren truc, khong co goc vuong / hinh thoi, tam giac khong vuong; co Lan duyet lai"
   }
 ]

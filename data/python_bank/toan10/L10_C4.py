@@ -10614,3 +10614,280 @@ def L10_C4_B11_VD061_SA_A_02(socau, dang=2):
 for _ten in [n for n, v in list(globals().items()) if _re.match(r"L10_C4_B\d+_(?:NB|TH|VDC|VD)\d{3}", n) and callable(v)
              and n not in _HAM_MA_MOI]:
 	globals()[_ten] = _gan_don_vi(_ten, globals()[_ten])
+
+
+# =====================================================================
+# 22/12/2026 - L10_C4_TF_E: DUNG/SAI hinh chu nhat ABCD (AD = a, AB = 2a), M, N la trung diem AB, CD, E = BN cat AD (co Lan
+# gui mau 22/12/2026, lay lam cau Phan II de CK1 Toan 10 chuyen). Bon y TANG DAN: a) NB vecto bang / doi / boi nhau (Bai 9);
+# b) TH phan tich vecto qua hai vecto khong cung phuong (Bai 9); c) TH tich vo huong hai vecto KHONG chung goc, goc 45 do hoac
+# 135 do (Bai 11); d) VD toa do (goc A, Ox = AB, don vi a): tim diem F de tu giac la hinh binh hanh (F khong nam tren
+# truc, khong thanh hinh dac biet) HOAC toa do truc tam cua tam giac KHONG vuong (Bai 10).
+# Moi y co kho >= 3 phat bieu dung, >= 3 phat bieu sai; chan tri DO PYTHON TINH tu toa do (phan so chinh xac), khong go tay.
+# CLAUDE THEM 22/12/2026 - co Lan gui mau; co Lan duyet lai.
+# =====================================================================
+from fractions import Fraction as _FrD
+
+_TFD_P = {"A": (0, 0), "B": (2, 0), "C": (2, 1), "D": (0, 1), "M": (1, 0), "N": (1, 1), "E": (0, 2)}
+_TFD_MA = ("L10_C4_B9_NB043", "L10_C4_B9_TH043", "L10_C4_B11_TH058", "L10_C4_B10_VD054")
+_TFD_TEN = list(_TFD_P)
+_TFD_VT = [(X, Y) for X in _TFD_TEN for Y in _TFD_TEN if X != Y]
+_TFD_BASE = [("A", "B"), ("A", "D"), ("A", "M"), ("A", "E"), ("A", "N"), ("M", "C"), ("M", "N"), ("B", "N")]
+
+
+def _tfd_v(w):
+    X, Y = w
+    return (_FrD(_TFD_P[Y][0] - _TFD_P[X][0]), _FrD(_TFD_P[Y][1] - _TFD_P[X][1]))
+
+
+def _tfd_vt(w):
+    return r"\overrightarrow{%s%s}" % w
+
+
+def _tfd_so(x):
+    x = _FrD(x)
+    if x.denominator == 1:
+        return "%d" % x.numerator
+    return r"%s\dfrac{%d}{%d}" % ("-" if x < 0 else "", abs(x.numerator), x.denominator)
+
+
+def _tfd_hs(k, vec):
+    r"""Hệ số k nhân vectơ (đã có \overrightarrow): 1 -> bỏ, -1 -> dấu trừ."""
+    k = _FrD(k)
+    if k == 1:
+        return vec
+    if k == -1:
+        return "-" + vec
+    return _tfd_so(k) + vec
+
+
+def _tfd_ka(x):
+    """Hệ số đứng trước a, a^2, ...: 1 -> '', -1 -> '-'."""
+    x = _FrD(x)
+    return "" if x == 1 else ("-" if x == -1 else _tfd_so(x))
+
+
+def _tfd_ngoac(x):
+    x = _FrD(x)
+    return "(%s)" % _tfd_so(x) if x < 0 else _tfd_so(x)
+
+
+def _tfd_toa(p):
+    return "(%s;%s)" % (_tfd_so(p[0]), _tfd_so(p[1]))
+
+
+def _tfd_cheo(u, v):
+    return u[0] * v[1] - u[1] * v[0]
+
+
+def _tfd_dot(u, v):
+    return u[0] * v[0] + u[1] * v[1]
+
+
+def _tfd_can(n):
+    n = int(n)
+    r = int(math.isqrt(n))
+    return "%d" % r if r * r == n else r"\sqrt{%d}" % n
+
+
+def _tfd_dong(phat, dung, ly):
+    return (r"{\True %s}" % phat if dung else r"{%s}" % phat, ("Đúng. " if dung else "Sai. ") + ly)
+
+
+def _tfd_ya():
+    """a) NB: u = k v (cùng phương, khác đoạn, không phải hai chiều của cùng một đoạn)."""
+    ds = []
+    for i, u in enumerate(_TFD_VT):
+        for w in _TFD_VT[i + 1:]:
+            if set(u) == set(w):
+                continue
+            U, W = _tfd_v(u), _tfd_v(w)
+            if _tfd_cheo(U, W) != 0:
+                continue
+            k = (U[0] / W[0]) if W[0] != 0 else (U[1] / W[1])
+            if abs(k) not in (1, 2, _FrD(1, 2)):
+                continue
+            ly = r"Chọn hệ trục như đề, đơn vị $a$: $%s=%s$, $%s=%s$, nên $%s=%s%s$." % (
+                _tfd_vt(u), _tfd_toa(U), _tfd_vt(w), _tfd_toa(W), _tfd_vt(u), "" if k == 1 else ("-" if k == -1 else _tfd_so(k)), _tfd_vt(w))
+            ds.append(_tfd_dong("$%s=%s$" % (_tfd_vt(u), _tfd_hs(k, _tfd_vt(w))), True, ly))
+            for kk in (-k, 2 * k, k / 2):
+                if kk != k:
+                    ds.append(_tfd_dong("$%s=%s$" % (_tfd_vt(u), _tfd_hs(kk, _tfd_vt(w))), False,
+                                        ly + r" Hệ số đúng là $%s$." % _tfd_so(k)))
+    return ds
+
+
+def _tfd_yb():
+    """b) TH: W = x U + y V (U, V không cùng phương)."""
+    hs = (-2, -1, 1, 2)
+    ds = []
+    ten_w = {}
+    for w in _TFD_VT:
+        ten_w.setdefault(_tfd_v(w), []).append(w)
+    for i, u in enumerate(_TFD_BASE):
+        for v in _TFD_BASE[i + 1:]:
+            U, V = _tfd_v(u), _tfd_v(v)
+            if _tfd_cheo(U, V) == 0:
+                continue
+            for x in hs:
+                for y in hs:
+                    S = (x * U[0] + y * V[0], x * U[1] + y * V[1])
+                    for w in ten_w.get(S, []):
+                        if w in (u, v) or set(w) == set(u) or set(w) == set(v):
+                            continue
+
+                        def ve(xx, yy):
+                            t2 = _tfd_hs(abs(yy), _tfd_vt(v))
+                            return "%s %s %s" % (_tfd_hs(xx, _tfd_vt(u)), "+" if yy > 0 else "-", t2)
+                        ly = (r"Chọn hệ trục như đề, đơn vị $a$: $%s=%s$, $%s=%s$, $%s=%s$. Ta có $%s\cdot%s+%s\cdot%s=%s$, nên đẳng thức đúng khi hệ số của $%s$ là $%s$ và của $%s$ là $%s$."
+                              % (_tfd_vt(u), _tfd_toa(U), _tfd_vt(v), _tfd_toa(V), _tfd_vt(w), _tfd_toa(S),
+                                 _tfd_ngoac(x), _tfd_toa(U), _tfd_ngoac(y), _tfd_toa(V), _tfd_toa(S), _tfd_vt(u), _tfd_so(x), _tfd_vt(v), _tfd_so(y)))
+                        ds.append(_tfd_dong("$%s=%s$" % (_tfd_vt(w), ve(x, y)), True, ly))
+                        for xx, yy in ((-x, y), (x, -y), (2 * x if abs(x) == 1 else x // 2 or x, y)):
+                            if (xx, yy) != (x, y) and xx != 0:
+                                T = (xx * U[0] + yy * V[0], xx * U[1] + yy * V[1])
+                                if T != S:
+                                    ds.append(_tfd_dong("$%s=%s$" % (_tfd_vt(w), ve(xx, yy)), False, ly))
+    return ds
+
+
+def _tfd_yc():
+    """c) TH: tích vô hướng hai vectơ KHÔNG chung gốc, góc 45° hoặc 135°."""
+    ds = []
+    for u in _TFD_VT:
+        for w in _TFD_VT:
+            if u == w or u[0] == w[0] or set(u) == set(w):
+                continue
+            U, W = _tfd_v(u), _tfd_v(w)
+            du = _tfd_dot(U, U)
+            dw = _tfd_dot(W, W)
+            t = _tfd_dot(U, W)
+            if t == 0 or 2 * t * t != du * dw:
+                continue
+            goc = 45 if t > 0 else 135
+            ly = (r"Chọn hệ trục như đề, đơn vị $a$: $%s=%s$, $%s=%s$, nên $\left|%s\right|=%sa$, $\left|%s\right|=%sa$ và góc giữa hai vectơ bằng $%d^\circ$. "
+                  r"Vậy $%s\cdot%s=%sa\cdot%sa\cdot\cos%d^\circ=%sa^2$."
+                  % (_tfd_vt(u), _tfd_toa(U), _tfd_vt(w), _tfd_toa(W), _tfd_vt(u), _tfd_can(du), _tfd_vt(w), _tfd_can(dw), goc,
+                     _tfd_vt(u), _tfd_vt(w), _tfd_can(du), _tfd_can(dw), goc, _tfd_ka(t)))
+            ds.append(_tfd_dong(r"$%s\cdot%s=%sa^2$" % (_tfd_vt(u), _tfd_vt(w), _tfd_ka(t)), True, ly))
+            for kk in (-t, 2 * t, t / 2):
+                if kk != t:
+                    ds.append(_tfd_dong(r"$%s\cdot%s=%sa^2$" % (_tfd_vt(u), _tfd_vt(w), _tfd_ka(kk)), False, ly))
+    return ds
+
+
+def _tfd_giai2(a1, b1, c1, a2, b2, c2):
+    d = a1 * b2 - a2 * b1
+    return ((c1 * b2 - c2 * b1) / d, (a1 * c2 - a2 * c1) / d)
+
+
+def _tfd_yd():
+    """d) VD tọa độ: đỉnh F của hình bình hành (F không nằm trên trục, không có góc vuông, không là hình thoi) hoặc trực tâm
+    tam giác không vuông (trực tâm không nằm trên trục)."""
+    P = {k: (_FrD(x), _FrD(y)) for k, (x, y) in _TFD_P.items()}
+    ds = []
+    # --- hình bình hành
+    thay = set()
+    for p in _TFD_TEN:
+        for q in _TFD_TEN:
+            for r in _TFD_TEN:
+                if len({p, q, r}) < 3:
+                    continue
+                A_, B_, C_ = P[p], P[q], P[r]
+                if _tfd_cheo((B_[0] - A_[0], B_[1] - A_[1]), (C_[0] - A_[0], C_[1] - A_[1])) == 0:
+                    continue
+                for pos in range(4):
+                    ten = [p, q, r]
+                    ten.insert(pos, "F")
+                    nhan = "".join(ten)
+                    if nhan in thay:
+                        continue
+                    k = ten.index("F")
+                    n1, n2, o = ten[(k - 1) % 4], ten[(k + 1) % 4], ten[(k + 2) % 4]
+                    F = (P[n1][0] + P[n2][0] - P[o][0], P[n1][1] + P[n2][1] - P[o][1])
+                    if F[0] == 0 or F[1] == 0 or F in P.values():
+                        continue
+                    s1 = (P[n1][0] - P[o][0], P[n1][1] - P[o][1])      # hai cạnh kề đỉnh o
+                    s2 = (P[n2][0] - P[o][0], P[n2][1] - P[o][1])
+                    if _tfd_dot(s1, s2) == 0 or _tfd_dot(s1, s1) == _tfd_dot(s2, s2):
+                        continue                                       # hình chữ nhật / hình thoi: quá dễ đoán
+                    thay.add(nhan)
+                    sai_ = [(P[a][0] + P[b][0] - P[c][0], P[a][1] + P[b][1] - P[c][1]) for a, b, c in ((p, q, r), (p, r, q), (q, r, p))]
+                    sai_ = [s for s in sai_ if s != F]
+                    V1, V4 = ten[0], ten[3]
+                    ly = (r"Tứ giác $%s$ là hình bình hành $\Leftrightarrow\overrightarrow{%s%s}=\overrightarrow{%s%s}$. Với $F(x;y)$ và toạ độ các đỉnh đã biết (đơn vị $a$) ta được $F%s$."
+                          % (nhan, V1, ten[1], V4, ten[2], _tfd_toa(F)))
+                    ds.append(_tfd_dong(r"Điểm $F$ sao cho $%s$ là hình bình hành có toạ độ $%s$" % (nhan, _tfd_toa(F)), True, ly))
+                    for s in sai_ + [(F[1], F[0]), (-F[0], F[1])]:
+                        if s != F and s[0] != 0 and s[1] != 0:
+                            ds.append(_tfd_dong(r"Điểm $F$ sao cho $%s$ là hình bình hành có toạ độ $%s$" % (nhan, _tfd_toa(s)), False, ly))
+    # --- trực tâm tam giác không vuông
+    for i, p in enumerate(_TFD_TEN):
+        for j in range(i + 1, 7):
+            for k in range(j + 1, 7):
+                q, r = _TFD_TEN[j], _TFD_TEN[k]
+                A_, B_, C_ = P[p], P[q], P[r]
+                u, v, w = (B_[0] - A_[0], B_[1] - A_[1]), (C_[0] - A_[0], C_[1] - A_[1]), (C_[0] - B_[0], C_[1] - B_[1])
+                if _tfd_cheo(u, v) == 0 or _tfd_dot(u, v) == 0 or _tfd_dot((-u[0], -u[1]), w) == 0 or _tfd_dot((-v[0], -v[1]), (-w[0], -w[1])) == 0:
+                    continue
+                a1, b1 = B_[0] - C_[0], B_[1] - C_[1]
+                c1 = a1 * A_[0] + b1 * A_[1]
+                a2, b2 = A_[0] - C_[0], A_[1] - C_[1]
+                c2 = a2 * B_[0] + b2 * B_[1]
+                H = _tfd_giai2(a1, b1, c1, a2, b2, c2)
+                if H[0] == 0 or H[1] == 0 or H in P.values() or max(H[0].denominator, H[1].denominator) > 3:
+                    continue
+                G = ((A_[0] + B_[0] + C_[0]) / 3, (A_[1] + B_[1] + C_[1]) / 3)
+                Ow = _tfd_giai2(2 * (B_[0] - A_[0]), 2 * (B_[1] - A_[1]), B_[0] ** 2 + B_[1] ** 2 - A_[0] ** 2 - A_[1] ** 2,
+                                2 * (C_[0] - A_[0]), 2 * (C_[1] - A_[1]), C_[0] ** 2 + C_[1] ** 2 - A_[0] ** 2 - A_[1] ** 2)
+                ly = (r"Chọn hệ trục như đề, đơn vị $a$: $%s%s$, $%s%s$, $%s%s$; tam giác không vuông. Trực tâm $H(x;y)$ thoả "
+                      r"$\overrightarrow{%sH}\cdot\overrightarrow{%s%s}=0$ và $\overrightarrow{%sH}\cdot\overrightarrow{%s%s}=0$, suy ra $H%s$."
+                      % (p, _tfd_toa(A_), q, _tfd_toa(B_), r, _tfd_toa(C_), p, r, q, q, r, p, _tfd_toa(H)))
+                nhan = p + q + r
+                ds.append(_tfd_dong(r"Trực tâm của tam giác $%s$ có toạ độ $%s$" % (nhan, _tfd_toa(H)), True, ly))
+                for s in (G, Ow, (H[1], H[0]), (-H[0], H[1])):
+                    if s != H and s[0] != 0 and s[1] != 0:
+                        ds.append(_tfd_dong(r"Trực tâm của tam giác $%s$ có toạ độ $%s$" % (nhan, _tfd_toa(s)), False, ly))
+    return ds
+
+
+def _tfd_tikz():
+    return "\n".join([
+        r"\begin{tikzpicture}[>=stealth,x=1cm,y=1cm,thick,scale=0.9]",
+        r"\coordinate (A) at (0,0); \coordinate (B) at (4,0); \coordinate (C) at (4,2); \coordinate (D) at (0,2);",
+        r"\coordinate (M) at (2,0); \coordinate (N) at (2,2); \coordinate (E) at (0,4);",
+        r"\draw (A)--(B)--(C)--(D)--cycle; \draw (D)--(E); \draw (B)--(E); \draw (M)--(N);",
+        r"\foreach \P/\pos in {A/below left,B/below right,C/right,D/left,M/below,N/above right,E/above}{\fill[black] (\P) circle[radius=1.4pt] node[\pos]{\footnotesize $\P$};}",
+        r"\end{tikzpicture}"])
+
+
+_TFD_KHO = None
+
+
+def _tfd_kho():
+    global _TFD_KHO
+    if _TFD_KHO is None:
+        _TFD_KHO = [_tfd_ya(), _tfd_yb(), _tfd_yc(), _tfd_yd()]
+    return _TFD_KHO
+
+
+def L10_C4_TF_E_01(socau, socot=1):
+    r"""Đúng/Sai hình chữ nhật $ABCD$ ($AD=a$, $AB=2a$), $M$, $N$ trung điểm $AB$, $CD$, $E=BN\cap AD$.
+    a) NB $\vec u=k\vec v$; b) TH phân tích vectơ; c) TH tích vô hướng (không chung gốc, góc $45^\circ$/$135^\circ$);
+    d) VD toạ độ: đỉnh $F$ của hình bình hành hoặc trực tâm tam giác không vuông. Chân trị do Python tính từ toạ độ.
+
+    CLAUDE THEM 22/12/2026 - co Lan gui mau; co Lan duyet lai."""
+    cauTF = ""
+    debai = (r"Cho hình chữ nhật $ABCD$ có $AD=a$, $AB=2a$. Gọi $M$, $N$ lần lượt là trung điểm của $AB$ và $CD$; đường thẳng $BN$ cắt đường thẳng $AD$ tại $E$. "
+             r"Chọn hệ trục $Oxy$ có gốc $O\equiv A$, $B$ thuộc tia $Ox$, $C$ thuộc góc phần tư thứ nhất, đơn vị độ dài bằng $a$. "
+             r"Xét tính đúng sai của các khẳng định sau:")
+    for _ in range(socau):
+        kho = []
+        for ma, y in zip(_TFD_MA, _tfd_kho()):
+            dung, sai = [x for x in y if r"\True" in x[0]], [x for x in y if r"\True" not in x[0]]
+            dung = list({t: (t, l) for t, l in dung}.values())
+            sai = list({t: (t, l) for t, l in sai}.values())
+            random.shuffle(dung)
+            random.shuffle(sai)
+            kho.append([(y_dung(ma, t), l) for t, l in dung[:4]] + [(y_sai(ma, 0, t), l) for t, l in sai[:4]])
+        cauTF += TF_baitoan_du(debai, kho, _tfd_tikz(), 0, socot)
+    return cauTF

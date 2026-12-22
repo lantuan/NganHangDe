@@ -1,0 +1,365 @@
+\documentclass[12pt,a4paper,oneside]{book}
+\usepackage{amsmath, amssymb, fancyhdr, wasysym,tabvar}
+\usepackage{tkz-euclide,tikz-3dplot, tikz,tkz-tab}
+\usepackage[many]{tcolorbox}
+\usepackage{pgf}
+\usetikzlibrary{shapes.geometric,arrows,snakes,calc,intersections,angles}
+\usepackage[tikz]{bclogo}
+\usepackage{pgfplots}
+\usepgfplotslibrary{fillbetween}
+\usetikzlibrary{patterns}
+\pgfplotsset{compat=1.9}
+\usepackage[top=1cm, bottom=1.5cm, left=1cm, right=1cm]{geometry}
+\usepackage[hidelinks,unicode]{hyperref}
+% Dau phay thap phan kieu Viet Nam: $0,7$ in ra "0,7" chu khong
+% phai "0, 7". Goi icomma thuoc bo 'was' cua TeX Live.
+% Boc trong IfFileExists de neu may nao thieu goi thi van dich duoc.
+\IfFileExists{icomma.sty}{\usepackage{icomma}}{}
+\usepackage{esvect}
+\def\vec{\vv}
+\def\overrightarrow{\vv}
+
+\usepackage{esvect,pgfplots,mathrsfs,tkz-euclide}
+
+%Lenh cua goi mathrsfs
+\DeclareSymbolFont{rsfs}{U}{rsfs}{m}{n}
+\DeclareSymbolFontAlphabet{\mathscr}{rsfs}
+%Lenh cung
+\DeclareSymbolFont{largesymbols}{OMX}{yhex}{m}{n}
+\DeclareMathAccent{\wideparen}{\mathord}{largesymbols}{"F3}
+%Lenh song song
+\DeclareSymbolFont{symbolsC}{U}{txsyc}{m}{n}
+\DeclareMathSymbol{\varparallel}{\mathrel}{symbolsC}{9}
+\DeclareMathSymbol{\parallel}{\mathrel}{symbolsC}{9}
+%He hoac, he va
+\newcommand{\hoac}[1]{
+\left[\begin{aligned}#1\end{aligned}\right.}
+\newcommand{\heva}[1]{
+\left\{\begin{aligned}#1\end{aligned}\right.}
+%Gian dong
+\renewcommand{\baselinestretch}{1.4}
+%Goi ex_test - option truyen dong theo yeu cau (dethi | loigiai)
+\usepackage[loigiai]{ex_test}
+
+% Cau TU LUAN khong duoc co o dien dap an.
+% ex_test dinh nghia \SA[n]{dapan} = \shortans[n]{dapan}, tuc la ve ra
+% day o vuong "KQ: []{}[][]" - thu do chi danh cho cau TRA LOI NGAN.
+% Nhung TL_answer_const / TL_answer_text trong data/python_bank/math_type.py
+% lai gan \SA[4]{...} vao sau moi y cua cau tu luan, nen cau tu luan cung
+% moc ra cai o ay (co Lan bao 29/09/2026). Hoc sinh lam tu luan tren giay,
+% khong dien vao o; hon nua dap an tu luan hay la chu ("Dung", "Sai", mot
+% tap hop) ma o vuong thi chi vua may chu so - nhin rat sai.
+% KHONG sua math_type.py (quy tac cua co Lan). Chi can o DAY bao LaTeX
+% nuot lenh \SA di la xong, ca de lan ban co loi giai:
+%   - \shortans van nguyen ven -> PHAN III (tra loi ngan) van co o nhu cu.
+%   - Chuoi "\SA[4]{...}" van con trong tep .tex nen web va bo cham bai
+%     (app/services/answer_parser_service.py) van doc duoc dap an.
+% Dap an tu luan van hien day du trong phan \loigiai.
+\renewcommand{\SA}[2][]{}
+
+% Cac y cua cau TU LUAN phai la a), b), c)... (co Lan chot 29/09/2026).
+% TL_answer_const / TL_answer_text (math_type.py - KHONG sua) viet
+% \begin{listEX}[dong]; trong ex_test.sty so 1 o day lai nghia la "danh so
+% 1, 2, 3" (dong=1 -> "1", "2") con so khac la so COT voi nhan a). Hai y
+% nghia chong nhau nen tu luan 1 cot bi danh so 1, 2. Dinh nghia lai: doi
+% so dau = so cot, nhan luon la a), b) in dam. listEX chi co math_type
+% dung (cau tu luan + loi giai cua no) nen khong anh huong cau khac.
+\RenewDocumentEnvironment{listEX}{ O{1} O{} }{\GiamKhoangTrangThua\begin{taskEX}[counter-format=tsk[a]), label-bold](#1)}{\end{taskEX}}
+
+\newcommand{\hetde}{\centerline{\rule[0.5ex]{2cm}{1pt} HẾT \rule[0.5ex]{2cm}{1pt}}}
+
+%Tieu de - ban rut gon cho web tu dong sinh de
+%#1: tong so trang | #2: tieu de rieng | #3: lop
+\newcommand{\tieude}[3]{
+\noindent
+%Trai
+\begin{minipage}[b]{8.5cm}
+\centerline{\textbf{\fontsize{11}{0}\selectfont TRƯỜNG THPT CHUYÊN HÙNG VƯƠNG}}
+\centerline{(\textit{Đề thi có #1\ trang})}
+\end{minipage}\hspace{1.5cm}
+%Phai
+\begin{minipage}[b]{9cm}
+\centerline{\textbf{\fontsize{11}{0}\selectfont #2}}
+\centerline{\textbf{\fontsize{11}{0}\selectfont NĂM HỌC 2026-2027}}
+\centerline{\textbf{\fontsize{11}{0}\selectfont MÔN TOÁN, LỚP #3}}
+\end{minipage}\\
+\vspace{0.4cm}
+}
+
+%Lenh dung cho trac nghiem cham tay
+\newcommand*\circletext[1]{\tikz[baseline=(char.base)]{
+\node[shape=circle,draw,inner sep=0.5pt] (char) {\fontsize{10}{0}\selectfont\textcolor{gray!40}#1};}}
+\newcommand*\fillcircletext[1]{\tikz[baseline=(char.base)]{
+\node[shape=circle,draw,fill=black,inner sep=0.6pt] (char) {\fontsize{10}{0}\selectfont#1};}}
+%chan trang - #1: tong trang, #2: chuoi ma de da ghep san (rong neu hoc sinh)
+\newcommand{\chantrang}[2]{\rfoot{Trang \thepage/#1#2}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+
+% SUA 2026-09-15: phan tieu de / ho ten - ma de / chan trang / het de
+% da chuyen HET sang Python (exam_assembler_service.py) de mot tep .tex
+% chua duoc NHIEU MA DE, moi ma de mot khoi day du va tu sang trang.
+% O day chi con cho dat noi dung.
+\begin{document}
+
+\tieude{4}{ĐỀ KIỂM TRA CUỐI KÌ 1 – TOÁN 10 CHUYÊN}{10}
+
+\noindent\textit{Thời gian làm bài: 90 phút (không kể thời gian phát đề)} \hfill Họ và tên: \dotfill\ Lớp: \dotfill
+
+\vspace{0.2cm}
+\noindent\textbf{PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn.} \textit{Thí sinh trả lời từ câu 1 đến câu 12. Mỗi câu chỉ chọn một phương án.}
+\setcounter{ex}{0}
+
+\begin{ex}%%[L10_C1_B1_NB013_MC_A]
+Mệnh đề phủ định của mệnh đề ``$\forall x\in\mathbb{R},\ x^2+x+1>0$'' là
+\choice
+{$\forall x\in\mathbb{R},\ x^2+x+1\le 0$}
+{\True $\exists x\in\mathbb{R},\ x^2+x+1\le 0$}
+{$\exists x\in\mathbb{R},\ x^2+x+1< 0$}
+{$\forall x\in\mathbb{R},\ x^2+x+1< 0$}
+\loigiai{Phủ định của $\forall$ là $\exists$, phủ định của ``$>$'' là ``$\le$''. Vậy đáp án B.}
+\end{ex}
+
+\begin{ex}%%[L10_C1_B2_NB017_MC_A]
+Cho tập hợp $A=\left\{x\in\mathbb{Z}\mid |x-1|\le 2\right\}$. Số tập con của $A$ là
+\choice
+{$5$}
+{$25$}
+{$31$}
+{\True $32$}
+\loigiai{$|x-1|\le2\Leftrightarrow -1\le x\le 3$, nên $A=\{-1;0;1;2;3\}$ có $5$ phần tử. Số tập con là $2^5=32$.}
+\end{ex}
+
+\begin{ex}%%[L10_C2_B3_NB022_MC_A]
+Bất phương trình nào sau đây là bất phương trình bậc nhất hai ẩn?
+\choice
+{$x+y^2<3$}
+{\True $3x-2y\ge 5$}
+{$xy+1>0$}
+{$x^3-y\le 0$}
+\loigiai{Bất phương trình bậc nhất hai ẩn có dạng $ax+by\le c$ (hoặc $<,\ge,>$) với $a,b$ không đồng thời bằng $0$. Chỉ có $3x-2y\ge5$ thoả mãn.}
+\end{ex}
+
+\begin{ex}%%[L10_C2_B4_NB026_MC_A]
+Hệ nào sau đây là hệ bất phương trình bậc nhất hai ẩn?
+\choice
+{$\heva{x+y&>1\\ x^2-y&<0}$}
+{\True $\heva{2x-y&\ge 1\\ x+3y&<4}$}
+{$\heva{xy&>1\\ x-y&\le 2}$}
+{$\heva{x+y^2&\le 3\\ x&\ge 0}$}
+\loigiai{Hệ ở phương án B gồm hai bất phương trình bậc nhất hai ẩn. Các hệ còn lại có chứa $x^2$, $xy$ hoặc $y^2$.}
+\end{ex}
+
+\begin{ex}%%[L10_C3_B5_NB029_MC_A]
+Giá trị của $\cos150^\circ$ bằng
+\choice
+{\True $-\dfrac{\sqrt3}{2}$}
+{$\dfrac{\sqrt3}{2}$}
+{$-\dfrac12$}
+{$\dfrac12$}
+\loigiai{$\cos150^\circ=-\cos30^\circ=-\dfrac{\sqrt3}{2}$.}
+\end{ex}
+
+\begin{ex}%%[L10_C3_B6_NB032_MC_A]
+Cho tam giác $ABC$ có $BC=a$, $CA=b$, $AB=c$. Khẳng định nào sau đây đúng?
+\choice
+{$\cos C=\dfrac{a^2+c^2-b^2}{2ac}$}
+{$\cos C=\dfrac{a^2+b^2+c^2}{2ab}$}
+{\True $\cos C=\dfrac{a^2+b^2-c^2}{2ab}$}
+{$\cos C=\dfrac{b^2+c^2-a^2}{2bc}$}
+\loigiai{Định lí côsin: $c^2=a^2+b^2-2ab\cos C$, suy ra $\cos C=\dfrac{a^2+b^2-c^2}{2ab}$.}
+\end{ex}
+
+\begin{ex}%%[L10_C4_B7_NB038_MC_A]
+Cho lục giác đều $ABCDEF$ tâm $O$. Có bao nhiêu vectơ khác $\overrightarrow{OA}$, bằng $\overrightarrow{OA}$ và có điểm đầu, điểm cuối thuộc tập $\{A;B;C;D;E;F;O\}$?
+\choice
+{$2$}
+{\True $3$}
+{$4$}
+{$5$}
+\loigiai{Các vectơ thoả mãn là $\overrightarrow{DO}$, $\overrightarrow{CB}$, $\overrightarrow{EF}$ (cùng hướng, cùng độ dài với $\overrightarrow{OA}$). Có $3$ vectơ.}
+\end{ex}
+
+\begin{ex}%%[L10_C4_B8_NB040_MC_A]
+Cho hình bình hành $ABCD$ có tâm $O$. Khẳng định nào sau đây \textbf{sai}?
+\choice
+{$\overrightarrow{AB}+\overrightarrow{AD}=\overrightarrow{AC}$}
+{$\overrightarrow{OA}+\overrightarrow{OC}=\vec 0$}
+{$\overrightarrow{AB}+\overrightarrow{CD}=\vec 0$}
+{\True $\overrightarrow{AB}-\overrightarrow{AD}=\overrightarrow{BD}$}
+\loigiai{Ta có $\overrightarrow{AB}-\overrightarrow{AD}=\overrightarrow{DB}\ne\overrightarrow{BD}$. Ba khẳng định còn lại đúng (quy tắc hình bình hành, $O$ là trung điểm $AC$, $\overrightarrow{CD}=-\overrightarrow{AB}$).}
+\end{ex}
+
+\begin{ex}%%[L10_C4_B9_NB048_MC_A]
+Cho tam giác $ABC$ có trọng tâm $G$ và $M$ là điểm bất kì. Khẳng định nào sau đây đúng?
+\choice
+{$\overrightarrow{MA}+\overrightarrow{MB}+\overrightarrow{MC}=\overrightarrow{MG}$}
+{$\overrightarrow{MA}+\overrightarrow{MB}+\overrightarrow{MC}=2\overrightarrow{MG}$}
+{\True $\overrightarrow{MA}+\overrightarrow{MB}+\overrightarrow{MC}=3\overrightarrow{MG}$}
+{$\overrightarrow{MA}+\overrightarrow{MB}+\overrightarrow{MC}=3\overrightarrow{GM}$}
+\loigiai{Từ $\overrightarrow{GA}+\overrightarrow{GB}+\overrightarrow{GC}=\vec0$ suy ra $\overrightarrow{MA}+\overrightarrow{MB}+\overrightarrow{MC}=3\overrightarrow{MG}$.}
+\end{ex}
+
+\begin{ex}%%[L10_C4_B10_NB049_MC_A]
+Trong mặt phẳng $Oxy$, cho $\vec u=3\vec j-5\vec i$. Toạ độ của $\vec u$ là
+\choice
+{$(3;-5)$}
+{\True $(-5;3)$}
+{$(5;3)$}
+{$(3;5)$}
+\loigiai{$\vec u=-5\vec i+3\vec j$ nên $\vec u=(-5;3)$.}
+\end{ex}
+
+\begin{ex}%%[L10_C5_B12_NB064_MC_A]
+Số gần đúng $a=2{,}7$ có độ chính xác $d=0{,}05$. Giá trị đúng $\overline{a}$ thoả mãn
+\choice
+{\True $2{,}65\le\overline{a}\le 2{,}75$}
+{$2{,}7\le\overline{a}\le 2{,}75$}
+{$2{,}6\le\overline{a}\le 2{,}8$}
+{$2{,}7\le\overline{a}\le 2{,}8$}
+\loigiai{$|\overline{a}-a|\le d\Leftrightarrow a-d\le\overline{a}\le a+d$, tức $2{,}65\le\overline{a}\le2{,}75$.}
+\end{ex}
+
+\begin{ex}%%[L10_C5_B12_NB065_MC_A]
+Số gần đúng $a=120$ có độ chính xác $d=0{,}6$. Sai số tương đối $\delta_a$ của $a$ không vượt quá
+\choice
+{\True $0{,}5\%$}
+{$0{,}05\%$}
+{$5\%$}
+{$0{,}6\%$}
+\loigiai{$\delta_a=\dfrac{\Delta_a}{|a|}\le\dfrac{d}{|a|}=\dfrac{0{,}6}{120}=0{,}005=0{,}5\%$.}
+\end{ex}
+
+\vspace{0.3cm}
+\noindent\textbf{PHẦN II. Câu trắc nghiệm đúng sai.} \textit{Thí sinh trả lời câu 1 và câu 2. Trong mỗi ý a), b), c), d) ở mỗi câu, thí sinh chọn đúng hoặc sai.}
+\setcounter{ex}{0}
+
+\begin{ex}%%[L10_C4_TF_A | a: NB043 · b: NB044 · c: TH058 · d: VD054]
+Cho hình chữ nhật $ABCD$ có $AD=a$, $AB=2a$. Gọi $M$, $N$ lần lượt là trung điểm của $AB$ và $CD$; đường thẳng $BN$ cắt đường thẳng $AD$ tại $E$ (hình vẽ). Chọn hệ trục $Oxy$ có gốc $O\equiv A$, $B$ thuộc tia $Ox$, $C$ thuộc góc phần tư thứ nhất, đơn vị độ dài bằng $a$.
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+\coordinate (A) at (0,0); \coordinate (B) at (4,0); \coordinate (C) at (4,2); \coordinate (D) at (0,2);
+\coordinate (M) at (2,0); \coordinate (N) at (2,2); \coordinate (E) at (0,4);
+\draw (A)--(B)--(C)--(D)--cycle; \draw (D)--(E); \draw (B)--(E); \draw (M)--(N);
+\foreach \P/\pos in {A/below left,B/below right,C/right,D/left,M/below,N/above right,E/above}{\fill (\P) circle(1.2pt) node[\pos]{$\P$};}
+\end{tikzpicture}
+\end{center}
+\choiceTFt
+{$\overrightarrow{AD}=2\overrightarrow{MN}$}
+{\True $\overrightarrow{AC}=\overrightarrow{AD}+2\overrightarrow{AM}$}
+{$\overrightarrow{AN}\cdot\overrightarrow{CD}=2a^2$}
+{\True Trực tâm của tam giác $AMC$ có toạ độ $(2;-2)$}
+\loigiai{
+\begin{itemchoice}
+\itemch Sai. $\overrightarrow{AD}$ và $\overrightarrow{MN}$ cùng hướng, cùng độ dài $a$ nên $\overrightarrow{AD}=\overrightarrow{MN}$.
+\itemch Đúng. $\overrightarrow{AC}=\overrightarrow{AB}+\overrightarrow{AD}=2\overrightarrow{AM}+\overrightarrow{AD}$.
+\itemch Sai. $AN=\sqrt{a^2+a^2}=a\sqrt2$, $CD=2a$, góc giữa $\overrightarrow{AN}$ và $\overrightarrow{CD}$ là $135^\circ$ (vì $\overrightarrow{AN}$ hợp với $\overrightarrow{AB}$ góc $45^\circ$ còn $\overrightarrow{CD}$ ngược hướng $\overrightarrow{AB}$). Vậy $\overrightarrow{AN}\cdot\overrightarrow{CD}=a\sqrt2\cdot2a\cdot\cos135^\circ=-2a^2$.
+\itemch Đúng. $A(0;0)$, $M(1;0)$, $C(2;1)$. Tam giác $AMC$ không vuông. Trực tâm $H(x;y)$: $\overrightarrow{AH}\cdot\overrightarrow{MC}=0\Leftrightarrow x+y=0$; $\overrightarrow{CH}\cdot\overrightarrow{AM}=0\Leftrightarrow x-2=0$. Suy ra $H(2;-2)$.
+\end{itemchoice}}
+\end{ex}
+
+\begin{ex}%%[L10_C5_TF_A | a: TH073 (ma trận: Biết) · b: TH079 · c: TH083 · d: VD077]
+Điểm kiểm tra của $10$ học sinh được ghi lại như sau: $5;\ 6;\ 6;\ 7;\ 7;\ 7;\ 8;\ 8;\ 8;\ 8$.
+\choiceTFt
+{\True Số trung bình cộng bằng $7$ và mốt bằng $8$}
+{Khoảng biến thiên của mẫu số liệu bằng $4$}
+{\True Nếu thêm giá trị $20$ vào mẫu thì khoảng tứ phân vị không đổi, còn khoảng biến thiên tăng thêm $12$}
+{\True Nếu thêm vào mẫu một giá trị $x$ bất kì thì trung vị của mẫu mới luôn bằng $7$}
+\loigiai{
+\begin{itemchoice}
+\itemch Đúng. $\overline{x}=\dfrac{70}{10}=7$; giá trị $8$ xuất hiện nhiều nhất ($4$ lần).
+\itemch Sai. $R=8-5=3$.
+\itemch Đúng. Mẫu ban đầu: $Q_1=6$, $Q_3=8$, $\Delta_Q=2$, $R=3$. Thêm $20$ ($11$ giá trị): $Q_1=6$, $Q_3=8$ nên $\Delta_Q=2$ không đổi; $R=20-5=15$, tăng $12$.
+\itemch Đúng. Mẫu mới có $11$ giá trị, trung vị là giá trị thứ $6$. Sắp xếp mẫu cũ $a_1\le\dots\le a_{10}$ có $a_5=a_6=7$. Nếu $x\le7$ thì giá trị thứ $6$ của mẫu mới là $a_5=7$; nếu $x\ge7$ thì là $a_6=7$.
+\end{itemchoice}}
+\end{ex}
+
+\vspace{0.3cm}
+\noindent\textbf{PHẦN III. Câu trắc nghiệm trả lời ngắn.} \textit{Thí sinh trả lời từ câu 1 đến câu 4.}
+\setcounter{ex}{0}
+
+\begin{ex}%%[L10_C1_B2_TH018_SA_A]
+Gọi $A$ là tập hợp các số nguyên dương $n\le100$ chia hết cho $2$ hoặc chia hết cho $3$, $B$ là tập hợp các số nguyên dương $n\le 100$ chia hết cho $5$. Tập $A\setminus B$ có bao nhiêu phần tử?
+\shortans{54}
+\loigiai{$|A|=50+33-16=67$. $A\cap B$ gồm các số chia hết cho $10$ hoặc $15$: $10+6-3=13$ (các bội của $30$ bị đếm hai lần). Vậy $|A\setminus B|=67-13=54$.}
+\end{ex}
+
+\begin{ex}%%[L10_C3_B6_VD036_SA_A_01]
+Để đo chiều rộng một khúc sông thẳng, người ta chọn hai điểm $A$, $B$ trên cùng một bờ sao cho $AB=100$ m, rồi chọn điểm $C$ ở bờ đối diện. Đo được $\widehat{CAB}=60^\circ$, $\widehat{CBA}=45^\circ$. Chiều rộng khúc sông (khoảng cách từ $C$ đến đường thẳng $AB$) là bao nhiêu mét? (làm tròn kết quả đến hàng phần mười)
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\draw[thick] (-1,0)--(7,0); \draw[thick] (-1,2.4)--(7,2.4);
+\coordinate (A) at (0,0); \coordinate (B) at (6,0); \coordinate (C) at (2.2,2.4);
+\draw (A)--(C)--(B); \draw[dashed] (C)--(2.2,0);
+\fill (A) circle(1.5pt) node[below]{$A$}; \fill (B) circle(1.5pt) node[below]{$B$}; \fill (C) circle(1.5pt) node[above]{$C$};
+\end{tikzpicture}
+\end{center}
+\shortans{63,4}
+\loigiai{Gọi $H$ là chân đường cao kẻ từ $C$, $CH=h$. Khi đó $AH=h\cot60^\circ$, $BH=h\cot45^\circ$ nên $AB=h(\cot60^\circ+\cot45^\circ)=h\left(\dfrac1{\sqrt3}+1\right)$.\\
+Suy ra $h=\dfrac{100}{1+\frac1{\sqrt3}}\approx63{,}4$ (m).}
+\end{ex}
+
+\begin{ex}%%[L10_C4_B11_TH058_SA_A]
+Cho tam giác $ABC$ có $AB=5$, $AC=8$, $\widehat{BAC}=60^\circ$. Điểm $M$ thuộc đoạn $BC$ sao cho $4MB=3MC$. Tính $\overrightarrow{AM}\cdot\overrightarrow{BC}$.
+\shortans{16}
+\loigiai{$4MB=3MC\Rightarrow\overrightarrow{BM}=\dfrac37\overrightarrow{BC}$, nên $\overrightarrow{AM}=\dfrac47\overrightarrow{AB}+\dfrac37\overrightarrow{AC}$. Có $\overrightarrow{AB}\cdot\overrightarrow{AC}=5\cdot8\cdot\dfrac12=20$.\\
+$\overrightarrow{AM}\cdot\overrightarrow{BC}=\left(\dfrac47\overrightarrow{AB}+\dfrac37\overrightarrow{AC}\right)\left(\overrightarrow{AC}-\overrightarrow{AB}\right)=-\dfrac47AB^2+\dfrac37AC^2-\dfrac17\overrightarrow{AB}\cdot\overrightarrow{AC}=-\dfrac{100}7+\dfrac{192}7-\dfrac{20}7=16$.}
+\end{ex}
+
+\begin{ex}%%[L10_C5_B14_TH081_SA_A]
+Cho mẫu số liệu $2;\ 4;\ 6;\ 8;\ 10$. Thay mỗi giá trị $x$ của mẫu bằng $3x-1$ được mẫu số liệu mới. Phương sai của mẫu mới bằng bao nhiêu?
+\shortans{72}
+\loigiai{Mẫu mới: $5;\ 11;\ 17;\ 23;\ 29$, số trung bình $\overline{x}=17$. Phương sai $s^2=\dfrac{12^2+6^2+0+6^2+12^2}{5}=72$.\\
+(Cách khác: phương sai mẫu cũ là $8$, mẫu mới nhân $3^2$, được $72$.)}
+\end{ex}
+
+\vspace{0.3cm}
+\noindent\textbf{PHẦN IV. Tự luận.}
+\setcounter{bt}{0}
+
+\begin{bt}%%[L10_C4_B10_TH051 · TH053 · TH052_TL_A] \textit{(1,0 điểm)}
+Trong mặt phẳng $Oxy$, cho ba điểm $A(1;3)$, $B(-2;-1)$, $C(5;0)$.
+\begin{listEX}[1]
+\item Chứng minh tam giác $ABC$ vuông cân tại $A$. \textit{(0,5 điểm)}
+\item Tìm toạ độ điểm $D$ để tứ giác $ABDC$ là hình vuông. \textit{(0,5 điểm)}
+\end{listEX}
+\loigiai{
+\begin{listEX}[1]
+\item $\overrightarrow{AB}=(-3;-4)$, $\overrightarrow{AC}=(4;-3)$. $\overrightarrow{AB}\cdot\overrightarrow{AC}=-12+12=0$ nên $AB\perp AC$; $AB=AC=5$. Vậy tam giác $ABC$ vuông cân tại $A$.
+\item $ABDC$ là hình vuông $\Leftrightarrow$ $ABDC$ là hình bình hành có $\widehat{A}=90^\circ$, $AB=AC$ $\Leftrightarrow\overrightarrow{AD}=\overrightarrow{AB}+\overrightarrow{AC}=(1;-7)$. Suy ra $D(2;-4)$.
+\end{listEX}}
+\end{bt}
+
+\begin{bt}%%[L10_C4_B11_TH059 · VD061_TL_A] \textit{(1,0 điểm)}
+Cho tam giác $ABC$ có trọng tâm $G$ và $M$ là điểm bất kì.
+\begin{listEX}[1]
+\item Chứng minh $MA^2+MB^2+MC^2=3MG^2+GA^2+GB^2+GC^2$. \textit{(0,5 điểm)}
+\item Cho tam giác $ABC$ có $AB=5$, $AC=8$, $\widehat{BAC}=60^\circ$. Tìm tập hợp các điểm $M$ thoả mãn $MA^2+MB^2+MC^2=70$. \textit{(0,5 điểm)}
+\end{listEX}
+\loigiai{
+\begin{listEX}[1]
+\item $MA^2=\left(\overrightarrow{MG}+\overrightarrow{GA}\right)^2=MG^2+GA^2+2\overrightarrow{MG}\cdot\overrightarrow{GA}$; tương tự cho $MB^2$, $MC^2$. Cộng lại, do $\overrightarrow{GA}+\overrightarrow{GB}+\overrightarrow{GC}=\vec0$ nên $2\overrightarrow{MG}\cdot\left(\overrightarrow{GA}+\overrightarrow{GB}+\overrightarrow{GC}\right)=0$, suy ra điều phải chứng minh.
+\item $BC^2=25+64-2\cdot5\cdot8\cdot\dfrac12=49$. Lần lượt cho $M\equiv A,B,C$ trong câu a) rồi cộng lại: $2\left(AB^2+BC^2+CA^2\right)=6\left(GA^2+GB^2+GC^2\right)$, suy ra $GA^2+GB^2+GC^2=\dfrac{25+49+64}{3}=46$. Khi đó $3MG^2+46=70\Leftrightarrow MG^2=8\Leftrightarrow MG=2\sqrt2$. Vậy tập hợp $M$ là đường tròn tâm $G$, bán kính $2\sqrt2$.
+\end{listEX}}
+\end{bt}
+
+\begin{bt}%%[Ma trận: Định lí Ceva – Menelaus (ngoài YCCĐ của ngân hàng)] \textit{(1,0 điểm)}
+Cho tam giác $ABC$. Điểm $M$ thuộc cạnh $BC$ sao cho $BM=\dfrac13BC$, điểm $N$ thuộc cạnh $AC$ sao cho $NA=2NC$. Gọi $I$ là giao điểm của $AM$ và $BN$.
+\begin{listEX}[1]
+\item Tính tỉ số $\dfrac{IA}{IM}$. \textit{(0,5 điểm)}
+\item Đường thẳng $CI$ cắt $AB$ tại $P$. Tính tỉ số $\dfrac{PA}{PB}$. \textit{(0,5 điểm)}
+\end{listEX}
+\loigiai{
+\begin{listEX}[1]
+\item Áp dụng định lí Menelaus cho tam giác $AMC$ với ba điểm thẳng hàng $B,I,N$ ($B$ thuộc đường thẳng $CM$, $I$ thuộc $AM$, $N$ thuộc $CA$): $\dfrac{IA}{IM}\cdot\dfrac{BM}{BC}\cdot\dfrac{NC}{NA}=1$. Vì $\dfrac{BM}{BC}=\dfrac13$, $\dfrac{NC}{NA}=\dfrac12$ nên $\dfrac{IA}{IM}=3\cdot2=6$.
+\item $AM,BN,CP$ đồng quy tại $I$ nên theo định lí Ceva cho tam giác $ABC$: $\dfrac{PA}{PB}\cdot\dfrac{MB}{MC}\cdot\dfrac{NC}{NA}=1$. Vì $\dfrac{MB}{MC}=\dfrac12$, $\dfrac{NC}{NA}=\dfrac12$ nên $\dfrac{PA}{PB}=4$.
+\end{listEX}}
+\end{bt}
+
+\vspace{0.3cm}
+\hetde
+
+
+\end{document}
