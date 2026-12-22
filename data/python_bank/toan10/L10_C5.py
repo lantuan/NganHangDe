@@ -241,6 +241,35 @@ def L10_C5_B12_NB064_MC_A_01(socau, dang=1):
     return cauTN
 
 
+def L10_C5_B12_NB064_MC_A_02(socau, dang=1):
+    r"""Nhận ra độ chính xác của số gần đúng - đảo vai: cho SỐ ĐÚNG $\overline{a}$ và số gần đúng $a$.
+
+    Cùng ID với _01 nên một đề chỉ nhận MỘT trong hai (không bao giờ cả hai).
+    Bẫy: nhầm $a$ (số gần đúng) với $\overline{a}$ (số đúng); khoảng mở/đóng; thiếu một phía.
+    Chỉ có MỘT phương án đúng: $a\in[\overline{a}-d;\overline{a}+d]$ cũng đúng về toán học nên KHÔNG đưa vào phương án.
+
+    CLAUDE THEM 22/12/2026 - theo mau co Lan gui; co Lan duyet lai.
+    """
+    dung = r"$\overline{a} \in [a - d ; a + d]$"
+    nhieu = [r"$\overline{a} \in (a - d ; a + d)$",
+             r"$\overline{a} \in [a ; a + d]$",
+             r"$a \in (\overline{a} - d ; \overline{a} + d)$"]
+
+    cauTN = ""
+    for _ in range(socau):
+        debai = (r"Số đúng $\overline{a}$ có số gần đúng là $a$, và độ chính xác của $a$ là $d$. "
+                 r"Trong các khẳng định sau, khẳng định nào đúng?")
+        giai = (r"$a$ là số gần đúng của $\overline{a}$ với độ chính xác $d$ nên "
+                r"$\Delta_a = \left|\overline{a} - a\right| \le d$, tức là "
+                r"$-d \le \overline{a} - a \le d$, hay $a - d \le \overline{a} \le a + d$."
+                "\\\\\n"
+                r"Vậy $\overline{a} \in [a - d ; a + d]$."
+                "\\\\\n"
+                r"Hai khoảng mở loại được trường hợp $\Delta_a = d$; khoảng $[a ; a + d]$ bỏ mất phần $\overline{a} < a$.")
+        cauTN += MC_SA_answer_text(debai, dung, list(nhieu), giai, 0, 0, dang)
+    return cauTN
+
+
 def L10_C5_B12_NB065_MC_A_01(socau, dang=1):
     r"""Nhận ra sai số tương đối của một số gần đúng.
 
@@ -1170,9 +1199,10 @@ def _c5_mau_hop(lan_thu=20000):
 
 
 def _c5_hinh_hop_diem(Z, q1, q2, q3, cham=True):
-    """Biểu đồ hộp trên trục số CÓ CHIA VẠCH; cham=True thì mỗi chấm tròn trên trục là một số liệu.
+    """PHẦN HỘP của biểu đồ hộp trên trục số CÓ CHIA VẠCH; cham=True thì mỗi chấm tròn trên trục là một số liệu.
 
-    Râu kéo tới số liệu nhỏ nhất, lớn nhất; KHÔNG đánh dấu riêng giá trị bất thường."""
+    KHÔNG vẽ râu (22/12/2026, cô Lan): SGK KNTT vẽ hai râu dừng ở Q1 - 1,5.Delta_Q và Q3 + 1,5.Delta_Q, giá trị bất
+    thường là chấm ngoài râu - vẽ ra là lộ đáp án; kéo râu tới số nhỏ nhất, lớn nhất thì sai với SGK."""
     lo, hi = 5 * ((Z[0] - 1) // 5), 5 * ((Z[-1] + 5) // 5)
 
     def X(v):
@@ -1189,10 +1219,6 @@ def _c5_hinh_hop_diem(Z, q1, q2, q3, cham=True):
         ra.append(r"\draw[dashed,thin] (%s,0) -- (%s,0.7);" % (X(v), X(v)))
     ra.append(r"\draw[thick] (%s,0.7) rectangle (%s,1.5);" % (X(q1), X(q3)))
     ra.append(r"\draw[very thick] (%s,0.7) -- (%s,1.5);" % (X(q2), X(q2)))
-    for u, v in ((Z[0], q1), (q3, Z[-1])):
-        ra.append(r"\draw[thick] (%s,1.1) -- (%s,1.1);" % (X(u), X(v)))
-    for v in (Z[0], Z[-1]):
-        ra.append(r"\draw[thick] (%s,0.85) -- (%s,1.35);" % (X(v), X(v)))
     for v in Z if cham else ():
         ra.append(r"\fill (%s,0) circle[radius=2.2pt];" % X(v))
     ra.append(r"\end{tikzpicture}")
@@ -1220,7 +1246,7 @@ def _c5_dem_bat_thuong(socau, dang):
             continue
         gt.append(bo[0])
         Z, q1, q2, q3, duoi, tren, ngoai = bo
-        debai = (r"Biểu đồ hộp dưới đây mô tả một mẫu gồm $%d$ số liệu, mỗi chấm tròn trên trục số biểu diễn một số liệu của mẫu." % len(Z) +
+        debai = (r"Hình dưới đây vẽ phần hộp (chưa vẽ hai râu) của biểu đồ hộp cho một mẫu gồm $%d$ số liệu, mỗi chấm tròn trên trục số biểu diễn một số liệu của mẫu." % len(Z) +
                  "\n" + r"\begin{center}" + "\n" + _c5_hinh_hop_diem(Z, q1, q2, q3) + "\n" + r"\end{center}" + "\n" +
                  r"Mẫu số liệu trên có bao nhiêu giá trị bất thường (giá trị ngoại lệ)?")
         giai = _c5_giai_bat_thuong(r"Hai cạnh của hộp cho", r"Đối chiếu với các chấm tròn trên trục số", q1, q3, duoi, tren, ngoai)
@@ -2461,7 +2487,7 @@ def _c5_dem_bat_thuong_day_so(socau, dang, co_hinh):
         Z, q1, q2, q3, duoi, tren, ngoai = bo
         X = random.sample(Z, len(Z))
         if co_hinh:
-            debai = (r"Một mẫu gồm $%d$ số liệu được ghi trong bảng và được mô tả bởi biểu đồ hộp dưới đây." % len(Z) +
+            debai = (r"Một mẫu gồm $%d$ số liệu được ghi trong bảng; hình dưới đây vẽ phần hộp (chưa vẽ hai râu) của biểu đồ hộp cho mẫu đó." % len(Z) +
                      "\n" + _c5_bang_tho(X, 2) + "\n" + r"\begin{center}" + "\n" +
                      _c5_hinh_hop_diem(Z, q1, q2, q3, cham=False) + "\n" + r"\end{center}" + "\n")
             giai = _c5_giai_bat_thuong(r"Hai cạnh của hộp cho", r"Đối chiếu với bảng số liệu", q1, q3, duoi, tren, ngoai)
@@ -2494,7 +2520,7 @@ def L10_C5_B13_VD078_TL_A_01(socau, dong=1):
             continue
         gt.append(bo[0])
         Z, q1, q2, q3, duoi, tren, ngoai = bo
-        debai = (r"Biểu đồ hộp dưới đây mô tả thời gian (đơn vị: phút) đi từ nhà đến trường của $%d$ học sinh, mỗi chấm tròn trên trục số biểu diễn thời gian của một học sinh." % len(Z) +
+        debai = (r"Hình dưới đây vẽ phần hộp (chưa vẽ hai râu) của biểu đồ hộp về thời gian (đơn vị: phút) đi từ nhà đến trường của $%d$ học sinh, mỗi chấm tròn trên trục số biểu diễn thời gian của một học sinh." % len(Z) +
                  "\n" + r"\begin{center}" + "\n" + _c5_hinh_hop_diem(Z, q1, q2, q3) + "\n" + r"\end{center}")
         hoi_a = r"Đọc ba tứ phân vị $Q_1$, $Q_2$, $Q_3$ từ biểu đồ."
         giai_a = r"Hai cạnh của hộp cho $Q_1 = %d$ và $Q_3 = %d$; vạch đứng trong hộp cho $Q_2 = %d$." % (q1, q3, q2)

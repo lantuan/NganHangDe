@@ -162,6 +162,7 @@ def test_dem_bat_thuong_doc_lai_tu_hinh(ham):
         so = sum(x < q1 - F(3, 2) * (q3 - q1) or x > q3 + F(3, 2) * (q3 - q1) for x in Z)
         assert _dap(cau, "_MC_" in ham) == so
         dem[so] += 1
+        assert ",1.1)" not in cau and "chưa vẽ hai râu" in cau   # không vẽ râu (SGK: râu dừng ở ngưỡng -> lộ đáp án)
     assert set(dem) == {1, 2, 3, 4} and max(dem.values()) < 80
 
 

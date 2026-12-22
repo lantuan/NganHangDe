@@ -1023,9 +1023,10 @@ def _c5_mau_hop(lan_thu=20000):
 
 
 def _c5_hinh_hop_diem(Z, q1, q2, q3, cham=True):
-    """Biểu đồ hộp trên trục số CÓ CHIA VẠCH; cham=True thì mỗi chấm tròn trên trục là một số liệu.
+    """PHẦN HỘP của biểu đồ hộp trên trục số CÓ CHIA VẠCH; cham=True thì mỗi chấm tròn trên trục là một số liệu.
 
-    Râu kéo tới số liệu nhỏ nhất, lớn nhất; KHÔNG đánh dấu riêng giá trị bất thường."""
+    KHÔNG vẽ râu (22/12/2026, cô Lan): SGK KNTT vẽ hai râu dừng ở Q1 - 1,5.Delta_Q và Q3 + 1,5.Delta_Q, giá trị bất
+    thường là chấm ngoài râu - vẽ ra là lộ đáp án; kéo râu tới số nhỏ nhất, lớn nhất thì sai với SGK."""
     lo, hi = 5 * ((Z[0] - 1) // 5), 5 * ((Z[-1] + 5) // 5)
 
     def X(v):
@@ -1042,10 +1043,6 @@ def _c5_hinh_hop_diem(Z, q1, q2, q3, cham=True):
         ra.append(r"\draw[dashed,thin] (%s,0) -- (%s,0.7);" % (X(v), X(v)))
     ra.append(r"\draw[thick] (%s,0.7) rectangle (%s,1.5);" % (X(q1), X(q3)))
     ra.append(r"\draw[very thick] (%s,0.7) -- (%s,1.5);" % (X(q2), X(q2)))
-    for u, v in ((Z[0], q1), (q3, Z[-1])):
-        ra.append(r"\draw[thick] (%s,1.1) -- (%s,1.1);" % (X(u), X(v)))
-    for v in (Z[0], Z[-1]):
-        ra.append(r"\draw[thick] (%s,0.85) -- (%s,1.35);" % (X(v), X(v)))
     for v in Z if cham else ():
         ra.append(r"\fill (%s,0) circle[radius=2.2pt];" % X(v))
     ra.append(r"\end{tikzpicture}")
@@ -1073,7 +1070,7 @@ def _c5_dem_bat_thuong(socau, dang):
             continue
         gt.append(bo[0])
         Z, q1, q2, q3, duoi, tren, ngoai = bo
-        debai = (r"The box plot below describes a data set of $%d$ values; each dot on the number line represents one value of the data set." % len(Z) +
+        debai = (r"The figure below shows the box (without the two whiskers) of the box plot for a data set of $%d$ values; each dot on the number line represents one value of the data set." % len(Z) +
                  "\n" + r"\begin{center}" + "\n" + _c5_hinh_hop_diem(Z, q1, q2, q3) + "\n" + r"\end{center}" + "\n" +
                  r"How many outliers does the data set above have?")
         giai = _c5_giai_bat_thuong(r"The two sides of the box give", r"Checking the dots on the number line", q1, q3, duoi, tren, ngoai)
@@ -2194,7 +2191,7 @@ def _c5_dem_bat_thuong_day_so(socau, dang, co_hinh):
         Z, q1, q2, q3, duoi, tren, ngoai = bo
         X = random.sample(Z, len(Z))
         if co_hinh:
-            debai = (r"A data set of $%d$ values is listed in the table and described by the box plot below." % len(Z) +
+            debai = (r"A data set of $%d$ values is listed in the table; the figure below shows the box (without the two whiskers) of its box plot." % len(Z) +
                      "\n" + _c5_bang_tho(X, 2) + "\n" + r"\begin{center}" + "\n" +
                      _c5_hinh_hop_diem(Z, q1, q2, q3, cham=False) + "\n" + r"\end{center}" + "\n")
             giai = _c5_giai_bat_thuong(r"The two sides of the box give", r"Checking the values in the table", q1, q3, duoi, tren, ngoai)
@@ -2227,7 +2224,7 @@ def L10_C5_B13_VD078_TL_A_01(socau, dong=1):
             continue
         gt.append(bo[0])
         Z, q1, q2, q3, duoi, tren, ngoai = bo
-        debai = (r"The box plot below describes the times (in minutes) that $%d$ students take to travel from home to school; each dot on the number line represents the time of one student." % len(Z) +
+        debai = (r"The figure below shows the box (without the two whiskers) of the box plot for the times (in minutes) that $%d$ students take to travel from home to school; each dot on the number line represents the time of one student." % len(Z) +
                  "\n" + r"\begin{center}" + "\n" + _c5_hinh_hop_diem(Z, q1, q2, q3) + "\n" + r"\end{center}")
         hoi_a = "Read the three quartiles $Q_1$, $Q_2$, $Q_3$ from the plot."
         giai_a = r"The two sides of the box give $Q_1 = %d$ and $Q_3 = %d$; the vertical line inside the box gives $Q_2 = %d$." % (q1, q3, q2)

@@ -33,6 +33,8 @@ GOC = Path(__file__).resolve().parents[1]
 # ID duoc phep co nhieu ham - da soi tay, cac ham deu CUNG dang, chi khac
 # ngu lieu/con so (co Lan xem lai 29/09/2026).
 CHO_PHEP_NHIEU_HAM = {
+    # NB064_MC_A (22/12/2026): _01 hoi "a gan dung cua so dung a ngang", _02 dao vai "so dung a ngang co so gan dung a" (cung dang; de chi nhan MOT trong hai)
+    "L10_C5_B12_NB064_MC_A",
     # TH058_VD061_TL_A (20/12/2026): _01 tam giac deu co trong tam G, _02 hinh chu nhat co tam O (cung dang, khac loi dan)
     "L10_C4_TH058_VD061_TL_A",
     # TH046_B (22/11/2026): _01 tim k, _02 tim tham so m de ba diem thang hang (cung dang, hoi nguoc)

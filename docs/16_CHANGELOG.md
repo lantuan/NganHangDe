@@ -11376,3 +11376,7 @@ Cô Lan duyệt đổi hết. CLAUDE LÀM.
 - Chỗ trùng nhau thì GIỮ bản 22/12 cô Lan đã chốt: VD070 (đã bỏ), VD078, VD084 (đếm số giá trị bất thường), TF_B (bảng tần số; phát biểu sai trùng giá trị đúng đã được loại). Bỏ các test của bản cũ tương ứng.
 - TH080_SA_B: lời hỏi bản trả lời ngắn đổi thành "Tìm giá trị bất thường của mẫu số liệu trên".
 - VD077_MC_A_01: rút gọn bốn phương án cho dài như nhau (đáp án đúng trước đây dài nhất nên lộ). Gộp xung đột chương 4: giữ cả TF_E và ba tự luận CKI.
+
+## 22/12/2026 (trưa) - Biểu đồ hộp chương 5: bỏ râu vẽ sai
+
+Cô Lan phát hiện. VD078 (MC_A_01, SA_A_01, SA_A_02, TL_A_01) kéo râu tới số nhỏ nhất, lớn nhất, trái với SGK KNTT (râu dừng ở Q1 - 1,5.Delta_Q và Q3 + 1,5.Delta_Q, chấm ngoài râu là giá trị bất thường). Vẽ râu đúng thì lộ đáp án, nên nay chỉ vẽ phần hộp và ghi rõ "chưa vẽ hai râu"; học sinh tự tính hai mốc.
