@@ -231,7 +231,7 @@
     "subsection": null,
     "MucDo": "TH",
     "verb": "Tính được",
-    "content": "Tính được các số đặc trưng đo xu thế trung tâm cho mẫu số liệu không ghép nhóm: số trung bình (trung bình cộng).",
+    "content": "Tính được các số đặc trưng đo xu thế trung tâm cho mẫu số liệu không ghép nhóm: số trung bình.",
     "examples": [],
     "scope": "mẫu số liệu không ghép nhóm",
     "tags": [

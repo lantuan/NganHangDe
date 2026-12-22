@@ -787,7 +787,7 @@ def L10_C5_B13_TH073_MC_A_01(socau, dang=1):
                     % (n, n, n // 2 + 1, _xx5(tv)))
         else:
             cach = (r"Mẫu có $%d$ số liệu ($%d$ là số chẵn) nên trung vị là "
-                    r"trung bình cộng của hai số liệu đứng giữa, tức số thứ "
+                    r"số trung bình của hai số liệu đứng giữa, tức số thứ "
                     r"$%d$ và thứ $%d$:"
                     "\\\\\n"
                     r"$M_e = \dfrac{%s + %s}{2} = %s$."
@@ -871,8 +871,8 @@ def L10_C5_B13_TH074_MC_A_01(socau, dang=1):
                     r"gồm $%d$ số liệu cuối - \textbf{không} tính $Q_2$ vào "
                     r"hai nửa." % (n, _xx5(q2), n // 2, n // 2))
         else:
-            chia = (r"Mẫu có $%d$ số liệu (chẵn) nên $Q_2$ là trung bình "
-                    r"cộng hai số giữa: $Q_2 = %s$; nửa bên trái gồm $%d$ số "
+            chia = (r"Mẫu có $%d$ số liệu (chẵn) nên $Q_2$ là số trung bình "
+                    r"của hai số giữa: $Q_2 = %s$; nửa bên trái gồm $%d$ số "
                     r"liệu đầu, nửa bên phải gồm $%d$ số liệu cuối."
                     % (n, _xx5(q2), n // 2, n // 2))
         debai = (r"Cho mẫu số liệu đã sắp xếp theo thứ tự không giảm:"
@@ -2111,7 +2111,7 @@ def _tf5_a(d, g):
     n, k, giua = d["n"], d["k"], d["n"] // 2
     mot = r"Mốt của mẫu số liệu là $%d$"
     vt1 = r"Trung vị của mẫu số liệu là số liệu thứ $%d$ khi sắp xếp mẫu theo thứ tự không giảm"
-    vt2 = r"Trung vị của mẫu số liệu là trung bình cộng của số liệu thứ $%d$ và thứ $%d$ khi sắp xếp mẫu theo thứ tự không giảm"
+    vt2 = r"Trung vị của mẫu số liệu là số trung bình của số liệu thứ $%d$ và thứ $%d$ khi sắp xếp mẫu theo thứ tự không giảm"
     ct = r"Số trung bình của mẫu số liệu được tính bởi $\overline{x} = \dfrac{%s}{%d}$"
     tu = r"%s của mẫu số liệu chính là trung vị của mẫu số liệu"
     co_ts = " + ".join(r"%d \cdot %d" % (m, x) for x, m in zip(d["xs"], d["ms"]))
@@ -2123,7 +2123,7 @@ def _tf5_a(d, g):
         g_vt = r"$n = %d$ là số lẻ nên trung vị là số liệu đứng chính giữa, tức số liệu thứ $%d$." % (n, giua + 1)
         vt_dung, vt_sai = vt1 % (giua + 1), [vt1 % giua, vt2 % (giua, giua + 1)]
     else:
-        g_vt = (r"$n = %d$ là số chẵn nên trung vị là trung bình cộng của hai số liệu đứng giữa, thứ $%d$ và thứ $%d$."
+        g_vt = (r"$n = %d$ là số chẵn nên trung vị là số trung bình của hai số liệu đứng giữa, thứ $%d$ và thứ $%d$."
                 % (n, giua, giua + 1))
         vt_dung, vt_sai = vt2 % (giua, giua + 1), [vt1 % giua, vt1 % (giua + 1)]
     dung = [(mot % d["mot"], g_mot), (vt_dung, g_vt), (ct % (co_ts, n), g_ct),
@@ -2137,7 +2137,7 @@ def _tf5_a(d, g):
 
 
 def _tf5_b(d, g):
-    """b) TH - bài 14: khoảng biến thiên, khoảng tứ phân vị."""
+    """b) TH - bài 14: khoảng biến thiên, khoảng tứ phân vị; ghi nhầm giá trị lớn nhất thì số nào đổi."""
     R, dq = d["R"], d["dq"]
     bt = r"Khoảng biến thiên của mẫu số liệu là $%s$"
     tpv = r"Khoảng tứ phân vị của mẫu số liệu là $%s$"
@@ -2149,7 +2149,8 @@ def _tf5_b(d, g):
     sai = [(bt % _xx5(v), g_bt) for v in sorted({max(d["ms"]) - min(d["ms"]), d["xs"][-1]}) if v != R]
     sai += [(tpv % _xx5(v), g_tpv) for v in sorted({d["q2"], d["q3"], d["q2"] - d["q1"]}) if v > 0 and v != dq]
     sai += [(hon % _xx5(R - dq + 1), g_hon)]
-    return _tf5_y(dung, sai)
+    dn, sn = _tf5_ghi_nham(d, g)      # ý nghĩa: ghi nhầm giá trị lớn nhất (thêm 22/12/2026)
+    return _tf5_y(dung + dn, sai + sn)
 
 
 def _tf5_c13(d, g):
@@ -2317,6 +2318,206 @@ def L10_C5_TF_B_01(socau, socot=1):
             _tf5_c14(d, g),  # c) VD - bài 14
             _tf5_d(d, g))    # d) VDC - biến đổi mẫu, cả hai bài
         cauTF += TF_baitoan_du(_tf5_de(d), ds_abcd, 0, 0, socot)
+    return cauTF
+
+
+# ---------------------------------------------------------------------
+# ĐÚNG/SAI CHƯƠNG 5 - HAI MẪU SỐ LIỆU CHO BẰNG HAI BẢNG TẦN SỐ (cô Lan 22/12/2026)
+# Hai mẫu đo CÙNG một đại lượng, cùng cỡ mẫu, cùng số trung bình, cùng khoảng biến thiên, khác tứ phân vị;
+# đúng MỘT mẫu có giá trị bất thường, nhưng mẫu ấy tập trung hơn (khoảng tứ phân vị, độ lệch chuẩn nhỏ hơn).
+#   a) NB  bài 13, một mẫu       b) TH  bài 14, mẫu còn lại
+#   c) VD  bài 13, cả hai mẫu    d) VDC bài 14, cả hai mẫu: nên chọn bên nào
+# ---------------------------------------------------------------------
+
+# (câu dẫn, tên hai mẫu, đơn vị, tên hàng tần số, giá trị nhỏ nhất - lớn nhất của phần giữa, đại lượng, mục đích chọn)
+_TF5_BOI_CANH_2 = [
+    (r"Bạn Minh ghi lại thời gian (đơn vị: phút) đi từ nhà đến trường theo hai con đường, mỗi con đường đi $%d$ lần:",
+     (r"đường I", r"đường II"), r"phút", r"Số lần", (18, 30), r"thời gian đi", r"để đi học"),
+    (r"Người ta đo thời gian sử dụng (đơn vị: giờ) của hai loại pin, mỗi loại đo $%d$ viên:",
+     (r"pin loại A", r"pin loại B"), r"giờ", r"Số viên", (24, 40), r"thời gian sử dụng", r"để mua"),
+    (r"Thời gian giao hàng (đơn vị: phút) của hai cửa hàng được ghi lại, mỗi cửa hàng $%d$ đơn hàng:",
+     (r"cửa hàng A", r"cửa hàng B"), r"phút", r"Số đơn", (25, 45), r"thời gian giao hàng", r"để đặt hàng"),
+    (r"Người ta cân (đơn vị: gam) quả của hai giống cà chua, mỗi giống $%d$ quả:",
+     (r"giống cà chua A", r"giống cà chua B"), r"gam", r"Số quả", (80, 110), r"khối lượng quả", r"để trồng"),
+    (r"Thời gian chờ (đơn vị: phút) của hành khách ở hai tuyến xe buýt được ghi lại, mỗi tuyến $%d$ hành khách:",
+     (r"tuyến xe buýt A", r"tuyến xe buýt B"), r"phút", r"Số hành khách", (12, 20), r"thời gian chờ", r"để đi lại"),
+    (r"Người ta đo thể tích nước (đơn vị: ml) trong các chai do hai máy rót, mỗi máy đo $%d$ chai:",
+     (r"máy rót A", r"máy rót B"), r"ml", r"Số chai", (495, 505), r"thể tích nước", r"để sử dụng"),
+]
+
+
+def _tf5_mot_mau(xs, ms):
+    """Các số đặc trưng của một mẫu cho bằng bảng tần số."""
+    Z = [x for x, m in zip(xs, ms) for _ in range(m)]
+    q1, q2, q3 = _tu_phan_vi(Z)
+    duoi, tren = q1 - 1.5 * (q3 - q1), q3 + 1.5 * (q3 - q1)
+    return {"xs": xs, "ms": ms, "n": len(Z), "tb": _so_trung_binh(Z), "ps": _phuong_sai(Z), "q1": q1, "q2": q2, "q3": q3,
+            "dq": q3 - q1, "R": xs[-1] - xs[0], "duoi": duoi, "tren": tren, "bt": [x for x in xs if x < duoi or x > tren]}
+
+
+def _tf5_tan_so(n, k):
+    """k tần số dương có tổng n, đúng một tần số lớn nhất."""
+    while True:
+        cat = sorted(random.sample(range(1, n), k - 1))
+        ms = [b - a for a, b in zip([0] + cat, cat + [n])]
+        if ms.count(max(ms)) == 1:
+            return ms
+
+
+def _tf5_hai_mau(c0, lan_thu=40000):
+    """(mẫu có giá trị bất thường, mẫu không có): cùng cỡ mẫu, số trung bình, khoảng biến thiên; khác Q1, Q3."""
+    n = random.choice([20, 50])        # với hai cỡ mẫu này phương sai luôn gọn 2 chữ số thập phân
+    for _ in range(lan_thu):
+        # mẫu thứ nhất: 4 giá trị liên tiếp và 1 giá trị ở xa
+        xa = random.choice([5, 6, 7])
+        m = _tf5_tan_so(n, 4)
+        t = random.choice([1, 2])
+        if m[0] > m[1] or m[3] > m[2] or max(m) - t < 1:
+            continue
+        m[m.index(max(m))] -= t
+        if random.random() < 0.5:
+            xs, ms = [c0, c0 + 1, c0 + 2, c0 + 3, c0 + 3 + xa], m + [t]
+        else:
+            xs, ms = [c0 - xa, c0, c0 + 1, c0 + 2, c0 + 3], [t] + m
+        if ms.count(max(ms)) != 1:
+            continue
+        u = _tf5_mot_mau(xs, ms)
+        if len(u["bt"]) != 1 or not _dep(u["tb"], 1) or not _dep(u["ps"], 2) or u["dq"] < 1:
+            continue
+        for _ in range(60):
+            # mẫu thứ hai: 5-6 giá trị trải đều trên một đoạn dài bằng mẫu thứ nhất
+            dau = int(round(u["tb"] - u["R"] / 2.0)) + random.choice([-1, 0, 1])
+            giua = sorted(random.sample(range(dau + 1, dau + u["R"]), random.choice([3, 4])))
+            xs2 = [dau] + giua + [dau + u["R"]]
+            ms2 = _tf5_tan_so(n, len(xs2))
+            dinh = ms2.index(max(ms2))    # tần số tăng dần tới mốt rồi giảm dần
+            if (max(ms2) > n // 3 + 1 or min(ms2) < 2 or ms2[:dinh] != sorted(ms2[:dinh])
+                    or ms2[dinh:] != sorted(ms2[dinh:], reverse=True)):
+                continue
+            v = _tf5_mot_mau(xs2, ms2)
+            if (not v["bt"] and abs(v["tb"] - u["tb"]) < 1e-9 and v["q1"] != u["q1"] and v["q3"] != u["q3"]
+                    and v["dq"] >= u["dq"] + 2 and v["ps"] > u["ps"] + 1 and _dep(v["ps"], 2) and v["q2"] != u["q2"]):
+                return u, v
+    raise CauHongError("L10_C5_TF_C: khong sinh duoc hai mau")
+
+
+def _tf5_bang2(ten, don_vi, hang, u):
+    """Một bảng tần số có tên mẫu ở ô đầu."""
+    return (r"\begin{tabular}{|c|" + "c|" * len(u["xs"]) + r"}\hline " + ten[:1].upper() + ten[1:] + " (" + don_vi + ") & " +
+            " & ".join("$%d$" % x for x in u["xs"]) + r" \\ \hline " + hang + " & " +
+            " & ".join("$%d$" % m for m in u["ms"]) + r" \\ \hline\end{tabular}")
+
+
+def _tf5_giai2(ten, u):
+    """Lời giải: số trung bình, tứ phân vị, độ lệch chuẩn của một mẫu."""
+    n, nua = u["n"], u["n"] // 2
+    tong = " + ".join(r"%d \cdot %d" % (m, x) for x, m in zip(u["xs"], u["ms"]))
+    return {
+        "tb": r"%s: $\overline{x} = \dfrac{%s}{%d} = %s$" % (ten, tong, n, _xx5(u["tb"])),
+        "me": r"%s: $M_e = %s = %s$" % (ten, _tf5_giua(1, n), _xx5(u["q2"])),
+        "R": r"%s: $R = %d - %d = %d$" % (ten, u["xs"][-1], u["xs"][0], u["R"]),
+        "dq": r"%s: $Q_1 = %s = %s$, $Q_3 = %s = %s$, $\Delta_Q = %s$"
+              % (ten, _tf5_giua(1, nua), _xx5(u["q1"]), _tf5_giua(n - nua + 1, nua), _xx5(u["q3"]), _xx5(u["dq"])),
+        "s": r"%s: $s = \sqrt{%s} \approx %s$" % (ten, _xx5(u["ps"]), _xx5(math.sqrt(u["ps"]))),
+    }
+
+
+def _tf5c_a(ten, u):
+    """a) NB - bài 13, một mẫu: mốt, vị trí trung vị, công thức số trung bình."""
+    n, giua, k, ms = u["n"], u["n"] // 2, len(u["xs"]), u["ms"]
+    mo = u["xs"][ms.index(max(ms))]
+    mot = r"Mốt của mẫu số liệu về %s là $%d$"
+    vt2 = r"Trung vị của mẫu số liệu về %s là số trung bình của số liệu thứ $%d$ và thứ $%d$ khi sắp xếp mẫu theo thứ tự không giảm"
+    vt1 = r"Trung vị của mẫu số liệu về %s là số liệu thứ $%d$ khi sắp xếp mẫu theo thứ tự không giảm"
+    ct = r"Số trung bình của mẫu số liệu về %s được tính bởi $\overline{x} = \dfrac{%s}{%d}$"
+    tu = " + ".join(r"%d \cdot %d" % (m, x) for x, m in zip(u["xs"], ms))
+    g_mot = r"giá trị $%d$ có tần số lớn nhất (bằng $%d$) nên mốt là $%d$." % (mo, max(ms), mo)
+    g_vt = (r"$n = %d$ là số chẵn nên trung vị là số trung bình của hai số liệu đứng giữa, thứ $%d$ và thứ $%d$." % (n, giua, giua + 1))
+    g_ct = r"mỗi giá trị phải nhân với tần số của nó, rồi chia tổng cho cỡ mẫu $n = %d$." % n
+    khac = u["xs"][-1] if u["xs"][-1] != mo else u["xs"][0]
+    return _tf5_y([(mot % (ten, mo), g_mot), (vt2 % (ten, giua, giua + 1), g_vt), (ct % (ten, tu, n), g_ct)],
+                  [(mot % (ten, max(ms)), g_mot), (mot % (ten, khac), g_mot), (vt1 % (ten, giua), g_vt), (ct % (ten, tu, k), g_ct)])
+
+
+def _tf5c_b(ten, u, g, ten_kia, g_kia):
+    """b) TH - bài 14, mẫu còn lại: khoảng biến thiên, khoảng tứ phân vị."""
+    bt = r"Khoảng biến thiên của mẫu số liệu về %s là $%s$"
+    tpv = r"Khoảng tứ phân vị của mẫu số liệu về %s là $%s$"
+    bang = r"Mẫu số liệu về %s có khoảng biến thiên %s mẫu số liệu về %s"
+    g_bt = r"khoảng biến thiên là hiệu giữa giá trị lớn nhất và giá trị nhỏ nhất. " + g["R"] + "."
+    g_dq = r"sắp xếp mẫu theo thứ tự không giảm $x_1; x_2; \ldots; x_{%d}$. " % u["n"] + g["dq"] + "."
+    g_hai = r"khoảng biến thiên của mỗi mẫu là hiệu giữa giá trị lớn nhất và giá trị nhỏ nhất. " + g["R"] + "; " + g_kia["R"] + "."
+    dung = [(bt % (ten, _xx5(u["R"])), g_bt), (tpv % (ten, _xx5(u["dq"])), g_dq), (bang % (ten, r"bằng", ten_kia), g_hai)]
+    sai = [(bt % (ten, _xx5(v)), g_bt) for v in sorted({max(u["ms"]) - min(u["ms"]), u["xs"][-1]}) if v != u["R"]]
+    sai += [(tpv % (ten, _xx5(v)), g_dq) for v in sorted({u["q2"] - u["q1"], u["q3"] - u["q2"], u["dq"] + 1}) if v > 0 and v != u["dq"]]
+    sai += [(bang % (ten, random.choice([r"lớn hơn", r"nhỏ hơn"]), ten_kia), g_hai)]
+    return _tf5_y(dung, sai)
+
+
+def _tf5c_c(ten, hai, g, dai_luong, don_vi):
+    """c) VD - bài 13, cả hai mẫu: tính rồi so sánh số trung bình, trung vị."""
+    u, v = hai
+    kt = _so_trung_binh(u["xs"])    # quên nhân tần số
+    g_tb = g[0]["tb"] + ";\\\\\n" + g[1]["tb"] + r".\\ Hai số trung bình bằng nhau."
+    g_me = g[0]["me"] + "; " + g[1]["me"] + "."
+    bang = r"Hai mẫu số liệu có số trung bình bằng nhau"
+    cung = r"Số trung bình của mỗi mẫu số liệu đều bằng $%s$"
+    hon = r"Số trung bình của mẫu số liệu về %s lớn hơn số trung bình của mẫu số liệu về %s"
+    me = r"Trung vị của mẫu số liệu về %s %s trung vị của mẫu số liệu về %s"
+    lon, nho = r"lớn hơn", r"nhỏ hơn"
+    dung = [(bang, g_tb), (cung % _xx5(u["tb"]), g_tb), (me % (ten[0], lon if u["q2"] > v["q2"] else nho, ten[1]), g_me)]
+    sai = [(hon % (ten[0], ten[1]), g_tb), (hon % (ten[1], ten[0]), g_tb), (me % (ten[0], nho if u["q2"] > v["q2"] else lon, ten[1]), g_me)]
+    if abs(kt - u["tb"]) > 0.05:
+        sai.append((cung % _xx5(kt), g_tb))
+    return _tf5_y(dung, sai)
+
+
+def _tf5c_d(ten, hai, g, dai_luong, de_lam):
+    """d) VDC - bài 14, cả hai mẫu: phát hiện giá trị bất thường, so độ phân tán rồi chọn."""
+    i = 0 if hai[0]["bt"] else 1      # mẫu có giá trị bất thường, tập trung hơn
+    t, k, u, v = ten[i], ten[1 - i], hai[i], hai[1 - i]
+    nhung = r"Mẫu số liệu về %s có giá trị bất thường, nhưng xét theo khoảng tứ phân vị thì %s vẫn ổn định hơn nên chọn %s " + de_lam
+    nen = r"Mẫu số liệu về %s có giá trị bất thường nên xét theo khoảng tứ phân vị thì %s kém ổn định hơn, do đó nên chọn %s " + de_lam
+    theo = r"Xét theo %s, " + dai_luong + r" của %s ổn định hơn nên chọn %s " + de_lam
+    nhu = r"Xét theo %s, hai bên ổn định như nhau nên chọn %s hay %s " + de_lam + r" đều được"
+    tpv, dl = r"khoảng tứ phân vị", r"độ lệch chuẩn"
+    g_bt = (g[i]["dq"] + r"; giá trị $%d$ nằm ngoài đoạn $\left[%s; %s\right]$ nên là giá trị bất thường.\\ " % (u["bt"][0], _xx5(u["duoi"]), _xx5(u["tren"])) +
+            g[1 - i]["dq"] + r"; mọi giá trị đều thuộc đoạn $\left[%s; %s\right]$ nên không có giá trị bất thường.\\ " % (_xx5(v["duoi"]), _xx5(v["tren"])) +
+            r"Hai mẫu có cùng số trung bình, cùng khoảng biến thiên, nhưng $%s < %s$ nên %s có khoảng tứ phân vị nhỏ hơn, ổn định hơn: nên chọn %s."
+            % (_xx5(u["dq"]), _xx5(v["dq"]), t, t))
+    g_s = (g[i]["s"] + "; " + g[1 - i]["s"] + r".\\ Hai mẫu có cùng số trung bình, %s có độ lệch chuẩn nhỏ hơn nên ổn định hơn: nên chọn %s." % (t, t))
+    dung = [(nhung % (t, t, t), g_bt), (theo % (tpv, t, t), g_bt), (theo % (dl, t, t), g_s)]
+    sai = [(nen % (t, t, k), g_bt), (nhung % (k, k, k), g_bt), (theo % (tpv, k, k), g_bt), (theo % (dl, k, k), g_s),
+           (nhu % (tpv, t, k), g_bt)]
+    return _tf5_y(dung, sai)
+
+
+def _tf5c_kho(boi_canh):
+    """Đề bài và bốn kho phát biểu của một câu."""
+    dan, ten, don_vi, hang, (lo, hi), dai_luong, de_lam = boi_canh
+    hai = list(_tf5_hai_mau(random.randint(lo, hi)))
+    random.shuffle(hai)               # mẫu có giá trị bất thường đứng trước hoặc sau
+    g = [_tf5_giai2(t[:1].upper() + t[1:], u) for t, u in zip(ten, hai)]
+    i = random.randrange(2)           # ý a) hỏi mẫu i, ý b) hỏi mẫu còn lại
+    de = (dan % hai[0]["n"] + "\n" + r"\begin{center}" + _tf5_bang2(ten[0], don_vi, hang, hai[0]) + r"\quad " +
+          _tf5_bang2(ten[1], don_vi, hang, hai[1]) + r"\end{center}")
+    return de, (_tf5c_a(ten[i], hai[i]), _tf5c_b(ten[1 - i], hai[1 - i], g[1 - i], ten[i], g[i]),
+                _tf5c_c(ten, hai, g, dai_luong, don_vi), _tf5c_d(ten, hai, g, dai_luong, de_lam))
+
+
+def L10_C5_TF_C_01(socau, socot=1):
+    r"""Đúng/Sai - so sánh HAI mẫu số liệu cho bằng bảng tần số, rồi quyết định nên chọn bên nào.
+
+    CLAUDE THEM 22/12/2026 theo yêu cầu cô Lan - co Lan duyet lai."""
+    cauTF, bo = '', []
+    for _ in range(socau):
+        bo = bo or random.sample(_TF5_BOI_CANH_2, len(_TF5_BOI_CANH_2))   # hết bối cảnh mới dùng lại
+        debai, (y_a, y_b, y_c, y_d) = _tf5c_kho(bo.pop())
+        ds_abcd = (y_a,   # a) NB - bài 13, một mẫu
+                   y_b,   # b) TH - bài 14, mẫu còn lại
+                   y_c,   # c) VD - bài 13, cả hai mẫu
+                   y_d)   # d) VDC - bài 14, cả hai mẫu: nên chọn bên nào
+        cauTF += TF_baitoan_du(debai, ds_abcd, 0, 0, socot)
     return cauTF
 
 
@@ -3175,3 +3376,187 @@ def L10_C5_B12_TH071_SA_A_01(socau):
                            buoc=lambda t: _xx5(round(gia_tri + t / 10.0, 2), 2))
         cau += MC_SA_answer_text(debai, _xx5(kq, 2), nhieu, giai, 0, 0, 2)
     return cau
+
+
+# =====================================================================
+# 22/12/2026 - hai dang lay tu de CK1 Toan 10 (ma tran 1.1): TF_D, TH076 dang B
+# CLAUDE THEM 22/12/2026 - co Lan duyet lai.
+# =====================================================================
+_TF5_BOI_CANH_D = [
+    (r"Số quyển sách mà mỗi thành viên của một câu lạc bộ đọc sách đã đọc trong học kì 1 được cho trong bảng tần số sau (câu lạc bộ có $%d$ thành viên):",
+     r"Số quyển sách", (2, 3), (20, 25, 40)),
+    (r"Số bàn thắng ghi được trong mỗi trận của $%d$ trận đấu bóng đá được cho trong bảng tần số sau:",
+     r"Số bàn thắng", (1, 2), (20, 25, 40)),
+    (r"Số lần đến thư viện trong tháng của $%d$ học sinh được cho trong bảng tần số sau:",
+     r"Số lần", (2, 3, 4), (20, 25, 40)),
+]
+
+
+def _tf5d_a(d, g):
+    """a) NB - bài 13: mốt, công thức số trung bình."""
+    n, k = d["n"], d["k"]
+    mot = r"Mốt của mẫu số liệu là $%d$"
+    ct = r"Số trung bình của mẫu số liệu được tính bởi $\overline{x} = \dfrac{%s}{%d}$"
+    nghia = r"Mốt của mẫu số liệu là giá trị %s trong bảng tần số"
+    co_ts = " + ".join(r"%d \cdot %d" % (m, x) for x, m in zip(d["xs"], d["ms"]))
+    khong_ts = " + ".join("%d" % x for x in d["xs"])
+    g_mot = r"giá trị $%d$ có tần số lớn nhất (bằng $%d$) nên mốt là $%d$." % (d["mot"], max(d["ms"]), d["mot"])
+    g_ct = r"mỗi giá trị phải nhân với tần số của nó, rồi chia tổng cho cỡ mẫu $n = %d$." % n
+    dung = [(mot % d["mot"], g_mot), (ct % (co_ts, n), g_ct), (nghia % r"có tần số lớn nhất", g_mot)]
+    sai = [(mot % max(d["ms"]), g_mot), (mot % (d["xs"][-1] if d["xs"][-1] != d["mot"] else d["xs"][0]), g_mot),
+           (ct % (khong_ts, k), g_ct), (ct % (co_ts, k), g_ct), (nghia % r"lớn nhất", g_mot)]
+    return _tf5_y(dung, sai)
+
+
+def _tf5d_b(d, g):
+    """a) NB - bài 13 (tiếp): vị trí của trung vị, ý nghĩa của các tứ phân vị."""
+    n, giua = d["n"], d["n"] // 2
+    vt1 = r"Khi sắp xếp mẫu số liệu theo thứ tự không giảm, trung vị là số liệu ở vị trí thứ $%d$"
+    vt2 = r"Khi sắp xếp mẫu số liệu theo thứ tự không giảm, trung vị là số trung bình của hai số liệu ở vị trí thứ $%d$ và thứ $%d$"
+    tu = r"%s của mẫu số liệu chính là trung vị của mẫu số liệu"
+    nua = r"Tứ phân vị thứ nhất $Q_1$ là trung vị của nửa số liệu bên %s $Q_2$"
+    if n % 2 == 1:
+        g_vt = r"$n = %d$ là số lẻ nên trung vị là số liệu đứng chính giữa, ở vị trí thứ $%d$." % (n, giua + 1)
+        dg, sa = vt1 % (giua + 1), [vt1 % giua, vt2 % (giua, giua + 1)]
+    else:
+        g_vt = r"$n = %d$ là số chẵn nên trung vị là số trung bình của hai số liệu đứng giữa, ở vị trí thứ $%d$ và thứ $%d$." % (n, giua, giua + 1)
+        dg, sa = vt2 % (giua, giua + 1), [vt1 % giua, vt1 % (giua + 1)]
+    g_tu = r"tứ phân vị thứ hai $Q_2$ chính là trung vị; $Q_1$, $Q_3$ lần lượt là trung vị của nửa số liệu bên trái và bên phải $Q_2$."
+    return _tf5_y([(dg, g_vt), (tu % r"Tứ phân vị thứ hai", g_tu), (nua % r"trái", g_tu)],
+                  [(random.choice(sa), g_vt), (tu % random.choice([r"Tứ phân vị thứ nhất", r"Tứ phân vị thứ ba"]), g_tu), (nua % r"phải", g_tu)])
+
+
+def _tf5_ghi_nham(d, g):
+    r"""TH - bài 14, ý nghĩa: giá trị lớn nhất bị ghi nhầm thành một số rất lớn thì $R$ đổi, $\Delta_Q$ không đổi. Trả về (đúng, sai)."""
+    x, moi = d["xs"][-1], d["xs"][-1] + random.choice([10, 12, 15, 20])
+    mo = r"Nếu một số liệu bằng $%d$ bị ghi nhầm thành $%d$ thì " % (x, moi)
+    gi = (r"khoảng biến thiên phụ thuộc vào giá trị lớn nhất nên thay đổi, từ $%d$ thành $%d$. Khoảng tứ phân vị chỉ phụ thuộc vào $Q_1$, $Q_3$; "
+          r"hai giá trị này không thay đổi nên khoảng tứ phân vị vẫn bằng $%s$." % (d["R"], moi - d["xs"][0], _xx5(d["dq"])))
+    dung = [(mo + r"khoảng biến thiên thay đổi nhưng khoảng tứ phân vị không thay đổi", gi)]
+    sai = [(mo + r"khoảng tứ phân vị thay đổi nhưng khoảng biến thiên không thay đổi", gi),
+           (mo + r"cả khoảng biến thiên và khoảng tứ phân vị đều thay đổi", gi),
+           (mo + r"cả khoảng biến thiên và khoảng tứ phân vị đều không thay đổi", gi)]
+    return dung, sai
+
+
+def _tf5d_c(d, g):
+    """b) TH - bài 14: ý nghĩa, vai trò của các số đặc trưng đo mức độ phân tán (giải thích, không tính)."""
+    dung, sai = _tf5_ghi_nham(d, g)
+    nua = r"%s cho biết mức độ phân tán của nửa giữa mẫu số liệu"
+    g_nua = r"khoảng tứ phân vị $\Delta_Q = Q_3 - Q_1$ đo mức độ phân tán của nửa giữa mẫu số liệu; khoảng biến thiên đo mức độ phân tán của toàn bộ mẫu."
+    ps = r"Nếu phương sai của một mẫu số liệu càng %s thì các số liệu càng %s số trung bình"
+    g_ps = r"phương sai là số trung bình của các bình phương độ lệch so với số trung bình, nên phương sai càng lớn thì số liệu càng phân tán, càng nhỏ thì càng tập trung quanh số trung bình."
+    dung += [(nua % r"Khoảng tứ phân vị", g_nua), (ps % (r"nhỏ", r"tập trung quanh"), g_ps)]
+    sai += [(nua % r"Khoảng biến thiên", g_nua), (ps % (r"lớn", r"tập trung quanh"), g_ps)]
+    return _tf5_y(dung, sai)
+
+
+def _tf5d_d(d, g):
+    """d) VDC - bài 13, 14: gộp hai mẫu, nhân rồi cộng; phải suy luận từ công thức."""
+    ps, n, tb = d["ps"], d["n"], d["tb"]
+    dung, sai = [], []
+    goc = r"từ bảng tần số tính được $\overline{x} = %s$, $s^2 = %s$" % (_xx5(tb), _xx5(ps))
+    # 1) gộp với mẫu cùng cỡ, cùng số trung bình, phương sai v
+    v = round(ps + random.choice([0.4, 0.8, 1.2, 1.6, 2]), 2)
+    mo = r"Nếu gộp mẫu số liệu này với một mẫu số liệu khác có cùng cỡ mẫu, cùng số trung bình và có phương sai bằng $%s$ thì phương sai của mẫu gộp bằng $%%s$" % _xx5(v)
+    gi = (goc + r". Hai mẫu có cùng số trung bình nên mẫu gộp cũng có số trung bình $%s$; tổng bình phương độ lệch của mẫu gộp là $%d \cdot %s + %d \cdot %s$. "
+          r"Chia cho cỡ mẫu $%d$ được $\dfrac{%s + %s}{2} = %s$." % (_xx5(tb), n, _xx5(ps), n, _xx5(v), 2 * n, _xx5(ps), _xx5(v), _xx5((ps + v) / 2, 3)))
+    dung.append((mo % _xx5((ps + v) / 2, 3), gi))
+    sai.append((mo % _xx5(ps + v), gi))
+    # 2) gộp với mẫu cùng cỡ, cùng phương sai, số trung bình lớn hơn c
+    c = random.choice([2, 4])
+    mo = r"Nếu gộp mẫu số liệu này với một mẫu số liệu khác có cùng cỡ mẫu, cùng phương sai và có số trung bình lớn hơn $%d$ đơn vị thì phương sai của mẫu gộp %%s" % c
+    gi = (goc + r". Số trung bình của mẫu gộp cách số trung bình của mỗi mẫu $%d$ đơn vị. Với mỗi mẫu, số trung bình của các bình phương độ lệch so với số trung bình của mẫu gộp "
+          r"bằng $s^2 + %d^2$ (vì tổng các độ lệch so với số trung bình của chính mẫu đó bằng $0$). Vậy phương sai của mẫu gộp bằng $%s + %d = %s$."
+          % (c // 2, c // 2, _xx5(ps), c * c // 4, _xx5(ps + c * c // 4)))
+    dung.append((mo % (r"bằng $%s$" % _xx5(ps + c * c // 4)), gi))
+    sai += [(mo % (r"bằng $%s$" % _xx5(ps)), gi), (mo % (r"bằng $%s$" % _xx5(ps + c * c)), gi)]
+    # 3) gộp với mẫu có cỡ mẫu gấp ba, số trung bình lớn hơn 4 đơn vị
+    mo = r"Nếu gộp mẫu số liệu này với một mẫu số liệu khác có cỡ mẫu gấp ba lần và có số trung bình lớn hơn $4$ đơn vị thì số trung bình của mẫu gộp bằng $%s$"
+    gi = (goc + r". Mẫu kia có $%d$ số liệu, số trung bình bằng $%s$. Số trung bình của mẫu gộp là $\dfrac{%d \cdot %s + %d \cdot %s}{%d} = %s$."
+          % (3 * n, _xx5(tb + 4), n, _xx5(tb), 3 * n, _xx5(tb + 4), 4 * n, _xx5(tb + 3)))
+    dung.append((mo % _xx5(tb + 3), gi))
+    sai += [(mo % _xx5(tb + 2), gi), (mo % _xx5(tb + 1), gi)]
+    # 4) nhân rồi cộng
+    k, e = random.choice([2, 3]), random.randint(1, 5)
+    mo = r"Nếu nhân mỗi giá trị của mẫu số liệu với $%d$ rồi cộng thêm $%d$ thì phương sai mới bằng $%%s$" % (k, e)
+    gi = goc + r". Phép cộng không làm thay đổi phương sai, phép nhân với $%d$ làm phương sai gấp lên $%d^2$ lần: $%d \cdot %s = %s$." % (k, k, k * k, _xx5(ps), _xx5(k * k * ps))
+    dung.append((mo % _xx5(k * k * ps), gi))
+    sai += [(mo % _xx5(k * ps), gi), (mo % _xx5(k * k * ps + e), gi)]
+    that = {t for t, _ in dung}
+    return _tf5_y(dung, [y for y in sai if y[0] not in that])
+
+
+def L10_C5_TF_D_01(socau, socot=1):
+    r"""Đúng/Sai - bảng tần số: a) NB bài 13; b) TH ý nghĩa của độ phân tán; c) VD phương sai, độ lệch chuẩn, giá trị ngoại lệ;
+    d) VDC gộp hai mẫu, nhân rồi cộng.
+
+    CLAUDE THEM 22/12/2026 - theo cau 2 Phan II de CK1 Toan 10 (co Lan chot: luyen tap kho hon thi, giu bac NB, TH, VD, VDC); co Lan duyet lai."""
+    gt, cauTF = [], ''
+    while len(gt) < socau:
+        d = _tf5_mau(_TF5_BOI_CANH_D)
+        if (d["xs"], d["ms"]) in gt or abs(d["ps"] - 1) < 1e-9:
+            continue
+        gt.append((d["xs"], d["ms"]))
+        g = _tf5_giai(d)
+        ds_abcd = (
+            _tf5d_a(d, g) + _tf5d_b(d, g),   # a) NB - bài 13: mốt, số trung bình, trung vị, tứ phân vị
+            _tf5d_c(d, g),    # b) TH - bài 14: ý nghĩa của độ phân tán
+            _tf5_c14(d, g),   # c) VD - bài 14: phương sai, độ lệch chuẩn, giá trị ngoại lệ
+            _tf5d_d(d, g))    # d) VDC - gộp mẫu, biến đổi mẫu
+        cauTF += TF_baitoan_du(_tf5_de(d), ds_abcd, 0, 0, socot)
+    return cauTF
+
+
+def _c5_dai_dien(socau, dang):
+    r"""Mẫu 9 số liệu có một giá trị rất lớn (hoặc rất nhỏ): chọn số đại diện tốt hơn rồi tính (TH076, dạng B)."""
+    gt, cau = [], ""
+    lan = 0
+    while len(gt) < socau:
+        lan += 1
+        if lan > 200000:
+            raise CauHongError("L10_C5_TH076_B: khong sinh duoc mau")
+        lon = random.random() < 0.6
+        c0 = random.randint(9, 20) if lon else random.randint(40, 60)
+        Y = [c0 + random.randint(0, 6) for _ in range(8)]
+        xa = c0 + random.randint(35, 50) if lon else random.randint(2, 8)
+        X = Y + [xa]
+        random.shuffle(X)
+        S = sorted(X)
+        me, tb = S[4], sum(X) / 9.0
+        if sum(X) % 9 or max(Y) - min(Y) < 4 or max(Y.count(v) for v in Y) > 2 or X[4] in (me, xa) or me == 9:
+            continue                      # X[4] khác trung vị: quên sắp xếp thì ra kết quả sai
+        if (lon and tb <= max(Y)) or (not lon and tb >= min(Y)) or S in gt:
+            continue                      # số trung bình phải nằm ngoài tám giá trị kia
+        gt.append(S)
+        tb = int(round(tb))
+        ss = r"lớn" if lon else r"nhỏ"
+        debai = (r"Cho mẫu số liệu sau, trong đó có một giá trị %s hơn hẳn các giá trị còn lại:"
+                 r"\begin{center}$%s.$\end{center}" % (ss, r";\quad ".join("%d" % x for x in X)))
+        giai = (r"Số trung bình $\overline{x} = \dfrac{%s}{9} = \dfrac{%d}{9} = %d$, %s hơn $8$ trong $9$ giá trị của mẫu do bị ảnh hưởng bởi giá trị bất thường $%d$. "
+                r"Trung vị không bị ảnh hưởng bởi giá trị này nên đại diện tốt hơn.\\ "
+                r"Sắp xếp mẫu theo thứ tự không giảm: $%s$. Cỡ mẫu $n = 9$ nên trung vị là số liệu thứ $5$, bằng $%d$."
+                % (" + ".join("%d" % x for x in X), sum(X), tb, ss, xa, r";\ ".join("%d" % x for x in S), me))
+        hoi = r"Trong hai số đặc trưng là số trung bình và trung vị, số nào đại diện tốt hơn cho mẫu số liệu trên"
+        if dang == 1:
+            tv, bq = r"Trung vị, bằng $%d$", r"Số trung bình, bằng $%d$"
+            cau += _MC_khong_cham(debai + hoi + "?", tv % me, [bq % tb, tv % X[4], bq % me], giai, 0, 0, 1)
+        else:
+            cau += MC_SA_answer_const(debai + hoi + r"? Ghi giá trị của số đặc trưng đó.", "%d" % me,
+                                      ["%d" % tb, "%d" % X[4], "%d" % (me + 1), "%d" % (me - 1)], giai, 0, 0, 2)
+    return cau
+
+
+def L10_C5_B13_TH076_MC_B_01(socau, dang=1):
+    r"""Mẫu có một giá trị bất thường: số trung bình hay trung vị đại diện tốt hơn, bằng bao nhiêu - trắc nghiệm.
+
+    CLAUDE THEM 22/12/2026 - ban trac nghiem cung dang voi TH076_SA_B; co Lan duyet lai."""
+    return _c5_dai_dien(socau, 1)
+
+
+@sa_bon_ki_tu
+def L10_C5_B13_TH076_SA_B_01(socau):
+    r"""Mẫu có một giá trị bất thường: số trung bình hay trung vị đại diện tốt hơn, ghi giá trị - trả lời ngắn.
+
+    CLAUDE THEM 22/12/2026 - theo cau 4 Phan III de CK1 Toan 10; co Lan duyet lai."""
+    return _c5_dai_dien(socau, 2)

@@ -18092,3 +18092,56 @@ def L10_C3_B5_VD030_SA_H_01(socau, dang=2):
 
     CLAUDE THEM 16/10/2026 - co Lan duyet lai."""
     return _vd5h_cau(random.choice(["cos", "sin"]), socau, dang)
+
+
+def _hinh_dao_giua_ho(A, B):
+    """Hồ nước, đảo C giữa hồ, hai điểm A, B trên bờ (vẽ đúng số đo góc)."""
+    ta, tb = math.tan(math.radians(A)), math.tan(math.radians(B))
+    x = 4 * tb / (ta + tb)
+    y = x * ta
+    k = min(1, 3.6 / y)
+    w, x, y = 4 * k, x * k, y * k
+    return (
+        "\\begin{tikzpicture}[scale=0.9,font=\\footnotesize,line join=round]\n"
+        "\\coordinate (A) at (0,0);\n\\coordinate (B) at (%.2f,0);\n\\coordinate (C) at (%.2f,%.2f);\n" % (w, x, y)
+        + "\\fill[cyan!12] (%.2f,%.2f) ellipse (%.2f and %.2f);\n" % (w / 2, y * 0.62, w * 0.8 + 0.5, y * 0.55)
+        + "\\fill[green!30] (C) ellipse (0.6 and 0.3);\n"
+        "\\draw[thick] (A) -- (B);\n\\draw[dashed] (A) -- (C) -- (B);\n"
+        "\\foreach \\p/\\v in {A/left,B/right,C/above} \\fill (\\p) circle (1.5pt) node[\\v] {$\\p$};\n"
+        "\\node at ($(A)+(%.1f:0.75)$) {$%d^{\\circ}$};\n" % (A / 2, A)
+        + "\\node at ($(B)+(%.1f:0.75)$) {$%d^{\\circ}$};\n" % (180 - B / 2, B)
+        + "\\end{tikzpicture}"
+    )
+
+
+@sa_bon_ki_tu
+def L10_C3_B6_VD036_SA_B_02(socau, dang=2):
+    r"""Biến thể 02 của VD036_SA_B (_01: qua đầm lầy, biết $AC$ và hai góc, tính $AB$): đảo $C$ giữa hồ, biết đoạn $AB$ trên bờ và
+    hai góc kề $AB$, phải tìm góc $C$ rồi tính $AC$ hoặc $BC$ (có hình), làm tròn đến hàng phần mười.
+
+    CLAUDE THEM 22/12/2026 - theo cau 2 Phan III de CK1 Toan 10; co Lan duyet lai.
+    """
+    gt = []
+    while len(gt) < socau:
+        A, B, d = random.randint(45, 80), random.randint(45, 80), random.choice(range(30, 75, 5))
+        C = 180 - A - B
+        toi_a = random.random() < 0.5
+        kq = d * _sin_d(B if toi_a else A) / _sin_d(C)
+        if A == B or C < 35 or kq > 99 or round(kq * 10) % 10 == 0 or not _xa_bien(kq, 1) or (A, B, d) in [g[:3] for g in gt]:
+            continue
+        gt.append((A, B, d, toi_a, kq))
+    cau = ""
+    for A, B, d, toi_a, kq in gt:
+        C = 180 - A - B
+        P, Q = ("A", "B") if toi_a else ("B", "A")
+        goc_doi = B if toi_a else A
+        dap = _xx(kq, 1)
+        debai = (r"To measure the distance from position $%s$ on the shore of a lake to the base of a tree $C$ on an island in the lake, a point $%s$ on the shore is chosen such that "
+                 r"$AB = %d$ m, and the measurements are $\widehat{CAB} = %d^{\circ}$, $\widehat{CBA} = %d^{\circ}$ (assumed values, see the figure). "
+                 r"What is the distance from $%s$ to $C$ in meters (rounded to the nearest tenth)?" % (P, Q, d, A, B, P))
+        giai = (r"$\widehat{C} = 180^{\circ} - %d^{\circ} - %d^{\circ} = %d^{\circ}$." % (A, B, C) + "\\\\\n" +
+                r"Law of sines in triangle $ABC$: $%sC = \dfrac{AB\cdot\sin %s}{\sin C} = \dfrac{%d\cdot\sin %d^{\circ}}{\sin %d^{\circ}} \approx %s$ (m)."
+                % (P, Q, d, goc_doi, C, dap))
+        ung = [_xx(d * _sin_d(A if toi_a else B) / _sin_d(C), 1), _xx(d * _sin_d(goc_doi), 1), _xx(d * _sin_d(C) / _sin_d(goc_doi), 1), _xx(kq + 1, 1)]
+        cau += MC_SA_answer_const(debai, dap, ung, giai, _hinh_dao_giua_ho(A, B), 0, dang)
+    return cau

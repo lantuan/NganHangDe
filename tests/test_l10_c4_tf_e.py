@@ -87,42 +87,35 @@ def test_y_c():
         assert (gan(dot, k)) == (r"\True" in t), t
 
 
-def _dinh(nhan):
-    return [c for c in nhan]
-
-
 def test_y_d():
-    n_hbh = n_th = 0
+    """Khoang cach tu truc tam tam giac KHONG vuong den duong thang song song/trung voi truc toa do."""
+    DUONG = {"AB": ("y", 0.0), "CD": ("y", 1.0), "AE": ("x", 0.0), "BC": ("x", 2.0), "MN": ("x", 1.0)}
+    # kiem tra dung toa do cac duong thang theo hinh
+    for ten, (truc, c) in DUONG.items():
+        X, Y = P[ten[0]], P[ten[1]]
+        k = 1 if truc == "y" else 0
+        assert gan(X[k], c) and gan(Y[k], c), ten
+    n = 0
     for t, _ in M._tfd_kho()[3]:
-        p = _phat(t)
-        m = re.fullmatch(r"Điểm \$F\$ sao cho \$(\w{4})\$ là hình bình hành có toạ độ \$(.+)\$", p)
-        if m:
-            n_hbh += 1
-            ten, F = list(m.group(1)), toa(m.group(2))
-            Q = [F if c == "F" else P[c] for c in ten]
-            s = [(Q[(i + 1) % 4][0] - Q[i][0], Q[(i + 1) % 4][1] - Q[i][1]) for i in range(4)]
-            hbh = gan(s[0][0], -s[2][0]) and gan(s[0][1], -s[2][1])
-            assert hbh == (r"\True" in t), t
-            if r"\True" in t:
-                assert F[0] != 0 and F[1] != 0, t
-                assert abs(s[0][0] * s[1][0] + s[0][1] * s[1][1]) > 1e-9, t            # khong co goc vuong
-                assert abs(math.hypot(*s[0]) - math.hypot(*s[1])) > 1e-9, t            # khong phai hinh thoi
-                assert abs(s[0][0] * s[1][1] - s[0][1] * s[1][0]) > 1e-9, t            # khong suy bien
-            continue
-        m = re.fullmatch(r"Trực tâm của tam giác \$(\w{3})\$ có toạ độ \$(.+)\$", p)
+        m = re.fullmatch(r"Khoảng cách từ trực tâm của tam giác \$(\w{3})\$ đến đường thẳng \$(\w{2})\$ bằng \$" + HS + r"a\$", _phat(t))
         assert m, t
-        n_th += 1
+        n += 1
         X, Y, Z = (P[c] for c in m.group(1))
-        H = toa(m.group(2))
-        d1 = (H[0] - X[0]) * (Y[0] - Z[0]) + (H[1] - X[1]) * (Y[1] - Z[1])
-        d2 = (H[0] - Y[0]) * (X[0] - Z[0]) + (H[1] - Y[1]) * (X[1] - Z[1])
-        assert (gan(d1, 0) and gan(d2, 0)) == (r"\True" in t), t
-        # tam giac khong vuong, khong suy bien
-        for (U1, U2, U3) in ((X, Y, Z), (Y, Z, X), (Z, X, Y)):
+        # truc tam tu hai phuong trinh vuong goc
+        a1, b1 = Y[0] - Z[0], Y[1] - Z[1]
+        c1 = a1 * X[0] + b1 * X[1]
+        a2, b2 = X[0] - Z[0], X[1] - Z[1]
+        c2 = a2 * Y[0] + b2 * Y[1]
+        d = a1 * b2 - a2 * b1
+        H = ((c1 * b2 - c2 * b1) / d, (a1 * c2 - a2 * c1) / d)
+        for (U1, U2, U3) in ((X, Y, Z), (Y, Z, X), (Z, X, Y)):     # khong vuong
             assert abs((U2[0] - U1[0]) * (U3[0] - U1[0]) + (U2[1] - U1[1]) * (U3[1] - U1[1])) > 1e-9, t
-        if r"\True" in t:
-            assert H[0] != 0 and H[1] != 0, t
-    assert n_hbh >= 6 and n_th >= 6
+        assert abs(H[0]) > 1e-9 and abs(H[1]) > 1e-9, t              # truc tam khong nam tren truc
+        truc, c = DUONG[m.group(2)]
+        kc = abs((H[1] if truc == "y" else H[0]) - c)
+        assert kc > 1e-9, t                                          # khong nam tren duong thang
+        assert gan(kc, hs(m.group(3))) == (r"\True" in t), t
+    assert n >= 20
 
 
 def test_sinh_cau():
@@ -130,4 +123,4 @@ def test_sinh_cau():
     random.seed(7)
     for _ in range(20):
         s = M.L10_C4_TF_E_01(1)
-        assert r"\begin{ex}" in s and r"\choiceTFt" in s and "tikzpicture" in s
+        assert r"\begin{ex}" in s and r"\choiceTFt" in s and "tikzpicture" not in s and "Chọn hệ trục $Oxy$ có gốc" not in s

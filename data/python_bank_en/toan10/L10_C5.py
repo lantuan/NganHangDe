@@ -214,6 +214,35 @@ def L10_C5_B12_NB064_MC_A_01(socau, dang=1):
     return cauTN
 
 
+def L10_C5_B12_NB064_MC_A_02(socau, dang=1):
+    r"""Nhận ra độ chính xác của số gần đúng - đảo vai: cho SỐ ĐÚNG $\overline{a}$ và số gần đúng $a$.
+
+    Cùng ID với _01 nên một đề chỉ nhận MỘT trong hai (không bao giờ cả hai).
+    Bẫy: nhầm $a$ (số gần đúng) với $\overline{a}$ (số đúng); khoảng mở/đóng; thiếu một phía.
+    Chỉ có MỘT phương án đúng: $a\in[\overline{a}-d;\overline{a}+d]$ cũng đúng về toán học nên KHÔNG đưa vào phương án.
+
+    CLAUDE THEM 22/12/2026 - theo mau co Lan gui; co Lan duyet lai.
+    """
+    dung = r"$\overline{a} \in [a - d ; a + d]$"
+    nhieu = [r"$\overline{a} \in (a - d ; a + d)$",
+             r"$\overline{a} \in [a ; a + d]$",
+             r"$a \in (\overline{a} - d ; \overline{a} + d)$"]
+
+    cauTN = ""
+    for _ in range(socau):
+        debai = (r"The exact number $\overline{a}$ has approximation $a$, and the accuracy of $a$ is $d$. "
+                 r"Which of the following statements is true?")
+        giai = (r"$a$ is an approximation of $\overline{a}$ with accuracy $d$, so "
+                r"$\Delta_a = \left|\overline{a} - a\right| \le d$, that is, "
+                r"$-d \le \overline{a} - a \le d$, or $a - d \le \overline{a} \le a + d$."
+                "\\\\\n"
+                r"Hence $\overline{a} \in [a - d ; a + d]$."
+                "\\\\\n"
+                r"The two open intervals rule out the case $\Delta_a = d$; the interval $[a ; a + d]$ misses the part $\overline{a} < a$.")
+        cauTN += MC_SA_answer_text(debai, dung, list(nhieu), giai, 0, 0, dang)
+    return cauTN
+
+
 def L10_C5_B12_NB065_MC_A_01(socau, dang=1):
     r"""Nhận ra sai số tương đối của một số gần đúng.
 
@@ -1825,7 +1854,7 @@ def _tf5_a(d, g):
     n, k, giua = d["n"], d["k"], d["n"] // 2
     mot = r"The mode of the data set is $%d$"
     vt1 = r"When the data are arranged in non-decreasing order, the median is the data value in position $%d$"
-    vt2 = r"When the data are arranged in non-decreasing order, the median is the average of the data values in positions $%d$ and $%d$"
+    vt2 = r"When the data are arranged in non-decreasing order, the median is the mean of the data values in positions $%d$ and $%d$"
     ct = r"The mean of the data set is computed by $\overline{x} = \dfrac{%s}{%d}$"
     tu = r"%s of the data set is the same as the median of the data set"
     co_ts = " + ".join(r"%d \cdot %d" % (m, x) for x, m in zip(d["xs"], d["ms"]))
@@ -1837,7 +1866,7 @@ def _tf5_a(d, g):
         g_vt = r"$n = %d$ is odd, so the median is the middle data value, in position $%d$." % (n, giua + 1)
         vt_dung, vt_sai = vt1 % (giua + 1), [vt1 % giua, vt2 % (giua, giua + 1)]
     else:
-        g_vt = (r"$n = %d$ is even, so the median is the average of the two middle data values, in positions $%d$ and $%d$."
+        g_vt = (r"$n = %d$ is even, so the median is the mean of the two middle data values, in positions $%d$ and $%d$."
                 % (n, giua, giua + 1))
         vt_dung, vt_sai = vt2 % (giua, giua + 1), [vt1 % giua, vt1 % (giua + 1)]
     dung = [(mot % d["mot"], g_mot), (vt_dung, g_vt), (ct % (co_ts, n), g_ct),

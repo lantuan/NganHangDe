@@ -10541,6 +10541,100 @@ def L10_C4_B11_TH058_SA_A_02(socau, dang=2):
     return cau
 
 
+_TH058_TL = [  # (k = AM/AL, cách nói tỉ lệ, các độ dài L của cạnh chứa M cho k nguyên)
+    (_Fr5(1, 4), r"$M{E}=3MA$", (8, 12)), (_Fr5(3, 4), r"$MA=3M{E}$", (8, 12)), (_Fr5(1, 2), r"$M$ là trung điểm của đoạn", (8, 12)),
+    (_Fr5(1, 3), r"$M{E}=2MA$", (12,)), (_Fr5(2, 3), r"$MA=2M{E}$", (12,)),
+]
+
+
+def L10_C4_B11_TH058_SA_A_03(socau, dang=2):
+    r"""Tam giác $ABC$ biết hai cạnh và góc xen giữa; $M$ thuộc một cạnh cho trước tỉ lệ; tính $\overrightarrow{BM}\cdot\overrightarrow{AC}$
+    ($M \in AC$) hoặc $\overrightarrow{CM}\cdot\overrightarrow{AB}$ ($M \in AB$): chuyển $\overrightarrow{BM}=\overrightarrow{BA}+\overrightarrow{AM}$, cả ba đoạn
+    đã biết độ dài và góc (mức Hiểu). Đáp số nguyên (có thể âm, tối đa 4 ký tự).
+
+    CLAUDE THEM 22/12/2026 - co Lan duyet lai (cau Phan III de CK1 Toan 10 chuyen)."""
+    cau = ""
+    for _ in range(socau):
+        k, ts, Ls = random.choice(_TH058_TL)
+        L = random.choice(Ls)                     # cạnh chứa M
+        w = random.choice([3, 4, 5, 6, 7])        # cạnh còn lại
+        goc = random.choice([60, 120])
+        cosA = _Fr5(1, 2) if goc == 60 else _Fr5(-1, 2)
+        tren_ac = random.random() < 0.5
+        if tren_ac:   # M thuộc AC (AC = L, AB = w), tính BM.AC
+            ab, ac, q, canh, pt, moc = w, L, "BM", "AC", "AC", "B"
+            ve = r"\overrightarrow{BM}\cdot\overrightarrow{AC}"
+            tach = r"\overrightarrow{BM} = \overrightarrow{BA} + \overrightarrow{AM}"
+            h1, h2 = r"\overrightarrow{BA}\cdot\overrightarrow{AC}", r"\overrightarrow{AM}\cdot\overrightarrow{AC}"
+        else:         # M thuộc AB (AB = L, AC = w), tính CM.AB
+            ab, ac, q, canh, pt, moc = L, w, "CM", "AB", "AB", "C"
+            ve = r"\overrightarrow{CM}\cdot\overrightarrow{AB}"
+            tach = r"\overrightarrow{CM} = \overrightarrow{CA} + \overrightarrow{AM}"
+            h1, h2 = r"\overrightarrow{CA}\cdot\overrightarrow{AB}", r"\overrightarrow{AM}\cdot\overrightarrow{AB}"
+        tichAB_AC = ab * ac * cosA                # AB.AC
+        t1 = -tichAB_AC                           # (BA.AC) hoặc (CA.AB) = - AB.AC
+        t2 = k * L * L                            # AM.(canh chứa M) = k.L^2
+        kq = t1 + t2
+        assert kq.denominator == 1
+        kq = int(kq)
+        ts = ts.replace("{E}", "C" if tren_ac else "B")
+        if "trung điểm" in ts:
+            gt_m = r"$M$ là trung điểm của đoạn $%s$" % canh
+            vec_am = r"\overrightarrow{AM} = \dfrac{1}{2}\overrightarrow{%s}" % canh
+        else:
+            gt_m = r"Điểm $M$ thuộc đoạn $%s$ sao cho %s" % (canh, ts)
+            gt_m = gt_m.replace("Điểm $M$ thuộc đoạn $%s$ sao cho " % canh, "Điểm $M$ thuộc đoạn $%s$ sao cho " % canh)
+            kn = str(k)
+            vec_am = r"\overrightarrow{AM} = %s\overrightarrow{%s}" % (r"\dfrac{%d}{%d}" % (k.numerator, k.denominator), canh)
+        debai = (r"Cho tam giác $ABC$ có $AB=%d$, $AC=%d$, $\widehat{BAC}=%d^\circ$. %s. Tính $%s$." % (ab, ac, goc, gt_m, ve))
+        giai = (r"%s nên $%s$ và $AM = %s$.\\ " % ("Vì $M$ thuộc đoạn $%s$" % canh, vec_am, _Fr5(k * L).__str__())
+                + r"Ta có $%s$ nên $%s = %s + %s$.\\ " % (tach, ve, h1, h2)
+                + r"Góc giữa hai vectơ của số hạng đầu bằng $%d^\circ$ nên $%s = %d\cdot%d\cdot\cos %d^\circ = %d$.\\ "
+                % (180 - goc, h1, ab, ac, 180 - goc, int(t1))
+                + r"$\overrightarrow{AM}$ cùng hướng $\overrightarrow{%s}$ nên $%s = %s\cdot %d = %d$.\\ " % (canh, h2, _Fr5(k * L).__str__(), L, int(t2))
+                + r"Vậy $%s = %d %s %d = %d$." % (ve, int(t1), "+" if t2 >= 0 else "-", abs(int(t2)), kq))
+        ung = [str(int(t1)), str(int(t2)), str(int(-t1 + t2)), str(-kq), str(int(tichAB_AC)), str(int(t2 - tichAB_AC) if False else kq + 2)]
+        nhieu = _ba_nhieu4(str(kq), ung, buoc=lambda t: str(kq + 3 * t))
+        cau += MC_SA_answer_const(debai, str(kq), nhieu, giai, 0, 0, dang)
+    return cau
+
+
+_VD061E_TL = [(3, 4), (2, 3), (1, 2), (3, 2), (2, 5), (1, 3), (4, 3), (5, 3)]   # BM : MC = k : l
+
+
+def L10_C4_B11_VD061_SA_E_01(socau, dang=2):
+    r"""Vận dụng - tam giác $ABC$ biết hai cạnh và góc xen giữa, $M$ thuộc cạnh $BC$ chia theo tỉ lệ $MB:MC=k:l$; tính $\overrightarrow{AM}\cdot\overrightarrow{BC}$.
+    Phải phân tích $\overrightarrow{AM}$ theo $\overrightarrow{AB}, \overrightarrow{AC}$ rồi khai triển (mức Vận dụng). Đáp số nguyên.
+
+    CLAUDE THEM 22/12/2026 - tu cau co Lan loai khoi de CK1 Toan 10 chuyen (vi la cau van dung); co Lan duyet lai."""
+    cau = ""
+    for _ in range(socau):
+        for _lan in range(500):
+            k, l = random.choice(_VD061E_TL)
+            c, b = random.choice([3, 4, 5, 6, 7]), random.choice([4, 6, 7, 8, 9])
+            goc = random.choice([60, 120])
+            ab_ac = _Fr5(c * b, 2) if goc == 60 else _Fr5(-c * b, 2)
+            kq = (-l * c * c + k * b * b + (l - k) * ab_ac) / (k + l)       # AM.BC, AM = (l.AB + k.AC)/(k+l)
+            if kq.denominator == 1 and 0 < abs(kq) < 1000 and c != b:
+                break
+        kq = int(kq)
+        tong = k + l
+        debai = (r"Cho tam giác $ABC$ có $AB=%d$, $AC=%d$, $\widehat{BAC}=%d^\circ$. Điểm $M$ thuộc đoạn $BC$ sao cho $%dMC=%dMB$. Tính $\overrightarrow{AM}\cdot\overrightarrow{BC}$."
+                 % (c, b, goc, k, l) if False else
+                 r"Cho tam giác $ABC$ có $AB=%d$, $AC=%d$, $\widehat{BAC}=%d^\circ$. Điểm $M$ thuộc đoạn $BC$ sao cho $%dMB=%dMC$. Tính $\overrightarrow{AM}\cdot\overrightarrow{BC}$."
+                 % (c, b, goc, l, k))
+        giai = (r"$%dMB=%dMC$ nên $\overrightarrow{BM}=\dfrac{%d}{%d}\overrightarrow{BC}$, do đó $\overrightarrow{AM}=\dfrac{%d}{%d}\overrightarrow{AB}+\dfrac{%d}{%d}\overrightarrow{AC}$.\\ "
+                % (l, k, k, tong, l, tong, k, tong)
+                + r"$\overrightarrow{AB}\cdot\overrightarrow{AC}=%d\cdot%d\cdot\cos %d^\circ=%d$.\\ " % (c, b, goc, int(ab_ac))
+                + r"$\overrightarrow{AM}\cdot\overrightarrow{BC}=\dfrac{1}{%d}\left(%d\overrightarrow{AB}+%d\overrightarrow{AC}\right)\left(\overrightarrow{AC}-\overrightarrow{AB}\right)"
+                  r"=\dfrac{1}{%d}\left(-%d\cdot%d+%d\cdot%d+(%d-%d)\cdot(%d)\right)=%d$."
+                % (tong, l, k, tong, l, c * c, k, b * b, l, k, int(ab_ac), kq))
+        ung = [str(-kq), str(kq + 1), str(kq - 1), str(kq * tong), str(int(ab_ac))]
+        nhieu = _ba_nhieu4(str(kq), ung, buoc=lambda t: str(kq + 3 * t))
+        cau += MC_SA_answer_const(debai, str(kq), nhieu, giai, 0, 0, dang)
+    return cau
+
+
 def _cd10_c4_th059():
     while True:
         p, q = random.choice([(1, 2), (2, 2), (2, 3), (3, 2), (1, 3), (3, 3), (2, 4), (3, 4)])
@@ -10706,7 +10800,7 @@ def _tfd_ya():
             k = (U[0] / W[0]) if W[0] != 0 else (U[1] / W[1])
             if abs(k) not in (1, 2, _FrD(1, 2)):
                 continue
-            ly = r"Chọn hệ trục như đề, đơn vị $a$: $%s=%s$, $%s=%s$, nên $%s=%s%s$." % (
+            ly = r"Chọn hệ trục $Oxy$ có $O\equiv A$, $B$ thuộc tia $Ox$, đơn vị $a$: $%s=%s$, $%s=%s$, nên $%s=%s%s$." % (
                 _tfd_vt(u), _tfd_toa(U), _tfd_vt(w), _tfd_toa(W), _tfd_vt(u), "" if k == 1 else ("-" if k == -1 else _tfd_so(k)), _tfd_vt(w))
             ds.append(_tfd_dong("$%s=%s$" % (_tfd_vt(u), _tfd_hs(k, _tfd_vt(w))), True, ly))
             for kk in (-k, 2 * k, k / 2):
@@ -10738,7 +10832,7 @@ def _tfd_yb():
                         def ve(xx, yy):
                             t2 = _tfd_hs(abs(yy), _tfd_vt(v))
                             return "%s %s %s" % (_tfd_hs(xx, _tfd_vt(u)), "+" if yy > 0 else "-", t2)
-                        ly = (r"Chọn hệ trục như đề, đơn vị $a$: $%s=%s$, $%s=%s$, $%s=%s$. Ta có $%s\cdot%s+%s\cdot%s=%s$, nên đẳng thức đúng khi hệ số của $%s$ là $%s$ và của $%s$ là $%s$."
+                        ly = (r"Chọn hệ trục $Oxy$ có $O\equiv A$, $B$ thuộc tia $Ox$, đơn vị $a$: $%s=%s$, $%s=%s$, $%s=%s$. Ta có $%s\cdot%s+%s\cdot%s=%s$, nên đẳng thức đúng khi hệ số của $%s$ là $%s$ và của $%s$ là $%s$."
                               % (_tfd_vt(u), _tfd_toa(U), _tfd_vt(v), _tfd_toa(V), _tfd_vt(w), _tfd_toa(S),
                                  _tfd_ngoac(x), _tfd_toa(U), _tfd_ngoac(y), _tfd_toa(V), _tfd_toa(S), _tfd_vt(u), _tfd_so(x), _tfd_vt(v), _tfd_so(y)))
                         ds.append(_tfd_dong("$%s=%s$" % (_tfd_vt(w), ve(x, y)), True, ly))
@@ -10764,7 +10858,7 @@ def _tfd_yc():
             if t == 0 or 2 * t * t != du * dw:
                 continue
             goc = 45 if t > 0 else 135
-            ly = (r"Chọn hệ trục như đề, đơn vị $a$: $%s=%s$, $%s=%s$, nên $\left|%s\right|=%sa$, $\left|%s\right|=%sa$ và góc giữa hai vectơ bằng $%d^\circ$. "
+            ly = (r"Chọn hệ trục $Oxy$ có $O\equiv A$, $B$ thuộc tia $Ox$, đơn vị $a$: $%s=%s$, $%s=%s$, nên $\left|%s\right|=%sa$, $\left|%s\right|=%sa$ và góc giữa hai vectơ bằng $%d^\circ$. "
                   r"Vậy $%s\cdot%s=%sa\cdot%sa\cdot\cos%d^\circ=%sa^2$."
                   % (_tfd_vt(u), _tfd_toa(U), _tfd_vt(w), _tfd_toa(W), _tfd_vt(u), _tfd_can(du), _tfd_vt(w), _tfd_can(dw), goc,
                      _tfd_vt(u), _tfd_vt(w), _tfd_can(du), _tfd_can(dw), goc, _tfd_ka(t)))
@@ -10781,46 +10875,13 @@ def _tfd_giai2(a1, b1, c1, a2, b2, c2):
 
 
 def _tfd_yd():
-    """d) VD tọa độ: đỉnh F của hình bình hành (F không nằm trên trục, không có góc vuông, không là hình thoi) hoặc trực tâm
-    tam giác không vuông (trực tâm không nằm trên trục)."""
+    """d) VD (giải tích hoá): khoảng cách từ trực tâm của tam giác KHÔNG vuông tới một đường thẳng song song / trùng với trục toạ độ.
+    Đề không cho sẵn hệ trục và không có hình: học sinh phải TỰ chọn hệ trục, tìm toạ độ trực tâm rồi lấy toạ độ ra khoảng cách.
+    Loại: trực tâm nằm trên trục, khoảng cách bằng 0 (nằm trên đường thẳng), tam giác vuông."""
     P = {k: (_FrD(x), _FrD(y)) for k, (x, y) in _TFD_P.items()}
+    # đường thẳng song song trục (tên gọi trong hình): (trục cố định, hằng số)
+    DUONG = {"AB": ("y", _FrD(0)), "CD": ("y", _FrD(1)), "AE": ("x", _FrD(0)), "BC": ("x", _FrD(2)), "MN": ("x", _FrD(1))}
     ds = []
-    # --- hình bình hành
-    thay = set()
-    for p in _TFD_TEN:
-        for q in _TFD_TEN:
-            for r in _TFD_TEN:
-                if len({p, q, r}) < 3:
-                    continue
-                A_, B_, C_ = P[p], P[q], P[r]
-                if _tfd_cheo((B_[0] - A_[0], B_[1] - A_[1]), (C_[0] - A_[0], C_[1] - A_[1])) == 0:
-                    continue
-                for pos in range(4):
-                    ten = [p, q, r]
-                    ten.insert(pos, "F")
-                    nhan = "".join(ten)
-                    if nhan in thay:
-                        continue
-                    k = ten.index("F")
-                    n1, n2, o = ten[(k - 1) % 4], ten[(k + 1) % 4], ten[(k + 2) % 4]
-                    F = (P[n1][0] + P[n2][0] - P[o][0], P[n1][1] + P[n2][1] - P[o][1])
-                    if F[0] == 0 or F[1] == 0 or F in P.values():
-                        continue
-                    s1 = (P[n1][0] - P[o][0], P[n1][1] - P[o][1])      # hai cạnh kề đỉnh o
-                    s2 = (P[n2][0] - P[o][0], P[n2][1] - P[o][1])
-                    if _tfd_dot(s1, s2) == 0 or _tfd_dot(s1, s1) == _tfd_dot(s2, s2):
-                        continue                                       # hình chữ nhật / hình thoi: quá dễ đoán
-                    thay.add(nhan)
-                    sai_ = [(P[a][0] + P[b][0] - P[c][0], P[a][1] + P[b][1] - P[c][1]) for a, b, c in ((p, q, r), (p, r, q), (q, r, p))]
-                    sai_ = [s for s in sai_ if s != F]
-                    V1, V4 = ten[0], ten[3]
-                    ly = (r"Tứ giác $%s$ là hình bình hành $\Leftrightarrow\overrightarrow{%s%s}=\overrightarrow{%s%s}$. Với $F(x;y)$ và toạ độ các đỉnh đã biết (đơn vị $a$) ta được $F%s$."
-                          % (nhan, V1, ten[1], V4, ten[2], _tfd_toa(F)))
-                    ds.append(_tfd_dong(r"Điểm $F$ sao cho $%s$ là hình bình hành có toạ độ $%s$" % (nhan, _tfd_toa(F)), True, ly))
-                    for s in sai_ + [(F[1], F[0]), (-F[0], F[1])]:
-                        if s != F and s[0] != 0 and s[1] != 0:
-                            ds.append(_tfd_dong(r"Điểm $F$ sao cho $%s$ là hình bình hành có toạ độ $%s$" % (nhan, _tfd_toa(s)), False, ly))
-    # --- trực tâm tam giác không vuông
     for i, p in enumerate(_TFD_TEN):
         for j in range(i + 1, 7):
             for k in range(j + 1, 7):
@@ -10836,17 +10897,23 @@ def _tfd_yd():
                 H = _tfd_giai2(a1, b1, c1, a2, b2, c2)
                 if H[0] == 0 or H[1] == 0 or H in P.values() or max(H[0].denominator, H[1].denominator) > 3:
                     continue
-                G = ((A_[0] + B_[0] + C_[0]) / 3, (A_[1] + B_[1] + C_[1]) / 3)
-                Ow = _tfd_giai2(2 * (B_[0] - A_[0]), 2 * (B_[1] - A_[1]), B_[0] ** 2 + B_[1] ** 2 - A_[0] ** 2 - A_[1] ** 2,
-                                2 * (C_[0] - A_[0]), 2 * (C_[1] - A_[1]), C_[0] ** 2 + C_[1] ** 2 - A_[0] ** 2 - A_[1] ** 2)
-                ly = (r"Chọn hệ trục như đề, đơn vị $a$: $%s%s$, $%s%s$, $%s%s$; tam giác không vuông. Trực tâm $H(x;y)$ thoả "
-                      r"$\overrightarrow{%sH}\cdot\overrightarrow{%s%s}=0$ và $\overrightarrow{%sH}\cdot\overrightarrow{%s%s}=0$, suy ra $H%s$."
-                      % (p, _tfd_toa(A_), q, _tfd_toa(B_), r, _tfd_toa(C_), p, r, q, q, r, p, _tfd_toa(H)))
                 nhan = p + q + r
-                ds.append(_tfd_dong(r"Trực tâm của tam giác $%s$ có toạ độ $%s$" % (nhan, _tfd_toa(H)), True, ly))
-                for s in (G, Ow, (H[1], H[0]), (-H[0], H[1])):
-                    if s != H and s[0] != 0 and s[1] != 0:
-                        ds.append(_tfd_dong(r"Trực tâm của tam giác $%s$ có toạ độ $%s$" % (nhan, _tfd_toa(s)), False, ly))
+                for ten, (truc, c) in DUONG.items():
+                    h = H[1] if truc == "y" else H[0]
+                    kc = abs(h - c)
+                    if kc == 0:
+                        continue
+                    ly = (r"Chọn hệ trục $Oxy$ có $O\equiv A$, $B$ thuộc tia $Ox$, $C$ thuộc góc phần tư thứ nhất, đơn vị $a$: $%s%s$, $%s%s$, $%s%s$; tam giác không vuông. "
+                          r"Trực tâm $H(x;y)$ thoả $\overrightarrow{%sH}\cdot\overrightarrow{%s%s}=0$ và $\overrightarrow{%sH}\cdot\overrightarrow{%s%s}=0$, suy ra $H%s$. "
+                          r"Đường thẳng $%s$ có phương trình $%s=%s$ nên khoảng cách từ $H$ đến $%s$ bằng $|%s-%s|=%s$ (đơn vị $a$)."
+                          % (p, _tfd_toa(A_), q, _tfd_toa(B_), r, _tfd_toa(C_), p, r, q, q, r, p, _tfd_toa(H),
+                             ten, truc, _tfd_so(c), ten, _tfd_so(h), _tfd_so(c), _tfd_so(kc)))
+                    cau = r"Khoảng cách từ trực tâm của tam giác $%s$ đến đường thẳng $%s$ bằng $%sa$"
+                    ds.append(_tfd_dong(cau % (nhan, ten, _tfd_ka(kc)), True, ly))
+                    sai_ = {abs(h + c), abs(H[0] if truc == "y" else H[1]), kc + 1, kc * 2, abs(h)}
+                    for s_ in sai_:
+                        if s_ != kc and s_ > 0:
+                            ds.append(_tfd_dong(cau % (nhan, ten, _tfd_ka(s_)), False, ly))
     return ds
 
 
@@ -10873,12 +10940,11 @@ def _tfd_kho():
 def L10_C4_TF_E_01(socau, socot=1):
     r"""Đúng/Sai hình chữ nhật $ABCD$ ($AD=a$, $AB=2a$), $M$, $N$ trung điểm $AB$, $CD$, $E=BN\cap AD$.
     a) NB $\vec u=k\vec v$; b) TH phân tích vectơ; c) TH tích vô hướng (không chung gốc, góc $45^\circ$/$135^\circ$);
-    d) VD toạ độ: đỉnh $F$ của hình bình hành hoặc trực tâm tam giác không vuông. Chân trị do Python tính từ toạ độ.
+    d) VD giải tích hoá: khoảng cách từ trực tâm tam giác không vuông đến đường thẳng song song/trùng trục toạ độ (đề không cho hệ trục, không có hình). Chân trị do Python tính từ toạ độ.
 
     CLAUDE THEM 22/12/2026 - co Lan gui mau; co Lan duyet lai."""
     cauTF = ""
     debai = (r"Cho hình chữ nhật $ABCD$ có $AD=a$, $AB=2a$. Gọi $M$, $N$ lần lượt là trung điểm của $AB$ và $CD$; đường thẳng $BN$ cắt đường thẳng $AD$ tại $E$. "
-             r"Chọn hệ trục $Oxy$ có gốc $O\equiv A$, $B$ thuộc tia $Ox$, $C$ thuộc góc phần tư thứ nhất, đơn vị độ dài bằng $a$. "
              r"Xét tính đúng sai của các khẳng định sau:")
     for _ in range(socau):
         kho = []
@@ -10889,7 +10955,7 @@ def L10_C4_TF_E_01(socau, socot=1):
             random.shuffle(dung)
             random.shuffle(sai)
             kho.append([(y_dung(ma, t), l) for t, l in dung[:4]] + [(y_sai(ma, 0, t), l) for t, l in sai[:4]])
-        cauTF += TF_baitoan_du(debai, kho, _tfd_tikz(), 0, socot)
+        cauTF += TF_baitoan_du(debai, kho, 0, 0, socot)
     return cauTF
 
 
@@ -11023,4 +11089,357 @@ def L10_C4_TH058_VD061_TL_A_02(socau, dong=1):
         ds_abcd = [(hoi_a, r"%s" % _xx4(-d2 / 4.0), giai_a),
                    (hoi_b, r"T_{\min} = %s" % _xx4(-d2 / 2.0), giai_b)]
         cau += TL_answer_text(debai, ds_abcd, 0, 0, dong)
+    return cau
+
+
+# =====================================================================
+# 22/12/2026 - hai dang lay tu de CK1 Toan 10 (ma tran 1.1, chung toan khoi): TF_F, VD061_TL_B
+# CLAUDE THEM 22/12/2026 - co Lan duyet lai.
+# =====================================================================
+# Hình chữ nhật ABCD: AB = p, AD = q. Vectơ viết theo cơ sở (AB, AD) bằng phân số chính xác.
+_TFF_P = {"A": (0, 0), "B": (1, 0), "C": (1, 1), "D": (0, 1), "O": (_FrD(1, 2), _FrD(1, 2))}
+# (cạnh chứa trung điểm M, toạ độ M, cạnh đáy XY của tam giác MXY, chữ số chỉ cạnh vuông góc với đáy: 0 = AB, 1 = AD, cạnh chứa N)
+_TFF_CANH = [("BC", (1, _FrD(1, 2)), "AD", 0, "CD"), ("CD", (_FrD(1, 2), 1), "AB", 1, "BC")]
+_TFF_KT = [(4, 2), (6, 4), (8, 4), (8, 6), (9, 6), (10, 8), (12, 6), (12, 8), (4, 5), (6, 8), (6, 9), (8, 10), (4, 8), (10, 12)]
+
+
+def _tff_v(P, w):
+    return (_FrD(P[w[1]][0] - P[w[0]][0]), _FrD(P[w[1]][1] - P[w[0]][1]))
+
+
+def _tff_cung_phuong(P, diem, ngoai=()):
+    r"""Các phát biểu $\vec u = k\vec w$ với $u$, $w$ nối các điểm thẳng hàng trong `diem` (thêm các đoạn song song `ngoai`)."""
+    vt = [(x, y) for x in diem for y in diem if x != y] + list(ngoai)
+    ds = []
+    for u in vt:
+        for w in vt:
+            if set(u) == set(w):
+                continue
+            U, W = _tff_v(P, u), _tff_v(P, w)
+            k = U[0] / W[0] if W[0] != 0 else U[1] / W[1]
+            dau = u if abs(k) >= 1 else w
+            cuoi = w if abs(k) >= 1 else u
+            lan = abs(k) if abs(k) >= 1 else 1 / abs(k)
+            ly = (r"$%s$ và $%s$ %s hướng, $%s%s=%s%s%s$ nên $%s=%s$."
+                  % (_tfd_vt(u), _tfd_vt(w), "cùng" if k > 0 else "ngược", dau[0], dau[1], "" if lan == 1 else "%d" % lan, cuoi[0], cuoi[1],
+                     _tfd_vt(u), _tfd_hs(k, _tfd_vt(w))))
+            ds.append(_tfd_dong("$%s=%s$" % (_tfd_vt(u), _tfd_hs(k, _tfd_vt(w))), True, ly))
+            for kk in {-k, 1 / k, -1 / k} - {k}:
+                ds.append(_tfd_dong("$%s=%s$" % (_tfd_vt(u), _tfd_hs(kk, _tfd_vt(w))), False, ly))
+    return ds
+
+
+def _tff_trung_diem(P, bo):
+    r"""Hệ thức trung điểm: $\vec{IX}+\vec{IY}=\vec 0$ và $\vec{SX}+\vec{SY}=2\vec{SI}$ (I là trung điểm XY, S là điểm khác)."""
+    ds = []
+    for I, X, Y, cac_S in bo:
+        ly0 = r"$%s$ là trung điểm của $%s%s$ nên $%s+%s=\vec 0$." % (I, X, Y, _tfd_vt((I, X)), _tfd_vt((I, Y)))
+        ds.append(_tfd_dong(r"$%s+%s=\vec 0$" % (_tfd_vt((I, X)), _tfd_vt((I, Y))), True, ly0))
+        ds.append(_tfd_dong(r"$%s=%s$" % (_tfd_vt((I, X)), _tfd_vt((I, Y))), False, ly0 + r" Hai vectơ này đối nhau, không bằng nhau."))
+        for S in cac_S:
+            ve = r"%s+%s" % (_tfd_vt((S, X)), _tfd_vt((S, Y)))
+            ly = r"$%s$ là trung điểm của $%s%s$ nên $%s=2%s$." % (I, X, Y, ve, _tfd_vt((S, I)))
+            ds.append(_tfd_dong("$%s=2%s$" % (ve, _tfd_vt((S, I))), True, ly))
+            for sai in (_tfd_vt((S, I)), "2" + _tfd_vt((I, S))):
+                ds.append(_tfd_dong("$%s=%s$" % (ve, sai), False, ly))
+    return ds
+
+
+def _tff_tich(P, p, q):
+    r"""b) TH: $\vec u\cdot\vec w$, $u$ là vectơ cạnh, $w$ là vectơ đường chéo hoặc nối đỉnh với M; phân tích $w$ theo hai cạnh vuông góc."""
+    ds = []
+    canh = {("A", "B"): 0, ("B", "A"): 0, ("D", "C"): 0, ("C", "D"): 0, ("A", "D"): 1, ("D", "A"): 1, ("B", "C"): 1, ("C", "B"): 1}
+    ten = [r"\overrightarrow{AB}", r"\overrightarrow{AD}"]
+    dai = (p, q)
+    for u, i in canh.items():
+        for cuoi in "ABCDOM":
+            w = (u[0], cuoi)
+            if cuoi == u[0]:
+                continue
+            U, W = _tff_v(P, u), _tff_v(P, w)
+            if W[0] == 0 or W[1] == 0:
+                continue                                    # w cùng phương với một cạnh: quá dễ
+            t = U[i] * W[i] * dai[i] ** 2
+            t2 = W[1 - i] * dai[1 - i] ** 2                 # nhầm sang cạnh kia
+            tich = _FrD(dai[i] ** 2) * (W[0] ** 2 * p * p + W[1] ** 2 * q * q)      # quên nhân cos
+            if t.denominator != 1 or tich.denominator not in (1, 4):
+                continue
+            n4 = int(4 * tich)
+            phan = "%s %s %s" % (_tfd_hs(W[0], ten[0]), "+" if W[1] > 0 else "-", _tfd_hs(abs(W[1]), ten[1]))
+            ly = (r"Ta có $%s=%s$ và $\overrightarrow{AB}\cdot\overrightarrow{AD}=0$ nên $%s\cdot%s=%s%s^2=%s$."
+                  % (_tfd_vt(w), phan, _tfd_vt(u), _tfd_vt(w), _tfd_ka(U[i] * W[i]), "AB" if i == 0 else "AD", _tfd_so(t)))
+            cau = r"$%s\cdot%s=%%s$" % (_tfd_vt(u), _tfd_vt(w))
+            ds.append(_tfd_dong(cau % _tfd_so(t), True, ly))
+            sai = {_tfd_so(-t), _tfd_so(t2)} | {_tfd_so(2 * t)}
+            if n4 % 4 == 0:
+                sai.add(_can_rut_gon4(n4 // 4))
+            for s in sorted(sai - {_tfd_so(t)}):
+                ds.append(_tfd_dong(cau % s, False, ly))
+    return ds
+
+
+def _tff_toa_do(P, p, q, ca):
+    r"""c) VD: học sinh tự gắn hệ trục; góc của tam giác $MXY$, điểm $N$ trên cạnh để hai đoạn vuông góc."""
+    canh_m, m, day, i, canh_n = ca
+    X, Y = day
+    s, t = (p, q) if i == 0 else (q, p)                    # s: cạnh vuông góc với đáy XY, t = XY
+    he = (r"Chọn hệ trục $Oxy$ có gốc trùng với $A$, tia $Ox$ trùng tia $AB$, tia $Oy$ trùng tia $AD$. Khi đó "
+          r"$A(0;0)$, $B(%d;0)$, $C(%d;%d)$, $D(0;%d)$, $M(%s;%s)$.\\ " % (p, p, q, q, _tfd_so(m[0] * p), _tfd_so(m[1] * q)))
+    td = {k: (v[0] * p, v[1] * q) for k, v in P.items()}
+    a = (td[X][0] - td["M"][0], td[X][1] - td["M"][1])
+    b = (td[Y][0] - td["M"][0], td[Y][1] - td["M"][1])
+    dot, mm = _tfd_dot(a, b), _tfd_dot(a, a)
+    cos = _FrD(dot) / mm
+    goc = r"\widehat{%sM%s}" % (X, Y)
+    ly_cos = (he + r"$%s=%s$, $%s=%s$ nên $%s\cdot%s=%s$, $M%s=M%s=\sqrt{%s}$.\\ Vậy $\cos%s=\dfrac{%s\cdot%s}{M%s\cdot M%s}=%s$"
+              % (_tfd_vt(("M", X)), _tfd_toa(a), _tfd_vt(("M", Y)), _tfd_toa(b), _tfd_vt(("M", X)), _tfd_vt(("M", Y)), _tfd_so(dot), X, Y,
+                 _tfd_so(mm), goc, _tfd_vt(("M", X)), _tfd_vt(("M", Y)), X, Y, _tfd_so(cos)))
+    ds = [_tfd_dong(r"$\cos%s=%s$" % (goc, _tfd_so(cos)), True, ly_cos + "."),
+          _tfd_dong(r"Tam giác $%sM%s$ có góc $M$ là góc nhọn" % (X, Y), True, ly_cos + r" $>0$ nên góc $M$ nhọn."),
+          _tfd_dong(r"Tam giác $%sM%s$ có góc $M$ là góc tù" % (X, Y), False, ly_cos + r" $>0$ nên góc $M$ nhọn.")]
+    s2, t2 = _FrD(s) ** 2, _FrD(t) ** 2
+    for c in {(s2 - t2 / 4) / (s2 + t2), (t2 - s2 / 4) / (t2 + s2 / 4), -cos}:       # nhầm độ dài MX; nhầm hai cạnh; sai dấu
+        if c not in (cos, 0) and abs(c) < 1:
+            ds.append(_tfd_dong(r"$\cos%s=%s$" % (goc, _tfd_so(c)), False, ly_cos + "."))
+    # N thuộc cạnh canh_n (chung đỉnh C với cạnh chứa M), AN vuông góc với đường thẳng nối M với đỉnh còn lại của cạnh ấy
+    E = "D" if canh_n == "CD" else "B"
+    d = t2 / (2 * s)                                       # EN = t^2/(2s)
+    CN = s - d
+    N = (d, _FrD(q)) if canh_n == "CD" else (_FrD(p), d)
+    em = (td["M"][0] - td[E][0], td["M"][1] - td[E][1])
+    assert _tfd_dot(N, em) == 0 and 0 < d < s
+    an = r"\overrightarrow{AN}=(x;%d)" % q if canh_n == "CD" else r"\overrightarrow{AN}=(%d;y)" % p
+    ly_n = (he + r"$N$ thuộc cạnh $%s$ nên $%s$; $\overrightarrow{%sM}=%s$.\\ $AN\perp %sM\Leftrightarrow\overrightarrow{AN}\cdot\overrightarrow{%sM}=0$, suy ra $N%s$. Vậy $%sN=%s$, $CN=%s$."
+            % (canh_n, an, E, _tfd_toa(em), E, E, _tfd_toa(N), E, _tfd_so(d), _tfd_so(CN)))
+    for doan, dung, sai in ((E + "N", d, {2 * d, CN, d / 2}), ("CN", CN, {d, s - 2 * d, s - d / 2})):
+        cau = r"Điểm $N$ thuộc cạnh $%s$ sao cho $AN\perp %sM$ thì $%s=%%s$" % (canh_n, E, doan)
+        ds.append(_tfd_dong(cau % _tfd_so(dung), True, ly_n))
+        for v in sai:
+            if v != dung and 0 < v < s:
+                ds.append(_tfd_dong(cau % _tfd_so(v), False, ly_n))
+    return ds
+
+
+def _tff_vdc(P, p, q, ca):
+    r"""d) VDC: nhiều bước, tự gắn hệ trục - giá trị nhỏ nhất của tích vô hướng khi điểm chạy trên cạnh, bán kính đường tròn ngoại tiếp,
+    chân đường vuông góc."""
+    canh_m, m, day, i, canh_n = ca
+    X, Y = day
+    s, t = (p, q) if i == 0 else (q, p)
+    td = {k: (_FrD(v[0]) * p, _FrD(v[1]) * q) for k, v in P.items()}
+    he = (r"Chọn hệ trục $Oxy$ có gốc trùng với $A$, tia $Ox$ trùng tia $AB$, tia $Oy$ trùng tia $AD$. Khi đó "
+          r"$A(0;0)$, $B(%d;0)$, $C(%d;%d)$, $D(0;%d)$, $M(%s;%s)$.\\ " % (p, p, q, q, _tfd_so(td["M"][0]), _tfd_so(td["M"][1])))
+    ds = []
+    # 1) P chạy trên một cạnh, tìm giá trị nhỏ nhất của PU.PV (U, V không nằm trên cạnh đó)
+    for canh, truc, hang in (("AB", 0, 0), ("CD", 0, q), ("AD", 1, 0), ("BC", 1, p)):
+        for a in range(5):
+            for b in range(a + 1, 6):
+                U, V = "ABCDOM"[a], "ABCDOM"[b]
+                u, v = td[U], td[V]
+                h = (u[1 - truc] - hang) * (v[1 - truc] - hang)
+                lech = (u[truc] - v[truc]) ** 2 / 4
+                if h == 0 or lech == 0:
+                    continue
+                nn = h - lech
+                giua = (u[truc] + v[truc]) / 2
+                bien = "x" if truc == 0 else "y"
+                toa_p = "(x;%s)" % _tfd_so(hang) if truc == 0 else "(%s;y)" % _tfd_so(hang)
+                tong, tich = u[truc] + v[truc], u[truc] * v[truc] + h
+                bt = "%s^2-%s%s" % (bien, _tfd_ka(tong), bien) + ("" if tich == 0 else (" + " if tich > 0 else " - ") + _tfd_so(abs(tich)))
+                ly = (he + r"$P$ thuộc cạnh $%s$ nên $P%s$. Ta có $\overrightarrow{P%s}\cdot\overrightarrow{P%s}=%s=\left(%s-%s\right)^2%s%s$.\\ "
+                      r"Giá trị nhỏ nhất bằng $%s$, đạt được khi $%s=%s$ (thoả mãn $P$ thuộc cạnh $%s$)."
+                      % (canh, toa_p, U, V, bt, bien, _tfd_so(giua), "+" if nn >= 0 else "-", _tfd_so(abs(nn)), _tfd_so(nn), bien, _tfd_so(giua), canh))
+                cau = r"Khi điểm $P$ thay đổi trên cạnh $%s$, giá trị nhỏ nhất của $\overrightarrow{P%s}\cdot\overrightarrow{P%s}$ bằng $%%s$" % (canh, U, V)
+                ds.append(("min", _tfd_dong(cau % _tfd_so(nn), True, ly)))
+                for sai in {h, h + lech, -lech} - {nn}:
+                    ds.append(("min", _tfd_dong(cau % _tfd_so(sai), False, ly)))
+    # 2) bán kính đường tròn ngoại tiếp tam giác MXY (cân tại M)
+    mm = _FrD(s) ** 2 + _FrD(t) ** 2 / 4
+    R = mm / (2 * s)
+    ly = (he + r"Gọi $I$ là tâm đường tròn ngoại tiếp tam giác $%sM%s$. Vì $M%s=M%s$ nên $I$ thuộc đường trung trực của $%s%s$. "
+          r"Giải $IM^2=I%s^2$ ta được $IM=\dfrac{M%s^2}{2\cdot%d}=\dfrac{%s}{%d}=%s$." % (X, Y, X, Y, X, Y, X, X, s, _tfd_so(mm), 2 * s, _tfd_so(R)))
+    cau = r"Bán kính đường tròn ngoại tiếp tam giác $%sM%s$ bằng $%%s$" % (X, Y)
+    ds.append(("R", _tfd_dong(cau % _tfd_so(R), True, ly)))
+    for sai in {2 * R, mm / s / 4, _FrD(s) / 2, (_FrD(s) ** 2 + t * t) / (2 * s)} - {R}:
+        ds.append(("R", _tfd_dong(cau % _tfd_so(sai), False, ly)))
+    # 3) H là hình chiếu vuông góc của A trên đường thẳng EM (E là đỉnh còn lại của cạnh đáy)
+    E = Y
+    k = 2 * _FrD(t) ** 2 / (4 * _FrD(s) ** 2 + t * t)
+    em = (td["M"][0] - td[E][0], td["M"][1] - td[E][1])
+    H = (td[E][0] + k * em[0], td[E][1] + k * em[1])
+    assert _tfd_dot(H, em) == 0
+    ly = (he + r"$\overrightarrow{%sM}=%s$. Đặt $\overrightarrow{%sH}=k\overrightarrow{%sM}$ thì $\overrightarrow{AH}=\overrightarrow{A%s}+k\overrightarrow{%sM}$.\\ "
+          r"$AH\perp %sM\Leftrightarrow\overrightarrow{A%s}\cdot\overrightarrow{%sM}+k\,%sM^2=0\Leftrightarrow%s+%sk=0\Leftrightarrow k=%s$."
+          % (E, _tfd_toa(em), E, E, E, E, E, E, E, E, _tfd_so(_tfd_dot(td[E], em)), _tfd_so(_tfd_dot(em, em)), _tfd_so(k)))
+    cau = r"Gọi $H$ là hình chiếu vuông góc của $A$ trên đường thẳng $%sM$ thì $\overrightarrow{%sH}=%%s$" % (E, E)
+    ve = r"\overrightarrow{%sM}" % E
+    ds.append(("H", _tfd_dong(cau % _tfd_hs(k, ve), True, ly)))
+    for sai in {1 - k, k / 2, _FrD(t) ** 2 / (_FrD(s) ** 2 + t * t)} - {k}:
+        if sai > 0:
+            ds.append(("H", _tfd_dong(cau % _tfd_hs(sai, ve), False, ly)))
+    # mỗi câu lấy vài phát biểu loại 1 (rất nhiều) cùng loại 2, 3 để ba loại xuất hiện ngang nhau
+    ra = [x for ten, x in ds if ten != "min"]
+    for co in (True, False):
+        ra += random.sample([x for ten, x in ds if ten == "min" and (r"\True" in x[0]) == co], 2)
+    return ra
+
+
+def _tff_kho(p, q, ca):
+    """Bốn kho phát biểu [(mã đơn vị, phát biểu, lời giải)], tăng dần NB, TH, VD, VDC."""
+    P = dict(_TFF_P, M=ca[1])
+    X, Y = ca[0]
+    song = [("A", "D"), ("D", "A")] if ca[0] == "BC" else [("A", "B"), ("B", "A")]
+    xa = [c for c in "ABCD" if c not in ca[0]]
+    ya = _tff_cung_phuong(P, (X, Y, "M"), song) + _tff_cung_phuong(P, ("A", "O", "C")) + _tff_cung_phuong(P, ("B", "O", "D"))
+    td = _tff_trung_diem(P, [("O", "A", "C", "BD"), ("O", "B", "D", "AC"), ("M", X, Y, xa + ["O"])])
+    nhan = lambda ma, ds: [(ma, t, l) for t, l in ds]
+    return (nhan("L10_C4_B9_NB043", ya), nhan("L10_C4_B9_TH047", td) + nhan("L10_C4_B11_TH058", _tff_tich(P, p, q)),
+            nhan("L10_C4_B10_VD056", _tff_toa_do(P, p, q, ca)), nhan("L10_C4_B10_VD054", _tff_vdc(P, p, q, ca)))
+
+
+def L10_C4_TF_F_01(socau, socot=1):
+    r"""Đúng/Sai hình chữ nhật $ABCD$ tâm $O$, biết hai cạnh, $M$ là trung điểm của $BC$ hoặc $CD$ (đề không cho hệ trục, không có hình).
+    a) NB $\vec u=k\vec v$; b) TH hệ thức trung điểm, tích vô hướng; c) VD tự gắn hệ trục: góc của tam giác, điểm $N$ để hai đoạn vuông góc;
+    d) VDC giá trị nhỏ nhất của tích vô hướng, bán kính đường tròn ngoại tiếp, hình chiếu. Chân trị do Python tính.
+
+    CLAUDE THEM 22/12/2026 - theo cau 1 Phan II de CK1 Toan 10 (co Lan chot: luyen tap kho hon thi, giu bac NB, TH, VD, VDC); co Lan duyet lai."""
+    gt, cauTF = [], ""
+    while len(gt) < socau:
+        (p, q), ca = random.choice(_TFF_KT), random.choice(_TFF_CANH)
+        s, t = (p, q) if ca[3] == 0 else (q, p)
+        if t * t >= 2 * s * s or ((p, q), ca[0]) in [(g[0], g[1][0]) for g in gt] and len(gt) < 15:
+            continue                                       # N phải nằm trên cạnh
+        gt.append(((p, q), ca))
+    for (p, q), ca in gt:
+        ya, yb, yc, yd = _tff_kho(p, q, ca)
+        kho = []
+        for y in (ya,    # a) NB - bài 9: hai vectơ cùng phương
+                  yb,    # b) TH - bài 9, 11: hệ thức trung điểm, tích vô hướng
+                  yc,    # c) VD - bài 10: góc của tam giác, điểm N để hai đoạn vuông góc
+                  yd):   # d) VDC - giá trị nhỏ nhất, đường tròn ngoại tiếp, hình chiếu
+            dung = list({t: (ma, t, l) for ma, t, l in y if r"\True" in t}.values())
+            sai = list({t: (ma, t, l) for ma, t, l in y if r"\True" not in t}.values())
+            random.shuffle(dung)
+            random.shuffle(sai)
+            kho.append([(y_dung(ma, t), l) for ma, t, l in dung[:4]] + [(y_sai(ma, 0, t), l) for ma, t, l in sai[:4]])
+        debai = (r"Cho hình chữ nhật $ABCD$ có tâm $O$, $AB=%d$, $AD=%d$. Gọi $M$ là trung điểm của cạnh $%s$. "
+                 r"Xét tính đúng sai của các khẳng định sau:" % (p, q, ca[0]))
+        cauTF += TF_baitoan_du(debai, kho, 0, 0, socot)
+    return cauTF
+
+
+# ---------------- VD061_TL_B: hai lối đi vuông góc trong khu đất hình tam giác ----------------
+_TLB_BC = [(r"Một công viên", r"Công viên"), (r"Một khu vườn", r"Khu vườn"), (r"Một khu du lịch sinh thái", r"Khu du lịch"),
+           (r"Khuôn viên của một trường học", r"Khuôn viên")]
+
+
+def _tlb_bo():
+    r"""(c, b, góc A, AN): AB = c, AC = b (m), M trung điểm BC, N thuộc cạnh AC, BN vuông góc AM; AN là bội của 10."""
+    ra = []
+    for goc in (60, 120):
+        for c in range(200, 1000, 100):
+            for b in range(200, 1000, 100):
+                if b == c:
+                    continue
+                tich = _FrD(c * b, 2 if goc == 60 else -2)
+                an = _FrD(b) * (c * c + tich) / (b * b + tich) if b * b + tich != 0 else _FrD(0)
+                if an.denominator == 1 and an % 10 == 0 and _FrD(3, 20) * b <= an <= _FrD(17, 20) * b:
+                    ra.append((c, b, goc, int(an)))
+    return ra
+
+
+def _tlb_ng(n):
+    """1234567 -> 1\\,234\\,567 (cách viết số nguyên lớn trong lời giải)."""
+    s = "%d" % abs(n)
+    k = []
+    while s:
+        k.insert(0, s[-3:])
+        s = s[:-3]
+    return ("-" if n < 0 else "") + r"\,".join(k)
+
+
+def _tlb_hinh(c, b, goc, an):
+    f = 5.0 / max(b, c)
+    x, y = c * f * math.cos(math.radians(goc)), c * f * math.sin(math.radians(goc))
+    mx, my = (x + b * f) / 2, y / 2
+    return ("\\begin{tikzpicture}[line join=round,line cap=round,font=\\footnotesize]\n"
+            "\\coordinate (A) at (0,0); \\coordinate (C) at (%.2f,0); \\coordinate (B) at (%.2f,%.2f);\n"
+            "\\coordinate (M) at (%.2f,%.2f); \\coordinate (N) at (%.2f,0);\n"
+            "\\draw (A)--(B)--(C)--cycle (A)--(M) (B)--(N);\n"
+            "\\foreach \\P/\\g in {A/below,B/above,C/below,M/above right,N/below} \\fill (\\P) circle (1.3pt) node[\\g] {$\\P$};\n"
+            "\\end{tikzpicture}" % (b * f, x, y, mx, my, an * f))
+
+
+def _tlb_chung(c, b, goc):
+    """Đoạn lời giải tính AB.AC và AM."""
+    t = c * b // 2 * (1 if goc == 60 else -1)
+    am4 = c * c + b * b + 2 * t
+    assert am4 % 4 == 0
+    am2 = am4 // 4
+    am = math.sqrt(am2)
+    giai = (r"$\overrightarrow{AB}\cdot\overrightarrow{AC}=%d\cdot%d\cdot\cos%d^\circ=%s$.\\ " % (c, b, goc, _tlb_ng(t)) +
+            r"$M$ là trung điểm của $BC$ nên $\overrightarrow{AM}=\dfrac{1}{2}\left(\overrightarrow{AB}+\overrightarrow{AC}\right)$.\\ "
+            r"$AM^2=\dfrac{1}{4}\left(AB^2+AC^2+2\overrightarrow{AB}\cdot\overrightarrow{AC}\right)=%s$, suy ra $AM=%s%s$ (m)."
+            % (_tlb_ng(am2), _can_rut_gon4(am2), "" if math.isqrt(am2) ** 2 == am2 else r"\approx%d" % round(am)))
+    return t, am, giai
+
+
+def _tlb_chon(socau, dk=lambda *a: True):
+    bo = [w for w in _tlb_bo() if dk(*w)]
+    ra = random.sample(bo, min(socau, len(bo)))
+    while len(ra) < socau:
+        ra.append(random.choice(bo))
+    return ra
+
+
+def _tlb_xa(x):
+    return abs(x - math.floor(x) - 0.5) > 0.06
+
+
+def L10_C4_B11_VD061_TL_B_01(socau, dong=1):
+    r"""Tự luận thực tế: khu đất hình tam giác $ABC$ biết $AB$, $AC$, góc $A$; $M$ là trung điểm $BC$. a) tính lối đi $AM$;
+    b) tìm $N$ trên cạnh $AC$ để $BN\perp AM$ (tính $AN$).
+
+    CLAUDE THEM 22/12/2026 - theo bai 2 tu luan de CK1 Toan 10 (muc VD, phuc hop); co Lan duyet lai."""
+    cau = ""
+    for c, b, goc, an in _tlb_chon(socau, lambda c, b, g, n: _tlb_xa(_tlb_chung(c, b, g)[1])):
+        t, am, giai_a = _tlb_chung(c, b, goc)
+        dan, ten = random.choice(_TLB_BC)
+        debai = (r"%s có dạng hình tam giác $ABC$ với $AB=%d$ m, $AC=%d$ m và $\widehat{BAC}=%d^\circ$. %s đã có một lối đi thẳng $AM$ với $M$ "
+                 r"là trung điểm của $BC$. Người ta muốn làm thêm một lối đi thẳng từ $B$ đến điểm $N$ trên cạnh $AC$ sao cho hai lối đi $BN$ và $AM$ vuông góc với nhau."
+                 % (dan, c, b, goc, ten))
+        k = _FrD(an, b)
+        giai_b = (r"$N$ thuộc cạnh $AC$ nên $\overrightarrow{AN}=k\overrightarrow{AC}$ với $0\le k\le1$, suy ra $\overrightarrow{BN}=k\overrightarrow{AC}-\overrightarrow{AB}$.\\ "
+                  r"$BN\perp AM\Leftrightarrow\left(k\overrightarrow{AC}-\overrightarrow{AB}\right)\cdot\left(\overrightarrow{AB}+\overrightarrow{AC}\right)=0"
+                  r"\Leftrightarrow k\left(\overrightarrow{AB}\cdot\overrightarrow{AC}+AC^2\right)=AB^2+\overrightarrow{AB}\cdot\overrightarrow{AC}$.\\ "
+                  r"Hay $%s\,k=%s$, do đó $k=%s$ (thoả mãn). Vậy $AN=%s\cdot%d=%d$ (m)."
+                  % (_tlb_ng(t + b * b), _tlb_ng(c * c + t), _tfd_so(k), _tfd_so(k), b, an))
+        ds = [(r"Tính độ dài lối đi $AM$ (làm tròn kết quả đến hàng đơn vị của mét).", r"%d" % round(am), giai_a),
+              (r"Điểm $N$ phải cách $A$ bao nhiêu mét?", r"%d" % an, giai_b)]
+        cau += TL_answer_text(debai, ds, 0, _tlb_hinh(c, b, goc, an), dong)
+    return cau
+
+
+def L10_C4_B11_VD061_TL_B_02(socau, dong=1):
+    r"""Biến thể 02 (hỏi ngược): cho sẵn $AN$. a) chứng minh $BN\perp AM$; b) tính độ dài lối đi $BN$.
+
+    CLAUDE THEM 22/12/2026 - co Lan duyet lai."""
+    def bn2(c, b, goc, an):
+        return c * c + an * an - (1 if goc == 60 else -1) * c * an
+    cau = ""
+    for c, b, goc, an in _tlb_chon(socau, lambda *w: _tlb_xa(math.sqrt(bn2(*w)))):
+        t = c * b // 2 * (1 if goc == 60 else -1)
+        k, w2 = _FrD(an, b), bn2(c, b, goc, an)
+        dan, ten = random.choice(_TLB_BC)
+        debai = (r"%s có dạng hình tam giác $ABC$ với $AB=%d$ m, $AC=%d$ m và $\widehat{BAC}=%d^\circ$. %s có hai lối đi thẳng: lối đi $AM$ với $M$ "
+                 r"là trung điểm của $BC$ và lối đi $BN$ với $N$ thuộc cạnh $AC$, $AN=%d$ m." % (dan, c, b, goc, ten, an))
+        giai_a = (r"$\overrightarrow{AB}\cdot\overrightarrow{AC}=%d\cdot%d\cdot\cos%d^\circ=%s$.\\ " % (c, b, goc, _tlb_ng(t)) +
+                  r"$\overrightarrow{AM}=\dfrac{1}{2}\left(\overrightarrow{AB}+\overrightarrow{AC}\right)$; $\overrightarrow{BN}=\overrightarrow{AN}-\overrightarrow{AB}=%s\overrightarrow{AC}-\overrightarrow{AB}$.\\ "
+                  r"$2\overrightarrow{AM}\cdot\overrightarrow{BN}=%s\left(\overrightarrow{AB}\cdot\overrightarrow{AC}+AC^2\right)-AB^2-\overrightarrow{AB}\cdot\overrightarrow{AC}=%s-%s=0$. Vậy $BN\perp AM$."
+                  % (_tfd_so(k), _tfd_so(k), _tlb_ng(int(k * (t + b * b))), _tlb_ng(c * c + t)))
+        giai_b = (r"$BN^2=\left(\overrightarrow{AN}-\overrightarrow{AB}\right)^2=AN^2+AB^2-2AN\cdot AB\cdot\cos%d^\circ=%s$.\\ Vậy $BN=%s%s$ (m)."
+                  % (goc, _tlb_ng(w2), _can_rut_gon4(w2), "" if math.isqrt(w2) ** 2 == w2 else r"\approx%d" % round(math.sqrt(w2))))
+        ds = [(r"Chứng minh rằng hai lối đi $AM$ và $BN$ vuông góc với nhau.", r"\overrightarrow{AM}\cdot\overrightarrow{BN}=0", giai_a),
+              (r"Tính độ dài lối đi $BN$ (làm tròn kết quả đến hàng đơn vị của mét).", r"%d" % round(math.sqrt(w2)), giai_b)]
+        cau += TL_answer_text(debai, ds, 0, _tlb_hinh(c, b, goc, an), dong)
     return cau

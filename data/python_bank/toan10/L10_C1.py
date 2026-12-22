@@ -10031,6 +10031,37 @@ def L10_C1_B2_VD020_SA_A_03(socau, dang=2):
     return _cau_hai_tap(socau, dang, ["chi_A", "chi_B", "it_nhat"], "sa")
 
 
+def L10_C1_B2_VD020_SA_B_01(socau, dang=2):
+    r"""Trả lời ngắn - đếm số phần tử bằng phép toán tập hợp (vận dụng): $A$ là tập các số nguyên dương $n \le N$ chia hết cho $p$
+    HOẶC chia hết cho $q$; $B$ là tập các số nguyên dương $n \le N$ chia hết cho $r$. Hỏi số phần tử của $A \setminus B$.
+    Phải dùng công thức $|X \cup Y| = |X| + |Y| - |X \cap Y|$ hai lần (bội chung nhỏ nhất), nên mức vận dụng.
+
+    CLAUDE THEM 22/12/2026 - tu cau co Lan loai khoi de CK1 Toan 10 chuyen (vi la cau vận dụng, khong phai Hieu); co Lan duyet lai.
+    """
+    cau = ""
+    for _ in range(socau):
+        p, q, r = random.choice([(2, 3, 5), (2, 3, 7), (3, 4, 5), (2, 5, 3), (3, 5, 2), (2, 7, 3), (4, 6, 5)])
+        N = random.choice([60, 100, 120, 150, 200])
+        lcm = lambda x, y: x * y // math.gcd(x, y)
+        dem = lambda k: N // k
+        A = [n for n in range(1, N + 1) if n % p == 0 or n % q == 0]
+        dap = len([n for n in A if n % r])
+        nA = dem(p) + dem(q) - dem(lcm(p, q))
+        nG = dem(lcm(p, r)) + dem(lcm(q, r)) - dem(lcm(lcm(p, q), r))
+        assert nA == len(A) and nA - nG == dap
+        debai = (r"Gọi $A$ là tập hợp các số nguyên dương $n \le %d$ chia hết cho $%d$ hoặc chia hết cho $%d$, "
+                 r"$B$ là tập hợp các số nguyên dương $n \le %d$ chia hết cho $%d$. Tập $A \setminus B$ có bao nhiêu phần tử?" % (N, p, q, N, r))
+        giai = (r"$|A| = %d + %d - %d = %d$ (các bội của $%d$ bị đếm hai lần).\\ "
+                r"$A \cap B$ gồm các số $n \le %d$ chia hết cho $%d$ hoặc chia hết cho $%d$: "
+                r"$%d + %d - %d = %d$ số (các bội của $%d$ bị đếm hai lần).\\ "
+                r"Vậy $|A \setminus B| = |A| - |A \cap B| = %d - %d = %d$."
+                % (dem(p), dem(q), dem(lcm(p, q)), nA, lcm(p, q), N, lcm(p, r), lcm(q, r),
+                   dem(lcm(p, r)), dem(lcm(q, r)), dem(lcm(lcm(p, q), r)), nG, lcm(lcm(p, q), r), nA, nG, dap))
+        ung = [nA, nG, nA + nG, dap + 1, dap - 1, N // r]
+        cau += MC_SA_answer_const(debai, str(dap), [str(x) for x in dict.fromkeys(ung) if x != dap and x > 0], giai, 0, 0, dang)
+    return cau
+
+
 def L10_C1_B2_VD020_MC_A_01(socau, dang=1):
     r"""Trắc nghiệm - hai tập hợp: số người không thuộc tập nào hoặc thuộc cả hai
     (chọn ngẫu nhiên), kho bối cảnh chung.

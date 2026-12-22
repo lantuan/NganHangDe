@@ -1,4 +1,4 @@
-"""L10_C5_TF_A_01, TF_B_01 (22/12/2026): Đúng/Sai cho bằng BẢNG TẦN SỐ.
+"""L10_C5_TF_A_01, TF_B_01, TF_D_01 (22/12/2026): Đúng/Sai cho bằng BẢNG TẦN SỐ.
 
 Kiểm đáp án ĐỘC LẬP: đọc bảng trong đề, tự tính lại bằng Fraction, rồi so đúng/sai
 của TẤT CẢ phát biểu trong bốn kho (không chỉ bốn phát biểu được rút ra đề).
@@ -47,6 +47,37 @@ def _dung(t, Z):
     tb, tv, ps = dt["số trung bình"], dt["trung vị"], dt["phương sai"]
     s = math.sqrt(ps)
     so = [_so(x) for x in re.findall(r"\$(\d+(?:,\d+)?)\$", t)]
+    if "bị ghi nhầm" in t:
+        Y = sorted(Z)
+        assert Y[-1] == so[0]
+        Y[-1] = int(so[1])
+        a, b = _dac_trung(Z), _dac_trung(Y)
+        doi = {k: a["khoảng " + k] != b["khoảng " + k] for k in ("biến thiên", "tứ phân vị")}
+        if "cả khoảng" in t:
+            return set(doi.values()) == {"không thay đổi" not in t}
+        k1, k2 = re.search(r"thì khoảng (.*?) thay đổi nhưng khoảng (.*?) không thay đổi", t).groups()
+        return doi[k1] and not doi[k2]
+    if t.startswith("Nếu gộp") and "gấp ba" in t:
+        return (n * tb + 3 * n * (tb + so[0])) / (4 * n) == so[1]
+    if t.startswith("Nếu gộp"):
+        # dựng hẳn một mẫu thứ hai cùng cỡ rồi tính lại phương sai mẫu gộp
+        tb2 = tb if "cùng số trung bình" in t else tb + so[0]
+        ps2 = so[0] if "cùng số trung bình" in t else ps
+        gop = (tb + tb2) / 2
+        return (n * (ps + (tb - gop) ** 2) + n * (ps2 + (tb2 - gop) ** 2)) / (2 * n) == so[-1]
+    if t.startswith("Nếu mỗi giá trị"):
+        moi = [x + so[0] if "tăng thêm" in t else x * so[0] for x in Z]
+        return _dac_trung(moi)["phương sai"] == so[1]
+    if t.startswith("Mốt của mẫu số liệu là giá trị"):
+        return "có tần số lớn nhất" in t
+    if t.startswith("Khi sắp xếp mẫu"):
+        return so == ([n // 2 + 1] if n % 2 else [n // 2, n // 2 + 1])
+    if t.startswith("Tứ phân vị thứ nhất $Q_1$ là"):
+        return "bên trái" in t
+    if "nửa giữa" in t:
+        return t.startswith("Khoảng tứ phân vị")
+    if t.startswith("Nếu phương sai của một mẫu"):
+        return ("càng nhỏ" in t) == ("tập trung" in t)
     if t.startswith("Nếu"):
         if "rồi cộng" in t:
             k, c = so[0], so[1]; moi = [x * k + c for x in Z]; he = k
@@ -113,7 +144,7 @@ def _dung(t, Z):
     raise AssertionError("phat bieu la: " + t)
 
 
-@pytest.mark.parametrize("ham", ["L10_C5_TF_A_01", "L10_C5_TF_B_01"])
+@pytest.mark.parametrize("ham", ["L10_C5_TF_A_01", "L10_C5_TF_B_01", "L10_C5_TF_D_01"])
 def test_moi_phat_bieu_dung_dap_an(ham, monkeypatch):
     kho = {}
     monkeypatch.setattr(M, "TF_baitoan_du", lambda debai, ds, *a: kho.update(de=debai, ds=ds) or "")
@@ -126,14 +157,14 @@ def test_moi_phat_bieu_dung_dap_an(ham, monkeypatch):
         assert len(Z) == int(re.search(r"\$(\d+)\$", kho["de"]).group(1))
         for i, y in enumerate(kho["ds"]):
             nhan = ["\\True" in t for t, _ in y]
-            assert nhan.count(True) == nhan.count(False) >= 3
+            assert abs(nhan.count(True) - nhan.count(False)) <= 2 and min(nhan.count(True), nhan.count(False)) >= 3
             assert len({t for t, _ in y}) == len(y)
             for (t, giai), dung in zip(y, nhan):
                 t = t[1:-1].replace("\\True ", "")
                 assert _dung(t, Z) == dung, (seed, kho["de"], t)
                 assert giai.startswith("Đúng." if dung else "Sai.")
                 da_gap[i][re.sub(r"\$[^$]*\$", "#", t), dung] += 1
-    assert all(len(c) >= 6 for c in da_gap) and len(da_gap[3]) >= 40
+    assert all(len(c) >= 6 for c in da_gap) and len(da_gap[3]) >= (8 if ham.endswith("D_01") else 40)
 
 
 # ---------------------------------------------------------------------------

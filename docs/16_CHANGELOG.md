@@ -11380,3 +11380,17 @@ Cô Lan duyệt đổi hết. CLAUDE LÀM.
 ## 22/12/2026 (trưa) - Biểu đồ hộp chương 5: bỏ râu vẽ sai
 
 Cô Lan phát hiện. VD078 (MC_A_01, SA_A_01, SA_A_02, TL_A_01) kéo râu tới số nhỏ nhất, lớn nhất, trái với SGK KNTT (râu dừng ở Q1 - 1,5.Delta_Q và Q3 + 1,5.Delta_Q, chấm ngoài râu là giá trị bất thường). Vẽ râu đúng thì lộ đáp án, nên nay chỉ vẽ phần hộp và ghi rõ "chưa vẽ hai râu"; học sinh tự tính hai mốc.
+
+## 22/12/2026 (tối) - Bổ sung các dạng của đề CK1 Toán 10 (ma trận 1.1 của tổ) vào ngân hàng
+
+Cô Lan yêu cầu. CLAUDE LÀM trên máy Mac, cô kiểm lại.
+
+- THÊM L10_C4_TF_F_01: Đúng/Sai hình chữ nhật ABCD tâm O biết hai cạnh, M trung điểm BC hoặc CD. a) hai vectơ cùng phương; b) hệ thức trung điểm, tích vô hướng; c) tự gắn hệ trục: côsin góc của tam giác, điểm N để hai đoạn vuông góc; d) giá trị nhỏ nhất của tích vô hướng, bán kính đường tròn ngoại tiếp, hình chiếu.
+- THÊM L10_C5_TF_D_01: Đúng/Sai bảng tần số. a) xu thế trung tâm; b) ý nghĩa của độ phân tán; c) phương sai, độ lệch chuẩn, giá trị ngoại lệ; d) gộp hai mẫu, nhân rồi cộng.
+- Đề thi dùng thang Biết, Biết, Hiểu, Vận dụng của ma trận tổ; trong ngân hàng cô Lan chốt GIỮ thang NB, TH, VD, VDC vì luyện tập cần khó hơn thi.
+- THÊM L10_C5_B13_TH076_MC_B, SA_B: mẫu có một giá trị bất thường, số trung bình hay trung vị đại diện tốt hơn, bằng bao nhiêu. Dãy số luôn được chọn sao cho quên sắp xếp thì ra kết quả sai.
+- THÊM L10_C4_B11_VD061_TL_B: hai lối đi trong khu đất hình tam giác. _01 tính AM, tìm N để BN vuông góc AM; _02 cho N, chứng minh vuông góc, tính BN.
+- THÊM biến thể L10_C3_B6_VD036_SA_B_02: đảo giữa hồ, có hình. Sửa "Dang" của VD036_MC_B, SA_B cho bao đủ các biến thể. Đã dịch bản Anh.
+- BỔ SUNG ý cho L10_C5_TF_A, TF_B (ý b): ghi nhầm giá trị lớn nhất thì khoảng biến thiên đổi, khoảng tứ phân vị không đổi.
+- Bản Anh của các hàm mới ở chương 4, 5 CHƯA dịch (chờ cô duyệt bản Việt).
+- Test đáp án độc lập: `tests/test_l10_de_ck1_22_12.py`, `tests/test_l10_c5_tf_bang_tan_so.py`.
