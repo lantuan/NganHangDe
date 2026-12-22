@@ -1,0 +1,22 @@
+[
+  {
+    "id": "L10_C5_B12_VD070_MC_A",
+    "content": "Phát hiện và lí giải được số liệu không chính xác dựa trên mối liên hệ toán học đơn giản giữa các số liệu đã được biểu diễn.",
+    "Loai": "Trắc nghiệm nhiều lựa chọn",
+    "Dang": "Phát hiện số liệu không chính xác nhờ mối liên hệ giữa các số liệu (tổng các thành phần)",
+    "ghi_chu": "CLAUDE SUA 29/09/2026 - ham cu (so lieu vo li de thay) chuyen sang NB070_MC_A; VD070_MC_A_01 viet moi; co Lan duyet lai"
+  },
+  {
+    "id": "L10_C5_B12_VD070_SA_A",
+    "content": "Phát hiện và lí giải được số liệu không chính xác dựa trên mối liên hệ toán học đơn giản giữa các số liệu đã được biểu diễn.",
+    "Loai": "Trả lời ngắn",
+    "Dang": "Số liệu không hợp lí trong bảng dữ liệu",
+    "ghi_chu": "CLAUDE THEM 28/09/2026 - co Lan kiem tra lai ID va mo ta"
+  },
+  {
+    "id": "L10_C5_B12_VD070_TL_A",
+    "content": "Phát hiện và lí giải được số liệu không chính xác dựa trên mối liên hệ toán học đơn giản giữa các số liệu đã được biểu diễn.",
+    "Loai": "Tự luận",
+    "Dang": "Lí giải số liệu không chính xác trong bảng"
+  }
+]

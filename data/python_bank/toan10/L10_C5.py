@@ -590,62 +590,6 @@ def L10_C5_B12_TH071_MC_A_01(socau, dang=1):
     return cauTN
 
 
-# CLAUDE THEM 29/09/2026 - VD070 (co Lan: "la dang van dung. vay khong hoi
-# kieu so nao, ma phai la co bao nhieu so"). Bang nhieu dong, moi dong co
-# hai thanh phan va cot tong; MOT SO dong tong bi ghi sai - hoc sinh phai
-# kiem tra tung dong moi dem duoc.
-_BOI_CANH_TONG = [
-    ("Bảng sau ghi số học sinh nam, nữ và sĩ số của các lớp khối 10:",
-     ("Lớp", "Nam", "Nữ", "Sĩ số"), ["10A1", "10A2", "10A3", "10A4", "10A5", "10A6"],
-     (14, 24), "lớp", "sĩ số"),
-    ("Bảng sau ghi số sản phẩm đạt chuẩn, không đạt chuẩn và tổng số sản phẩm "
-     "của các tổ trong một ngày:",
-     ("Tổ", "Đạt", "Không đạt", "Tổng"), ["Tổ 1", "Tổ 2", "Tổ 3", "Tổ 4", "Tổ 5", "Tổ 6"],
-     (40, 70), "tổ", "tổng số sản phẩm"),
-    ("Bảng sau ghi số vé người lớn, vé trẻ em và tổng số vé một rạp chiếu phim "
-     "bán được trong các ngày:",
-     ("Ngày", "Người lớn", "Trẻ em", "Tổng"), ["Thứ Hai", "Thứ Ba", "Thứ Tư",
-                                             "Thứ Năm", "Thứ Sáu", "Thứ Bảy"],
-     (60, 150), "ngày", "tổng số vé"),
-]
-
-
-def _bang_tong_co_dong_sai(so_dong, so_sai):
-    """Trả về (bối cảnh, các dòng (a, b, tổng ghi), chỉ số dòng sai)."""
-    bc = random.choice(_BOI_CANH_TONG)
-    lo, hi = bc[3]
-    hang = [(random.randint(lo, hi), random.randint(lo // 2, hi)) for _ in range(so_dong)]
-    sai = sorted(random.sample(range(so_dong), so_sai))
-    dong = []
-    for k, (a, b) in enumerate(hang):
-        t = a + b
-        if k in sai:
-            t += random.choice([-10, -2, -1, 1, 2, 10])
-        dong.append((a, b, t))
-    return bc, dong, sai
-
-
-def _tex_bang_tong(bc, dong):
-    cot, ten = bc[1], bc[2]
-    than = " ".join(r"%s & $%d$ & $%d$ & $%d$ \\ \hline" % (ten[k], a, b, t)
-                    for k, (a, b, t) in enumerate(dong))
-    return (r"\begin{center}\begin{tabular}{|c|c|c|c|}\hline " + " & ".join(cot) +
-            r" \\ \hline " + than + r"\end{tabular}\end{center}")
-
-
-def _giai_bang_tong(bc, dong, sai):
-    cot, ten, don_vi = bc[1], bc[2], bc[4]
-    kiem = "; ".join(r"%s: $%d + %d = %d$%s" % (ten[k], a, b, a + b,
-                                                  (r" $\ne %d$" % t) if a + b != t else "")
-                     for k, (a, b, t) in enumerate(dong))
-    return (r"Với mỗi %s, cột ``%s'' phải bằng tổng hai cột ``%s'' và ``%s''."
-            % (don_vi, cot[3], cot[1], cot[2]) +
-            "\\\\\n" + r"Kiểm tra từng dòng: " + kiem + "." +
-            "\\\\\n" +
-            r"Các %s ghi sai: %s. Vậy có $%d$ %s có số liệu không chính xác."
-            % (don_vi, ", ".join(ten[k] for k in sai), len(sai), don_vi))
-
-
 def L10_C5_B12_NB070_MC_A_01(socau, dang=1):
     r"""Phát hiện số liệu VÔ LÍ DỄ THẤY trong bảng dữ liệu (mức NB).
 
@@ -697,59 +641,6 @@ def L10_C5_B12_NB070_MC_A_01(socau, dang=1):
         cauTN += MC_SA_answer_text(debai, dung, nhieu, giai, 0, 0, dang)
     return cauTN
 
-
-
-def L10_C5_B12_VD070_MC_A_01(socau, dang=1):
-    r"""Phát hiện số liệu KHÔNG CHÍNH XÁC dựa trên mối liên hệ toán học đơn
-    giản (tổng các thành phần phải bằng số tổng) - hỏi CÓ BAO NHIÊU dòng sai.
-
-    CLAUDE THEM 29/09/2026, sua cung ngay theo co Lan: muc van dung thi hoi
-    "co bao nhieu", khong hoi "so nao". Ban de thay (so lieu vo li nhin la
-    thay) o L10_C5_B12_NB070_MC_A_01.
-    """
-    cauTN = ""
-    for _ in range(socau):
-        so_dong = random.choice([5, 6])
-        bc, dong, sai = _bang_tong_co_dong_sai(so_dong, random.choice([1, 2, 3]))
-        dung = "$%d$" % len(sai)
-        nhieu = ["$%d$" % x for x in random.sample([x for x in range(0, 5) if x != len(sai)], 3)]
-        debai = (bc[0] + "\n" + _tex_bang_tong(bc, dong) + "\n" +
-                 r"Có bao nhiêu %s có số liệu \textbf{không chính xác}?" % bc[4])
-        cauTN += MC_SA_answer_text(debai, dung, nhieu, _giai_bang_tong(bc, dong, sai), 0, 0, dang)
-    return cauTN
-
-
-def L10_C5_B12_VD070_TL_A_01(socau, dong=1):
-    r"""Tự luận: đếm số dòng có số liệu không chính xác và tính lại tổng đúng.
-
-    SUA 29/09/2026 (co Lan: muc van dung thi hoi "co bao nhieu"): ban cu hoi
-    "chi ra so lieu khong hop li" voi chieu cao 15 cm - nhin la thay.
-    """
-    cauTN = ""
-    for _ in range(socau):
-        bc, hang, sai = _bang_tong_co_dong_sai(6, random.choice([1, 2, 3]))
-        cot, ten, don_vi, tong_ten = bc[1], bc[2], bc[4], bc[5]
-        tong_ghi = sum(t for _a, _b, t in hang)
-        tong_dung = sum(a + b for a, b, _t in hang)
-        debai = (bc[0] + "\n" + _tex_bang_tong(bc, hang) +
-                 "\n" + r"Biết rằng hai cột ``%s'' và ``%s'' được ghi đúng." % (cot[1], cot[2]))
-        hoi_a = r"Có bao nhiêu %s có số liệu không chính xác? Đó là những %s nào?" % (don_vi, don_vi)
-        giai_a = _giai_bang_tong(bc, hang, sai)
-        hoi_b = (r"Nếu cộng cột ``%s'' như trong bảng thì được bao nhiêu? Tính lại "
-                 r"%s đúng của cả bảng." % (cot[3], tong_ten))
-        giai_b = (r"Cộng cột ``%s'' như trong bảng: $%s = %d$." %
-                  (cot[3], " + ".join(str(t) for _a, _b, t in hang), tong_ghi) +
-                  "\\\\\n" +
-                  r"Vì hai cột ``%s'', ``%s'' đúng nên %s đúng là "
-                  r"$%d + %d = %d$." % (cot[1], cot[2], tong_ten,
-                                        sum(a for a, _b, _t in hang),
-                                        sum(b for _a, b, _t in hang), tong_dung) +
-                  "\\\\\n" +
-                  r"Số liệu trong bảng lệch $%d$ so với thực tế." % abs(tong_ghi - tong_dung))
-        ds_abcd = [(hoi_a, r"%d" % len(sai), giai_a),
-                   (hoi_b, r"%d" % tong_dung, giai_b)]
-        cauTN += TL_answer_text(debai, ds_abcd, 0, 0, dong)
-    return cauTN
 
 
 def _mau_so_lieu(n, lo, hi, dieu_kien=None, lan_thu=300):
@@ -1091,55 +982,6 @@ def _toa(x):
     return s.rstrip("0").rstrip(".") or "0"
 
 
-def _hinh_bieu_do_hop(nho_nhat, q1, q2, q3, lon_nhat, ngoai_le=()):
-    """Biểu đồ hộp (box plot) bằng TikZ thuần.
-
-    Trục được co về bề ngang 10 cm để hình luôn vừa khổ, dù số liệu lớn.
-    """
-    cac_diem = [nho_nhat, lon_nhat] + list(ngoai_le)
-    lo, hi = min(cac_diem), max(cac_diem)
-    bien = (hi - lo) * 0.12 or 1.0
-    lo, hi = lo - bien, hi + bien
-
-    def X(v):
-        return 10.0 * (v - lo) / (hi - lo)
-
-    ra = ["\\begin{tikzpicture}[>=stealth,x=1cm,y=1cm,thick,scale=1]"]
-    # trục
-    ra.append("\\draw[->] (-0.3,0) -- (10.6,0) node[below right]"
-              "{\\footnotesize $x$};")
-    # hộp
-    ra.append("\\draw (%s,0.45) rectangle (%s,1.45);" % (_toa(X(q1)),
-                                                         _toa(X(q3))))
-    ra.append("\\draw[very thick] (%s,0.45) -- (%s,1.45);"
-              % (_toa(X(q2)), _toa(X(q2))))
-    # râu
-    ra.append("\\draw (%s,0.95) -- (%s,0.95);" % (_toa(X(nho_nhat)),
-                                                  _toa(X(q1))))
-    ra.append("\\draw (%s,0.95) -- (%s,0.95);" % (_toa(X(q3)),
-                                                  _toa(X(lon_nhat))))
-    ra.append("\\draw (%s,0.6) -- (%s,1.3);" % (_toa(X(nho_nhat)),
-                                                _toa(X(nho_nhat))))
-    ra.append("\\draw (%s,0.6) -- (%s,1.3);" % (_toa(X(lon_nhat)),
-                                                _toa(X(lon_nhat))))
-    # nhãn năm mốc
-    for v, ten in ((nho_nhat, "\\footnotesize $%s$" % _xx5(nho_nhat)),
-                   (q1, "\\footnotesize $%s$" % _xx5(q1)),
-                   (q2, "\\footnotesize $%s$" % _xx5(q2)),
-                   (q3, "\\footnotesize $%s$" % _xx5(q3)),
-                   (lon_nhat, "\\footnotesize $%s$" % _xx5(lon_nhat))):
-        ra.append("\\draw (%s,0) -- (%s,-0.12) node[below]{%s};"
-                  % (_toa(X(v)), _toa(X(v)), ten))
-    # giá trị ngoại lệ vẽ bằng dấu chấm tròn
-    for v in ngoai_le:
-        ra.append("\\fill[black] (%s,0.95) circle[radius=2pt];" % _toa(X(v)))
-        ra.append("\\draw (%s,0) -- (%s,-0.12) node[below]"
-                  "{\\footnotesize $%s$};" % (_toa(X(v)), _toa(X(v)),
-                                              _xx5(v)))
-    ra.append("\\end{tikzpicture}")
-    return "\n".join(ra)
-
-
 def L10_C5_B13_TH076_MC_A_01(socau, dang=1):
     r"""Ý nghĩa của số trung bình, trung vị, mốt trong tình huống thực tiễn.
 
@@ -1205,12 +1047,11 @@ def L10_C5_B13_VD077_MC_A_01(socau, dang=1):
         Z = list(X)
         tb = _so_trung_binh(Z)
         tv = _trung_vi(Z)
-        dung = (r"Trung vị, vì mẫu có một giá trị quá lớn làm số trung bình "
-                r"không còn đại diện được")
-        nhieu = [r"Số trung bình, vì nó dùng hết mọi số liệu của mẫu",
-                 r"Mốt, vì đó là giá trị xuất hiện nhiều lần nhất",
-                 r"Cả số trung bình và trung vị đều đại diện tốt như nhau",
-                 r"Khoảng biến thiên, vì nó cho biết mẫu trải rộng bao nhiêu"]
+        # 22/12/2026: bon phuong an dai nhu nhau de khong lo dap an
+        dung = r"Trung vị, vì không bị ảnh hưởng bởi giá trị quá lớn"
+        nhieu = [r"Số trung bình, vì dùng hết mọi số liệu của mẫu",
+                 r"Mốt, vì là giá trị xuất hiện nhiều lần nhất trong mẫu",
+                 r"Khoảng biến thiên, vì cho biết mẫu trải rộng bao nhiêu"]
         debai = (r"Số tiền (đơn vị: triệu đồng) mà $9$ hộ gia đình trong một "
                  r"khu phố đóng góp cho quỹ từ thiện được ghi lại:"
                  "\\\\\n" + r"\begin{center}" + _bang(Z) + r"\end{center}" +
@@ -1248,6 +1089,9 @@ def L10_C5_B13_VD077_TL_A_01(socau, dong=1):
         if A is None or B is None:
             continue
         if abs(_so_trung_binh(A) - _so_trung_binh(B)) < 0.3:
+            continue
+        # SUA 21/12/2026: lời giải câu c nói "cả số trung bình lẫn trung vị cao hơn" nên hai số đặc trưng phải cùng nghiêng về một bạn
+        if (_so_trung_binh(A) - _so_trung_binh(B)) * (_trung_vi(A) - _trung_vi(B)) <= 0:
             continue
         v = (tuple(A), tuple(B))
         if v not in gt:
@@ -1299,57 +1143,98 @@ def L10_C5_B13_VD077_TL_A_01(socau, dong=1):
     return cauTN
 
 
-def L10_C5_B13_VD078_MC_A_01(socau, dang=1):
-    r"""Tìm giá trị ngoại lệ của mẫu số liệu qua BIỂU ĐỒ HỘP.
+def _c5_mau_hop(lan_thu=20000):
+    """Mẫu 14-16 số nguyên đôi một khác nhau, ba tứ phân vị nguyên, có 1-4 giá trị bất thường
+    và có ít nhất một số liệu nằm xa hộp nhưng CHƯA vượt ngưỡng (để không nhìn hình mà đoán)."""
+    muc_tieu = random.choice([1, 2, 3, 4])
+    for _ in range(lan_thu):
+        n = random.choice([14, 15, 16])
+        a, rong = random.randint(25, 40), n - muc_tieu + random.choice([-1, 0, 1])
+        loi_giua = random.sample(range(a, a + rong + 1), n - muc_tieu - random.choice([1, 2]))
+        xa = [x for x in range(a - 17, a + rong + 18) if x < a or x > a + rong]
+        Z = sorted(loi_giua + random.sample(xa, n - len(loi_giua)))
+        if Z[-1] - Z[0] > 42:
+            continue
+        q1, q2, q3 = _tu_phan_vi(Z)
+        if any(q != int(q) for q in (q1, q2, q3)) or q3 - q1 < 3:
+            continue
+        d = q3 - q1
+        duoi, tren = q1 - 1.5 * d, q3 + 1.5 * d
+        ngoai = [x for x in Z if x < duoi or x > tren]
+        if len(ngoai) != muc_tieu or duoi in Z or tren in Z:
+            continue
+        if not any(x not in ngoai and (x < q1 - 0.8 * d or x > q3 + 0.8 * d) for x in Z):
+            continue
+        return Z, int(q1), int(q2), int(q3), duoi, tren, ngoai
+    raise CauHongError("L10_C5_B13_VD078: khong sinh duoc mau cho bieu do hop")
 
-    CLAUDE THEM 28/09/2026 - co Lan kiem tra lai ID va mo ta.
 
-    Có HÌNH VẼ (biểu đồ hộp) đúng yêu cầu cô Lan chốt: câu có hình phải
-    hiện được hình cả trên web, không thì mức độ của câu bị lệch.
-    """
-    gt = []
+def _c5_hinh_hop_diem(Z, q1, q2, q3, cham=True):
+    """Biểu đồ hộp trên trục số CÓ CHIA VẠCH; cham=True thì mỗi chấm tròn trên trục là một số liệu.
+
+    Râu kéo tới số liệu nhỏ nhất, lớn nhất; KHÔNG đánh dấu riêng giá trị bất thường."""
+    lo, hi = 5 * ((Z[0] - 1) // 5), 5 * ((Z[-1] + 5) // 5)
+
+    def X(v):
+        return _toa(12.0 * (v - lo) / (hi - lo))
+
+    ra = [r"\begin{tikzpicture}[>=stealth,x=1cm,y=1cm,scale=1]",
+          r"\draw[->] (-0.3,0) -- (12.6,0);"]
+    for v in range(lo, hi + 1):
+        if v % 5 == 0:
+            ra.append(r"\draw (%s,0.12) -- (%s,-0.12) node[below]{\footnotesize $%d$};" % (X(v), X(v), v))
+        else:
+            ra.append(r"\draw (%s,0.06) -- (%s,-0.06);" % (X(v), X(v)))
+    for v in (q1, q2, q3):
+        ra.append(r"\draw[dashed,thin] (%s,0) -- (%s,0.7);" % (X(v), X(v)))
+    ra.append(r"\draw[thick] (%s,0.7) rectangle (%s,1.5);" % (X(q1), X(q3)))
+    ra.append(r"\draw[very thick] (%s,0.7) -- (%s,1.5);" % (X(q2), X(q2)))
+    for u, v in ((Z[0], q1), (q3, Z[-1])):
+        ra.append(r"\draw[thick] (%s,1.1) -- (%s,1.1);" % (X(u), X(v)))
+    for v in (Z[0], Z[-1]):
+        ra.append(r"\draw[thick] (%s,0.85) -- (%s,1.35);" % (X(v), X(v)))
+    for v in Z if cham else ():
+        ra.append(r"\fill (%s,0) circle[radius=2.2pt];" % X(v))
+    ra.append(r"\end{tikzpicture}")
+    return "\n".join(ra)
+
+
+def _c5_giai_bat_thuong(mo, doi, q1, q3, duoi, tren, ngoai):
+    """Lời giải: tính hai ngưỡng rồi liệt kê, đếm giá trị bất thường."""
+    ben = [r"$%d < %s$" % (x, _xx5(duoi)) for x in ngoai if x < duoi]
+    ben += [r"$%d > %s$" % (x, _xx5(tren)) for x in ngoai if x > tren]
+    return (mo + r" $Q_1 = %d$, $Q_3 = %d$ nên $\Delta_Q = %d - %d = %d$." % (q1, q3, q3, q1, q3 - q1) +
+            "\\\\\n" +
+            r"Giá trị bất thường là giá trị nhỏ hơn $Q_1 - 1{,}5\Delta_Q = %s$ hoặc lớn hơn $Q_3 + 1{,}5\Delta_Q = %s$." % (_xx5(duoi), _xx5(tren)) +
+            "\\\\\n" + doi + r", các giá trị thoả mãn là: %s." % "; ".join(ben) +
+            "\\\\\n" +
+            r"Vậy mẫu số liệu có $%d$ giá trị bất thường." % len(ngoai))
+
+
+def _c5_dem_bat_thuong(socau, dang):
+    """Khung chung của VD078_MC_A_01 và VD078_SA_A_01: đếm giá trị bất thường trên biểu đồ hộp."""
+    cau, gt = "", []
     while len(gt) < socau:
-        q1 = random.randint(20, 35)
-        delta = random.choice([4, 6, 8, 10])
-        q3 = q1 + delta
-        q2 = random.randint(q1 + 1, q3 - 1)
-        nho = q1 - random.randint(1, int(1.5 * delta) - 1)
-        lon = q3 + random.randint(1, int(1.5 * delta) - 1)
-        ngoai = q3 + int(1.5 * delta) + random.randint(1, 5)
-        v = (q1, q2, q3, nho, lon, ngoai)
-        if v not in gt:
-            gt.append(v)
+        bo = _c5_mau_hop()
+        if bo[0] in gt:
+            continue
+        gt.append(bo[0])
+        Z, q1, q2, q3, duoi, tren, ngoai = bo
+        debai = (r"Biểu đồ hộp dưới đây mô tả một mẫu gồm $%d$ số liệu, mỗi chấm tròn trên trục số biểu diễn một số liệu của mẫu." % len(Z) +
+                 "\n" + r"\begin{center}" + "\n" + _c5_hinh_hop_diem(Z, q1, q2, q3) + "\n" + r"\end{center}" + "\n" +
+                 r"Mẫu số liệu trên có bao nhiêu giá trị bất thường (giá trị ngoại lệ)?")
+        giai = _c5_giai_bat_thuong(r"Hai cạnh của hộp cho", r"Đối chiếu với các chấm tròn trên trục số", q1, q3, duoi, tren, ngoai)
+        m = "%d" if dang == 2 else "$%d$"
+        nhieu = [m % x for x in random.sample([x for x in range(0, 6) if x != len(ngoai)], 3)]
+        cau += MC_SA_answer_text(debai, m % len(ngoai), nhieu, giai, 0, 0, dang)
+    return cau
 
-    cauTN = ""
-    for q1, q2, q3, nho, lon, ngoai in gt:
-        delta = q3 - q1
-        tren = q3 + 1.5 * delta
-        duoi = q1 - 1.5 * delta
-        hinh = _hinh_bieu_do_hop(nho, q1, q2, q3, lon, (ngoai,))
-        dung = r"$%s$" % _xx5(ngoai)
-        nhieu = [r"$%s$" % x for x in _ba_nhieu5(
-            _xx5(ngoai), [_xx5(lon), _xx5(nho), _xx5(q3), _xx5(q1)],
-            buoc=lambda t: _xx5(ngoai + t))]
-        debai = (r"Biểu đồ hộp sau mô tả một mẫu số liệu. Giá trị nào là "
-                 r"\textbf{giá trị ngoại lệ} của mẫu?")
-        giai = (r"Đọc trên biểu đồ hộp: $Q_1 = %s$, $Q_2 = %s$, $Q_3 = %s$."
-                % (_xx5(q1), _xx5(q2), _xx5(q3)) +
-                "\\\\\n"
-                r"Khoảng tứ phân vị $\Delta_Q = Q_3 - Q_1 = %s - %s = %s$."
-                % (_xx5(q3), _xx5(q1), _xx5(delta)) +
-                "\\\\\n"
-                r"Giá trị $x$ là ngoại lệ khi "
-                r"$x < Q_1 - 1{,}5\Delta_Q$ hoặc $x > Q_3 + 1{,}5\Delta_Q$."
-                "\\\\\n"
-                r"$Q_1 - 1{,}5\Delta_Q = %s$; $Q_3 + 1{,}5\Delta_Q = %s$."
-                % (_xx5(duoi), _xx5(tren)) +
-                "\\\\\n"
-                r"Chỉ có $%s > %s$ nên $%s$ là giá trị ngoại lệ; $%s$ và "
-                r"$%s$ vẫn nằm trong khoảng cho phép."
-                % (_xx5(ngoai), _xx5(tren), _xx5(ngoai), _xx5(nho),
-                   _xx5(lon)))
-        cauTN += MC_SA_answer_text(debai, dung, nhieu, giai, hinh, 0, dang)
-    return cauTN
+
+def L10_C5_B13_VD078_MC_A_01(socau, dang=1):
+    r"""Đếm số giá trị bất thường của mẫu số liệu cho bằng BIỂU ĐỒ HỘP trên trục số có chia vạch.
+
+    Viết lại 22/12/2026 (cô Lan: hình cũ ghi sẵn giá trị ngoại lệ, học sinh đoán ra ngay)."""
+    return _c5_dem_bat_thuong(socau, dang)
 
 
 # =====================================================================
@@ -1986,21 +1871,18 @@ def L10_C5_B14_VD083_MC_A_01(socau, dang=1):
         tb = _so_trung_binh(A)
         sa, sb = math.sqrt(_phuong_sai(A)), math.sqrt(_phuong_sai(B))
         on_dinh = "An" if sa < sb else "Bình"
-        dung = (r"Bạn %s bắn ổn định hơn, vì hai bạn có cùng điểm trung "
-                r"bình nhưng bạn %s có độ lệch chuẩn nhỏ hơn"
-                % (on_dinh, on_dinh))
+        # Co Lan 22/12/2026: 4 phuong an cung mot khuon, dai nhu nhau (2 ban x
+        # nho/lon), khong nhac diem trung binh - tranh lo dap an vi cau dai.
         kia = "Bình" if on_dinh == "An" else "An"
-        nhieu = [r"Bạn %s bắn ổn định hơn, vì bạn ấy có độ lệch chuẩn lớn "
-                 r"hơn" % kia,
-                 r"Hai bạn ổn định như nhau, vì có cùng điểm trung bình",
-                 r"Không so sánh được, vì hai mẫu có cùng số số liệu",
-                 r"Bạn %s bắn ổn định hơn, vì bạn ấy có điểm cao nhất lớn "
-                 r"hơn" % kia]
+        vi_nho = r"Bạn %s bắn ổn định hơn, vì có độ lệch chuẩn nhỏ hơn"
+        vi_lon = r"Bạn %s bắn ổn định hơn, vì có độ lệch chuẩn lớn hơn"
+        dung = vi_nho % on_dinh
+        nhieu = [vi_lon % kia, vi_nho % kia, vi_lon % on_dinh]
         debai = (r"Điểm bắn trong $%d$ lần của hai xạ thủ An và Bình được "
                  r"ghi lại:" % len(A) +
                  "\\\\\n" + r"An: \quad " + _bang(A) +
                  "\\\\\n" + r"Bình: \quad " + _bang(B) +
-                 "\n" +
+                 "\\\\\n" +
                  r"Ai bắn \textbf{ổn định} hơn và vì sao?")
         giai = (r"Số trung bình: An $= %s$, Bình $= %s$ - \textbf{bằng "
                 r"nhau}, nên chưa phân biệt được."
@@ -2019,50 +1901,10 @@ def L10_C5_B14_VD083_MC_A_01(socau, dang=1):
 
 
 def L10_C5_B14_VD084_MC_A_01(socau, dang=1):
-    r"""Rút ra kết luận từ số đặc trưng đo độ phân tán.
+    r"""Đếm số giá trị bất thường của mẫu số liệu chưa sắp xếp nhờ khoảng tứ phân vị.
 
-    CLAUDE THEM 28/09/2026 - co Lan kiem tra lai ID va mo ta.
-    """
-    gt = []
-    thu = 0
-    while len(gt) < socau and thu < 40:
-        thu += 1
-        Z, _kq = _mau_co_dung_mot_ngoai_le()
-        if Z is None or tuple(Z) in gt:
-            continue
-        gt.append(tuple(Z))
-
-    cauTN = ""
-    for Z in gt:
-        Z = list(Z)
-        q1, q2, q3 = _tu_phan_vi(Z)
-        delta = q3 - q1
-        tren = q3 + 1.5 * delta
-        duoi = q1 - 1.5 * delta
-        ngoai = [x for x in Z if x < duoi or x > tren]
-        dung = r"$%s$" % _xx5(ngoai[0]) if len(ngoai) == 1 else \
-            r"$%s$" % ", ".join(_xx5(x) for x in ngoai)
-        nhieu = [r"$%s$" % x for x in _ba_nhieu5(
-            dung.strip("$"), [_xx5(max(x for x in Z if x not in ngoai)),
-                              _xx5(min(Z)), _xx5(q3), _xx5(q1)],
-            buoc=lambda t: _xx5(max(Z) + t))]
-        debai = (r"Cho mẫu số liệu đã sắp xếp theo thứ tự không giảm:"
-                 "\\\\\n" + r"\begin{center}" + _bang(Z) + r"\end{center}" +
-                 "\n" + r"Giá trị nào của mẫu là \textbf{giá trị ngoại lệ}?")
-        giai = (r"$Q_1 = %s$, $Q_3 = %s$ nên "
-                r"$\Delta_Q = %s - %s = %s$."
-                % (_xx5(q1), _xx5(q3), _xx5(q3), _xx5(q1), _xx5(delta)) +
-                "\\\\\n"
-                r"Ngưỡng dưới: $Q_1 - 1{,}5\Delta_Q = %s$; ngưỡng trên: "
-                r"$Q_3 + 1{,}5\Delta_Q = %s$." % (_xx5(duoi), _xx5(tren)) +
-                "\\\\\n"
-                r"Số liệu nằm ngoài hai ngưỡng ấy là giá trị ngoại lệ: "
-                r"$%s$." % ", ".join(_xx5(x) for x in ngoai) +
-                "\\\\\n"
-                r"Các số liệu còn lại đều nằm trong đoạn "
-                r"$\left[%s;\ %s\right]$." % (_xx5(duoi), _xx5(tren)))
-        cauTN += MC_SA_answer_text(debai, dung, nhieu, giai, 0, 0, dang)
-    return cauTN
+    Viết lại 22/12/2026 (cô Lan: hỏi "giá trị nào" thì nhìn là đoán ra)."""
+    return _c5_dem_bat_thuong_day_so(socau, dang, False)
 
 
 def L10_C5_B14_VD084_TL_A_01(socau, dong=1):
@@ -2139,174 +1981,418 @@ def L10_C5_B14_VD084_TL_A_01(socau, dong=1):
 # CÂU ĐÚNG/SAI - bốn ý phải TĂNG DẦN mức độ NB, TH, VD, VDC
 # =====================================================================
 
-def L10_C5_TF_A_01(socau, socot=1):
-    r"""Đúng/Sai - số gần đúng và sai số; số đặc trưng đo xu thế trung tâm.
+# ---------------------------------------------------------------------
+# ĐÚNG/SAI CHƯƠNG 5 - MẪU SỐ LIỆU CHO BẰNG BẢNG TẦN SỐ (cô Lan 22/12/2026)
+#   a) NB  bài 13: số đặc trưng đo xu thế trung tâm
+#   b) TH  bài 14: khoảng biến thiên, khoảng tứ phân vị
+#   c) VD  TF_A hỏi bài 13, TF_B hỏi bài 14
+#   d) VDC cộng, trừ, nhân, chia mọi giá trị -> số đặc trưng thay đổi ra sao
+# Mỗi ý có nhiều phát biểu đúng, nhiều phát biểu sai, số lượng bằng nhau.
+# ---------------------------------------------------------------------
 
-    CLAUDE THEM 28/09/2026 - co Lan kiem tra lai ID va mo ta.
-    """
-    gt = []
-    while len(gt) < socau:
-        n = 9
-        nen = sorted(random.randint(5, 12) for _ in range(n - 1))
-        la = random.choice([50, 60, 70])
-        Z = sorted(nen + [la])
-        if not _dep(_so_trung_binh(Z), 2) or tuple(Z) in gt:
+# (câu dẫn, tên hàng giá trị, giá trị nhỏ nhất có thể chọn, các cỡ mẫu)
+_TF5_BOI_CANH_A = [
+    (r"Thời gian tự học mỗi ngày (đơn vị: giờ) của $%d$ học sinh được cho trong bảng tần số sau:",
+     r"Thời gian (giờ)", (1, 2), (20, 25, 30, 40)),
+    (r"Quãng đường đi bộ mỗi ngày (đơn vị: km) của $%d$ người được cho trong bảng tần số sau:",
+     r"Quãng đường (km)", (2, 3), (20, 25, 30, 40)),
+    (r"Thời gian chờ xe buýt (đơn vị: phút) của $%d$ hành khách được cho trong bảng tần số sau:",
+     r"Thời gian (phút)", (3, 4, 5, 6), (20, 25, 40, 50)),
+]
+_TF5_BOI_CANH_B = [
+    (r"Khối lượng (đơn vị: kg) của $%d$ quả dưa hấu được cho trong bảng tần số sau:",
+     r"Khối lượng (kg)", (2, 3), (20, 25, 30, 40)),
+    (r"Chiều dài (đơn vị: cm) của $%d$ con cá giống được cho trong bảng tần số sau:",
+     r"Chiều dài (cm)", (5, 6, 7, 8), (20, 25, 40, 50)),
+    (r"Thời gian giải một bài toán (đơn vị: phút) của $%d$ học sinh được cho trong bảng tần số sau:",
+     r"Thời gian (phút)", (4, 5, 6, 7), (20, 25, 30, 40)),
+]
+
+
+def _tf5_mau(boi_canh, lan_thu=20000):
+    """Sinh mẫu cho bằng bảng tần số: một mốt, số trung bình gọn 1 chữ số,
+    phương sai gọn 2 chữ số thập phân, số trung bình khác trung vị."""
+    for _ in range(lan_thu):
+        dan, hang, dau, co_mau = random.choice(boi_canh)
+        n = random.choice(co_mau)
+        k = random.choice([5, 6])
+        x0 = random.choice(dau)
+        xs = list(range(x0, x0 + k))
+        cat = sorted(random.sample(range(1, n), k - 1))
+        ms = [b - a for a, b in zip([0] + cat, cat + [n])]
+        if ms.count(max(ms)) != 1 or max(ms) > n // 2 or max(ms) in xs:
             continue
-        gt.append(tuple(Z))
+        # tần số tăng dần tới mốt rồi giảm dần - số liệu giống thực tế
+        dinh = ms.index(max(ms))
+        if ms[:dinh] != sorted(ms[:dinh]) or ms[dinh:] != sorted(ms[dinh:], reverse=True):
+            continue
+        Z = [x for x, m in zip(xs, ms) for _ in range(m)]
+        tb, ps = _so_trung_binh(Z), _phuong_sai(Z)
+        q1, q2, q3 = _tu_phan_vi(Z)
+        if not _dep(tb, 1) or not _dep(ps, 2) or abs(tb - q2) < 1e-9 or q3 - q1 < 1:
+            continue
+        s = math.sqrt(ps)
+        if any(abs(abs(x - tb) - s) < 1e-6 for x in xs):
+            continue
+        return {"dan": dan % n, "hang": hang, "n": n, "k": k, "xs": xs, "ms": ms,
+                "Z": Z, "tb": tb, "ps": ps, "s": s, "q1": q1, "q2": q2, "q3": q3,
+                "R": xs[-1] - xs[0], "dq": q3 - q1, "mot": xs[ms.index(max(ms))]}
+    raise CauHongError("L10_C5_TF: khong sinh duoc bang tan so dep")
 
-    cauTF = ''
-    for Z in gt:
-        Z = list(Z)
-        n = len(Z)
-        tb = _so_trung_binh(Z)
-        tv = _trung_vi(Z)
-        tb_bo = _so_trung_binh(Z[:-1])
 
-        debai = (r"Cho mẫu số liệu (đã sắp xếp theo thứ tự không giảm) về "
-                 r"số giờ tự học trong tuần của $%d$ học sinh:" % n +
-                 "\\\\\n" + r"\begin{center}" + _bang(Z) + r"\end{center}")
+def _tf5_de(d):
+    """Câu dẫn kèm bảng tần số."""
+    return (d["dan"] + "\n" + r"\begin{center}\begin{tabular}{|c|" + "c|" * d["k"] + r"}\hline " +
+            d["hang"] + " & " + " & ".join("$%d$" % x for x in d["xs"]) + r" \\ \hline " +
+            r"Tần số" + " & " + " & ".join("$%d$" % m for m in d["ms"]) +
+            r" \\ \hline\end{tabular}\end{center}")
 
+
+def _tf5_y(dung, sai):
+    """Trộn số phát biểu đúng BẰNG số phát biểu sai để ý ấy đúng/sai ngang nhau."""
+    co = {t for t, _ in dung}
+    sai = list({t: (t, g) for t, g in sai if t not in co}.values())  # bỏ phát biểu trùng
+    m = min(len(dung), len(sai))
+    return ([(r"{\True %s}" % t, r"Đúng. " + g[:1].upper() + g[1:]) for t, g in random.sample(dung, m)] +
+            [("{%s}" % t, r"Sai. Lời giải đúng: " + g) for t, g in random.sample(sai, m)])
+
+
+def _tf5_giua(dau, m):
+    """Trung vị của m số liệu liên tiếp bắt đầu từ số liệu thứ dau (viết bằng x_i)."""
+    if m % 2 == 1:
+        return "x_{%d}" % (dau + m // 2)
+    return r"\dfrac{x_{%d} + x_{%d}}{2}" % (dau + m // 2 - 1, dau + m // 2)
+
+
+def _tf5_giai(d):
+    """Các đoạn lời giải dùng chung."""
+    n, nua = d["n"], d["n"] // 2
+    tong = " + ".join(r"%d \cdot %d" % (m, x) for x, m in zip(d["xs"], d["ms"]))
+    lech = " + ".join(r"%d \cdot \left(%d - %s\right)^2" % (m, x, _xx5(d["tb"]))
+                      for x, m in zip(d["xs"], d["ms"]))
+    return {
+        "tb": r"$\overline{x} = \dfrac{%s}{%d} = %s$" % (tong, n, _xx5(d["tb"])),
+        "q2": r"$M_e = %s = %s$" % (_tf5_giua(1, n), _xx5(d["q2"])),
+        "dq": r"$Q_1 = %s = %s$, $Q_3 = %s = %s$, $\Delta_Q = Q_3 - Q_1 = %s$"
+              % (_tf5_giua(1, nua), _xx5(d["q1"]), _tf5_giua(n - nua + 1, nua), _xx5(d["q3"]), _xx5(d["dq"])),
+        "R": r"$R = %d - %d = %d$" % (d["xs"][-1], d["xs"][0], d["R"]),
+        "ps": r"$s^2 = \dfrac{%s}{%d} = %s$" % (lech, n, _xx5(d["ps"])),
+    }
+
+
+def _tf5_a(d, g):
+    """a) NB - bài 13: mốt, vị trí của trung vị, công thức số trung bình, Q2."""
+    n, k, giua = d["n"], d["k"], d["n"] // 2
+    mot = r"Mốt của mẫu số liệu là $%d$"
+    vt1 = r"Trung vị của mẫu số liệu là số liệu thứ $%d$ khi sắp xếp mẫu theo thứ tự không giảm"
+    vt2 = r"Trung vị của mẫu số liệu là trung bình cộng của số liệu thứ $%d$ và thứ $%d$ khi sắp xếp mẫu theo thứ tự không giảm"
+    ct = r"Số trung bình của mẫu số liệu được tính bởi $\overline{x} = \dfrac{%s}{%d}$"
+    tu = r"%s của mẫu số liệu chính là trung vị của mẫu số liệu"
+    co_ts = " + ".join(r"%d \cdot %d" % (m, x) for x, m in zip(d["xs"], d["ms"]))
+    khong_ts = " + ".join("%d" % x for x in d["xs"])
+    g_mot = r"giá trị $%d$ có tần số lớn nhất (bằng $%d$) nên mốt là $%d$." % (d["mot"], max(d["ms"]), d["mot"])
+    g_ct = r"mỗi giá trị phải nhân với tần số của nó, rồi chia tổng cho cỡ mẫu $n = %d$." % n
+    g_tu = r"tứ phân vị thứ hai $Q_2$ chính là trung vị; $Q_1$, $Q_3$ là trung vị của nửa dưới và nửa trên của mẫu."
+    if n % 2 == 1:
+        g_vt = r"$n = %d$ là số lẻ nên trung vị là số liệu đứng chính giữa, tức số liệu thứ $%d$." % (n, giua + 1)
+        vt_dung, vt_sai = vt1 % (giua + 1), [vt1 % giua, vt2 % (giua, giua + 1)]
+    else:
+        g_vt = (r"$n = %d$ là số chẵn nên trung vị là trung bình cộng của hai số liệu đứng giữa, thứ $%d$ và thứ $%d$."
+                % (n, giua, giua + 1))
+        vt_dung, vt_sai = vt2 % (giua, giua + 1), [vt1 % giua, vt1 % (giua + 1)]
+    dung = [(mot % d["mot"], g_mot), (vt_dung, g_vt), (ct % (co_ts, n), g_ct),
+            (tu % r"Tứ phân vị thứ hai", g_tu)]
+    sai = [(mot % max(d["ms"]), g_mot),
+           (mot % (d["xs"][-1] if d["xs"][-1] != d["mot"] else d["xs"][0]), g_mot),
+           (random.choice(vt_sai), g_vt),
+           (ct % (khong_ts, k), g_ct), (ct % (co_ts, k), g_ct),
+           (tu % random.choice([r"Tứ phân vị thứ nhất", r"Tứ phân vị thứ ba"]), g_tu)]
+    return _tf5_y(dung, sai)
+
+
+def _tf5_b(d, g):
+    """b) TH - bài 14: khoảng biến thiên, khoảng tứ phân vị."""
+    R, dq = d["R"], d["dq"]
+    bt = r"Khoảng biến thiên của mẫu số liệu là $%s$"
+    tpv = r"Khoảng tứ phân vị của mẫu số liệu là $%s$"
+    hon = r"Khoảng biến thiên lớn hơn khoảng tứ phân vị $%s$ đơn vị"
+    g_bt = r"khoảng biến thiên là hiệu giữa giá trị lớn nhất và giá trị nhỏ nhất (không phải hiệu các tần số), " + g["R"] + "."
+    g_tpv = r"sắp xếp mẫu theo thứ tự không giảm $x_1; x_2; \ldots; x_{%d}$, ta có " % d["n"] + g["dq"] + "."
+    g_hon = g["R"] + "; " + g["dq"] + r". Vậy hiệu của chúng là $%s$." % _xx5(R - dq)
+    dung = [(bt % _xx5(R), g_bt), (tpv % _xx5(dq), g_tpv), (hon % _xx5(R - dq), g_hon)]
+    sai = [(bt % _xx5(v), g_bt) for v in sorted({max(d["ms"]) - min(d["ms"]), d["xs"][-1]}) if v != R]
+    sai += [(tpv % _xx5(v), g_tpv) for v in sorted({d["q2"], d["q3"], d["q2"] - d["q1"]}) if v > 0 and v != dq]
+    sai += [(hon % _xx5(R - dq + 1), g_hon)]
+    return _tf5_y(dung, sai)
+
+
+def _tf5_c13(d, g):
+    """c) VD - bài 13: phải tính số trung bình, trung vị rồi mới so sánh, đếm."""
+    tb, tv, n = d["tb"], d["q2"], d["n"]
+    ss = r"Số trung bình của mẫu số liệu %s trung vị của mẫu số liệu"
+    lon, nho, bang = r"lớn hơn", r"nhỏ hơn", r"bằng"
+    lech = r"Số trung bình và trung vị của mẫu số liệu chênh lệch nhau $%s$ đơn vị"
+    dem = r"Có đúng $%d$ số liệu trong mẫu lớn hơn số trung bình"
+    c = sum(m for x, m in zip(d["xs"], d["ms"]) if x > tb)
+    c0 = sum(1 for x in d["xs"] if x > tb)
+    kt = _so_trung_binh(d["xs"])  # quên nhân tần số
+    chung = g["tb"] + "; " + g["q2"]
+    g_ss = chung + r". So sánh hai kết quả, số trung bình %s trung vị." % (lon if tb > tv else nho)
+    g_lech = chung + r". Hai số chênh lệch nhau $%s$ đơn vị." % _xx5(abs(tb - tv))
+    g_dem = g["tb"] + r". Cộng tần số của các giá trị lớn hơn $%s$ được $%d$ số liệu." % (_xx5(tb), c)
+    dung = [(ss % (lon if tb > tv else nho), g_ss), (lech % _xx5(abs(tb - tv)), g_lech), (dem % c, g_dem)]
+    sai = [(ss % (nho if tb > tv else lon), g_ss), (ss % bang, g_ss),
+           (dem % (n - c), g_dem), (dem % c0, g_dem)]
+    sai += [(lech % _xx5(v), g_lech) for v in sorted({abs(kt - tv), abs(kt - tb)}) if v > 1e-9]
+    return _tf5_y(dung, sai)
+
+
+def _tf5_c14(d, g):
+    """c) VD - bài 14: phương sai, độ lệch chuẩn, giá trị ngoại lệ, đếm quanh số trung bình."""
+    xs, ms, tb, ps, s, n = d["xs"], d["ms"], d["tb"], d["ps"], d["s"], d["n"]
+    tps = r"Phương sai của mẫu số liệu là $%s$"
+    tdl = r"Độ lệch chuẩn của mẫu số liệu (làm tròn đến hàng phần trăm) là $%s$"
+    tnl = r"Mẫu số liệu %s giá trị ngoại lệ"
+    co, khong = r"có", r"không có"
+    tdem = r"Có đúng $%d$ số liệu trong mẫu lớn hơn $\overline{x} - s$ và nhỏ hơn $\overline{x} + s$"
+    c = sum(m for x, m in zip(xs, ms) if abs(x - tb) < s)
+    c0 = sum(1 for x in xs if abs(x - tb) < s)
+    duoi, tren = d["q1"] - 1.5 * d["dq"], d["q3"] + 1.5 * d["dq"]
+    nl = [x for x in xs if x < duoi or x > tren]
+    ps0 = _phuong_sai(xs)  # quên nhân tần số
+    g_ps = g["tb"] + "; " + g["ps"] + "."
+    g_dl = g["tb"] + "; " + g["ps"] + r" nên độ lệch chuẩn $s = \sqrt{%s} \approx %s$." % (_xx5(ps), _xx5(s))
+    g_nl = (g["dq"] + r". Giá trị ngoại lệ là giá trị nhỏ hơn $Q_1 - 1{,}5\Delta_Q = %s$ hoặc lớn hơn $Q_3 + 1{,}5\Delta_Q = %s$, "
+            % (_xx5(duoi, 3), _xx5(tren, 3)) +
+            (r"ở đây có giá trị $%s$ thoả mãn." % "; ".join(str(x) for x in nl) if nl
+             else r"ở đây không có giá trị nào thoả mãn."))
+    g_dem = (g["tb"] + "; " + g["ps"] + r"; $s \approx %s$. Cộng tần số của các giá trị nằm giữa $%s$ và $%s$ được $%d$ số liệu."
+             % (_xx5(s), _xx5(tb - s), _xx5(tb + s), c))
+    dung = [(tps % _xx5(ps), g_ps), (tdl % _xx5(s), g_dl), (tnl % (co if nl else khong), g_nl), (tdem % c, g_dem)]
+    sai = [(tps % _xx5(s), g_ps), (tps % _xx5(ps0), g_ps), (tdl % _xx5(ps), g_dl), (tdl % _xx5(math.sqrt(ps0)), g_dl),
+           (tnl % (khong if nl else co), g_nl), (tdem % (n - c), g_dem), (tdem % c0, g_dem)]
+    return _tf5_y(dung, sai)
+
+
+def _tf5_d(d, g):
+    """d) VDC - cộng, trừ, nhân, chia mọi giá trị: các số đặc trưng thay đổi thế nào."""
+    tam = [(r"số trung bình", d["tb"]), (r"trung vị", d["q2"]), (r"mốt", d["mot"]),
+           (r"tứ phân vị thứ nhất", d["q1"]), (r"tứ phân vị thứ ba", d["q3"])]
+    tan = [(r"khoảng biến thiên", d["R"]), (r"khoảng tứ phân vị", d["dq"]), (r"độ lệch chuẩn", None)]
+    ten_ps, ps = r"phương sai", d["ps"]
+    tang, giam = r"%s tăng thêm $%s$ đơn vị", r"%s giảm đi $%s$ đơn vị"
+    gap, chia, moi = r"%s tăng lên gấp $%s$ lần", r"%s giảm đi $%s$ lần", r"%s mới bằng $%s$"
+    y_nguyen = r"%s không thay đổi"
+    g_doi = r"mọi giá trị cùng %s $%d$ nên %s cũng %s $%d$ đơn vị, từ $%s$ thành $%s$."
+    g_yen = r"cộng hay trừ cùng một số thì chênh lệch giữa các giá trị và các hiệu $x_i - \overline{x}$ giữ nguyên, nên %s không thay đổi."
+    dung, sai = [], []
+
+    kieu = random.choice(["cong", "tru", "nhan", "chia", "kep"])
+    if kieu in ("cong", "tru"):
+        c = random.randint(2, 9) if kieu == "cong" else random.randint(1, max(1, d["xs"][0] - 1))
+        dau = 1 if kieu == "cong" else -1
+        mo = (r"Nếu cộng thêm $%d$ vào mỗi giá trị của mẫu số liệu thì " if dau == 1
+              else r"Nếu bớt đi $%d$ ở mỗi giá trị của mẫu số liệu thì ") % c
+        doi = tang if dau == 1 else giam
+        chu = r"tăng thêm" if dau == 1 else r"giảm đi"
+        for ten, v in tam:
+            gi = g_doi % (chu, c, ten, chu, c, _xx5(v), _xx5(v + dau * c))
+            dung.append((mo + doi % (ten, c), gi))
+            sai.append((mo + y_nguyen % ten, gi))
+        for ten, _ in tan + [(ten_ps, ps)]:
+            dung.append((mo + y_nguyen % ten, g_yen % ten))
+            sai.append((mo + doi % (ten, c), g_yen % ten))
+    elif kieu in ("nhan", "chia"):
+        k = random.choice([2, 3, 4, 5]) if kieu == "nhan" else random.choice([2, 5])
+        nhan = kieu == "nhan"
+        mo = (r"Nếu nhân mỗi giá trị của mẫu số liệu với $%d$ thì " if nhan
+              else r"Nếu chia mỗi giá trị của mẫu số liệu cho $%d$ thì ") % k
+        lan, dv = (gap, tang) if nhan else (chia, giam)
+        for ten, v in tam + tan:
+            if v is None:
+                gi = (r"mỗi hiệu $x_i - \overline{x}$ được nhân với $%d$ nên phương sai được nhân với $%d^2$, do đó %s được nhân với $%d$."
+                      if nhan else
+                      r"mỗi hiệu $x_i - \overline{x}$ được chia cho $%d$ nên phương sai được chia cho $%d^2$, do đó %s được chia cho $%d$."
+                      ) % (k, k, ten, k)
+                sai.append((mo + lan % (ten, k * k), gi))
+            else:
+                sau = v * k if nhan else v / float(k)
+                gi = (r"%s được nhân với $%d$, từ $%s$ thành $%s$, tức là tăng thêm $%s$ đơn vị." if nhan else
+                      r"%s được chia cho $%d$, từ $%s$ thành $%s$, tức là giảm đi $%s$ đơn vị."
+                      ) % (ten, k, _xx5(v), _xx5(sau), _xx5(abs(sau - v)))
+                dung.append((mo + dv % (ten, _xx5(abs(sau - v))), gi))
+                if abs(abs(sau - v) - k) > 1e-9:
+                    sai.append((mo + dv % (ten, k), gi))
+            dung.append((mo + lan % (ten, k), gi))
+            sai.append((mo + y_nguyen % ten, gi))
+        gi = (r"mỗi hiệu $x_i - \overline{x}$ được nhân với $%d$ nên bình phương của nó được nhân với $%d^2 = %d$, do đó phương sai tăng lên gấp $%d$ lần."
+              if nhan else
+              r"mỗi hiệu $x_i - \overline{x}$ được chia cho $%d$ nên bình phương của nó được chia cho $%d^2 = %d$, do đó phương sai giảm đi $%d$ lần."
+              ) % (k, k, k * k, k * k)
+        dung += [(mo + lan % (ten_ps, k * k), gi)]
+        sai += [(mo + lan % (ten_ps, k), gi)]
+    else:
+        k, c = random.choice([2, 3]), random.randint(1, 5)
+        mo = r"Nếu nhân mỗi giá trị của mẫu số liệu với $%d$ rồi cộng thêm $%d$ thì " % (k, c)
+        for ten, v in tam:
+            gi = r"%s cũng được nhân với $%d$ rồi cộng thêm $%d$: $%d \cdot %s + %d = %s$." % (
+                ten, k, c, k, _xx5(v), c, _xx5(k * v + c))
+            dung.append((mo + moi % (ten, _xx5(k * v + c)), gi))
+            sai.append((mo + moi % (ten, _xx5(k * (v + c))), gi))
+            sai.append((mo + moi % (ten, _xx5(k * v)), gi))
+        for ten, v in tan[:2]:
+            gi = r"phép cộng không làm thay đổi %s, chỉ phép nhân làm nó tăng lên gấp $%d$ lần: $%d \cdot %s = %s$." % (
+                ten, k, k, _xx5(v), _xx5(k * v))
+            dung.append((mo + moi % (ten, _xx5(k * v)), gi))
+            sai.append((mo + moi % (ten, _xx5(k * v + c)), gi))
+        gi = r"phép cộng không làm thay đổi phương sai, phép nhân với $%d$ làm phương sai tăng lên gấp $%d^2$ lần: $%d \cdot %s = %s$." % (
+            k, k, k * k, _xx5(ps), _xx5(k * k * ps))
+        dung.append((mo + moi % (ten_ps, _xx5(k * k * ps)), gi))
+        sai += [(mo + moi % (ten_ps, _xx5(k * k * ps + c)), gi), (mo + moi % (ten_ps, _xx5(k * ps)), gi)]
+    return _tf5_y(dung, sai)
+
+
+def L10_C5_TF_A_01(socau, socot=1):
+    r"""Đúng/Sai - bảng tần số; ý c) hỏi bài 13 (xu thế trung tâm).
+
+    Viết lại 22/12/2026 theo yêu cầu cô Lan (bản cũ cho mẫu dạng dãy số).
+    """
+    gt, cauTF = [], ''
+    while len(gt) < socau:
+        d = _tf5_mau(_TF5_BOI_CANH_A)
+        if (d["xs"], d["ms"]) in gt:
+            continue
+        gt.append((d["xs"], d["ms"]))
+        g = _tf5_giai(d)
         ds_abcd = (
-            # a) NB - nhắc lại một định nghĩa
-            [
-                (r"{\True Mẫu số liệu trên có $%d$ số liệu nên trung vị là "
-                 r"số liệu đứng chính giữa}" % n,
-                 r"Đúng. $%d$ là số lẻ nên trung vị là số liệu thứ $%d$, "
-                 r"tức là $%s$." % (n, n // 2 + 1, _xx5(tv))),
-                (r"{Mẫu số liệu trên có $%d$ số liệu nên trung vị là trung "
-                 r"bình cộng của hai số liệu đứng giữa}" % n,
-                 r"Sai. Cách lấy trung bình cộng hai số giữa chỉ dùng khi "
-                 r"số số liệu là số CHẴN; ở đây $%d$ là số lẻ." % n),
-            ],
-            # b) TH - thay số vào đúng một công thức
-            [
-                (r"{\True Số trung bình của mẫu bằng $%s$}" % _xx5(tb),
-                 r"Đúng. $\overline{x} = \dfrac{%s}{%d} = %s$."
-                 % (_xx5(sum(Z)), n, _xx5(tb))),
-                (r"{Số trung bình của mẫu bằng $%s$}" % _xx5(tv),
-                 r"Sai. $%s$ là TRUNG VỊ; số trung bình là "
-                 r"$\dfrac{%s}{%d} = %s$."
-                 % (_xx5(tv), _xx5(sum(Z)), n, _xx5(tb))),
-            ],
-            # c) VD - phải so được hai số đặc trưng vừa tính
-            [
-                (r"{\True Số trung bình của mẫu lớn hơn trung vị của mẫu}",
-                 r"Đúng. $\overline{x} = %s$ còn $M_e = %s$."
-                 % (_xx5(tb), _xx5(tv)) +
-                 "\\\\\n"
-                 r"Mẫu có một giá trị rất lớn là $%s$ kéo số trung bình lên "
-                 r"cao, trong khi trung vị không bị ảnh hưởng."
-                 % _xx5(max(Z))),
-                (r"{Số trung bình của mẫu bằng đúng trung vị của mẫu}",
-                 r"Sai. $\overline{x} = %s \ne %s = M_e$."
-                 % (_xx5(tb), _xx5(tv))),
-            ],
-            # d) VDC - phải tự nghĩ ra cách, không có công thức sẵn
-            [
-                (r"{\True Nếu bỏ số liệu lớn nhất ra khỏi mẫu thì số trung "
-                 r"bình giảm đi hơn $1$ đơn vị}",
-                 r"Đúng. Bỏ $%s$ đi thì còn $%d$ số liệu với tổng $%s$, nên "
-                 r"$\overline{x} = %s$."
-                 % (_xx5(max(Z)), n - 1, _xx5(sum(Z[:-1])), _xx5(tb_bo)) +
-                 "\\\\\n"
-                 r"Số trung bình giảm $%s - %s = %s > 1$."
-                 % (_xx5(tb), _xx5(tb_bo), _xx5(tb - tb_bo))),
-                (r"{Nếu bỏ số liệu lớn nhất ra khỏi mẫu thì số trung bình "
-                 r"không thay đổi}",
-                 r"Sai. Bỏ $%s$ đi thì số trung bình còn $%s$, giảm $%s$ so "
-                 r"với $%s$ ban đầu."
-                 % (_xx5(max(Z)), _xx5(tb_bo), _xx5(tb - tb_bo), _xx5(tb))),
-            ])
-        cauTF += TF_baitoan_du(debai, ds_abcd, 0, 0, socot)
+            _tf5_a(d, g),    # a) NB - bài 13
+            _tf5_b(d, g),    # b) TH - bài 14
+            _tf5_c13(d, g),  # c) VD - bài 13
+            _tf5_d(d, g))    # d) VDC - biến đổi mẫu, cả hai bài
+        cauTF += TF_baitoan_du(_tf5_de(d), ds_abcd, 0, 0, socot)
     return cauTF
 
 
 def L10_C5_TF_B_01(socau, socot=1):
-    r"""Đúng/Sai - các số đặc trưng đo độ phân tán.
+    r"""Đúng/Sai - bảng tần số; ý c) hỏi bài 14 (độ phân tán).
 
-    CLAUDE THEM 28/09/2026 - co Lan kiem tra lai ID va mo ta.
+    Viết lại 22/12/2026 theo yêu cầu cô Lan (bản cũ cho mẫu dạng dãy số).
     """
-    gt = []
+    gt, cauTF = [], ''
     while len(gt) < socau:
-        X = _mau_phuong_sai_dep(random.choice([6, 8]), 3, 16,
-                                can_do_lech=True)
-        if X is None:
+        d = _tf5_mau(_TF5_BOI_CANH_B)
+        if (d["xs"], d["ms"]) in gt:
             continue
-        if not all(_dep(q, 2) for q in _tu_phan_vi(X)):
-            continue
-        if tuple(X) in gt:
+        gt.append((d["xs"], d["ms"]))
+        g = _tf5_giai(d)
+        ds_abcd = (
+            _tf5_a(d, g),    # a) NB - bài 13
+            _tf5_b(d, g),    # b) TH - bài 14
+            _tf5_c14(d, g),  # c) VD - bài 14
+            _tf5_d(d, g))    # d) VDC - biến đổi mẫu, cả hai bài
+        cauTF += TF_baitoan_du(_tf5_de(d), ds_abcd, 0, 0, socot)
+    return cauTF
+
+
+# ---------------------------------------------------------------------
+# MẪU SỐ LIỆU BAN ĐẦU khoảng 20 giá trị CHƯA SẮP XẾP (cô Lan 22/12/2026)
+# Học sinh tự sắp xếp rồi tìm số đặc trưng. Ngữ cảnh thực tế nên xếp mức VD.
+#   VD077_B: trung vị, tứ phân vị thứ nhất, thứ ba     VD084_B: khoảng tứ phân vị
+# ---------------------------------------------------------------------
+
+# (câu dẫn, giá trị nhỏ nhất, giá trị lớn nhất)
+_C5_BC_THO_77 = [
+    (r"Cân nặng (đơn vị: kg) của $%d$ học sinh lớp 10 được ghi lại như sau:", 42, 68),
+    (r"Số khách đến một quán ăn trong $%d$ ngày liên tiếp được ghi lại như sau:", 35, 80),
+    (r"Số trang sách đọc được trong một tuần của $%d$ học sinh được ghi lại như sau:", 20, 75),
+]
+_C5_BC_THO_84 = [
+    (r"Thời gian sử dụng mạng Internet trong một ngày (đơn vị: phút) của $%d$ học sinh được ghi lại như sau:", 30, 95),
+    (r"Số sản phẩm làm được trong một ngày của $%d$ công nhân được ghi lại như sau:", 40, 75),
+    (r"Tốc độ (đơn vị: km/h) của $%d$ ô tô đi qua một trạm đo được ghi lại như sau:", 45, 80),
+]
+
+
+def _c5_bang_tho(X, so_hang):
+    """Bảng số liệu ban đầu, chia đều thành so_hang dòng."""
+    c = len(X) // so_hang
+    return (r"\begin{center}\begin{tabular}{|" + "c|" * c + r"}\hline " +
+            " ".join(" & ".join("$%d$" % x for x in X[i:i + c]) + r" \\ \hline" for i in range(0, len(X), c)) +
+            r"\end{tabular}\end{center}")
+
+
+def _c5_so_lieu_tho(socau, dang, boi_canh, dai_luong):
+    """Khung chung: cho mẫu chưa sắp xếp, hỏi một trong các đại lượng "q1", "q2", "q3", "dq"."""
+    ten = {"q1": r"tứ phân vị thứ nhất $Q_1$", "q2": r"trung vị $M_e$", "q3": r"tứ phân vị thứ ba $Q_3$",
+           "dq": r"khoảng tứ phân vị $\Delta_Q$"}
+    cau, gt = "", []
+    while len(gt) < socau:
+        dan, lo, hi = random.choice(boi_canh)
+        n, so_hang = random.choice([(18, 2), (20, 2), (21, 3), (22, 2)])
+        X = [int(round(random.triangular(lo, hi))) for _ in range(n)]
+        Z = sorted(X)
+        hoi = random.choice(dai_luong)
+
+        def tinh(Y):
+            nua = n // 2
+            q = {"q1": _trung_vi(Y[:nua]), "q2": _trung_vi(Y), "q3": _trung_vi(Y[n - nua:])}
+            q["dq"] = q["q3"] - q["q1"]
+            return q
+
+        q, tho = tinh(Z), tinh(X)     # tho: quên sắp xếp
+        if tuple(X) in gt or q["dq"] < 4 or tho[hoi] == q[hoi]:
             continue
         gt.append(tuple(X))
+        nua = n // 2
+        g1 = r"$Q_1 = %s = %s$" % (_tf5_giua(1, nua), _xx5(q["q1"]))
+        g2 = r"$M_e = %s = %s$" % (_tf5_giua(1, n), _xx5(q["q2"]))
+        g3 = r"$Q_3 = %s = %s$" % (_tf5_giua(n - nua + 1, nua), _xx5(q["q3"]))
+        dong = "\\\\\n"
+        giai = (r"Sắp xếp mẫu số liệu theo thứ tự không giảm:" + dong + "$" + "; ".join("%d" % z for z in Z) + "$." + dong)
+        if hoi == "q2":
+            giai += r"Mẫu có $%d$ số liệu nên trung vị là %s." % (n, g2)
+        elif hoi == "q1":
+            giai += r"Nửa số liệu bên trái trung vị gồm $%d$ số liệu, trung vị của nửa này là %s." % (nua, g1)
+        elif hoi == "q3":
+            giai += r"Nửa số liệu bên phải trung vị gồm $%d$ số liệu, trung vị của nửa này là %s." % (nua, g3)
+        else:
+            giai += (r"Mỗi nửa số liệu bên trái, bên phải trung vị gồm $%d$ số liệu nên %s; %s." % (nua, g1, g3) + dong +
+                     r"Khoảng tứ phân vị là $\Delta_Q = Q_3 - Q_1 = %s - %s = %s$." % (_xx5(q["q3"]), _xx5(q["q1"]), _xx5(q["dq"])))
+        kq = _xx5(q[hoi])
+        if hoi == "dq":
+            uv = [abs(tho["dq"]), q["q2"] - q["q1"], q["q3"] - q["q2"], float(Z[-1] - Z[0])]
+        else:
+            uv = [tho[hoi]] + [q[k] for k in ("q1", "q2", "q3") if k != hoi]
+        nhieu = _ba_nhieu5(kq, [_xx5(v) for v in uv if v > 0], buoc=lambda t: _xx5(q[hoi] + t))
+        if dang == 1:
+            kq, nhieu = "$%s$" % kq, ["$%s$" % x for x in nhieu]
+        debai = dan % n + "\n" + _c5_bang_tho(X, so_hang) + "\n" + r"Tìm %s của mẫu số liệu trên." % ten[hoi]
+        cau += MC_SA_answer_text(debai, kq, nhieu, giai, 0, 0, dang)
+    return cau
 
-    cauTF = ''
-    for X in gt:
-        Z = list(X)
-        n = len(Z)
-        R = max(Z) - min(Z)
-        q1, q2, q3 = _tu_phan_vi(Z)
-        delta = q3 - q1
-        ps = _phuong_sai(Z)
-        s = math.sqrt(ps)
 
-        debai = (r"Cho mẫu số liệu (đã sắp xếp theo thứ tự không giảm):"
-                 "\\\\\n" + r"\begin{center}" + _bang(Z) + r"\end{center}")
+def L10_C5_B13_VD077_MC_B_01(socau, dang=1):
+    r"""Mẫu ban đầu khoảng 20 giá trị chưa sắp xếp: tìm trung vị, tứ phân vị.
 
-        ds_abcd = (
-            # a) NB - nhắc lại một công thức
-            [
-                (r"{\True Khoảng biến thiên của mẫu bằng $%s$}" % _xx5(R),
-                 r"Đúng. $R = x_{\max} - x_{\min} = %s - %s = %s$."
-                 % (_xx5(max(Z)), _xx5(min(Z)), _xx5(R))),
-                (r"{Khoảng biến thiên của mẫu bằng $%s$}"
-                 % _xx5(max(Z) + min(Z)),
-                 r"Sai. Khoảng biến thiên là HIỆU chứ không phải tổng: "
-                 r"$R = %s - %s = %s$."
-                 % (_xx5(max(Z)), _xx5(min(Z)), _xx5(R))),
-            ],
-            # b) TH - thay số vào đúng một công thức
-            [
-                (r"{\True Khoảng tứ phân vị của mẫu bằng $%s$}" % _xx5(delta),
-                 r"Đúng. $Q_1 = %s$, $Q_3 = %s$ nên "
-                 r"$\Delta_Q = %s - %s = %s$."
-                 % (_xx5(q1), _xx5(q3), _xx5(q3), _xx5(q1), _xx5(delta))),
-                (r"{Khoảng tứ phân vị của mẫu bằng $%s$}" % _xx5(q2),
-                 r"Sai. $%s$ là $Q_2$ (trung vị); khoảng tứ phân vị là "
-                 r"$Q_3 - Q_1 = %s$." % (_xx5(q2), _xx5(delta))),
-            ],
-            # c) VD - phải tính qua hai bước mới ra
-            [
-                (r"{\True Phương sai của mẫu bằng $%s$}" % _xx5(ps),
-                 r"Đúng. $\overline{x} = %s$, rồi"
-                 % _xx5(_so_trung_binh(Z)) +
-                 "\\\\\n"
-                 r"$s^2 = \dfrac{1}{%d}\left[%s\right] = %s$."
-                 % (n, _bang_tinh_phuong_sai(Z), _xx5(ps))),
-                (r"{Phương sai của mẫu bằng $%s$}" % _xx5(ps * n),
-                 r"Sai. $%s$ mới là TỔNG các bình phương độ lệch; phương sai "
-                 r"còn phải chia cho $n = %d$, được $%s$."
-                 % (_xx5(ps * n), n, _xx5(ps))),
-            ],
-            # d) VDC - phải hiểu quan hệ giữa hai đại lượng, không thay số
-            [
-                (r"{\True Nếu cộng thêm $5$ vào mọi số liệu của mẫu thì độ "
-                 r"lệch chuẩn không thay đổi}",
-                 r"Đúng. Cộng thêm cùng một số vào mọi số liệu thì số trung "
-                 r"bình cũng tăng đúng số ấy, nên mỗi độ lệch "
-                 r"$x_i - \overline{x}$ giữ nguyên."
-                 "\\\\\n"
-                 r"Phương sai và độ lệch chuẩn tính từ các độ lệch ấy nên "
-                 r"cũng giữ nguyên: $s = %s$." % _xx5(s) +
-                 "\\\\\n"
-                 r"Độ phân tán đo mức CHÊNH LỆCH giữa các số liệu, không "
-                 r"phụ thuộc việc dời cả mẫu đi một khoảng."),
-                (r"{Nếu cộng thêm $5$ vào mọi số liệu của mẫu thì độ lệch "
-                 r"chuẩn tăng thêm $5$}",
-                 r"Sai. Số trung bình tăng $5$ nhưng mỗi độ lệch "
-                 r"$x_i - \overline{x}$ không đổi, nên độ lệch chuẩn vẫn "
-                 r"bằng $%s$." % _xx5(s)),
-            ])
-        cauTF += TF_baitoan_du(debai, ds_abcd, 0, 0, socot)
-    return cauTF
+    CLAUDE THEM 22/12/2026 - co Lan duyet lai."""
+    return _c5_so_lieu_tho(socau, dang, _C5_BC_THO_77, ["q1", "q2", "q3"])
+
+
+def L10_C5_B13_VD077_SA_B_01(socau):
+    r"""Trả lời ngắn, cùng dạng VD077_MC_B_01. CLAUDE THEM 22/12/2026 - co Lan duyet lai."""
+    return _c5_so_lieu_tho(socau, 2, _C5_BC_THO_77, ["q1", "q2", "q3"])
+
+
+def L10_C5_B14_VD084_MC_B_01(socau, dang=1):
+    r"""Mẫu ban đầu khoảng 20 giá trị chưa sắp xếp: tìm khoảng tứ phân vị.
+
+    CLAUDE THEM 22/12/2026 - co Lan duyet lai."""
+    return _c5_so_lieu_tho(socau, dang, _C5_BC_THO_84, ["dq"])
+
+
+def L10_C5_B14_VD084_SA_B_01(socau):
+    r"""Trả lời ngắn, cùng dạng VD084_MC_B_01. CLAUDE THEM 22/12/2026 - co Lan duyet lai."""
+    return _c5_so_lieu_tho(socau, 2, _C5_BC_THO_84, ["dq"])
 
 
 # ---------------------------------------------------------------------
@@ -2315,24 +2401,6 @@ def L10_C5_TF_B_01(socau, socot=1):
 # số 1 chương 5 vì thế mất 26/96 câu.
 # CLAUDE THEM 28/09/2026 - co Lan kiem tra lai ID va mo ta.
 # ---------------------------------------------------------------------
-
-def L10_C5_B12_VD070_SA_A_01(socau):
-    r"""Trả lời ngắn: có bao nhiêu dòng của bảng có số liệu không chính xác
-    (dựa vào quan hệ tổng).
-
-    SUA 29/09/2026 (co Lan: muc van dung thi hoi "co bao nhieu"): ban cu hoi
-    "so lieu nao khong hop li" voi chieu cao 15 cm / 1700 cm - nhin la thay.
-    """
-    cau = ""
-    for _ in range(socau):
-        bc, dong, sai = _bang_tong_co_dong_sai(6, random.choice([1, 2, 3, 4]))
-        debai = (bc[0] + "\n" + _tex_bang_tong(bc, dong) + "\n" +
-                 r"Có bao nhiêu %s có số liệu không chính xác?" % bc[4])
-        dap = str(len(sai))
-        nhieu = [str(x) for x in range(0, 6) if x != len(sai)][:3]
-        cau += MC_SA_answer_text(debai, dap, nhieu, _giai_bang_tong(bc, dong, sai), 0, 0, 2)
-    return cau
-
 
 def L10_C5_B13_VD077_SA_A_01(socau):
     """Trả lời ngắn: dùng trung vị làm đại diện khi mẫu có giá trị bất thường."""
@@ -2372,121 +2440,73 @@ def L10_C5_B13_VD077_SA_A_01(socau):
     return cau
 
 
-def _bo_so_hop(lan_thu=200):
-    """Bộ (nho, q1, q2, q3, lon, ngoai_le) cho biểu đồ hộp, số đẹp."""
-    for _ in range(lan_thu):
-        q1 = random.randint(20, 35)
-        delta = random.choice([4, 6, 8, 10])
-        q3 = q1 + delta
-        q2 = random.randint(q1 + 1, q3 - 1)
-        nho = q1 - random.randint(1, int(1.5 * delta) - 1)
-        lon = q3 + random.randint(1, int(1.5 * delta) - 1)
-        ngoai = q3 + int(1.5 * delta) + random.randint(1, 5)
-        return nho, q1, q2, q3, lon, ngoai
-    return None
-
-
 def L10_C5_B13_VD078_SA_A_01(socau):
-    """Trả lời ngắn: giá trị ngoại lệ đọc từ biểu đồ hộp - CÓ HÌNH VẼ."""
-    gt = []
-    while len(gt) < socau:
-        v = _bo_so_hop()
-        if v not in gt:
-            gt.append(v)
+    r"""Trả lời ngắn: đếm số giá trị bất thường trên biểu đồ hộp - cùng dạng VD078_MC_A_01.
 
-    cau = ""
-    for nho, q1, q2, q3, lon, ngoai in gt:
-        delta = q3 - q1
-        hinh = _hinh_bieu_do_hop(nho, q1, q2, q3, lon, (ngoai,))
-        debai = (r"Biểu đồ hộp bên mô tả một mẫu số liệu. Tìm giá trị ngoại "
-                 r"lệ của mẫu.")
-        giai = (r"Đọc trên biểu đồ: $Q_1 = %s$, $Q_3 = %s$ nên "
-                r"$\Delta_Q = %s$." % (_xx5(q1), _xx5(q3), _xx5(delta)) +
-                "\\\\\n"
-                r"Ngưỡng trên $Q_3 + 1{,}5\Delta_Q = %s$; ngưỡng dưới "
-                r"$Q_1 - 1{,}5\Delta_Q = %s$."
-                % (_xx5(q3 + 1.5 * delta), _xx5(q1 - 1.5 * delta)) +
-                "\\\\\n"
-                r"Chỉ có $%s$ vượt ngưỡng trên nên đó là giá trị ngoại lệ."
-                % _xx5(ngoai))
-        nhieu = _ba_nhieu5(_xx5(ngoai), [_xx5(lon), _xx5(nho), _xx5(q3)],
-                           buoc=lambda t: _xx5(ngoai + t))
-        cau += MC_SA_answer_text(debai, _xx5(ngoai), nhieu, giai, hinh, 0, 2)
+    Viết lại 22/12/2026 (cô Lan)."""
+    return _c5_dem_bat_thuong(socau, 2)
+
+
+def _c5_dem_bat_thuong_day_so(socau, dang, co_hinh):
+    """Mẫu cho bằng bảng CHƯA sắp xếp, hỏi có bao nhiêu giá trị bất thường.
+
+    co_hinh=True: kèm biểu đồ hộp (không vẽ chấm), học sinh đọc Q1, Q3 từ hình rồi đếm trong bảng.
+    co_hinh=False: học sinh tự sắp xếp, tự tìm Q1, Q3."""
+    cau, gt = "", []
+    while len(gt) < socau:
+        bo = _c5_mau_hop()
+        if len(bo[0]) % 2 or bo[0] in gt:     # chia đều hai dòng
+            continue
+        gt.append(bo[0])
+        Z, q1, q2, q3, duoi, tren, ngoai = bo
+        X = random.sample(Z, len(Z))
+        if co_hinh:
+            debai = (r"Một mẫu gồm $%d$ số liệu được ghi trong bảng và được mô tả bởi biểu đồ hộp dưới đây." % len(Z) +
+                     "\n" + _c5_bang_tho(X, 2) + "\n" + r"\begin{center}" + "\n" +
+                     _c5_hinh_hop_diem(Z, q1, q2, q3, cham=False) + "\n" + r"\end{center}" + "\n")
+            giai = _c5_giai_bat_thuong(r"Hai cạnh của hộp cho", r"Đối chiếu với bảng số liệu", q1, q3, duoi, tren, ngoai)
+        else:
+            debai = r"Cho mẫu số liệu gồm $%d$ giá trị sau:" % len(Z) + "\n" + _c5_bang_tho(X, 2) + "\n"
+            giai = (r"Sắp xếp mẫu số liệu theo thứ tự không giảm:" + "\\\\\n" + "$" + "; ".join("%d" % z for z in Z) + "$." + "\\\\\n" +
+                    _c5_giai_bat_thuong(r"Trung vị của hai nửa số liệu cho", r"Đối chiếu với mẫu số liệu", q1, q3, duoi, tren, ngoai))
+        debai += r"Mẫu số liệu trên có bao nhiêu giá trị bất thường (giá trị ngoại lệ)?"
+        m = "%d" if dang == 2 else "$%d$"
+        nhieu = [m % x for x in random.sample([x for x in range(0, 6) if x != len(ngoai)], 3)]
+        cau += MC_SA_answer_text(debai, m % len(ngoai), nhieu, giai, 0, 0, dang)
     return cau
 
 
+def L10_C5_B13_VD078_SA_A_02(socau):
+    r"""Trả lời ngắn: bảng số liệu kèm biểu đồ hộp, đếm số giá trị bất thường.
+
+    Viết lại 22/12/2026 (cô Lan)."""
+    return _c5_dem_bat_thuong_day_so(socau, 2, True)
+
+
 def L10_C5_B13_VD078_TL_A_01(socau, dong=1):
-    """Tự luận: đọc biểu đồ hộp và tìm giá trị ngoại lệ - CÓ HÌNH VẼ."""
-    gt = []
+    r"""Tự luận: đọc biểu đồ hộp, tính khoảng tứ phân vị, đếm giá trị bất thường - CÓ HÌNH VẼ.
+
+    Viết lại 22/12/2026 (cô Lan): hình không ghi sẵn giá trị ngoại lệ."""
+    cau, gt = "", []
     while len(gt) < socau:
-        v = _bo_so_hop()
-        if v not in gt:
-            gt.append(v)
-
-    cauTN = ""
-    for nho, q1, q2, q3, lon, ngoai in gt:
-        delta = q3 - q1
-        hinh = _hinh_bieu_do_hop(nho, q1, q2, q3, lon, (ngoai,))
-        debai = (r"Biểu đồ hộp bên mô tả thời gian (phút) đi từ nhà đến "
-                 r"trường của một nhóm học sinh.")
-
+        bo = _c5_mau_hop()
+        if bo[0] in gt:
+            continue
+        gt.append(bo[0])
+        Z, q1, q2, q3, duoi, tren, ngoai = bo
+        debai = (r"Biểu đồ hộp dưới đây mô tả thời gian (đơn vị: phút) đi từ nhà đến trường của $%d$ học sinh, mỗi chấm tròn trên trục số biểu diễn thời gian của một học sinh." % len(Z) +
+                 "\n" + r"\begin{center}" + "\n" + _c5_hinh_hop_diem(Z, q1, q2, q3) + "\n" + r"\end{center}")
         hoi_a = r"Đọc ba tứ phân vị $Q_1$, $Q_2$, $Q_3$ từ biểu đồ."
-        giai_a = (r"Hai cạnh của hộp cho $Q_1 = %s$ và $Q_3 = %s$; vạch "
-                  r"đứng trong hộp cho $Q_2 = %s$."
-                  % (_xx5(q1), _xx5(q3), _xx5(q2)))
-
-        hoi_b = r"Tính khoảng tứ phân vị $\Delta_Q$."
-        giai_b = (r"$\Delta_Q = Q_3 - Q_1 = %s - %s = %s$ (phút)."
-                  % (_xx5(q3), _xx5(q1), _xx5(delta)))
-
-        hoi_c = r"Tìm giá trị ngoại lệ của mẫu và giải thích."
-        giai_c = (r"Giá trị $x$ là ngoại lệ khi "
-                  r"$x < Q_1 - 1{,}5\Delta_Q$ hoặc $x > Q_3 + 1{,}5\Delta_Q$."
-                  "\\\\\n"
-                  r"$Q_1 - 1{,}5\Delta_Q = %s$; $Q_3 + 1{,}5\Delta_Q = %s$."
-                  % (_xx5(q1 - 1.5 * delta), _xx5(q3 + 1.5 * delta)) +
-                  "\\\\\n"
-                  r"Điểm $%s$ nằm ngoài ngưỡng trên nên là giá trị ngoại "
-                  r"lệ - có một học sinh đi mất nhiều thời gian hơn hẳn các "
-                  r"bạn." % _xx5(ngoai))
-
-        ds_abcd = [(hoi_a, r"Q_1 = %s,\ Q_2 = %s,\ Q_3 = %s"
-                    % (_xx5(q1), _xx5(q2), _xx5(q3)), giai_a),
-                   (hoi_b, r"\Delta_Q = %s" % _xx5(delta), giai_b),
-                   (hoi_c, r"%s" % _xx5(ngoai), giai_c)]
-        cauTN += TL_answer_text(debai, ds_abcd, hinh, 0, dong)
-    return cauTN
-
-
-def _mau_co_dung_mot_ngoai_le(lan_thu=400):
-    """Mẫu có ĐÚNG MỘT giá trị ngoại lệ, đã kiểm tra SAU KHI thêm.
-
-    Phải kiểm tra lại sau khi thêm giá trị lạ: thêm một số liệu làm ba tứ
-    phân vị dịch đi, nên số vừa thêm có thể KHÔNG còn vượt ngưỡng nữa.
-    Bản đầu chỉ tính ngưỡng trên mẫu gốc rồi lấy ngoai_le[0] - hỏng
-    4/10 lần với IndexError vì danh sách ngoại lệ rỗng.
-    """
-    for _ in range(lan_thu):
-        n = random.choice([9, 10, 11])
-        X = _mau_so_lieu(n, 20, 40,
-                         lambda Y: all(_dep(q, 2) for q in _tu_phan_vi(Y)))
-        if X is None:
-            continue
-        q1, q2, q3 = _tu_phan_vi(X)
-        delta = q3 - q1
-        if delta <= 0:
-            continue
-        la = int(q3 + 1.5 * delta) + random.randint(2, 8)
-        Z = sorted(list(X) + [la])
-        q1, q2, q3 = _tu_phan_vi(Z)
-        delta = q3 - q1
-        if delta <= 0:
-            continue
-        tren, duoi = q3 + 1.5 * delta, q1 - 1.5 * delta
-        ngoai = [x for x in Z if x < duoi or x > tren]
-        if len(ngoai) == 1 and all(_dep(q, 2) for q in (q1, q2, q3)):
-            return Z, ngoai[0]
-    return None, None
+        giai_a = r"Hai cạnh của hộp cho $Q_1 = %d$ và $Q_3 = %d$; vạch đứng trong hộp cho $Q_2 = %d$." % (q1, q3, q2)
+        hoi_b = r"Tính khoảng tứ phân vị $\Delta_Q$ của mẫu số liệu."
+        giai_b = r"Khoảng tứ phân vị là $\Delta_Q = Q_3 - Q_1 = %d - %d = %d$ (phút)." % (q3, q1, q3 - q1)
+        hoi_c = r"Mẫu số liệu có bao nhiêu giá trị bất thường (giá trị ngoại lệ)? Đó là những giá trị nào?"
+        giai_c = _c5_giai_bat_thuong(r"Theo câu a) và câu b),", r"Đối chiếu với các chấm tròn trên trục số", q1, q3, duoi, tren, ngoai)
+        ds_abcd = [(hoi_a, r"Q_1 = %d,\ Q_2 = %d,\ Q_3 = %d" % (q1, q2, q3), giai_a),
+                   (hoi_b, r"\Delta_Q = %d" % (q3 - q1), giai_b),
+                   (hoi_c, r"%d" % len(ngoai), giai_c)]
+        cau += TL_answer_text(debai, ds_abcd, 0, 0, dong)
+    return cau
 
 
 def _mau_ngoai_le_sat_nguong(lan_thu=2000):
@@ -2568,7 +2588,8 @@ def L10_C5_B14_TH080_MC_B_01(socau, dang=1):
         random.shuffle(tron)
         debai = (r"Cho mẫu số liệu:" + "\\\\\n" + r"\begin{center}" + _bang(tron) +
                  r"\end{center}" + "\n" +
-                 r"Giá trị nào sau đây là \textbf{giá trị bất thường} của mẫu số liệu?")
+                 (r"Giá trị nào sau đây là \textbf{giá trị bất thường} của mẫu số liệu?" if dang == 1
+                  else r"Tìm giá trị bất thường của mẫu số liệu trên."))
         giai = (r"Sắp xếp theo thứ tự không giảm: " + ", ".join("$%s$" % _xx5(x) for x in Z) + "." +
                 "\\\\\n" +
                 r"$Q_1 = %s$, $Q_2 = %s$, $Q_3 = %s$ nên $\Delta_Q = %s - %s = %s$."
@@ -2693,41 +2714,8 @@ def L10_C5_B14_VD083_TL_A_01(socau, dong=1):
 
 
 def L10_C5_B14_VD084_SA_A_01(socau):
-    """Trả lời ngắn: giá trị ngoại lệ từ số đặc trưng đo độ phân tán."""
-    gt = []
-    thu = 0
-    while len(gt) < socau and thu < 40:
-        thu += 1
-        Z, kq = _mau_co_dung_mot_ngoai_le()
-        if Z is None or tuple(Z) in gt:
-            continue
-        gt.append(tuple(Z))
-
-    cau = ""
-    for Z in gt:
-        Z = list(Z)
-        q1, q2, q3 = _tu_phan_vi(Z)
-        delta = q3 - q1
-        tren = q3 + 1.5 * delta
-        duoi = q1 - 1.5 * delta
-        ngoai = [x for x in Z if x < duoi or x > tren]
-        kq = ngoai[0]
-        debai = (r"Cho mẫu số liệu đã sắp xếp theo thứ tự không giảm:"
-                 "\\\\\n" + r"\begin{center}" + _bang(Z) + r"\end{center}" +
-                 "\n" + r"Tìm giá trị ngoại lệ của mẫu số liệu.")
-        giai = (r"$Q_1 = %s$, $Q_3 = %s$, $\Delta_Q = %s$."
-                % (_xx5(q1), _xx5(q3), _xx5(delta)) +
-                "\\\\\n"
-                r"Ngưỡng dưới $%s$, ngưỡng trên $%s$."
-                % (_xx5(duoi), _xx5(tren)) +
-                "\\\\\n"
-                r"Chỉ có $%s$ nằm ngoài hai ngưỡng nên đó là giá trị ngoại "
-                r"lệ." % _xx5(kq))
-        nhieu = _ba_nhieu5(_xx5(kq), [_xx5(max(x for x in Z if x != kq)),
-                                      _xx5(min(Z)), _xx5(q3)],
-                           buoc=lambda t: _xx5(kq + t))
-        cau += MC_SA_answer_text(debai, _xx5(kq), nhieu, giai, 0, 0, 2)
-    return cau
+    r"""Trả lời ngắn, cùng dạng VD084_MC_A_01. Viết lại 22/12/2026 (cô Lan)."""
+    return _c5_dem_bat_thuong_day_so(socau, 2, False)
 
 
 # ----------------------------------------------------------------------
@@ -3047,37 +3035,117 @@ def L10_C5_B13_TH074_SA_A_02(socau, dang=2):
     return cau
 
 
-def _cd10_q10(v):
-    """n=10 da sap xep: (Q1, Q2, Q3) theo KNTT."""
-    return _CdFr(v[2]), _CdFr(v[4] + v[5], 2), _CdFr(v[7])
+# =====================================================================
+# CLAUDE THEM 20/12/2026 - co Lan duyet lai (tu bo de on tap CKI Toan 10)
+# Tu luan hai y, hai don vi cung chuong 5: TH080 (khoang tu phan vi) + TH081 (phuong sai, do lech chuan)
+# =====================================================================
+def L10_C5_TH080_TH081_TL_A_01(socau, dong=1):
+    r"""Tự luận hai ý: a) khoảng biến thiên và khoảng tứ phân vị (TH079-TH080); b) phương sai và độ lệch chuẩn (TH081-TH082) của một mẫu số liệu.
 
+    CLAUDE THEM 20/12/2026 - co Lan duyet lai. Mau 9 hoac 11 so (n le) hoac 10 so; dieu kien: trung binh va phuong sai
+    viet gon duoc <= 2 chu so thap phan de de bai khong sinh so xau.
+    """
+    gt = []
+    thu = 0
+    while len(gt) < socau and thu < 3000:
+        thu += 1
+        n = random.choice([9, 10, 11])
+        X = sorted(random.randint(0, 12) for _ in range(n))
+        if len(set(X)) < 5 or sum(X) % n != 0:
+            continue
+        ps = _phuong_sai(X)
+        if not _dep(ps, 2) or ps < 1:
+            continue
+        if tuple(X) not in gt:
+            gt.append(tuple(X))
+    if len(gt) < socau:
+        raise CauHongError("Khong tao du mau so lieu cho L10_C5_TH080_TH081_TL_A_01")
 
-def _cd10_c5_vd078():
-    while True:
-        v = sorted(random.sample(range(-5, 70), 10))
-        q1, q2, q3 = _cd10_q10(v)
-        dq = q3 - q1
-        lo, hi = q1 - _CdFr(3, 2) * dq, q3 + _CdFr(3, 2) * dq
-        ngoai = [t for t in v if t < lo or t > hi]
-        if len(ngoai) == 1 and dq > 0:
-            break
-    debai = ("Cho mẫu số liệu thống kê sau\n\\[ %s\\]\nTrong các giá trị của mẫu số liệu trên, hãy tìm giá trị ngoại lệ của mẫu số liệu.\\\\"
-             % "".join("%d \\quad " % t for t in v)[:-7].join(["", ""]) if False else
-             "Cho mẫu số liệu thống kê sau\n\\[ %s\\]\nTrong các giá trị của mẫu số liệu trên, hãy tìm giá trị ngoại lệ của mẫu số liệu.\\\\"
-             % " \\quad ".join(str(t) for t in v))
-    giai = (r"Từ bảng số liệu ta tìm được số trung vị $Q_2=\dfrac{%d+%d}{2}=%s$, tứ phân vị thứ nhất $Q_1=%d$, tứ phân vị thứ ba $Q_3=%d$ và khoảng tứ phân vị $\Delta_Q=%d-%d=%d$. Ta có "
-            r"\[\left[Q_1-1{,}5\Delta_Q;Q_3+1{,}5\Delta_Q\right]=\left[%s;%s\right].\]" "\n"
-            r"Từ đó ta có $%d$ là số liệu ngoại lệ duy nhất của mẫu số liệu."
-            % (v[4], v[5], _cd10_dec(q2, 2), q1, q3, q3, q1, dq, _cd10_dec(lo, 2), _cd10_dec(hi, 2), ngoai[0]))
-    nhieu = [str(t) for t in (v[0], v[-1], int(q1), int(q3), v[1], v[-2]) if t != ngoai[0]]
-    return debai, str(ngoai[0]), nhieu, giai, {"v": v, "ngoai": ngoai}
-
-
-def L10_C5_B13_VD078_SA_A_02(socau, dang=2):
-    r"""Tìm giá trị ngoại lệ của mẫu 10 số (đúng một giá trị ngoại lệ, quy ước tứ phân vị KNTT). Biến thể _02 từ câu cố định
-    L10_C5_B13_VD078_SA_A_CD001. CLAUDE THEM 09/12/2026 - co Lan duyet lai."""
     cau = ""
-    for _ in range(socau):
-        debai, dap, nhieu, giai, _p = _cd10_c5_vd078()
-        cau += MC_SA_answer_const(debai, dap, nhieu + [str(i) for i in range(1, 30)], giai, 0, 0, dang)
+    for X in gt:
+        X = list(X)
+        n = len(X)
+        random_mix = X[:]
+        random.shuffle(random_mix)
+        q1, q2, q3 = _tu_phan_vi(X)
+        tb = _so_trung_binh(X)
+        ps = _phuong_sai(X)
+        sd = math.sqrt(ps)
+        debai = (r"Số bàn thắng một đội bóng ghi được trong $%d$ trận liên tiếp là:" % n +
+                 "\\\\\n" + r"\begin{center}" + _bang(random_mix) + r"\end{center}")
+        hoi_a = r"Tìm khoảng biến thiên và khoảng tứ phân vị của mẫu số liệu."
+        if n % 2 == 1:
+            quy = (r"Vì $n = %d$ là số lẻ nên $Q_2 = %s$ không thuộc nửa nào; nửa dưới là $%s$, nửa trên là $%s$."
+                   % (n, _xx5(q2), r";\ ".join(_xx5(v) for v in X[:n // 2]), r";\ ".join(_xx5(v) for v in X[n // 2 + 1:])))
+        else:
+            quy = (r"Vì $n = %d$ là số chẵn nên chia đôi mẫu: nửa dưới là $%s$, nửa trên là $%s$."
+                   % (n, r";\ ".join(_xx5(v) for v in X[:n // 2]), r";\ ".join(_xx5(v) for v in X[n // 2:])))
+        giai_a = (r"Sắp xếp: $%s$." % r";\ ".join(_xx5(v) for v in X) + "\\\\\n"
+                  r"Khoảng biến thiên $R = %s - %s = %s$." % (_xx5(X[-1]), _xx5(X[0]), _xx5(X[-1] - X[0])) + "\\\\\n"
+                  + quy + "\\\\\n"
+                  r"$Q_1 = %s$, $Q_3 = %s$ nên $\Delta_Q = Q_3 - Q_1 = %s$." % (_xx5(q1), _xx5(q3), _xx5(q3 - q1)))
+        hoi_b = r"Tính phương sai và độ lệch chuẩn của mẫu số liệu (làm tròn độ lệch chuẩn đến hàng phần trăm)."
+        giai_b = (r"Số trung bình $\overline{x} = \dfrac{%s}{%d} = %s$." % (_xx5(sum(X)), n, _xx5(tb)) + "\\\\\n"
+                  r"Phương sai $s^2 = \dfrac{1}{%d}\sum (x_i - \overline{x})^2 = \dfrac{%s}{%d} = %s$." % (
+                      n, _xx5(sum((x - tb) ** 2 for x in X)), n, _xx5(ps)) + "\\\\\n"
+                  r"Độ lệch chuẩn $s = \sqrt{%s} \approx %s$." % (_xx5(ps), _xx5(sd)))
+        ds_abcd = [(hoi_a, r"R = %s,\ \Delta_Q = %s" % (_xx5(X[-1] - X[0]), _xx5(q3 - q1)), giai_a),
+                   (hoi_b, r"s^2 = %s,\ s \approx %s" % (_xx5(ps), _xx5(sd)), giai_b)]
+        cau += TL_answer_text(debai, ds_abcd, 0, 0, dong)
+    return cau
+
+
+# =====================================================================
+# CLAUDE THEM 21/12/2026 - co Lan duyet lai: ban SA cho cac dang chi co MC (cung chu cai, cung dang)
+# =====================================================================
+@sa_bon_ki_tu
+def L10_C5_B12_NB063_SA_A_01(socau):
+    r"""Sai số tuyệt đối $\Delta_a = |\overline{a} - a|$ từ số đúng và số gần đúng - trả lời ngắn (cùng dạng với NB063_MC_A_01).
+
+    CLAUDE THEM 21/12/2026 - co Lan duyet lai.
+    """
+    return L10_C5_B12_NB063_MC_A_01(socau, 2)
+
+
+@sa_bon_ki_tu
+def L10_C5_B14_TH080_SA_B_01(socau):
+    r"""Giá trị bất thường nằm sát ngưỡng $Q_3 + 1{,}5\Delta_Q$ hoặc $Q_1 - 1{,}5\Delta_Q$ - trả lời ngắn (cùng dạng với TH080_MC_B_01).
+
+    CLAUDE THEM 21/12/2026 - co Lan duyet lai.
+    """
+    return L10_C5_B14_TH080_MC_B_01(socau, 2)
+
+
+@sa_bon_ki_tu
+def L10_C5_B12_TH071_SA_A_01(socau):
+    r"""Dùng máy tính cầm tay tính $\sqrt{n}$, $\sqrt[3]{n}$ hoặc $n/7$ rồi làm tròn đến hàng phần trăm - trả lời ngắn (đáp số tối đa 4 kí tự).
+
+    CLAUDE THEM 21/12/2026 - co Lan duyet lai. MC_A lam tron den hang phan nghin (5 ki tu) nen SA lam tron den hang phan tram.
+    """
+    BIEU_THUC = [
+        (r"\sqrt{%d}", lambda n: math.sqrt(n), [2, 3, 5, 7, 10, 11, 13]),
+        (r"\sqrt[3]{%d}", lambda n: n ** (1.0 / 3), [2, 3, 5, 7, 9, 11]),
+        (r"\dfrac{%d}{7}", lambda n: n / 7.0, [3, 5, 8, 9, 11, 12]),
+    ]
+    gt = []
+    while len(gt) < socau:
+        i = random.randrange(len(BIEU_THUC))
+        n = random.choice(BIEU_THUC[i][2])
+        if (i, n) not in gt:
+            gt.append((i, n))
+    cau = ""
+    for i, n in gt:
+        mau, tinh, _ds = BIEU_THUC[i]
+        gia_tri = tinh(n)
+        kq = round(gia_tri + 1e-12, 2)
+        debai = (r"Dùng máy tính cầm tay, tính $%s$ và làm tròn kết quả đến \textbf{hàng phần trăm}." % (mau % n))
+        giai = (r"Bấm máy được $%s \approx %s\ldots$" % (mau % n, _xx5(gia_tri, 6)) +
+                "\\\\\n"
+                r"Làm tròn đến hàng phần trăm (hai chữ số thập phân): nhìn chữ số hàng phần nghìn để quyết định làm tròn lên hay xuống."
+                "\\\\\n"
+                r"Kết quả: $%s \approx %s$." % (mau % n, _xx5(kq, 2)))
+        nhieu = _ba_nhieu5(_xx5(kq, 2), [_xx5(round(gia_tri, 1), 1), _xx5(round(gia_tri + 0.01, 2), 2),
+                                         _xx5(round(gia_tri - 0.01, 2), 2)],
+                           buoc=lambda t: _xx5(round(gia_tri + t / 10.0, 2), 2))
+        cau += MC_SA_answer_text(debai, _xx5(kq, 2), nhieu, giai, 0, 0, 2)
     return cau

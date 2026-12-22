@@ -88,10 +88,16 @@ def test_khong_trung_id_trong_mapping(lop, chuong):
     assert len(ids) == len(set(ids))
 
 
+# Yeu cau DANG DE TRONG co chu y: 22/12/2026 co Lan bo het cau bang tong (VD070) vi cau do do,
+# chua co dang thay the. Viet dang moi cho don vi nay thi xoa khoi day.
+CHUA_CO_DANG = {"L10_C5_B12_VD070"}
+
+
 @pytest.mark.parametrize("lop,chuong", KHOI)
 def test_moi_yeu_cau_deu_co_it_nhat_mot_dang(lop, chuong):
     co = {HAU_TO.sub("", m["id"]) for m in load_mapping(lop, chuong)}
-    thieu = [i for i in CUR if i.startswith("L%d_C%d_" % (lop, chuong)) and i not in co]
+    thieu = [i for i in CUR if i.startswith("L%d_C%d_" % (lop, chuong)) and i not in co
+             and i not in CHUA_CO_DANG]
     assert not thieu, "yeu cau chua co dang cau hoi nao: %s" % thieu
 
 

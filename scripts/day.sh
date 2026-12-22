@@ -37,6 +37,17 @@ if ! git rev-parse --git-dir >/dev/null 2>&1; then
   do_ "Thu muc nay khong phai kho git."; exit 1
 fi
 
+# ---------- 1b. Go khoa git bi bo quen ----------
+# Lenh git bi ngat giua chung de lai .git/index.lock, lam moi lan commit bao
+# "File exists". Chi go khi KHONG con tien trinh git nao dang chay (22/12/2026).
+KHOA="$(git rev-parse --git-dir)/index.lock"
+if [ -f "$KHOA" ]; then
+  sleep 3
+  if [ -f "$KHOA" ] && ! pgrep -x git >/dev/null 2>&1; then
+    rm -f "$KHOA" && vang "Da go khoa git bi bo quen tu lan truoc."
+  fi
+fi
+
 # ---------- 2. Kiem tra dang o nhanh nao ----------
 HIENTAI="$(git branch --show-current)"
 if [ "$HIENTAI" != "$NHANH" ]; then

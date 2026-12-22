@@ -11312,3 +11312,67 @@ Cô Lan báo sau khi thử trên web. CLAUDE SỬA, cô kiểm lại.
 - `app/services/nang_luc_chuong_service.py` (quy tắc cố định, không AI): dùng lại `phan_tich_hs_service.tong_hop` nên khớp trang Phân tích học sinh và nút "Củng cố". Phân loại đề: blueprint.chan_doan / loai_he_so=LuyenTap.
 - Excel `xuat_excel_service.nang_luc_chuong_xlsx` (3 sheet: Theo chương, Đơn vị, Từng học sinh) GIỮ HỌ TÊN ĐẦY ĐỦ vì đây là trang cá nhân của cô; khi đưa đi nơi khác cô tự đổi tên. KHÁC Phân tích lớp (xuất mã Lớp_STT).
 - Menu Lớp thêm "Năng lực từng chương". Test: `tests/test_nang_luc_chuong.py` (4). Không đổi bảng/SQL.
+
+## 20/12/2026 - Thêm 3 dạng tự luận từ bộ đề ôn CKI Toán 10 (CLAUDE THÊM, cô Lan duyệt lại)
+- Nguồn: 6 đề ôn CKI cô Lan yêu cầu (bám ma trận + YCCĐ). Đối chiếu mapping L10 chương 4, 5: các dạng trắc nghiệm, trả lời ngắn, đúng/sai đã có; thiếu 3 dạng tự luận hai ý.
+- `L10_C4_TH051_TH052_TL_A_01` (toạ độ, độ dài vectơ AB; điểm M thuộc trục hoành để A, B, M thẳng hàng; B = A + k.AM nên M luôn nguyên).
+- `L10_C4_TH058_VD061_TL_A_01` (tam giác đều cạnh a, trọng tâm G: tổng ba tích vô hướng; giá trị nhỏ nhất của T và vị trí M - câu chốt VDC) và `_02` (hình chữ nhật tâm O: OA.OC; giá trị nhỏ nhất của MA.MC+MB.MD). Cùng dạng, khác lời dẫn.
+- `L10_C5_TH080_TH081_TL_A_01` (mẫu 9-11 số liệu: khoảng biến thiên, khoảng tứ phân vị, phương sai, độ lệch chuẩn; quy ước tứ phân vị của SGK, `_tu_phan_vi`).
+- Thêm 3 dòng Mapping (`cac_y`), thêm `L10_C4_TH058_VD061_TL_A` vào `CHO_PHEP_NHIEU_HAM`. Chưa dịch bản tiếng Anh (cô Lan tự dịch); chưa chạy trên web thật.
+- Test: `tests/test_l10_tl_cki_20_12.py` tính lại đáp số độc lập từ chính đề bài.
+
+## 21/12/2026 - Soi kỹ chương 5 lớp 10 (CLAUDE THEM, cô Lan duyệt lại)
+- Chạy 150 lần mỗi hàm cho cả 59 hàm `L10_C5_*`: không lỗi, đáp án SA ≤ 4 kí tự, 4 phương án khác nhau, đúng một `\True`.
+- Thêm 3 bản trả lời ngắn cùng chữ cái, cùng dạng với bản MC: `L10_C5_B12_NB063_SA_A_01` (gọi lại hàm MC với dang=2), `L10_C5_B14_TH080_SA_B_01` (gọi lại hàm MC), `L10_C5_B12_TH071_SA_A_01` (viết riêng, làm tròn đến hàng phần trăm vì bản MC làm tròn hàng phần nghìn sẽ dài 5 kí tự).
+- Chuẩn hoá cột `Dang` của 16 dòng SA trong `data/mapping/toan10/L10_C5.json` cho trùng chữ với dòng MC cùng dạng (chỉ đổi mô tả, không đổi ID, không đổi hàm).
+- Sửa 2 dòng Mapping tự luận hai ý (`L10_C4_TH058_VD061_TL_A`, `L10_C5_TH080_TH081_TL_A`): `content` ghép đúng từ curriculum và `muc_do` đúng theo curriculum (trước đó làm hỏng `test_mapping_curriculum`).
+- `tests/id_mc_sa_ton_dong.json`: bỏ 19 ID của L10_C5 đã sửa xong (còn 8 ID chỉ-MC: NB062, NB064, NB065, NB070, TH067, TH076, NB085, TH083 - lý thuyết/trả lời chữ, đề xuất làm ngoại lệ, chờ cô Lan duyệt).
+- Test: `tests/test_l10_c5_soi_ky_21_12.py` tính lại độc lập trung bình, trung vị, tứ phân vị, mốt, khoảng biến thiên, khoảng tứ phân vị, phương sai, độ lệch chuẩn, giá trị bất thường và sai số tuyệt đối từ chính mẫu số liệu trong đề.
+- Soi kỹ học kỳ 1 (chương 1-4, cùng bộ kiểm tra 60 lần/hàm): chỉ có 1 lỗi hình thức, đã sửa: `L10_C1_B1_NB007_MC_A_01` có một phương án kết thúc bằng dấu chấm trong khi 3 phương án còn lại không. `thieu.py 10 --cuoiki1`: thiếu 0.
+- Đọc lại code chương 5, sửa thêm 2 lỗi logic (CLAUDE, cô Lan duyệt lại):
+  - `L10_C5_B13_VD077_TL_A_01`: lời giải câu c viết "cả số trung bình lẫn trung vị cao hơn" nhưng khoảng 12% bộ số có hai số đặc trưng nghiêng về hai bạn khác nhau hoặc trung vị bằng nhau. Nay chỉ giữ bộ số mà hai số đặc trưng cùng chiều.
+  - `L10_C5_TF_B_01` ý b (ý sai "khoảng tứ phân vị bằng Q2"): khoảng 4% bộ số có Q3 - Q1 = Q2 nên ý sai thành đúng. Nay loại các bộ số đó.
+  - Thêm test độc lập: đếm dòng sai ở bảng tổng (VD070 MC và SA), cùng chiều trung bình/trung vị (VD077 TL), hai mẫu cùng trung bình và kết luận ổn định đúng (VD083, VD084 TL), TF_B không có ý sai thành đúng.
+  - Rà số phương án trắc nghiệm có giá trị số trùng nhau (C1-C5, 40 lần mỗi hàm): không có.
+
+## 22/12/2026 - Câu "ai bắn ổn định hơn" (L10_C5_B14_VD083_MC_A_01): bỏ phương án làm lộ đáp án
+
+Cô Lan báo: đáp án đúng nhắc cả điểm trung bình nên dài nhất, học sinh quen chọn câu dài. CLAUDE SỬA, cô kiểm lại.
+
+- 4 phương án nay cùng một khuôn, dài như nhau: (An / Bình) x (vì có độ lệch chuẩn nhỏ hơn / lớn hơn). Không nhắc điểm trung bình. Muốn chọn đúng phải vừa tính độ lệch chuẩn, vừa hiểu nhỏ hơn là ổn định hơn.
+- Thêm xuống dòng trước câu hỏi "Ai bắn ổn định hơn và vì sao?" (trước đây dính vào dòng số liệu của Bình).
+- Sửa cả bản tiếng Anh (`python_bank_en`) và từ điển `data/i18n/bank/en_L10_C5.json`. Không đổi ID, Mapping, `math_type.py`.
+
+## 22/12/2026 - Đúng/Sai chương 5 lớp 10 (L10_C5_TF_A_01, TF_B_01): cho mẫu bằng bảng tần số
+
+Cô Lan yêu cầu. CLAUDE VIẾT LẠI, cô kiểm lại. Bản cũ (cho dãy số) còn trong git.
+
+- a) NB bài 13: mốt, vị trí trung vị, công thức số trung bình, Q2. b) TH bài 14: khoảng biến thiên, khoảng tứ phân vị. c) VD: TF_A hỏi bài 13 (số trung bình so với trung vị, đếm số liệu lớn hơn số trung bình), TF_B hỏi bài 14 (phương sai, độ lệch chuẩn, giá trị ngoại lệ, đếm quanh số trung bình). d) VDC: cộng / bớt / nhân / chia / nhân rồi cộng mọi giá trị, hỏi một số đặc trưng bất kì tăng, giảm bao nhiêu đơn vị, bao nhiêu lần hay không đổi.
+- Mỗi ý có ít nhất 3 phát biểu đúng và số phát biểu sai bằng số đúng, rút ngẫu nhiên. Số trung bình gọn 1 chữ số, phương sai gọn 2 chữ số thập phân.
+- Đã sửa cột "Dang" của hai dòng Mapping, dịch bản Anh. Bản Anh chương 5 còn thiếu 6 hàm `_02` thêm ngày 09/12 (39 đoạn chưa dịch) - có từ trước, chưa làm.
+- Test kiểm đáp án độc lập: `tests/test_l10_c5_tf_bang_tan_so.py`.
+
+## 22/12/2026 - Phần III chương 5 lớp 10: bỏ câu bảng tổng, thêm mẫu ban đầu ~20 giá trị, sửa câu biểu đồ hộp
+
+Cô Lan yêu cầu. CLAUDE LÀM, cô kiểm lại.
+
+- BỎ khỏi ngân hàng L10_C5_B12_VD070_SA_A và bản trắc nghiệm cùng câu VD070_MC_A (đếm dòng sai trong bảng tổng). Lưu ở `data/luu_tru/L10_C5_luu_tru.py`, `L10_C5_mapping_luu_tru.json`. Bản tự luận VD070_TL_A còn giữ.
+- THÊM dạng B: mẫu ban đầu 18-22 giá trị CHƯA sắp xếp, bối cảnh thực tế. VD077_MC_B, VD077_SA_B hỏi trung vị / Q1 / Q3; VD084_MC_B, VD084_SA_B hỏi khoảng tứ phân vị. Nhiễu MC có kết quả do quên sắp xếp.
+- VIẾT LẠI VD078_MC_A_01, VD078_SA_A_01: trục số có chia vạch, mỗi chấm tròn là một số liệu, không đánh dấu riêng giá trị ngoại lệ; hỏi CÓ BAO NHIÊU giá trị bất thường (1-4), luôn có số liệu nằm xa hộp nhưng chưa vượt ngưỡng.
+- Đã dịch bản Anh; test đáp án độc lập nằm chung `tests/test_l10_c5_tf_bang_tan_so.py`.
+
+## 22/12/2026 (tiếp) - Chương 5 lớp 10: đổi hết các câu "tìm giá trị ngoại lệ", bỏ tự luận bảng tổng, dịch đủ bản Anh
+
+Cô Lan duyệt đổi hết. CLAUDE LÀM.
+
+- VD084_MC_A, VD084_SA_A: bảng 14-16 số chưa sắp xếp, hỏi có bao nhiêu giá trị bất thường. VD078_SA_A_02: bảng số liệu kèm biểu đồ hộp (đọc Q1, Q3 từ hình rồi đếm trong bảng). VD078_TL_A_01: hình mới, ý c) đếm và nêu các giá trị bất thường.
+- BỎ VD070_TL_A (bảng tổng). Đơn vị VD070 nay không còn hàm nào; bản cũ ở `data/luu_tru/`.
+- Dịch nốt 6 hàm `_02` của chương 5 sang tiếng Anh: kiểm tương đương 59 hàm, lệch 0.
+- `scripts/day.sh`: tự gỡ `.git/index.lock` bị bỏ quên khi không có tiến trình git nào chạy, để `day` / `day web` không bị kẹt.
+
+## 22/12/2026 (sáng) - Gộp bản vá 20-21/12 vào dự án
+
+- Bản vá `Chuong5_va_HK1_soi_ky_21_12_2026.patch` chưa từng được áp dụng; nay gộp chung với các sửa đổi chương 5 ngày 22/12.
+- Chỗ trùng nhau thì GIỮ bản 22/12 cô Lan đã chốt: VD070 (đã bỏ), VD078, VD084 (đếm số giá trị bất thường), TF_B (bảng tần số; phát biểu sai trùng giá trị đúng đã được loại). Bỏ các test của bản cũ tương ứng.
+- TH080_SA_B: lời hỏi bản trả lời ngắn đổi thành "Tìm giá trị bất thường của mẫu số liệu trên".
+- VD077_MC_A_01: rút gọn bốn phương án cho dài như nhau (đáp án đúng trước đây dài nhất nên lộ). Gộp xung đột chương 4: giữ cả TF_E và ba tự luận CKI.

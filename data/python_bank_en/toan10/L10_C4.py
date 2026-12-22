@@ -9940,3 +9940,132 @@ def L10_C4_B11_VD061_SA_D_01(socau, dang=2):
     CLAUDE THEM 22/11/2026 - co Lan duyet lai.
     """
     return L10_C4_B11_VD061_MC_D_01(socau, dang)
+
+
+def _can_rut_gon4(n):
+    r"""Viết $\sqrt{n}$ (n nguyên dương) ở dạng rút gọn: $k\sqrt{m}$, $\sqrt{m}$ hoặc số nguyên."""
+    k, m = 1, n
+    for f in range(int(math.isqrt(n)), 1, -1):
+        if n % (f * f) == 0:
+            k, m = f, n // (f * f)
+            break
+    if m == 1:
+        return str(k)
+    return (r"%d\sqrt{%d}" % (k, m)) if k > 1 else (r"\sqrt{%d}" % m)
+
+
+def L10_C4_TH051_TH052_TL_A_01(socau, dong=1):
+    r"""Tự luận hai ý: a) toạ độ và độ dài vectơ AB (TH051); b) điểm M thuộc trục hoành để A, B, M thẳng hàng (TH052).
+
+    CLAUDE THEM 20/12/2026 - co Lan duyet lai. Moi lan chay: A, M, he so k doi; B = A + k.AM nen luon co M nguyen.
+    """
+    gt = []
+    thu = 0
+    while len(gt) < socau and thu < 500:
+        thu += 1
+        xa, ya = random.randint(-4, 4), random.choice([-4, -3, -2, -1, 1, 2, 3, 4])
+        xm = random.randint(-4, 5)
+        k = random.choice([-2, -1, 2, 3])
+        if xm == xa:
+            continue
+        xb, yb = xa + k * (xm - xa), ya * (1 - k)
+        if abs(xb) > 9 or abs(yb) > 9 or (xb, yb) == (xa, ya):
+            continue
+        w = (xa, ya, xb, yb, xm)
+        if w not in gt:
+            gt.append(w)
+
+    cau = ""
+    for xa, ya, xb, yb, xm in gt:
+        u, v = xb - xa, yb - ya
+        debai = (r"In the coordinate plane $Oxy$, consider two points $A%s$ and $B%s$."
+                 % (_toado(xa, ya), _toado(xb, yb)))
+        hoi_a = r"Find the coordinates of the vector $%s$ and the length of segment $AB$." % _vt("A", "B")
+        ab = _can_rut_gon4(u * u + v * v)
+        giai_a = (r"$%s = (%d - %s;\ %d - %s) = %s$."
+                  % (_vt("A", "B"), xb, ("(%d)" % xa if xa < 0 else str(xa)), yb,
+                     ("(%d)" % ya if ya < 0 else str(ya)), _toado(u, v)) + "\\\\\n"
+                  r"$AB = \sqrt{\left(%d\right)^2 + \left(%d\right)^2} = \sqrt{%d} = %s$."
+                  % (u, v, u * u + v * v, ab))
+        hoi_b = r"Find the coordinates of the point $M$ on the x-axis such that the three points $A$, $B$, $M$ are collinear."
+        giai_b = (r"$M$ lies on the x-axis, so $M(x;\ 0)$, hence $%s = (x - %s;\ %d)$."
+                  % (_vt("A", "M"), ("(%d)" % xa if xa < 0 else str(xa)), -ya) + "\\\\\n"
+                  r"$A$, $B$, $M$ are collinear $\Leftrightarrow$ $%s$ is parallel to $%s$ "
+                  r"$\Leftrightarrow (x - %s)\cdot(%d) - (%d)\cdot(%d) = 0$."
+                  % (_vt("A", "M"), _vt("A", "B"), ("(%d)" % xa if xa < 0 else str(xa)),
+                     v, -ya, u) + "\\\\\n"
+                  r"Solving gives $x = %d$. Hence $M%s$." % (xm, _toado(xm, 0)))
+        assert (xm - xa) * v - (-ya) * u == 0
+        ds_abcd = [(hoi_a, r"AB = %s" % ab, giai_a),
+                   (hoi_b, r"M%s" % _toado(xm, 0), giai_b)]
+        cau += TL_answer_text(debai, ds_abcd, 0, 0, dong)
+    return cau
+
+
+def L10_C4_TH058_VD061_TL_A_01(socau, dong=1):
+    r"""Tự luận hai ý, tam giác đều cạnh a, trọng tâm G: a) tổng ba tích vô hướng GA.GB+GB.GC+GC.GA (TH058); b) giá trị nhỏ nhất của tổng ba tích MA.MB+MB.MC+MC.MA và vị trí M (VD061, câu chốt).
+
+    CLAUDE THEM 20/12/2026 - co Lan duyet lai. Moi lan chay doi canh a. Bien the _02: hinh chu nhat.
+    """
+    gt = random.sample(range(3, 11), min(socau, 8))
+    while len(gt) < socau:
+        gt.append(random.randint(3, 10))
+    cau = ""
+    for a in gt:
+        ga2 = a * a / 3.0
+        s = -a * a / 2.0
+        debai = (r"Consider an equilateral triangle $ABC$ with side length $%d$ and centroid $G$." % a)
+        hoi_a = (r"Compute $%s \cdot %s + %s \cdot %s + %s \cdot %s$."
+                 % (_vt("G", "A"), _vt("G", "B"), _vt("G", "B"), _vt("G", "C"), _vt("G", "C"), _vt("G", "A")))
+        giai_a = (r"$GA = GB = GC = \dfrac{%d}{\sqrt3}$ so $GA^2 = GB^2 = GC^2 = \dfrac{%d}{3}$." % (a, a * a) + "\\\\\n"
+                  r"Since $G$ is the centroid, $%s + %s + %s = \overrightarrow{0}$. Squaring both sides: "
+                  r"$GA^2 + GB^2 + GC^2 + 2S = 0$ where $S$ is the required sum." % (_vt("G", "A"), _vt("G", "B"), _vt("G", "C")) + "\\\\\n"
+                  r"$GA^2 + GB^2 + GC^2 = %d$ so $S = -\dfrac{%d}{2} = %s$." % (a * a, a * a, _xx4(s)))
+        hoi_b = (r"As the point $M$ varies, find the minimum value of $T = %s \cdot %s + %s \cdot %s + %s \cdot %s$. "
+                 r"At which position of $M$ is it attained?"
+                 % (_vt("M", "A"), _vt("M", "B"), _vt("M", "B"), _vt("M", "C"), _vt("M", "C"), _vt("M", "A")))
+        giai_b = (r"Inserting $G$: $%s \cdot %s = (%s + %s)(%s + %s)$ and similarly for the other two products." % (
+                      _vt("M", "A"), _vt("M", "B"), _vt("M", "G"), _vt("G", "A"), _vt("M", "G"), _vt("G", "B")) + "\\\\\n"
+                  r"Adding the three products and using $%s + %s + %s = \overrightarrow{0}$ gives $T = 3MG^2 + S = 3MG^2 - \dfrac{%d}{2}$." % (
+                      _vt("G", "A"), _vt("G", "B"), _vt("G", "C"), a * a) + "\\\\\n"
+                  r"Since $MG^2 \ge 0$, we have $T \ge %s$. Equality ``$=$'' holds when $M \equiv G$. Hence $T_{\min} = %s$ when $M$ is the centroid $G$."
+                  % (_xx4(s), _xx4(s)))
+        ds_abcd = [(hoi_a, r"S = %s" % _xx4(s), giai_a),
+                   (hoi_b, r"T_{\min} = %s" % _xx4(s), giai_b)]
+        cau += TL_answer_text(debai, ds_abcd, 0, 0, dong)
+    return cau
+
+
+def L10_C4_TH058_VD061_TL_A_02(socau, dong=1):
+    r"""Biến thể 02 (khác lời dẫn): hình chữ nhật ABCD tâm O. a) OA.OC (TH058); b) giá trị nhỏ nhất của MA.MC + MB.MD và vị trí M (VD061, câu chốt).
+
+    CLAUDE THEM 20/12/2026 - co Lan duyet lai.
+    """
+    bo = [(3, 4), (4, 3), (6, 8), (8, 6), (5, 12), (12, 5), (9, 12), (8, 15)]
+    gt = random.sample(bo, min(socau, len(bo)))
+    while len(gt) < socau:
+        gt.append(random.choice(bo))
+    cau = ""
+    for p, q in gt:
+        d2 = p * p + q * q
+        d = int(math.isqrt(d2))
+        assert d * d == d2
+        debai = (r"Consider a rectangle $ABCD$ with $AB = %d$, $AD = %d$ and center $O$." % (p, q))
+        hoi_a = r"Compute $%s \cdot %s$." % (_vt("O", "A"), _vt("O", "C"))
+        giai_a = (r"$AC = \sqrt{%d^2 + %d^2} = %d$ so $OA = OC = \dfrac{%d}{2}$." % (p, q, d, d) + "\\\\\n"
+                  r"$%s$ and $%s$ are opposite vectors, so $%s \cdot %s = -OA^2 = -\dfrac{%d}{4} = %s$."
+                  % (_vt("O", "A"), _vt("O", "C"), _vt("O", "A"), _vt("O", "C"), d2, _xx4(-d2 / 4.0)))
+        hoi_b = (r"As the point $M$ varies, find the minimum value of $T = %s \cdot %s + %s \cdot %s$. "
+                 r"At which position of $M$ is it attained?"
+                 % (_vt("M", "A"), _vt("M", "C"), _vt("M", "B"), _vt("M", "D")))
+        giai_b = (r"Inserting $O$: $%s \cdot %s = (%s + %s)(%s + %s) = MO^2 + %s\cdot(%s + %s) + %s \cdot %s = MO^2 - \dfrac{%d}{4}$."
+                  % (_vt("M", "A"), _vt("M", "C"), _vt("M", "O"), _vt("O", "A"), _vt("M", "O"), _vt("O", "C"),
+                     _vt("M", "O"), _vt("O", "A"), _vt("O", "C"), _vt("O", "A"), _vt("O", "C"), d2) + "\\\\\n"
+                  r"Similarly $%s \cdot %s = MO^2 - \dfrac{%d}{4}$ (since $OB = OD = \dfrac{%d}{2}$)." % (
+                      _vt("M", "B"), _vt("M", "D"), d2, d) + "\\\\\n"
+                  r"Hence $T = 2MO^2 - \dfrac{%d}{2} \ge %s$. Equality ``$=$'' holds when $M \equiv O$. Hence $T_{\min} = %s$ when $M$ is the center $O$."
+                  % (d2, _xx4(-d2 / 2.0), _xx4(-d2 / 2.0)))
+        ds_abcd = [(hoi_a, r"%s" % _xx4(-d2 / 4.0), giai_a),
+                   (hoi_b, r"T_{\min} = %s" % _xx4(-d2 / 2.0), giai_b)]
+        cau += TL_answer_text(debai, ds_abcd, 0, 0, dong)
+    return cau

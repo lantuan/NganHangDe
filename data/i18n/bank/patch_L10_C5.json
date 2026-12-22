@@ -1,10 +1,5 @@
 [
  {
-  "tim": "(\"Class\", \"Nam\", \"Female\", \"Enrollment\")",
-  "thay": "(\"Class\", \"Male\", \"Female\", \"Enrollment\")",
-  "so_lan": 1
- },
- {
   "tim": "else \"ba\", thu)",
   "thay": "else \"third\", thu)",
   "so_lan": 1
@@ -13,5 +8,45 @@
   "tim": "DAU_THAP_PHAN = \",\"",
   "thay": "DAU_THAP_PHAN = \".\"",
   "so_lan": 1
+ },
+ {
+  "tim": "def _cd10_dec(f, nd=2, dau=\"{,}\")",
+  "thay": "def _cd10_dec(f, nd=2, dau=\".\")",
+  "tat_ca": true
+ },
+ {
+  "tim": "_cd10_dec(f, nd, \",\")",
+  "thay": "_cd10_dec(f, nd, \".\")",
+  "tat_ca": true
+ },
+ {
+  "tim": "_cd10_dec(f, 2, \",\")",
+  "thay": "_cd10_dec(f, 2, \".\")",
+  "tat_ca": true
+ },
+ {
+  "tim": "_cd10_dec(_CdFr(t, 10), 1, \",\")",
+  "thay": "_cd10_dec(_CdFr(t, 10), 1, \".\")",
+  "tat_ca": true
+ },
+ {
+  "tim": "str(n).replace(\".\", \"{,}\")",
+  "thay": "str(n)",
+  "tat_ca": true
+ },
+ {
+  "tim": "\"0{,}9\"",
+  "thay": "\"0.9\"",
+  "tat_ca": true
+ },
+ {
+  "tim": "\"0{,}8\"",
+  "thay": "\"0.8\"",
+  "tat_ca": true
+ },
+ {
+  "tim": "[\"0,1\", \"0,2\", \"0,3\", \"0,25\"]",
+  "thay": "[\"0.1\", \"0.2\", \"0.3\", \"0.25\"]",
+  "tat_ca": true
  }
 ]

@@ -10891,3 +10891,136 @@ def L10_C4_TF_E_01(socau, socot=1):
             kho.append([(y_dung(ma, t), l) for t, l in dung[:4]] + [(y_sai(ma, 0, t), l) for t, l in sai[:4]])
         cauTF += TF_baitoan_du(debai, kho, _tfd_tikz(), 0, socot)
     return cauTF
+
+
+# =====================================================================
+# CLAUDE THEM 20/12/2026 - co Lan duyet lai (tu bo de on tap CKI Toan 10)
+# Tu luan hai y, hai don vi kien thuc cung chuong 4 (TH051+TH052; TH058+VD061)
+# =====================================================================
+def _can_rut_gon4(n):
+    r"""Viết $\sqrt{n}$ (n nguyên dương) ở dạng rút gọn: $k\sqrt{m}$, $\sqrt{m}$ hoặc số nguyên."""
+    k, m = 1, n
+    for f in range(int(math.isqrt(n)), 1, -1):
+        if n % (f * f) == 0:
+            k, m = f, n // (f * f)
+            break
+    if m == 1:
+        return str(k)
+    return (r"%d\sqrt{%d}" % (k, m)) if k > 1 else (r"\sqrt{%d}" % m)
+
+
+def L10_C4_TH051_TH052_TL_A_01(socau, dong=1):
+    r"""Tự luận hai ý: a) toạ độ và độ dài vectơ AB (TH051); b) điểm M thuộc trục hoành để A, B, M thẳng hàng (TH052).
+
+    CLAUDE THEM 20/12/2026 - co Lan duyet lai. Moi lan chay: A, M, he so k doi; B = A + k.AM nen luon co M nguyen.
+    """
+    gt = []
+    thu = 0
+    while len(gt) < socau and thu < 500:
+        thu += 1
+        xa, ya = random.randint(-4, 4), random.choice([-4, -3, -2, -1, 1, 2, 3, 4])
+        xm = random.randint(-4, 5)
+        k = random.choice([-2, -1, 2, 3])
+        if xm == xa:
+            continue
+        xb, yb = xa + k * (xm - xa), ya * (1 - k)
+        if abs(xb) > 9 or abs(yb) > 9 or (xb, yb) == (xa, ya):
+            continue
+        w = (xa, ya, xb, yb, xm)
+        if w not in gt:
+            gt.append(w)
+
+    cau = ""
+    for xa, ya, xb, yb, xm in gt:
+        u, v = xb - xa, yb - ya
+        debai = (r"Trong mặt phẳng toạ độ $Oxy$, cho hai điểm $A%s$ và $B%s$."
+                 % (_toado(xa, ya), _toado(xb, yb)))
+        hoi_a = r"Tìm toạ độ của vectơ $%s$ và tính độ dài đoạn thẳng $AB$." % _vt("A", "B")
+        ab = _can_rut_gon4(u * u + v * v)
+        giai_a = (r"$%s = (%d - %s;\ %d - %s) = %s$."
+                  % (_vt("A", "B"), xb, ("(%d)" % xa if xa < 0 else str(xa)), yb,
+                     ("(%d)" % ya if ya < 0 else str(ya)), _toado(u, v)) + "\\\\\n"
+                  r"$AB = \sqrt{\left(%d\right)^2 + \left(%d\right)^2} = \sqrt{%d} = %s$."
+                  % (u, v, u * u + v * v, ab))
+        hoi_b = r"Tìm toạ độ điểm $M$ thuộc trục hoành sao cho ba điểm $A$, $B$, $M$ thẳng hàng."
+        giai_b = (r"$M$ thuộc trục hoành nên $M(x;\ 0)$, suy ra $%s = (x - %s;\ %d)$."
+                  % (_vt("A", "M"), ("(%d)" % xa if xa < 0 else str(xa)), -ya) + "\\\\\n"
+                  r"$A$, $B$, $M$ thẳng hàng $\Leftrightarrow$ $%s$ cùng phương $%s$ "
+                  r"$\Leftrightarrow (x - %s)\cdot(%d) - (%d)\cdot(%d) = 0$."
+                  % (_vt("A", "M"), _vt("A", "B"), ("(%d)" % xa if xa < 0 else str(xa)),
+                     v, -ya, u) + "\\\\\n"
+                  r"Giải ra $x = %d$. Vậy $M%s$." % (xm, _toado(xm, 0)))
+        assert (xm - xa) * v - (-ya) * u == 0
+        ds_abcd = [(hoi_a, r"AB = %s" % ab, giai_a),
+                   (hoi_b, r"M%s" % _toado(xm, 0), giai_b)]
+        cau += TL_answer_text(debai, ds_abcd, 0, 0, dong)
+    return cau
+
+
+def L10_C4_TH058_VD061_TL_A_01(socau, dong=1):
+    r"""Tự luận hai ý, tam giác đều cạnh a, trọng tâm G: a) tổng ba tích vô hướng GA.GB+GB.GC+GC.GA (TH058); b) giá trị nhỏ nhất của tổng ba tích MA.MB+MB.MC+MC.MA và vị trí M (VD061, câu chốt).
+
+    CLAUDE THEM 20/12/2026 - co Lan duyet lai. Moi lan chay doi canh a. Bien the _02: hinh chu nhat.
+    """
+    gt = random.sample(range(3, 11), min(socau, 8))
+    while len(gt) < socau:
+        gt.append(random.randint(3, 10))
+    cau = ""
+    for a in gt:
+        ga2 = a * a / 3.0
+        s = -a * a / 2.0
+        debai = (r"Cho tam giác đều $ABC$ có cạnh bằng $%d$ và $G$ là trọng tâm tam giác." % a)
+        hoi_a = (r"Tính $%s \cdot %s + %s \cdot %s + %s \cdot %s$."
+                 % (_vt("G", "A"), _vt("G", "B"), _vt("G", "B"), _vt("G", "C"), _vt("G", "C"), _vt("G", "A")))
+        giai_a = (r"$GA = GB = GC = \dfrac{%d}{\sqrt3}$ nên $GA^2 = GB^2 = GC^2 = \dfrac{%d}{3}$." % (a, a * a) + "\\\\\n"
+                  r"Vì $G$ là trọng tâm nên $%s + %s + %s = \overrightarrow{0}$. Bình phương hai vế: "
+                  r"$GA^2 + GB^2 + GC^2 + 2S = 0$ với $S$ là tổng cần tính." % (_vt("G", "A"), _vt("G", "B"), _vt("G", "C")) + "\\\\\n"
+                  r"$GA^2 + GB^2 + GC^2 = %d$ nên $S = -\dfrac{%d}{2} = %s$." % (a * a, a * a, _xx4(s)))
+        hoi_b = (r"Với điểm $M$ thay đổi, tìm giá trị nhỏ nhất của $T = %s \cdot %s + %s \cdot %s + %s \cdot %s$. "
+                 r"Giá trị đó đạt được khi $M$ ở vị trí nào?"
+                 % (_vt("M", "A"), _vt("M", "B"), _vt("M", "B"), _vt("M", "C"), _vt("M", "C"), _vt("M", "A")))
+        giai_b = (r"Chèn $G$: $%s \cdot %s = (%s + %s)(%s + %s)$ và tương tự cho hai tích còn lại." % (
+                      _vt("M", "A"), _vt("M", "B"), _vt("M", "G"), _vt("G", "A"), _vt("M", "G"), _vt("G", "B")) + "\\\\\n"
+                  r"Cộng ba tích và dùng $%s + %s + %s = \overrightarrow{0}$ được $T = 3MG^2 + S = 3MG^2 - \dfrac{%d}{2}$." % (
+                      _vt("G", "A"), _vt("G", "B"), _vt("G", "C"), a * a) + "\\\\\n"
+                  r"Vì $MG^2 \ge 0$ nên $T \ge %s$. Dấu ``$=$'' xảy ra khi $M \equiv G$. Vậy $T_{\min} = %s$ khi $M$ trùng trọng tâm $G$."
+                  % (_xx4(s), _xx4(s)))
+        ds_abcd = [(hoi_a, r"S = %s" % _xx4(s), giai_a),
+                   (hoi_b, r"T_{\min} = %s" % _xx4(s), giai_b)]
+        cau += TL_answer_text(debai, ds_abcd, 0, 0, dong)
+    return cau
+
+
+def L10_C4_TH058_VD061_TL_A_02(socau, dong=1):
+    r"""Biến thể 02 (khác lời dẫn): hình chữ nhật ABCD tâm O. a) OA.OC (TH058); b) giá trị nhỏ nhất của MA.MC + MB.MD và vị trí M (VD061, câu chốt).
+
+    CLAUDE THEM 20/12/2026 - co Lan duyet lai.
+    """
+    bo = [(3, 4), (4, 3), (6, 8), (8, 6), (5, 12), (12, 5), (9, 12), (8, 15)]
+    gt = random.sample(bo, min(socau, len(bo)))
+    while len(gt) < socau:
+        gt.append(random.choice(bo))
+    cau = ""
+    for p, q in gt:
+        d2 = p * p + q * q
+        d = int(math.isqrt(d2))
+        assert d * d == d2
+        debai = (r"Cho hình chữ nhật $ABCD$ có $AB = %d$, $AD = %d$ và tâm $O$." % (p, q))
+        hoi_a = r"Tính $%s \cdot %s$." % (_vt("O", "A"), _vt("O", "C"))
+        giai_a = (r"$AC = \sqrt{%d^2 + %d^2} = %d$ nên $OA = OC = \dfrac{%d}{2}$." % (p, q, d, d) + "\\\\\n"
+                  r"$%s$ và $%s$ là hai vectơ đối nhau nên $%s \cdot %s = -OA^2 = -\dfrac{%d}{4} = %s$."
+                  % (_vt("O", "A"), _vt("O", "C"), _vt("O", "A"), _vt("O", "C"), d2, _xx4(-d2 / 4.0)))
+        hoi_b = (r"Với điểm $M$ thay đổi, tìm giá trị nhỏ nhất của $T = %s \cdot %s + %s \cdot %s$. "
+                 r"Giá trị đó đạt được khi $M$ ở vị trí nào?"
+                 % (_vt("M", "A"), _vt("M", "C"), _vt("M", "B"), _vt("M", "D")))
+        giai_b = (r"Chèn $O$: $%s \cdot %s = (%s + %s)(%s + %s) = MO^2 + %s\cdot(%s + %s) + %s \cdot %s = MO^2 - \dfrac{%d}{4}$."
+                  % (_vt("M", "A"), _vt("M", "C"), _vt("M", "O"), _vt("O", "A"), _vt("M", "O"), _vt("O", "C"),
+                     _vt("M", "O"), _vt("O", "A"), _vt("O", "C"), _vt("O", "A"), _vt("O", "C"), d2) + "\\\\\n"
+                  r"Tương tự $%s \cdot %s = MO^2 - \dfrac{%d}{4}$ (vì $OB = OD = \dfrac{%d}{2}$)." % (
+                      _vt("M", "B"), _vt("M", "D"), d2, d) + "\\\\\n"
+                  r"Vậy $T = 2MO^2 - \dfrac{%d}{2} \ge %s$. Dấu ``$=$'' xảy ra khi $M \equiv O$. Vậy $T_{\min} = %s$ khi $M$ là tâm $O$."
+                  % (d2, _xx4(-d2 / 2.0), _xx4(-d2 / 2.0)))
+        ds_abcd = [(hoi_a, r"%s" % _xx4(-d2 / 4.0), giai_a),
+                   (hoi_b, r"T_{\min} = %s" % _xx4(-d2 / 2.0), giai_b)]
+        cau += TL_answer_text(debai, ds_abcd, 0, 0, dong)
+    return cau

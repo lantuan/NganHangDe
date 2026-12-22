@@ -33,7 +33,7 @@
     "id": "L10_C5_B12_TH066_SA_A",
     "content": "Xác định được số gần đúng của một số với độ chính xác cho trước.",
     "Loai": "Trả lời ngắn",
-    "Dang": "Số gần đúng với độ chính xác cho trước"
+    "Dang": "Xác định số gần đúng với độ chính xác cho trước"
   },
   {
     "id": "L10_C5_B12_TH067_MC_A",
@@ -51,7 +51,7 @@
     "id": "L10_C5_B12_TH068_SA_A",
     "content": "Xác định được sai số tương đối của số gần đúng.",
     "Loai": "Trả lời ngắn",
-    "Dang": "Sai số tương đối"
+    "Dang": "Tính sai số tương đối của số gần đúng"
   },
   {
     "id": "L10_C5_B12_TH069_MC_A",
@@ -63,7 +63,7 @@
     "id": "L10_C5_B12_TH069_SA_A",
     "content": "Biết quy tròn số gần đúng căn cứ vào độ chính xác cho trước.",
     "Loai": "Trả lời ngắn",
-    "Dang": "Số quy tròn"
+    "Dang": "Quy tròn số gần đúng theo độ chính xác"
   },
   {
     "id": "L10_C5_B12_TH071_MC_A",
@@ -79,26 +79,6 @@
     "ghi_chu": "CLAUDE THEM 29/09/2026 - truoc la L10_C5_B12_VD070_MC_A_01 (co Lan: qua ro, kiem tra lai muc do); co Lan duyet lai"
   },
   {
-    "id": "L10_C5_B12_VD070_MC_A",
-    "content": "Phát hiện và lí giải được số liệu không chính xác dựa trên mối liên hệ toán học đơn giản giữa các số liệu đã được biểu diễn.",
-    "Loai": "Trắc nghiệm nhiều lựa chọn",
-    "Dang": "Phát hiện số liệu không chính xác nhờ mối liên hệ giữa các số liệu (tổng các thành phần)",
-    "ghi_chu": "CLAUDE SUA 29/09/2026 - ham cu (so lieu vo li de thay) chuyen sang NB070_MC_A; VD070_MC_A_01 viet moi; co Lan duyet lai"
-  },
-  {
-    "id": "L10_C5_B12_VD070_TL_A",
-    "content": "Phát hiện và lí giải được số liệu không chính xác dựa trên mối liên hệ toán học đơn giản giữa các số liệu đã được biểu diễn.",
-    "Loai": "Tự luận",
-    "Dang": "Lí giải số liệu không chính xác trong bảng"
-  },
-  {
-    "id": "L10_C5_B12_VD070_SA_A",
-    "content": "Phát hiện và lí giải được số liệu không chính xác dựa trên mối liên hệ toán học đơn giản giữa các số liệu đã được biểu diễn.",
-    "Loai": "Trả lời ngắn",
-    "Dang": "Số liệu không hợp lí trong bảng dữ liệu",
-    "ghi_chu": "CLAUDE THEM 28/09/2026 - co Lan kiem tra lai ID va mo ta"
-  },
-  {
     "id": "L10_C5_B13_TH072_MC_A",
     "content": "Tính được các số đặc trưng đo xu thế trung tâm cho mẫu số liệu không ghép nhóm: số trung bình (trung bình cộng).",
     "Loai": "Trắc nghiệm nhiều lựa chọn",
@@ -108,7 +88,7 @@
     "id": "L10_C5_B13_TH072_SA_A",
     "content": "Tính được các số đặc trưng đo xu thế trung tâm cho mẫu số liệu không ghép nhóm: số trung bình (trung bình cộng).",
     "Loai": "Trả lời ngắn",
-    "Dang": "Số trung bình của mẫu"
+    "Dang": "Tính số trung bình của mẫu số liệu"
   },
   {
     "id": "L10_C5_B13_TH073_MC_A",
@@ -120,7 +100,7 @@
     "id": "L10_C5_B13_TH073_SA_A",
     "content": "Tính được các số đặc trưng đo xu thế trung tâm cho mẫu số liệu không ghép nhóm: trung vị (median).",
     "Loai": "Trả lời ngắn",
-    "Dang": "Trung vị của mẫu"
+    "Dang": "Tìm trung vị của mẫu số liệu"
   },
   {
     "id": "L10_C5_B13_TH074_MC_A",
@@ -132,7 +112,7 @@
     "id": "L10_C5_B13_TH074_SA_A",
     "content": "Tính được các số đặc trưng đo xu thế trung tâm cho mẫu số liệu không ghép nhóm: tứ phân vị (quartiles).",
     "Loai": "Trả lời ngắn",
-    "Dang": "Tứ phân vị thứ nhất, thứ ba"
+    "Dang": "Tìm tứ phân vị của mẫu số liệu"
   },
   {
     "id": "L10_C5_B13_TH075_MC_A",
@@ -144,7 +124,7 @@
     "id": "L10_C5_B13_TH075_SA_A",
     "content": "Tính được các số đặc trưng đo xu thế trung tâm cho mẫu số liệu không ghép nhóm: mốt (mode).",
     "Loai": "Trả lời ngắn",
-    "Dang": "Mốt của mẫu"
+    "Dang": "Tìm mốt của mẫu số liệu"
   },
   {
     "id": "L10_C5_B13_TH076_MC_A",
@@ -159,6 +139,13 @@
     "Dang": "Rút ra kết luận từ số đặc trưng đo xu thế trung tâm"
   },
   {
+    "id": "L10_C5_B13_VD077_MC_B",
+    "content": "Chỉ ra được những kết luận nhờ ý nghĩa của các số đặc trưng đo xu thế trung tâm của mẫu số liệu.",
+    "Loai": "Trắc nghiệm nhiều lựa chọn",
+    "Dang": "Mẫu số liệu ban đầu khoảng 20 giá trị chưa sắp xếp: tìm trung vị, tứ phân vị (thực tế)",
+    "ghi_chu": "CLAUDE THEM 22/12/2026 - co Lan duyet lai"
+  },
+  {
     "id": "L10_C5_B13_VD077_TL_A",
     "content": "Chỉ ra được những kết luận nhờ ý nghĩa của các số đặc trưng đo xu thế trung tâm của mẫu số liệu.",
     "Loai": "Tự luận",
@@ -168,27 +155,34 @@
     "id": "L10_C5_B13_VD077_SA_A",
     "content": "Chỉ ra được những kết luận nhờ ý nghĩa của các số đặc trưng đo xu thế trung tâm của mẫu số liệu.",
     "Loai": "Trả lời ngắn",
-    "Dang": "Số đặc trưng thay thế khi mẫu có giá trị bất thường",
+    "Dang": "Rút ra kết luận từ số đặc trưng đo xu thế trung tâm",
     "ghi_chu": "CLAUDE THEM 28/09/2026 - co Lan kiem tra lai ID va mo ta"
+  },
+  {
+    "id": "L10_C5_B13_VD077_SA_B",
+    "content": "Chỉ ra được những kết luận nhờ ý nghĩa của các số đặc trưng đo xu thế trung tâm của mẫu số liệu.",
+    "Loai": "Trả lời ngắn",
+    "Dang": "Mẫu số liệu ban đầu khoảng 20 giá trị chưa sắp xếp: tìm trung vị, tứ phân vị (thực tế)",
+    "ghi_chu": "CLAUDE THEM 22/12/2026 - co Lan duyet lai"
   },
   {
     "id": "L10_C5_B13_VD078_MC_A",
     "content": "Chỉ ra được những giá trị bất thường (giá trị ngoại lệ) của mẫu số liệu thông qua biểu đồ hộp (box plot).",
     "Loai": "Trắc nghiệm nhiều lựa chọn",
-    "Dang": "Tìm giá trị ngoại lệ của mẫu số liệu qua biểu đồ hộp"
+    "Dang": "Đếm số giá trị bất thường của mẫu số liệu qua biểu đồ hộp"
   },
   {
     "id": "L10_C5_B13_VD078_SA_A",
     "content": "Chỉ ra được những giá trị bất thường (giá trị ngoại lệ) của mẫu số liệu thông qua biểu đồ hộp (box plot).",
     "Loai": "Trả lời ngắn",
-    "Dang": "Giá trị ngoại lệ đọc từ biểu đồ hộp",
+    "Dang": "Đếm số giá trị bất thường của mẫu số liệu qua biểu đồ hộp",
     "ghi_chu": "CLAUDE THEM 28/09/2026 - co Lan kiem tra lai ID va mo ta"
   },
   {
     "id": "L10_C5_B13_VD078_TL_A",
     "content": "Chỉ ra được những giá trị bất thường (giá trị ngoại lệ) của mẫu số liệu thông qua biểu đồ hộp (box plot).",
     "Loai": "Tự luận",
-    "Dang": "Đọc biểu đồ hộp và tìm giá trị ngoại lệ",
+    "Dang": "Đọc biểu đồ hộp, tính khoảng tứ phân vị và đếm giá trị bất thường",
     "ghi_chu": "CLAUDE THEM 28/09/2026 - co Lan kiem tra lai ID va mo ta"
   },
   {
@@ -207,7 +201,7 @@
     "id": "L10_C5_B14_TH079_SA_A",
     "content": "Tính được các số đặc trưng đo độ phân tán cho mẫu số liệu không ghép nhóm: khoảng biến thiên.",
     "Loai": "Trả lời ngắn",
-    "Dang": "Khoảng biến thiên"
+    "Dang": "Tính khoảng biến thiên của mẫu số liệu"
   },
   {
     "id": "L10_C5_B14_TH080_MC_A",
@@ -226,7 +220,7 @@
     "id": "L10_C5_B14_TH080_SA_A",
     "content": "Tính được các số đặc trưng đo độ phân tán cho mẫu số liệu không ghép nhóm: khoảng tứ phân vị.",
     "Loai": "Trả lời ngắn",
-    "Dang": "Khoảng tứ phân vị"
+    "Dang": "Tính khoảng tứ phân vị của mẫu số liệu"
   },
   {
     "id": "L10_C5_B14_TH081_MC_A",
@@ -238,7 +232,7 @@
     "id": "L10_C5_B14_TH081_SA_A",
     "content": "Tính được các số đặc trưng đo độ phân tán cho mẫu số liệu không ghép nhóm: phương sai.",
     "Loai": "Trả lời ngắn",
-    "Dang": "Phương sai của mẫu"
+    "Dang": "Tính phương sai của mẫu số liệu"
   },
   {
     "id": "L10_C5_B14_TH082_MC_A",
@@ -250,7 +244,7 @@
     "id": "L10_C5_B14_TH082_SA_A",
     "content": "Tính được các số đặc trưng đo độ phân tán cho mẫu số liệu không ghép nhóm: độ lệch chuẩn.",
     "Loai": "Trả lời ngắn",
-    "Dang": "Độ lệch chuẩn"
+    "Dang": "Tính độ lệch chuẩn của mẫu số liệu"
   },
   {
     "id": "L10_C5_B14_TH083_MC_A",
@@ -268,7 +262,7 @@
     "id": "L10_C5_B14_VD083_SA_A",
     "content": "Giải thích được ý nghĩa và vai trò của các số đặc trưng đo độ phân tán trong các tình huống thực tiễn.",
     "Loai": "Trả lời ngắn",
-    "Dang": "Độ lệch chuẩn của mẫu ổn định hơn",
+    "Dang": "So sánh độ ổn định của hai mẫu số liệu thực tiễn",
     "ghi_chu": "CLAUDE THEM 28/09/2026 - co Lan kiem tra lai ID va mo ta"
   },
   {
@@ -282,7 +276,14 @@
     "id": "L10_C5_B14_VD084_MC_A",
     "content": "Chỉ ra được những kết luận nhờ ý nghĩa của các số đặc trưng đo độ phân tán của mẫu số liệu.",
     "Loai": "Trắc nghiệm nhiều lựa chọn",
-    "Dang": "Rút ra kết luận từ số đặc trưng đo độ phân tán"
+    "Dang": "Đếm số giá trị bất thường của mẫu số liệu nhờ khoảng tứ phân vị"
+  },
+  {
+    "id": "L10_C5_B14_VD084_MC_B",
+    "content": "Chỉ ra được những kết luận nhờ ý nghĩa của các số đặc trưng đo độ phân tán của mẫu số liệu.",
+    "Loai": "Trắc nghiệm nhiều lựa chọn",
+    "Dang": "Mẫu số liệu ban đầu khoảng 20 giá trị chưa sắp xếp: tìm khoảng tứ phân vị (thực tế)",
+    "ghi_chu": "CLAUDE THEM 22/12/2026 - co Lan duyet lai"
   },
   {
     "id": "L10_C5_B14_VD084_TL_A",
@@ -294,19 +295,66 @@
     "id": "L10_C5_B14_VD084_SA_A",
     "content": "Chỉ ra được những kết luận nhờ ý nghĩa của các số đặc trưng đo độ phân tán của mẫu số liệu.",
     "Loai": "Trả lời ngắn",
-    "Dang": "Giá trị ngoại lệ theo khoảng tứ phân vị",
+    "Dang": "Đếm số giá trị bất thường của mẫu số liệu nhờ khoảng tứ phân vị",
     "ghi_chu": "CLAUDE THEM 28/09/2026 - co Lan kiem tra lai ID va mo ta"
+  },
+  {
+    "id": "L10_C5_B14_VD084_SA_B",
+    "content": "Chỉ ra được những kết luận nhờ ý nghĩa của các số đặc trưng đo độ phân tán của mẫu số liệu.",
+    "Loai": "Trả lời ngắn",
+    "Dang": "Mẫu số liệu ban đầu khoảng 20 giá trị chưa sắp xếp: tìm khoảng tứ phân vị (thực tế)",
+    "ghi_chu": "CLAUDE THEM 22/12/2026 - co Lan duyet lai"
   },
   {
     "id": "L10_C5_TF_A",
     "content": "Các số đặc trưng của mẫu số liệu không ghép nhóm",
     "Loai": "Đúng sai",
-    "Dang": "Số gần đúng và sai số; Các số đặc trưng đo xu thế trung t"
+    "Dang": "Bảng tần số: xu thế trung tâm (a, c), độ phân tán (b), cộng trừ nhân chia mẫu số liệu (d)"
   },
   {
     "id": "L10_C5_TF_B",
     "content": "Các số đặc trưng của mẫu số liệu không ghép nhóm",
     "Loai": "Đúng sai",
-    "Dang": "Các số đặc trưng đo độ phân tán"
+    "Dang": "Bảng tần số: xu thế trung tâm (a), độ phân tán (b, c), cộng trừ nhân chia mẫu số liệu (d)"
+  },
+  {
+    "id": "L10_C5_TH080_TH081_TL_A",
+    "content": "Tính được các số đặc trưng đo độ phân tán cho mẫu số liệu không ghép nhóm: khoảng tứ phân vị. | Tính được các số đặc trưng đo độ phân tán cho mẫu số liệu không ghép nhóm: phương sai.",
+    "Loai": "Tự luận",
+    "Dang": "Mẫu số liệu số bàn thắng: a) khoảng biến thiên và khoảng tứ phân vị; b) phương sai và độ lệch chuẩn",
+    "cac_y": [
+      {
+        "y": "a",
+        "curriculum_id": "L10_C5_B14_TH080",
+        "muc_do": "TH"
+      },
+      {
+        "y": "b",
+        "curriculum_id": "L10_C5_B14_TH081",
+        "muc_do": "TH"
+      }
+    ],
+    "ghi_chu": "CLAUDE THEM 20/12/2026 - tu bo de on tap CKI Toan 10 (co Lan gui ma tran); tu luan hai y hai don vi cung chuong; co Lan duyet lai"
+  },
+  {
+    "id": "L10_C5_B12_NB063_SA_A",
+    "content": "Nhận biết được khái niệm sai số tuyệt đối.",
+    "Loai": "Trả lời ngắn",
+    "Dang": "Nhận ra sai số tuyệt đối của một số gần đúng",
+    "ghi_chu": "CLAUDE THEM 21/12/2026 - ban SA cung dang voi MC cung chu cai (ham sinh goi lai ham MC voi dang=2 hoac viet rieng); co Lan duyet lai"
+  },
+  {
+    "id": "L10_C5_B14_TH080_SA_B",
+    "content": "Tính được các số đặc trưng đo độ phân tán cho mẫu số liệu không ghép nhóm: khoảng tứ phân vị.",
+    "Loai": "Trả lời ngắn",
+    "Dang": "Tìm giá trị bất thường nằm sát ngưỡng nhờ khoảng tứ phân vị",
+    "ghi_chu": "CLAUDE THEM 21/12/2026 - ban SA cung dang voi MC cung chu cai (ham sinh goi lai ham MC voi dang=2 hoac viet rieng); co Lan duyet lai"
+  },
+  {
+    "id": "L10_C5_B12_TH071_SA_A",
+    "content": "Biết sử dụng máy tính cầm tay để tính toán với các số gần đúng.",
+    "Loai": "Trả lời ngắn",
+    "Dang": "Dùng máy tính cầm tay tính toán với số gần đúng",
+    "ghi_chu": "CLAUDE THEM 21/12/2026 - ban SA cung dang voi MC cung chu cai (ham sinh goi lai ham MC voi dang=2 hoac viet rieng); co Lan duyet lai"
   }
 ]

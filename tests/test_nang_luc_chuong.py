@@ -69,3 +69,4 @@ def test_du_si_so_va_xep_theo_stt():
     ws = wb["3 Từng học sinh"]
     stt = [c.value for c in ws["A"]][4:]
     assert stt == [1, 2, 3] and [c.value for c in ws["B"]][4:][2] == "Lê Văn C"
+

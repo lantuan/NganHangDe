@@ -1370,7 +1370,7 @@ def L10_C1_B1_NB007_MC_A_01(socau, dang=1):
         r'Một hình là hình chữ nhật khi và chỉ khi nó có bốn góc vuông',
         r'Hai tam giác bằng nhau khi và chỉ khi các cạnh tương ứng bằng nhau',
         r'Một số là số chính phương khi và chỉ khi căn bậc hai của nó là số nguyên',
-        r'Hai đường thẳng vuông góc khi và chỉ khi góc tạo bởi chúng bằng $90^{\circ}$.'
+        r'Hai đường thẳng vuông góc khi và chỉ khi góc tạo bởi chúng bằng $90^{\circ}$'
     ]
 
     gt = []

@@ -1318,7 +1318,7 @@ def L10_C1_B1_NB007_MC_A_01(socau, dang=1):
         r'A figure is a rectangle if and only if it has four right angles',
         r'Two triangles are congruent if and only if their corresponding sides are equal',
         r'A number is a perfect square if and only if its square root is an integer',
-        r'Two lines are perpendicular if and only if the angle between them equals $90^{\circ}$.'
+        r'Two lines are perpendicular if and only if the angle between them equals $90^{\circ}$'
     ]
 
     gt = []

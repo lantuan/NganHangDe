@@ -2172,7 +2172,6 @@
  "r'Hai đường thẳng song song không có điểm chung.'": "r'Two parallel lines have no common point.'",
  "r'Hai đường thẳng song song thì cắt nhau'": "r'Two parallel lines intersect'",
  "r'Hai đường thẳng song song thì cắt nhau.'": "r'Two parallel lines intersect.'",
- "r'Hai đường thẳng vuông góc khi và chỉ khi góc tạo bởi chúng bằng $90^{\\circ}$.'": "r'Two lines are perpendicular if and only if the angle between them equals $90^{\\circ}$.'",
  "r'Hình bình hành có các cạnh đối song song'": "r'A parallelogram has opposite sides parallel'",
  "r'Hình bình hành có các cạnh đối song song.'": "r'A parallelogram has opposite sides parallel.'",
  "r'Hình chữ nhật có bốn cạnh bằng nhau'": "r'A rectangle has four equal sides'",
@@ -2600,5 +2599,7 @@
  "r\"Khi $m = %d$, tập hợp $B$ có đúng $2$ phần tử\"": "r\"When $m = %d$, the set $B$ has exactly $2$ elements\"",
  "r\"Tập hợp $B$ có đúng $1$ phần tử khi và chỉ khi $m = %d$\"": "r\"The set $B$ has exactly $1$ element if and only if $m = %d$\"",
  "r\"Với mọi giá trị của $m$, tập hợp $B$ luôn có đúng $2$ phần tử\"": "r\"For every value of $m$, the set $B$ always has exactly $2$ elements\"",
- "r\"$%s$, nên $x %s %d$ là ước của $%d$: $x %s %d \\in \\left\\{%s\\right\\}$, do đó $A = %s$ \"\n                r\"($%d$ phần tử). %s. Vì $%d \\in A$ nên $B \\subset A \\Leftrightarrow m \\in A$: có $%d$ số nguyên $m$.\"": "r\"$%s$, so $x %s %d$ is a divisor of $%d$: $x %s %d \\in \\left\\{%s\\right\\}$, hence $A = %s$ \"\n                r\"($%d$ elements). %s. Since $%d \\in A$, we have $B \\subset A \\Leftrightarrow m \\in A$: there are $%d$ integers $m$.\""
+ "r\"$%s$, nên $x %s %d$ là ước của $%d$: $x %s %d \\in \\left\\{%s\\right\\}$, do đó $A = %s$ \"\n                r\"($%d$ phần tử). %s. Vì $%d \\in A$ nên $B \\subset A \\Leftrightarrow m \\in A$: có $%d$ số nguyên $m$.\"": "r\"$%s$, so $x %s %d$ is a divisor of $%d$: $x %s %d \\in \\left\\{%s\\right\\}$, hence $A = %s$ \"\n                r\"($%d$ elements). %s. Since $%d \\in A$, we have $B \\subset A \\Leftrightarrow m \\in A$: there are $%d$ integers $m$.\"",
+ "r'Hai đường thẳng vuông góc khi và chỉ khi góc tạo bởi chúng bằng $90^{\\circ}$'": "r'Two lines are perpendicular if and only if the angle between them equals $90^{\\circ}$'",
+ "r'Hai đường thẳng vuông góc khi và chỉ khi góc tạo bởi chúng bằng $90^{\\circ}$.'": "r'Two lines are perpendicular if and only if the angle between them equals $90^{\\circ}$.'"
 }
