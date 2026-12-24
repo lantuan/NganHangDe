@@ -3962,8 +3962,9 @@ _TF5_BOI_CANH_THI = [
 def _tf5_d_diem(d):
     """d) VDC - đổi số câu trả lời đúng x thành số điểm y = kx + c: các số đặc trưng của mẫu số điểm."""
     k, c = random.choice([2, 3, 4]), random.choice([5, 10, 15, 20])
-    mo = r"Nếu mỗi học sinh có sẵn $%d$ điểm và được cộng thêm $%d$ điểm cho mỗi câu trả lời đúng thì " % (c, k)
-    cuoi = r"%s của mẫu số liệu về số điểm bằng $%s$"
+    mo = (r"Ban tổ chức tính điểm như sau: mỗi học sinh được tặng $%d$ điểm khi bắt đầu thi, sau đó mỗi câu trả lời đúng được cộng $%d$ điểm. "
+          r"Khi đó, " % (c, k))
+    cuoi = r"%s của mẫu số liệu về \textbf{số điểm} của " + "$%d$" % d["n"] + r" học sinh bằng $%s$"
     goc = r"học sinh trả lời đúng $x$ câu được $y = %dx + %d$ điểm" % (k, c)
     dung, sai = [], []
     for ten, v in ((r"số trung bình", d["tb"]), (r"trung vị", d["q2"]), (r"mốt", d["mot"])):

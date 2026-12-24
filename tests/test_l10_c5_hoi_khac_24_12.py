@@ -148,7 +148,7 @@ def test_tf_a_02_doi_sang_so_diem():
         de = C5.L10_C5_TF_A_02(1).split(r"\loigiai")[0]
         bang = [[int(v) for v in re.findall(r"\$(\d+)\$", h)] for h in re.search(r"\\hline (.*?)\\end\{tabular", de, re.S).group(1).split(r"\hline")[:2]]
         X = [x for x, m in zip(*bang) for _ in range(m)]
-        m = re.search(r"\{(\\True )?Nếu mỗi học sinh có sẵn \$(\d+)\$ điểm và được cộng thêm \$(\d+)\$.*? thì (.*?) của mẫu số liệu về số điểm bằng \$(%s)\$" % SO, de)
+        m = re.search(r"\{(\\True )?Ban tổ chức .*? được tặng \$(\d+)\$ điểm .*? được cộng \$(\d+)\$ điểm\. Khi đó, (.*?) của mẫu số liệu về \\textbf\{số điểm\} của \$\d+\$ học sinh bằng \$(%s)\$" % SO, de)
         Y = [int(m.group(3)) * x + int(m.group(2)) for x in X]
         dung = abs(HAM[m.group(4)](Y) - f(m.group(5))) < 1e-9
         assert dung == bool(m.group(1)), de

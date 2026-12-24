@@ -11409,3 +11409,4 @@ Cô Lan yêu cầu ra bộ đề khác cách hỏi để học sinh không học
 - Bản Anh của các hàm mới CHƯA dịch (chờ cô duyệt bản Việt).
 - Test đáp án độc lập: `tests/test_l10_c5_hoi_khac_24_12.py`.
 - Cô Lan DUYỆT bản Việt chiều 24/12/2026. Theo yêu cầu của cô, mọi hình biểu đồ hộp VD078 (MC_A, SA_A, TL_A) ghi kí hiệu Q_1, Q_2, Q_3 trên hộp; bản Anh chưa có kí hiệu này, làm khi dịch.
+- TF_A_02 ý d): viết lại câu dẫn cách tính điểm (tặng điểm khi bắt đầu thi, cộng điểm mỗi câu đúng) cho học sinh dễ hiểu, theo yêu cầu cô Lan.
