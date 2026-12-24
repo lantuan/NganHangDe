@@ -1,4 +1,4 @@
-"""L10_C5_TF_A_01, TF_B_01, TF_D_01 (22/12/2026): Đúng/Sai cho bằng BẢNG TẦN SỐ.
+"""L10_C5_TF_A_01, TF_B_01, TF_C_01, TF_D_01 (22/12/2026): Đúng/Sai cho bằng BẢNG TẦN SỐ.
 
 Kiểm đáp án ĐỘC LẬP: đọc bảng trong đề, tự tính lại bằng Fraction, rồi so đúng/sai
 của TẤT CẢ phát biểu trong bốn kho (không chỉ bốn phát biểu được rút ra đề).
@@ -237,3 +237,82 @@ def test_tu_luan_bieu_do_hop():
         so = sum(x < q1 - F(3, 2) * (q3 - q1) or x > q3 + F(3, 2) * (q3 - q1) for x in Z)
         assert re.findall(r"\\SA\[4\]\{\$(.*?)\$\}", cau) == [
             r"Q_1 = %s,\ Q_2 = %s,\ Q_3 = %s" % (q1, q2, q3), r"\Delta_Q = %s" % (q3 - q1), str(so)]
+
+
+# ---------------------------------------------------------------------------
+# 22/12/2026: TF_C - HAI mẫu cho bằng hai bảng tần số, chọn bên ổn định hơn
+def _dung_hai_mau(t, M2):
+    """Phát biểu t đúng hay sai với hai mẫu M2 = {tên: dãy số liệu} - tính lại từ đầu."""
+    dt = {k: _dac_trung(Z) for k, Z in M2.items()}
+    ten = sorted(M2, key=len, reverse=True)
+    vt = sorted((m.start(), k) for k in ten for m in re.finditer(re.escape(k) + r"(?![IB])", t))
+    nhac = [k for _, k in vt]
+    so = [_so(x) for x in re.findall(r"\$(\d+(?:,\d+)?)\$", t)]
+    kia = {ten[0]: ten[1], ten[1]: ten[0]}
+    if t.startswith("Hai mẫu số liệu có số trung bình"):
+        return len({x["số trung bình"] for x in dt.values()}) == 1
+    if t.startswith("Số trung bình của mỗi mẫu"):
+        return all(x["số trung bình"] == so[0] for x in dt.values())
+    if "được tính bởi" in t:
+        tu, mau = re.search(r"\\dfrac\{(.*)\}\{(\d+)\}", t).groups()
+        return F(eval(tu.replace(r"\cdot", "*")), int(mau)) == dt[nhac[0]]["số trung bình"]
+    if "ổn định" in t:
+        if t.startswith("Mẫu số liệu về") and not _ngoai(M2[nhac[0]]):
+            return False
+        do = "khoảng tứ phân vị" if "khoảng tứ phân vị" in t else "phương sai"
+        if "như nhau" in t:
+            return dt[ten[0]][do] == dt[ten[1]][do]
+        chon = nhac[-1]
+        assert re.search(r"nên chọn " + chon + r" để", t)
+        if "kém ổn định" in t and not dt[nhac[0]][do] > dt[kia[nhac[0]]][do]:
+            return False
+        return dt[chon][do] < dt[kia[chon]][do]
+    if len(set(nhac)) == 2:
+        k = next(k for k in ("số trung bình", "trung vị", "khoảng biến thiên") if k in t.lower())
+        a, b = dt[nhac[0]][k], dt[nhac[1]][k]
+        return a > b if "lớn hơn" in t else a < b if "nhỏ hơn" in t else a == b
+    n = len(M2[nhac[0]])
+    if t.startswith("Trung vị"):
+        return so == [n // 2, n // 2 + 1]
+    k = next(k for k in ("Mốt", "Khoảng biến thiên", "Khoảng tứ phân vị") if t.startswith(k))
+    return dt[nhac[0]][k.lower()] == so[0]
+
+
+def _ngoai(Z):
+    q1, _, q3 = _q(Z)
+    return {x for x in Z if x < q1 - F(3, 2) * (q3 - q1) or x > q3 + F(3, 2) * (q3 - q1)}
+
+
+def test_tf_c_hai_mau(monkeypatch):
+    kho, gap, boi_canh, vt_bt = {}, [collections.Counter() for _ in range(4)], set(), collections.Counter()
+    monkeypatch.setattr(M, "TF_baitoan_du", lambda debai, ds, *a: kho.update(de=debai, ds=ds) or "")
+    for seed in range(400):
+        random.seed(seed)
+        M.L10_C5_TF_C_01(1)
+        bang = re.findall(r"\\hline ([^&]*?) \([^()]*\) & (.*?) \\\\ \\hline [^&]*& (.*?) \\\\ \\hline", kho["de"])
+        assert len(bang) == 2
+        M2 = {}
+        for ten, h1, h2 in bang:
+            x, m = [[int(v) for v in re.findall(r"\$(\d+)\$", h)] for h in (h1, h2)]
+            assert len(x) == len(m) <= 6 and x == sorted(set(x))
+            M2[ten[:1].lower() + ten[1:]] = [a for a, b in zip(x, m) for _ in range(b)]
+        A, B = M2.values()
+        a, b = _dac_trung(A), _dac_trung(B)
+        assert len(A) == len(B) == int(re.search(r"\$(\d+)\$", kho["de"]).group(1))
+        assert a["số trung bình"] == b["số trung bình"] and a["khoảng biến thiên"] == b["khoảng biến thiên"]
+        assert _q(A)[0] != _q(B)[0] and _q(A)[2] != _q(B)[2]
+        assert bool(_ngoai(A)) != bool(_ngoai(B))
+        on = a if _ngoai(A) else b                       # mẫu có giá trị bất thường lại tập trung hơn
+        assert on["khoảng tứ phân vị"] == min(a["khoảng tứ phân vị"], b["khoảng tứ phân vị"])
+        assert on["phương sai"] == min(a["phương sai"], b["phương sai"]) and a["phương sai"] != b["phương sai"]
+        vt_bt[bool(_ngoai(A))] += 1
+        boi_canh.add(kho["de"].split("(")[0])
+        for i, y in enumerate(kho["ds"]):
+            nhan = ["\\True" in t for t, _ in y]
+            assert min(nhan.count(True), nhan.count(False)) >= 3 and len({t for t, _ in y}) == len(y)
+            for (t, giai), dung in zip(y, nhan):
+                t = t[1:-1].replace("\\True ", "")
+                assert _dung_hai_mau(t, M2) == dung, (seed, kho["de"], t)
+                assert giai.startswith("Đúng." if dung else "Sai.")
+                gap[i][re.sub(r"\$[^$]*\$", "#", t), dung] += 1
+    assert len(boi_canh) == 6 and min(vt_bt.values()) > 100 and all(len(c) >= 6 for c in gap)

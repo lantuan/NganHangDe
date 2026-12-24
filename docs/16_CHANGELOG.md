@@ -11394,3 +11394,18 @@ Cô Lan yêu cầu. CLAUDE LÀM trên máy Mac, cô kiểm lại.
 - BỔ SUNG ý cho L10_C5_TF_A, TF_B (ý b): ghi nhầm giá trị lớn nhất thì khoảng biến thiên đổi, khoảng tứ phân vị không đổi.
 - Bản Anh của các hàm mới ở chương 4, 5 CHƯA dịch (chờ cô duyệt bản Việt).
 - Test đáp án độc lập: `tests/test_l10_de_ck1_22_12.py`, `tests/test_l10_c5_tf_bang_tan_so.py`.
+
+## 22/12/2026 (tối) - THÊM L10_C5_TF_C_01: Đúng/Sai hai mẫu số liệu cho bằng hai bảng tần số
+
+Cô Lan yêu cầu. Hai mẫu đo cùng một đại lượng, cùng cỡ mẫu (20 hoặc 50), cùng số trung bình, cùng khoảng biến thiên, khác tứ phân vị; đúng một mẫu có giá trị bất thường nhưng lại tập trung hơn. a) NB bài 13 một mẫu; b) TH bài 14 mẫu còn lại; c) VD bài 13 cả hai mẫu; d) VDC bài 14: bên nào ổn định hơn, nên chọn bên nào. Sáu bối cảnh (đường đi học, pin, giao hàng, cà chua, xe buýt, máy rót nước). Bản Anh CHƯA dịch (chờ cô duyệt bản Việt). Test: `tests/test_l10_c5_tf_bang_tan_so.py::test_tf_c_hai_mau`.
+
+## 24/12/2026 - Đưa bộ đề kiểm tra chương 5 lớp 10 (mã 1009-1012) vào ngân hàng: cùng đơn vị kiến thức, khác cách hỏi
+
+Cô Lan yêu cầu ra bộ đề khác cách hỏi để học sinh không học tủ, duyệt đề rồi bảo đưa vào ngân hàng. CLAUDE LÀM trên máy Mac, cô kiểm lại.
+
+- BIẾN THỂ: NB063_MC_A_03 (biết sai số tuyệt đối, tìm số gần đúng); NB085_MC_A_04 (tính số đặc trưng để làm gì); TH074_MC_A_02 (biết Q1 hoặc Q3, tìm số liệu còn thiếu); TH082_MC_A_02, SA_A_02 (tổng bình phương độ lệch và độ lệch chuẩn); VD083_MC_A_02 (đọc hai biểu đồ cột); VD078_MC_A_02, SA_A_03 (từ phần hộp, đếm số nguyên là giá trị bất thường); TF_A_02 (ý d đổi số câu đúng thành số điểm).
+- DẠNG MỚI: VD077_MC_C, SA_C (nhập sai một số liệu thì số đặc trưng nào thay đổi); VD084_MC_C, SA_C (đếm số liệu thuộc đoạn từ số trung bình trừ s đến số trung bình cộng s). Hai dạng này có ghi "boi_canh".
+- Sửa cột "Dang" của NB063_A, NB085_A, TH074_A, TH082_A, VD083_A, TF_A cho bao đủ các biến thể. Không đổi ID cũ, `math_type.py`, Curriculum.
+- Bản Anh của các hàm mới CHƯA dịch (chờ cô duyệt bản Việt).
+- Test đáp án độc lập: `tests/test_l10_c5_hoi_khac_24_12.py`.
+- Cô Lan DUYỆT bản Việt chiều 24/12/2026. Theo yêu cầu của cô, mọi hình biểu đồ hộp VD078 (MC_A, SA_A, TL_A) ghi kí hiệu Q_1, Q_2, Q_3 trên hộp; bản Anh chưa có kí hiệu này, làm khi dịch.

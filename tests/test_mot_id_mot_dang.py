@@ -350,6 +350,13 @@ CHO_PHEP_NHIEU_HAM = {
     "L10_C5_B13_TH074_SA_A",
     "L10_C5_B13_VD078_SA_A",
     "L10_C5_B14_TH081_MC_A",
+    # L10_C5: bien the hoi khac di, tu bo de kiem tra chuong 5 ma 1009-1012 (cô Lan yeu cau 24/12/2026)
+    "L10_C5_B13_TH074_MC_A",  # tim ba tu phan vi / biet Q1 hoac Q3, tim so lieu con thieu
+    "L10_C5_B14_TH082_MC_A",  # tinh tu day so / tu tong binh phuong do lech
+    "L10_C5_B14_TH082_SA_A",
+    "L10_C5_B14_VD083_MC_A",  # hai day so / hai bieu do cot
+    "L10_C5_B13_VD078_MC_A",  # dem cham tren truc / dem so nguyen trong doan
+    "L10_C5_TF_A",            # cong tru nhan chia mau / doi so cau dung thanh so diem
     # L11_C4: bien the _02 sinh tu cau cua Ngan hang de co dinh (cung dang_id voi _01; cô Lan duyet 03/12/2026)
     "L11_C4_B10_NB048_MC_A",
     "L11_C4_B10_NB053_MC_A",
