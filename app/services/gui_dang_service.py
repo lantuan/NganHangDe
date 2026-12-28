@@ -1,6 +1,6 @@
 """GỬI DẠNG - giáo viên gửi hàm Python (do Gem "Soạn dạng" viết) để cô Lan duyệt (28/10/2026).
 
-Luồng (cô Lan chốt): giáo viên dùng Gem Gemini cô chia sẻ -> chép PHIẾU + CODE vào trang /gv/gui-dang ->
+Luồng (cô Lan chốt): giáo viên bấm nút chép lời nhắn, dán vào Gemini (soan_dang_service.py) -> chép PHIẾU + CODE vào trang /gv/gui-dang ->
 bài nằm ở hàng chờ -> cô vào /gv/duyet-dang tải code về máy, chạy thử (scripts/thu_dang_gui.py), tự đưa vào
 ngân hàng như mọi lần rồi bấm "Đã duyệt" hoặc "Trả lại" kèm lời nhắn; giáo viên xem trạng thái ở trang của mình.
 
@@ -26,9 +26,6 @@ THU_MUC = GOC / "data" / "gui_dang"
 # Tài khoản được duyệt: biến môi trường EMAIL_DUYET_DANG (nhiều email cách nhau dấu phẩy).
 NGUOI_DUYET = {e.strip().lower() for e in os.environ.get("EMAIL_DUYET_DANG", "nganhangdetoanchv@gmail.com").split(",")
                if e.strip()}
-
-# Đường liên kết Gem "Soạn dạng" cô chia sẻ (đặt GEM_SOAN_DANG_URL trong .env); trống thì trang không hiện nút.
-GEM_URL = os.environ.get("GEM_SOAN_DANG_URL", "").strip()
 
 TOI_DA_KI_TU_CODE = 200_000
 TOI_DA_KI_TU_PHIEU = 5_000
@@ -63,16 +60,16 @@ def kiem_code(code: str) -> dict:
     try:
         cay = ast.parse(code)
     except SyntaxError as e:
-        raise GuiDangError("Code chưa đúng cú pháp Python (dòng %s: %s). Thầy/cô nhờ Gem sửa lại rồi gửi."
+        raise GuiDangError("Code chưa đúng cú pháp Python (dòng %s: %s). Thầy/cô nhờ Gemini sửa lại rồi gửi."
                            % (e.lineno, e.msg))
     ten = [n.name for n in cay.body if isinstance(n, ast.FunctionDef)]
     ten_ham = [t for t in ten if MAU_TEN_HAM.match(t)]
     if not ten_ham:
         raise GuiDangError("Không thấy hàm nào đặt tên theo ID ngân hàng (ví dụ L10_C3_B6_TH032_MC_H_01). "
-                           "Thầy/cô chép đúng phần code Gem trả về.")
+                           "Thầy/cô chép đúng phần code Gemini trả về.")
     loi = kiem_chuan(cay, ten_ham)
     if loi:
-        raise GuiDangError("Code chưa đúng chuẩn ngân hàng. Thầy/cô chép NGUYÊN các dòng dưới đây gửi lại Gem để sửa, "
+        raise GuiDangError("Code chưa đúng chuẩn ngân hàng. Thầy/cô chép NGUYÊN các dòng dưới đây gửi lại Gemini để sửa, "
                            "rồi dán code mới:\n- " + "\n- ".join(loi))
     canh_bao = sorted({d for d in DANG_NGO if d in code})
     la = [type(n).__name__ for n in cay.body

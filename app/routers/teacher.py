@@ -419,7 +419,7 @@ def kiem_tra_gia_su(request: Request):
 # mọi lần rồi bấm Đã duyệt / Trả lại. Máy chủ KHÔNG chạy code gửi lên.
 # ======================================================
 from fastapi.responses import Response  # noqa: E402
-from app.services import gui_dang_service  # noqa: E402
+from app.services import gui_dang_service, soan_dang_service  # noqa: E402
 
 
 def _trang_gui_dang(request, user, loi=None, nhap=None, da_gui=None):
@@ -431,7 +431,9 @@ def _trang_gui_dang(request, user, loi=None, nhap=None, da_gui=None):
             **_ngu_canh_chung(user),
             "bai_cua_toi": gui_dang_service.danh_sach(gv_id=user.id),
             "trang_thai_ten": gui_dang_service.TRANG_THAI,
-            "loi": loi, "nhap": nhap or {}, "da_gui": da_gui, "gem_url": gui_dang_service.GEM_URL,
+            "loi": loi, "nhap": nhap or {}, "da_gui": da_gui,
+            "ds_bai": soan_dang_service.danh_sach_bai(), "loai_cau": soan_dang_service.LOAI_CAU,
+            "mau_phieu": soan_dang_service.MAU_PHIEU,
             "la_nguoi_duyet": gui_dang_service.la_nguoi_duyet(email),
             "so_cho_duyet": (len(gui_dang_service.danh_sach(trang_thai="cho_duyet"))
                              if gui_dang_service.la_nguoi_duyet(email) else 0),
@@ -446,6 +448,20 @@ def trang_gui_dang(request: Request, da_gui: str | None = None):
     if chan is not None:
         return chan
     return _trang_gui_dang(request, user, da_gui=da_gui)
+
+
+@router.get("/gv/gui-dang/loi-nhan")
+def loi_nhan_soan_dang(request: Request, bai: str = "", loai: str = "MC_SA"):
+    """Lời nhắn soạn dạng để trình duyệt chép rồi mở Gemini (28/12/2026). Web không gọi AI."""
+    user = get_current_user(request)
+    chan = yeu_cau_giao_vien(request, user)
+    if chan is not None:
+        return chan
+    try:
+        return JSONResponse({"van_ban": soan_dang_service.loi_nhan(bai, loai),
+                             "ham_mau": soan_dang_service.ham_mau(loai)})
+    except ValueError as e:
+        return JSONResponse({"loi": str(e)}, status_code=400)
 
 
 @router.post("/gv/gui-dang")

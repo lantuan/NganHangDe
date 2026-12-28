@@ -4,17 +4,9 @@
 
 <h1 class="font-headline-lg text-headline-lg mb-stack-sm">Gửi dạng toán vào ngân hàng chung</h1>
 <p class="font-body-md text-body-md text-on-surface-variant mb-stack-lg">
-Thầy/cô đưa bài toán cho <strong>Gem Soạn dạng</strong> (Gemini), Gem trả về <strong>PHIẾU GỬI DUYỆT</strong> và
-<strong>code Python</strong>. Chép cả hai vào ô dưới rồi bấm Gửi. Bài gửi nằm ở hàng chờ; quản trị chạy thử, duyệt
-rồi mới đưa vào ngân hàng chung. Trạng thái và lời nhắn hiện ở bảng cuối trang.
+Chọn bài, dán đề rồi bấm một nút: web chép sẵn lời nhắn và mở Gemini. Dán lời nhắn vào Gemini, chép kết quả về đây và gửi.
+Quản trị chạy thử, duyệt rồi mới đưa vào ngân hàng chung. Trạng thái và lời nhắn hiện ở bảng cuối trang.
 </p>
-
-{% if gem_url %}
-<p class="mb-stack-lg">
-<a href="{{ gem_url }}" target="_blank" rel="noopener"
-   class="inline-block px-stack-lg py-stack-sm bg-primary-container text-white rounded-full font-label-md text-label-md">Mở Gem Soạn dạng</a>
-</p>
-{% endif %}
 
 {% if la_nguoi_duyet %}
 <p class="mb-stack-lg font-body-md text-body-md">
@@ -34,19 +26,61 @@ rồi mới đưa vào ngân hàng chung. Trạng thái và lời nhắn hiện 
 </div>
 {% endif %}
 
+<section id="soan-dang" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-lg mb-stack-lg flex flex-col gap-stack-md">
+<h2 class="font-headline-md text-headline-md">Bước 1. Nhờ Gemini viết phiếu và code</h2>
+<div class="flex flex-wrap gap-stack-md">
+<label class="font-label-md text-label-md" style="flex:2 1 320px;">Bài học
+<select id="sd-bai" class="mt-stack-sm w-full p-stack-md border border-outline-variant rounded-lg">
+<option value="">Chọn lớp và bài</option>
+{% for c in ds_bai %}
+<optgroup label="Lớp {{ c.lop }} · Chương {{ c.chuong }}. {{ c.ten_chuong }}">
+{% for ma, so, ten in c.bai %}<option value="{{ ma }}">Lớp {{ c.lop }} · Bài {{ so }}. {{ ten }}</option>
+{% endfor %}</optgroup>
+{% endfor %}
+</select>
+</label>
+<label class="font-label-md text-label-md" style="flex:1 1 220px;">Loại câu
+<select id="sd-loai" class="mt-stack-sm w-full p-stack-md border border-outline-variant rounded-lg">
+{% for ma, ten in loai_cau.items() %}<option value="{{ ma }}">{{ ten }}</option>
+{% endfor %}
+</select>
+</label>
+</div>
+<label class="font-label-md text-label-md">Đề bài của thầy/cô (mỗi lần một bài; đề là ảnh thì để trống, đính kèm ảnh trong Gemini)
+<textarea id="sd-de" rows="4" class="mt-stack-sm w-full p-stack-md border border-outline-variant rounded-lg">{{ nhap.de_goc or "" }}</textarea>
+</label>
+<div class="flex flex-wrap items-center gap-stack-md">
+<a id="sd-mo" href="https://gemini.google.com/app" target="_blank" rel="noopener"
+   class="inline-block px-stack-lg py-stack-sm bg-primary-container text-white rounded-full font-label-md text-label-md">Chép lời nhắn và mở Gemini</a>
+<button type="button" id="sd-tai" class="px-stack-md py-stack-sm text-primary-container border border-primary-container rounded-full font-label-md text-label-md">Tải lời nhắn thành tệp</button>
+</div>
+<p id="sd-bao" role="status" aria-live="polite" class="font-body-md text-body-md"></p>
+<ol class="font-body-md text-body-md text-on-surface-variant" style="list-style:decimal;padding-left:1.4em;">
+<li>Trong Gemini: bấm vào ô chat, dán (Cmd + V trên Mac, Ctrl + V trên Windows) rồi gửi. Cần đăng nhập tài khoản Google.</li>
+<li>Gemini trả về phiếu và code: bấm nút Chép ở cuối câu trả lời, quay lại đây làm Bước 2.</li>
+<li>Gemini không nhận hết lời nhắn vì quá dài: bấm Tải lời nhắn thành tệp rồi đính kèm tệp đó vào Gemini.</li>
+</ol>
+</section>
+
 <form method="post" action="/gv/gui-dang"
       class="bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-lg mb-stack-lg flex flex-col gap-stack-md">
-<label class="font-label-md text-label-md">1. Phiếu gửi duyệt (Gem trả về)
-<textarea name="phieu" rows="8" class="mt-stack-sm w-full p-stack-md border border-outline-variant rounded-lg font-mono"
+<h2 class="font-headline-md text-headline-md">Bước 2. Dán kết quả và gửi duyệt</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Dán cả câu trả lời của Gemini vào ô 1, web tự tách phần code xuống ô 2.</p>
+<label class="font-label-md text-label-md">1. Phiếu gửi duyệt (Gemini trả về)
+<textarea id="gd-phieu" name="phieu" rows="8" class="mt-stack-sm w-full p-stack-md border border-outline-variant rounded-lg font-mono"
           style="font-size:13px;" placeholder="PHIẾU GỬI DUYỆT&#10;- Hàm: ...&#10;- Đơn vị kiến thức: ...">{{ nhap.phieu or "" }}</textarea>
 </label>
+<details><summary class="cursor-pointer font-label-md text-label-md text-primary-container">Xem phiếu mẫu</summary>
+<pre id="gd-mau-phieu" class="mt-stack-sm p-stack-md border border-outline-variant rounded-lg font-mono" style="font-size:13px;white-space:pre-wrap;"></pre></details>
 <label class="font-label-md text-label-md">2. Code Python (bắt buộc)
-<textarea name="code" rows="16" required spellcheck="false"
+<textarea id="gd-code" name="code" rows="16" required spellcheck="false"
           class="mt-stack-sm w-full p-stack-md border border-outline-variant rounded-lg font-mono"
           style="font-size:13px;white-space:pre;" placeholder="def L10_C3_B6_TH032_MC_H_01(socau, dang=1):&#10;    ...">{{ nhap.code or "" }}</textarea>
 </label>
+<details id="gd-mau"><summary class="cursor-pointer font-label-md text-label-md text-primary-container">Xem code mẫu</summary>
+<pre id="gd-mau-code" class="mt-stack-sm p-stack-md border border-outline-variant rounded-lg font-mono" style="font-size:12px;max-height:420px;overflow:auto;">Chọn bài và loại câu ở Bước 1 để xem code mẫu đúng loại câu.</pre></details>
 <label class="font-label-md text-label-md">3. Đề gốc của thầy/cô (không bắt buộc)
-<textarea name="de_goc" rows="4" class="mt-stack-sm w-full p-stack-md border border-outline-variant rounded-lg">{{ nhap.de_goc or "" }}</textarea>
+<textarea id="gd-de" name="de_goc" rows="4" class="mt-stack-sm w-full p-stack-md border border-outline-variant rounded-lg">{{ nhap.de_goc or "" }}</textarea>
 </label>
 <div>
 <button type="submit" class="px-stack-lg py-stack-sm bg-primary-container text-white rounded-full font-label-md text-label-md">Gửi duyệt</button>
@@ -82,4 +116,111 @@ rồi mới đưa vào ngân hàng chung. Trạng thái và lời nhắn hiện 
 <p class="font-body-md text-body-md text-on-surface-variant">Thầy/cô chưa gửi bài nào.</p>
 {% endif %}
 
+<script>
+/* Chép lời nhắn soạn dạng rồi mở Gemini (28/12/2026). Lời nhắn tải sẵn khi chọn bài để lúc bấm chép được ngay
+   trong cú bấm (Safari không cho chép sau khi chờ mạng). Web không gọi AI. */
+(function () {
+  const $ = function (id) { return document.getElementById(id); };
+  const bai = $("sd-bai"), loai = $("sd-loai"), de = $("sd-de"), bao = $("sd-bao");
+  let loiNhan = "", lan = 0;
+  $("gd-mau-phieu").textContent = {{ mau_phieu|tojson }};
+
+  function noi(chu, loi) { bao.textContent = chu; bao.style.color = loi ? "#f87171" : ""; }
+
+  async function nap() {
+    const l = ++lan;
+    loiNhan = "";
+    if (!bai.value) { noi("", false); return; }
+    noi("Đang chuẩn bị lời nhắn…", false);
+    try {
+      const r = await fetch("/gv/gui-dang/loi-nhan?bai=" + encodeURIComponent(bai.value) + "&loai=" + encodeURIComponent(loai.value),
+                            { credentials: "same-origin" });
+      if (!r.ok || r.redirected) throw new Error();
+      const j = await r.json();
+      if (l !== lan) return;
+      loiNhan = j.van_ban;
+      $("gd-mau-code").textContent = j.ham_mau;
+      noi("Lời nhắn đã sẵn sàng, bấm nút để chép và mở Gemini.", false);
+    } catch (e) {
+      if (l === lan) noi("Không lấy được lời nhắn. Hãy tải lại trang hoặc đăng nhập lại.", true);
+    }
+  }
+  bai.addEventListener("change", nap);
+  loai.addEventListener("change", nap);
+  if (bai.value) nap();                       /* trình duyệt giữ lựa chọn cũ khi quay lại trang */
+
+  function dayDu() {
+    const d = de.value.trim();
+    return loiNhan + (d || "(xem ảnh đính kèm; chưa thấy ảnh thì hỏi giáo viên gửi đề)") + "\n";
+  }
+  function sanSang() {
+    if (loiNhan) return true;
+    noi(bai.value ? "Lời nhắn chưa tải xong, chờ một chút rồi bấm lại." : "Hãy chọn bài học trước.", true);
+    return false;
+  }
+  function chep(chu) {
+    const o = document.createElement("textarea");
+    o.value = chu;
+    o.style.cssText = "position:fixed;top:0;left:0;opacity:0;";
+    document.body.appendChild(o);
+    o.select();
+    o.setSelectionRange(0, chu.length);
+    let duoc = false;
+    try { duoc = document.execCommand("copy"); } catch (e) { duoc = false; }
+    o.remove();
+    return duoc;
+  }
+  function chuyenDe() { if (de.value.trim()) $("gd-de").value = de.value.trim(); }
+
+  $("sd-mo").addEventListener("click", function (e) {
+    if (!sanSang()) { e.preventDefault(); return; }
+    chuyenDe();
+    if (!chep(dayDu())) {
+      e.preventDefault();
+      noi("Trình duyệt không cho chép. Hãy bấm Tải lời nhắn thành tệp rồi đính kèm tệp vào Gemini.", true);
+      return;
+    }
+    noi(de.value.trim() ? "Đã chép. Sang Gemini dán vào ô chat rồi gửi."
+                        : "Đã chép. Sang Gemini dán vào ô chat, đính kèm ảnh đề rồi gửi.", false);
+  });
+  $("sd-tai").addEventListener("click", function () {
+    if (!sanSang()) return;
+    chuyenDe();
+    const url = URL.createObjectURL(new Blob([dayDu()], { type: "text/plain;charset=utf-8" }));
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "loi_nhan_soan_dang_" + bai.value + ".txt";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 10000);
+    noi("Đã tải tệp. Đính kèm tệp vào Gemini và nhắn: làm theo tệp này.", false);
+  });
+
+  /* Dán cả câu trả lời của Gemini vào ô 1 hoặc ô 2: tự tách phiếu và code */
+  const phieu = $("gd-phieu"), code = $("gd-code"), RAO = String.fromCharCode(96).repeat(3);
+  /* viết bằng mã unicode để bản tiếng Anh không dịch mất chữ cần tìm */
+  const PHIEU = /PHI\u1EBEU G\u1EECI DUY\u1EC6T/i;
+  function tach(e) {
+    const chu = e.target.value;
+    if (!PHIEU.test(chu) || !/^[ \t]*def L1[0-2]_/m.test(chu)) return;
+    let p, c;
+    if (chu.indexOf(RAO) >= 0) {
+      const khuc = chu.split(RAO);            /* chỉ số lẻ là phần nằm trong khối code */
+      c = khuc.filter(function (k, i) { return i % 2 && /^[ \t]*def L1[0-2]_/m.test(k); })
+              .map(function (k) { return k.replace(/^[a-zA-Z]*[ \t]*\r?\n/, "").trimEnd(); }).join("\n\n");
+      p = khuc.filter(function (k) { return PHIEU.test(k) && !/^[ \t]*def L1[0-2]_/m.test(k); })[0] || "";
+    } else {
+      const i = chu.search(/^[ \t]*def L1[0-2]_/m);
+      p = chu.slice(0, i); c = chu.slice(i);
+    }
+    if (!c || !p) return;
+    const dau = p.search(PHIEU);
+    phieu.value = p.slice(dau).replace(/\n\s*Python\s*$/i, "").trim();
+    code.value = c;
+  }
+  phieu.addEventListener("input", tach);
+  code.addEventListener("input", tach);
+})();
+</script>
 {% endblock %}

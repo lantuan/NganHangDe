@@ -11410,3 +11410,12 @@ Cô Lan yêu cầu ra bộ đề khác cách hỏi để học sinh không học
 - Test đáp án độc lập: `tests/test_l10_c5_hoi_khac_24_12.py`.
 - Cô Lan DUYỆT bản Việt chiều 24/12/2026. Theo yêu cầu của cô, mọi hình biểu đồ hộp VD078 (MC_A, SA_A, TL_A) ghi kí hiệu Q_1, Q_2, Q_3 trên hộp; bản Anh chưa có kí hiệu này, làm khi dịch.
 - TF_A_02 ý d): viết lại câu dẫn cách tính điểm (tặng điểm khi bắt đầu thi, cộng điểm mỗi câu đúng) cho học sinh dễ hiểu, theo yêu cầu cô Lan.
+
+## 28/12/2026 (tối) - Gửi dạng: một nút chép lời nhắn và mở Gemini, thay Gem đã bị Google ngừng
+
+Cô Lan phát hiện trang Gửi dạng không còn đường vào Gem. Nguyên nhân: `GEM_SOAN_DANG_URL` trống nên nút không hiện, và Google đã ngừng Gem (xoá 17/12/2026) nên link cũ cũng không mở được. CLAUDE LÀM trên máy Mac, cô kiểm lại.
+
+- THÊM `app/services/soan_dang_service.py` và `GET /gv/gui-dang/loi-nhan`: ghép lời nhắn từ `docs/gem_soan_dang/` (chỉ dẫn, chuẩn hàm, hàm mẫu đúng loại câu) và danh mục ID của bài đã chọn, đọc trực tiếp từ `data/`. Web không gọi AI, không tốn lượt.
+- Trang Gửi dạng: Bước 1 chọn bài, loại câu, dán đề, bấm "Chép lời nhắn và mở Gemini" (hoặc tải lời nhắn thành tệp). Bước 2 dán cả câu trả lời vào ô 1, trang tự tách code xuống ô 2; có phiếu mẫu, code mẫu. Hàng chờ duyệt và cách duyệt giữ nguyên.
+- BỎ `GEM_URL`. Đổi "Gem" thành "Gemini" ở thông báo lỗi, trang Hướng dẫn, `docs/30_HUONG_DAN_SU_DUNG.md`; thêm bản dịch tiếng Anh.
+- Test: `tests/test_soan_dang_28_12.py`.

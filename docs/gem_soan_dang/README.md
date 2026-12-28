@@ -1,4 +1,10 @@
-# Gem "Soạn dạng" - giáo viên đưa đề, Gemini viết hàm Python
+# Soạn dạng bằng Gemini - giáo viên đưa đề, Gemini viết hàm Python
+
+> **Từ 28/12/2026:** Google đã ngừng Gem (xoá hẳn 17/12/2026). Trang **Gửi dạng** nay tự ghép LỜI NHẮN từ các tệp trong
+> thư mục này (`app/services/soan_dang_service.py`), giáo viên bấm **Chép lời nhắn và mở Gemini** rồi dán vào. Danh mục ID
+> lấy trực tiếp từ `data/` nên thêm dạng mới là có ngay, KHÔNG phải xuất lại. Sửa quy tắc thì sửa `chi_dan_gem.md`,
+> `chuan_ham_sinh.md`, `ham_mau.py` rồi `day web`. Phần tạo Gem bên dưới chỉ giữ làm lịch sử; biến
+> `GEM_SOAN_DANG_URL` không còn dùng.
 
 Cô Lan 28/10/2026: giáo viên dùng một Gem Gemini do cô chia sẻ để biến bài toán bình thường thành hàm Python đúng
 chuẩn ngân hàng; giáo viên dán code vào mục **Gửi dạng** trên web; cô tải về máy, chạy thử, duyệt rồi đưa vào

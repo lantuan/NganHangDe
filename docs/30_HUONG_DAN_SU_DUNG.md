@@ -116,20 +116,20 @@ Lưu ý: trong nhật kí, công thức hiện ở dạng mã LaTeX (ví dụ `$
 
 ### 3.5. Gửi dạng toán vào ngân hàng chung (mục Gửi dạng)
 
-Thầy/cô có bài toán hay muốn đưa vào ngân hàng chung: nhờ **Gem Soạn dạng** (trợ lí Gemini do quản trị chia sẻ) viết thành hàm Python đúng chuẩn ngân hàng, rồi gửi lên web. Quản trị chạy thử, duyệt rồi mới đưa vào ngân hàng; sau đó câu được Python tự sinh với số liệu mới mỗi lần ra đề. Web không chạy code thầy/cô gửi và không tốn lượt AI nào của web.
+Thầy/cô có bài toán hay muốn đưa vào ngân hàng chung: nhờ **Gemini** viết thành hàm Python đúng chuẩn ngân hàng (web chép sẵn lời nhắn), rồi gửi lên web. Quản trị chạy thử, duyệt rồi mới đưa vào ngân hàng; sau đó câu được Python tự sinh với số liệu mới mỗi lần ra đề. Web không chạy code thầy/cô gửi và không tốn lượt AI nào của web.
 
-**Bước 1. Nhờ Gem viết code**
+**Bước 1. Nhờ Gemini viết code**
 
-1. Mở **Gem Soạn dạng** bằng đường liên kết quản trị gửi (hoặc nút **Mở Gem Soạn dạng** ở trang Gửi dạng, nếu có). Cần đăng nhập tài khoản Google.
-2. Dán đề bài (gõ chữ hoặc ảnh chụp), ghi rõ lớp và bài nếu Gem hỏi. Mỗi lần một bài toán.
-3. Gem trả về hai phần: **PHIẾU GỬI DUYỆT** (tên hàm, đơn vị kiến thức, dạng mới hay biến thể, bối cảnh, có ngoài yêu cầu cần đạt không) và **code Python**. Thường có cả bản trắc nghiệm (MC) và trả lời ngắn (SA) của cùng dạng.
-4. Đọc phiếu: đơn vị kiến thức phải đúng bài, đúng mức độ. Thấy chưa đúng thì nói lại với Gem (ví dụ "bài này thuộc Bài 6, mức Hiểu") để Gem sửa.
+1. Đăng nhập tài khoản giáo viên, vào **Giáo viên** → **Gửi dạng**. Chọn bài học, loại câu và dán đề bài. Mỗi lần một bài toán.
+2. Bấm **Chép lời nhắn và mở Gemini**. Trong Gemini, dán vào ô chat (đề là ảnh thì đính kèm thêm ảnh) rồi gửi. Cần đăng nhập tài khoản Google.
+3. Gemini trả về hai phần: **PHIẾU GỬI DUYỆT** (tên hàm, đơn vị kiến thức, dạng mới hay biến thể, bối cảnh, có ngoài yêu cầu cần đạt không) và **code Python**. Thường có cả bản trắc nghiệm (MC) và trả lời ngắn (SA) của cùng dạng.
+4. Đọc phiếu: đơn vị kiến thức phải đúng bài, đúng mức độ. Thấy chưa đúng thì nói lại với Gemini (ví dụ "bài này thuộc Bài 6, mức Hiểu") để Gemini sửa.
 
 **Bước 2. Gửi lên web**
 
-1. Đăng nhập tài khoản giáo viên, bấm **Gửi dạng** trên thanh điều hướng.
-2. Chép phiếu vào ô 1, code vào ô 2 (bắt buộc), đề gốc vào ô 3 (không bắt buộc), rồi bấm **Gửi duyệt**.
-3. Gửi được: trang báo **✅ Đã gửi bài ... Bài đang chờ duyệt**. Web chưa nhận: trang hiện **❌ Code chưa đúng chuẩn ngân hàng** kèm danh sách lỗi (ví dụ tên hàm sai chuẩn ID, thiếu socau, gọi hàm sai tham số). Thầy/cô **chép nguyên các dòng lỗi gửi lại Gem**, Gem sửa xong thì dán code mới và gửi lại; nội dung đã dán vẫn giữ nguyên trên trang.
+1. Chép cả câu trả lời của Gemini, dán vào ô 1 ở Bước 2 của trang Gửi dạng: web tự tách code xuống ô 2.
+2. Xem lại phiếu và code (có phiếu mẫu, code mẫu để đối chiếu), rồi bấm **Gửi duyệt**.
+3. Gửi được: trang báo **✅ Đã gửi bài ... Bài đang chờ duyệt**. Web chưa nhận: trang hiện **❌ Code chưa đúng chuẩn ngân hàng** kèm danh sách lỗi (ví dụ tên hàm sai chuẩn ID, thiếu socau, gọi hàm sai tham số). Thầy/cô **chép nguyên các dòng lỗi gửi lại Gemini**, Gemini sửa xong thì dán code mới và gửi lại; nội dung đã dán vẫn giữ nguyên trên trang.
 
 **Bước 3. Theo dõi kết quả**
 
@@ -137,7 +137,7 @@ Thầy/cô có bài toán hay muốn đưa vào ngân hàng chung: nhờ **Gem S
 | --- | --- |
 | **Chờ duyệt** | Quản trị chưa xem. Không cần gửi lại. |
 | **Đã duyệt** | Bài đã vào ngân hàng chung. Lời nhắn thường ghi mã ID cuối cùng của câu. |
-| **Trả lại** | Chưa dùng được. Đọc **lời nhắn của người duyệt**, đưa lời nhắn đó cho Gem sửa, rồi gửi bài mới. |
+| **Trả lại** | Chưa dùng được. Đọc **lời nhắn của người duyệt**, đưa lời nhắn đó cho Gemini sửa, rồi gửi bài mới. |
 
 Bảng **Bài thầy/cô đã gửi** ở cuối trang Gửi dạng ghi lúc gửi, các hàm, trạng thái và lời nhắn của từng bài. Mỗi thầy/cô gửi tối đa 30 bài mỗi ngày.
 
@@ -227,8 +227,8 @@ Ngân Hàng Đề AI cài được như một ứng dụng, **không cần vào 
 | Chọn nhầm vai trò Học sinh / Giáo viên | Vai trò chọn một lần; báo giáo viên phụ trách để đổi lại. |
 | Không thấy mục Cài đặt ứng dụng | Tải lại trang 1–2 lần. iPhone phải dùng **Safari**. Mở link trong Zalo, Facebook, Messenger thì không cài được: mở bằng Chrome hoặc Safari. |
 | Mất mạng khi đang làm bài | Cứ làm tiếp và bấm **Nộp bài**: bài lưu trong máy, có mạng lại sẽ tự nộp. Không đóng trang cho đến khi hiện điểm. |
-| Gửi dạng báo "Code chưa đúng chuẩn ngân hàng" | Chép nguyên các dòng lỗi trên trang gửi lại **Gem Soạn dạng**, Gem sửa xong thì dán code mới và bấm lại **Gửi duyệt**. |
-| Bài gửi bị "Trả lại" | Đọc lời nhắn của người duyệt ở bảng cuối trang Gửi dạng, nhờ Gem sửa theo lời nhắn rồi gửi bài mới. |
+| Gửi dạng báo "Code chưa đúng chuẩn ngân hàng" | Chép nguyên các dòng lỗi trên trang gửi lại **Gemini**, Gemini sửa xong thì dán code mới và bấm lại **Gửi duyệt**. |
+| Bài gửi bị "Trả lại" | Đọc lời nhắn của người duyệt ở bảng cuối trang Gửi dạng, nhờ Gemini sửa theo lời nhắn rồi gửi bài mới. |
 
 Mục **Đánh giá học lực** và ra đề theo năng lực đang xây dựng, chưa dùng được.
 
