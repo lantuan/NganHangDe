@@ -186,7 +186,7 @@ def bang_ma_loi_page(request: Request, chuong: str | None = None, ma: str | None
     if chan is not None:
         return chan
     import re
-    ds = bang_ma_loi_service.cac_chuong()
+    ds = bang_ma_loi_service.cac_chuong(lay_ngon_ngu(request))
     if ma and not re.fullmatch(r"L\d+_C\d+_[A-Z0-9_]+\.\d{2}", ma):
         ma = None
     chuong = "_".join(ma.split("_")[:2]) if ma else _chuong_hop_le(chuong)

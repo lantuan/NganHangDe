@@ -11581,3 +11581,19 @@ Cô Lan: "bảng mã lỗi này để ở trên web luôn, chỗ LỚP, vì mã 
 - Dữ liệu: `GET /gv/lop/ma-loi/data?chuong=`, `GET /gv/lop/ma-loi/mot?ma=`; `app/services/bang_ma_loi_service.py` đọc thẳng `data/ma_loi/*.json`, thêm chương mới thì trang tự có.
 - Mã lỗi ở ba trang Phân tích lớp, Năng lực từng chương, Phân tích học sinh bấm được: hiện hộp tên lỗi, học sinh đã làm gì, cách sửa (`app/static/js/ma_loi.js`). Tên lỗi có công thức được vẽ bằng MathJax.
 - `data/i18n/en_ui.json`: thêm 11 chữ của trang mới. Test: `tests/test_bang_ma_loi_tren_web.py`.
+
+## 30/12/2026 (tiếp) - Mục Lớp bản tiếng Anh không còn lẫn tiếng Việt
+
+Cô Lan: "lỗi nửa tiếng Anh nửa tiếng Việt".
+
+- Dịch 740 mã lỗi (tên, mô tả, cách sửa) và 125 tên đơn vị kiến thức vào `data/i18n/ma_loi_en.json`: đủ chương 2, 4-9 lớp 10 và chương 4 lớp 11. Cột Loại, tên chương, mã .00, .97, .98, .99 cũng có bản tiếng Anh.
+- SỬA LỖI THẬT: khoá tra bản dịch trước đây bỏ tên chương nên 17 mã lớp 11 (bài 10, 11) hiện nhầm tên lỗi lớp 10. Nay tra theo cả chương (`ma_loi_en.khoa_ma_loi`). Thêm bảng mã chương mới thì thêm bản dịch với khoá đầy đủ, ví dụ `L10_C1_B1_001.01`.
+- Dịch 185 chữ giao diện ở các trang mục Lớp. Menu: "Lớp" là Class (trước ghi Grade), "Cài đặt" là Settings (trước ghi Install). Nút đổi giao diện sáng, tối cũng theo ngôn ngữ trang.
+- Test: `tests/test_bang_ma_loi_tren_web.py` báo lỗi khi có mã, đơn vị hoặc chữ giao diện ở mục Lớp chưa dịch.
+
+## 30/12/2026 (tiếp) - Trang Ra đề: phần giải thích thu vào ô nhỏ cạnh con chuột
+
+Cô Lan: "phần giải thích nhìn dài và rối, chỉ để dòng đầu tiên, giải thích hiện ra ở ô nhỏ ngay chỗ con chuột".
+
+- `teacher/ra_de.html`: mỗi lựa chọn chỉ còn dòng đầu và nút "?"; rê chuột vào dòng thì hiện giải thích, chia thành gạch đầu dòng ngắn. Điện thoại chạm nút "?". Tên ô nhập và cách ra đề không đổi.
+- MỚI `static/js/giai_thich.js` dùng chung: bọc `data-gt`, nút `.gt-nut`, nội dung ẩn `.gt-noi`. Chữ mới đã có bản tiếng Anh trong `en_ui.json`.

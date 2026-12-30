@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet"/>
 <link href="/static/css/giao_dien.css?v=20261216b" rel="stylesheet"/>
 <link href="/static/css/chu_de.css?v=20261212b" rel="stylesheet"/>
-<script src="/static/js/chu_de.js?v=20261212b"></script>
+<script src="/static/js/chu_de.js?v=20261230a"></script>
 <style>
 .nav-gv { padding: 4px 2px; border-bottom: 2px solid transparent; }
 .nav-gv-dang { font-weight: 700; border-bottom-color: #d9b872; }
@@ -34,6 +34,8 @@ html:not([data-theme="sang-trong"]) .nav-gv-dang { color: #fff3cf; }
 <div class="flex flex-wrap justify-between items-center gap-stack-sm w-full px-margin-mobile md:px-margin-desktop py-stack-md max-w-7xl mx-auto">
 <a href="/gv" class="font-headline-md text-headline-md font-bold text-primary-container">Ngân Hàng Đề AI · Giáo viên</a>
 {% set _p = (request.url.path if request else "") %}
+{# Từ điển chung dịch "Lớp" là Grade (lớp 10), "Cài đặt" là Install: ở menu nghĩa khác nên ghi riêng #}
+{% set _en = request and (request.query_params.get("lang") or request.cookies.get("lang")) == "en" %}
 {% set _ra_de = _p in ["/gv/ra-de", "/gv/de-da-tao", "/gv/bai-giao", "/gv/nap-de-excel", "/gv/de-chan-doan"] or _p.startswith("/gv/bai-giao/") or _p.startswith("/gv/de-da-tao/") %}
 {% set _lop_pt = _p in ["/gv/lop/phan-tich", "/gv/thong-ke", "/gv/danh-gia", "/gv/phan-tich"] %}
 {% set _lop_hs = _p == "/gv/lop/hoc-sinh" %}
@@ -43,7 +45,7 @@ html:not([data-theme="sang-trong"]) .nav-gv-dang { color: #fff3cf; }
 <a href="/" class="trang-chu-web inline-flex items-center gap-1" title="Về trang chủ Ngân Hàng Đề AI"><span class="material-symbols-outlined" style="font-size:18px">home</span>Trang chủ</a>
 <a href="/gv" class="nav-gv text-on-surface-variant hover:text-primary-container {{ 'nav-gv-dang' if _p == '/gv' }}">Trang chính</a>
 <a href="/gv/ra-de" class="nav-gv text-on-surface-variant hover:text-primary-container {{ 'nav-gv-dang' if _ra_de }}">Ra đề</a>
-<a href="/gv/lop" class="nav-gv text-on-surface-variant hover:text-primary-container {{ 'nav-gv-dang' if _lop }}">Lớp</a>
+<a href="/gv/lop" class="nav-gv text-on-surface-variant hover:text-primary-container {{ 'nav-gv-dang' if _lop }}">{{ "Class" if _en else "Lớp" }}</a>
 <a href="/gv/gia-su" class="nav-gv text-on-surface-variant hover:text-primary-container {{ 'nav-gv-dang' if _gv }}">Giáo viên</a>
 <a href="/huong-dan#giao-vien" class="nav-gv text-on-surface-variant hover:text-primary-container">Hướng dẫn</a>
 {# Hien email dang dang nhap: co the co NHIEU tai khoan trung ten
@@ -52,7 +54,7 @@ html:not([data-theme="sang-trong"]) .nav-gv-dang { color: #fff3cf; }
 {% if email_dang_nhap %}
 <span class="text-on-surface-variant" title="Tài khoản đang đăng nhập">{{ email_dang_nhap }}</span>
 {% endif %}
-<a href="/cai-dat" class="nav-gv text-on-surface-variant hover:text-primary-container">Cài đặt</a>
+<a href="/cai-dat" class="nav-gv text-on-surface-variant hover:text-primary-container">{{ "Settings" if _en else "Cài đặt" }}</a>
 <a href="/logout" class="px-stack-md py-stack-sm text-primary-container border border-primary-container rounded-full hover:bg-surface-container">Đăng xuất</a>
 </nav>
 </div>

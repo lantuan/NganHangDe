@@ -1,7 +1,7 @@
 """Bản tiếng Anh của bảng mã lỗi (ten / mo_ta / cach_sua) và tên đơn vị kiến thức - CLAUDE THEM 13/12/2026, cô Lan duyệt lại.
 
 Từ điển cắt đoạn của i18n_service không dịch được câu có công thức $...$ (cắt ở dấu $), nên mã lỗi dịch NGUYÊN CÂU ở đây,
-tra theo khoá "<bài>_<đơn vị>.<NN>" (vd "B8_040.01") hoặc mã chung "80".."98". Tệp: data/i18n/ma_loi_en.json
+tra theo khoá "<chương>_<bài>_<đơn vị>.<NN>" (vd "L10_C2_B3_022.01"; mục cũ của L10_C4: "B8_040.01") hoặc mã chung "80".."98". Tệp: data/i18n/ma_loi_en.json
 (công thức giữ nguyên từ bảng tiếng Việt). Mã chưa có bản dịch giữ tiếng Việt. Không gọi AI."""
 import json
 import re
@@ -33,7 +33,10 @@ def khoa_ma_loi(ma: str | None) -> str | None:
     if nn in ("97", "98") or 80 <= int(nn) <= 96:
         return nn
     unit = re.sub(r"_(?:NB|TH|VDC|VD)(?=\d)", "_", m.group(1))          # bỏ mức: B8_NB040 -> B8_040
-    return re.sub(r"^L\d+_C\d+_", "", unit) + "." + nn
+    day_du = unit + "." + nn                    # 30/12/2026: số bài, số đơn vị lớp 10 và lớp 11 trùng nhau (B10_050) nên tra kèm chương
+    if day_du in _bang() or not unit.startswith("L10_C4_"):
+        return day_du
+    return re.sub(r"^L\d+_C\d+_", "", unit) + "." + nn             # các mục dịch từ 13/12/2026 (chỉ chương 4 lớp 10) còn dùng khoá ngắn
 
 
 def dich_noi_dung_ma(khoa: str | None) -> dict | None:

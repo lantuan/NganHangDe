@@ -58,7 +58,7 @@
   <div class="pt-hang">
     <label for="khoi">Khối</label>
     <select id="khoi"><option value="">Chọn</option>{% for khoi in danh_sach_lop.keys() %}<option value="{{ khoi }}">{{ khoi }}</option>{% endfor %}</select>
-    <label for="lop">Lớp</label>
+    <label for="lop">{{ "Class" if request and (request.query_params.get("lang") or request.cookies.get("lang")) == "en" else "Lớp" }}</label>
     <select id="lop"><option value="">Tất cả</option></select>
     <label for="bg">Đề</label>
     <select id="bg" style="max-width:300px"><option value="">Đề chẩn đoán có nhiều bạn làm nhất</option></select>

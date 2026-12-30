@@ -489,7 +489,132 @@
   "L10_C4_B11_058": "Unit 058 (Lesson 11): Carry out the dot product of two vectors.",
   "L10_C4_B11_059": "Unit 059 (Lesson 11): Describe the properties of the dot product.",
   "L10_C4_B11_060": "Unit 060 (Lesson 11): Use vectors and vector operations to explain some phenomena related to Physics and Chemistry.",
-  "L10_C4_B11_061": "Unit 061 (Lesson 11): Apply knowledge of vectors to solve some geometry problems and some real-life problems."
+  "L10_C4_B11_061": "Unit 061 (Lesson 11): Apply knowledge of vectors to solve some geometry problems and some real-life problems.",
+  "L10_C2_B3_022": "Unit 022 (Lesson 3): Recognise a linear inequality in two unknowns.",
+  "L10_C2_B3_023": "Unit 023 (Lesson 3): Recognise solutions and the solution set of a linear inequality in two unknowns.",
+  "L10_C2_B3_024": "Unit 024 (Lesson 3): Recognise points in the solution region of a linear inequality in two unknowns from its graph.",
+  "L10_C2_B3_025": "Unit 025 (Lesson 3): Understand linear inequalities in two unknowns through real-life examples.",
+  "L10_C2_B4_026": "Unit 026 (Lesson 4): Recognise a system of linear inequalities in two unknowns.",
+  "L10_C2_B4_027": "Unit 027 (Lesson 4): Represent the solution region of a system of linear inequalities in two unknowns on the coordinate plane.",
+  "L10_C2_B4_028": "Unit 028 (Lesson 4): Apply linear inequalities and systems of linear inequalities in two unknowns to real-life problems.",
+  "L10_C5_B12_062": "Unit 062 (Lesson 12): Recognise the concept of an approximate number.",
+  "L10_C5_B12_063": "Unit 063 (Lesson 12): Recognise the concept of absolute error.",
+  "L10_C5_B12_064": "Unit 064 (Lesson 12): Recognise the concept of the precision of an approximate number.",
+  "L10_C5_B12_065": "Unit 065 (Lesson 12): Recognise the concept of relative error.",
+  "L10_C5_B12_066": "Unit 066 (Lesson 12): Determine an approximation of a number with a given precision.",
+  "L10_C5_B12_067": "Unit 067 (Lesson 12): Write an approximate number in standard form.",
+  "L10_C5_B12_068": "Unit 068 (Lesson 12): Determine the relative error of an approximate number.",
+  "L10_C5_B12_069": "Unit 069 (Lesson 12): Round an approximate number according to a given precision.",
+  "L10_C5_B12_070": "Unit 070 (Lesson 12): Detect and explain inaccurate data using simple mathematical relations between represented data.",
+  "L10_C5_B12_071": "Unit 071 (Lesson 12): Use a calculator to compute with approximate numbers.",
+  "L10_C5_B13_072": "Unit 072 (Lesson 13): Find measures of central tendency of ungrouped data: the mean.",
+  "L10_C5_B13_073": "Unit 073 (Lesson 13): Find measures of central tendency of ungrouped data: the median.",
+  "L10_C5_B13_074": "Unit 074 (Lesson 13): Find measures of central tendency of ungrouped data: quartiles.",
+  "L10_C5_B13_075": "Unit 075 (Lesson 13): Find measures of central tendency of ungrouped data: the mode.",
+  "L10_C5_B13_076": "Unit 076 (Lesson 13): Explain the meaning and role of measures of central tendency in real situations.",
+  "L10_C5_B13_077": "Unit 077 (Lesson 13): Draw conclusions from the meaning of measures of central tendency.",
+  "L10_C5_B13_078": "Unit 078 (Lesson 13): Identify outliers of a data set from a box plot.",
+  "L10_C5_B14_079": "Unit 079 (Lesson 14): Find measures of spread of ungrouped data: the range.",
+  "L10_C5_B14_080": "Unit 080 (Lesson 14): Find measures of spread of ungrouped data: the interquartile range.",
+  "L10_C5_B14_081": "Unit 081 (Lesson 14): Find measures of spread of ungrouped data: the variance.",
+  "L10_C5_B14_082": "Unit 082 (Lesson 14): Find measures of spread of ungrouped data: the standard deviation.",
+  "L10_C5_B14_083": "Unit 083 (Lesson 14): Explain the meaning and role of measures of spread in real situations.",
+  "L10_C5_B14_084": "Unit 084 (Lesson 14): Draw conclusions from the meaning of measures of spread.",
+  "L10_C5_B14_085": "Unit 085 (Lesson 14): Recognise links between statistics and other subjects in Grade 10 and real life.",
+  "L10_C6_B15_086": "Unit 086 (Lesson 15): Recognise real-life models (tables, graphs, formulas) that lead to the concept of a function.",
+  "L10_C6_B15_087": "Unit 087 (Lesson 15): Recognise the concepts of function, domain and range.",
+  "L10_C6_B15_088": "Unit 088 (Lesson 15): Describe the ways to give a function: by a table, a graph or a formula.",
+  "L10_C6_B15_089": "Unit 089 (Lesson 15): Recognise the graph of a function.",
+  "L10_C6_B15_090": "Unit 090 (Lesson 15): Explain properties of a function from its graph: intervals of increase and decrease.",
+  "L10_C6_B15_091": "Unit 091 (Lesson 15): Explain properties of a function from its graph: greatest and least values on an interval.",
+  "L10_C6_B15_092": "Unit 092 (Lesson 15): Apply functions to real-life problems.",
+  "L10_C6_B16_093": "Unit 093 (Lesson 16): Make a table of values of a quadratic function.",
+  "L10_C6_B16_094": "Unit 094 (Lesson 16): Make a variation table of a quadratic function.",
+  "L10_C6_B16_095": "Unit 095 (Lesson 16): Draw the graph of a quadratic function.",
+  "L10_C6_B16_096": "Unit 096 (Lesson 16): Recognise basic properties of a parabola: vertex and axis of symmetry.",
+  "L10_C6_B16_097": "Unit 097 (Lesson 16): Recognise properties of a quadratic function from its graph.",
+  "L10_C6_B16_098": "Unit 098 (Lesson 16): Apply quadratic functions and their graphs to real-life problems.",
+  "L10_C6_B17_099": "Unit 099 (Lesson 17): Recognise a quadratic trinomial.",
+  "L10_C6_B17_100": "Unit 100 (Lesson 17): Determine the sign of a quadratic trinomial.",
+  "L10_C6_B17_101": "Unit 101 (Lesson 17): Solve a quadratic inequality in one unknown.",
+  "L10_C6_B17_102": "Unit 102 (Lesson 17): Explain the solution interval of a quadratic inequality in one unknown from the graph of the quadratic function.",
+  "L10_C6_B17_103": "Unit 103 (Lesson 17): Apply quadratic inequalities in one unknown to real-life problems.",
+  "L10_C6_B18_104": "Unit 104 (Lesson 18): Solve radical equations of the form $\\sqrt{ax^2+bx+c}=\\sqrt{dx^2+ex+f}$.",
+  "L10_C6_B18_105": "Unit 105 (Lesson 18): Solve radical equations of the form $\\sqrt{ax^2+bx+c}=dx+e$.",
+  "L10_C7_B19_106": "Unit 106 (Lesson 19): Describe the general and parametric equations of a line in the coordinate plane.",
+  "L10_C7_B19_107": "Unit 107 (Lesson 19): Find the equation of a line in the coordinate plane from the elements that determine it.",
+  "L10_C7_B19_108": "Unit 108 (Lesson 19): Explain the link between graphs of linear functions and lines in the coordinate plane.",
+  "L10_C7_B20_109": "Unit 109 (Lesson 20): Establish conditions for two lines to intersect, be parallel, coincide or be perpendicular using coordinates.",
+  "L10_C7_B20_110": "Unit 110 (Lesson 20): Find the distance from a point to a line using coordinates.",
+  "L10_C7_B20_111": "Unit 111 (Lesson 20): Find the angle between two lines using coordinates.",
+  "L10_C7_B21_112": "Unit 112 (Lesson 21): Find the equation of a circle from its centre and radius.",
+  "L10_C7_B21_113": "Unit 113 (Lesson 21): Find the equation of a circle from three points on it.",
+  "L10_C7_B21_114": "Unit 114 (Lesson 21): Find the equation of a circle from indirect conditions.",
+  "L10_C7_B21_115": "Unit 115 (Lesson 21): Determine the centre and radius of a circle from its equation.",
+  "L10_C7_B21_116": "Unit 116 (Lesson 21): Find the equation of the tangent to a circle at a given point of contact.",
+  "L10_C7_B21_117": "Unit 117 (Lesson 21): Apply equations of circles to real-life problems.",
+  "L10_C7_B22_118": "Unit 118 (Lesson 22): Recognise the three conics (ellipse, hyperbola, parabola) geometrically.",
+  "L10_C7_B22_119": "Unit 119 (Lesson 22): Recognise the canonical equations of the three conics in the coordinate plane.",
+  "L10_C7_B22_120": "Unit 120 (Lesson 22): Find the canonical equation of an ellipse from its basic elements.",
+  "L10_C7_B22_121": "Unit 121 (Lesson 22): Find the canonical equation of a hyperbola from its basic elements.",
+  "L10_C7_B22_122": "Unit 122 (Lesson 22): Find the canonical equation of a parabola from its basic elements.",
+  "L10_C7_B22_123": "Unit 123 (Lesson 22): Solve real-life problems involving the three conics.",
+  "L10_C7_B22_124": "Unit 124 (Lesson 22): Apply coordinate methods in the plane to real-life problems.",
+  "L10_C8_B23_125": "Unit 125 (Lesson 23): Explain the addition rule through real-life examples.",
+  "L10_C8_B23_126": "Unit 126 (Lesson 23): Explain the multiplication rule through real-life examples.",
+  "L10_C8_B23_127": "Unit 127 (Lesson 23): Use the addition rule to solve counting problems.",
+  "L10_C8_B23_128": "Unit 128 (Lesson 23): Use the multiplication rule to solve counting problems.",
+  "L10_C8_B23_129": "Unit 129 (Lesson 23): Use tree diagrams in simple counting problems.",
+  "L10_C8_B23_130": "Unit 130 (Lesson 23): Apply the addition and multiplication rules in real situations.",
+  "L10_C8_B24_131": "Unit 131 (Lesson 24): Recognise the concept of a permutation.",
+  "L10_C8_B24_132": "Unit 132 (Lesson 24): Recognise the concept of a k-permutation (arrangement).",
+  "L10_C8_B24_133": "Unit 133 (Lesson 24): Recognise the concept of a combination.",
+  "L10_C8_B24_134": "Unit 134 (Lesson 24): Compute numbers of permutations, arrangements and combinations by formula.",
+  "L10_C8_B24_135": "Unit 135 (Lesson 24): Compute numbers of permutations with a calculator.",
+  "L10_C8_B24_136": "Unit 136 (Lesson 24): Compute numbers of arrangements with a calculator.",
+  "L10_C8_B24_137": "Unit 137 (Lesson 24): Compute numbers of combinations with a calculator.",
+  "L10_C8_B24_138": "Unit 138 (Lesson 24): Apply permutations, arrangements and combinations to real-life counting problems.",
+  "L10_C8_B25_139": "Unit 139 (Lesson 25): Expand the binomial (a + b)^n for n = 4.",
+  "L10_C8_B25_140": "Unit 140 (Lesson 25): Expand the binomial (a + b)^n for n = 5.",
+  "L10_C8_B25_141": "Unit 141 (Lesson 25): Find the coefficient of x^k in the binomial expansion of (a + b)^n.",
+  "L10_C9_B26_142": "Unit 142 (Lesson 26): Recognise basic concepts of probability: random experiment.",
+  "L10_C9_B26_143": "Unit 143 (Lesson 26): Recognise basic concepts of probability: sample space.",
+  "L10_C9_B26_144": "Unit 144 (Lesson 26): Recognise basic concepts of probability: event.",
+  "L10_C9_B26_145": "Unit 145 (Lesson 26): Recognise basic concepts of probability: impossible event.",
+  "L10_C9_B26_146": "Unit 146 (Lesson 26): Recognise basic concepts of probability: certain event.",
+  "L10_C9_B26_147": "Unit 147 (Lesson 26): Recognise basic concepts of probability: complementary event.",
+  "L10_C9_B26_148": "Unit 148 (Lesson 26): Recognise the principle of small probability.",
+  "L10_C9_B26_149": "Unit 149 (Lesson 26): Recognise the classical definition of probability.",
+  "L10_C9_B26_150": "Unit 150 (Lesson 26): Describe the sample space and the sets representing events in simple experiments.",
+  "L10_C9_B27_151": "Unit 151 (Lesson 27): Find the probability of an event in simple experiments by the classical definition.",
+  "L10_C9_B27_152": "Unit 152 (Lesson 27): Find the probability of the complementary event.",
+  "L10_C9_B27_153": "Unit 153 (Lesson 27): Describe the basic properties of probability.",
+  "L10_C9_B27_154": "Unit 154 (Lesson 27): Find probabilities in repeated experiments using tree diagrams.",
+  "L10_C9_B27_155": "Unit 155 (Lesson 27): Apply the classical definition of probability to simple real-life problems.",
+  "L11_C4_B10_048": "Unit 048 (Lesson 10): Recognise basic incidence relations between points, lines and planes in space.",
+  "L11_C4_B10_049": "Unit 049 (Lesson 10): Describe three ways to determine a plane: three non-collinear points; a line and a point not on it; two intersecting lines.",
+  "L11_C4_B10_050": "Unit 050 (Lesson 10): Determine the intersection of two planes.",
+  "L11_C4_B10_051": "Unit 051 (Lesson 10): Determine the intersection of a line and a plane.",
+  "L11_C4_B10_052": "Unit 052 (Lesson 10): Apply properties of intersections of planes, and of lines and planes, to exercises.",
+  "L11_C4_B10_053": "Unit 053 (Lesson 10): Recognise pyramids and tetrahedra.",
+  "L11_C4_B10_054": "Unit 054 (Lesson 10): Use lines and planes in space to describe real-life images.",
+  "L11_C4_B11_055": "Unit 055 (Lesson 11): Recognise relative positions of two lines in space: coincident, parallel, intersecting, skew.",
+  "L11_C4_B11_056": "Unit 056 (Lesson 11): Explain basic properties of two parallel lines in space.",
+  "L11_C4_B11_057": "Unit 057 (Lesson 11): Use parallel lines to describe real-life images.",
+  "L11_C4_B12_058": "Unit 058 (Lesson 12): Recognise a line parallel to a plane.",
+  "L11_C4_B12_059": "Unit 059 (Lesson 12): Explain the condition for a line to be parallel to a plane.",
+  "L11_C4_B12_060": "Unit 060 (Lesson 12): Explain basic properties of a line parallel to a plane.",
+  "L11_C4_B12_061": "Unit 061 (Lesson 12): Use lines parallel to planes to describe real-life images.",
+  "L11_C4_B13_062": "Unit 062 (Lesson 13): Recognise two parallel planes in space.",
+  "L11_C4_B13_063": "Unit 063 (Lesson 13): Explain the condition for two planes to be parallel.",
+  "L11_C4_B13_064": "Unit 064 (Lesson 13): Explain basic properties of two parallel planes.",
+  "L11_C4_B13_065": "Unit 065 (Lesson 13): Explain Thales' theorem in space.",
+  "L11_C4_B13_066": "Unit 066 (Lesson 13): Explain basic properties of prisms and parallelepipeds.",
+  "L11_C4_B13_067": "Unit 067 (Lesson 13): Use parallelism to describe real-life images.",
+  "L11_C4_B14_068": "Unit 068 (Lesson 14): Recognise parallel projection and its basic properties.",
+  "L11_C4_B14_069": "Unit 069 (Lesson 14): Determine the image of a point, segment, triangle or circle under a parallel projection.",
+  "L11_C4_B14_070": "Unit 070 (Lesson 14): Draw representations of some simple solids.",
+  "L11_C4_B14_071": "Unit 071 (Lesson 14): Use parallel projection to describe real-life images."
  },
  "91": {
   "ten": "Letting the denominator be 0 (forgetting the condition that it is nonzero)",
@@ -520,5 +645,3705 @@
   "ten": "Rounding incorrectly or too early",
   "mo_ta": "Wrong last digit, wrong place value, or rounding an intermediate result.",
   "cach_sua": "Keep exact values in the calculator until the last step, then round once to the required place."
+ },
+ "L10_C4_B7_037.06": {
+  "ten": "Misremembering vector, line of support, zero vector",
+  "mo_ta": "Treating a vector as an ordinary segment, or confusing the line of support with the segment or the length.",
+  "cach_sua": "A vector is a directed line segment; its line of support passes through the start and end points; its length is the distance between those two points."
+ },
+ "L10_C4_B8_040.05": {
+  "ten": "Wrong locus from an equality of vector lengths",
+  "mo_ta": "Not reducing each side to a single vector.",
+  "cach_sua": "Reduce to $MP = MQ$ (perpendicular bisector of $PQ$) or $MP = r$ (circle with centre $P$, radius $r$)."
+ },
+ "L10_C4_B8_040.06": {
+  "ten": "Confusing sin and cos when resolving weight on a slope",
+  "mo_ta": "Using $P\\cos\\alpha$ or $P\\tan\\alpha$ for the component parallel to the slope.",
+  "cach_sua": "On a slope of angle $\\alpha$: the parallel component is $P\\sin\\alpha$, the perpendicular component is $P\\cos\\alpha$."
+ },
+ "L10_C4_B8_040.07": {
+  "ten": "Missing the last step of the problem",
+  "mo_ta": "Not subtracting the people already there, or working out only one of the two cases.",
+  "cach_sua": "Reread the question: does it ask for the extra number or the total, the difference or each value?"
+ },
+ "L10_C4_B8_040.08": {
+  "ten": "Ignoring the angle of the slope",
+  "mo_ta": "Taking the whole weight as the pulling force.",
+  "cach_sua": "To pull an object up a slope you only need to balance the component parallel to the slope."
+ },
+ "L10_C4_B8_040.09": {
+  "ten": "Ignoring the angle between the rope and the slope",
+  "mo_ta": "Treating every pulling force as parallel to the slope.",
+  "cach_sua": "Only the component of the pull parallel to the slope moves the object up."
+ },
+ "L10_C4_B8_042.04": {
+  "ten": "Mixing up the names of the properties of vector addition",
+  "mo_ta": "Confusing the commutative, associative and zero-vector properties.",
+  "cach_sua": "Commutative: swap the two terms. Associative: regroup the terms. Adding the zero vector: the result does not change."
+ },
+ "L10_C4_B9_043.04": {
+  "ten": "Adding or subtracting lengths directly",
+  "mo_ta": "Taking $\\left|h\\vec{u} + k\\vec{v}\\right|$ as the sum of the two lengths.",
+  "cach_sua": "Construct the sum vector; if $\\vec{u} \\perp \\vec{v}$, use the Pythagorean theorem."
+ },
+ "L10_C4_B9_043.05": {
+  "ten": "Forgetting the square root",
+  "mo_ta": "Giving the sum of squares as the length.",
+  "cach_sua": "After finding the square of the length, take the square root."
+ },
+ "L10_C4_B10_050.05": {
+  "ten": "Swapping the $x$- and $y$-coordinates",
+  "mo_ta": "Writing or reading the coordinates in the wrong order.",
+  "cach_sua": "Write the $x$-coordinate first, then the $y$-coordinate."
+ },
+ "L10_C4_B10_050.06": {
+  "ten": "Wrong vector equality for a parallelogram",
+  "mo_ta": "Using $\\overrightarrow{AB} = \\overrightarrow{CD}$ or the wrong order of vertices.",
+  "cach_sua": "$ABCD$ is a parallelogram when $\\overrightarrow{AB} = \\overrightarrow{DC}$."
+ },
+ "L10_C4_B10_052.03": {
+  "ten": "Swapping two components or two coefficients",
+  "mo_ta": "Confusing $x$ with $y$, or the coefficient of one vector with that of the other.",
+  "cach_sua": "Write one equation for the $x$-coordinates and one for the $y$-coordinates."
+ },
+ "L10_C4_B10_052.04": {
+  "ten": "Inverting the ratio of two collinear vectors",
+  "mo_ta": "From $\\vec{u} = k\\vec{v}$ writing $\\vec{v} = k\\vec{u}$.",
+  "cach_sua": "If $\\vec{u} = k\\vec{v}$ then $\\vec{v} = \\dfrac{1}{k}\\vec{u}$ with $k \\ne 0$."
+ },
+ "L10_C4_B10_052.05": {
+  "ten": "Wrong form for a point on an axis",
+  "mo_ta": "Taking $y = 0$ for a point on $Oy$.",
+  "cach_sua": "A point on $Ox$ has the form $\\left(x; 0\\right)$; a point on $Oy$ has the form $\\left(0; y\\right)$."
+ },
+ "L10_C4_B10_054.04": {
+  "ten": "Forgetting the square root when finding a length",
+  "mo_ta": "Giving the square of the length as the answer.",
+  "cach_sua": "$AB = \\sqrt{\\left(x_B - x_A\\right)^2 + \\left(y_B - y_A\\right)^2}$."
+ },
+ "L10_C4_B10_054.05": {
+  "ten": "Using the $x$-coordinate of a given point or midpoint directly",
+  "mo_ta": "Not using a reflected point or a projection.",
+  "cach_sua": "If two points are on the same side of the axis, reflect one of them and join; for a sum of vectors, use the midpoint."
+ },
+ "L10_C4_B10_054.06": {
+  "ten": "Confusing horizontal and vertical distance",
+  "mo_ta": "Using the difference of $x$-coordinates instead of $y$-coordinates.",
+  "cach_sua": "For a line parallel to $Ox$ the distance is the difference of $y$-coordinates; parallel to $Oy$, the difference of $x$-coordinates."
+ },
+ "L10_C4_B10_055.03": {
+  "ten": "Swapping the $x$- and $y$-coordinates",
+  "mo_ta": "Writing or computing one coordinate in place of the other.",
+  "cach_sua": "Work out $x$ and $y$ separately, then write them in the right order."
+ },
+ "L10_C4_B10_055.04": {
+  "ten": "Forgetting to multiply by time",
+  "mo_ta": "Adding the velocity vector only once.",
+  "cach_sua": "After $t$ hours: $x = x_0 + v_1t$, $y = y_0 + v_2t$."
+ },
+ "L10_C4_B10_055.05": {
+  "ten": "Forgetting to add the starting point",
+  "mo_ta": "Giving the displacement as the position.",
+  "cach_sua": "Position equals starting point plus displacement."
+ },
+ "L10_C4_B10_056.04": {
+  "ten": "Answering with the wrong segment",
+  "mo_ta": "The calculation is right but the length given is that of the remaining part.",
+  "cach_sua": "Check the name of the segment in the question."
+ },
+ "L10_C4_B11_058.05": {
+  "ten": "Missing a term when expanding a dot product",
+  "mo_ta": "Taking only one product of the sum.",
+  "cach_sua": "$\\overrightarrow{AM} \\cdot \\overrightarrow{BC}$: write both in terms of two side vectors, then multiply out every term."
+ },
+ "L10_C4_B11_059.04": {
+  "ten": "Forgetting the square in $\\vec{a} \\cdot \\vec{a}$",
+  "mo_ta": "Writing $\\vec{a} \\cdot \\vec{a} = \\left|\\vec{a}\\right|$.",
+  "cach_sua": "$\\vec{a} \\cdot \\vec{a} = \\left|\\vec{a}\\right|^2$."
+ },
+ "L10_C4_B11_059.05": {
+  "ten": "Adding or subtracting lengths directly",
+  "mo_ta": "Taking $\\left|3\\vec{a} - \\vec{b}\\right|$ as the sum or difference of the lengths.",
+  "cach_sua": "Square and expand: $\\left|3\\vec{a} - \\vec{b}\\right|^2 = 9\\vec{a}^2 - 6\\vec{a} \\cdot \\vec{b} + \\vec{b}^2$."
+ },
+ "L10_C4_B11_059.06": {
+  "ten": "Forgetting the square root",
+  "mo_ta": "Giving the square of the length as the length.",
+  "cach_sua": "After finding $\\left|\\vec{u}\\right|^2$, take the square root."
+ },
+ "L10_C4_B11_060.05": {
+  "ten": "Forgetting the square root for the resultant force",
+  "mo_ta": "Giving the square of the magnitude as the answer.",
+  "cach_sua": "After finding $F^2$, take the square root."
+ },
+ "L10_C4_B11_060.06": {
+  "ten": "Wrong formula for work",
+  "mo_ta": "Leaving out cos, or using the wrong angle between the force and the direction of motion.",
+  "cach_sua": "$A = F \\cdot d \\cdot \\cos\\left(\\overrightarrow{F}, \\overrightarrow{d}\\right)$."
+ },
+ "L10_C4_B11_060.07": {
+  "ten": "Leaving out a force",
+  "mo_ta": "Finding the work of only one of the two forces.",
+  "cach_sua": "List all the forces, then add the work of each one."
+ },
+ "L10_C4_B11_061.04": {
+  "ten": "Wrong locus",
+  "mo_ta": "Wrong centre, or confusing a circle with a perpendicular bisector.",
+  "cach_sua": "Reduce to $MI^2 = k$: the locus is the circle with centre $I$ and radius $\\sqrt{k}$."
+ },
+ "L10_C4_B11_061.05": {
+  "ten": "Forgetting the square root when finding the radius",
+  "mo_ta": "Giving $R^2$ as the radius.",
+  "cach_sua": "If $MI^2 = k$ then $R = \\sqrt{k}$."
+ },
+ "L10_C4_B11_061.06": {
+  "ten": "Forgetting to divide by the sum of the ratio",
+  "mo_ta": "Decomposing the vector without the denominator.",
+  "cach_sua": "If $M$ is on $BC$ with $BM : MC = m : n$ then $\\overrightarrow{AM} = \\dfrac{n\\overrightarrow{AB} + m\\overrightarrow{AC}}{m + n}$."
+ },
+ "L10_C2_B3_022.01": {
+  "ten": "Not noticing a higher-degree term",
+  "mo_ta": "Treating an inequality containing $x^2$, $y^2$ or $x^3$ as linear.",
+  "cach_sua": "In a linear inequality in two unknowns, $x$ and $y$ appear only to the power $1$."
+ },
+ "L10_C2_B3_022.02": {
+  "ten": "Not noticing a product of the two unknowns",
+  "mo_ta": "Treating an inequality with $xy$, or a product of two expressions in the unknowns, as linear.",
+  "cach_sua": "The term $xy$ has degree $2$; expand products before deciding."
+ },
+ "L10_C2_B3_022.04": {
+  "ten": "Rejecting an inequality with one unknown missing",
+  "mo_ta": "Thinking that $ax + c \\ge 0$ is not a linear inequality in two unknowns.",
+  "cach_sua": "The form $ax + by \\ge c$ only needs $a$ and $b$ not both $0$, so one unknown may be missing."
+ },
+ "L10_C2_B3_022.05": {
+  "ten": "Deciding before simplifying",
+  "mo_ta": "Seeing brackets, or unknowns on both sides, and saying the form is wrong.",
+  "cach_sua": "Expand, collect terms into the form $ax + by \\ge c$, then decide."
+ },
+ "L10_C2_B3_022.06": {
+  "ten": "Not knowing the definition of a linear inequality in two unknowns",
+  "mo_ta": "Rejecting an inequality that is already in the right form.",
+  "cach_sua": "The form is $ax + by < c$ (or $>, \\le, \\ge$) with $a$, $b$ not both $0$."
+ },
+ "L10_C2_B3_023.01": {
+  "ten": "Sign error when substituting",
+  "mo_ta": "Dropping a minus sign, or changing the sign of the term $by$.",
+  "cach_sua": "Put negative numbers in brackets: $a\\cdot\\left(x_0\\right) + b\\cdot\\left(y_0\\right)$."
+ },
+ "L10_C2_B3_023.02": {
+  "ten": "Swapping the $x$- and $y$-coordinates",
+  "mo_ta": "Substituting the $y$-coordinate for $x$ and the $x$-coordinate for $y$.",
+  "cach_sua": "In $\\left(x_0; y_0\\right)$ the first number replaces $x$ and the second replaces $y$."
+ },
+ "L10_C2_B3_023.03": {
+  "ten": "Adding the right-hand side of the inequality",
+  "mo_ta": "Computing $F\\left(x_0; y_0\\right) + c$.",
+  "cach_sua": "$F$ is only the given expression; do not add the constant from the inequality."
+ },
+ "L10_C2_B3_024.01": {
+  "ten": "Taking the wrong half-plane",
+  "mo_ta": "Choosing the half-plane that does not satisfy the inequality.",
+  "cach_sua": "Substitute a point not on the boundary (usually $O$) to see which half-plane works."
+ },
+ "L10_C2_B3_024.02": {
+  "ten": "Confusing boundary included and not included",
+  "mo_ta": "Not distinguishing $\\le, \\ge$ (boundary included, solid line) from $<, >$ (boundary excluded, dashed line).",
+  "cach_sua": "With $\\le, \\ge$ points on the boundary belong to the region; with $<, >$ they do not."
+ },
+ "L10_C2_B3_024.03": {
+  "ten": "Wrong boundary line",
+  "mo_ta": "Wrong axis intercepts, wrong sign of a coefficient, or wrong right-hand side.",
+  "cach_sua": "Find two points on $ax + by = c$, usually the axis intercepts, then check them."
+ },
+ "L10_C2_B3_024.04": {
+  "ten": "Wrong check of whether a point is in the region",
+  "mo_ta": "Substituting incorrectly or misreading the resulting statement.",
+  "cach_sua": "Substitute the coordinates; if the statement is true, the point is in the region."
+ },
+ "L10_C2_B3_025.01": {
+  "ten": "Reversing limit words",
+  "mo_ta": "Writing $\\ge$ for “at most”, “no more than”, or $\\le$ for “at least”, “minimum”.",
+  "cach_sua": "“At most”, “no more than” means $\\le$; “at least”, “minimum” means $\\ge$."
+ },
+ "L10_C2_B3_025.02": {
+  "ten": "Swapping the coefficients of the two unknowns",
+  "mo_ta": "Attaching the data of one quantity to the other.",
+  "cach_sua": "Write down what $x$ and $y$ stand for, then match each number to its quantity."
+ },
+ "L10_C2_B3_025.03": {
+  "ten": "Confusing strict and non-strict signs",
+  "mo_ta": "Writing $<$ for “no more than”, or $\\le$ for “less than”.",
+  "cach_sua": "“No more than” allows equality, so use $\\le$; “less than” uses $<$."
+ },
+ "L10_C2_B3_025.04": {
+  "ten": "Wrong right-hand side",
+  "mo_ta": "Using the limit of another condition, not subtracting the fixed part, or not converting units.",
+  "cach_sua": "The right-hand side is the limit of the condition itself, after converting units and moving the fixed part."
+ },
+ "L10_C2_B3_025.05": {
+  "ten": "Leaving out a condition",
+  "mo_ta": "Using only one unknown and dropping the other.",
+  "cach_sua": "Reread the problem and substitute the condition on the other unknown before solving."
+ },
+ "L10_C2_B3_025.06": {
+  "ten": "Rounding up when finding a maximum",
+  "mo_ta": "Taking the next integer up when the result is not whole.",
+  "cach_sua": "We need $x \\le k$, so take the greatest integer not exceeding $k$."
+ },
+ "L10_C2_B4_026.01": {
+  "ten": "Not noticing a quadratic term",
+  "mo_ta": "Treating a system with $x^2$ or $y^2$ as linear.",
+  "cach_sua": "Every inequality of the system must be linear in two unknowns."
+ },
+ "L10_C2_B4_026.02": {
+  "ten": "Not noticing a product of the two unknowns",
+  "mo_ta": "Treating a system with the term $xy$ as linear.",
+  "cach_sua": "The term $xy$ has degree $2$, so the system is not linear."
+ },
+ "L10_C2_B4_026.03": {
+  "ten": "Not noticing a third unknown",
+  "mo_ta": "Choosing a system that also contains $z$.",
+  "cach_sua": "A system in two unknowns may contain only $x$ and $y$."
+ },
+ "L10_C2_B4_026.04": {
+  "ten": "Not noticing an unknown in a denominator or under a root",
+  "mo_ta": "Treating $\\dfrac{1}{x}$ or $\\sqrt{x}$ as linear.",
+  "cach_sua": "An unknown in a denominator or under a root means the inequality is not linear."
+ },
+ "L10_C2_B4_026.05": {
+  "ten": "Rejecting a system because an unknown is missing",
+  "mo_ta": "Thinking $x \\ge 0$, $y \\ge 0$ are not linear inequalities in two unknowns.",
+  "cach_sua": "$x \\ge 0$ is $1\\cdot x + 0\\cdot y \\ge 0$, which has the right form."
+ },
+ "L10_C2_B4_026.06": {
+  "ten": "Miscounting the inequalities",
+  "mo_ta": "Forgetting, or counting twice, the conditions $x \\ge 0$, $y \\ge 0$.",
+  "cach_sua": "Count the lines of the system one by one."
+ },
+ "L10_C2_B4_026.07": {
+  "ten": "Misreading a coefficient",
+  "mo_ta": "Giving the wrong coefficient of $x$ or $y$.",
+  "cach_sua": "In $ax + by \\le c$, $a$ goes with $x$ and $b$ goes with $y$, including signs."
+ },
+ "L10_C2_B4_027.01": {
+  "ten": "Reversing one of the inequalities",
+  "mo_ta": "One inequality of the system has the wrong direction.",
+  "cach_sua": "Test a point of the unshaded region in each inequality."
+ },
+ "L10_C2_B4_027.02": {
+  "ten": "Confusing boundary included and not included",
+  "mo_ta": "Counting points on a dashed boundary, or leaving out points on a solid one.",
+  "cach_sua": "A solid boundary belongs to the region; a dashed one does not."
+ },
+ "L10_C2_B4_027.03": {
+  "ten": "Wrong shape or number of vertices",
+  "mo_ta": "Counting too many or too few vertices.",
+  "cach_sua": "Draw all the boundaries and keep only intersections that satisfy every inequality."
+ },
+ "L10_C2_B4_027.04": {
+  "ten": "Wrong conclusion about a point of the region",
+  "mo_ta": "Checking only one inequality, or substituting incorrectly.",
+  "cach_sua": "A point is in the region of the system only if it satisfies all the inequalities."
+ },
+ "L10_C2_B4_027.05": {
+  "ten": "Wrong vertex",
+  "mo_ta": "Taking a point that is not the intersection of two boundaries, or an intersection outside the region.",
+  "cach_sua": "Solve the two boundary equations, then check the point in the other inequalities."
+ },
+ "L10_C2_B4_027.06": {
+  "ten": "Wrong area of the region",
+  "mo_ta": "Wrong side lengths, or splitting the shape incorrectly.",
+  "cach_sua": "Find the vertices, split the region into triangles, then add the areas."
+ },
+ "L10_C2_B4_027.07": {
+  "ten": "Confusing bounded and unbounded regions",
+  "mo_ta": "Not seeing whether the region extends to infinity.",
+  "cach_sua": "A closed polygonal region is bounded."
+ },
+ "L10_C2_B4_027.08": {
+  "ten": "Wrong idea of the number of solutions",
+  "mo_ta": "Thinking the system has no solution or only one.",
+  "cach_sua": "If the solution region is a part of the plane, there are infinitely many solutions."
+ },
+ "L10_C2_B4_027.09": {
+  "ten": "Forgetting $\\dfrac{1}{2}$ in the area of a triangle",
+  "mo_ta": "Taking the product of the two legs.",
+  "cach_sua": "$S = \\dfrac{1}{2}\\cdot$ base $\\cdot$ height."
+ },
+ "L10_C2_B4_027.10": {
+  "ten": "Miscounting integer solutions",
+  "mo_ta": "Missing or adding points, usually those on the boundary.",
+  "cach_sua": "Go through each integer value of $x$ and count the integer values of $y$."
+ },
+ "L10_C2_B4_028.01": {
+  "ten": "Confusing the greatest and least values",
+  "mo_ta": "Giving the least value when the greatest is asked, or the other way round.",
+  "cach_sua": "Underline what is asked, then compare the values of $F$ at the vertices."
+ },
+ "L10_C2_B4_028.02": {
+  "ten": "Not checking all the vertices",
+  "mo_ta": "Stopping at a vertex that does not give the best value.",
+  "cach_sua": "Compute $F$ at all the vertices before comparing."
+ },
+ "L10_C2_B4_028.03": {
+  "ten": "Using a point outside the region",
+  "mo_ta": "Combining the greatest $x$ with the greatest $y$.",
+  "cach_sua": "Only use points that satisfy every condition of the system."
+ },
+ "L10_C2_B4_028.04": {
+  "ten": "Sign error when computing $F$",
+  "mo_ta": "The answer has the wrong sign.",
+  "cach_sua": "Put negative numbers in brackets when substituting into $F$."
+ },
+ "L10_C2_B4_028.05": {
+  "ten": "Reversing one inequality of the system",
+  "mo_ta": "Changing $\\le$ to $\\ge$ or the other way round.",
+  "cach_sua": "“At most” is $\\le$; “at least” is $\\ge$; check each line of the system."
+ },
+ "L10_C2_B4_028.06": {
+  "ten": "Swapping the coefficients of the two unknowns",
+  "mo_ta": "Attaching the data of one type to the other.",
+  "cach_sua": "Make a table: one column per type, one row per condition."
+ },
+ "L10_C2_B4_028.08": {
+  "ten": "Not checking every condition of a plan",
+  "mo_ta": "The plan breaks one condition, or a valid plan is rejected.",
+  "cach_sua": "Substitute $\\left(x; y\\right)$ into each inequality of the system."
+ },
+ "L10_C2_B4_028.09": {
+  "ten": "Swapping the two quantities when computing $F$",
+  "mo_ta": "Multiplying the unit value of one type by the quantity of the other.",
+  "cach_sua": "Write $F = px + qy$ first, then substitute."
+ },
+ "L10_C2_B4_028.10": {
+  "ten": "Forgetting $\\dfrac{1}{2}$ in the area of a triangle",
+  "mo_ta": "Taking base times height.",
+  "cach_sua": "$S = \\dfrac{1}{2}\\cdot$ base $\\cdot$ height."
+ },
+ "L10_C2_B4_028.11": {
+  "ten": "Swapping the coordinates of a vertex",
+  "mo_ta": "Writing $\\left(y; x\\right)$ instead of $\\left(x; y\\right)$.",
+  "cach_sua": "Write the $x$-coordinate first, then the $y$-coordinate."
+ },
+ "L10_C2_B4_028.12": {
+  "ten": "Sign error in a coordinate when finding a vertex",
+  "mo_ta": "One coordinate has the wrong sign.",
+  "cach_sua": "Check the coordinates in both boundary equations."
+ },
+ "L10_C2_B4_028.13": {
+  "ten": "Confusing a side with the height",
+  "mo_ta": "Giving the height of the triangle instead of the side asked for.",
+  "cach_sua": "Draw a figure and mark the side on the given line."
+ },
+ "L10_C2_B4_028.14": {
+  "ten": "Not rejecting an invalid value of $m$",
+  "mo_ta": "Keeping both values of $m$.",
+  "cach_sua": "Check each value: the solution region must be a triangle."
+ },
+ "L10_C2_B4_028.15": {
+  "ten": "Choosing the value of $m$ that must be rejected",
+  "mo_ta": "Taking the value for which the region is no longer a triangle.",
+  "cach_sua": "Substitute $m$ into the system and check that the region really is a triangle."
+ },
+ "L10_C2_B4_028.16": {
+  "ten": "Miscounting the vertices of the region",
+  "mo_ta": "Forgetting the boundaries $x \\ge 0$, $y \\ge 0$, or counting intersections outside the region.",
+  "cach_sua": "A vertex is the intersection of two boundaries and must satisfy all the other conditions."
+ },
+ "L10_C2_B4_028.17": {
+  "ten": "Choosing the wrong vertex",
+  "mo_ta": "Giving a vertex other than the one asked for.",
+  "cach_sua": "Reread which lines the required vertex lies on."
+ },
+ "L10_C2_B4_028.18": {
+  "ten": "Thinking that using only one type is best",
+  "mo_ta": "Concluding that a plan with a single type gives the optimal value.",
+  "cach_sua": "Compare $F$ at every vertex, including those with both types."
+ },
+ "L10_C2_B4_028.19": {
+  "ten": "Forgetting to multiply by the quantities",
+  "mo_ta": "Adding the two unit values.",
+  "cach_sua": "$F = px + qy$: multiply each unit value by its quantity."
+ },
+ "L10_C2_B4_028.20": {
+  "ten": "Thinking $F$ has no greatest value",
+  "mo_ta": "Not knowing how $F$ behaves on a polygonal region.",
+  "cach_sua": "On a polygonal region $F$ always reaches its greatest and least values at vertices."
+ },
+ "L10_C5_B12_062.01": {
+  "ten": "Confusing exact and approximate numbers",
+  "mo_ta": "Treating an exact count (number of students, days in a week) as approximate.",
+  "cach_sua": "Counts and numbers fixed by definition are exact. Measurements, rounded values and estimates are approximate."
+ },
+ "L10_C5_B12_063.01": {
+  "ten": "Forgetting the absolute value",
+  "mo_ta": "Taking $\\Delta_a$ as $\\overline{a} - a$ or $a - \\overline{a}$, which may be negative.",
+  "cach_sua": "$\\Delta_a = \\left|\\overline{a} - a\\right|$ is never negative."
+ },
+ "L10_C5_B12_063.02": {
+  "ten": "Adding instead of subtracting",
+  "mo_ta": "Taking the sum of the exact and approximate numbers.",
+  "cach_sua": "Absolute error measures the gap between two numbers, so subtract."
+ },
+ "L10_C5_B12_063.03": {
+  "ten": "Confusing absolute error with relative error",
+  "mo_ta": "Dividing the error by the approximate number.",
+  "cach_sua": "Absolute error is $\\Delta_a$; relative error is $\\delta_a = \\dfrac{\\Delta_a}{\\left|a\\right|}$."
+ },
+ "L10_C5_B12_063.04": {
+  "ten": "Wrong formula for relative error",
+  "mo_ta": "Inverting the fraction, or multiplying or subtracting instead of dividing.",
+  "cach_sua": "$\\delta_a = \\dfrac{\\Delta_a}{\\left|a\\right|}$: divide the absolute error by $\\left|a\\right|$."
+ },
+ "L10_C5_B12_063.05": {
+  "ten": "Misunderstanding the precision $d$",
+  "mo_ta": "Thinking $\\Delta_a = d$, $\\Delta_a \\ge d$, or that $d$ bounds the relative error.",
+  "cach_sua": "The precision $d$ satisfies $\\Delta_a \\le d$, that is $a - d \\le \\overline{a} \\le a + d$."
+ },
+ "L10_C5_B12_064.01": {
+  "ten": "Wrong direction of the inequality",
+  "mo_ta": "Writing $\\Delta_a \\ge d$.",
+  "cach_sua": "$d$ is the largest possible error, so $\\Delta_a \\le d$."
+ },
+ "L10_C5_B12_064.02": {
+  "ten": "Thinking the error equals the precision",
+  "mo_ta": "Writing $\\Delta_a = d$.",
+  "cach_sua": "We only know $\\Delta_a$ does not exceed $d$, not its exact value."
+ },
+ "L10_C5_B12_064.03": {
+  "ten": "Confusing precision with relative error",
+  "mo_ta": "Writing $\\delta_a \\le d$.",
+  "cach_sua": "The precision $d$ is an upper bound of the absolute error $\\Delta_a$."
+ },
+ "L10_C5_B12_064.04": {
+  "ten": "Wrong interval for the exact number",
+  "mo_ta": "Taking only one side, leaving out the endpoints or writing them in the wrong order.",
+  "cach_sua": "$\\overline{a} \\in \\left[a - d; a + d\\right]$: both sides and both endpoints."
+ },
+ "L10_C5_B12_065.01": {
+  "ten": "Inverting the fraction",
+  "mo_ta": "Computing $\\dfrac{\\left|a\\right|}{\\Delta_a}$.",
+  "cach_sua": "$\\delta_a = \\dfrac{\\Delta_a}{\\left|a\\right|}$."
+ },
+ "L10_C5_B12_065.02": {
+  "ten": "Not dividing",
+  "mo_ta": "Multiplying or subtracting the absolute error and $\\left|a\\right|$.",
+  "cach_sua": "Relative error is a ratio, so divide by $\\left|a\\right|$."
+ },
+ "L10_C5_B12_065.03": {
+  "ten": "Wrong denominator",
+  "mo_ta": "Dividing by the error instead of $\\left|a\\right|$.",
+  "cach_sua": "The denominator is the absolute value of the approximate number $a$."
+ },
+ "L10_C5_B12_066.01": {
+  "ten": "Taking only one side of the approximate number",
+  "mo_ta": "Writing $a \\le \\overline{a} \\le a + d$.",
+  "cach_sua": "The exact number may be less or greater than $a$: $a - d \\le \\overline{a} \\le a + d$."
+ },
+ "L10_C5_B12_066.02": {
+  "ten": "Wrong width of the interval",
+  "mo_ta": "Using $2d$ or $\\dfrac{d}{2}$ instead of $d$.",
+  "cach_sua": "Each endpoint is exactly $d$ units from $a$."
+ },
+ "L10_C5_B12_066.03": {
+  "ten": "Treating the approximate number as exact",
+  "mo_ta": "Ignoring the precision $d$.",
+  "cach_sua": "From $a$ and $d$ we only get an interval containing the exact number."
+ },
+ "L10_C5_B12_066.05": {
+  "ten": "Wrong endpoint",
+  "mo_ta": "Taking $a - d$ for the greatest value, or the other way round.",
+  "cach_sua": "Read carefully: the greatest value is $a + d$, the least is $a - d$."
+ },
+ "L10_C5_B12_067.01": {
+  "ten": "Wrong sign of the exponent",
+  "mo_ta": "Writing $10^{-n}$ instead of $10^{n}$ or the other way round.",
+  "cach_sua": "Numbers greater than $10$ have a positive exponent; positive numbers less than $1$ have a negative one."
+ },
+ "L10_C5_B12_067.02": {
+  "ten": "First factor not from $1$ up to $10$",
+  "mo_ta": "Writing $\\alpha \\ge 10$ or $\\alpha < 1$.",
+  "cach_sua": "Standard form $\\alpha \\cdot 10^n$ needs $1 \\le \\alpha < 10$."
+ },
+ "L10_C5_B12_067.03": {
+  "ten": "Miscounting places when moving the decimal point",
+  "mo_ta": "The exponent is off by $1$.",
+  "cach_sua": "The exponent equals the number of places the decimal point moves."
+ },
+ "L10_C5_B12_068.01": {
+  "ten": "Inverting the fraction",
+  "mo_ta": "Computing $\\dfrac{a}{d}$.",
+  "cach_sua": "$\\delta_a \\le \\dfrac{d}{\\left|a\\right|}$."
+ },
+ "L10_C5_B12_068.02": {
+  "ten": "Wrong conversion to a percentage",
+  "mo_ta": "Forgetting to multiply by $100$, or being out by a factor of $10$.",
+  "cach_sua": "Multiply the ratio by $100$, then write the sign $\\%$."
+ },
+ "L10_C5_B12_069.01": {
+  "ten": "Rounding to too small a place",
+  "mo_ta": "Keeping uncertain digits.",
+  "cach_sua": "Round to the place $10$ times larger than the place of the precision."
+ },
+ "L10_C5_B12_069.02": {
+  "ten": "Rounding to too large a place",
+  "mo_ta": "Losing certain digits.",
+  "cach_sua": "Decide the correct rounding place first."
+ },
+ "L10_C5_B12_069.03": {
+  "ten": "Not rounding",
+  "mo_ta": "Copying the original number.",
+  "cach_sua": "When a precision is given, write the rounded number."
+ },
+ "L10_C5_B12_069.04": {
+  "ten": "Wrong rounding rule",
+  "mo_ta": "Always rounding up or always rounding down.",
+  "cach_sua": "If the next digit is $5$ or more, add $1$; if it is less than $5$, keep the digit."
+ },
+ "L10_C5_B12_070.01": {
+  "ten": "Not noticing an unreasonable value",
+  "mo_ta": "Choosing a normal value from the table.",
+  "cach_sua": "Compare each value with what is possible in real life."
+ },
+ "L10_C5_B12_071.01": {
+  "ten": "Wrong number of decimal places",
+  "mo_ta": "Rounding to a different place from the one asked for.",
+  "cach_sua": "Check which place to round to before writing the answer."
+ },
+ "L10_C5_B12_071.02": {
+  "ten": "Last digit rounded wrongly",
+  "mo_ta": "The last digit is off by $1$.",
+  "cach_sua": "Look at the digit after the rounding place: if it is $5$ or more, add $1$."
+ },
+ "L10_C5_B13_072.01": {
+  "ten": "Forgetting to divide by the sample size",
+  "mo_ta": "Giving the sum of the data as the mean.",
+  "cach_sua": "$\\overline{x} = \\dfrac{x_1 + x_2 + \\cdots + x_n}{n}$."
+ },
+ "L10_C5_B13_072.02": {
+  "ten": "Confusing the mean with the median",
+  "mo_ta": "Taking the middle value of the ordered data.",
+  "cach_sua": "The mean is the sum divided by the sample size; the median is the middle value."
+ },
+ "L10_C5_B13_072.03": {
+  "ten": "Forgetting the frequencies",
+  "mo_ta": "Averaging the distinct values without counting how often they occur.",
+  "cach_sua": "Multiply each value by its frequency, then divide by the sample size."
+ },
+ "L10_C5_B13_072.04": {
+  "ten": "Confusing the mean with the range",
+  "mo_ta": "Taking the greatest value minus the least.",
+  "cach_sua": "The range measures spread, not the average level."
+ },
+ "L10_C5_B13_072.05": {
+  "ten": "Dividing by the wrong sample size",
+  "mo_ta": "Dividing by the number of distinct values instead of the total frequency.",
+  "cach_sua": "The sample size $n$ is the sum of the frequencies."
+ },
+ "L10_C5_B13_072.06": {
+  "ten": "Counting on the wrong side",
+  "mo_ta": "Counting values below the mean instead of above it.",
+  "cach_sua": "Check whether “greater” or “less” is asked before adding frequencies."
+ },
+ "L10_C5_B13_073.01": {
+  "ten": "Confusing the median with the mean",
+  "mo_ta": "Dividing the sum by the sample size.",
+  "cach_sua": "The median is the middle value of the ordered data."
+ },
+ "L10_C5_B13_073.02": {
+  "ten": "Wrong position of the median",
+  "mo_ta": "Taking only one value when $n$ is even, or the wrong middle value when $n$ is odd.",
+  "cach_sua": "$n$ odd: take value number $\\dfrac{n + 1}{2}$; $n$ even: average values number $\\dfrac{n}{2}$ and $\\dfrac{n}{2} + 1$."
+ },
+ "L10_C5_B13_073.03": {
+  "ten": "Taking the greatest or least value",
+  "mo_ta": "Not understanding that the median is the middle value.",
+  "cach_sua": "The median splits the ordered data into two halves with equal numbers of values."
+ },
+ "L10_C5_B13_074.01": {
+  "ten": "Confusing $Q_1$ and $Q_3$",
+  "mo_ta": "Swapping the two quartiles.",
+  "cach_sua": "$Q_1$ is the median of the half to the left of $Q_2$; $Q_3$ is the median of the half to the right."
+ },
+ "L10_C5_B13_074.02": {
+  "ten": "Taking the least and greatest values as $Q_1$, $Q_3$",
+  "mo_ta": "Treating the two ends of the data as quartiles.",
+  "cach_sua": "Quartiles split the ordered data into four parts; they are not the two ends."
+ },
+ "L10_C5_B13_074.03": {
+  "ten": "Confusing $Q_2$ with the mean",
+  "mo_ta": "Using the mean instead of the median.",
+  "cach_sua": "$Q_2$ is the median of the data."
+ },
+ "L10_C5_B13_074.04": {
+  "ten": "Confusing $Q_1$, $Q_3$ with the median",
+  "mo_ta": "Taking $Q_2$ as $Q_1$ or $Q_3$.",
+  "cach_sua": "Find $Q_2$ first, then the median of each half."
+ },
+ "L10_C5_B13_074.05": {
+  "ten": "Thinking $Q_1$ or $Q_3$ is the median of the whole data",
+  "mo_ta": "Not distinguishing the three quartiles.",
+  "cach_sua": "Only $Q_2$ is the median of the whole data."
+ },
+ "L10_C5_B13_074.06": {
+  "ten": "Taking the quartile itself as the unknown value",
+  "mo_ta": "Not setting up an equation from the average of the two middle values.",
+  "cach_sua": "Write $Q = \\dfrac{x + b}{2}$, then solve for $x$."
+ },
+ "L10_C5_B13_074.10": {
+  "ten": "Stopping at the interquartile range of one sample",
+  "mo_ta": "Not taking the difference of the two interquartile ranges as asked.",
+  "cach_sua": "Find $\\Delta_Q$ for both samples, then subtract."
+ },
+ "L10_C5_B13_075.01": {
+  "ten": "Giving the frequency instead of the value",
+  "mo_ta": "Answering with how often it occurs rather than the value itself.",
+  "cach_sua": "The mode is the value with the greatest frequency, not that frequency."
+ },
+ "L10_C5_B13_075.02": {
+  "ten": "Confusing the mode with the median",
+  "mo_ta": "Taking the middle value.",
+  "cach_sua": "The mode is the value that occurs most often."
+ },
+ "L10_C5_B13_075.03": {
+  "ten": "Taking the greatest, least or another value",
+  "mo_ta": "Thinking the mode is the greatest value.",
+  "cach_sua": "Count the frequency of each value, then choose the value with the greatest frequency."
+ },
+ "L10_C5_B13_076.01": {
+  "ten": "Confusing the roles of mean, median and mode",
+  "mo_ta": "Choosing a measure that does not suit the situation.",
+  "cach_sua": "Outliers present: use the median. Most common value needed: use the mode. Fairly even data: use the mean."
+ },
+ "L10_C5_B13_076.02": {
+  "ten": "Not noticing the effect of an outlier",
+  "mo_ta": "Still using the mean when the data contain a very large or very small value.",
+  "cach_sua": "An outlier pulls the mean away; the median is not affected."
+ },
+ "L10_C5_B13_076.03": {
+  "ten": "Not ordering the data before finding the median",
+  "mo_ta": "Taking the middle value of unordered data.",
+  "cach_sua": "Arrange the data in non-decreasing order first."
+ },
+ "L10_C5_B13_077.01": {
+  "ten": "Using the mean when there is an outlier",
+  "mo_ta": "Not seeing that a very large value pulls the mean.",
+  "cach_sua": "When there are outliers, use the median as the representative value."
+ },
+ "L10_C5_B13_077.02": {
+  "ten": "Misunderstanding the mode",
+  "mo_ta": "Thinking the mode always represents the data well.",
+  "cach_sua": "The mode only tells which value occurs most often."
+ },
+ "L10_C5_B13_077.03": {
+  "ten": "Using another measure as the representative value",
+  "mo_ta": "Taking the range, the greatest or the least value.",
+  "cach_sua": "Representative values are measures of central tendency: mean, median, mode."
+ },
+ "L10_C5_B13_077.04": {
+  "ten": "Thinking central measures stay the same after adding (subtracting) a constant",
+  "mo_ta": "Forgetting that every value shifts.",
+  "cach_sua": "Adding $c$ to each value increases the mean, median, mode and quartiles by $c$."
+ },
+ "L10_C5_B13_077.05": {
+  "ten": "Error when both multiplying and adding",
+  "mo_ta": "Leaving out the added part, or adding before multiplying.",
+  "cach_sua": "If $y = kx + c$ then $\\overline{y} = k\\overline{x} + c$; the same holds for the median and the mode."
+ },
+ "L10_C5_B13_077.06": {
+  "ten": "Combining two samples without considering their sizes",
+  "mo_ta": "Averaging the two means.",
+  "cach_sua": "$\\overline{x} = \\dfrac{n_1\\overline{x}_1 + n_2\\overline{x}_2}{n_1 + n_2}$."
+ },
+ "L10_C5_B13_077.07": {
+  "ten": "Thinking measures stay the same after multiplying (dividing) every value",
+  "mo_ta": "Not seeing that all values are scaled.",
+  "cach_sua": "Multiplying every value by $k$ multiplies the mean, median, mode and quartiles by $k$."
+ },
+ "L10_C5_B13_077.08": {
+  "ten": "Confusing “increase by $k$” with “$k$ times”",
+  "mo_ta": "Multiplying by $k$ but concluding an increase of $k$ units.",
+  "cach_sua": "$k$ times means multiply by $k$; an increase of $k$ units means add $k$."
+ },
+ "L10_C5_B13_077.09": {
+  "ten": "Not ordering the data",
+  "mo_ta": "Finding the median or quartiles from unordered data.",
+  "cach_sua": "Arrange the data in non-decreasing order first."
+ },
+ "L10_C5_B13_077.10": {
+  "ten": "Confusing the three quartiles",
+  "mo_ta": "Giving $Q_2$ or $Q_3$ when $Q_1$ is asked.",
+  "cach_sua": "$Q_1$, $Q_2$, $Q_3$ are the medians of the left half, the whole data and the right half."
+ },
+ "L10_C5_B13_078.01": {
+  "ten": "Not comparing with the two outlier fences",
+  "mo_ta": "Deciding by feeling, without finding the fences.",
+  "cach_sua": "Outliers are less than $Q_1 - 1{,}5\\Delta_Q$ or greater than $Q_3 + 1{,}5\\Delta_Q$."
+ },
+ "L10_C5_B13_078.02": {
+  "ten": "Checking only one side",
+  "mo_ta": "Missing the low side or the high side.",
+  "cach_sua": "Check both fences."
+ },
+ "L10_C5_B13_078.03": {
+  "ten": "Treating every value outside the box as an outlier",
+  "mo_ta": "Taking all values less than $Q_1$ or greater than $Q_3$.",
+  "cach_sua": "Only values more than $1{,}5\\Delta_Q$ from the box are outliers."
+ },
+ "L10_C5_B14_079.01": {
+  "ten": "Adding instead of subtracting",
+  "mo_ta": "Adding the greatest and least values.",
+  "cach_sua": "$R = x_{\\max} - x_{\\min}$."
+ },
+ "L10_C5_B14_079.02": {
+  "ten": "Taking only one end of the data",
+  "mo_ta": "Giving the greatest or the least value.",
+  "cach_sua": "The range is the difference of these two values."
+ },
+ "L10_C5_B14_079.05": {
+  "ten": "Subtracting frequencies",
+  "mo_ta": "Taking the greatest frequency minus the least.",
+  "cach_sua": "The range uses the data values, not the frequencies."
+ },
+ "L10_C5_B14_080.01": {
+  "ten": "Adding instead of subtracting",
+  "mo_ta": "Taking $Q_3 + Q_1$.",
+  "cach_sua": "$\\Delta_Q = Q_3 - Q_1$."
+ },
+ "L10_C5_B14_080.02": {
+  "ten": "Confusing it with the range",
+  "mo_ta": "Taking the greatest value minus the least.",
+  "cach_sua": "The interquartile range uses only $Q_1$ and $Q_3$."
+ },
+ "L10_C5_B14_080.03": {
+  "ten": "Giving a quartile as the interquartile range",
+  "mo_ta": "Answering $Q_2$ or $Q_3$.",
+  "cach_sua": "$\\Delta_Q$ is the difference $Q_3 - Q_1$."
+ },
+ "L10_C5_B14_080.04": {
+  "ten": "Subtracting neighbouring quartiles",
+  "mo_ta": "Computing $Q_2 - Q_1$ or $Q_3 - Q_2$.",
+  "cach_sua": "Take $Q_3 - Q_1$."
+ },
+ "L10_C5_B14_080.05": {
+  "ten": "Choosing a value that does not pass the fences",
+  "mo_ta": "Not comparing with $Q_1 - 1{,}5\\Delta_Q$ and $Q_3 + 1{,}5\\Delta_Q$.",
+  "cach_sua": "Find both fences, then compare each suspected value."
+ },
+ "L10_C5_B14_081.01": {
+  "ten": "Dividing by $n - 1$ instead of $n$",
+  "mo_ta": "Using the corrected sample variance formula.",
+  "cach_sua": "$s^2 = \\dfrac{1}{n}\\left[\\left(x_1 - \\overline{x}\\right)^2 + \\cdots + \\left(x_n - \\overline{x}\\right)^2\\right]$."
+ },
+ "L10_C5_B14_081.02": {
+  "ten": "Forgetting to divide by the sample size",
+  "mo_ta": "Giving the sum of squared deviations.",
+  "cach_sua": "Variance is the average of the squared deviations, so divide by $n$."
+ },
+ "L10_C5_B14_081.03": {
+  "ten": "Confusing variance with standard deviation",
+  "mo_ta": "Taking the square root.",
+  "cach_sua": "Variance is $s^2$; standard deviation is $s = \\sqrt{s^2}$."
+ },
+ "L10_C5_B14_081.04": {
+  "ten": "Giving the mean as the variance",
+  "mo_ta": "Stopping after finding $\\overline{x}$.",
+  "cach_sua": "After $\\overline{x}$, find the deviations and square them."
+ },
+ "L10_C5_B14_081.05": {
+  "ten": "Forgetting the frequencies",
+  "mo_ta": "Counting each value only once.",
+  "cach_sua": "Multiply the squared deviation of each value by its frequency."
+ },
+ "L10_C5_B14_082.01": {
+  "ten": "Confusing standard deviation with variance",
+  "mo_ta": "Forgetting the square root, or using $s$ in place of $s^2$.",
+  "cach_sua": "$s = \\sqrt{s^2}$."
+ },
+ "L10_C5_B14_082.02": {
+  "ten": "Forgetting to divide by the sample size",
+  "mo_ta": "Using the sum of squared deviations.",
+  "cach_sua": "Divide the sum of squared deviations by $n$, then take the root."
+ },
+ "L10_C5_B14_082.03": {
+  "ten": "Giving the mean as the standard deviation",
+  "mo_ta": "Stopping after finding $\\overline{x}$.",
+  "cach_sua": "Standard deviation measures the spread around $\\overline{x}$."
+ },
+ "L10_C5_B14_082.05": {
+  "ten": "Forgetting the frequencies",
+  "mo_ta": "Counting each value only once.",
+  "cach_sua": "Add the frequencies of the values that qualify; multiply squared deviations by frequencies."
+ },
+ "L10_C5_B14_082.07": {
+  "ten": "Using $n - 1$ instead of $n$",
+  "mo_ta": "Taking the sum of squared deviations as $(n - 1)s^2$.",
+  "cach_sua": "In the textbook $s^2 = \\dfrac{T}{n}$, so $T = n \\cdot s^2$."
+ },
+ "L10_C5_B14_083.01": {
+  "ten": "Thinking a larger standard deviation means more stable",
+  "mo_ta": "Reversing the meaning of a measure of spread.",
+  "cach_sua": "The smaller the variance or standard deviation, the more concentrated and stable the data."
+ },
+ "L10_C5_B14_083.02": {
+  "ten": "Comparing two samples wrongly",
+  "mo_ta": "Computing or comparing the measures of spread incorrectly.",
+  "cach_sua": "Recompute the standard deviation and interquartile range of each sample, then compare."
+ },
+ "L10_C5_B14_083.03": {
+  "ten": "Right conclusion, wrong reason",
+  "mo_ta": "Choosing the right sample but stating the comparison backwards.",
+  "cach_sua": "The reason must match the conclusion: more stable because the standard deviation is smaller."
+ },
+ "L10_C5_B14_083.04": {
+  "ten": "Thinking the interquartile range always changes with the greatest value",
+  "mo_ta": "Not seeing that $Q_1$, $Q_3$ stay the same.",
+  "cach_sua": "The interquartile range is not affected by outliers."
+ },
+ "L10_C5_B14_083.05": {
+  "ten": "Thinking the range stays the same when the greatest value changes",
+  "mo_ta": "Forgetting that $R$ uses the greatest value.",
+  "cach_sua": "$R = x_{\\max} - x_{\\min}$, so changing the greatest value changes $R$."
+ },
+ "L10_C5_B14_083.06": {
+  "ten": "Thinking an outlier means less stable",
+  "mo_ta": "Concluding as soon as an outlier is seen.",
+  "cach_sua": "Compare interquartile ranges, since they are not affected by outliers."
+ },
+ "L10_C5_B14_083.07": {
+  "ten": "Thinking equal mean and range mean equal stability",
+  "mo_ta": "Not comparing interquartile ranges and standard deviations.",
+  "cach_sua": "Two samples with the same range can have different standard deviations."
+ },
+ "L10_C5_B14_083.08": {
+  "ten": "Confusing the meaning of range and interquartile range",
+  "mo_ta": "Thinking the range measures the spread of the middle half.",
+  "cach_sua": "$\\Delta_Q$ measures the middle half of the data; $R$ measures all of it."
+ },
+ "L10_C5_B14_083.09": {
+  "ten": "Thinking the range is smaller than the interquartile range",
+  "mo_ta": "Not able to compare the two measures.",
+  "cach_sua": "The interquartile range never exceeds the range."
+ },
+ "L10_C5_B14_083.10": {
+  "ten": "Wrong unit for the variance",
+  "mo_ta": "Thinking variance has the same unit as the data.",
+  "cach_sua": "The unit of variance is the square of the unit of the data; standard deviation has the same unit as the data."
+ },
+ "L10_C5_B14_084.03": {
+  "ten": "Thinking spread changes after adding (subtracting) a constant",
+  "mo_ta": "Adding the constant to the range or variance.",
+  "cach_sua": "Adding the same number keeps the differences between values, so the spread does not change."
+ },
+ "L10_C5_B14_084.04": {
+  "ten": "Forgetting to square the factor for the variance",
+  "mo_ta": "Multiplying each value by $k$ and saying the variance is $k$ times as large.",
+  "cach_sua": "Multiplying each value by $k$ multiplies the variance by $k^2$."
+ },
+ "L10_C5_B14_084.05": {
+  "ten": "Adding two variances when combining samples",
+  "mo_ta": "Taking the sum instead of going back to the definition.",
+  "cach_sua": "For two samples with equal size and equal mean, the combined variance is the average of the two variances."
+ },
+ "L10_C5_B14_084.06": {
+  "ten": "Ignoring different means when combining samples",
+  "mo_ta": "Thinking the combined variance does not change.",
+  "cach_sua": "Different means make the combined sample more spread out."
+ },
+ "L10_C5_B14_084.07": {
+  "ten": "Thinking spread stays the same after multiplying (dividing) every value",
+  "mo_ta": "Confusing this with adding a constant.",
+  "cach_sua": "Multiplying by $k > 0$ multiplies the range, interquartile range and standard deviation by $k$."
+ },
+ "L10_C5_B14_084.08": {
+  "ten": "Confusing “increase by $k$” with “$k$ times”",
+  "mo_ta": "Multiplying by $k$ but concluding an increase of $k$ units.",
+  "cach_sua": "$k$ times means multiply by $k$."
+ },
+ "L10_C5_B14_084.09": {
+  "ten": "Not ordering the data",
+  "mo_ta": "Finding quartiles from unordered data.",
+  "cach_sua": "Arrange the data in non-decreasing order first."
+ },
+ "L10_C5_B14_084.10": {
+  "ten": "Subtracting neighbouring quartiles",
+  "mo_ta": "Computing $Q_2 - Q_1$ or $Q_3 - Q_2$.",
+  "cach_sua": "$\\Delta_Q = Q_3 - Q_1$."
+ },
+ "L10_C5_B14_084.11": {
+  "ten": "Confusing the interquartile range with the range",
+  "mo_ta": "Taking the greatest value minus the least.",
+  "cach_sua": "The interquartile range uses only $Q_1$ and $Q_3$."
+ },
+ "L10_C5_B14_084.12": {
+  "ten": "Multiplying the standard deviation by $k^2$",
+  "mo_ta": "Confusing standard deviation with variance.",
+  "cach_sua": "If the variance is multiplied by $k^2$, the standard deviation is multiplied by $k$."
+ },
+ "L10_C5_B14_085.01": {
+  "ten": "Reversing the meaning of standard deviation and variance",
+  "mo_ta": "Thinking a larger variance means more stable.",
+  "cach_sua": "The smaller the variance or standard deviation, the more stable the data."
+ },
+ "L10_C5_B14_085.02": {
+  "ten": "Using the mean to compare consistency",
+  "mo_ta": "Not using a measure of spread.",
+  "cach_sua": "To compare consistency, use the variance, standard deviation or interquartile range."
+ },
+ "L10_C5_B14_085.03": {
+  "ten": "Confusing the range with the mean",
+  "mo_ta": "Thinking the range shows the general level.",
+  "cach_sua": "The range only measures the gap between the greatest and least values."
+ },
+ "L10_C5_B14_085.04": {
+  "ten": "Not noticing the effect of an outlier",
+  "mo_ta": "Thinking the mean always represents the data well.",
+  "cach_sua": "When there is an outlier, the median reflects the typical level better."
+ },
+ "L10_C5_B14_085.05": {
+  "ten": "Confusing the purposes of the measures",
+  "mo_ta": "Giving one measure the purpose of another.",
+  "cach_sua": "Mode: most common. Mean, median: general level. Range, standard deviation: spread."
+ },
+ "L10_C5_B14_085.06": {
+  "ten": "Confusing a single calculation with statistical work",
+  "mo_ta": "Not distinguishing collecting and processing many data from one calculation.",
+  "cach_sua": "Statistics means collecting many data, then describing and analysing them."
+ },
+ "L10_C6_B15_086.01": {
+  "ten": "Wrong idea of a function",
+  "mo_ta": "Treating a rule that gives several values of $y$ for one $x$ as a function.",
+  "cach_sua": "$y$ is a function of $x$ when each $x$ in the domain has exactly one value $y$."
+ },
+ "L10_C6_B15_087.01": {
+  "ten": "Wrongly including or excluding an endpoint of the domain",
+  "mo_ta": "Leaving out the value that makes the expression under the root equal $0$.",
+  "cach_sua": "$\\sqrt{A}$ is defined when $A \\ge 0$: include the value where $A = 0$ (unless the root is in a denominator)."
+ },
+ "L10_C6_B15_087.02": {
+  "ten": "Confusing the range with the domain",
+  "mo_ta": "Reading the interval on $Ox$ instead of $Oy$.",
+  "cach_sua": "Read the domain on the $x$-axis and the range on the $y$-axis."
+ },
+ "L10_C6_B15_087.03": {
+  "ten": "Removing a value from the domain by mistake",
+  "mo_ta": "Excluding a value where the function is still defined.",
+  "cach_sua": "Exclude only values that make a denominator $0$ or the expression under a root negative. Polynomials are defined for all real numbers."
+ },
+ "L10_C6_B15_087.04": {
+  "ten": "Looking only at the two ends of the graph",
+  "mo_ta": "Taking the $y$-coordinates of the end points as the range.",
+  "cach_sua": "The range runs from the lowest point to the highest point of the graph."
+ },
+ "L10_C6_B15_087.05": {
+  "ten": "Miscounting integers in a closed interval",
+  "mo_ta": "Taking $b - a$.",
+  "cach_sua": "The interval $\\left[a; b\\right]$ with integers $a$, $b$ contains $b - a + 1$ integers."
+ },
+ "L10_C6_B15_087.06": {
+  "ten": "Combining two conditions wrongly",
+  "mo_ta": "Each condition is right but the intersection is wrong.",
+  "cach_sua": "Show both conditions on a number line and take the common part."
+ },
+ "L10_C6_B15_087.07": {
+  "ten": "Confusing the root condition with the fraction condition",
+  "mo_ta": "Using “not equal to $0$” for a square root, or “non-negative” for a fraction.",
+  "cach_sua": "Square root: the expression under it is non-negative. Fraction: the denominator is not $0$."
+ },
+ "L10_C6_B15_087.09": {
+  "ten": "Wrong sign of $\\Delta$ when the denominator is quadratic",
+  "mo_ta": "Wrong number of zeros of the denominator for a given $m$.",
+  "cach_sua": "The denominator is never $0$ when $\\Delta < 0$; $\\Delta = 0$ removes one value; $\\Delta > 0$ removes two."
+ },
+ "L10_C6_B15_088.01": {
+  "ten": "Forgetting to square $x$ when finding $f(x)$",
+  "mo_ta": "Computing $a x_0 + b$ instead of $a x_0^2 + b$.",
+  "cach_sua": "Do the power first, then multiply by the coefficient: $f(x_0) = a\\cdot x_0^2 + b$."
+ },
+ "L10_C6_B15_088.02": {
+  "ten": "Squaring the coefficient together with $x$",
+  "mo_ta": "Computing $(a x_0)^2 + b$ instead of $a x_0^2 + b$.",
+  "cach_sua": "$x^2$ squares only $x$: $a x^2 = a\\cdot(x^2)$."
+ },
+ "L10_C6_B15_088.03": {
+  "ten": "Wrong sign of the constant $b$",
+  "mo_ta": "Changing the sign of the constant after substituting: $a x_0^2 - b$ instead of $a x_0^2 + b$.",
+  "cach_sua": "Keep the sign of $b$ in the formula; put $b$ in brackets when $b<0$."
+ },
+ "L10_C6_B15_088.04": {
+  "ten": "Wrong sign of the result",
+  "mo_ta": "The size is right but the sign is reversed.",
+  "cach_sua": "Find $x_0^2 \\ge 0$ first, then apply the sign of $a$."
+ },
+ "L10_C6_B15_088.05": {
+  "ten": "Giving the value of $x$ instead of $f(x)$",
+  "mo_ta": "Reading the wrong row of the table.",
+  "cach_sua": "$f(a)$ is the value in row $y$ below $x = a$."
+ },
+ "L10_C6_B15_088.06": {
+  "ten": "Using the formula of another interval",
+  "mo_ta": "Not checking which interval contains $x_0$.",
+  "cach_sua": "Find the interval containing $x_0$ first, then use the formula for that interval."
+ },
+ "L10_C6_B15_088.07": {
+  "ten": "Adding the results of both formulas",
+  "mo_ta": "Substituting $x_0$ into both formulas.",
+  "cach_sua": "Each value of $x$ uses only one formula."
+ },
+ "L10_C6_B15_089.01": {
+  "ten": "Swapping the $x$- and $y$-coordinates",
+  "mo_ta": "Reading a point as $\\left(y; x\\right)$, or taking $x_0$ as the $y$-coordinate.",
+  "cach_sua": "Points on the graph have the form $\\left(x; f(x)\\right)$."
+ },
+ "L10_C6_B15_089.02": {
+  "ten": "Not substituting into the formula",
+  "mo_ta": "Choosing a point by feeling.",
+  "cach_sua": "Substitute the $x$-coordinate and compare the result with the $y$-coordinate."
+ },
+ "L10_C6_B15_089.03": {
+  "ten": "Not recognising a curve that is not the graph of a function",
+  "mo_ta": "Overlooking that one $x$ has several $y$.",
+  "cach_sua": "Every line parallel to $Oy$ meets the graph of a function in at most one point."
+ },
+ "L10_C6_B15_090.01": {
+  "ten": "Confusing increasing and decreasing",
+  "mo_ta": "Taking intervals where the graph goes down as increasing, or the other way round.",
+  "cach_sua": "From left to right: the graph going UP means increasing, going DOWN means decreasing."
+ },
+ "L10_C6_B15_090.02": {
+  "ten": "Counting intervals instead of adding lengths",
+  "mo_ta": "Giving the number of intervals instead of their total length.",
+  "cach_sua": "Read the question: add the length $(x_2 - x_1)$ of each interval."
+ },
+ "L10_C6_B15_090.03": {
+  "ten": "Adding both increasing and decreasing intervals",
+  "mo_ta": "Adding the lengths of both types.",
+  "cach_sua": "Add only the type of interval asked for."
+ },
+ "L10_C6_B15_090.04": {
+  "ten": "Choosing an interval with both increase and decrease",
+  "mo_ta": "Looking at only part of the interval.",
+  "cach_sua": "The graph must go up (or down) on the whole interval."
+ },
+ "L10_C6_B15_090.05": {
+  "ten": "Using $y$-coordinates instead of $x$-coordinates",
+  "mo_ta": "Reading the interval on $Oy$.",
+  "cach_sua": "Read intervals of increase and decrease on the $x$-axis."
+ },
+ "L10_C6_B15_090.06": {
+  "ten": "Answering with the wrong quantity",
+  "mo_ta": "Giving the length of an interval instead of what is asked.",
+  "cach_sua": "Underline the quantity asked for before calculating."
+ },
+ "L10_C6_B15_091.01": {
+  "ten": "Confusing the greatest and least values",
+  "mo_ta": "Taking the lowest point when the greatest value is asked, or the other way round.",
+  "cach_sua": "Greatest value = $y$-coordinate of the HIGHEST point; least value = $y$-coordinate of the LOWEST point (or compare the values at the vertex and the endpoints)."
+ },
+ "L10_C6_B15_091.02": {
+  "ten": "Giving the $x$-coordinate instead of the value",
+  "mo_ta": "Answering with $x$ of the highest (lowest) point, or an endpoint of the interval.",
+  "cach_sua": "The value of a function is $y$, not $x$."
+ },
+ "L10_C6_B15_091.03": {
+  "ten": "Giving the value instead of the $x$-coordinate",
+  "mo_ta": "The question asks where it is reached but the answer is $y$.",
+  "cach_sua": "“Reached at $x = x_0$” is the $x$-coordinate; the greatest (least) value is the $y$-coordinate."
+ },
+ "L10_C6_B15_092.01": {
+  "ten": "Not subtracting what the package already includes",
+  "mo_ta": "Charging the extra rate for all the minutes.",
+  "cach_sua": "Only the amount above the free allowance is charged extra."
+ },
+ "L10_C6_B15_092.02": {
+  "ten": "Forgetting the extra part",
+  "mo_ta": "Counting only the fixed charge.",
+  "cach_sua": "The total is the fixed part plus the extra part."
+ },
+ "L10_C6_B15_092.03": {
+  "ten": "Forgetting the fixed part",
+  "mo_ta": "Counting only the extra charge.",
+  "cach_sua": "Add the fixed charge of the package."
+ },
+ "L10_C6_B15_092.04": {
+  "ten": "Forgetting to add the free part",
+  "mo_ta": "Stopping at the extra minutes (kilometres).",
+  "cach_sua": "The total is the free (first) part plus the extra part."
+ },
+ "L10_C6_B15_092.05": {
+  "ten": "Not subtracting the fixed part before dividing",
+  "mo_ta": "Dividing the whole amount by the unit price.",
+  "cach_sua": "Subtract the fixed charge first, then divide by the unit price of the extra part."
+ },
+ "L10_C6_B15_092.06": {
+  "ten": "Using one unit price for everything",
+  "mo_ta": "Not splitting by price level.",
+  "cach_sua": "Work out each level with its own price, then add."
+ },
+ "L10_C6_B15_092.07": {
+  "ten": "Leaving out a price level",
+  "mo_ta": "Missing the middle or last level.",
+  "cach_sua": "List all the levels and the number of units in each."
+ },
+ "L10_C6_B15_092.08": {
+  "ten": "Counting the first part twice",
+  "mo_ta": "Charging the first part two times.",
+  "cach_sua": "Each later level counts only the units above the previous level."
+ },
+ "L10_C6_B16_093.01": {
+  "ten": "Forgetting to square $x$ in the table",
+  "mo_ta": "Computing $a x + b$ instead of $a x^2 + b x + c$.",
+  "cach_sua": "Substitute $x$ into all three terms: $a x^2 + b x + c$."
+ },
+ "L10_C6_B16_093.02": {
+  "ten": "Dropping the minus sign of $y$",
+  "mo_ta": "Adding absolute values instead of the actual values of $y$.",
+  "cach_sua": "Keep the sign of every $y$ in the table when adding."
+ },
+ "L10_C6_B16_093.03": {
+  "ten": "Squaring a negative number to get a negative",
+  "mo_ta": "Taking $a\\cdot(-m)^2$ as $-am^2$ when $x$ is negative.",
+  "cach_sua": "Write negative $x$ in brackets: $(-3)^2 = 9$."
+ },
+ "L10_C6_B16_094.01": {
+  "ten": "Wrong sign of the $x$-coordinate of the vertex",
+  "mo_ta": "Computing $\\dfrac{b}{2a}$ instead of $-\\dfrac{b}{2a}$.",
+  "cach_sua": "$x_I = -\\dfrac{b}{2a}$; check by substituting into $f(x)$."
+ },
+ "L10_C6_B16_094.02": {
+  "ten": "Giving the $y$-coordinate of the vertex instead of $x$",
+  "mo_ta": "Answering $y_I$ when asked for the $x$ where the variation changes.",
+  "cach_sua": "The variation changes at $x_I$; $y_I$ is the extreme value."
+ },
+ "L10_C6_B16_094.03": {
+  "ten": "Wrong direction of variation for the sign of $a$",
+  "mo_ta": "Taking the sign of $a$ opposite to the table.",
+  "cach_sua": "A least value means $a > 0$; a greatest value means $a < 0$."
+ },
+ "L10_C6_B16_094.04": {
+  "ten": "Thinking a quadratic function is monotonic on $\\mathbb{R}$",
+  "mo_ta": "Confusing it with a linear function.",
+  "cach_sua": "A quadratic function changes direction at its vertex."
+ },
+ "L10_C6_B16_095.01": {
+  "ten": "Wrong direction of opening",
+  "mo_ta": "Choosing a graph that opens opposite to the sign of $a$.",
+  "cach_sua": "$a > 0$: opens upwards; $a < 0$: opens downwards."
+ },
+ "L10_C6_B16_095.02": {
+  "ten": "Wrong sign of the $x$-coordinate of the vertex",
+  "mo_ta": "Choosing a graph with vertex at $x = \\dfrac{b}{2a}$.",
+  "cach_sua": "$x_I = -\\dfrac{b}{2a}$."
+ },
+ "L10_C6_B16_095.03": {
+  "ten": "Wrong sign of the $y$-coordinate of the vertex",
+  "mo_ta": "Choosing a graph whose vertex has the opposite $y$.",
+  "cach_sua": "Recompute $y_I = f(x_I)$."
+ },
+ "L10_C6_B16_096.01": {
+  "ten": "Wrong sign of the $x$-coordinate of the vertex",
+  "mo_ta": "Computing $\\dfrac{b}{2a}$ instead of $-\\dfrac{b}{2a}$.",
+  "cach_sua": "$x_I = -\\dfrac{b}{2a}$."
+ },
+ "L10_C6_B16_096.02": {
+  "ten": "Giving the $y$-coordinate of the vertex instead of $x$",
+  "mo_ta": "Answering $y_I$ when the $x$-coordinate (axis of symmetry) is asked.",
+  "cach_sua": "Vertex $I(x_I; y_I)$: the axis of symmetry is $x = x_I$."
+ },
+ "L10_C6_B16_096.03": {
+  "ten": "Giving the $x$-coordinate of the vertex instead of $y$",
+  "mo_ta": "Answering $x_I$ when the $y$-coordinate is asked.",
+  "cach_sua": "After $x_I$, go on to find $y_I = f(x_I)$."
+ },
+ "L10_C6_B16_096.04": {
+  "ten": "Forgetting to divide by 2 in the axis formula",
+  "mo_ta": "Using $-\\dfrac{b}{a}$ instead of $-\\dfrac{b}{2a}$.",
+  "cach_sua": "The axis of symmetry is $x = -\\dfrac{b}{2a}$."
+ },
+ "L10_C6_B16_096.05": {
+  "ten": "Wrong intersection with the $y$-axis",
+  "mo_ta": "Using $a$ or $b$, or writing the coordinates in the wrong order.",
+  "cach_sua": "On the $y$-axis $x = 0$, so the point is $(0; c)$."
+ },
+ "L10_C6_B16_096.06": {
+  "ten": "Misremembering properties of a parabola",
+  "mo_ta": "Wrong formula for the vertex or axis, or wrong direction of opening.",
+  "cach_sua": "Review: vertex $I\\left(-\\dfrac{b}{2a}; -\\dfrac{\\Delta}{4a}\\right)$, axis $x = -\\dfrac{b}{2a}$; $a > 0$ opens upwards, $a < 0$ opens downwards."
+ },
+ "L10_C6_B16_096.07": {
+  "ten": "Wrong sign of the $y$-coordinate of the vertex",
+  "mo_ta": "Wrong sign of $f\\left(-\\dfrac{b}{2a}\\right)$.",
+  "cach_sua": "Substitute the $x$-coordinate of the vertex and watch the signs."
+ },
+ "L10_C6_B16_096.08": {
+  "ten": "Misreading the coefficients",
+  "mo_ta": "Mixing up $a$, $b$, $c$.",
+  "cach_sua": "Write the function as $ax^2 + bx + c$, then read the coefficients with their signs."
+ },
+ "L10_C6_B16_097.01": {
+  "ten": "Confusing the two coordinates of the vertex",
+  "mo_ta": "Answering $x_I$ when the extreme value is asked, or the other way round.",
+  "cach_sua": "The greatest (least) value is $y_I$, reached at $x = x_I$."
+ },
+ "L10_C6_B16_097.02": {
+  "ten": "Sign error when reading the graph",
+  "mo_ta": "The size is right but the sign is reversed.",
+  "cach_sua": "See whether the vertex is left or right of the $y$-axis, above or below the $x$-axis."
+ },
+ "L10_C6_B16_097.03": {
+  "ten": "Giving an $x$-intercept instead of the vertex",
+  "mo_ta": "Answering a root of $f(x)=0$ when asked about the vertex.",
+  "cach_sua": "Points on $Ox$ are roots of $f(x)=0$; the vertex has $x$-coordinate $-\\dfrac{b}{2a}$."
+ },
+ "L10_C6_B16_097.04": {
+  "ten": "Confusing increase and decrease when reading the graph",
+  "mo_ta": "Saying decreasing when the graph goes up, or the other way round.",
+  "cach_sua": "Read from left to right: up is increasing, down is decreasing."
+ },
+ "L10_C6_B16_097.05": {
+  "ten": "Wrong sign of $a$ from the opening",
+  "mo_ta": "Taking $a < 0$ when the parabola opens upwards, or the other way round.",
+  "cach_sua": "Opens upwards: $a > 0$; opens downwards: $a < 0$."
+ },
+ "L10_C6_B16_097.06": {
+  "ten": "Wrong sign of $c$",
+  "mo_ta": "Not using the $y$-intercept.",
+  "cach_sua": "$c$ is the $y$-coordinate of the point where the graph meets the $y$-axis."
+ },
+ "L10_C6_B16_097.07": {
+  "ten": "Sign error when finding $b$ from the vertex",
+  "mo_ta": "Using $b = 2a x_I$.",
+  "cach_sua": "$x_I = -\\dfrac{b}{2a}$, so $b = -2a x_I$."
+ },
+ "L10_C6_B16_097.08": {
+  "ten": "Using the vertex coordinates as coefficients",
+  "mo_ta": "Taking $x_I$, $y_I$ as $b$, $c$.",
+  "cach_sua": "Read $c$ at the $y$-intercept and find $b$ from $x_I$."
+ },
+ "L10_C6_B16_097.09": {
+  "ten": "Not using the symmetry of the parabola",
+  "mo_ta": "Comparing two values of the function wrongly.",
+  "cach_sua": "Points equally far from the axis have the same $y$; if $a > 0$, the farther from the axis, the higher the point."
+ },
+ "L10_C6_B16_097.10": {
+  "ten": "Wrong number of common points for a line through the vertex",
+  "mo_ta": "Thinking the line $y = y_I$ meets the parabola twice or not at all.",
+  "cach_sua": "The line $y = y_I$ has exactly one common point with the parabola."
+ },
+ "L10_C6_B16_097.11": {
+  "ten": "Wrong number of intersections of a parabola and a line",
+  "mo_ta": "Not considering the sign of $\\Delta$ or the position of the vertex.",
+  "cach_sua": "Compare $m$ with the $y$-coordinate of the vertex and note the sign of $a$."
+ },
+ "L10_C6_B16_097.12": {
+  "ten": "Wrong distance between two intersections",
+  "mo_ta": "Taking half of it, or adding the two $x$-coordinates.",
+  "cach_sua": "$AB = \\left|x_1 - x_2\\right|$."
+ },
+ "L10_C6_B16_097.13": {
+  "ten": "Forgetting $\\dfrac{1}{2}$ in the area of a triangle",
+  "mo_ta": "Taking base times height.",
+  "cach_sua": "$S = \\dfrac{1}{2} \\cdot$ base $\\cdot$ height."
+ },
+ "L10_C6_B16_097.14": {
+  "ten": "Not substituting the point into the function",
+  "mo_ta": "Concluding by feeling.",
+  "cach_sua": "Substitute the $x$-coordinate and compare with the $y$-coordinate."
+ },
+ "L10_C6_B16_097.15": {
+  "ten": "Using the vertex value although the vertex is outside the interval",
+  "mo_ta": "Not checking whether $x_I$ lies in the given interval.",
+  "cach_sua": "If the vertex is not in the interval, compare the values at the endpoints."
+ },
+ "L10_C6_B16_098.01": {
+  "ten": "Forgetting the initial height (lowest-point height)",
+  "mo_ta": "Leaving out the constant term of the function.",
+  "cach_sua": "Check the value of the function at the chosen origin."
+ },
+ "L10_C6_B16_098.02": {
+  "ten": "Treating height as proportional to distance",
+  "mo_ta": "Using a linear relation instead of a quadratic one.",
+  "cach_sua": "The shape is a parabola, so set up $y = ax^2 + bx + c$."
+ },
+ "L10_C6_B16_098.03": {
+  "ten": "Confusing where the maximum occurs with its value",
+  "mo_ta": "Giving $x_I$ (or another number in the problem) instead of $y_I$.",
+  "cach_sua": "Reread the question and compute exactly the quantity asked for."
+ },
+ "L10_C6_B16_098.04": {
+  "ten": "Setting up the wrong function",
+  "mo_ta": "Wrong number of fenced sides or wrong expression for a side.",
+  "cach_sua": "Draw a figure, choose an unknown and write each side in terms of $x$ first."
+ },
+ "L10_C6_B16_098.05": {
+  "ten": "Giving the number of changes instead of the price",
+  "mo_ta": "Answering $x$ (the number of price cuts) instead of the price.",
+  "cach_sua": "Substitute $x$ into the expression for the price."
+ },
+ "L10_C6_B16_098.06": {
+  "ten": "Using a given number directly, or a wrong reference height",
+  "mo_ta": "Using the greatest height, or subtracting from it.",
+  "cach_sua": "Find the equation of the parabola, then substitute the required $x$-coordinate."
+ },
+ "L10_C6_B17_099.01": {
+  "ten": "Reading the coefficients in the wrong order",
+  "mo_ta": "Taking them in the order written in the question.",
+  "cach_sua": "Arrange by descending powers of $x$, then read $a$, $b$, $c$."
+ },
+ "L10_C6_B17_099.02": {
+  "ten": "Sign error",
+  "mo_ta": "Dropping the minus sign of a coefficient, or a wrong sign when moving terms.",
+  "cach_sua": "The sign in front of a term belongs to its coefficient."
+ },
+ "L10_C6_B17_099.03": {
+  "ten": "Wrong discriminant formula",
+  "mo_ta": "Using $b^2 + 4ac$, $b^2 - ac$, ...",
+  "cach_sua": "$\\Delta = b^2 - 4ac$; put negative numbers in brackets."
+ },
+ "L10_C6_B17_099.04": {
+  "ten": "Misremembering the sign theorem for a quadratic trinomial",
+  "mo_ta": "Confusing the cases $\\Delta < 0$, $\\Delta = 0$, $\\Delta > 0$.",
+  "cach_sua": "Between the roots the sign is opposite to $a$, outside it is the same as $a$; if $\\Delta < 0$ the sign is always that of $a$."
+ },
+ "L10_C6_B17_099.06": {
+  "ten": "Wrong condition on $a$",
+  "mo_ta": "Using $a = 0$ or $a > 0$ as the condition.",
+  "cach_sua": "A quadratic trinomial only needs $a \\ne 0$."
+ },
+ "L10_C6_B17_099.07": {
+  "ten": "Not recognising a quadratic trinomial",
+  "mo_ta": "Confusing it with a linear binomial, a cubic, a fraction or a constant.",
+  "cach_sua": "A quadratic trinomial has the form $ax^2 + bx + c$ with $a \\ne 0$."
+ },
+ "L10_C6_B17_099.08": {
+  "ten": "Wrong number of roots for the sign of $\\Delta$",
+  "mo_ta": "Saying a double root or no root when $\\Delta > 0$.",
+  "cach_sua": "$\\Delta > 0$: two roots; $\\Delta = 0$: a double root; $\\Delta < 0$: no real root."
+ },
+ "L10_C6_B17_100.01": {
+  "ten": "Counting one integer too many (taking $x_2 - x_1$)",
+  "mo_ta": "Counting integers in $(x_1; x_2)$ as $x_2 - x_1$ instead of $x_2 - x_1 - 1$.",
+  "cach_sua": "The integers in the open interval $(x_1; x_2)$ are $x_1+1, \\dots, x_2-1$, which is $x_2 - x_1 - 1$ numbers."
+ },
+ "L10_C6_B17_100.02": {
+  "ten": "Not removing the endpoints for a strict inequality",
+  "mo_ta": "Counting both $x_1, x_2$ although the inequality is strict.",
+  "cach_sua": "With $<$ or $>$ do not include the roots; include them only with $\\le$, $\\ge$."
+ },
+ "L10_C6_B17_100.03": {
+  "ten": "Confusing the signs between and outside the roots",
+  "mo_ta": "Taking the outside instead of the inside, or the other way round.",
+  "cach_sua": "Between the roots: opposite sign to $a$; outside: same sign as $a$."
+ },
+ "L10_C6_B17_100.04": {
+  "ten": "Not checking the sign of $a$",
+  "mo_ta": "Giving the sign without comparing with $a$.",
+  "cach_sua": "Find the sign of $a$ before concluding."
+ },
+ "L10_C6_B17_100.05": {
+  "ten": "Not fully considering $\\Delta$",
+  "mo_ta": "Overlooking the cases $\\Delta = 0$ or $\\Delta > 0$.",
+  "cach_sua": "Always positive: $a > 0$ and $\\Delta < 0$; always negative: $a < 0$ and $\\Delta < 0$."
+ },
+ "L10_C6_B17_100.06": {
+  "ten": "Wrong roots of the trinomial",
+  "mo_ta": "Wrong roots, or thinking there are none.",
+  "cach_sua": "Find $\\Delta$, solve, then check by substituting the roots."
+ },
+ "L10_C6_B17_101.01": {
+  "ten": "Confusing the inside and outside of the roots",
+  "mo_ta": "Choosing the solution set on the other side.",
+  "cach_sua": "Make a sign table before choosing the interval."
+ },
+ "L10_C6_B17_101.02": {
+  "ten": "Wrongly including (excluding) the endpoints",
+  "mo_ta": "Including the roots for a strict sign, or excluding them for a non-strict one.",
+  "cach_sua": "With $\\le$, $\\ge$ include the endpoints; with $<$, $>$ exclude them."
+ },
+ "L10_C6_B17_101.03": {
+  "ten": "Wrong conclusion when $\\Delta \\le 0$, or not considering $\\Delta$",
+  "mo_ta": "Confusing “no solution” with “true for all $x$”.",
+  "cach_sua": "$\\Delta < 0$: the trinomial always has the sign of $a$."
+ },
+ "L10_C6_B17_101.05": {
+  "ten": "Miscounting integer solutions",
+  "mo_ta": "Taking $x_2 - x_1$ as the number of integer solutions.",
+  "cach_sua": "List the integers in the solution set."
+ },
+ "L10_C6_B17_101.06": {
+  "ten": "Wrong condition on the parameter",
+  "mo_ta": "Using the wrong sign of $\\Delta$ or a wrong boundary value.",
+  "cach_sua": "$x^2 + \\ldots > 0$ for all $x$ when $a > 0$ and $\\Delta < 0$; for $\\ge$ we need $\\Delta \\le 0$."
+ },
+ "L10_C6_B17_102.01": {
+  "ten": "Counting one integer too many (taking $x_2 - x_1$)",
+  "mo_ta": "Counting the integer solutions in $(x_1; x_2)$ as $x_2 - x_1$.",
+  "cach_sua": "The open interval $(x_1; x_2)$ contains $x_2 - x_1 - 1$ integers."
+ },
+ "L10_C6_B17_102.02": {
+  "ten": "Not removing the endpoints for a strict inequality",
+  "mo_ta": "Counting both intersections with the $x$-axis.",
+  "cach_sua": "For a strict inequality do NOT include the intersections with the $x$-axis."
+ },
+ "L10_C6_B17_102.03": {
+  "ten": "Confusing above and below the $x$-axis",
+  "mo_ta": "Taking the part below the axis for $f(x) > 0$.",
+  "cach_sua": "$f(x) > 0$: the part above $Ox$; $f(x) < 0$: the part below $Ox$."
+ },
+ "L10_C6_B17_102.04": {
+  "ten": "Wrong conclusion when the parabola touches or misses the $x$-axis",
+  "mo_ta": "Confusing $\\mathbb{R}$, $\\varnothing$, one solution, and all $x$ except one.",
+  "cach_sua": "Check whether the point of contact satisfies the inequality."
+ },
+ "L10_C6_B17_103.01": {
+  "ten": "Giving one bound instead of the other",
+  "mo_ta": "Giving the upper bound when the lower is asked, or leaving one out.",
+  "cach_sua": "Reread the question: least or greatest?"
+ },
+ "L10_C6_B17_103.03": {
+  "ten": "Giving the profit instead of the selling price",
+  "mo_ta": "Answering with the difference from the cost price.",
+  "cach_sua": "$x$ is the selling price, not the profit."
+ },
+ "L10_C6_B17_103.04": {
+  "ten": "Taking the part outside the roots",
+  "mo_ta": "Choosing the two outer parts instead of the interval between the roots.",
+  "cach_sua": "If $a < 0$ the trinomial is non-negative between the roots."
+ },
+ "L10_C6_B17_103.05": {
+  "ten": "Leaving out equality at the endpoints",
+  "mo_ta": "Reading “not less than” as “greater than”.",
+  "cach_sua": "“Not less than”, “no lower than” means $\\ge$."
+ },
+ "L10_C6_B18_104.01": {
+  "ten": "Keeping an extraneous root because of no check",
+  "mo_ta": "Keeping both roots of the squared equation.",
+  "cach_sua": "Substitute each root into the expression under the root."
+ },
+ "L10_C6_B18_104.02": {
+  "ten": "Rejecting the wrong root",
+  "mo_ta": "Rejecting a valid root or keeping an invalid one.",
+  "cach_sua": "Evaluate the expression under the root: accept the root if it is non-negative."
+ },
+ "L10_C6_B18_104.03": {
+  "ten": "Wrong sign of the roots",
+  "mo_ta": "Giving the opposites of the roots.",
+  "cach_sua": "Check by substituting into the quadratic equation."
+ },
+ "L10_C6_B18_105.01": {
+  "ten": "Keeping an extraneous root because of no check",
+  "mo_ta": "Keeping both roots of the squared equation.",
+  "cach_sua": "Substitute each root into the right-hand side; reject it if the right-hand side is negative."
+ },
+ "L10_C6_B18_105.02": {
+  "ten": "Rejecting the wrong root",
+  "mo_ta": "Rejecting a valid root or keeping an invalid one.",
+  "cach_sua": "Accept the root if the right-hand side is non-negative."
+ },
+ "L10_C6_B18_105.03": {
+  "ten": "Wrong sign of the roots",
+  "mo_ta": "Giving the opposites of the roots.",
+  "cach_sua": "Check by substituting into the equation."
+ },
+ "L10_C6_B18_105.04": {
+  "ten": "Forgetting or misusing the condition on the right-hand side",
+  "mo_ta": "Using the condition for the expression under the root instead.",
+  "cach_sua": "$\\sqrt{f(x)} = g(x)$ needs $g(x) \\ge 0$."
+ },
+ "L10_C6_B18_105.05": {
+  "ten": "Forgetting to square the right-hand side",
+  "mo_ta": "Writing $f(x) = g(x)$.",
+  "cach_sua": "Square both sides: $f(x) = [g(x)]^2$."
+ },
+ "L10_C6_B18_105.06": {
+  "ten": "Wrong condition on the parameter for a solution to exist",
+  "mo_ta": "Ignoring that the right-hand side must be non-negative.",
+  "cach_sua": "Form the resulting equation, then require a root that makes the right-hand side non-negative."
+ },
+ "L10_C7_B19_106.01": {
+  "ten": "Confusing the normal vector with the direction vector",
+  "mo_ta": "Using the coefficients of $x$, $y$ as a direction vector, or the coefficients of $t$ as a normal vector.",
+  "cach_sua": "$ax + by + c = 0$ has normal vector $\\left(a; b\\right)$ and direction vector $\\left(-b; a\\right)$."
+ },
+ "L10_C7_B19_106.02": {
+  "ten": "Swapping the two components",
+  "mo_ta": "Writing $\\left(b; a\\right)$ instead of $\\left(a; b\\right)$.",
+  "cach_sua": "The coefficient of $x$ is the first component, the coefficient of $y$ the second."
+ },
+ "L10_C7_B19_106.03": {
+  "ten": "Confusing the point with the vector in parametric equations",
+  "mo_ta": "Using the constants as the direction vector, or the coefficients of $t$ as the point.",
+  "cach_sua": "$x = x_0 + u_1t$, $y = y_0 + u_2t$: the point is $\\left(x_0; y_0\\right)$, the direction vector is $\\left(u_1; u_2\\right)$."
+ },
+ "L10_C7_B19_106.04": {
+  "ten": "Wrong form of the equation of a line",
+  "mo_ta": "Choosing an equation with $x^2$, $xy$ or $\\dfrac{1}{x}$; confusing general and parametric equations.",
+  "cach_sua": "The general equation is $ax + by + c = 0$ with $a$, $b$ not both $0$."
+ },
+ "L10_C7_B19_106.05": {
+  "ten": "Not substituting to check whether a point is on the line",
+  "mo_ta": "Concluding by feeling.",
+  "cach_sua": "Substitute the coordinates: if both sides are equal, the point is on the line."
+ },
+ "L10_C7_B19_106.07": {
+  "ten": "Forgetting to divide for a midpoint or centroid",
+  "mo_ta": "Giving the sum of the coordinates.",
+  "cach_sua": "Divide by $2$ for a midpoint and by $3$ for a centroid."
+ },
+ "L10_C7_B19_107.01": {
+  "ten": "Using a direction vector as a normal vector",
+  "mo_ta": "Taking the components of $\\overrightarrow{AB}$ or $\\overrightarrow{u}$ as $a$, $b$.",
+  "cach_sua": "If $\\overrightarrow{u} = \\left(u_1; u_2\\right)$ then $\\overrightarrow{n} = \\left(u_2; -u_1\\right)$."
+ },
+ "L10_C7_B19_107.02": {
+  "ten": "Swapping components with the wrong sign",
+  "mo_ta": "From $\\left(u_1; u_2\\right)$ writing $\\left(u_2; u_1\\right)$, or changing a sign when it is not needed.",
+  "cach_sua": "Swap the two components, then change the sign of exactly one."
+ },
+ "L10_C7_B19_107.03": {
+  "ten": "Swapping the coefficients $a$, $b$",
+  "mo_ta": "Writing $bx + ay + c = 0$.",
+  "cach_sua": "The first component of the normal vector goes with $x$, the second with $y$."
+ },
+ "L10_C7_B19_107.04": {
+  "ten": "Substituting a point that is not on the line",
+  "mo_ta": "Finding $c$ from another point.",
+  "cach_sua": "Substitute only a point the line passes through."
+ },
+ "L10_C7_B19_107.05": {
+  "ten": "Confusing altitude, median and perpendicular bisector",
+  "mo_ta": "Finding the equation of one when another is asked.",
+  "cach_sua": "Altitude: through a vertex, perpendicular to the opposite side. Median: through a vertex and a midpoint. Perpendicular bisector: through a midpoint, perpendicular to the side."
+ },
+ "L10_C7_B19_107.06": {
+  "ten": "Forgetting $\\dfrac{1}{2}$ in the area of a triangle",
+  "mo_ta": "Taking base times height, or halving once too often.",
+  "cach_sua": "$S = \\dfrac{1}{2} \\cdot$ base $\\cdot$ height."
+ },
+ "L10_C7_B19_107.07": {
+  "ten": "Mixing up the coefficients",
+  "mo_ta": "Giving a different coefficient from the one asked for.",
+  "cach_sua": "Write the full equation, then compare it with the given form."
+ },
+ "L10_C7_B19_107.08": {
+  "ten": "Wrong denominators in the intercept form",
+  "mo_ta": "Clearing denominators wrongly and swapping the coefficients.",
+  "cach_sua": "The line through $\\left(p; 0\\right)$, $\\left(0; q\\right)$ is $\\dfrac{x}{p} + \\dfrac{y}{q} = 1$."
+ },
+ "L10_C7_B19_107.09": {
+  "ten": "Swapping the point and the direction vector in parametric equations",
+  "mo_ta": "Writing the vector where the point should be.",
+  "cach_sua": "$x = x_0 + u_1t$: the constant is the coordinate of the point, the coefficient of $t$ is the component of the vector."
+ },
+ "L10_C7_B19_107.10": {
+  "ten": "Adding the two lengths along the axes",
+  "mo_ta": "Taking $\\left|x\\right| + \\left|y\\right|$ as the length or the area.",
+  "cach_sua": "The length of a segment is $\\sqrt{x^2 + y^2}$."
+ },
+ "L10_C7_B19_107.11": {
+  "ten": "Wrong type of angle from the sign of the dot product",
+  "mo_ta": "Confusing acute and obtuse angles.",
+  "cach_sua": "Positive dot product: acute; $0$: right angle; negative: obtuse."
+ },
+ "L10_C7_B19_107.12": {
+  "ten": "Wrong condition for a parallelogram",
+  "mo_ta": "Using $\\overrightarrow{AD} = \\overrightarrow{CB}$.",
+  "cach_sua": "$ABCD$ is a parallelogram when $\\overrightarrow{AD} = \\overrightarrow{BC}$."
+ },
+ "L10_C7_B19_108.01": {
+  "ten": "Forgetting to change sign when writing $y = kx + m$",
+  "mo_ta": "The gradient has the wrong sign.",
+  "cach_sua": "From $ax + by + c = 0$ with $b \\ne 0$: $k = -\\dfrac{a}{b}$."
+ },
+ "L10_C7_B19_108.02": {
+  "ten": "Wrong sign of the $y$-intercept",
+  "mo_ta": "Moving the constant without changing its sign.",
+  "cach_sua": "$m = -\\dfrac{c}{b}$."
+ },
+ "L10_C7_B19_108.03": {
+  "ten": "Confusing the gradient with another coefficient",
+  "mo_ta": "Taking the $y$-intercept as the gradient, or putting $k$ in the wrong place.",
+  "cach_sua": "In $y = kx + m$, the coefficient $k$ of $x$ is the gradient."
+ },
+ "L10_C7_B19_108.04": {
+  "ten": "Not dividing by the coefficient of $y$",
+  "mo_ta": "Taking the coefficient of $x$ directly as the gradient.",
+  "cach_sua": "Rewrite as $y = \\ldots$ before reading the gradient."
+ },
+ "L10_C7_B20_109.01": {
+  "ten": "Confusing the conditions for parallel and perpendicular",
+  "mo_ta": "Concluding perpendicular from collinear normal vectors, or the other way round.",
+  "cach_sua": "Parallel: the normal vectors are collinear. Perpendicular: their dot product is $0$."
+ },
+ "L10_C7_B20_109.02": {
+  "ten": "Not distinguishing parallel, coincident and intersecting",
+  "mo_ta": "Checking only the first two coefficients and not $c$.",
+  "cach_sua": "$\\dfrac{a_1}{a_2} = \\dfrac{b_1}{b_2} \\ne \\dfrac{c_1}{c_2}$: parallel; all three ratios equal: coincident."
+ },
+ "L10_C7_B20_109.03": {
+  "ten": "Swapping coefficients without changing a sign",
+  "mo_ta": "Thinking $\\left(b; a\\right)$ is perpendicular (collinear) to $\\left(a; b\\right)$.",
+  "cach_sua": "A vector perpendicular to $\\left(a; b\\right)$ is $\\left(b; -a\\right)$."
+ },
+ "L10_C7_B20_109.04": {
+  "ten": "Confusing the coordinates of the intersection",
+  "mo_ta": "Swapping $x$ and $y$.",
+  "cach_sua": "Solve for $x$, $y$, then write $\\left(x; y\\right)$ in the right order."
+ },
+ "L10_C7_B20_109.05": {
+  "ten": "Stopping at the intersection point",
+  "mo_ta": "Not substituting it into the equation containing $m$.",
+  "cach_sua": "Find the intersection of $d_1$, $d_2$, then substitute into $d_3$ to find $m$."
+ },
+ "L10_C7_B20_109.06": {
+  "ten": "Taking a coefficient as the parameter",
+  "mo_ta": "Not setting up an equation in $m$.",
+  "cach_sua": "Turn the parallel (perpendicular) condition into an equation in $m$ and solve it."
+ },
+ "L10_C7_B20_109.07": {
+  "ten": "Not substituting the point to find the constant",
+  "mo_ta": "The direction is right but the line does not pass through the given point.",
+  "cach_sua": "Substitute the point into $ax + by + m = 0$ to find $m$."
+ },
+ "L10_C7_B20_109.09": {
+  "ten": "Not comparing the ratios of the coefficients",
+  "mo_ta": "Wrong conclusion between intersecting and parallel (coincident).",
+  "cach_sua": "Find $a_1b_2 - a_2b_1$: if it is not $0$, the lines intersect."
+ },
+ "L10_C7_B20_110.01": {
+  "ten": "Forgetting to divide by $\\sqrt{a^2 + b^2}$",
+  "mo_ta": "Computing only the numerator.",
+  "cach_sua": "$d\\left(M, \\Delta\\right) = \\dfrac{\\left|ax_0 + by_0 + c\\right|}{\\sqrt{a^2 + b^2}}$."
+ },
+ "L10_C7_B20_110.02": {
+  "ten": "Forgetting the root in the denominator",
+  "mo_ta": "Dividing by $a^2 + b^2$.",
+  "cach_sua": "The denominator is $\\sqrt{a^2 + b^2}$."
+ },
+ "L10_C7_B20_110.04": {
+  "ten": "Forgetting the absolute value",
+  "mo_ta": "The result may be negative.",
+  "cach_sua": "A distance is never negative, so the numerator needs an absolute value."
+ },
+ "L10_C7_B20_110.05": {
+  "ten": "Adding the constants instead of subtracting",
+  "mo_ta": "Computing $\\left|c_1 + c_2\\right|$.",
+  "cach_sua": "The lines $ax + by + c_1 = 0$, $ax + by + c_2 = 0$ are $\\dfrac{\\left|c_1 - c_2\\right|}{\\sqrt{a^2 + b^2}}$ apart."
+ },
+ "L10_C7_B20_110.07": {
+  "ten": "Confusing radius and diameter",
+  "mo_ta": "Taking twice the distance as the radius.",
+  "cach_sua": "If a line is tangent to a circle, its distance from the centre equals the radius."
+ },
+ "L10_C7_B20_110.08": {
+  "ten": "Confusing the projection with the reflection",
+  "mo_ta": "Giving the projection (or the line through the point) instead of the reflection.",
+  "cach_sua": "The projection is the midpoint of the segment from the point to its reflection."
+ },
+ "L10_C7_B20_110.09": {
+  "ten": "Missing one case of the absolute value",
+  "mo_ta": "Finding only one solution.",
+  "cach_sua": "$\\left|A\\right| = k$ with $k > 0$ gives two cases, $A = k$ and $A = -k$."
+ },
+ "L10_C7_B20_111.02": {
+  "ten": "Confusing cosine and sine",
+  "mo_ta": "Taking $\\sqrt{1 - \\cos^2\\varphi}$, or using the wrong components.",
+  "cach_sua": "$\\cos\\varphi = \\dfrac{\\left|a_1a_2 + b_1b_2\\right|}{\\sqrt{a_1^2 + b_1^2} \\cdot \\sqrt{a_2^2 + b_2^2}}$."
+ },
+ "L10_C7_B20_111.03": {
+  "ten": "Taking $1$ minus the cosine",
+  "mo_ta": "Misremembering the relation between sine and cosine.",
+  "cach_sua": "$\\sin^2\\varphi + \\cos^2\\varphi = 1$; if the cosine is asked, use the formula directly."
+ },
+ "L10_C7_B21_112.01": {
+  "ten": "Wrong signs for the centre",
+  "mo_ta": "Writing $\\left(x + a\\right)^2 + \\left(y + b\\right)^2$ for the centre $\\left(a; b\\right)$.",
+  "cach_sua": "With centre $I\\left(a; b\\right)$ the equation is $\\left(x - a\\right)^2 + \\left(y - b\\right)^2 = R^2$."
+ },
+ "L10_C7_B21_112.02": {
+  "ten": "Not squaring the radius",
+  "mo_ta": "Writing $R$ on the right-hand side.",
+  "cach_sua": "The right-hand side is $R^2$."
+ },
+ "L10_C7_B21_112.03": {
+  "ten": "Swapping the coordinates of the centre",
+  "mo_ta": "Writing $\\left(x - b\\right)^2 + \\left(y - a\\right)^2$.",
+  "cach_sua": "The $x$-coordinate of the centre goes with $x$, the $y$-coordinate with $y$."
+ },
+ "L10_C7_B21_112.04": {
+  "ten": "Using the diameter instead of the radius",
+  "mo_ta": "The right-hand side is the square of the diameter, or is not divided enough.",
+  "cach_sua": "$R = \\dfrac{AB}{2}$, so $R^2 = \\dfrac{AB^2}{4}$."
+ },
+ "L10_C7_B21_112.05": {
+  "ten": "Wrong distance from the centre to a point",
+  "mo_ta": "Adding absolute values instead of squares.",
+  "cach_sua": "$R^2 = \\left(x_M - a\\right)^2 + \\left(y_M - b\\right)^2$."
+ },
+ "L10_C7_B21_112.06": {
+  "ten": "Confusing the centre with a point on the circle",
+  "mo_ta": "Using the point on the circle as the centre.",
+  "cach_sua": "Read carefully which point is the centre and which is on the circle."
+ },
+ "L10_C7_B21_112.07": {
+  "ten": "Forgetting to divide by $2$ for the centre",
+  "mo_ta": "Adding the coordinates of the ends of the diameter.",
+  "cach_sua": "The centre is the midpoint of the diameter: divide the sums by $2$."
+ },
+ "L10_C7_B21_112.08": {
+  "ten": "Doubling instead of squaring",
+  "mo_ta": "Taking $2R$ for $R^2$.",
+  "cach_sua": "$R^2 = R \\cdot R$, which is not $2R$."
+ },
+ "L10_C7_B21_113.01": {
+  "ten": "Wrong signs for the centre",
+  "mo_ta": "Taking $\\left(-a; -b\\right)$ as the centre.",
+  "cach_sua": "Compare with $\\left(x - a\\right)^2 + \\left(y - b\\right)^2 = R^2$."
+ },
+ "L10_C7_B21_113.02": {
+  "ten": "Forgetting to divide by $2$ for the centre",
+  "mo_ta": "Taking the sum of the coordinates of the ends of the diameter as the centre.",
+  "cach_sua": "The centre is the midpoint of the diameter."
+ },
+ "L10_C7_B21_113.03": {
+  "ten": "Using the diameter instead of the radius",
+  "mo_ta": "Taking the length $AB$ as $R$.",
+  "cach_sua": "Right triangle: the centre is the midpoint of the hypotenuse and $R$ is half of it."
+ },
+ "L10_C7_B21_113.04": {
+  "ten": "Swapping the coordinates of the centre",
+  "mo_ta": "Writing $a$, $b$ in the wrong order.",
+  "cach_sua": "The $x$-coordinate goes with $x$, the $y$-coordinate with $y$."
+ },
+ "L10_C7_B21_113.05": {
+  "ten": "Adding two sides instead of using the Pythagorean theorem",
+  "mo_ta": "Computing $R = \\left|p\\right| + \\left|q\\right|$.",
+  "cach_sua": "$R = \\sqrt{p^2 + q^2}$."
+ },
+ "L10_C7_B21_113.06": {
+  "ten": "Forgetting the square root",
+  "mo_ta": "Giving $R^2$ as the radius.",
+  "cach_sua": "After finding $R^2$, take the square root."
+ },
+ "L10_C7_B21_113.08": {
+  "ten": "Leaving out a term of the answer",
+  "mo_ta": "Stopping at $a + b$ or $R$.",
+  "cach_sua": "Reread the expression asked for and substitute every value."
+ },
+ "L10_C7_B21_114.01": {
+  "ten": "Wrong signs for the centre",
+  "mo_ta": "Wrong signs in $\\left(x - a\\right)^2 + \\left(y - b\\right)^2$, or subtracting $a$, $b$ in a sum.",
+  "cach_sua": "With centre $I\\left(a; b\\right)$ write $x - a$, $y - b$."
+ },
+ "L10_C7_B21_114.02": {
+  "ten": "Not squaring the radius",
+  "mo_ta": "Writing $R$ on the right-hand side.",
+  "cach_sua": "The right-hand side is $R^2$."
+ },
+ "L10_C7_B21_114.04": {
+  "ten": "Swapping the coordinates of the centre",
+  "mo_ta": "Writing $a$, $b$ in the wrong order.",
+  "cach_sua": "The $x$-coordinate goes with $x$, the $y$-coordinate with $y$."
+ },
+ "L10_C7_B21_114.06": {
+  "ten": "Confusing the centre with a point on the circle",
+  "mo_ta": "Taking the point $A$ as the centre.",
+  "cach_sua": "The centre is equidistant from the points of the circle; find it from $IA = IB$."
+ },
+ "L10_C7_B21_114.07": {
+  "ten": "Incomplete distance from the centre to the tangent",
+  "mo_ta": "Using only the numerator or only the denominator.",
+  "cach_sua": "$R = \\dfrac{\\left|ua + vb + c\\right|}{\\sqrt{u^2 + v^2}}$."
+ },
+ "L10_C7_B21_114.08": {
+  "ten": "Leaving out a term, or doubling instead of squaring",
+  "mo_ta": "The answer is not complete.",
+  "cach_sua": "Reread the expression asked for; $R^2 = R \\cdot R$."
+ },
+ "L10_C7_B21_114.09": {
+  "ten": "Giving $R^2$ as the radius",
+  "mo_ta": "Squaring when it is not needed.",
+  "cach_sua": "If the radius is asked, answer $R$."
+ },
+ "L10_C7_B21_115.01": {
+  "ten": "Wrong signs for the centre",
+  "mo_ta": "Reading $-a$ from $\\left(x - a\\right)^2$; not changing signs in the expanded form.",
+  "cach_sua": "$x^2 + y^2 - 2ax - 2by + c = 0$ has centre $I\\left(a; b\\right)$: divide the coefficients by $-2$."
+ },
+ "L10_C7_B21_115.02": {
+  "ten": "Forgetting the square root",
+  "mo_ta": "Giving $R^2$ as the radius or $OI^2$ as the distance.",
+  "cach_sua": "$R = \\sqrt{a^2 + b^2 - c}$."
+ },
+ "L10_C7_B21_115.03": {
+  "ten": "Forgetting to divide by $2$ for the centre",
+  "mo_ta": "Taking the coefficients of $x$, $y$ as the centre.",
+  "cach_sua": "The coefficient of $x$ is $-2a$, so $a$ is the coefficient divided by $-2$."
+ },
+ "L10_C7_B21_115.04": {
+  "ten": "Forgetting the condition $a^2 + b^2 - c > 0$",
+  "mo_ta": "Saying it is a circle as soon as the coefficients of $x^2$, $y^2$ are equal.",
+  "cach_sua": "Check that $a^2 + b^2 - c > 0$."
+ },
+ "L10_C7_B21_115.05": {
+  "ten": "Not looking at the coefficients of $x^2$ and $y^2$",
+  "mo_ta": "Accepting an equation where they are different.",
+  "cach_sua": "In the equation of a circle, $x^2$ and $y^2$ have equal coefficients."
+ },
+ "L10_C7_B21_115.06": {
+  "ten": "Counting a boundary value by mistake",
+  "mo_ta": "Including the value that gives equality.",
+  "cach_sua": "The condition is strict, so leave out the boundary value."
+ },
+ "L10_C7_B21_115.07": {
+  "ten": "Confusing radius and diameter",
+  "mo_ta": "Giving $R$ as the diameter.",
+  "cach_sua": "The diameter is $2R$."
+ },
+ "L10_C7_B21_115.08": {
+  "ten": "Giving a coordinate of the centre as the radius",
+  "mo_ta": "Answering $\\left|a\\right|$ or $\\left|b\\right|$.",
+  "cach_sua": "If the radius is asked, compute $\\sqrt{a^2 + b^2 - c}$."
+ },
+ "L10_C7_B21_115.09": {
+  "ten": "Not computing enough to conclude",
+  "mo_ta": "Leaving $R$ out of a sum, or not substituting the point into the equation.",
+  "cach_sua": "Substitute the point into the equation; reread the expression asked for."
+ },
+ "L10_C7_B21_115.10": {
+  "ten": "Wrong position of a point relative to the circle",
+  "mo_ta": "Confusing inside and outside.",
+  "cach_sua": "$M$ is inside when $IM < R$ and outside when $IM > R$."
+ },
+ "L10_C7_B21_115.11": {
+  "ten": "Confusing the two axes",
+  "mo_ta": "Confusing the distance to $Ox$ with the distance to $Oy$.",
+  "cach_sua": "$d\\left(I, Ox\\right) = \\left|y_I\\right|$, $d\\left(I, Oy\\right) = \\left|x_I\\right|$."
+ },
+ "L10_C7_B21_115.13": {
+  "ten": "Forgetting to add (subtract) the radius",
+  "mo_ta": "Giving $IN$ or $R$ as the greatest or least distance.",
+  "cach_sua": "For $N$ outside the circle: greatest $IN + R$, least $IN - R$."
+ },
+ "L10_C7_B21_116.01": {
+  "ten": "Using $\\overrightarrow{IM}$ as the direction vector of the tangent",
+  "mo_ta": "Finding the equation of the line $IM$.",
+  "cach_sua": "The tangent at $M$ is perpendicular to $IM$, so $\\overrightarrow{IM}$ is a normal vector."
+ },
+ "L10_C7_B21_116.02": {
+  "ten": "Substituting the centre instead of the point of contact",
+  "mo_ta": "The line passes through the centre.",
+  "cach_sua": "The tangent passes through $M$, so substitute the coordinates of $M$."
+ },
+ "L10_C7_B21_116.03": {
+  "ten": "Swapping the coefficients of the tangent",
+  "mo_ta": "Writing the components of the normal vector in the wrong order.",
+  "cach_sua": "$\\overrightarrow{IM} = \\left(x_M - a; y_M - b\\right)$: the first component goes with $x$, the second with $y$."
+ },
+ "L10_C7_B21_116.04": {
+  "ten": "Not substituting the point of contact to find the constant",
+  "mo_ta": "Taking the sum of the two coefficients.",
+  "cach_sua": "Substitute $M$ into $px + qy + c = 0$ to find $c$."
+ },
+ "L10_C7_B21_116.05": {
+  "ten": "Not comparing the distance from the centre with the radius",
+  "mo_ta": "Wrong position of a point or line relative to the circle.",
+  "cach_sua": "Tangent when $d = R$, two points when $d < R$, no common point when $d > R$."
+ },
+ "L10_C7_B21_116.06": {
+  "ten": "Using the radius instead of the diameter",
+  "mo_ta": "Giving $R$ for a chord through the centre.",
+  "cach_sua": "A chord through the centre is a diameter, of length $2R$."
+ },
+ "L10_C7_B21_116.07": {
+  "ten": "Wrong midpoint formula",
+  "mo_ta": "Wrong coordinates for the other end of the diameter.",
+  "cach_sua": "$I$ is the midpoint of $MN$, so $x_N = 2x_I - x_M$, $y_N = 2y_I - y_M$."
+ },
+ "L10_C7_B21_117.01": {
+  "ten": "Wrong centre in a real-life problem",
+  "mo_ta": "Taking another point as the centre, or placing it on the wrong axis.",
+  "cach_sua": "Draw the axes and mark the centre before writing the equation."
+ },
+ "L10_C7_B21_117.02": {
+  "ten": "Ignoring the height of the lowest point above the ground",
+  "mo_ta": "Taking the radius as the height of the centre.",
+  "cach_sua": "The height of the centre is the radius plus the height of the lowest point."
+ },
+ "L10_C7_B21_117.03": {
+  "ten": "Wrong right-hand side of the equation of a circle",
+  "mo_ta": "Using $R$ or another number instead of $R^2$.",
+  "cach_sua": "The right-hand side is the square of the radius."
+ },
+ "L10_C7_B21_117.04": {
+  "ten": "Giving half the chord as the whole chord",
+  "mo_ta": "Forgetting to double.",
+  "cach_sua": "The chord has length $2\\sqrt{R^2 - d^2}$."
+ },
+ "L10_C7_B21_117.05": {
+  "ten": "Giving the distance or the diameter as the chord length",
+  "mo_ta": "Not using the right triangle.",
+  "cach_sua": "Half the chord is $\\sqrt{R^2 - d^2}$."
+ },
+ "L10_C7_B21_117.06": {
+  "ten": "Not comparing the distance with the radius",
+  "mo_ta": "Wrong position of a line or point relative to the circle.",
+  "cach_sua": "Compare the distance from the centre with $R$ before concluding."
+ },
+ "L10_C7_B21_117.08": {
+  "ten": "Including the two tangent positions",
+  "mo_ta": "Counting two extra values of $m$.",
+  "cach_sua": "Two distinct points means $d < R$, without equality."
+ },
+ "L10_C7_B21_117.09": {
+  "ten": "Confusing the normal vector with the direction vector",
+  "mo_ta": "Reading the wrong vector from the general equation of the road.",
+  "cach_sua": "$ax + by + c = 0$ has normal vector $\\left(a; b\\right)$ and direction vector $\\left(-b; a\\right)$."
+ },
+ "L10_C7_B21_117.10": {
+  "ten": "Confusing radius and diameter",
+  "mo_ta": "Giving the radius as the diameter.",
+  "cach_sua": "The diameter is $2R$."
+ },
+ "L10_C7_B21_117.11": {
+  "ten": "Forgetting $\\dfrac{1}{2}$ in the area of a triangle",
+  "mo_ta": "Taking base times height.",
+  "cach_sua": "$S = \\dfrac{1}{2} \\cdot$ base $\\cdot$ height."
+ },
+ "L10_C7_B21_117.12": {
+  "ten": "Taking half the chord as the radius",
+  "mo_ta": "Ignoring the distance from the centre to the line.",
+  "cach_sua": "$R = \\sqrt{d^2 + \\left(\\dfrac{l}{2}\\right)^2}$ where $l$ is the length of the chord."
+ },
+ "L10_C7_B21_117.13": {
+  "ten": "Thinking the chord is proportional to the radius",
+  "mo_ta": "Doubling the chord when the radius doubles.",
+  "cach_sua": "Recompute with $2\\sqrt{R^2 - d^2}$; do not use proportion."
+ },
+ "L10_C7_B21_117.14": {
+  "ten": "Leaving out a term of the constant",
+  "mo_ta": "Taking only $a^2 + b^2$ or $R^2$.",
+  "cach_sua": "$c = a^2 + b^2 - R^2$."
+ },
+ "L10_C7_B22_118.01": {
+  "ten": "Confusing the definitions of the three conics",
+  "mo_ta": "Not distinguishing the sum or difference of distances from the distance to the directrix.",
+  "cach_sua": "Ellipse: the sum is constant. Hyperbola: the absolute difference is constant. Parabola: equidistant from the focus and the directrix."
+ },
+ "L10_C7_B22_118.03": {
+  "ten": "Forgetting to double",
+  "mo_ta": "Giving $a$ for $2a$ or $c$ for $2c$.",
+  "cach_sua": "The sum (difference) of the distances to the foci is $2a$; the focal distance is $2c$."
+ },
+ "L10_C7_B22_118.04": {
+  "ten": "Using the denominator directly",
+  "mo_ta": "Taking $a^2$ for $2a$.",
+  "cach_sua": "Take the square root of the denominator to get $a$, then double it."
+ },
+ "L10_C7_B22_118.05": {
+  "ten": "Confusing $a$ and $b$",
+  "mo_ta": "Giving $2b$ for $2a$.",
+  "cach_sua": "The sum (difference) of the distances to the foci depends only on $a$."
+ },
+ "L10_C7_B22_118.06": {
+  "ten": "Forgetting to add $\\dfrac{p}{2}$",
+  "mo_ta": "Taking the $x$-coordinate as the distance to the focus.",
+  "cach_sua": "For $M$ on the parabola: $MF = x_M + \\dfrac{p}{2}$."
+ },
+ "L10_C7_B22_118.07": {
+  "ten": "Confusing $p$ and $2p$",
+  "mo_ta": "Taking $2p$ as the distance from the focus to the directrix.",
+  "cach_sua": "That distance is $p$."
+ },
+ "L10_C7_B22_118.08": {
+  "ten": "Giving half the chord",
+  "mo_ta": "Finding the $y$-coordinate of only one end.",
+  "cach_sua": "The two ends are symmetric about $Ox$, so the chord has length $2\\left|y\\right|$."
+ },
+ "L10_C7_B22_118.09": {
+  "ten": "Not using $\\left|x\\right| \\ge a$ for a hyperbola",
+  "mo_ta": "Thinking every vertical line meets the hyperbola, or none does.",
+  "cach_sua": "Points on the hyperbola satisfy $\\left|x\\right| \\ge a$."
+ },
+ "L10_C7_B22_119.01": {
+  "ten": "Wrong form of a canonical equation",
+  "mo_ta": "Confusing plus and minus, or ellipse, hyperbola and parabola.",
+  "cach_sua": "Ellipse: plus sign. Hyperbola: minus sign. Parabola: $y^2 = 2px$."
+ },
+ "L10_C7_B22_119.02": {
+  "ten": "Forgetting the condition $a > b > 0$ for an ellipse",
+  "mo_ta": "Accepting an equation where the denominator of $x^2$ is less than that of $y^2$.",
+  "cach_sua": "The canonical equation of an ellipse needs $a > b > 0$."
+ },
+ "L10_C7_B22_119.03": {
+  "ten": "Not looking at the right-hand side",
+  "mo_ta": "Accepting an equation with right-hand side $-1$.",
+  "cach_sua": "The right-hand side of the canonical equation is $1$."
+ },
+ "L10_C7_B22_119.04": {
+  "ten": "Confusing $\\dfrac{p}{2}$, $p$ and $2p$",
+  "mo_ta": "Taking $p$ or $2p$ as the $x$-coordinate of the focus.",
+  "cach_sua": "$y^2 = 2px$: focus $\\left(\\dfrac{p}{2}; 0\\right)$, directrix $x = -\\dfrac{p}{2}$."
+ },
+ "L10_C7_B22_119.05": {
+  "ten": "Confusing a focus with a vertex",
+  "mo_ta": "Using $a$ instead of $c$.",
+  "cach_sua": "Foci go with $c$; vertices on the major (transverse) axis go with $a$."
+ },
+ "L10_C7_B22_119.06": {
+  "ten": "Wrong formula for $c$",
+  "mo_ta": "Using $c^2 = a^2 + b^2$ for an ellipse or $c^2 = a^2 - b^2$ for a hyperbola.",
+  "cach_sua": "Ellipse: $c^2 = a^2 - b^2$. Hyperbola: $c^2 = a^2 + b^2$."
+ },
+ "L10_C7_B22_119.07": {
+  "ten": "Forgetting to double",
+  "mo_ta": "Giving $c$ as the focal distance, $a$ as the major axis or $b$ as the minor axis.",
+  "cach_sua": "Focal distance $2c$, major axis $2a$, minor axis $2b$."
+ },
+ "L10_C7_B22_119.08": {
+  "ten": "Wrong sign of the focus or directrix",
+  "mo_ta": "Writing the directrix as $x = \\dfrac{p}{2}$.",
+  "cach_sua": "The focus has $x$-coordinate $\\dfrac{p}{2}$; the directrix is $x = -\\dfrac{p}{2}$."
+ },
+ "L10_C7_B22_119.09": {
+  "ten": "Placing foci or intersections on the wrong axis",
+  "mo_ta": "Thinking the foci are on $Oy$, or that the hyperbola meets $Oy$.",
+  "cach_sua": "In canonical form the foci of an ellipse or hyperbola are on $Ox$; the hyperbola does not meet $Oy$."
+ },
+ "L10_C7_B22_119.10": {
+  "ten": "Confusing $a$ and $b$",
+  "mo_ta": "Using the semi-minor axis for the required quantity.",
+  "cach_sua": "$a^2$ is under $x^2$ and $b^2$ is under $y^2$."
+ },
+ "L10_C7_B22_119.11": {
+  "ten": "Not substituting the point into the equation",
+  "mo_ta": "Concluding by feeling.",
+  "cach_sua": "Substitute the coordinates and compare the two sides."
+ },
+ "L10_C7_B22_120.01": {
+  "ten": "Swapping $a^2$ and $b^2$",
+  "mo_ta": "Wrong denominators, or using the major axis for the minor axis.",
+  "cach_sua": "$a$ is the semi-major axis; $a^2$ is under $x^2$."
+ },
+ "L10_C7_B22_120.02": {
+  "ten": "Confusing an ellipse with a hyperbola",
+  "mo_ta": "Writing a minus sign between the fractions.",
+  "cach_sua": "The equation of an ellipse has a plus sign."
+ },
+ "L10_C7_B22_120.03": {
+  "ten": "Not squaring $a$, $b$",
+  "mo_ta": "Writing $a$, $b$ as denominators.",
+  "cach_sua": "The denominators are $a^2$ and $b^2$."
+ },
+ "L10_C7_B22_120.04": {
+  "ten": "Using $c^2$ instead of $b^2$",
+  "mo_ta": "Leaving out the step for $b^2$.",
+  "cach_sua": "$b^2 = a^2 - c^2$."
+ },
+ "L10_C7_B22_120.05": {
+  "ten": "Computing $b^2 = a^2 + c^2$",
+  "mo_ta": "Confusing it with the hyperbola formula.",
+  "cach_sua": "Ellipse: $b^2 = a^2 - c^2$."
+ },
+ "L10_C7_B22_120.06": {
+  "ten": "Forgetting to double",
+  "mo_ta": "Giving half the length of the axis.",
+  "cach_sua": "Major axis $2a$, minor axis $2b$, focal distance $2c$."
+ },
+ "L10_C7_B22_120.07": {
+  "ten": "Adding or subtracting lengths directly",
+  "mo_ta": "Not using squares.",
+  "cach_sua": "The relation between the three lengths is $a^2 = b^2 + c^2$."
+ },
+ "L10_C7_B22_121.01": {
+  "ten": "Confusing a hyperbola with an ellipse",
+  "mo_ta": "Writing a plus sign between the fractions.",
+  "cach_sua": "The equation of a hyperbola has a minus sign."
+ },
+ "L10_C7_B22_121.02": {
+  "ten": "Swapping $a^2$ and $b^2$",
+  "mo_ta": "Wrong denominators.",
+  "cach_sua": "$a$ is half the transverse axis; $a^2$ is under $x^2$."
+ },
+ "L10_C7_B22_121.03": {
+  "ten": "Not squaring $a$, $b$",
+  "mo_ta": "Writing $a$, $b$ as denominators.",
+  "cach_sua": "The denominators are $a^2$ and $b^2$."
+ },
+ "L10_C7_B22_121.04": {
+  "ten": "Using $c^2$ as a denominator",
+  "mo_ta": "Leaving out the step for $b^2$.",
+  "cach_sua": "$b^2 = c^2 - a^2$."
+ },
+ "L10_C7_B22_121.06": {
+  "ten": "Forgetting to double",
+  "mo_ta": "Giving half the length of the axis.",
+  "cach_sua": "Transverse axis $2a$, conjugate axis $2b$, focal distance $2c$."
+ },
+ "L10_C7_B22_121.07": {
+  "ten": "Adding or subtracting lengths directly",
+  "mo_ta": "Not using squares.",
+  "cach_sua": "The relation between the three lengths is $c^2 = a^2 + b^2$."
+ },
+ "L10_C7_B22_122.01": {
+  "ten": "Confusing $p$, $2p$ and $4p$",
+  "mo_ta": "Writing $y^2 = px$ or $y^2 = 4px$.",
+  "cach_sua": "The equation is $y^2 = 2px$; the focus is $\\dfrac{p}{2}$ from the vertex."
+ },
+ "L10_C7_B22_122.03": {
+  "ten": "Wrong axis of symmetry",
+  "mo_ta": "Writing $x^2 = 2py$.",
+  "cach_sua": "If the focus is on $Ox$, the equation is $y^2 = 2px$."
+ },
+ "L10_C7_B22_123.01": {
+  "ten": "Using $p$ instead of $\\dfrac{p}{2}$",
+  "mo_ta": "Confusing the parameter with the distance from the vertex to the focus.",
+  "cach_sua": "The focus is $\\dfrac{p}{2}$ from the vertex."
+ },
+ "L10_C7_B22_123.02": {
+  "ten": "Using $2p$ instead of $\\dfrac{p}{2}$",
+  "mo_ta": "Taking the coefficient of $x$ directly.",
+  "cach_sua": "From $y^2 = 2px$ find $p$, then divide by $2$."
+ },
+ "L10_C7_B22_123.03": {
+  "ten": "Giving a number from the figure as the answer",
+  "mo_ta": "Using half the width of the dish.",
+  "cach_sua": "Substitute the coordinates of the rim into $y^2 = 2px$ to find $p$."
+ },
+ "L10_C7_B22_123.04": {
+  "ten": "Giving half the answer",
+  "mo_ta": "Not doubling, or halving when it is not needed.",
+  "cach_sua": "A diameter or a chord consists of two symmetric halves."
+ },
+ "L10_C7_B22_123.05": {
+  "ten": "Giving the diameter at the narrowest place",
+  "mo_ta": "Not substituting the height into the equation.",
+  "cach_sua": "Substitute $y$ into the hyperbola to find $\\left|x\\right|$, then multiply by $2$."
+ },
+ "L10_C7_B22_123.06": {
+  "ten": "Confusing $a$, $b$, $c$",
+  "mo_ta": "Using $a$ instead of $c$.",
+  "cach_sua": "A circle centred at the origin through the two foci has radius $c$."
+ },
+ "L10_C7_B22_123.07": {
+  "ten": "Copying a given number",
+  "mo_ta": "Giving the height in the middle or the distance to the centre as the answer.",
+  "cach_sua": "Substitute $x$ into the equation of the ellipse to find $y$."
+ },
+ "L10_C7_B22_124.01": {
+  "ten": "Forgetting to divide by $\\sqrt{a^2 + b^2}$",
+  "mo_ta": "Computing only the numerator of the distance formula.",
+  "cach_sua": "$d = \\dfrac{\\left|ax_0 + by_0 + c\\right|}{\\sqrt{a^2 + b^2}}$."
+ },
+ "L10_C7_B22_124.04": {
+  "ten": "Wrong position of a point relative to a circular area",
+  "mo_ta": "Not comparing the distance with the radius.",
+  "cach_sua": "The point is inside when its distance to the centre is less than the radius."
+ },
+ "L10_C7_B22_124.05": {
+  "ten": "Confusing parallel and perpendicular",
+  "mo_ta": "Using the wrong normal vector.",
+  "cach_sua": "Parallel: same normal vector. Perpendicular: use the direction vector as the normal vector."
+ },
+ "L10_C7_B22_124.06": {
+  "ten": "Forgetting the square root in a distance",
+  "mo_ta": "Giving $x^2 + y^2$ as the distance.",
+  "cach_sua": "$OI = \\sqrt{x^2 + y^2}$."
+ },
+ "L10_C7_B22_124.07": {
+  "ten": "Wrong denominator in the distance formula",
+  "mo_ta": "Dividing by $a^2 + b^2$, or giving only the denominator.",
+  "cach_sua": "The denominator is $\\sqrt{a^2 + b^2}$ and the numerator is $\\left|ax_0 + by_0 + c\\right|$."
+ },
+ "L10_C8_B23_125.01": {
+  "ten": "Using the multiplication rule instead of the addition rule",
+  "mo_ta": "The options exclude each other and one choice finishes the job, but the numbers of ways are multiplied.",
+  "cach_sua": "“This option OR that option”, and one is enough: add, $m + n$."
+ },
+ "L10_C8_B23_125.02": {
+  "ten": "Combining addition and multiplication wrongly",
+  "mo_ta": "Only one rule is needed but the expression both adds and multiplies.",
+  "cach_sua": "List the options. If they all exclude each other, only add: $a + b + c$."
+ },
+ "L10_C8_B23_125.03": {
+  "ten": "Using powers or factorials instead of counting rules",
+  "mo_ta": "Writing $a^b$ or $a! + b!$ when only one element is chosen.",
+  "cach_sua": "Count the ways for each option first, then decide whether to add or multiply."
+ },
+ "L10_C8_B23_126.01": {
+  "ten": "Using the addition rule instead of the multiplication rule",
+  "mo_ta": "All the stages are needed to finish the job, but the numbers of ways are added.",
+  "cach_sua": "“This step THEN that step” means multiply: $m\\cdot n$."
+ },
+ "L10_C8_B23_126.02": {
+  "ten": "Combining addition and multiplication wrongly",
+  "mo_ta": "The job consists of successive stages but the expression both adds and multiplies.",
+  "cach_sua": "Write the number of ways for each stage, then multiply them all: $a\\cdot b\\cdot c$."
+ },
+ "L10_C8_B23_126.03": {
+  "ten": "Using powers or factorials instead of counting rules",
+  "mo_ta": "Writing $a^b$ or $a!\\cdot b!$ when each stage chooses only one element.",
+  "cach_sua": "Choosing one of $a$ elements can be done in $a$ ways, not $a!$ ways."
+ },
+ "L10_C8_B23_127.01": {
+  "ten": "Multiplying the options instead of adding",
+  "mo_ta": "The options have nothing in common but the product is taken.",
+  "cach_sua": "Each choice belongs to only one option, so add the numbers of ways."
+ },
+ "L10_C8_B23_127.02": {
+  "ten": "Leaving out an option",
+  "mo_ta": "Adding the ways of only some options.",
+  "cach_sua": "List all the options before adding and tick each one counted."
+ },
+ "L10_C8_B23_127.03": {
+  "ten": "Subtracting instead of adding",
+  "mo_ta": "Taking the difference of two options.",
+  "cach_sua": "More options means more ways, so the answer cannot be smaller than any single option."
+ },
+ "L10_C8_B23_127.04": {
+  "ten": "Adding when you should subtract (reverse question)",
+  "mo_ta": "Knowing the total and one option but adding them.",
+  "cach_sua": "Let the unknown be $x$, write $a + x =$ total, then $x =$ total $- a$."
+ },
+ "L10_C8_B23_127.05": {
+  "ten": "Giving a given number as the answer",
+  "mo_ta": "Answering with the number of ways of the known option.",
+  "cach_sua": "Reread the question: which type is asked and which type do the data describe?"
+ },
+ "L10_C8_B23_127.06": {
+  "ten": "Counting mixed pairs when the same type is asked",
+  "mo_ta": "Taking $a\\cdot b$, the number of ways to choose one of each type.",
+  "cach_sua": "“Same type” has two cases: both of the first type or both of the second, that is $C_a^2 + C_b^2$."
+ },
+ "L10_C8_B23_127.07": {
+  "ten": "Ignoring the same-type condition",
+  "mo_ta": "Choosing any two elements from all of them: $C_{a+b}^2$.",
+  "cach_sua": "Underline the condition and check each case against it."
+ },
+ "L10_C8_B23_128.01": {
+  "ten": "Adding the stages instead of multiplying",
+  "mo_ta": "All the stages are needed but the sum is taken.",
+  "cach_sua": "When every stage must be done in turn, multiply the numbers of ways."
+ },
+ "L10_C8_B23_128.02": {
+  "ten": "Multiplying two stages and adding the third",
+  "mo_ta": "Writing $a\\cdot b + c$ or $a + b\\cdot c$.",
+  "cach_sua": "Every stage is needed, so multiply them all: $a\\cdot b\\cdot c$."
+ },
+ "L10_C8_B23_128.03": {
+  "ten": "Subtracting instead of dividing (reverse question)",
+  "mo_ta": "Knowing the product and one factor but taking the difference.",
+  "cach_sua": "From $a\\cdot x = T$ we get $x = T : a$."
+ },
+ "L10_C8_B23_128.04": {
+  "ten": "Giving a given number as the answer",
+  "mo_ta": "Answering with the number of ways of the known stage.",
+  "cach_sua": "Reread the question: which stage is asked?"
+ },
+ "L10_C8_B23_128.05": {
+  "ten": "Swapping base and exponent",
+  "mo_ta": "Writing $d^k$ instead of $k^d$.",
+  "cach_sua": "There are $d$ stages with $k$ ways each: $k\\cdot k\\cdots k = k^d$ ($d$ factors)."
+ },
+ "L10_C8_B23_128.06": {
+  "ten": "Multiplying the number of ways by the number of stages",
+  "mo_ta": "Writing $k\\cdot d$ instead of $k^d$.",
+  "cach_sua": "Multiply the numbers of ways together, not the number of ways by the number of stages."
+ },
+ "L10_C8_B23_128.07": {
+  "ten": "Not allowing repetition although it is allowed",
+  "mo_ta": "Reducing the number of ways at each stage.",
+  "cach_sua": "If repetition is allowed, every stage still has $k$ ways."
+ },
+ "L10_C8_B23_128.08": {
+  "ten": "Forgetting that the first digit must not be $0$",
+  "mo_ta": "Allowing $0$ as the first digit.",
+  "cach_sua": "A number with several digits does not start with $0$; consider the first digit first."
+ },
+ "L10_C8_B23_128.09": {
+  "ten": "One digit too many",
+  "mo_ta": "One extra factor in the product.",
+  "cach_sua": "Draw a box for each digit and write the number of ways in it."
+ },
+ "L10_C8_B23_128.10": {
+  "ten": "One digit too few",
+  "mo_ta": "One factor missing from the product.",
+  "cach_sua": "Draw a box for each digit and write the number of ways in it."
+ },
+ "L10_C8_B23_128.11": {
+  "ten": "Allowing repetition when digits must be different",
+  "mo_ta": "Writing $m^k$ although the digits must be pairwise different.",
+  "cach_sua": "With different digits, each later position has one way fewer."
+ },
+ "L10_C8_B23_128.12": {
+  "ten": "Arranging all the given digits",
+  "mo_ta": "Writing $m!$ although the number has only $k$ digits.",
+  "cach_sua": "Fill exactly $k$ positions."
+ },
+ "L10_C8_B23_129.01": {
+  "ten": "Adding the branches of the levels instead of multiplying",
+  "mo_ta": "Taking the sum of the numbers of ways of the levels.",
+  "cach_sua": "Each branch at one level splits into all the branches of the next, so multiply."
+ },
+ "L10_C8_B23_129.02": {
+  "ten": "Multiplying at one level and adding at another",
+  "mo_ta": "Writing $a\\cdot b + c$ or $a + b\\cdot c$.",
+  "cach_sua": "Draw one complete path from root to tip; multiply at every level."
+ },
+ "L10_C8_B23_129.03": {
+  "ten": "Counting only the branches from a single branch",
+  "mo_ta": "Taking the branches of the level asked and forgetting the earlier levels.",
+  "cach_sua": "Multiply by the number of branches already present at the previous level."
+ },
+ "L10_C8_B23_129.04": {
+  "ten": "Counting the wrong level of the diagram",
+  "mo_ta": "Giving the number of branches of a level other than the one asked.",
+  "cach_sua": "Number the levels of the diagram, then count the right one."
+ },
+ "L10_C8_B23_129.05": {
+  "ten": "Forgetting branches that stop early",
+  "mo_ta": "Treating every branch as reaching the last level.",
+  "cach_sua": "A branch that meets the stopping condition does not split further."
+ },
+ "L10_C8_B23_129.06": {
+  "ten": "Leaving out branches of the diagram",
+  "mo_ta": "Missing one or more outcomes.",
+  "cach_sua": "Draw the complete diagram and follow each branch from top to bottom."
+ },
+ "L10_C8_B23_129.07": {
+  "ten": "Counting intermediate points as well",
+  "mo_ta": "Adding the number of points at the middle level.",
+  "cach_sua": "Each route is one final branch, so count only the tips."
+ },
+ "L10_C8_B23_129.08": {
+  "ten": "Treating all points as having equally many branches",
+  "mo_ta": "Multiplying the number of intermediate points by the largest number of branches.",
+  "cach_sua": "Read the number of branches at each point in the figure, then add."
+ },
+ "L10_C8_B23_129.09": {
+  "ten": "Multiplying the branches of points at the same level",
+  "mo_ta": "Taking the product of the branches from the intermediate points.",
+  "cach_sua": "The route goes through this point OR that point, so add the branches."
+ },
+ "L10_C8_B23_130.01": {
+  "ten": "Using only the addition rule",
+  "mo_ta": "Adding all the numbers.",
+  "cach_sua": "Split the problem into steps: multiply when all are needed, add when one of several is chosen."
+ },
+ "L10_C8_B23_130.02": {
+  "ten": "Using only the multiplication rule",
+  "mo_ta": "Multiplying all the numbers.",
+  "cach_sua": "Options that exclude each other must be added before multiplying."
+ },
+ "L10_C8_B23_130.03": {
+  "ten": "Combining addition and multiplication in the wrong order",
+  "mo_ta": "Missing brackets or wrong grouping: $m\\cdot p + n$ instead of $(m + n)\\cdot p$.",
+  "cach_sua": "Write each stage on its own line, find its number of ways, then combine."
+ },
+ "L10_C8_B23_130.04": {
+  "ten": "Ignoring a condition of the problem",
+  "mo_ta": "Counting all ways, including those that break the condition.",
+  "cach_sua": "Underline the condition and test one specific way against it."
+ },
+ "L10_C8_B23_130.05": {
+  "ten": "Double counting because of order",
+  "mo_ta": "Each pair is counted twice.",
+  "cach_sua": "When chosen at the same time, order does not matter."
+ },
+ "L10_C8_B23_130.06": {
+  "ten": "Not removing the invalid cases",
+  "mo_ta": "Giving the total number of possibilities as the answer.",
+  "cach_sua": "The answer is all the ways minus the invalid ones."
+ },
+ "L10_C8_B23_130.07": {
+  "ten": "Multiplying by the number of times instead of using a power",
+  "mo_ta": "Writing $2n$ for $2^n$, or $5k$ for $k^2 + k^3$.",
+  "cach_sua": "With $k$ ways each time and $n$ times, there are $k^n$ ways."
+ },
+ "L10_C8_B23_130.08": {
+  "ten": "Not reducing the choices already used",
+  "mo_ta": "Later turns still have as many ways as the first.",
+  "cach_sua": "If items are not reused, each later turn has one way fewer."
+ },
+ "L10_C8_B23_130.09": {
+  "ten": "Leaving out cases",
+  "mo_ta": "Counting only some of the valid cases.",
+  "cach_sua": "List the cases before counting; each case needs its number of ways."
+ },
+ "L10_C8_B23_130.10": {
+  "ten": "Stopping at the complement",
+  "mo_ta": "Giving the number of invalid ways as the answer.",
+  "cach_sua": "Remember the last step: all the ways minus the invalid ones."
+ },
+ "L10_C8_B23_130.11": {
+  "ten": "Reading “neighbours differ” as “all different”",
+  "mo_ta": "Reducing the number of ways at every position.",
+  "cach_sua": "Each position only has to differ from the one just before, so it has $k - 1$ ways."
+ },
+ "L10_C8_B23_130.12": {
+  "ten": "Applying the condition to the first position",
+  "mo_ta": "Giving the first position only $k - 1$ ways.",
+  "cach_sua": "Nothing comes before the first position, so it has all $k$ ways."
+ },
+ "L10_C8_B23_130.13": {
+  "ten": "Forgetting that the first digit must not be $0$",
+  "mo_ta": "Counting strings that start with $0$.",
+  "cach_sua": "Consider the first digit first and exclude $0$."
+ },
+ "L10_C8_B23_130.14": {
+  "ten": "Not treating a last digit of $0$ separately",
+  "mo_ta": "Assuming the same number of ways whether or not the last digit is $0$.",
+  "cach_sua": "If the last digit is $0$, the first digit has no extra restriction; split into two cases, then add."
+ },
+ "L10_C8_B23_130.15": {
+  "ten": "Allowing repetition when digits must be different",
+  "mo_ta": "Not removing the digits already used.",
+  "cach_sua": "With different digits, each later position has one way fewer."
+ },
+ "L10_C8_B23_130.16": {
+  "ten": "Wrong comparison between two digits",
+  "mo_ta": "Counting the opposite relation, or treating $0$ wrongly.",
+  "cach_sua": "For each tens digit, write the units digits that work, then add."
+ },
+ "L10_C8_B24_131.01": {
+  "ten": "Wrong number of elements in the permutation",
+  "mo_ta": "Writing $(n-1)!$ instead of $n!$.",
+  "cach_sua": "$P_n = n! = n(n-1)\\cdots 2\\cdot 1$ has $n$ factors."
+ },
+ "L10_C8_B24_131.02": {
+  "ten": "Using a power instead of a factorial",
+  "mo_ta": "Writing $n^n$ or $n^2$, as if elements could be repeated.",
+  "cach_sua": "An element already placed is not used again, so the number of ways decreases: $n(n-1)\\cdots 1$."
+ },
+ "L10_C8_B24_131.03": {
+  "ten": "Confusing permutations with subsets",
+  "mo_ta": "Writing $2^n$.",
+  "cach_sua": "$2^n$ is the number of subsets; a permutation orders all $n$ elements."
+ },
+ "L10_C8_B24_131.04": {
+  "ten": "Confusing permutations with arrangements or combinations",
+  "mo_ta": "Taking only some of the elements.",
+  "cach_sua": "A permutation uses ALL $n$ elements."
+ },
+ "L10_C8_B24_131.05": {
+  "ten": "Ordering only within each group",
+  "mo_ta": "Writing $a! + b!$ or $a!\\cdot b!$ when everything is placed together.",
+  "cach_sua": "If all are placed in one row, count with the total of $a + b$ elements."
+ },
+ "L10_C8_B24_132.01": {
+  "ten": "Confusing arrangements with combinations",
+  "mo_ta": "Order matters but $C_n^k$ is used.",
+  "cach_sua": "If changing the order gives a different way, use $A_n^k$."
+ },
+ "L10_C8_B24_132.02": {
+  "ten": "Confusing arrangements with permutations",
+  "mo_ta": "Writing $n!$ or $k!$.",
+  "cach_sua": "A permutation orders all the elements; an arrangement chooses $k$ elements and orders them."
+ },
+ "L10_C8_B24_132.03": {
+  "ten": "Using a power instead of an arrangement",
+  "mo_ta": "Writing $n^k$ or $k^n$, as if elements could be repeated.",
+  "cach_sua": "With different elements the number of ways decreases: $n(n-1)\\cdots(n-k+1)$."
+ },
+ "L10_C8_B24_132.04": {
+  "ten": "Wrong denominator in the formula",
+  "mo_ta": "Writing $\\dfrac{n!}{k!}$ instead of $\\dfrac{n!}{(n-k)!}$.",
+  "cach_sua": "Test with small numbers: $A_4^1 = \\dfrac{4!}{3!} = 4$."
+ },
+ "L10_C8_B24_132.05": {
+  "ten": "Writing only the denominator, without $n!$",
+  "mo_ta": "Writing $(n-k)!$ or $k!(n-k)!$.",
+  "cach_sua": "$A_n^k = \\dfrac{n!}{(n-k)!}$: the numerator is always $n!$."
+ },
+ "L10_C8_B24_133.01": {
+  "ten": "Confusing combinations with arrangements",
+  "mo_ta": "Order does not matter but $A_n^k$ is used.",
+  "cach_sua": "If changing the order gives the same way, use $C_n^k$."
+ },
+ "L10_C8_B24_133.02": {
+  "ten": "Confusing combinations with permutations",
+  "mo_ta": "Writing $n!$ or $k!$.",
+  "cach_sua": "A permutation orders all the elements; a combination only chooses $k$ of them."
+ },
+ "L10_C8_B24_133.03": {
+  "ten": "Using a power instead of a combination",
+  "mo_ta": "Writing $n^k$ or $k^n$.",
+  "cach_sua": "To choose $k$ different elements at the same time, use $C_n^k$."
+ },
+ "L10_C8_B24_133.04": {
+  "ten": "Missing a factor in the denominator",
+  "mo_ta": "Writing $\\dfrac{n!}{k!}$.",
+  "cach_sua": "$C_n^k = \\dfrac{n!}{k!(n-k)!}$: the denominator has two factorials, with $k + (n-k) = n$."
+ },
+ "L10_C8_B24_133.05": {
+  "ten": "Wrong numerator in the formula",
+  "mo_ta": "Writing $k!(n-k)!$ or $\\dfrac{(n-k)!}{k!}$.",
+  "cach_sua": "$C_n^k = \\dfrac{n!}{k!(n-k)!}$: the numerator is always $n!$."
+ },
+ "L10_C8_B24_134.01": {
+  "ten": "Using the arrangement formula for a combination",
+  "mo_ta": "Forgetting to divide by $k!$.",
+  "cach_sua": "$C_n^k = \\dfrac{A_n^k}{k!}$."
+ },
+ "L10_C8_B24_134.02": {
+  "ten": "Using the combination formula for an arrangement",
+  "mo_ta": "Dividing by $k!$ when it is not needed.",
+  "cach_sua": "$A_n^k = \\dfrac{n!}{(n-k)!}$; there is no $k!$ in the denominator."
+ },
+ "L10_C8_B24_134.03": {
+  "ten": "Confusing the symbols for permutations, arrangements and combinations",
+  "mo_ta": "Computing $P$ when $A$ or $C$ is asked, or the other way round.",
+  "cach_sua": "$P_n = n!$; in $A_n^k$ order matters; in $C_n^k$ it does not."
+ },
+ "L10_C8_B24_134.04": {
+  "ten": "Confusing $k$ with $n - k$",
+  "mo_ta": "Computing $A_n^{n-k}$ instead of $A_n^k$.",
+  "cach_sua": "$A_n^k$ is a product of $k$ decreasing factors starting from $n$."
+ },
+ "L10_C8_B24_134.05": {
+  "ten": "Factorial of the wrong number",
+  "mo_ta": "Substituting a wrong number into $n!$.",
+  "cach_sua": "Write out the product $n(n-1)\\cdots 2\\cdot 1$, then compute."
+ },
+ "L10_C8_B24_134.06": {
+  "ten": "Multiplying two terms instead of adding",
+  "mo_ta": "The expression is a sum but the product is taken.",
+  "cach_sua": "Check the operation sign between the two terms."
+ },
+ "L10_C8_B24_134.07": {
+  "ten": "Computing only one term of the expression",
+  "mo_ta": "Forgetting to add the other term.",
+  "cach_sua": "Compute each term, write it down, then add."
+ },
+ "L10_C8_B24_134.08": {
+  "ten": "Computing $C_n^k$ with the $k$ from the given condition",
+  "mo_ta": "Reusing the index of the condition instead of the one in the question.",
+  "cach_sua": "Use the condition only to find $n$; then substitute the $k$ in the question."
+ },
+ "L10_C8_B24_134.09": {
+  "ten": "Wrong $n$ from $C_n^a = C_n^b$",
+  "mo_ta": "$n$ is off by one.",
+  "cach_sua": "If $a \\ne b$ then $n = a + b$."
+ },
+ "L10_C8_B24_134.10": {
+  "ten": "Computing a combination as $n\\cdot k$",
+  "mo_ta": "Multiplying $n$ by $k$.",
+  "cach_sua": "$C_n^k = \\dfrac{n!}{k!(n-k)!}$."
+ },
+ "L10_C8_B24_135.01": {
+  "ten": "Factorial of a number one less",
+  "mo_ta": "Computing $(n-1)!$.",
+  "cach_sua": "Enter the correct $n$, then press $x!$; $P_n = n!$."
+ },
+ "L10_C8_B24_135.02": {
+  "ten": "Pressing the square key instead of the factorial key",
+  "mo_ta": "Computing $n^2$.",
+  "cach_sua": "Use the $x!$ key, not the $x^2$ key."
+ },
+ "L10_C8_B24_136.01": {
+  "ten": "Pressing $nCr$ for an arrangement",
+  "mo_ta": "Getting the value of $C_n^k$.",
+  "cach_sua": "Use the $nPr$ key for arrangements (P for permutation)."
+ },
+ "L10_C8_B24_136.02": {
+  "ten": "Pressing $x!$ for an arrangement",
+  "mo_ta": "Getting the value of $n!$.",
+  "cach_sua": "Enter $n$, press $nPr$, then enter $k$."
+ },
+ "L10_C8_B24_137.01": {
+  "ten": "Pressing $nPr$ for a combination",
+  "mo_ta": "Getting the value of $A_n^k$.",
+  "cach_sua": "Use the $nCr$ key for combinations (C for combination)."
+ },
+ "L10_C8_B24_137.02": {
+  "ten": "Pressing $x!$ for a combination",
+  "mo_ta": "Getting the value of $n!$.",
+  "cach_sua": "Enter $n$, press $nCr$, then enter $k$."
+ },
+ "L10_C8_B24_138.01": {
+  "ten": "Using a combination when order matters",
+  "mo_ta": "The roles are different but $C_n^k$ is used.",
+  "cach_sua": "Ask: does swapping two elements give a different way? If yes, use $A_n^k$."
+ },
+ "L10_C8_B24_138.02": {
+  "ten": "Using an arrangement when order does not matter",
+  "mo_ta": "The elements have the same role but $A_n^k$ is used.",
+  "cach_sua": "Ask: does swapping two elements give a different way? If no, use $C_n^k$."
+ },
+ "L10_C8_B24_138.03": {
+  "ten": "Allowing chosen elements to repeat",
+  "mo_ta": "Using powers $n^k$, $n^2$, $2^n$.",
+  "cach_sua": "Each element is chosen only once, so the number of ways decreases."
+ },
+ "L10_C8_B24_138.04": {
+  "ten": "Multiplying the number of elements by the number chosen",
+  "mo_ta": "Writing $n\\cdot k$.",
+  "cach_sua": "Choosing $k$ of $n$ elements is $C_n^k$ or $A_n^k$."
+ },
+ "L10_C8_B24_138.05": {
+  "ten": "Forgetting to order the elements inside a block",
+  "mo_ta": "Tying elements into a block but not permuting them.",
+  "cach_sua": "Ways = (ways to place the blocks) times (ways to order inside the block)."
+ },
+ "L10_C8_B24_138.06": {
+  "ten": "Wrong number of elements in the permutation",
+  "mo_ta": "Computing $(n-1)!$ instead of $n!$.",
+  "cach_sua": "Recount the elements being ordered."
+ },
+ "L10_C8_B24_138.07": {
+  "ten": "Adding instead of multiplying for two groups",
+  "mo_ta": "A choice is needed from both groups but the sum is taken.",
+  "cach_sua": "Choosing from one group THEN the other means multiply."
+ },
+ "L10_C8_B24_138.08": {
+  "ten": "Ignoring the condition and choosing freely",
+  "mo_ta": "Giving the total number of choices as the answer.",
+  "cach_sua": "Underline the condition and subtract the invalid choices."
+ },
+ "L10_C8_B24_138.09": {
+  "ten": "Double counting by fixing one element first",
+  "mo_ta": "“At least one”: choosing one element, then any others.",
+  "cach_sua": "Use the complement: all choices minus those with none."
+ },
+ "L10_C8_B24_138.10": {
+  "ten": "Reading “at least one” as “exactly one”",
+  "mo_ta": "Counting only the case with exactly one element.",
+  "cach_sua": "“At least one” includes one, two, ... elements."
+ },
+ "L10_C8_B24_138.11": {
+  "ten": "Giving the excluded number as the answer",
+  "mo_ta": "Stopping at the number of invalid cases.",
+  "cach_sua": "Remember the last step: all the ways minus the invalid ones."
+ },
+ "L10_C8_B24_138.12": {
+  "ten": "Leaving out one excluded case",
+  "mo_ta": "“Both types present” but removing only one single-type case.",
+  "cach_sua": "Remove both: all of the first type and all of the second type."
+ },
+ "L10_C8_B24_138.13": {
+  "ten": "Not subtracting the sides when counting diagonals",
+  "mo_ta": "Taking $C_n^2$, the number of segments joining two vertices.",
+  "cach_sua": "The number of diagonals is $C_n^2 - n$."
+ },
+ "L10_C8_B24_138.14": {
+  "ten": "Forgetting to halve",
+  "mo_ta": "Taking $n(n-3)$.",
+  "cach_sua": "Each diagonal joins two vertices, so it is counted twice: $\\dfrac{n(n-3)}{2}$."
+ },
+ "L10_C8_B24_138.15": {
+  "ten": "Giving the number of diagonals from one vertex",
+  "mo_ta": "Taking $n - 3$ instead of $n$.",
+  "cach_sua": "Reread the question: it asks for the number of sides (vertices) of the polygon."
+ },
+ "L10_C8_B24_138.16": {
+  "ten": "Not removing collinear triples",
+  "mo_ta": "Taking all ways to choose three points.",
+  "cach_sua": "Three collinear points do not form a triangle, so subtract them."
+ },
+ "L10_C8_B24_138.17": {
+  "ten": "Missing triangles with two vertices on the same line",
+  "mo_ta": "Counting only one kind of triangle.",
+  "cach_sua": "Split into cases by the number of vertices on each line."
+ },
+ "L10_C8_B24_138.18": {
+  "ten": "Counting only the smallest shapes",
+  "mo_ta": "Counting single cells and ignoring shapes made of several cells.",
+  "cach_sua": "Each shape corresponds to choosing two horizontal and two vertical lines."
+ },
+ "L10_C8_B24_138.19": {
+  "ten": "Choosing one line from each family",
+  "mo_ta": "Taking the product of the numbers of lines.",
+  "cach_sua": "A parallelogram has two pairs of parallel sides, so choose two lines from each family."
+ },
+ "L10_C8_B24_138.20": {
+  "ten": "Confusing grid lines with rows or columns",
+  "mo_ta": "Choosing two of $p$ instead of two of $p + 1$ lines.",
+  "cach_sua": "$p$ rows of squares have $p + 1$ horizontal grid lines."
+ },
+ "L10_C8_B24_138.21": {
+  "ten": "Forgetting to assign roles after choosing",
+  "mo_ta": "Choosing the people but not multiplying by the ways to assign roles.",
+  "cach_sua": "After choosing, assign the two roles: multiply by $2$."
+ },
+ "L10_C8_B24_138.22": {
+  "ten": "Multiplying two cases that exclude each other",
+  "mo_ta": "Both of the first type or both of the second, but the product is taken.",
+  "cach_sua": "The two cases cannot happen together, so add."
+ },
+ "L10_C8_B24_138.23": {
+  "ten": "Counting mixed pairs when the same type is asked",
+  "mo_ta": "Taking $a\\cdot b$.",
+  "cach_sua": "Same type: $C_a^2 + C_b^2$."
+ },
+ "L10_C8_B24_138.24": {
+  "ten": "Not treating the block as one element",
+  "mo_ta": "Ordering the other elements and the inside of the block, but not the position of the block.",
+  "cach_sua": "With $a$ elements and $1$ block, arrange $a + 1$ objects."
+ },
+ "L10_C8_B25_139.01": {
+  "ten": "Forgetting to raise the coefficient to the power",
+  "mo_ta": "Multiplying by the coefficient once instead of $a^k$.",
+  "cach_sua": "Term number $k + 1$ is $C_n^k x^{n-k}a^k$: $a$ has exponent $k$."
+ },
+ "L10_C8_B25_139.02": {
+  "ten": "Forgetting the binomial coefficient $C_n^k$",
+  "mo_ta": "Taking only the powers.",
+  "cach_sua": "The coefficient is $C_n^k$ times the powers of the two terms."
+ },
+ "L10_C8_B25_139.03": {
+  "ten": "Wrong sign for a power of a negative number",
+  "mo_ta": "Reversing the signs of the terms.",
+  "cach_sua": "Put the negative number in brackets: $(-a)^k$ is positive for even $k$ and negative for odd $k$."
+ },
+ "L10_C8_B25_139.04": {
+  "ten": "Swapping the exponents",
+  "mo_ta": "Writing $a^k b^{n-k}$ instead of $a^{n-k}b^k$.",
+  "cach_sua": "In the term with $x^k$ the part containing $x$ has exponent $k$, the other part $n - k$."
+ },
+ "L10_C8_B25_139.05": {
+  "ten": "Forgetting the power of the other term",
+  "mo_ta": "Multiplying the binomial coefficient by only one part, without $a^{n-k}$ or $b^k$.",
+  "cach_sua": "Write all three factors $C_n^k\\cdot a^{n-k}\\cdot b^k$."
+ },
+ "L10_C8_B25_139.06": {
+  "ten": "Confusing the number of terms with the exponent",
+  "mo_ta": "Thinking the expansion with exponent $n$ has $n$ terms.",
+  "cach_sua": "$k$ runs from $0$ to $n$, so there are $n + 1$ terms and the greatest exponent is $n$."
+ },
+ "L10_C8_B25_139.07": {
+  "ten": "Wrong exponents for $C_n^k$",
+  "mo_ta": "The binomial coefficient is right but the exponents of $a$, $b$ are wrong.",
+  "cach_sua": "In $C_n^k a^{n-k}b^k$ the exponent of $b$ is $k$ and the exponents add up to $n$."
+ },
+ "L10_C8_B25_139.08": {
+  "ten": "Wrong position of the middle term",
+  "mo_ta": "Taking the term before or after it.",
+  "cach_sua": "Number the terms from $1$ to $n + 1$, then find the middle one."
+ },
+ "L10_C8_B25_139.09": {
+  "ten": "Missing one of the two middle terms",
+  "mo_ta": "The expansion has an even number of terms but only one is given.",
+  "cach_sua": "$n = 5$ gives $6$ terms, so there are two middle terms."
+ },
+ "L10_C8_B25_139.10": {
+  "ten": "Using arrangements instead of combinations",
+  "mo_ta": "Writing $A_n^k$ in the general term.",
+  "cach_sua": "The coefficient in the binomial theorem is $C_n^k$."
+ },
+ "L10_C8_B25_139.11": {
+  "ten": "Multiplying by the exponent instead of raising to a power",
+  "mo_ta": "Writing $n\\cdot c$ instead of $c^n$.",
+  "cach_sua": "$c^n = c\\cdot c\\cdots c$ ($n$ factors)."
+ },
+ "L10_C8_B25_139.12": {
+  "ten": "Comparing two coefficients wrongly",
+  "mo_ta": "A wrong value or sign reverses the comparison.",
+  "cach_sua": "Compute each coefficient; a negative number is less than a positive one."
+ },
+ "L10_C8_B25_139.13": {
+  "ten": "Adding all the coefficients instead of the two asked for",
+  "mo_ta": "Taking the sum of all the coefficients.",
+  "cach_sua": "Underline exactly which coefficients are asked for."
+ },
+ "L10_C8_B25_139.14": {
+  "ten": "Ignoring the sign of a power of a negative number",
+  "mo_ta": "Miscounting the negative coefficients.",
+  "cach_sua": "$(-d)^k$ is negative for odd $k$, so the signs alternate."
+ },
+ "L10_C8_B25_140.01": {
+  "ten": "Forgetting to raise the coefficient to the power",
+  "mo_ta": "Multiplying by the coefficient once instead of $a^k$.",
+  "cach_sua": "Term number $k + 1$ is $C_n^k x^{n-k}a^k$: $a$ has exponent $k$."
+ },
+ "L10_C8_B25_140.02": {
+  "ten": "Forgetting the binomial coefficient $C_n^k$",
+  "mo_ta": "Taking only the powers.",
+  "cach_sua": "The coefficient is $C_n^k$ times the powers of the two terms."
+ },
+ "L10_C8_B25_140.03": {
+  "ten": "Wrong sign for a power of a negative number",
+  "mo_ta": "Reversing the signs of the terms.",
+  "cach_sua": "Put the negative number in brackets: $(-a)^k$ is positive for even $k$ and negative for odd $k$."
+ },
+ "L10_C8_B25_140.04": {
+  "ten": "Swapping the exponents",
+  "mo_ta": "Writing $a^k b^{n-k}$ instead of $a^{n-k}b^k$.",
+  "cach_sua": "In the term with $x^k$ the part containing $x$ has exponent $k$, the other part $n - k$."
+ },
+ "L10_C8_B25_140.05": {
+  "ten": "Forgetting the power of the other term",
+  "mo_ta": "Multiplying the binomial coefficient by only one part, without $a^{n-k}$ or $b^k$.",
+  "cach_sua": "Write all three factors $C_n^k\\cdot a^{n-k}\\cdot b^k$."
+ },
+ "L10_C8_B25_140.06": {
+  "ten": "Confusing the number of terms with the exponent",
+  "mo_ta": "Thinking the expansion with exponent $n$ has $n$ terms.",
+  "cach_sua": "$k$ runs from $0$ to $n$, so there are $n + 1$ terms and the greatest exponent is $n$."
+ },
+ "L10_C8_B25_140.10": {
+  "ten": "Using arrangements instead of combinations",
+  "mo_ta": "Writing $A_n^k$ in the general term.",
+  "cach_sua": "The coefficient in the binomial theorem is $C_n^k$."
+ },
+ "L10_C8_B25_140.11": {
+  "ten": "Multiplying by the exponent instead of raising to a power",
+  "mo_ta": "Writing $n\\cdot c$ instead of $c^n$.",
+  "cach_sua": "$c^n = c\\cdot c\\cdots c$ ($n$ factors)."
+ },
+ "L10_C8_B25_140.12": {
+  "ten": "Comparing two coefficients wrongly",
+  "mo_ta": "A wrong value or sign reverses the comparison.",
+  "cach_sua": "Compute each coefficient; a negative number is less than a positive one."
+ },
+ "L10_C8_B25_140.13": {
+  "ten": "Adding all the coefficients instead of the two asked for",
+  "mo_ta": "Taking the sum of all the coefficients.",
+  "cach_sua": "Underline exactly which coefficients are asked for."
+ },
+ "L10_C8_B25_140.14": {
+  "ten": "Ignoring the sign of a power of a negative number",
+  "mo_ta": "Miscounting the negative coefficients.",
+  "cach_sua": "$(-d)^k$ is negative for odd $k$, so the signs alternate."
+ },
+ "L10_C8_B25_141.01": {
+  "ten": "Forgetting the binomial coefficient $C_n^k$",
+  "mo_ta": "Taking only the product of the powers.",
+  "cach_sua": "The coefficient is $C_n^k$ times the powers of the two coefficients."
+ },
+ "L10_C8_B25_141.02": {
+  "ten": "Using only one of the binomials",
+  "mo_ta": "The expression has two expansions but only one is used.",
+  "cach_sua": "Find the coefficient in each expansion, then add or subtract."
+ },
+ "L10_C8_B25_141.03": {
+  "ten": "Giving the sum of all coefficients when only even or odd powers are asked",
+  "mo_ta": "Answering $P(1)$.",
+  "cach_sua": "Even powers: $\\dfrac{P(1) + P(-1)}{2}$; odd powers: $\\dfrac{P(1) - P(-1)}{2}$."
+ },
+ "L10_C8_B25_141.04": {
+  "ten": "Missing a product when multiplying by a polynomial",
+  "mo_ta": "Multiplying by only one term of the linear factor.",
+  "cach_sua": "$x^k$ comes from two products: the constant times $x^k$, and $x$ times $x^{k-1}$."
+ },
+ "L10_C8_B25_141.05": {
+  "ten": "Matching the wrong degrees when multiplying by a polynomial",
+  "mo_ta": "Swapping the two coefficients to be used.",
+  "cach_sua": "$x$ goes with the term of degree $k - 1$; the constant goes with the term of degree $k$."
+ },
+ "L10_C8_B25_141.06": {
+  "ten": "Stopping at $a^k$ without finding $a$",
+  "mo_ta": "Giving $a^k$ as the answer.",
+  "cach_sua": "From $a^k = m$, take the $k$-th root."
+ },
+ "L10_C8_B25_141.07": {
+  "ten": "Taking only the binomial coefficient",
+  "mo_ta": "Ignoring the powers of the numbers in the binomial.",
+  "cach_sua": "Write all of $C_n^k\\cdot a^{n-k}\\cdot b^k$."
+ },
+ "L10_C8_B25_141.08": {
+  "ten": "Swapping the exponents",
+  "mo_ta": "Giving one term the exponent of the other.",
+  "cach_sua": "$(x^2)^j = x^{2j}$: find $j$ first; the other term has exponent $n - j$."
+ },
+ "L10_C8_B25_141.09": {
+  "ten": "Substituting $x = -1$ for the sum of coefficients",
+  "mo_ta": "Computing $P(-1)$.",
+  "cach_sua": "The sum of all the coefficients is $P(1)$."
+ },
+ "L10_C8_B25_141.10": {
+  "ten": "Taking $2^n$ as the sum of the coefficients",
+  "mo_ta": "Adding only the $C_n^k$.",
+  "cach_sua": "$2^n$ is the sum of the $C_n^k$; the sum of the coefficients of $P(x)$ is $P(1)$."
+ },
+ "L10_C8_B25_141.11": {
+  "ten": "Thinking $(c + d)^n = c^n + d^n$",
+  "mo_ta": "Raising each term to the power, then adding.",
+  "cach_sua": "Work out the brackets first, then the power."
+ },
+ "L10_C8_B25_141.12": {
+  "ten": "Multiplying by $n$ instead of raising to the power",
+  "mo_ta": "Computing $(c + d)\\cdot n$.",
+  "cach_sua": "$(c + d)^n$ is a product of $n$ equal factors."
+ },
+ "L10_C8_B25_141.13": {
+  "ten": "Confusing even-power and odd-power coefficients",
+  "mo_ta": "Finding the sum of the other group.",
+  "cach_sua": "Even powers (including the constant): $\\dfrac{P(1) + P(-1)}{2}$; odd powers: $\\dfrac{P(1) - P(-1)}{2}$."
+ },
+ "L10_C9_B26_142.01": {
+  "ten": "Treating an activity with a known result as a random experiment",
+  "mo_ta": "Choosing an activity that always gives the same result, or reversing the definition.",
+  "cach_sua": "Random experiment: the result cannot be predicted, but the set of possible results is known."
+ },
+ "L10_C9_B26_142.02": {
+  "ten": "Confusing knowing the possible results with knowing the result",
+  "mo_ta": "Thinking that once the results are listed it is no longer random.",
+  "cach_sua": "A die has $6$ possible results but we do not know which face will appear, so it is still random."
+ },
+ "L10_C9_B26_143.01": {
+  "ten": "Missing results",
+  "mo_ta": "The sample space lacks one or more possible results.",
+  "cach_sua": "$\\Omega$ is the set of ALL results; list them in order so that none is missed."
+ },
+ "L10_C9_B26_143.02": {
+  "ten": "Including an impossible result",
+  "mo_ta": "The sample space contains something that is not a result of the experiment.",
+  "cach_sua": "For each element ask: can the experiment give this result?"
+ },
+ "L10_C9_B26_143.03": {
+  "ten": "Confusing the sample space with an event",
+  "mo_ta": "Taking only some of the results (for example the even faces).",
+  "cach_sua": "An event is a subset of $\\Omega$, while $\\Omega$ contains every result."
+ },
+ "L10_C9_B26_143.04": {
+  "ten": "Not distinguishing the order of the trials",
+  "mo_ta": "Treating $SN$ and $NS$ as one result.",
+  "cach_sua": "The first and second tosses are different, so $SN \\ne NS$."
+ },
+ "L10_C9_B26_143.05": {
+  "ten": "Wrong form of a result",
+  "mo_ta": "Giving the result of one trial or one element instead of the whole experiment.",
+  "cach_sua": "First write one complete result of the experiment (for example $SN$, or a pair of students)."
+ },
+ "L10_C9_B26_143.06": {
+  "ten": "Adding instead of multiplying for the sample space",
+  "mo_ta": "Taking the sum of the results of the trials.",
+  "cach_sua": "For successive trials, multiply the numbers of results."
+ },
+ "L10_C9_B26_143.07": {
+  "ten": "Wrong power",
+  "mo_ta": "Taking $n^2$ instead of $2^n$.",
+  "cach_sua": "$n$ tosses with $2$ results each: $2^n$."
+ },
+ "L10_C9_B26_143.08": {
+  "ten": "Not allowing repeated results",
+  "mo_ta": "The second trial has one result fewer.",
+  "cach_sua": "Two spins can stop at the same part, so each spin has all $a$ results."
+ },
+ "L10_C9_B26_143.09": {
+  "ten": "Forgetting that the first digit must not be $0$",
+  "mo_ta": "Taking $10^k$ as the number of $k$-digit numbers.",
+  "cach_sua": "The first digit has $9$ ways: $9\\cdot 10^{k-1}$."
+ },
+ "L10_C9_B26_143.10": {
+  "ten": "Counting order when choosing at the same time",
+  "mo_ta": "Counting each pair twice.",
+  "cach_sua": "To choose two elements at the same time use $C_n^2$."
+ },
+ "L10_C9_B26_144.01": {
+  "ten": "Confusing an event with the sample space",
+  "mo_ta": "Thinking $A = \\Omega$.",
+  "cach_sua": "$A = \\Omega$ only when every result is favourable to $A$."
+ },
+ "L10_C9_B26_144.02": {
+  "ten": "Missing results outside both events",
+  "mo_ta": "Thinking $A \\cup B = \\Omega$.",
+  "cach_sua": "Find a result that is in neither $A$ nor $B$ (two elements of different types)."
+ },
+ "L10_C9_B26_144.03": {
+  "ten": "Confusing mutually exclusive events with complementary events",
+  "mo_ta": "Thinking $\\overline{A} = B$ just because $A \\cap B = \\varnothing$.",
+  "cach_sua": "Complementary events never happen together AND one of them always happens."
+ },
+ "L10_C9_B26_144.04": {
+  "ten": "Wrong set of favourable results",
+  "mo_ta": "Choosing an event that does not match the given set.",
+  "cach_sua": "Test each element of $\\Omega$ against the statement of the event."
+ },
+ "L10_C9_B26_145.01": {
+  "ten": "Confusing impossible and certain events",
+  "mo_ta": "Choosing an event that always happens.",
+  "cach_sua": "Impossible: never happens ($\\varnothing$). Certain: always happens ($\\Omega$)."
+ },
+ "L10_C9_B26_145.02": {
+  "ten": "Treating an unlikely event as impossible",
+  "mo_ta": "Choosing an event that still has a favourable result.",
+  "cach_sua": "One favourable result is enough for the event not to be impossible."
+ },
+ "L10_C9_B26_146.01": {
+  "ten": "Confusing certain and impossible events",
+  "mo_ta": "Choosing an event that never happens, or calling an event that always happens impossible.",
+  "cach_sua": "Certain: always happens ($\\Omega$). Impossible: never happens ($\\varnothing$)."
+ },
+ "L10_C9_B26_146.02": {
+  "ten": "Treating a likely event as certain",
+  "mo_ta": "Choosing an event that may fail to happen.",
+  "cach_sua": "If one result makes the event fail, it is not certain."
+ },
+ "L10_C9_B26_147.01": {
+  "ten": "Choosing an event that excludes $A$ but is not its complement",
+  "mo_ta": "Some results are in neither $A$ nor the chosen event.",
+  "cach_sua": "$\\overline{A}$ contains ALL results not in $A$."
+ },
+ "L10_C9_B26_147.02": {
+  "ten": "Wrong negation: the two events can still happen together",
+  "mo_ta": "Negating “at least one” as “at least one of the other”, or keeping the equality.",
+  "cach_sua": "The negation of “at least one” is “none”; of “greater than” is “less than or equal to”."
+ },
+ "L10_C9_B26_148.01": {
+  "ten": "Reading very small probability as never happening",
+  "mo_ta": "Ignoring that the event can still happen.",
+  "cach_sua": "A small probability is not $0$: the event “almost never happens” in a single trial."
+ },
+ "L10_C9_B26_148.02": {
+  "ten": "Reversing the principle of small probability",
+  "mo_ta": "Thinking the event is certain to happen.",
+  "cach_sua": "The closer the probability is to $0$, the less likely the event."
+ },
+ "L10_C9_B26_148.03": {
+  "ten": "Wrong probability of the complement",
+  "mo_ta": "Thinking the complement also has a very small probability.",
+  "cach_sua": "$P(\\overline{A}) = 1 - P(A)$, so it is very close to $1$."
+ },
+ "L10_C9_B26_148.04": {
+  "ten": "Treating happening and not happening as equally likely",
+  "mo_ta": "Thinking the chance is one half.",
+  "cach_sua": "Compare the given probability with $\\dfrac12$."
+ },
+ "L10_C9_B26_149.01": {
+  "ten": "Inverting the fraction",
+  "mo_ta": "Taking $\\dfrac{n(\\Omega)}{n(A)}$.",
+  "cach_sua": "$P(A) = \\dfrac{n(A)}{n(\\Omega)}$ is never greater than $1$."
+ },
+ "L10_C9_B26_149.02": {
+  "ten": "Wrong operation in the definition",
+  "mo_ta": "Taking the product or difference of $n(A)$ and $n(\\Omega)$.",
+  "cach_sua": "Probability is the RATIO of favourable results to possible results."
+ },
+ "L10_C9_B26_149.03": {
+  "ten": "Not knowing the equally likely condition",
+  "mo_ta": "Choosing another condition for the classical definition.",
+  "cach_sua": "The classical definition needs finitely many results, all equally likely."
+ },
+ "L10_C9_B26_149.04": {
+  "ten": "Finding the probability of the complement",
+  "mo_ta": "Using the unfavourable results as the numerator.",
+  "cach_sua": "The numerator is the number of results for which the event happens."
+ },
+ "L10_C9_B26_149.05": {
+  "ten": "Taking the numerator as $1$",
+  "mo_ta": "Finding the probability of a single result instead of the event.",
+  "cach_sua": "The numerator is $n(A)$, the number of all favourable results."
+ },
+ "L10_C9_B26_150.01": {
+  "ten": "Adding (or multiplying by the number of trials) instead of using the multiplication rule",
+  "mo_ta": "Counting the sample space or favourable results by a sum, or by $k\\cdot n$.",
+  "cach_sua": "For successive trials, multiply the numbers of results of each trial."
+ },
+ "L10_C9_B26_150.02": {
+  "ten": "Treating $(a; b)$ and $(b; a)$ as one result",
+  "mo_ta": "Missing the pairs in the other order.",
+  "cach_sua": "The two dice (two rolls) are different, so $(1; 2) \\ne (2; 1)$."
+ },
+ "L10_C9_B26_150.03": {
+  "ten": "Counting favourable results twice",
+  "mo_ta": "Counting each result with two equal numbers twice.",
+  "cach_sua": "List each result: $(1; 1), (2; 2), \\ldots, (6; 6)$."
+ },
+ "L10_C9_B26_150.04": {
+  "ten": "Wrong power",
+  "mo_ta": "Taking $n^2$ instead of $2^n$.",
+  "cach_sua": "$n$ positions with $2$ ways each: $2^n$."
+ },
+ "L10_C9_B26_150.05": {
+  "ten": "Not allowing repeated results",
+  "mo_ta": "The second trial has one result fewer.",
+  "cach_sua": "The spins can stop at the same position."
+ },
+ "L10_C9_B26_150.06": {
+  "ten": "Treating a simultaneous choice as ordered with repetition",
+  "mo_ta": "Taking $n^2$ instead of $C_n^2$.",
+  "cach_sua": "Choosing two different elements at the same time: $C_n^2$."
+ },
+ "L10_C9_B26_150.07": {
+  "ten": "Listing the wrong elements of an event",
+  "mo_ta": "Choosing the set that describes another event.",
+  "cach_sua": "Go through $\\Omega$ and keep the elements for which the event happens."
+ },
+ "L10_C9_B26_150.08": {
+  "ten": "Listing the unfavourable results",
+  "mo_ta": "Giving the set (or number of elements) of the complement.",
+  "cach_sua": "Reread the event and test it with one chosen element."
+ },
+ "L10_C9_B27_151.01": {
+  "ten": "Ignoring one condition of the event",
+  "mo_ta": "Counting results that do not meet every condition (for example forgetting “next to each other”).",
+  "cach_sua": "Underline each condition and test it on a specific result."
+ },
+ "L10_C9_B27_151.02": {
+  "ten": "Miscounting the sample space",
+  "mo_ta": "The denominator is not $n(\\Omega)$ of the experiment.",
+  "cach_sua": "Write $n(\\Omega)$ first: two dice give $36$; choosing $2$ of $n$ at the same time gives $C_n^2$."
+ },
+ "L10_C9_B27_151.03": {
+  "ten": "Treating sums or cases as equally likely",
+  "mo_ta": "Taking $1$ over the number of possible values.",
+  "cach_sua": "A sum of $2$ has one result and a sum of $7$ has six, so they are not equally likely."
+ },
+ "L10_C9_B27_151.04": {
+  "ten": "Treating $(a; b)$ and $(b; a)$ as one result",
+  "mo_ta": "Counting only half of the favourable results, or too small a sample space.",
+  "cach_sua": "The two dice are different, so count both orders."
+ },
+ "L10_C9_B27_151.05": {
+  "ten": "Not counting the favourable results",
+  "mo_ta": "Taking $\\dfrac{1}{k}$ or $\\dfrac{k}{n}$ for divisibility by $k$.",
+  "cach_sua": "List the multiples of $k$, then count them."
+ },
+ "L10_C9_B27_151.06": {
+  "ten": "Finding the probability of the complement",
+  "mo_ta": "Taking $1 - P$, or using the opposite event.",
+  "cach_sua": "Reread the event and compare it with the set you counted."
+ },
+ "L10_C9_B27_151.07": {
+  "ten": "Adding instead of multiplying for favourable results",
+  "mo_ta": "One element of each type is chosen but the sum is taken.",
+  "cach_sua": "Choosing one type THEN the other means multiply."
+ },
+ "L10_C9_B27_151.08": {
+  "ten": "Missing a favourable case",
+  "mo_ta": "Counting only one of the cases.",
+  "cach_sua": "List the cases (both of the first type, both of the second, ...), then add."
+ },
+ "L10_C9_B27_151.09": {
+  "ten": "Counting only one choice",
+  "mo_ta": "Using the ratio for one element instead of both.",
+  "cach_sua": "Count the ways to choose the whole group: $\\dfrac{C_m^2}{C_n^2}$."
+ },
+ "L10_C9_B27_151.10": {
+  "ten": "Treating the choice as with replacement",
+  "mo_ta": "Taking $\\dfrac{m^2}{n^2}$.",
+  "cach_sua": "Choosing at the same time means no repetition, so use $C_n^2$."
+ },
+ "L10_C9_B27_151.11": {
+  "ten": "Dividing the number needed by the number of positions",
+  "mo_ta": "Taking $\\dfrac{k}{n}$ without counting results.",
+  "cach_sua": "Count the favourable results and $n(\\Omega)$ before forming the ratio."
+ },
+ "L10_C9_B27_151.12": {
+  "ten": "Using arrangements instead of combinations",
+  "mo_ta": "Counting positions as if order mattered.",
+  "cach_sua": "The digits $1$ are identical, so only choose positions: $C_n^k$."
+ },
+ "L10_C9_B27_151.13": {
+  "ten": "Counting order in the numerator but not in the denominator",
+  "mo_ta": "The numerator is twice too large.",
+  "cach_sua": "Count the numerator and the denominator in the same way."
+ },
+ "L10_C9_B27_151.14": {
+  "ten": "Confusing “exactly one” with “at least one”",
+  "mo_ta": "Including cases with more than one.",
+  "cach_sua": "“Exactly one” is a single case."
+ },
+ "L10_C9_B27_152.01": {
+  "ten": "Stopping at the probability of the complement",
+  "mo_ta": "Finding $P(\\overline{A})$ and giving it as the answer.",
+  "cach_sua": "Remember the last step: $P(A) = 1 - P(\\overline{A})$."
+ },
+ "L10_C9_B27_152.02": {
+  "ten": "Considering only one trial",
+  "mo_ta": "Giving the probability for one trial instead of several.",
+  "cach_sua": "Count in the sample space of the whole experiment."
+ },
+ "L10_C9_B27_152.03": {
+  "ten": "Counting only some favourable cases",
+  "mo_ta": "“At least one” but counting only exactly one.",
+  "cach_sua": "“At least one” has several cases; use the complement “none”."
+ },
+ "L10_C9_B27_152.04": {
+  "ten": "Reading “at least one” as “all”",
+  "mo_ta": "Finding the probability that all satisfy the condition.",
+  "cach_sua": "The complement of “at least one” is “none”."
+ },
+ "L10_C9_B27_152.05": {
+  "ten": "Estimating by a ratio instead of counting",
+  "mo_ta": "Taking $\\dfrac{k-1}{k}$ for “not divisible by $k$”.",
+  "cach_sua": "Count the multiples of $k$ in the given set exactly."
+ },
+ "L10_C9_B27_152.06": {
+  "ten": "Treating two possibilities as equally likely",
+  "mo_ta": "Taking the probability as $\\dfrac12$.",
+  "cach_sua": "Complementary events need not be equally likely; count them."
+ },
+ "L10_C9_B27_152.07": {
+  "ten": "Misreading a comparison",
+  "mo_ta": "Including $t$ when the question says “less than $t$”.",
+  "cach_sua": "“Less than $t$” excludes $t$; “at most $t$” includes it."
+ },
+ "L10_C9_B27_152.08": {
+  "ten": "Adding the probabilities of the trials",
+  "mo_ta": "Taking $\\dfrac16 + \\dfrac16$, which counts twice the result where both succeed.",
+  "cach_sua": "Use the complement: $1 - \\dfrac{25}{36}$."
+ },
+ "L10_C9_B27_152.09": {
+  "ten": "Wrong complement",
+  "mo_ta": "Removing too few cases or the wrong ones.",
+  "cach_sua": "Write the complement in words before counting: the complement of “at least two” is “at most one”."
+ },
+ "L10_C9_B27_153.01": {
+  "ten": "Not knowing $0 \\le P(E) \\le 1$",
+  "mo_ta": "Thinking a probability can be negative or greater than $1$.",
+  "cach_sua": "The number of favourable results is not negative and does not exceed $n(\\Omega)$."
+ },
+ "L10_C9_B27_153.02": {
+  "ten": "Confusing $P(\\varnothing)$ and $P(\\Omega)$",
+  "mo_ta": "Thinking $P(\\Omega) = 0$ or $P(\\varnothing) = 1$.",
+  "cach_sua": "A certain event has probability $1$; an impossible event has probability $0$."
+ },
+ "L10_C9_B27_153.03": {
+  "ten": "Wrong formula for the complement",
+  "mo_ta": "Writing $P(\\overline{E}) = P(E) - 1$ or $-P(E)$.",
+  "cach_sua": "$P(\\overline{E}) = 1 - P(E)$, which is not negative."
+ },
+ "L10_C9_B27_153.04": {
+  "ten": "Forgetting the certain or impossible event",
+  "mo_ta": "Thinking every probability is less than $1$ or greater than $0$.",
+  "cach_sua": "$P(\\Omega) = 1$ and $P(\\varnothing) = 0$ are the two extreme values."
+ },
+ "L10_C9_B27_154.01": {
+  "ten": "Miscounting the sample space of a repeated experiment",
+  "mo_ta": "Multiplying the number of trials by the number of results instead of using a power.",
+  "cach_sua": "Each level of the tree multiplies again: $n(\\Omega) = 2^n$, $6^2$, $4^n$."
+ },
+ "L10_C9_B27_154.02": {
+  "ten": "Considering only one trial",
+  "mo_ta": "Giving the probability for one trial instead of the whole experiment.",
+  "cach_sua": "Go through every level of the tree diagram."
+ },
+ "L10_C9_B27_154.03": {
+  "ten": "Dividing the number of occurrences by the number of trials",
+  "mo_ta": "Taking $\\dfrac{j}{n}$.",
+  "cach_sua": "Count the favourable branches of the tree diagram."
+ },
+ "L10_C9_B27_154.04": {
+  "ten": "Forgetting the choice of positions (order)",
+  "mo_ta": "Counting only one order.",
+  "cach_sua": "The face can appear first, second, ...: multiply by the number of ways to choose the positions."
+ },
+ "L10_C9_B27_154.05": {
+  "ten": "Treating the sums as equally likely",
+  "mo_ta": "Taking $\\dfrac{1}{11}$.",
+  "cach_sua": "Count the branches for each sum."
+ },
+ "L10_C9_B27_154.06": {
+  "ten": "Treating it as without replacement",
+  "mo_ta": "The second trial has one element fewer.",
+  "cach_sua": "The item is put back before the next draw, so every draw is the same."
+ },
+ "L10_C9_B27_154.07": {
+  "ten": "Adding instead of multiplying for favourable branches",
+  "mo_ta": "Taking the sum of the favourable results of the trials.",
+  "cach_sua": "For successive trials, multiply."
+ },
+ "L10_C9_B27_154.08": {
+  "ten": "Finding the probability of the complement",
+  "mo_ta": "Counting the unfavourable branches.",
+  "cach_sua": "Reread the event and mark the favourable branches on the tree."
+ },
+ "L10_C9_B27_154.09": {
+  "ten": "Counting both orders when the order is fixed",
+  "mo_ta": "The numerator is twice too large.",
+  "cach_sua": "If the question states the first and second trials, there is only one order."
+ },
+ "L10_C9_B27_154.10": {
+  "ten": "Missing a favourable case",
+  "mo_ta": "Counting only one of the cases.",
+  "cach_sua": "“The same type” has two cases; add both."
+ },
+ "L10_C9_B27_155.01": {
+  "ten": "Finding the probability of the complement",
+  "mo_ta": "Taking $1 - P$, or stopping at the complement.",
+  "cach_sua": "Reread the event; when using the complement, remember to subtract from $1$."
+ },
+ "L10_C9_B27_155.02": {
+  "ten": "Considering only one element or position",
+  "mo_ta": "Using the ratio for a single choice.",
+  "cach_sua": "Count the ways to choose the whole group: $\\dfrac{C_m^r}{C_n^r}$."
+ },
+ "L10_C9_B27_155.03": {
+  "ten": "Forgetting to swap the two people",
+  "mo_ta": "The factor $2$ is missing.",
+  "cach_sua": "After choosing two seats there are still $2$ ways to seat the two students."
+ },
+ "L10_C9_B27_155.04": {
+  "ten": "Missing a favourable case",
+  "mo_ta": "Counting only one of the cases.",
+  "cach_sua": "“At least”, “in the same group”, “even sum” all have several cases; add them."
+ },
+ "L10_C9_B27_155.05": {
+  "ten": "Adding instead of multiplying for favourable results",
+  "mo_ta": "Taking the sum of the sizes of the groups.",
+  "cach_sua": "When one element is chosen from each group, multiply."
+ },
+ "L10_C9_B27_155.06": {
+  "ten": "Treating the possibilities as equally likely",
+  "mo_ta": "Taking $\\dfrac12$, $\\dfrac13$, $\\dfrac14$ without counting.",
+  "cach_sua": "Count the favourable results and $n(\\Omega)$."
+ },
+ "L10_C9_B27_155.07": {
+  "ten": "Allowing repetition when digits must be different",
+  "mo_ta": "Using a power instead of an arrangement.",
+  "cach_sua": "With different digits, each later position has one way fewer."
+ },
+ "L10_C9_B27_155.08": {
+  "ten": "Counting one integer too few",
+  "mo_ta": "Taking the difference of the endpoints without adding $1$.",
+  "cach_sua": "From $a$ to $b$ there are $b - a + 1$ integers."
+ },
+ "L10_C9_B27_155.09": {
+  "ten": "Confusing points on the sides with vertices",
+  "mo_ta": "Counting only the four vertices.",
+  "cach_sua": "Count every point with integer coordinates on the sides."
+ },
+ "L10_C9_B27_155.10": {
+  "ten": "Not removing points with $y$-coordinate $0$",
+  "mo_ta": "Counting points on the axis $Ox$.",
+  "cach_sua": "Two numbers with opposite signs are both different from $0$."
+ },
+ "L10_C9_B27_155.11": {
+  "ten": "Wrong signs of the coordinates",
+  "mo_ta": "Counting points whose coordinates are both positive.",
+  "cach_sua": "Opposite signs: $x < 0$ and $y > 0$ (or the other way round)."
+ },
+ "L11_C4_B10_048.01": {
+  "ten": "Confusing the symbols for “belongs to” and “lies in”",
+  "mo_ta": "Using $\\in$ between a line and a plane, or $\\subset$ between a point and a line.",
+  "cach_sua": "Point $\\in$ line, point $\\in$ plane; line $\\subset$ plane."
+ },
+ "L11_C4_B10_048.02": {
+  "ten": "Thinking one common point is enough for a line to lie in a plane",
+  "mo_ta": "Concluding $d \\subset (P)$ when only one point of $d$ is in $(P)$.",
+  "cach_sua": "A line with two distinct points in a plane lies in that plane."
+ },
+ "L11_C4_B10_048.03": {
+  "ten": "Not recognising that two planes meet in a line",
+  "mo_ta": "Thinking two distinct planes with a common point meet only at that point.",
+  "cach_sua": "Two distinct planes with a common point share a line through that point (their intersection)."
+ },
+ "L11_C4_B10_049.01": {
+  "ten": "Using three collinear points to determine a plane",
+  "mo_ta": "Thinking any three points determine a plane.",
+  "cach_sua": "Only three NON-collinear points determine exactly one plane."
+ },
+ "L11_C4_B10_049.02": {
+  "ten": "Forgetting the conditions for determining a plane",
+  "mo_ta": "Using two skew lines, or a point on the line, to determine a plane.",
+  "cach_sua": "The point must not be on the line; the two lines must intersect (or be parallel). Two skew lines do not lie in any common plane."
+ },
+ "L11_C4_B10_049.03": {
+  "ten": "Miscounting the planes determined by points",
+  "mo_ta": "Counting collinear triples, or missing a triple.",
+  "cach_sua": "Four non-coplanar points determine 4 planes (one for each triple)."
+ },
+ "L11_C4_B10_050.01": {
+  "ten": "Wrong plane or intersection line read from the figure",
+  "mo_ta": "Not checking which plane contains which edge; taking a line that is not in both planes.",
+  "cach_sua": "The intersection must lie in both planes: find two common points (or one common point and the direction) before concluding."
+ },
+ "L11_C4_B10_050.02": {
+  "ten": "Wrong method for the intersection through two common points",
+  "mo_ta": "Intersecting lines that do not lie in the two planes; using points or lines not in both planes.",
+  "cach_sua": "Find two distinct common points: each is the intersection of a line in one plane with a line in the other (both lying in a third plane)."
+ },
+ "L11_C4_B10_050.03": {
+  "ten": "Thinking two planes meet at a single point",
+  "mo_ta": "Taking the intersection of two distinct planes as a point.",
+  "cach_sua": "Two distinct planes are either parallel or meet in a line."
+ },
+ "L11_C4_B10_050.04": {
+  "ten": "Concluding the intersection from only one common point",
+  "mo_ta": "Finding one common point, then drawing any line through it.",
+  "cach_sua": "The intersection needs two distinct common points, or one common point and a direction (parallel to two parallel lines lying in the two planes)."
+ },
+ "L11_C4_B10_051.01": {
+  "ten": "Wrong intersection of a line and a plane",
+  "mo_ta": "Choosing a point in the plane but not on the line (or the other way round).",
+  "cach_sua": "For $d$ and $(P)$: find a line $d' \\subset (P)$ that meets $d$ (both in an auxiliary plane); the common point of $d$ and $d'$ is the answer."
+ },
+ "L11_C4_B10_051.02": {
+  "ten": "Not choosing an auxiliary plane containing the line",
+  "mo_ta": "Looking for the intersection of $d$ and $(P)$ without a plane containing $d$.",
+  "cach_sua": "Choose a plane $(Q)$ containing $d$ and find the intersection $\\Delta$ of $(Q)$ and $(P)$; the common point of $d$ and $\\Delta$ is the answer."
+ },
+ "L11_C4_B10_051.03": {
+  "ten": "Giving an intersection when the line is parallel to $\\Delta$",
+  "mo_ta": "Taking the common point of $d$ and $\\Delta$ when $d \\parallel \\Delta$.",
+  "cach_sua": "If $d \\parallel \\Delta$ (in $(Q)$) then $d \\parallel (P)$: there is no intersection."
+ },
+ "L11_C4_B10_052.01": {
+  "ten": "Wrong cross-section",
+  "mo_ta": "Missing or extra sides because not all intersections with the faces were found.",
+  "cach_sua": "Find the intersection of the cutting plane with each face, then join the consecutive segments."
+ },
+ "L11_C4_B10_052.02": {
+  "ten": "Proving collinearity or concurrency without an intersection line",
+  "mo_ta": "Not showing that the three points lie on the intersection of two planes.",
+  "cach_sua": "Show that all three points are common points of two distinct planes, so they lie on the intersection line."
+ },
+ "L11_C4_B10_053.01": {
+  "ten": "Miscounting vertices, edges or faces of a pyramid",
+  "mo_ta": "Saying a pyramid with an n-sided base has n faces or n edges.",
+  "cach_sua": "A pyramid with an n-sided base has n + 1 vertices, 2n edges and n + 1 faces."
+ },
+ "L11_C4_B10_053.02": {
+  "ten": "Confusing a quadrilateral pyramid with a tetrahedron",
+  "mo_ta": "Thinking a tetrahedron has a quadrilateral base or 5 faces.",
+  "cach_sua": "Tetrahedron: 4 vertices, 6 edges, 4 triangular faces; quadrilateral pyramid: 5 vertices, 8 edges, 5 faces."
+ },
+ "L11_C4_B10_054.01": {
+  "ten": "Not modelling a real image with points, lines and planes",
+  "mo_ta": "Naming the wrong relative position of real objects (wire, pole, floor).",
+  "cach_sua": "Turn each object into a point, line or plane, then consider incidence, intersection and parallelism."
+ },
+ "L11_C4_B10_054.02": {
+  "ten": "Not using three non-collinear points to determine a plane in real life",
+  "mo_ta": "Unable to explain why a three-legged stand always touches a plane.",
+  "cach_sua": "Three non-collinear points determine exactly one plane."
+ },
+ "L11_C4_B11_055.01": {
+  "ten": "Confusing the relative positions of two lines (missing or extra cases)",
+  "mo_ta": "Considering only one or two of the four positions; not seeing that lines can be skew.",
+  "cach_sua": "Two lines in space have 4 positions: coincident, parallel, intersecting (in one plane) and skew (in no common plane). When a question says “can”, list every case."
+ },
+ "L11_C4_B11_055.02": {
+  "ten": "Misunderstanding skew lines",
+  "mo_ta": "Thinking skew lines have a common point or lie in one plane; not recognising four non-coplanar points.",
+  "cach_sua": "Skew means not lying in any common plane (so no common point and not parallel). Two lines in the same plane are not skew."
+ },
+ "L11_C4_B11_055.03": {
+  "ten": "Thinking two lines without a common point are parallel",
+  "mo_ta": "Leaving out the skew case.",
+  "cach_sua": "No common point: parallel (same plane) or skew (no common plane)."
+ },
+ "L11_C4_B11_055.04": {
+  "ten": "Miscounting pairs of skew edges",
+  "mo_ta": "Missing or extra skew pairs in a pyramid or parallelepiped.",
+  "cach_sua": "Go through each edge and remove pairs with a common point and parallel pairs; the rest are skew."
+ },
+ "L11_C4_B11_056.01": {
+  "ten": "Misusing the theorem on the intersection of two planes containing parallel lines",
+  "mo_ta": "Using it when the lines are not parallel, or failing to use it when they are.",
+  "cach_sua": "If two planes share a point $S$ and contain two parallel lines $a, b$ respectively, their intersection is the line through $S$ parallel to $a$ and $b$. Check that the lines really are parallel (trapezium base: only $AB \\parallel CD$)."
+ },
+ "L11_C4_B11_056.02": {
+  "ten": "Wrong transitivity of parallelism",
+  "mo_ta": "Thinking two lines parallel to a third may intersect, or not requiring them to be distinct.",
+  "cach_sua": "Two distinct lines parallel to a third line are parallel to each other."
+ },
+ "L11_C4_B11_056.03": {
+  "ten": "Thinking two lines perpendicular to a third are parallel",
+  "mo_ta": "Using a plane-geometry property in space.",
+  "cach_sua": "In space, two lines perpendicular to a third may be parallel, intersecting or skew."
+ },
+ "L11_C4_B11_057.01": {
+  "ten": "Not recognising parallel or skew lines in a real image",
+  "mo_ta": "Unable to point out parallel or skew pairs in a house frame or a box.",
+  "cach_sua": "Turn the image into a parallelepiped or pyramid, name the edges, then check each pair."
+ },
+ "L11_C4_B11_057.02": {
+  "ten": "Not using a parallel intersection line for a real line",
+  "mo_ta": "Unable to find the intersection of two surfaces (wall and roof) parallel to a given line.",
+  "cach_sua": "If two intersecting planes contain two parallel lines, their intersection is parallel to those lines."
+ },
+ "L11_C4_B12_058.01": {
+  "ten": "Confusing relative positions of a line and a plane",
+  "mo_ta": "Confusing “lies in the plane” with “parallel”; concluding two lines are parallel because both are parallel to a plane.",
+  "cach_sua": "A line and a plane have 3 positions: contained, parallel (no common point), intersecting. $a \\parallel (P)$ only says that $a$ has no common point with $(P)$, not which line it is parallel to."
+ },
+ "L11_C4_B12_058.02": {
+  "ten": "Thinking a line parallel to a plane is parallel to every line in it",
+  "mo_ta": "Concluding $a \\parallel b$ for every $b \\subset (P)$.",
+  "cach_sua": "$d \\parallel (P)$ means $d$ has no common point with $(P)$; $d$ is either parallel to or skew with each line in $(P)$."
+ },
+ "L11_C4_B12_058.03": {
+  "ten": "Forgetting that $d \\parallel (P)$ means no common point",
+  "mo_ta": "Concluding $d \\parallel (P)$ when $d$ meets $(P)$ at a point.",
+  "cach_sua": "Exactly one common point: $d$ meets $(P)$; none: $d \\parallel (P)$; more than one: $d \\subset (P)$."
+ },
+ "L11_C4_B12_059.01": {
+  "ten": "Wrong condition for a line parallel to a plane",
+  "mo_ta": "Forgetting that the line must not lie in the plane, or not finding a parallel line in the plane (e.g. $GG' \\parallel AD$ so $GG' \\parallel (SAD)$).",
+  "cach_sua": "$d \\parallel (P)$ when $d \\not\\subset (P)$ and $d$ is parallel to a line lying in $(P)$."
+ },
+ "L11_C4_B12_059.02": {
+  "ten": "Using another plane instead of a line in the proof",
+  "mo_ta": "Concluding $d \\parallel (P)$ because $d \\parallel (Q)$ for another plane $(Q)$.",
+  "cach_sua": "Show a line $a \\subset (P)$ with $d \\parallel a$ and $d \\not\\subset (P)$ (or $(P) \\parallel (Q)$ and $d \\subset (Q)$)."
+ },
+ "L11_C4_B12_060.01": {
+  "ten": "Wrong property of the parallel intersection line",
+  "mo_ta": "Thinking the intersection of $(Q)$, which contains $d$, with $(P)$ meets $d$ although $d \\parallel (P)$.",
+  "cach_sua": "If $d \\parallel (P)$, $(Q)$ contains $d$ and $(Q) \\cap (P) = \\Delta$ then $\\Delta \\parallel d$."
+ },
+ "L11_C4_B12_060.02": {
+  "ten": "Wrong consequence for two intersecting planes parallel to a line",
+  "mo_ta": "Thinking the intersection of two planes both parallel to d meets d.",
+  "cach_sua": "If two intersecting planes are both parallel to the line d, their intersection is parallel to d."
+ },
+ "L11_C4_B12_060.03": {
+  "ten": "Thinking only one line through an outside point is parallel to a plane",
+  "mo_ta": "Confusing it with: through a point outside a line (plane) there is only one parallel line (plane).",
+  "cach_sua": "Through a point outside a plane there are infinitely many lines parallel to that plane (they all lie in one parallel plane)."
+ },
+ "L11_C4_B12_061.01": {
+  "ten": "Not recognising a line parallel to a plane in a real image",
+  "mo_ta": "Unable to point out a line parallel to the floor or a wall in a model.",
+  "cach_sua": "Model it as a parallelepiped; a line is parallel to a plane when it is parallel to a line in that plane."
+ },
+ "L11_C4_B12_061.02": {
+  "ten": "Not using the intersection property to draw a parallel line in a plane",
+  "mo_ta": "Unable to find the intersection of the plane containing d with the given plane.",
+  "cach_sua": "If $d \\parallel (P)$ and $(Q) \\supset d$, the intersection of $(Q)$ and $(P)$ is parallel to $d$: draw the line parallel to $d$ through a common point."
+ },
+ "L11_C4_B13_062.01": {
+  "ten": "Thinking two distinct planes can have exactly one common point",
+  "mo_ta": "Not distinguishing parallel from intersecting.",
+  "cach_sua": "Two distinct planes either have no common point (parallel) or meet in a line."
+ },
+ "L11_C4_B13_062.02": {
+  "ten": "Thinking two planes parallel to the same line are parallel",
+  "mo_ta": "Misusing transitivity.",
+  "cach_sua": "Two planes parallel to the same line may intersect. Two distinct planes parallel to a third plane are parallel."
+ },
+ "L11_C4_B13_063.01": {
+  "ten": "Wrong condition for two parallel planes",
+  "mo_ta": "Showing only one pair of parallel lines, or using two lines that do not intersect.",
+  "cach_sua": "$(P) \\parallel (Q)$ when $(P)$ contains two intersecting lines both parallel to $(Q)$. One pair of parallel lines is not enough."
+ },
+ "L11_C4_B13_063.02": {
+  "ten": "Using a single parallel line to conclude two planes are parallel",
+  "mo_ta": "Showing that $(P)$ contains one line parallel to $(Q)$, then concluding $(P) \\parallel (Q)$.",
+  "cach_sua": "We need two INTERSECTING lines in $(P)$, both parallel to $(Q)$."
+ },
+ "L11_C4_B13_064.01": {
+  "ten": "Confusing relations of lines and planes with two parallel planes",
+  "mo_ta": "Thinking lines in two parallel planes are parallel to each other (or always meet).",
+  "cach_sua": "Lines in two parallel planes have no common point: they are parallel or skew. A line that meets one of the planes meets the other."
+ },
+ "L11_C4_B13_064.02": {
+  "ten": "Wrong property of a plane cutting two parallel planes",
+  "mo_ta": "Thinking the intersections are not parallel, or that lines in two parallel planes meet.",
+  "cach_sua": "A plane that cuts two parallel planes meets them in two parallel lines."
+ },
+ "L11_C4_B13_064.03": {
+  "ten": "Wrong consequence of two parallel planes",
+  "mo_ta": "Thinking a line in one plane is not parallel to the other.",
+  "cach_sua": "If $(P) \\parallel (Q)$, every line in $(P)$ is parallel to $(Q)$."
+ },
+ "L11_C4_B13_064.04": {
+  "ten": "Thinking several planes through an outside point are parallel to a plane",
+  "mo_ta": "Forgetting uniqueness.",
+  "cach_sua": "Through a point outside a plane there is exactly one plane parallel to it."
+ },
+ "L11_C4_B13_064.05": {
+  "ten": "Thinking two planes parallel to a third plane intersect",
+  "mo_ta": "Confusing the transitivity of parallel planes.",
+  "cach_sua": "Two distinct planes parallel to a third plane are parallel to each other."
+ },
+ "L11_C4_B13_065.01": {
+  "ten": "Misusing Thales' theorem (ratios of parallel segments)",
+  "mo_ta": "Setting up wrong ratios, or not deducing parallelism from equal ratios.",
+  "cach_sua": "In a triangle, if $\\dfrac{AM}{AD} = \\dfrac{PN}{PC}$ then $MN \\parallel CD$; a line parallel to the base divides the two sides in the same ratio."
+ },
+ "L11_C4_B13_065.02": {
+  "ten": "Wrong ratios in Thales' theorem",
+  "mo_ta": "Using segments that do not correspond on the two transversals.",
+  "cach_sua": "Three parallel planes cut proportional segments on two transversals: $\\dfrac{AB}{A'B'} = \\dfrac{BC}{B'C'}$."
+ },
+ "L11_C4_B13_065.03": {
+  "ten": "Using Thales when the planes are not parallel",
+  "mo_ta": "Using the ratio before proving parallelism.",
+  "cach_sua": "Prove the planes are parallel (or the lines, in a plane figure) before setting up ratios."
+ },
+ "L11_C4_B13_066.01": {
+  "ten": "Miscounting vertices, edges or faces of a prism",
+  "mo_ta": "Counting only base edges, confusing it with a pyramid, or giving faces instead of edges.",
+  "cach_sua": "A prism with an $n$-sided base has $2n$ base edges $+ \\, n$ lateral edges $= 3n$ edges, $2n$ vertices and $n + 2$ faces."
+ },
+ "L11_C4_B13_066.02": {
+  "ten": "Confusing properties of a prism",
+  "mo_ta": "Thinking the lateral faces are always rectangles, or that the bases are not congruent.",
+  "cach_sua": "Prism: the bases are congruent polygons in two parallel planes; the lateral faces are parallelograms."
+ },
+ "L11_C4_B13_066.03": {
+  "ten": "Thinking every face of a parallelepiped is a rectangle",
+  "mo_ta": "Confusing a parallelepiped with a rectangular box.",
+  "cach_sua": "A parallelepiped has 6 parallelogram faces; a rectangular box has 6 rectangular faces."
+ },
+ "L11_C4_B13_066.04": {
+  "ten": "Confusing the diagonals of a parallelepiped",
+  "mo_ta": "Thinking the four diagonals have no common point.",
+  "cach_sua": "The four diagonals of a parallelepiped meet at the midpoint of each."
+ },
+ "L11_C4_B13_067.01": {
+  "ten": "Not modelling a real situation with two parallel planes",
+  "mo_ta": "Not noticing that the water surface (or floor) is parallel to the base.",
+  "cach_sua": "Draw a figure: the water surface is parallel to the bottom of the tank; two parallel planes cut the ruler into proportional parts (Thales)."
+ },
+ "L11_C4_B13_067.02": {
+  "ten": "Wrong ratio for a ruler cut by two parallel planes",
+  "mo_ta": "Comparing the wrong segments (wet part with the whole ruler, wet part with dry part).",
+  "cach_sua": "State which segments are compared before substituting; check with a figure."
+ },
+ "L11_C4_B14_068.01": {
+  "ten": "Thinking parallel projection keeps lengths and angles",
+  "mo_ta": "Thinking the image of a segment always has the same length.",
+  "cach_sua": "Parallel projection does not preserve lengths or angles; it keeps collinearity and ratios on the same line."
+ },
+ "L11_C4_B14_068.02": {
+  "ten": "Forgetting lines parallel to the projection direction",
+  "mo_ta": "Thinking the image of a line is always a line.",
+  "cach_sua": "A line parallel to (or along) the projection direction has a point as its image; other lines have lines as images."
+ },
+ "L11_C4_B14_068.03": {
+  "ten": "Choosing a direction parallel to the projection plane",
+  "mo_ta": "Using a direction that does not meet the projection plane.",
+  "cach_sua": "The projection direction must meet the projection plane (not be parallel to it)."
+ },
+ "L11_C4_B14_069.01": {
+  "ten": "Misusing properties of parallel projection",
+  "mo_ta": "Projecting a point wrongly; not keeping the ratio of three collinear points.",
+  "cach_sua": "Parallel projection sends collinear points to collinear points and keeps the ratio of two segments on the same line. To project $M$, draw the line through $M$ parallel to the projection direction."
+ },
+ "L11_C4_B14_069.02": {
+  "ten": "Wrong image of a point",
+  "mo_ta": "Not drawing the line through the point parallel to the projection direction.",
+  "cach_sua": "The image of $M$ is where the line through $M$ parallel to the projection direction meets the projection plane."
+ },
+ "L11_C4_B14_069.03": {
+  "ten": "Thinking the images of two parallel lines are always parallel",
+  "mo_ta": "Leaving out lines parallel to the projection direction, or lying in a plane parallel to it.",
+  "cach_sua": "Two parallel lines not parallel to the projection direction have images that are parallel or coincident."
+ },
+ "L11_C4_B14_069.04": {
+  "ten": "Using a ratio of segments not on the same line",
+  "mo_ta": "Comparing two segments on two different lines.",
+  "cach_sua": "Only ratios of segments on the same line (or on two parallel lines) are preserved."
+ },
+ "L11_C4_B14_070.01": {
+  "ten": "Breaking the rules for drawing solids",
+  "mo_ta": "Drawing parallel lines as non-parallel, or not using dashed lines for hidden parts.",
+  "cach_sua": "The drawing keeps parallelism; hidden edges are dashed."
+ },
+ "L11_C4_B14_070.02": {
+  "ten": "Wrong representation of squares, rectangles and circles",
+  "mo_ta": "Drawing a rectangle as a rectangle.",
+  "cach_sua": "Squares and rectangles are represented by parallelograms; circles by ellipses."
+ },
+ "L11_C4_B14_070.03": {
+  "ten": "Not keeping ratios for midpoints and division points",
+  "mo_ta": "Placing points in the wrong ratio in the drawing.",
+  "cach_sua": "A point dividing a segment in some ratio must divide its image in the same ratio."
+ },
+ "L11_C4_B14_071.01": {
+  "ten": "Not recognising sun shadows as parallel projection",
+  "mo_ta": "Treating the sun's rays as not parallel, or ignoring the direction.",
+  "cach_sua": "The sun's rays are taken as parallel: a shadow is the image under a parallel projection onto the ground."
+ },
+ "L11_C4_B14_071.02": {
+  "ten": "Wrong use of projection to find real lengths",
+  "mo_ta": "Comparing shadows and heights of two objects under different conditions.",
+  "cach_sua": "Two vertical objects at the same time have equal shadow-to-height ratios; state which segments correspond."
  }
 }

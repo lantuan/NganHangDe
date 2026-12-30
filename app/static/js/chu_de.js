@@ -22,7 +22,8 @@
         }, 60);
         var n = document.getElementById("nut-chu-de");
         if (n) {
-            n.textContent = v === "sang-trong" ? "☾ Giao diện tối" : "☀ Giao diện sáng";
+            var en = /(?:^|;\s*)lang=en/.test(document.cookie);
+            n.textContent = v === "sang-trong" ? (en ? "☾ Dark theme" : "☾ Giao diện tối") : (en ? "☀ Light theme" : "☀ Giao diện sáng");
             n.title = n.textContent;
         }
     }

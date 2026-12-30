@@ -2,11 +2,7 @@
 {% block title %}Ra đề{% endblock %}
 {% block content %}
 
-<h1 class="font-headline-lg text-headline-lg mb-stack-sm">Ra đề kiểm tra</h1>
-<p class="font-body-md text-body-md text-on-surface-variant mb-stack-lg">
-Ma trận lấy theo bảng cấu hình của loại bài kiểm tra. Đặt số mã đề lớn hơn 1 để
-nhận nhiều đề cùng cấu trúc, cùng đơn vị kiến thức, chỉ khác số liệu.
-</p>
+<h1 class="font-headline-lg text-headline-lg mb-stack-lg">Ra đề kiểm tra</h1>
 
 {% if loi %}
 <div class="mb-stack-lg rounded-xl bg-red-100 border border-red-300 p-stack-md text-red-700 font-body-md text-body-md">
@@ -33,14 +29,14 @@ nhận nhiều đề cùng cấu trúc, cùng đơn vị kiến thức, chỉ kh
 </select>
 </div>
 <div>
-<label class="block font-medium mb-unit" for="socau_ma_de">Số mã đề</label>
+<div data-gt class="mb-unit"><label class="font-medium" for="socau_ma_de">Số mã đề</label><button type="button" class="gt-nut" aria-label="Giải thích">?</button><div class="gt-noi" hidden>Đặt lớn hơn 1 để nhận nhiều đề cùng cấu trúc, cùng đơn vị kiến thức, chỉ khác số liệu.</div></div>
 <input class="w-full px-stack-md py-3 bg-surface border border-outline-variant rounded-2xl"
        id="socau_ma_de" name="socau_ma_de" type="number" min="1" max="8" value="1"/>
 </div>
 </div>
 
 <div>
-<label class="block font-medium mb-unit" for="ki_thi">Loại bài kiểm tra</label>
+<div data-gt class="mb-unit"><label class="font-medium" for="ki_thi">Loại bài kiểm tra</label><button type="button" class="gt-nut" aria-label="Giải thích">?</button><div class="gt-noi" hidden>Ma trận lấy theo bảng cấu hình của loại bài kiểm tra.</div></div>
 <select class="w-full px-stack-md py-3 bg-surface border border-outline-variant rounded-2xl" id="ki_thi" name="ki_thi">
 {% for ma, nhan in ki_thi_hien_thi %}
 <option value="{{ ma }}">{{ nhan }}</option>
@@ -49,40 +45,38 @@ nhận nhiều đề cùng cấu trúc, cùng đơn vị kiến thức, chỉ kh
 </div>
 
 <div id="o-chuong">
-<label class="block font-medium mb-unit" for="pham_vi_chuong">Chương</label>
+<div data-gt class="mb-unit"><label class="font-medium" for="pham_vi_chuong">Chương</label><button type="button" class="gt-nut" aria-label="Giải thích">?</button><div class="gt-noi" hidden>Chương chưa có ngân hàng câu hỏi sẽ được ghi chú trong danh sách.</div></div>
 <select class="w-full px-stack-md py-3 bg-surface border border-outline-variant rounded-2xl" id="pham_vi_chuong" name="pham_vi_chuong">
 <option value="">Đang tải danh sách chương…</option>
 </select>
-<p class="text-sm text-on-surface-variant mt-unit">Chương chưa có ngân hàng câu hỏi sẽ được ghi chú trong danh sách.</p>
 </div>
 
 <!-- Pham vi cau hoi theo YCCD (co Lan 15/10/2026) -->
 <div class="border border-outline-variant rounded-2xl p-stack-md">
 <span class="block font-medium mb-unit">Phạm vi câu hỏi</span>
-<div class="flex items-start gap-stack-sm">
+<div data-gt class="flex items-start gap-stack-sm">
 <input class="mt-1" id="chi_yccd_0" name="chi_yccd" type="radio" value="0" checked/>
-<label class="font-body-md text-body-md text-on-surface-variant" for="chi_yccd_0">
-Cho thêm câu luyện tập ngoài yêu cầu cần đạt (YCCĐ) của Bộ. Câu ngoài YCCĐ vào đề sẽ được ghi chú để cô giữ hoặc thay.
-</label>
+<span><label class="font-body-md text-body-md text-on-surface-variant" for="chi_yccd_0">Cho thêm câu luyện tập ngoài yêu cầu cần đạt (YCCĐ)</label><button type="button" class="gt-nut" aria-label="Giải thích">?</button></span>
+<div class="gt-noi" hidden>Câu ngoài YCCĐ của Bộ vào đề sẽ được ghi chú để cô giữ hoặc thay.</div>
 </div>
-<div class="flex items-start gap-stack-sm mt-unit">
+<div data-gt class="flex items-start gap-stack-sm mt-unit">
 <input class="mt-1" id="chi_yccd_1" name="chi_yccd" type="radio" value="1"/>
-<label class="font-body-md text-body-md text-on-surface-variant" for="chi_yccd_1">
-Chỉ theo YCCĐ của Bộ: không lấy câu luyện tập thêm; số câu có sẵn trong bảng ma trận theo bài cũng không tính các câu này.
-</label>
+<span><label class="font-body-md text-body-md text-on-surface-variant" for="chi_yccd_1">Chỉ theo YCCĐ của Bộ</label><button type="button" class="gt-nut" aria-label="Giải thích">?</button></span>
+<div class="gt-noi" hidden>Không lấy câu luyện tập thêm; số câu có sẵn trong bảng ma trận theo bài cũng không tính các câu này.</div>
 </div>
 </div>
 
 <div class="border border-outline-variant rounded-2xl p-stack-md">
-<div class="flex items-start gap-stack-sm">
+<div data-gt class="flex items-start gap-stack-sm">
 <input class="mt-1" id="tuy_chinh_ma_tran" name="tuy_chinh_ma_tran" type="checkbox" value="1"/>
-<label class="font-medium" for="tuy_chinh_ma_tran">Tự đặt ma trận mức độ (trắc nghiệm, trả lời ngắn, tự luận)</label>
+<span><label class="font-medium" for="tuy_chinh_ma_tran">Tự đặt ma trận mức độ (trắc nghiệm, trả lời ngắn, tự luận)</label><button type="button" class="gt-nut" aria-label="Giải thích">?</button></span>
+<div class="gt-noi" hidden><ul>
+<li>Không tích: lấy theo bảng mặc định.</li>
+<li>Tích: đề ra đúng số câu và tỉ lệ NB / TH / VD / VDC cô nhập. Ô để 0% sẽ không có câu mức đó.</li>
+<li>Câu Đúng/Sai giữ nguyên cấu trúc, mỗi câu gồm 4 ý NB - TH - VD - VDC.</li>
+<li>Tự luận: nhập số câu, mỗi câu 2 ý, tỉ lệ tính theo từng ý.</li>
+</ul></div>
 </div>
-<p class="text-sm text-on-surface-variant mt-unit">
-Không tích: lấy theo bảng mặc định. Tích: đề ra đúng số câu và tỉ lệ NB / TH / VD / VDC bên dưới
-(ô để 0% sẽ không có câu mức đó). Câu Đúng/Sai giữ nguyên cấu trúc, mỗi câu gồm 4 ý
-NB - TH - VD - VDC. Tự luận: số câu là số CÂU, mỗi câu 2 ý, tỉ lệ tính theo từng ý.
-</p>
 <div id="bang-ma-tran" class="mt-stack-md overflow-x-auto" style="display:none">
 <table class="w-full text-center">
 <thead><tr class="text-sm text-on-surface-variant">
@@ -105,16 +99,17 @@ NB - TH - VD - VDC. Tự luận: số câu là số CÂU, mỗi câu 2 ý, tỉ 
 </div>
 
 <div class="border border-outline-variant rounded-2xl p-stack-md">
-<div class="flex items-start gap-stack-sm">
+<div data-gt class="flex items-start gap-stack-sm">
 <input class="mt-1" id="ma_tran_bai" name="ma_tran_bai" type="checkbox" value="1"/>
-<label class="font-medium" for="ma_tran_bai">Đặt số câu cụ thể theo bài (bảng ma trận: Đúng/Sai và tự luận chọn theo chương)</label>
+<span><label class="font-medium" for="ma_tran_bai">Đặt số câu cụ thể theo bài</label><button type="button" class="gt-nut" aria-label="Giải thích">?</button></span>
+<div class="gt-noi" hidden><ul>
+<li>Đúng/Sai và tự luận: cô chọn số câu theo từng chương, các cột Biết, Hiểu, VD tự nhảy.</li>
+<li>Mỗi câu Đúng/Sai là 1 Biết, 1 Hiểu, 2 VD; mỗi câu tự luận là 2 VD gồm ý VD và ý VDC.</li>
+<li>Trắc nghiệm và trả lời ngắn: cô nhập số câu Biết, Hiểu, VD cho từng bài; phần VD được chia 2 VD : 1 VDC.</li>
+<li>Hàng tổng và cột tổng tự tính. Ô bị khóa là ngân hàng Python chưa có hàm sinh.</li>
+<li>Không dùng chung với ô tự đặt tỉ lệ phần trăm ở trên.</li>
+</ul></div>
 </div>
-<p class="text-sm text-on-surface-variant mt-unit">
-Giống bảng ma trận đề: cô chọn số câu Đúng/Sai và tự luận theo từng chương ở hàng tên chương (các cột Biết, Hiểu, VD của hai loại này
-tự nhảy: mỗi câu Đúng/Sai là 1 Biết, 1 Hiểu, 2 VD; mỗi câu tự luận là 2 VD gồm ý VD và ý VDC). Trắc nghiệm và trả lời ngắn cô nhập số câu
-Biết, Hiểu, VD cho từng bài; phần VD của hai loại này được chia 2 VD : 1 VDC. Các hàng tổng và cột tổng tự tính.
-Ô đặt câu mà ngân hàng Python chưa có hàm sinh thì bị khóa. Không dùng chung với ô tự đặt tỉ lệ phần trăm ở trên.
-</p>
 <style>
 /* Ma tran theo bai (co Lan 14/10/2026): hang chuong dam, hang bai dam nhat xen ke */
 /* bat ma tran theo bai: form tran het chieu ngang trang de bang khong bi nho */
@@ -158,30 +153,34 @@ Biết, Hiểu, VD cho từng bài; phần VD của hai loại này được chi
 </thead>
 <tbody></tbody></table>
 </div>
-<p class="text-sm text-on-surface-variant mt-unit">Số nhỏ bên dưới mỗi ô là số hàm sinh câu (dạng x biến thể) trong ngân hàng Python; ô gạch ngang là chưa có hàm. Đặt nhiều hơn số hàm vẫn tạo được đề, dạng sẽ lặp lại với số liệu khác.</p>
-<p class="text-sm text-on-surface-variant mt-unit">Tỉ lệ % điểm của mỗi chương tính theo thang 10 điểm và trọng số cố định của loại câu (trắc nghiệm 3, Đúng/Sai 2, trả lời ngắn 2, tự luận 3; điểm mỗi phần chia đều cho các câu cùng phần). Phần nào đề không có thì điểm tối đa của đề giảm đúng phần đó.</p>
+<div data-gt class="text-sm text-on-surface-variant mt-unit"><span>Cách đọc bảng</span><button type="button" class="gt-nut" aria-label="Giải thích">?</button><div class="gt-noi" hidden><ul>
+<li>Số nhỏ bên dưới mỗi ô là số hàm sinh câu (dạng x biến thể) trong ngân hàng Python; ô gạch ngang là chưa có hàm.</li>
+<li>Đặt nhiều hơn số hàm vẫn tạo được đề, dạng sẽ lặp lại với số liệu khác.</li>
+<li>Tỉ lệ % điểm của mỗi chương tính theo thang 10 điểm: trắc nghiệm 3, Đúng/Sai 2, trả lời ngắn 2, tự luận 3; điểm mỗi phần chia đều cho các câu cùng phần.</li>
+<li>Phần nào đề không có thì điểm tối đa của đề giảm đúng phần đó.</li>
+</ul></div></div>
 <p id="mtb-vdc" class="text-sm text-on-surface-variant mt-unit"></p>
 <p id="mtb-lap" class="text-sm mt-unit" style="color:#b45309"></p>
 <p id="mtb-loi" class="text-sm text-red-700 mt-unit"></p>
 </div>
 </div>
 
-<div class="flex items-start gap-stack-sm">
+<div data-gt class="flex items-start gap-stack-sm">
 <input class="mt-1" id="cho_phep_thieu" name="cho_phep_thieu" type="checkbox" value="1" checked/>
-<label class="font-body-md text-body-md text-on-surface-variant" for="cho_phep_thieu">
-Cho phép chế độ nháp: nếu ngân hàng chưa đủ câu cho một ô của ma trận thì chèn
-dòng <span class="font-mono">[THIẾU CÂU HỎI]</span> vào đúng vị trí thay vì báo lỗi
-và không ra được đề. Bỏ dấu tích nếu cần đề hoàn chỉnh để in phát cho học sinh.
-</label>
+<span><label class="font-body-md text-body-md text-on-surface-variant" for="cho_phep_thieu">Cho phép chế độ nháp</label><button type="button" class="gt-nut" aria-label="Giải thích">?</button></span>
+<div class="gt-noi" hidden><ul>
+<li>Ngân hàng chưa đủ câu cho một ô của ma trận thì chèn dòng [THIẾU CÂU HỎI] vào đúng vị trí thay vì báo lỗi và không ra được đề.</li>
+<li>Bỏ dấu tích nếu cần đề hoàn chỉnh để in phát cho học sinh.</li>
+</ul></div>
 </div>
 
-<div class="flex items-start gap-stack-sm">
+<div data-gt class="flex items-start gap-stack-sm">
 <input class="mt-1" id="kem_tieng_anh" name="kem_tieng_anh" type="checkbox" value="1"/>
-<label class="font-body-md text-body-md text-on-surface-variant" for="kem_tieng_anh">
-Tạo kèm đề tiếng Anh tương ứng: cùng câu hỏi, cùng số liệu, cùng thứ tự, lưu trong thư mục
-tiếng Anh riêng. Chương nào chưa dịch sang tiếng Anh thì đề tiếng Anh hiện dòng
-<span class="font-mono">[MISSING]</span> ở câu đó.
-</label>
+<span><label class="font-body-md text-body-md text-on-surface-variant" for="kem_tieng_anh">Tạo kèm đề tiếng Anh tương ứng</label><button type="button" class="gt-nut" aria-label="Giải thích">?</button></span>
+<div class="gt-noi" hidden><ul>
+<li>Cùng câu hỏi, cùng số liệu, cùng thứ tự, lưu trong thư mục tiếng Anh riêng.</li>
+<li>Chương nào chưa dịch sang tiếng Anh thì đề tiếng Anh hiện dòng [MISSING] ở câu đó.</li>
+</ul></div>
 </div>
 <div class="luu-y-pham-vi-anh" data-pham-vi-anh style="font-size:.82rem;color:#b45309;margin:2px 0 6px;max-width:46rem"></div>
 
@@ -190,13 +189,13 @@ tiếng Anh riêng. Chương nào chưa dịch sang tiếng Anh thì đề tiế
 Tạo đề
 </button>
 <p class="text-sm text-on-surface-variant mt-stack-sm text-center">
-Hệ thống phải biên dịch LaTeX ra PDF nên mất khoảng 30–60 giây cho mỗi mã đề.
-Đừng bấm lại nhiều lần.
+Mỗi mã đề mất khoảng 30–60 giây. Đừng bấm lại nhiều lần.
 </p>
 </div>
 
 </form>
 
+<script src="/static/js/giai_thich.js?v=20261230a"></script>
 <script>
 const oChuong = document.getElementById('o-chuong');
 const selectChuong = document.getElementById('pham_vi_chuong');

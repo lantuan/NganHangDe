@@ -80,3 +80,40 @@ def test_cac_trang_phan_tich_bam_duoc_vao_ma():
     for f in ("nang_luc_chuong", "phan_tich_lop", "phan_tich_hs"):
         s = (GOC / "app/templates/teacher" / (f + ".html")).read_text(encoding="utf-8")
         assert "js/ma_loi.js" in s and "MaLoi.the(" in s and "student/mathjax.html" in s
+
+
+VIET = re.compile("[ăâđêôơưáàảãạấầẩẫậắằẳẵặéèẻẽẹếềểễệíìỉĩịóòỏõọốồổỗộớờởỡợúùủũụứừửữựýỳỷỹỵ]", re.I)
+
+
+@pytest.mark.parametrize("c", CHUONG)
+def test_trang_tieng_anh_khong_con_chu_viet(web, c):
+    """30/12/2026, cô Lan: "lỗi nửa tiếng Anh nửa tiếng Việt". Công thức trong bản dịch phải lấy đúng từ bản Việt."""
+    web.cookies.set("lang", "en")
+    d = web.get("/gv/lop/ma-loi/data", params={"chuong": c}).json()
+    vi = {(x["don_vi"], m["nn"]): m for x in B.bang_chuong(c)["don_vi"] for m in x["ma"]}
+    for x in d["don_vi"]:
+        assert not VIET.search(x["ten"]), x["don_vi"]
+        for m in x["ma"]:
+            chu = " ".join(m[k] for k in ("ten", "mo_ta", "cach_sua", "ten_loai"))
+            assert not VIET.search(chu), (x["don_vi"], m["nn"], chu)
+            so = lambda s: set(re.findall(r"\\dfrac\{[^$]*?\}\{[^$]*?\}|\\sqrt\{[^$]*?\}", s))
+            goc = vi[(x["don_vi"], m["nn"])]
+            assert so(m["cach_sua"]) == so(goc["cach_sua"]), (x["don_vi"], m["nn"])
+    assert not VIET.search(json.dumps(d["chung"], ensure_ascii=False))
+
+
+def test_lop_10_va_lop_11_khong_lan_ban_dich():
+    a, b = B.tra_mot_ma("L10_C4_B10_TH050.01", "en"), B.tra_mot_ma("L11_C4_B10_TH050.01", "en")
+    assert a["ten"] != b["ten"] and "plane" in b["ten"].lower()
+
+
+def test_trang_muc_lop_dich_het_giao_dien():
+    """Mọi chữ Việt trong các trang mục Lớp đều có trong từ điển giao diện."""
+    sys.path.insert(0, str(GOC / "scripts"))
+    import i18n_trich_chuoi as T
+    td = json.loads((GOC / "data" / "i18n" / "en_ui.json").read_text(encoding="utf-8"))
+    for f in ("lop", "phan_tich_lop", "nang_luc_chuong", "phan_tich_hs", "ma_loi"):
+        s = (GOC / "app/templates/teacher" / (f + ".html")).read_text(encoding="utf-8")
+        for bt in (r"<!--.*?-->", r"(?m)^\s*//.*$", r"(?<![:\"'])//[^\n]*", r"/\*.*?\*/", r"\{#\s.*?#\}"):
+            s = re.sub(bt, "", s, flags=re.S if "*?" in bt else 0)
+        assert [d for d in T.trich_tu_van_ban(s) if d not in td] == [], f

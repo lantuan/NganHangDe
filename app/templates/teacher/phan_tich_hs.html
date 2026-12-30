@@ -66,7 +66,7 @@
   <div class="hs-hang">
     <label for="khoi">Khối</label>
     <select id="khoi"><option value="">Chọn</option>{% for khoi in danh_sach_lop.keys() %}<option value="{{ khoi }}">{{ khoi }}</option>{% endfor %}</select>
-    <label for="lop">Lớp</label>
+    <label for="lop">{{ "Class" if request and (request.query_params.get("lang") or request.cookies.get("lang")) == "en" else "Lớp" }}</label>
     <select id="lop"><option value="">Chọn</option></select>
     <label for="hs">Học sinh</label>
     <select id="hs" style="min-width:220px"><option value="">Chọn học sinh</option></select>

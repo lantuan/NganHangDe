@@ -16,6 +16,22 @@ TEN_CHUONG = {
     "L10_C9": "Tính xác suất theo định nghĩa cổ điển", "L11_C4": "Quan hệ song song trong không gian"}
 TEN_LOAI = {"KN": "Khái niệm", "CT": "Công thức", "TT": "Quy trình giải", "TD": "Tính toán, dấu",
             "DK": "Điều kiện, trường hợp", "DC": "Đọc đề", "TB": "Trình bày"}
+TEN_CHUONG_EN = {
+    "L10_C1": "Statements and sets", "L10_C2": "Linear inequalities and systems in two unknowns", "L10_C3": "Trigonometry in triangles",
+    "L10_C4": "Vectors", "L10_C5": "Measures for ungrouped data", "L10_C6": "Functions, graphs and applications",
+    "L10_C7": "Coordinate methods in the plane", "L10_C8": "Combinatorics", "L10_C9": "Probability by the classical definition",
+    "L11_C4": "Parallelism in space"}
+TEN_LOAI_EN = {"KN": "Concept", "CT": "Formula", "TT": "Method", "TD": "Calculation, signs", "DK": "Conditions, cases",
+               "DC": "Reading the question", "TB": "Presentation"}
+MA_HE_THONG_EN = {
+    "00": {"ten": "Not classified", "mo_ta": "The answer is wrong but does not match any error in the table.",
+           "cach_sua": "Look at the student's work directly."},
+    "97": {"ten": "Rare error", "mo_ta": "Very few students make this error, so such errors share one code.",
+           "cach_sua": "Look at the student's work directly."},
+    "98": {"ten": "Question not read carefully", "mo_ta": "Missing a key word in the question, such as not or false.",
+           "cach_sua": "Underline what the question asks before choosing an answer."},
+    "99": {"ten": "Left blank", "mo_ta": "The student did not answer this question.",
+           "cach_sua": "Ask why it was left blank: no time left, or not knowing how to do it."}}
 MA_HE_THONG = {
     "00": {"loai": "", "ten": "Chưa phân loại", "mo_ta": "Học sinh làm sai nhưng câu trả lời không ứng với lỗi nào trong bảng.",
            "cach_sua": "Xem trực tiếp bài làm của học sinh."},
@@ -38,15 +54,18 @@ def _muc(nn: str, m: dict) -> dict:
 
 
 def _dich(muc: dict, khoa: str, ngon_ngu: str) -> dict:
-    en = ma_loi_en.dich_noi_dung_ma(khoa) if ngon_ngu == "en" else None
+    if ngon_ngu != "en":
+        return muc
+    muc = {**muc, "ten_loai": TEN_LOAI_EN.get(muc["loai"], "")}
+    en = MA_HE_THONG_EN.get(muc["nn"]) or ma_loi_en.dich_noi_dung_ma(khoa)
     return {**muc, **{k: en[k] for k in ("ten", "mo_ta", "cach_sua") if en.get(k)}} if en else muc
 
 
-def cac_chuong() -> list[dict]:
+def cac_chuong(ngon_ngu: str = "vi") -> list[dict]:
     """Các chương đã có bảng mã, theo thứ tự lớp rồi chương."""
     ds = [p.stem for p in THU_MUC.glob("L*_C*.json") if re.fullmatch(r"L\d+_C\d+", p.stem)]
     ds.sort(key=lambda c: tuple(int(x) for x in re.findall(r"\d+", c)))
-    return [{"chuong": c, "ten": TEN_CHUONG.get(c, "")} for c in ds]
+    return [{"chuong": c, "ten": (TEN_CHUONG_EN if ngon_ngu == "en" else TEN_CHUONG).get(c, "")} for c in ds]
 
 
 def bang_chuong(chuong: str, ngon_ngu: str = "vi") -> dict:
