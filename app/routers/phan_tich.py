@@ -14,7 +14,7 @@ from pydantic import BaseModel
 from app.core import config
 from app.core.lop_config import DANH_SACH_LOP
 from app.core.deps import get_current_user, yeu_cau_giao_vien
-from app.services import nang_luc_chuong_service, ma_hoc_sinh_service, xuat_excel_service, danh_gia_service, phan_tich_hs_service, han_muc_service, history_service, luyen_tap_service, ma_loi_en, phan_tich_service, profile_service
+from app.services import bang_ma_loi_service, nang_luc_chuong_service, ma_hoc_sinh_service, xuat_excel_service, danh_gia_service, phan_tich_hs_service, han_muc_service, history_service, luyen_tap_service, ma_loi_en, phan_tich_service, profile_service
 from app.services.i18n_service import lay_ngon_ngu
 from app.services.exam_assembler_service import AssembleError, generate_exam_tu_danh_sach
 
@@ -177,6 +177,45 @@ def nang_luc_chuong_xlsx(request: Request, khoi: str | None = None, lop: str | N
     if not kq.get("co_du_lieu"):
         raise HTTPException(404, "Lớp này chưa có bài làm.")
     return _tra_xlsx(xuat_excel_service.nang_luc_chuong_xlsx(kq, khoi or "", lop or ""), f"Nang_luc_chuong_{khoi or ''}{lop or ''}.xlsx")
+
+
+# ---- Lớp -> Bảng mã lỗi (30/12/2026, cô Lan): tra mã lỗi là gì ngay trên web ----
+@router.get("/gv/lop/ma-loi", response_class=HTMLResponse)
+def bang_ma_loi_page(request: Request, chuong: str | None = None, ma: str | None = None):
+    chan = yeu_cau_giao_vien(request, get_current_user(request))
+    if chan is not None:
+        return chan
+    import re
+    ds = bang_ma_loi_service.cac_chuong()
+    if ma and not re.fullmatch(r"L\d+_C\d+_[A-Z0-9_]+\.\d{2}", ma):
+        ma = None
+    chuong = "_".join(ma.split("_")[:2]) if ma else _chuong_hop_le(chuong)
+    if chuong not in [c["chuong"] for c in ds]:
+        chuong = "L10_C4" if any(c["chuong"] == "L10_C4" for c in ds) else (ds[0]["chuong"] if ds else "")
+    return templates.TemplateResponse(request=request, name="teacher/ma_loi.html",
+                                      context={"cac_chuong": ds, "chuong": chuong, "ma": ma or ""})
+
+
+@router.get("/gv/lop/ma-loi/data")
+def bang_ma_loi_data(request: Request, chuong: str):
+    chan = yeu_cau_giao_vien(request, get_current_user(request))
+    if chan is not None:
+        return chan
+    return {"success": True, **bang_ma_loi_service.bang_chuong(_chuong_hop_le(chuong) or "L10_C4", lay_ngon_ngu(request))}
+
+
+@router.get("/gv/lop/ma-loi/mot")
+def mot_ma_loi(request: Request, ma: str):
+    chan = yeu_cau_giao_vien(request, get_current_user(request))
+    if chan is not None:
+        return chan
+    en = lay_ngon_ngu(request) == "en"
+    kq = bang_ma_loi_service.tra_mot_ma(ma, "en" if en else "vi")
+    if not kq:
+        raise HTTPException(404, "Không có mã lỗi này.")
+    chu = ({"mo_ta": "What the student did", "cach_sua": "How to fix it", "dong": "Close", "ca_bang": "See the whole table"} if en else
+           {"mo_ta": "Học sinh đã làm gì", "cach_sua": "Cách sửa", "dong": "Đóng", "ca_bang": "Xem cả bảng"})
+    return {"success": True, **kq, "chu": chu}
 
 
 @router.get("/gv/lop/hoc-sinh", response_class=HTMLResponse)

@@ -214,7 +214,11 @@ filter:drop-shadow(0 2px 4px rgba(0,0,0,.35))" role="group" aria-label="Language
   });
   // Tai khoan / Dang xuat o goc phai tren van o NGOAI CUNG; nut Viet-Anh xich sang trai
   // (co Lan 03/10/2026). Tim cac phan tu o dai tren cung, sat mep phai, lay mep trai nhat.
+  // Trang co san cho dat (#chv-lang-cho, vd trang chu): dua nut vao do, nam trong hang nen khong de len chu (30/12/2026).
+  var cho = document.getElementById('chv-lang-cho');
+  if (cho) { cho.appendChild(nut); nut.style.position = 'static'; nut.style.zIndex = 'auto'; }
   function datViTri() {
+    if (cho) return;
     var W = window.innerWidth, trai = W, giua = null, duoi = 0;
     nut.style.right = '12px'; nut.style.top = '8px';
     // Khu giao vien (thanh dau trang day chu): dat nut NGAY DUOI thanh dau trang, sat mep phai, khong che menu.

@@ -23,5 +23,40 @@
   "tim": "DAU_THAP_PHAN = \",\"",
   "thay": "DAU_THAP_PHAN = \".\"",
   "so_lan": 1
+ },
+ {
+  "tim": "Suy ra",
+  "thay": "Hence",
+  "tat_ca": true
+ },
+ {
+  "tim": "r\"Cho elip @1.\"",
+  "thay": "r\"Given the ellipse @1.\"",
+  "so_lan": 1
+ },
+ {
+  "tim": "\"trong\"",
+  "thay": "\"inside\"",
+  "tat_ca": true
+ },
+ {
+  "tim": "\"Elip\"",
+  "thay": "\"Ellipse\"",
+  "tat_ca": true
+ },
+ {
+  "tim": "\"Hypebol\"",
+  "thay": "\"Hyperbola\"",
+  "tat_ca": true
+ },
+ {
+  "tim": "\"Parabol\"",
+  "thay": "\"Parabola\"",
+  "tat_ca": true
+ },
+ {
+  "tim": "\"Sai. \" + giai",
+  "thay": "\"False. \" + giai",
+  "so_lan": 1
  }
 ]

@@ -14,7 +14,7 @@ BANG = json.loads((GOC / "data" / "ma_loi" / "L10_C6.json").read_text(encoding="
 _sp = importlib.util.spec_from_file_location("L10_C6_ml", GOC / "data" / "python_bank" / "toan10" / "L10_C6.py")
 M = importlib.util.module_from_spec(_sp)
 _sp.loader.exec_module(M)
-CHUNG = set(BANG["_meta"]["ma_chung"])
+CHUNG = {"%02d" % i for i in range(80, 97)} | {"97", "98"}
 
 
 def test_moi_khoa_trong_ham_co_trong_bang():

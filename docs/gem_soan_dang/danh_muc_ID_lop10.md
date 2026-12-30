@@ -1015,33 +1015,33 @@ Tự sinh bằng scripts/xuat_tai_lieu_gem.py từ data/curriculum + data/mappin
 ### Bài 23. Quy tắc đếm
 
 - **L10_C8_B23_TH125** (Hiểu): Giải thích được quy tắc cộng thông qua các ví dụ thực tiễn.
-    - `L10_C8_B23_TH125_MC_A` [Trắc nghiệm nhiều lựa chọn] Giải thích quy tắc cộng qua ví dụ thực tiễn - biến thể: _01
+    - `L10_C8_B23_TH125_MC_A` [Trắc nghiệm nhiều lựa chọn] Chọn biểu thức đếm theo quy tắc cộng qua ví dụ thực tiễn - biến thể: _01
 - **L10_C8_B23_TH126** (Hiểu): Giải thích được quy tắc nhân thông qua các ví dụ thực tiễn.
-    - `L10_C8_B23_TH126_MC_A` [Trắc nghiệm nhiều lựa chọn] Giải thích quy tắc nhân qua ví dụ thực tiễn - biến thể: _01
+    - `L10_C8_B23_TH126_MC_A` [Trắc nghiệm nhiều lựa chọn] Chọn biểu thức đếm theo quy tắc nhân qua ví dụ thực tiễn - biến thể: _01
 - **L10_C8_B23_TH127** (Hiểu): Sử dụng được quy tắc cộng để giải bài toán đếm.
     - `L10_C8_B23_TH127_MC_A` [Trắc nghiệm nhiều lựa chọn] Đếm số cách chọn bằng quy tắc cộng - biến thể: _01
-    - `L10_C8_B23_TH127_SA_A` [Trả lời ngắn] Số cách chọn theo quy tắc cộng - biến thể: _01
+    - `L10_C8_B23_TH127_SA_A` [Trả lời ngắn] Số cách chọn hai phần tử cùng loại theo quy tắc cộng - biến thể: _01
 - **L10_C8_B23_TH128** (Hiểu): Sử dụng được quy tắc nhân để giải bài toán đếm.
     - `L10_C8_B23_TH128_MC_A` [Trắc nghiệm nhiều lựa chọn] Đếm số cách chọn bằng quy tắc nhân - biến thể: _01
-    - `L10_C8_B23_TH128_MC_B` [Trắc nghiệm nhiều lựa chọn] Đếm số tự nhiên có n chữ số bằng quy tắc nhân - biến thể: _01
-    - `L10_C8_B23_TH128_SA_A` [Trả lời ngắn] Số cách chọn theo quy tắc nhân - biến thể: _01
+    - `L10_C8_B23_TH128_MC_B` [Trắc nghiệm nhiều lựa chọn] Đếm số tự nhiên có n chữ số thoả mãn điều kiện về chữ số bằng quy tắc nhân - biến thể: _01
+    - `L10_C8_B23_TH128_SA_A` [Trả lời ngắn] Số cách chọn theo quy tắc nhân, các công đoạn có số cách như nhau - biến thể: _01
     - `L10_C8_B23_TH128_SA_B` [Trả lời ngắn] Lập số tự nhiên từ một tập chữ số cho trước - biến thể: _01
 - **L10_C8_B23_TH129** (Hiểu): Sử dụng được sơ đồ hình cây trong các bài toán đếm đơn giản.
-    - `L10_C8_B23_TH129_MC_A` [Trắc nghiệm nhiều lựa chọn] Dùng sơ đồ hình cây đếm số kết quả - biến thể: _01
+    - `L10_C8_B23_TH129_MC_A` [Trắc nghiệm nhiều lựa chọn] Dùng sơ đồ hình cây đếm số kết quả (ba tầng, dừng sớm, đọc sơ đồ cho sẵn) - biến thể: _01
 - **L10_C8_B23_VD130** (Vận dụng): Vận dụng được quy tắc cộng và quy tắc nhân trong một số tình huống thực tiễn.
     - `L10_C8_B23_VD130_MC_A` [Trắc nghiệm nhiều lựa chọn] Bài toán đếm thực tiễn dùng quy tắc cộng và nhân - biến thể: _01
-    - `L10_C8_B23_VD130_MC_B` [Trắc nghiệm nhiều lựa chọn] Đếm số tự nhiên có chữ số khác nhau và chia hết cho 5 - biến thể: _01
+    - `L10_C8_B23_VD130_MC_B` [Trắc nghiệm nhiều lựa chọn] Đếm số có ba chữ số khác nhau thoả mãn điều kiện về chữ số tận cùng (chia hết cho 5, chẵn, lẻ) - biến thể: _01
     - `L10_C8_B23_VD130_SA_A` [Trả lời ngắn] Bài toán đếm thực tiễn dùng quy tắc cộng và nhân - biến thể: _01
-    - `L10_C8_B23_VD130_SA_B` [Trả lời ngắn] Đếm số tự nhiên có ràng buộc về vị trí chữ số - biến thể: _01
+    - `L10_C8_B23_VD130_SA_B` [Trả lời ngắn] Đếm số tự nhiên có ràng buộc về quan hệ giữa các chữ số - biến thể: _01
     - `L10_C8_B23_VD130_TL_A` [Tự luận] Bài toán đếm có nội dung thực tiễn - biến thể: _01
 ### Bài 24. Hoán vị, chỉnh hợp, tổ hợp
 
 - **L10_C8_B24_NB131** (Biết): Nhận biết được khái niệm hoán vị.
-    - `L10_C8_B24_NB131_MC_A` [Trắc nghiệm nhiều lựa chọn] Nhận ra bài toán hoán vị - biến thể: _01
+    - `L10_C8_B24_NB131_MC_A` [Trắc nghiệm nhiều lựa chọn] Nhận biết công thức, biểu thức tính số hoán vị - biến thể: _01
 - **L10_C8_B24_NB132** (Biết): Nhận biết được khái niệm chỉnh hợp.
-    - `L10_C8_B24_NB132_MC_A` [Trắc nghiệm nhiều lựa chọn] Nhận ra bài toán chỉnh hợp - biến thể: _01
+    - `L10_C8_B24_NB132_MC_A` [Trắc nghiệm nhiều lựa chọn] Nhận biết công thức, biểu thức tính số chỉnh hợp - biến thể: _01
 - **L10_C8_B24_NB133** (Biết): Nhận biết được khái niệm tổ hợp.
-    - `L10_C8_B24_NB133_MC_A` [Trắc nghiệm nhiều lựa chọn] Nhận ra bài toán tổ hợp - biến thể: _01
+    - `L10_C8_B24_NB133_MC_A` [Trắc nghiệm nhiều lựa chọn] Nhận biết công thức, biểu thức tính số tổ hợp - biến thể: _01
 - **L10_C8_B24_TH134** (Hiểu): Tính được số các hoán vị, chỉnh hợp, tổ hợp bằng công thức.
     - `L10_C8_B24_TH134_MC_A` [Trắc nghiệm nhiều lựa chọn] Tính số hoán vị, chỉnh hợp, tổ hợp bằng công thức - biến thể: _01
     - `L10_C8_B24_TH134_MC_B` [Trắc nghiệm nhiều lựa chọn] Dùng tính chất C(n,k) = C(n,n-k) để tính giá trị - biến thể: _01
@@ -1054,10 +1054,10 @@ Tự sinh bằng scripts/xuat_tai_lieu_gem.py từ data/curriculum + data/mappin
     - `L10_C8_B24_TH137_MC_A` [Trắc nghiệm nhiều lựa chọn] Tính số tổ hợp bằng máy tính cầm tay - biến thể: _01
 - **L10_C8_B24_VD138** (Vận dụng): Vận dụng được kiến thức về hoán vị, chỉnh hợp, tổ hợp vào giải các bài toán đếm trong các tình huống thực tiễn.
     - `L10_C8_B24_VD138_MC_A` [Trắc nghiệm nhiều lựa chọn] Bài toán đếm thực tiễn dùng hoán vị, chỉnh hợp, tổ hợp - biến thể: _01
-    - `L10_C8_B24_VD138_MC_B` [Trắc nghiệm nhiều lựa chọn] Số đường chéo của đa giác lồi - biến thể: _01
+    - `L10_C8_B24_VD138_MC_B` [Trắc nghiệm nhiều lựa chọn] Số đường chéo của đa giác lồi và bài toán cùng cách đếm - biến thể: _01
     - `L10_C8_B24_VD138_SA_A` [Trả lời ngắn] Đếm số cách chọn nhóm có điều kiện về thành phần - biến thể: _01
-    - `L10_C8_B24_VD138_SA_B` [Trả lời ngắn] Đếm tam giác từ tập điểm có điểm thẳng hàng - biến thể: _01
-    - `L10_C8_B24_VD138_TL_A` [Tự luận] Bài toán đếm có điều kiện ràng buộc - biến thể: _01
+    - `L10_C8_B24_VD138_SA_B` [Trả lời ngắn] Đếm tam giác, hình bình hành, hình chữ nhật từ điểm và đường thẳng cho trước - biến thể: _01
+    - `L10_C8_B24_VD138_TL_A` [Tự luận] Bài toán xếp thứ tự có điều kiện ràng buộc - biến thể: _01
     - `L10_C8_B24_VD138_TL_B` [Tự luận] Bài toán đếm thực tiễn dùng tổ hợp (giải đấu vòng tròn) - biến thể: _01
 ### Bài 25. Nhị thức Newton
 
@@ -1069,8 +1069,8 @@ Tự sinh bằng scripts/xuat_tai_lieu_gem.py từ data/curriculum + data/mappin
     - `L10_C8_B25_TH140_MC_A` [Trắc nghiệm nhiều lựa chọn] Khai triển nhị thức Newton với n = 5 - biến thể: _01
     - `L10_C8_B25_TH140_SA_A` [Trả lời ngắn] Hệ số trong khai triển với n = 5 - biến thể: _01
 - **L10_C8_B25_VD141** (Vận dụng): Tìm được hệ số của x^k trong khai triển nhị thức Newton (a + b)^n.
-    - `L10_C8_B25_VD141_MC_A` [Trắc nghiệm nhiều lựa chọn] Tìm hệ số của một số hạng trong khai triển - biến thể: _01
-    - `L10_C8_B25_VD141_SA_A` [Trả lời ngắn] Hệ số của số hạng chứa x mũ k - biến thể: _01
+    - `L10_C8_B25_VD141_MC_A` [Trắc nghiệm nhiều lựa chọn] Tìm hệ số, tổng các hệ số trong khai triển nhị thức Newton - biến thể: _01
+    - `L10_C8_B25_VD141_SA_A` [Trả lời ngắn] Tìm hệ số, tổng các hệ số trong khai triển nhị thức Newton - biến thể: _01
     - `L10_C8_B25_VD141_TL_A` [Tự luận] Khai triển nhị thức Newton và các hệ số - biến thể: _01
 
 ### Đúng/Sai (theo chương)
@@ -1083,7 +1083,7 @@ Tự sinh bằng scripts/xuat_tai_lieu_gem.py từ data/curriculum + data/mappin
 ### Bài 26. Biến cố và định nghĩa cổ điển của xác suất
 
 - **L10_C9_B26_NB142** (Biết): Nhận biết được một số khái niệm về xác suất: phép thử ngẫu nhiên.
-    - `L10_C9_B26_NB142_MC_A` [Trắc nghiệm nhiều lựa chọn] Nhận ra phép thử ngẫu nhiên - biến thể: _01
+    - `L10_C9_B26_NB142_MC_A` [Trắc nghiệm nhiều lựa chọn] Nhận ra hoạt động là, hoặc không phải là, phép thử ngẫu nhiên - biến thể: _01
 - **L10_C9_B26_NB143** (Biết): Nhận biết được một số khái niệm về xác suất: không gian mẫu.
     - `L10_C9_B26_NB143_MC_A` [Trắc nghiệm nhiều lựa chọn] Xác định không gian mẫu của một phép thử - biến thể: _01
     - `L10_C9_B26_NB143_SA_A` [Trả lời ngắn] Số phần tử của không gian mẫu - biến thể: _01
@@ -1096,25 +1096,25 @@ Tự sinh bằng scripts/xuat_tai_lieu_gem.py từ data/curriculum + data/mappin
 - **L10_C9_B26_NB147** (Biết): Nhận biết được một số khái niệm về xác suất: biến cố đối.
     - `L10_C9_B26_NB147_MC_A` [Trắc nghiệm nhiều lựa chọn] Xác định biến cố đối của một biến cố - biến thể: _01
 - **L10_C9_B26_NB148** (Biết): Nhận biết được nguyên lí xác suất bé.
-    - `L10_C9_B26_NB148_MC_A` [Trắc nghiệm nhiều lựa chọn] Nguyên lí xác suất bé - biến thể: _01
+    - `L10_C9_B26_NB148_MC_A` [Trắc nghiệm nhiều lựa chọn] Nguyên lí xác suất bé và áp dụng vào tình huống - biến thể: _01
 - **L10_C9_B26_NB149** (Biết): Nhận biết được định nghĩa cổ điển của xác suất.
-    - `L10_C9_B26_NB149_MC_A` [Trắc nghiệm nhiều lựa chọn] Định nghĩa cổ điển của xác suất - biến thể: _01
+    - `L10_C9_B26_NB149_MC_A` [Trắc nghiệm nhiều lựa chọn] Định nghĩa cổ điển của xác suất: công thức, biểu thức, điều kiện áp dụng - biến thể: _01
 - **L10_C9_B26_TH150** (Hiểu): Mô tả được không gian mẫu, tập hợp mô tả biến cố trong các thí nghiệm đơn giản.
-    - `L10_C9_B26_TH150_MC_A` [Trắc nghiệm nhiều lựa chọn] Mô tả không gian mẫu và biến cố khi tung đồng xu, xúc xắc - biến thể: _01
+    - `L10_C9_B26_TH150_MC_A` [Trắc nghiệm nhiều lựa chọn] Mô tả không gian mẫu và biến cố trong thí nghiệm đơn giản - biến thể: _01
     - `L10_C9_B26_TH150_SA_A` [Trả lời ngắn] Số phần tử của biến cố - biến thể: _01
 ### Bài 27. Thực hành tính xác suất theo định nghĩa cổ điển
 
 - **L10_C9_B27_TH151** (Hiểu): Tính được xác suất của biến cố trong các thí nghiệm đơn giản bằng định nghĩa cổ điển.
     - `L10_C9_B27_TH151_MC_A` [Trắc nghiệm nhiều lựa chọn] Tính xác suất của biến cố bằng định nghĩa cổ điển - biến thể: _01
-    - `L10_C9_B27_TH151_SA_A` [Trả lời ngắn] Xác suất của biến cố - biến thể: _01
+    - `L10_C9_B27_TH151_SA_A` [Trả lời ngắn] Tính xác suất của biến cố bằng định nghĩa cổ điển - biến thể: _01
 - **L10_C9_B27_TH152** (Hiểu): Tính được xác suất của biến cố đối.
     - `L10_C9_B27_TH152_MC_A` [Trắc nghiệm nhiều lựa chọn] Tính xác suất của biến cố đối - biến thể: _01
-    - `L10_C9_B27_TH152_SA_A` [Trả lời ngắn] Xác suất của biến cố đối - biến thể: _01
+    - `L10_C9_B27_TH152_SA_A` [Trả lời ngắn] Tính xác suất của biến cố đối - biến thể: _01
 - **L10_C9_B27_NB153** (Biết): Mô tả được các tính chất cơ bản của xác suất.
     - `L10_C9_B27_NB153_MC_A` [Trắc nghiệm nhiều lựa chọn] Tính chất cơ bản của xác suất - biến thể: _01
 - **L10_C9_B27_TH154** (Hiểu): Tính được xác suất trong một số thí nghiệm lặp bằng cách sử dụng sơ đồ hình cây.
     - `L10_C9_B27_TH154_MC_A` [Trắc nghiệm nhiều lựa chọn] Dùng sơ đồ hình cây tính xác suất thí nghiệm lặp - biến thể: _01
-    - `L10_C9_B27_TH154_SA_A` [Trả lời ngắn] Xác suất trong thí nghiệm lặp - biến thể: _01
+    - `L10_C9_B27_TH154_SA_A` [Trả lời ngắn] Dùng sơ đồ hình cây tính xác suất thí nghiệm lặp - biến thể: _01
 - **L10_C9_B27_VD155** (Vận dụng): Vận dụng được định nghĩa cổ điển của xác suất vào giải quyết một số bài toán thực tiễn đơn giản.
     - `L10_C9_B27_VD155_MC_A` [Trắc nghiệm nhiều lựa chọn] Bài toán xác suất thực tiễn dùng tổ hợp - biến thể: _01
     - `L10_C9_B27_VD155_MC_B` [Trắc nghiệm nhiều lựa chọn] Lập số tự nhiên từ các chữ số cho trước rồi tính xác suất - biến thể: _01

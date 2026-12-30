@@ -1,32 +1,7 @@
 [
  {
-  "tim": "'ba'",
-  "thay": "'three'",
-  "tat_ca": true
- },
- {
-  "tim": "'hai'",
-  "thay": "'two'",
-  "tat_ca": true
- },
- {
   "tim": ".replace(\".\", \",\")",
   "thay": ".replace(\".\", \".\")",
-  "tat_ca": true
- },
- {
-  "tim": ".replace('.', ',')",
-  "thay": ".replace('.', '.')",
-  "tat_ca": true
- },
- {
-  "tim": "lang='vi'",
-  "thay": "lang='en'",
-  "tat_ca": true
- },
- {
-  "tim": "lang=\"vi\"",
-  "thay": "lang=\"en\"",
   "tat_ca": true
  },
  {

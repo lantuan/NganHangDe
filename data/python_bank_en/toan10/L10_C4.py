@@ -17,6 +17,76 @@ import math
 import random
 
 from math_type import *
+import gan_ma
+from gan_ma import ml as _ml  # mã lỗi của phương án nhiễu
+
+# CLAUDE THEM 13/12/2026 - cô Lan duyệt lại. Bảng mã lỗi MỚI (data/ma_loi/L10_C4.json, 25 đơn vị, 80 mã, làm theo đề chẩn đoán).
+# Các hàm viết trước đó gắn mã theo bảng CŨ (178 mã) qua loi(số, phương án). Để không sửa từng dòng, loi() đổi số cũ -> số mới theo
+# đơn vị của hàm đang chạy (_DOI_MA, None = bỏ mã, phương án chấm .00). Số >= 80 (lỗi chung của toán) và 98 giữ nguyên.
+# Hàm nào mã hoá lại theo bảng mới thì dùng loi(số mới) bình thường và THÊM tên hàm vào _HAM_MA_MOI (khi đó không bị đổi số).
+import functools as _ft
+import re as _re
+
+loi_moi = loi          # math_type.loi: số mã đúng như bảng mới
+_DV = None             # đơn vị (3 chữ số) của hàm sinh câu đang chạy
+_HAM_MA_MOI = {        # hàm ĐÃ mã hoá theo bảng mới (số trong loi() là số mới, KHÔNG đổi); các hàm còn lại coi là mã cũ
+    "L10_C4_B7_NB037_MC_A_01", "L10_C4_B7_NB037_MC_A_02", "L10_C4_B7_NB037_MC_A_03", "L10_C4_B7_NB037_MC_B_01",
+    "L10_C4_B7_NB037_MC_C_01", "L10_C4_B7_NB037_MC_D_01", "L10_C4_B7_NB037_MC_E_02",
+}
+_DOI_MA = {
+    "037": {1: 90, 2: 90, 3: 90, 4: 90, 5: 90, 6: 2, 7: 2, 8: 83, 9: 90},
+    "038": {1: 1, 2: 1, 3: 1, 4: 2, 5: 1, 6: 1, 7: 2, 8: 1, 9: 3, 10: 4, 11: 4, 12: 1},
+    "039": {1: 2, 2: 1, 3: 1, 4: 1, 5: 1, 6: 1, 7: 1, 8: 90, 9: 1, 10: 1, 11: 1, 12: 84, 13: 83, 14: 83, 15: 84, 16: 1},
+    "040": {1: 4, 2: 2, 3: 1, 4: 1, 5: 4, 6: 2, 7: 3, 8: 3, 9: 2, 10: 1, 11: 1, 12: 90, 13: 89, 14: 84, 15: None, 16: 89, 17: 84, 18: 2, 19: 2},
+    "041": {1: 3, 2: 1, 3: 1, 4: 2, 5: 2, 6: 2, 7: 2, 8: 1, 9: 4, 10: 1, 11: 1, 12: 1},
+    "042": {1: 4, 2: 4, 3: 1, 4: 1, 5: 2, 6: 80, 7: 2},
+    "043": {1: 2, 2: 1, 3: 2, 4: 2, 5: 1, 6: 83, 7: 83},
+    "044": {1: 1, 2: 2, 3: 2, 4: 1, 5: 81, 6: 80, 7: None, 8: None},
+    "045": {1: 4, 2: 4, 3: 1, 4: 1, 5: 1, 6: 1, 7: 1, 8: 83},
+    "046": {1: 2, 2: 3, 3: 2, 4: 1, 5: 2},
+    "047": {1: 1, 2: 2, 3: 1, 4: 1, 5: 3, 6: 83},
+    "048": {1: 1, 2: 1, 3: 3, 4: 2, 5: 3, 6: 83},
+    "049": {1: 1, 2: 80, 3: 80, 4: 80, 5: 2},
+    "050": {1: 1, 2: 1, 3: 5, 4: 4},
+    "051": {1: 1, 2: 1, 3: 1, 4: None},
+    "052": {1: 80, 2: 1, 3: 81, 4: 3, 5: None, 6: 4, 7: 80, 8: 3, 9: 80},
+    "053": {1: 1, 2: 1, 3: 1, 4: None},
+    "054": {1: 1, 2: 1, 3: 1, 4: 1, 5: 1, 6: 1, 7: 2, 8: 1},
+    "055": {1: 2, 2: 2, 3: 2, 4: 3},
+    "056": {1: 1, 2: 1, 3: None, 4: 1},
+    "057": {1: 1, 2: 1, 3: 3, 4: 3},
+    "058": {1: 1, 2: 1, 3: 1, 4: 1, 5: 89},
+    "059": {1: 3, 2: 3, 3: 4, 4: 2},
+    "060": {1: 1, 2: 1, 3: 3, 4: None},
+    "061": {1: 1, 2: 1, 3: 1, 4: None},
+}
+
+
+def loi(khoa, gia_tri):
+	n = int(khoa)
+	if n >= 80:
+		return loi_moi(n, gia_tri)
+	moi = _DOI_MA.get(_DV, {}).get(n, n if _DV not in _DOI_MA else None)
+	return gia_tri if moi is None else loi_moi(moi, gia_tri)
+
+
+def _ma_tf(ma, nn):
+	"""Mã của ý SAI trong câu Đúng/Sai viết theo bảng CŨ -> số theo bảng mới (30/12/2026); không có thì 0."""
+	return nn if nn >= 80 else _DOI_MA[ma[-3:]].get(nn) or 0
+
+
+def _gan_don_vi(ten, ham):
+	dv = _re.match(r"L10_C4_B\d+_(?:NB|TH|VDC|VD)(\d{3})", ten).group(1)
+
+	@_ft.wraps(ham)
+	def bao(*a, **k):
+		global _DV
+		cu, _DV = _DV, dv
+		try:
+			return ham(*a, **k)
+		finally:
+			_DV = cu
+	return bao
 
 DAU_THAP_PHAN = ","
 
@@ -710,7 +780,7 @@ def L10_C4_B10_TH052_MC_B_01(socau, dang=1):
         xc, yc = xa + u, ya + v
         xb, yb = xa + k * u, ya + k * v
         dung = r"$%s = %d\,%s$" % (_vt("A", "B"), k, _vt("A", "C"))
-        nhieu = [loi(7, r"$%s = %d\,%s$" % (_vt("A", "B"), k + 1, _vt("A", "C"))),
+        nhieu = [loi(5, r"$%s = %d\,%s$" % (_vt("A", "B"), k + 1, _vt("A", "C"))),
                  loi(7, r"$%s = %d\,%s$" % (_vt("A", "B"), -k, _vt("A", "C"))),
                  loi(6, r"$%s = %d\,%s$" % (_vt("A", "C"), k, _vt("A", "B"))),
                  loi(6, r"$%s = %d\,%s$" % (_vt("B", "C"), k, _vt("A", "C")))]
@@ -808,18 +878,18 @@ def L10_C4_B9_TH047_MC_A_01(socau, dang=1):
         kh = r"\overrightarrow{0}"
         if kieu == 0:
             dung = r"$%s + %s = %s$" % (_vt(I, A), _vt(I, B), kh)
-            nhieu = [r"$%s + %s = %s$" % (_vt(A, I), _vt(I, B), kh),
-                     r"$%s - %s = %s$" % (_vt(I, A), _vt(I, B), kh),
-                     r"$%s + %s = 2%s$" % (_vt(I, A), _vt(I, B), _vt(I, A))]
+            nhieu = [_ml(1, r"$%s + %s = %s$" % (_vt(A, I), _vt(I, B), kh)),
+                     _ml(80, r"$%s - %s = %s$" % (_vt(I, A), _vt(I, B), kh)),
+                     _ml(1, r"$%s + %s = 2%s$" % (_vt(I, A), _vt(I, B), _vt(I, A)))]
             them = (r"Since $%s$ is the midpoint of $%s$, $%s$ and $%s$ are opposite "
                     r"vectors, so $%s + %s = %s$."
                     % (I, A + B, _vt(I, A), _vt(I, B),
                        _vt(I, A), _vt(I, B), kh))
         else:
             dung = r"$%s + %s = 2%s$" % (_vt(M, A), _vt(M, B), _vt(M, I))
-            nhieu = [r"$%s + %s = %s$" % (_vt(M, A), _vt(M, B), _vt(M, I)),
-                     r"$%s + %s = 3%s$" % (_vt(M, A), _vt(M, B), _vt(M, I)),
-                     r"$%s + %s = 2%s$" % (_vt(M, A), _vt(M, B), _vt(A, B))]
+            nhieu = [_ml(2, r"$%s + %s = %s$" % (_vt(M, A), _vt(M, B), _vt(M, I))),
+                     _ml(2, r"$%s + %s = 3%s$" % (_vt(M, A), _vt(M, B), _vt(M, I))),
+                     _ml(2, r"$%s + %s = 2%s$" % (_vt(M, A), _vt(M, B), _vt(A, B)))]
             them = (r"For any point $%s$: $%s = %s + %s$ and "
                     r"$%s = %s + %s$." % (M, _vt(M, A), _vt(M, I), _vt(I, A),
                                           _vt(M, B), _vt(M, I), _vt(I, B)) +
@@ -868,11 +938,11 @@ def L10_C4_B9_TH048_MC_A_01(socau, dang=1):
         if kieu == 0:
             dung = r"$%s + %s + %s = %s$" % (_vt(G, A), _vt(G, B),
                                              _vt(G, C), kh)
-            nhieu = [r"$%s + %s + %s = %s$" % (_vt(A, G), _vt(G, B),
-                                               _vt(G, C), kh),
-                     r"$%s + %s + %s = 3%s$" % (_vt(G, A), _vt(G, B),
-                                                _vt(G, C), _vt(G, A)),
-                     r"$%s + %s = %s$" % (_vt(G, B), _vt(G, C), kh)]
+            nhieu = [_ml(1, r"$%s + %s + %s = %s$" % (_vt(A, G), _vt(G, B),
+                                               _vt(G, C), kh)),
+                     _ml(1, r"$%s + %s + %s = 3%s$" % (_vt(G, A), _vt(G, B),
+                                                _vt(G, C), _vt(G, A))),
+                     _ml(1, r"$%s + %s = %s$" % (_vt(G, B), _vt(G, C), kh))]
             giai = (r"Centroid property: $%s$ is the centroid of triangle $%s$ "
                     r"if and only if $%s + %s + %s = %s$."
                     % (G, ten, _vt(G, A), _vt(G, B), _vt(G, C), kh) +
@@ -886,12 +956,12 @@ def L10_C4_B9_TH048_MC_A_01(socau, dang=1):
         else:
             dung = (r"$\left|%s\right| = 2\left|%s\right|$"
                     % (_vt(A, G), _vt(I, G)))
-            nhieu = [r"$\left|%s\right| = 3\left|%s\right|$"
-                     % (_vt(A, I), _vt(A, G)),
-                     r"$\left|%s\right| = \left|%s\right|$"
-                     % (_vt(G, A), _vt(G, I)),
-                     r"$\left|%s\right| = 2\left|%s\right|$"
-                     % (_vt(I, A), _vt(I, G))]
+            nhieu = [_ml(3, r"$\left|%s\right| = 3\left|%s\right|$"
+                     % (_vt(A, I), _vt(A, G))),
+                     _ml(3, r"$\left|%s\right| = \left|%s\right|$"
+                     % (_vt(G, A), _vt(G, I))),
+                     _ml(3, r"$\left|%s\right| = 2\left|%s\right|$"
+                     % (_vt(I, A), _vt(I, G)))]
             giai = (r"The centroid $%s$ lies on the median $%s$ and divides the "
                     r"median in the ratio $%s = \dfrac{2}{3}%s$, "
                     r"$%s = \dfrac{1}{3}%s$." % (G, A + I, _vt(A, G),
@@ -1102,7 +1172,7 @@ def L10_C4_B10_NB049_MC_A_03(socau, dang=1):
                     r"$0$: $%s = %s$." % (j, j, vt, _bt_ij(x, 0) + " + 0" + j))
         else:
             them = (r"There is no term containing $%s$, so the coefficient of $%s$ equals "
-                    r"$0$: $%s = 0%s + %s$." % (i, i, vt, i, _bt_ij(0, y)))
+                    r"$0$: $%s = 0%s %s %s$." % (i, i, vt, i, "+" if y > 0 else "-", _bt_ij(0, abs(y))))
         giai = (r"Coordinates of a vector: the x-coordinate is the coefficient of $%s$, "
                 r"and the y-coordinate is the coefficient of $%s$." % (i, j) +
                 "\\\\\n" + them +
@@ -1194,7 +1264,7 @@ def L10_C4_B10_TH050_SA_B_01(socau, dang=2):
                 "\\\\\n"
                 r"Thus $D%s$, and the x-coordinate of $D$ equals $%d$."
                 % (_toado(xd, yd), xd))
-        nhieu = _ba_nhieu4(xd, [xa + xb - xc, xb + xc - xa, -xd, xd + 1],
+        nhieu = _ba_nhieu4(xd, [_ml(6, xa + xb - xc), _ml(6, xb + xc - xa), _ml(80, -xd), xd + 1],
                            buoc=lambda t: xd + 2 * t)
         cau += MC_SA_answer_const(debai, xd, nhieu, giai, 0, 0, dang)
     return cau
@@ -1268,8 +1338,8 @@ def L10_C4_B10_TH051_SA_A_01(socau):
                 r"\sqrt{\left(%d\right)^2 + \left(%d\right)^2} "
                 r"= \sqrt{%d} = %d$."
                 % (u, v, u * u + v * v, r))
-        nhieu = _ba_nhieu4(r, [abs(u) + abs(v), u * u + v * v,
-                               abs(abs(u) - abs(v)), r + 2],
+        nhieu = _ba_nhieu4(r, [_ml(1, abs(u) + abs(v)), _ml(1, u * u + v * v),
+                               _ml(1, abs(abs(u) - abs(v))), r + 2],
                            buoc=lambda t: r + 3 * t)
         cau += MC_SA_answer_const(debai, r, nhieu, giai, 0, 0, 2)
     return cau
@@ -1353,7 +1423,7 @@ def L10_C4_B10_TH052_SA_A_01(socau):
                    _toado(c1, m * a2 - b2)) +
                 "\\\\\n"
                 r"Therefore, the required x-coordinate is $%d$." % c1)
-        nhieu = _ba_nhieu4(c1, [m * a1 + b1, a1 - b1, m * a2 - b2, -c1],
+        nhieu = _ba_nhieu4(c1, [_ml(80, m * a1 + b1), _ml(81, a1 - b1), _ml(3, m * a2 - b2), _ml(80, -c1)],
                            buoc=lambda t: c1 + 2 * t)
         cau += MC_SA_answer_const(debai, c1, nhieu, giai, 0, 0, 2)
     return cau
@@ -1433,8 +1503,8 @@ def L10_C4_B10_TH053_SA_A_01(socau):
                 r"$%s \cdot %s = \left(%d\right)\cdot\left(%d\right) + "
                 r"\left(%d\right)\cdot\left(%d\right) = %d$."
                 % (_vt("A", "B"), _vt("A", "C"), u1, v1, u2, v2, kq))
-        nhieu = _ba_nhieu4(kq, [u1 * v1 - u2 * v2, u1 * v2 - u2 * v1,
-                                u1 * v2 + u2 * v1, kq + 3],
+        nhieu = _ba_nhieu4(kq, [_ml(1, u1 * v1 - u2 * v2), _ml(1, u1 * v2 - u2 * v1),
+                                _ml(1, u1 * v2 + u2 * v1), kq + 3],
                            buoc=lambda t: kq + 4 * t)
         cau += MC_SA_answer_const(debai, kq, nhieu, giai, 0, 0, 2)
     return cau
@@ -1536,8 +1606,8 @@ def L10_C4_B10_VD054_TL_A_01(socau, dong=1):
                   r"\dfrac{1}{2}\cdot %d \cdot %d = %s$ (square units)."
                   % (r, r, _xx4(dt)))
 
-        ds_abcd = [(hoi_a, r"%s = \left(%d;\ %d\right)"
-                    % (_vt("A", "B"), u, v), giai_a),
+        ds_abcd = [(hoi_a, r"%s = \left(%d;\ %d\right),\ %s = \left(%d;\ %d\right)"
+                    % (_vt("A", "B"), u, v, _vt("A", "C"), -v, u), giai_a),
                    (hoi_b, r"%s \cdot %s = 0"
                     % (_vt("A", "B"), _vt("A", "C")), giai_b),
                    (hoi_c, r"S = %s" % _xx4(dt), giai_c)]
@@ -1569,7 +1639,8 @@ def L10_C4_B10_VD055_MC_A_01(socau, dang=1):
         nhieu = [loi(1, r"$%s$" % _toado(x0 + vx, y0 + vy)),
                  loi(2, r"$%s$" % _toado(t * vx, t * vy)),
                  loi(3, r"$%s$" % _toado(x0 - t * vx, y0 - t * vy)),
-                 loi(4, r"$%s$" % _toado(y1, x1))]
+                 loi(4, r"$%s$" % _toado(y1, x1)),
+                 r"$%s$" % _toado(x1 + vx, y1 + vy)]
         debai = (r"A motorboat starts from position $A%s$ in the coordinate plane "
                  r"$Oxy$ (the unit on each axis is a kilometer) and moves in a "
                  r"straight line at constant velocity $\overrightarrow{v} = %s$ "
@@ -1859,7 +1930,7 @@ def _cau_goc_vecto(socau, dang, TD, hinh, ten_hinh, CAP, GOC, tra_loi_ngan=False
         if tra_loi_ngan:
             debai = (r"Given %s as shown in the figure. What is the angle between the two vectors $%s$ and $%s$ in degrees?"
                      % (ten_hinh, _vt(*v1), _vt(*v2)))
-            cauTN += MC_SA_answer_const(debai, str(g), [str(x) for x in (uu_tien + con)[:3]], giai, hinh, 0, dang)
+            cauTN += MC_SA_answer_const(debai, str(g), [_ml(1 if x in uu_tien else 0, str(x), True) for x in (uu_tien + con)[:3]], giai, hinh, 0, dang)
             continue
         cauTN += MC_SA_answer_text(debai, dung, nhieu, giai, hinh, 0, dang)
     return cauTN
@@ -2060,7 +2131,7 @@ def L10_C4_B11_TH058_SA_A_01(socau):
         giai = (r"$%s \cdot %s = \left|%s\right|\cdot\left|%s\right|\cdot"
                 r"\cos %d^{\circ} = %d \cdot %d \cdot %s = %d$."
                 % (a, b, a, b, goc, p, q, c_tex, kq))
-        nhieu = _ba_nhieu4(kq, [-kq, p * q, p + q, kq + 2],
+        nhieu = _ba_nhieu4(kq, [_ml(80, -kq), _ml(1, p * q), _ml(1, p + q), kq + 2],
                            buoc=lambda t: kq + 3 * t)
         cau += MC_SA_answer_const(debai, kq, nhieu, giai, 0, 0, 2)
     return cau
@@ -2652,7 +2723,7 @@ def L10_C4_B10_VD054_SA_B_01(socau, dang=2):
                 r"$DA = \sqrt{\left(%d\right)^2 + \left(%d\right)^2} = "
                 r"\sqrt{%d} = %d$."
                 % (xa - xd, ya - yd, (xa - xd) ** 2 + (ya - yd) ** 2, kq))
-        nhieu = _ba_nhieu4(kq, [r, kq * kq, kq + 1, abs(u) + abs(v)],
+        nhieu = _ba_nhieu4(kq, [_ml(90, r), _ml(4, kq * kq), kq + 1, _ml(90, abs(u) + abs(v))],
                            buoc=lambda t: kq + 3 * t)
         cau += MC_SA_answer_const(debai, kq, nhieu, giai, 0, 0, dang)
     return cau
@@ -2687,7 +2758,7 @@ def L10_C4_B10_VD055_SA_A_01(socau):
                 "\\\\\n"
                 r"New x-coordinate of the position: $%d + %d\cdot\left(%d\right) = %d$."
                 % (x0, t, vx, x1))
-        nhieu = _ba_nhieu4(x1, [x0 + vx, t * vx, x0 - t * vx, y0 + t * vy],
+        nhieu = _ba_nhieu4(x1, [_ml(4, x0 + vx), _ml(5, t * vx), _ml(80, x0 - t * vx), _ml(3, y0 + t * vy)],
                            buoc=lambda k: x1 + 2 * k)
         cau += MC_SA_answer_const(debai, x1, nhieu, giai, 0, 0, 2)
     return cau
@@ -2728,8 +2799,8 @@ def L10_C4_B10_VD056_SA_A_01(socau):
                 r"\left(%d\right)\left(%d\right)\right| = "
                 r"\dfrac{1}{2}\cdot %d = %d$."
                 % (u1, v2, v1, u2, abs(d), S))
-        nhieu = _ba_nhieu4(S, [abs(d), S + 1, 2 * S + 1,
-                               abs(u1 * v1 + u2 * v2)],
+        nhieu = _ba_nhieu4(S, [_ml(1, abs(d)), S + 1, 2 * S + 1,
+                               _ml(1, abs(u1 * v1 + u2 * v2))],
                            buoc=lambda t: S + 3 * t)
         cau += MC_SA_answer_const(debai, S, nhieu, giai, 0, 0, 2)
     return cau
@@ -2770,7 +2841,7 @@ def L10_C4_B11_VD060_SA_A_01(socau):
                 "\\\\\n"
                 r"Hence $\left|\overrightarrow{F_3}\right| = \sqrt{%d} = %d$."
                 % (k * k, k))
-        nhieu = _ba_nhieu4(k, [p + q, abs(p - q), k * k, k + 2],
+        nhieu = _ba_nhieu4(k, [_ml(1, p + q), _ml(1, abs(p - q)), _ml(5, k * k), k + 2],
                            buoc=lambda t: k + 3 * t)
         cau += MC_SA_answer_const(debai, k, nhieu, giai, 0, 0, 2)
     return cau
@@ -3186,7 +3257,7 @@ def _c4_dem_diem():
               r"$%d$ choices for the initial point and $%d$ choices for the terminal point, so there are $%d \cdot %d = %d$ vectors" % (k, k - 1, k, k - 1, dap))
         if k <= 4:
             ly += ": " + _c4_ds_vt([(X, Y) for X in dinh for Y in dinh if X != Y])
-        return de, dap, ly + ".", [k * (k - 1) // 2, k, k * k, 2 * k]
+        return de, dap, ly + ".", [_ml(5, k * (k - 1) // 2), _ml(5, k), _ml(5, k * k), _ml(5, 2 * k)]
     if kieu == 1:
         k = random.choice([4, 5, 6, 7])
         ten = ", ".join("$%s$" % c for c in "ABCDEFG"[:k])
@@ -3198,14 +3269,14 @@ def _c4_dem_diem():
         khac = [c for c in "ABCDEFG"[:k] if c != X]
         ly = (r"The %s point must differ from $%s$ (the vector must be nonzero), " r"so there are $%d$ vectors: %s."
               % ("terminal" if dau else "initial", X, dap, _c4_ds_vt([(X, Y) if dau else (Y, X) for Y in khac])))
-        return de, dap, ly, [k, 2 * (k - 1), k * (k - 1)]
+        return de, dap, ly, [_ml(5, k), _ml(5, 2 * (k - 1)), _ml(5, k * (k - 1))]
     k = random.choice([3, 4, 5])
     de = (r"Given $%d$ distinct points, no three of which are collinear. How many nonzero vectors have "
           r"their initial point and terminal point among the given points?" % k)
     dap = k * (k - 1)
     ly = (r"Each pair of distinct points $X$, $Y$ gives exactly two vectors $\overrightarrow{XY}$ and $\overrightarrow{YX}$. There are $%d$ "
           r"pairs of points, so there are $2 \cdot %d = %d$ vectors." % (k * (k - 1) // 2, k * (k - 1) // 2, dap))
-    return de, dap, ly, [k * (k - 1) // 2, k * k, 2 * k]
+    return de, dap, ly, [_ml(5, k * (k - 1) // 2), _ml(5, k * k), _ml(5, 2 * k)]
 
 
 def L10_C4_B7_NB037_MC_B_01(socau, dang=1):
@@ -3449,7 +3520,7 @@ def _c4_do_dai(so):
             ly = r"$%s = %s$ (side of the square)" % (C + D, _c4_tx(a))
         # KHOA LOI (02/12/2026, docs/31) - CLAUDE THEM, co Lan duyet lai
         if v == (C, D):      # dap so la chinh canh a: cac nhieu khac khong co khoa chac chan
-            return mo, v, L, ly, [a, 2 * a, cheo / 2 if O not in v else cheo, a * _sq4(3)], H
+            return mo, v, L, ly, [_ml(90, a), _ml(90, 2 * a), _ml(90, cheo / 2 if O not in v else cheo), _ml(90, a * _sq4(3))], H
         return mo, v, L, ly, [
             (a, "05"),                                            # lay do dai canh lam dap so
             (2 * a, "01") if O not in v else 2 * a,                     # AC = AB + BC thay vi Pythagore
@@ -3470,7 +3541,7 @@ def _c4_do_dai(so):
             v, L = random.choice([((A, B), canh), ((C, D), canh), ((O, A), _R4(d1, 2)), ((B, O), _R4(d2, 2))])
             ly = (r"The two diagonals are perpendicular at the midpoint $%s$: $%s = %s$, $%s = %s$; $%s = \sqrt{%s^{2} + %s^{2}} = %s$"
                   % (O, O + A, _c4_tx(_R4(d1, 2)), O + B, _c4_tx(_R4(d2, 2)), A + B, _c4_tx(_R4(d1, 2)), _c4_tx(_R4(d2, 2)), _c4_tx(canh)))
-            return mo, v, L, ly, [d1, d2, _R4(d1 + d2, 2)], H
+            return mo, v, L, ly, [_ml(90, d1), _ml(90, d2), _ml(90, _R4(d1 + d2, 2))], H
         r3 = math.sqrt(3)
         H["P"].update({A: (0, 1.2), B: (1.2 * r3, 0), C: (2.4 * r3, 1.2), D: (1.2 * r3, 2.4), O: (1.2 * r3, 1.2)})
         mo = (r"Given rhombus $%s$ with center $%s$, side length $%s$ and $\widehat{%s} = 60^{\circ}$."
@@ -3481,7 +3552,7 @@ def _c4_do_dai(so):
               r"equilateral triangle with side $%s$ so $%s = "
               r"\dfrac{%s\sqrt{3}}{2}$, $%s = 2%s = %s\sqrt{3}$" % (A + B + D, A, B + D, _c4_tx(a), A + O, _c4_tx(a), A + O,
                                                                               _c4_tx(a), A + C, A + O, _c4_tx(a)))
-        return mo, v, L, ly, [a, a * _sq4(3), a * _sq4(3) / 2, a / 2, a * _sq4(2)], H
+        return mo, v, L, ly, [_ml(90, a), _ml(90, a * _sq4(3)), _ml(90, a * _sq4(3) / 2), _ml(90, a / 2), _ml(90, a * _sq4(2))], H
     if kieu == "luc_giac":
         H = _c4_hinh("luc_giac")
         mo = r"Given a regular hexagon $ABCDEF$ with center $O$ and side length $%s$." % _c4_tx(a)
@@ -3490,7 +3561,7 @@ def _c4_do_dai(so):
         ly = (r"The regular hexagon is divided into six equilateral triangles of side $%s$ sharing vertex $O$, so $OA = OB = \ldots = %s$, "
               r"$AD = BE = CF = 2 \cdot %s$; $AC = BD = \ldots = 2 \cdot \dfrac{%s\sqrt{3}}{2} = %s\sqrt{3}$ (twice the altitude of an "
               r"equilateral triangle)" % (_c4_tx(a), _c4_tx(a), _c4_tx(a), _c4_tx(a), _c4_tx(a)))
-        return mo, v, L, ly, [a, 2 * a, a * _sq4(3), a * _sq4(3) / 2, a * _sq4(2)], H
+        return mo, v, L, ly, [_ml(90, a), _ml(90, 2 * a), _ml(90, a * _sq4(3)), _ml(90, a * _sq4(3) / 2), _ml(90, a * _sq4(2))], H
     H = _c4_hinh("tg_trung_diem")
     M, N, Q = [t for t in H["P"] if t not in "ABC"]
     r3 = math.sqrt(3)
@@ -3500,7 +3571,7 @@ def _c4_do_dai(so):
     v, L = random.choice([(("A", M), a * _sq4(3) / 2), ((N, "B"), a * _sq4(3) / 2), ((M, N), a / 2), ((Q, "B"), a / 2)])
     ly = (r"The median of an equilateral triangle is also an altitude, with length $\dfrac{%s\sqrt{3}}{2}$; the segment joining two midpoints "
           r"(the midsegment) and half a side are both equal to $\dfrac{%s}{2}$" % (_c4_tx(a), _c4_tx(a)))
-    return mo, v, L, ly, [a, a * _sq4(3), a * _sq4(3) / 2, a / 2, a * _sq4(2) / 2], H
+    return mo, v, L, ly, [_ml(90, a), _ml(90, a * _sq4(3)), _ml(90, a * _sq4(3) / 2), _ml(90, a / 2), _ml(90, a * _sq4(2) / 2)], H
 
 
 def _c4_nhieu(ung, dap):
@@ -3783,7 +3854,7 @@ _C4_HUONG = {(1, 0): "east", (-1, 0): "west", (0, 1): "north", (0, -1): "south",
 def _c4_luoi(ds, nhan, rong=10, cao=6, la_ban=False):
     """Lưới ô vuông với các mũi tên ds = [(x0, y0, dx, dy)] và nhãn."""
     out = ["\\begin{tikzpicture}[>=stealth,x=0.5cm,y=0.5cm,scale=1]",
-           "\\draw[gray!50, very thin] (0,0) grid (%d,%d);" % (rong, cao)]
+           "\\draw[gray!50, very thin] (0,0) grid[step=1] (%d,%d);" % (rong, cao)]
     for (x0, y0, dx, dy), t in zip(ds, nhan):
         out.append("\\draw[->, very thick] (%d,%d) -- (%d,%d) node[midway, %s]{\\footnotesize $%s$};"
                    % (x0, y0, x0 + dx, y0 + dy, "above" if dy == 0 else "right", t))
@@ -4460,14 +4531,14 @@ def L10_C4_B9_TH043_SA_A_01(socau, dang=2):
                      % (a, a, m, kt, a))
             giai = (r"$\left|%s%s\right| = \left|%s\right|\cdot\left|%s\right| = %s\cdot %d = %s$."
                     % (kt, a, kt, a, _xx4(float(abs(k)), 2), m, _xx4(float(n), 2)))
-            ung = [m, float(k) * m, n + m, abs(n - m), 2 * n]
+            ung = [_ml(2, m), _ml(1, float(k) * m), _ml(2, n + m), _ml(2, abs(n - m)), 2 * n]
         else:
             dap = _Fr5(m)
             debai = (r"Given two vectors $%s$, $%s$ such that $%s = %s%s$ and $\left|%s\right| = %s$. Find $\left|%s\right|$."
                      % (a, b, b, kt, a, b, _xx4(float(n), 2), a))
             giai = (r"$\left|%s\right| = \left|%s\right|\cdot\left|%s\right| = %s\left|%s\right|$, so $\left|%s\right| = %s : %s = %d$."
                     % (b, kt, a, _xx4(float(abs(k)), 2), a, a, _xx4(float(n), 2), _xx4(float(abs(k)), 2), m))
-            ung = [n, float(n) * float(abs(k)), m + 1, m - 1, 2 * m]
+            ung = [_ml(2, n), _ml(2, float(n) * float(abs(k))), m + 1, m - 1, 2 * m]
         ds = _xx4(float(dap), 2)
         nhieu = [_xx4(float(x), 2) for x in ung if _xx4(float(x), 2) != ds and float(x) > 0]
         cau += MC_SA_answer_const(debai, ds, nhieu + ["%d" % (int(float(dap)) + j) for j in (1, 2, 3)], giai, 0, 0, dang)
@@ -4543,7 +4614,7 @@ def L10_C4_B10_TH052_SA_B_01(socau, dang=2):
                 % (_toado(*ab), _toado(*ac), ab[0], _xx4(float(k), 2), ac[0], ab[1], _xx4(float(k), 2), ac[1],
                    _he5(k) if k not in (1, -1) else str(k), _xx4(float(k), 2)))
         dap = _xx4(float(k), 2)
-        ung = [_xx4(float(1 / k), 2), _xx4(-float(k), 2), _xx4(float(k) + 1, 2), _xx4(float(k) - 1, 2)]
+        ung = [_ml(4, _xx4(float(1 / k), 2)), _ml(80, _xx4(-float(k), 2)), _xx4(float(k) + 1, 2), _xx4(float(k) - 1, 2)]
         cau += MC_SA_answer_const(debai, dap, ung, giai, 0, 0, dang)
     return cau
 
@@ -4711,7 +4782,7 @@ def L10_C4_B10_NB049_SA_A_01(socau, dang=2):
             debai = (r"In the coordinate plane $Oxy$ with unit vectors $\overrightarrow{i}$, $\overrightarrow{j}$, given the vector $%s = %s$. Suppose $%s = m\overrightarrow{i} + n\overrightarrow{j}$. Find $%s$."
                      % (u, _toado(x, y), u, "m" if kieu == "td_m" else "n"))
             giai = (r"$%s = %s$ means $%s = %s$, so $m = %d$, $n = %d$." % (u, _toado(x, y), u, _bt_ij(x, y), x, y))
-        ung = [y if dap == x else x, -dap, dap + 1, dap - 1, dap + 2, dap - 2]
+        ung = [_ml(1, y if dap == x else x), _ml(80, -dap), dap + 1, dap - 1, dap + 2, dap - 2]
         cau += MC_SA_answer_const(debai, str(dap), [str(t) for t in ung], giai, 0, 0, dang)
     return cau
 
@@ -4733,8 +4804,8 @@ def L10_C4_B10_TH050_SA_A_01(socau, dang=2):
         dap = dx if hoi == "x-coordinate" else dy
         debai = (r"In the coordinate plane $Oxy$, given two points $A%s$ and $B%s$. Find the \textbf{%s} of the vector $\overrightarrow{AB}$." % (_toado(xa, ya), _toado(xb, yb), hoi))
         giai = (r"$\overrightarrow{AB} = \left(x_B - x_A;\ y_B - y_A\right) = \left(%d - \left(%d\right);\ %d - \left(%d\right)\right) = %s$. So the %s of $\overrightarrow{AB}$ is $%d$." % (xb, xa, yb, ya, _toado(dx, dy), hoi, dap))
-        ung = [(xa - xb) if hoi == "x-coordinate" else (ya - yb), (xa + xb) if hoi == "x-coordinate" else (ya + yb),
-               dy if hoi == "x-coordinate" else dx, dap + 1, dap - 1, dap + 2]
+        ung = [_ml(1, (xa - xb) if hoi == "x-coordinate" else (ya - yb)), _ml(1, (xa + xb) if hoi == "x-coordinate" else (ya + yb)),
+               _ml(5, dy if hoi == "x-coordinate" else dx), dap + 1, dap - 1, dap + 2]
         cau += MC_SA_answer_const(debai, str(dap), [str(t) for t in ung], giai, 0, 0, dang)
     return cau
 
@@ -4829,25 +4900,25 @@ def _b7_dinh_nghia():
     xy, yx = _vt(X, Y), _vt(Y, X)
     return [
         (r"A vector is a line segment", "that has a direction",
-         ["that has a positive and a negative direction", "that has two endpoints", "of length $1$", "that is horizontal"],
+         [_ml(6, "that has a positive and a negative direction"), _ml(6, "that has two endpoints"), _ml(6, "of length $1$"), _ml(6, "that is horizontal")],
          "A vector is a directed line segment, that is, of its two endpoints it is specified which is the initial point and which is the terminal point."),
         (r"The line of action of the vector $%s$ ($%s \ne %s$) is" % (xy, X, Y), r"the line $%s$" % (X + Y),
-         [r"the segment $%s$" % (X + Y), r"the length of the segment $%s$" % (X + Y), r"tia $%s$" % (X + Y), r"the point $%s$" % Y],
+         [_ml(6, r"the segment $%s$" % (X + Y)), _ml(3, r"the length of the segment $%s$" % (X + Y)), _ml(6, r"tia $%s$" % (X + Y)), _ml(6, r"the point $%s$" % Y)],
          r"The line through the initial point and the terminal point of a vector is called its line of action; the line of action of $%s$ is the line $%s$." % (xy, X + Y)),
         (r"The length of the vector $%s$ is" % xy, r"the length of the segment $%s$" % (X + Y),
-         [r"the line $%s$" % (X + Y), r"tia $%s$" % (Y + X), r"the vector $%s$" % yx, r"the number $1$"],
+         [_ml(6, r"the line $%s$" % (X + Y)), _ml(6, r"tia $%s$" % (Y + X)), _ml(3, r"the vector $%s$" % yx), _ml(6, r"the number $1$")],
          r"The length of a vector is the distance between its initial point and its terminal point: $\left|%s\right| = %s$." % (xy, X + Y)),
         (r"Two vectors are called parallel (collinear) if", "their lines of action are parallel or coincide",
-         ["they have the same length", "their lines of action are perpendicular", "they have the same initial point", "their lines of action intersect"],
+         [_ml(2, "they have the same length"), _ml(2, "their lines of action are perpendicular"), _ml(2, "they have the same initial point"), _ml(2, "their lines of action intersect")],
          "By definition, two vectors are parallel if their lines of action are parallel or coincide."),
         (r"If two vectors are parallel, then", "they have the same direction or opposite directions",
-         ["they always have the same direction", "they have the same length", "they are equal", "their lines of action always coincide"],
+         [_ml(2, "they always have the same direction"), _ml(2, "they have the same length"), _ml(2, "they are equal"), _ml(2, "their lines of action always coincide")],
          "If two vectors are parallel, they can only have the same direction or opposite directions."),
         (r"If two vectors have the same direction, then", "they are parallel",
-         ["they are equal", "they have the same length", "their lines of action are perpendicular", "they have the same terminal point"],
+         [_ml(2, "they are equal"), _ml(2, "they have the same length"), _ml(2, "their lines of action are perpendicular"), _ml(2, "they have the same terminal point")],
          "Two vectors with the same direction must first be parallel (their lines of action are parallel or coincide)."),
         (r"The zero vector is the vector", "whose initial point and terminal point coincide",
-         ["of length $1$", "that has no line of action", "whose initial point is the origin", "that is not parallel to any vector"],
+         [_ml(6, "of length $1$"), _ml(6, "that has no line of action"), _ml(6, "whose initial point is the origin"), _ml(6, "that is not parallel to any vector")],
          r"The vector whose initial point and terminal point coincide is called the zero vector, denoted $\overrightarrow{0}$."),
         (r"Three distinct points $%s$, $%s$, $%s$ are collinear if and only if the vectors $%s$ and $%s$ are" % (X, Y, Z, xy, _vt(X, Z)),
          "collinear",
@@ -6133,7 +6204,7 @@ def _b8_luc_cau(dang):
     if can_bang:
         giai += r"\\ Hence $%s %s %s\ \text{N}$." % (hoi, r"\approx" if tron else "=", dap)
     cos = _sp8.cos(_sp8.pi * g / 180)
-    ung = [p + q, abs(p - q), _sp8.sqrt(_sp8.nsimplify(p * p + q * q - 2 * p * q * cos)), _sp8.sqrt(p * p + q * q)]
+    ung = [_ml(1, p + q), _ml(1, abs(p - q)), _ml(3, _sp8.sqrt(_sp8.nsimplify(p * p + q * q - 2 * p * q * cos))), _ml(3, _sp8.sqrt(p * p + q * q))]
     ds = []
     for x in ung:
         t = _b8_luc_so(x)[0]
@@ -6231,7 +6302,7 @@ def _b8_giai_tong(u, w, p, q, g, dv, dap, tron):
 def _b8_nhieu_tong(p, q, g, so_le, dap, them=()):
     """Nhiễu: cộng độ lớn, hiệu độ lớn, nhầm dấu côsin, bỏ góc (định lí Pythagore), rồi số lân cận."""
     cos = _sp8.cos(_sp8.pi * g / 180)
-    ung = [p + q, abs(p - q), _sp8.sqrt(_sp8.sympify(p * p + q * q - 2 * p * q * cos)), _sp8.sqrt(p * p + q * q)]
+    ung = [_ml(1, p + q), _ml(1, abs(p - q)), _ml(3, _sp8.sqrt(_sp8.sympify(p * p + q * q - 2 * p * q * cos))), _ml(3, _sp8.sqrt(p * p + q * q))]
     ung = [x * k for x in ung for k in ([1] + list(them))]
     ds = []
     for x in ung:
@@ -6538,8 +6609,8 @@ def _b8_tap_hop(kieu):
                 break
         dk = r"\left|%s\right| = \left|%s\right|" % (t1, t2)
         dap = tt(P, Q)
-        ung = [tt(X1, X2), tt(P, X2) if X2 != Q else tt(X1, Q), r"the line $%s$" % "".join(sorted((P, Q))),
-               r"the circle with diameter $%s$" % "".join(sorted((P, Q)))]
+        ung = [_ml(5, tt(X1, X2)), _ml(5, tt(P, X2) if X2 != Q else tt(X1, Q)), _ml(5, r"the line $%s$" % "".join(sorted((P, Q)))),
+               _ml(5, r"the circle with diameter $%s$" % "".join(sorted((P, Q))))]
         giai_a = _b8h_giai(t1, b1, c1, _vt("M", P)) + r"\\ " + _b8h_giai(t2, b2, c2, _vt("M", Q))
         dap_a = r"%s = %s,\ %s = %s" % (t1, _vt("M", P), t2, _vt("M", Q))
         giai_b = (r"The condition becomes $\left|%s\right| = \left|%s\right|$, that is $M%s = M%s$: $M$ is equidistant from the two points "
@@ -6564,9 +6635,9 @@ def _b8_tap_hop(kieu):
         r = "".join(sorted(Z + W))
         dk = r"\left|%s\right| = \left|%s\right|" % (t1, t2)
         dap = tron(P, r)
-        ung = [tron(X1, r), r"the circle with diameter $%s$" % r, tt(P, X1),
-               tron(P, ban_kinh_sai) if ban_kinh_sai and set(ban_kinh_sai) != set(r) else tron(P, r[0] + P)
-               if r[0] != P else None]
+        ung = [_ml(5, tron(X1, r)), _ml(5, r"the circle with diameter $%s$" % r), _ml(5, tt(P, X1)),
+               _ml(5, tron(P, ban_kinh_sai) if ban_kinh_sai and set(ban_kinh_sai) != set(r) else tron(P, r[0] + P)
+               if r[0] != P else None)]
         giai_a = _b8h_giai(t1, b1, c1, _vt("M", P)) + r"\\ " + g2 + r", so $\left|%s\right| = %s$." % (t2, r)
         dap_a = r"%s = %s,\ \left|%s\right| = %s" % (t1, _vt("M", P), t2, r)
         giai_b = (r"The condition becomes $M%s = %s$ ($%s$ is a fixed length). Hence the set of points $M$ is %s."
@@ -6703,7 +6774,7 @@ def _b8nb_dien_hieu():
 
 def _b8nb_dien_tinh_chat():
     X, Y, Z, T, a, b, c = _b8nb_ten()
-    TEN = ["the commutative property", "the associative property", "the zero-vector property", "the three-point rule"]
+    TEN = [_ml(4, "the commutative property"), _ml(4, "the associative property"), _ml(4, "the zero-vector property"), _ml(4, "the three-point rule")]
     dang_thuc = [r"$%s + %s = %s + %s$" % (a, b, b, a),
                  r"$\left(%s + %s\right) + %s = %s + \left(%s + %s\right)$" % (a, b, c, a, b, c),
                  r"$%s + \overrightarrow{0} = \overrightarrow{0} + %s = %s$" % (a, a, a)]
@@ -7110,7 +7181,7 @@ def _b8_vd040c(mc):
         giai += (r"\\ We need $k$ people with $%d k \ge %s$, that is $k \ge %s$. Hence at least $%d$ people are needed."
                  % (nguoi, _b8_tron(Fk, 1), _b8_tron(Fk / nguoi, 2), n))
         dap = str(n)
-        ung = [int(_sp8.ceiling(Wk / nguoi)), n - 1, int(_sp8.ceiling(P / nguoi)), int(_sp8.ceiling(P * _sp8.tan(r) / nguoi)),
+        ung = [_ml(6, int(_sp8.ceiling(Wk / nguoi))), n - 1, _ml(8, int(_sp8.ceiling(P / nguoi))), _ml(6, int(_sp8.ceiling(P * _sp8.tan(r) / nguoi))),
                n + 1, int(_sp8.ceiling(Fk / nguoi / 2))]
         nhieu = [str(x) for x in ung]
         ma_t = {t: m for t, m in reversed(list(zip(nhieu, (13, 15, 14, 14, None, 16))))}      # 02/12/2026, co Lan duyet lai
@@ -7121,7 +7192,7 @@ def _b8_vd040c(mc):
         so_le = 1 if kn else 0
         dap = _b8_tron(v, so_le)
         doi = (Wk if hoi.startswith("luc") else Fk) / (1000 if kn else 1)
-        ung = [doi, _sp8.sympify(P) / (1000 if kn else 1), v * 2, P * _sp8.tan(r) / (1000 if kn else 1), v / 2]
+        ung = [_ml(6, doi), _ml(8, _sp8.sympify(P) / (1000 if kn else 1)), v * 2, _ml(6, P * _sp8.tan(r) / (1000 if kn else 1)), v / 2]
         nhieu = [_b8_tron(x, so_le) for x in ung]
         ma_t = {t: m for t, m in reversed(list(zip(nhieu, (13, 14, 16, 14, 16))))}
         don_vi = "kN" if kn else "N"
@@ -7231,8 +7302,8 @@ def _dbp_02(mc):
           + _DBP_BA_LUC + r" hauling rope (parallel to the slope, pointing up the slope), with $\overrightarrow{F} + \overrightarrow{P} + \overrightarrow{w} = \overrightarrow{0}$. Suppose each person can pull with a force of $%d$ N. Compared with the initial $30$ people, at least how many more people are needed to haul the gun" % f)
     giai = (_dbp_giai_tam_giac(P, a, _b8_tron(Fk, 1)) +
             r"\\ We need $k$ people with $%d k \ge %s$, i.e. $k \ge %s$, so at least $%d$ people are needed. Hence at least $%d - 30 = %d$ more people are needed." % (f, _b8_tron(Fk, 1), _b8_tron(Fk / f, 2), n, n, them))
-    ung = [int(_sp8.ceiling(P * _sp8.cos(r) / f)) - 30, n, them - 1, int(_sp8.ceiling(P / f)) - 30,
-           int(_sp8.ceiling(P * _sp8.tan(r) / f)) - 30, them + 1]
+    ung = [_ml(6, int(_sp8.ceiling(P * _sp8.cos(r) / f)) - 30), _ml(7, n), them - 1, _ml(8, int(_sp8.ceiling(P / f)) - 30),
+           _ml(6, int(_sp8.ceiling(P * _sp8.tan(r) / f)) - 30), them + 1]
     ma_ = (13, 17, 15, 14, 14, 15)       # 02/12/2026: 17 = quen tru so nguoi ban dau (40)
     return de + "?", str(them), [_lk(m, str(x)) for x, m in zip(ung, ma_) if x > 0], giai, _b8_hinh_doc(a), "people"
 
@@ -7254,7 +7325,7 @@ def _dbp_03(mc):
     giai = (r"Let $\overrightarrow{OA} = \overrightarrow{P}$, $\overrightarrow{AC} = \overrightarrow{w}$, $\overrightarrow{CO} = \overrightarrow{F}$ (the three forces add up to $\overrightarrow{0}$, so they form triangle $OAC$). $\widehat{OAC} = %d^\circ$ (the angle between the vertical and the direction perpendicular to the slope); $\overrightarrow{w}$ is perpendicular to the slope and the rope makes an angle of $%d^\circ$ with the slope, so $\widehat{ACO} = 90^\circ + %d^\circ = %d^\circ$.\\ By the law of sines: $\dfrac{OC}{\sin\widehat{OAC}} = \dfrac{OA}{\sin\widehat{ACO}}$, hence $\left|\overrightarrow{F}\right| = \dfrac{%s\sin %d^\circ}{\sin %d^\circ} = \dfrac{%s\sin %d^\circ}{\cos %d^\circ} \approx %s$ (N) (since $\sin %d^\circ = \sin %d^\circ = \cos %d^\circ$, supplementary angles).\\ We need $k$ people with $%d k \ge %s$, i.e. $k \ge %s$. So at least $%d$ people are needed."
             % (a, b, b, 90 + b, _dbp_so(P), a, 90 + b, _dbp_so(P), a, b, _b8_tron(Fk, 1), 90 + b, 90 - b, b, f,
                _b8_tron(Fk, 1), _b8_tron(Fk / f, 2), n))
-    sai = [P * _sp8.sin(r), P * _sp8.sin(r) * _sp8.cos(rb), P * _sp8.sin(r + rb), P * _sp8.cos(r) / _sp8.cos(rb)]
+    sai = [_ml(9, P * _sp8.sin(r)), _ml(6, P * _sp8.sin(r) * _sp8.cos(rb)), P * _sp8.sin(r + rb), _ml(6, P * _sp8.cos(r) / _sp8.cos(rb))]
     ung = [int(_sp8.ceiling(x / f)) for x in sai] + [n + 1, n - 1]
     ma_ = (None, None, None, 13, None, 15)
     return de + "?", str(n), [_lk(m, str(x)) for x, m in zip(ung, ma_) if x > 0], giai, _b8_hinh_doc(a, b), "people"
@@ -7277,8 +7348,8 @@ def _dbp_04(mc):
     if hoi == "so_day":
         de = mo + (r" Suppose each rope can bear a maximum tension of $%s$ N. At least how many ropes are needed to hold the gun?" % _dbp_so(T0))
         giai += (r"\\ With $k$ ropes, each rope bears $\dfrac{%s}{k}$ (N). We need $\dfrac{%s}{k} \le %s$, i.e. $k \ge %s$. So at least $%d$ ropes are needed." % (_b8_tron(Fk, 1), _b8_tron(Fk, 1), _dbp_so(T0), _b8_tron(Fk / T0, 2), k_min))
-        ung = [int(_sp8.ceiling(P * _sp8.cos(r) / T0)), k_min + 1, k_min - 1, int(_sp8.ceiling(P / T0)),
-               int(_sp8.ceiling(P * _sp8.tan(r) / T0))]
+        ung = [_ml(6, int(_sp8.ceiling(P * _sp8.cos(r) / T0))), k_min + 1, k_min - 1, _ml(8, int(_sp8.ceiling(P / T0))),
+               _ml(6, int(_sp8.ceiling(P * _sp8.tan(r) / T0)))]
         ma_ = (13, None, 15, 14, 14)
         return de, str(k_min), [_lk(m, str(x)) for x, m in zip(ung, ma_) if x > 0], giai, hinh, "ropes"
     k = k_min + random.choice([1, 2])
@@ -7286,7 +7357,7 @@ def _dbp_04(mc):
     de = mo + (r" Suppose the gun is held by $%d$ ropes and one of them snaps. To keep the gun from sliding down, what tension, in newtons, must each remaining rope bear (round the result to the nearest whole number)?" % k)
     dap = _b8_tron(T, 0)
     giai += (r"\\ When one rope snaps, the remaining $%d$ ropes share the force $\left|\overrightarrow{F}\right|$ equally, so each bears $\dfrac{%s}{%d} \approx %s$ (N)." % (k - 1, _b8_tron(Fk, 1), k - 1, dap))
-    ung = [_b8_tron(Fk / k, 0), _b8_tron(P * _sp8.cos(r) / (k - 1), 0), _b8_tron(P / (k - 1), 0), _b8_tron(Fk / (k - 2), 0)
+    ung = [_b8_tron(Fk / k, 0), _ml(6, _b8_tron(P * _sp8.cos(r) / (k - 1), 0)), _ml(8, _b8_tron(P / (k - 1), 0)), _b8_tron(Fk / (k - 2), 0)
            if k > 2 else _b8_tron(Fk, 0)]
     ung = [_lk(m, t) for t, m in zip(ung, (None, 13, 14, None))]
     return de, dap, ung, giai, hinh, "N"
@@ -7399,8 +7470,8 @@ def _dbp_d(mc):
             r"\\ With $k$ people in each group, $\left|\overrightarrow{F_1}\right| = \left|\overrightarrow{F_2}\right| = %dk$. Construct the parallelogram (a rhombus) with sides $\overrightarrow{F_1}$, $\overrightarrow{F_2}$; its other angle is $180^\circ - %d^\circ$; by the law of cosines: $\left|\overrightarrow{F}\right|^2 = (%dk)^2 + (%dk)^2 - 2(%dk)^2\cos\left(180^\circ - %d^\circ\right) = 2(%dk)^2\left(1 + \cos %d^\circ\right)$, so $\left|\overrightarrow{F}\right| = %dk\sqrt{2 + 2\cos %d^\circ} \approx %s k$.\\ We need $%s k \ge %s$, i.e. $k \ge %s$, so each group needs at least $%d$ people. Hence at least $%d$ people are needed in total."
             % (f, t, f, f, f, t, f, t, f, t, _b8_tron(f * he, 2), _b8_tron(f * he, 2), _b8_tron(Fk, 1),
                _b8_tron(Fk / (f * he), 2), k, tong))
-    sai = [2 * int(_sp8.ceiling(Fk / (2 * f))), k, 2 * int(_sp8.ceiling(Fk / (f * _sp8.sqrt(2 - 2 * _sp8.cos(rt))))),
-           2 * int(_sp8.ceiling(P / (f * he))), tong + 2, 2 * int(_sp8.ceiling(Fk / (f * he * _sp8.cos(rt / 2))))]
+    sai = [_ml(9, 2 * int(_sp8.ceiling(Fk / (2 * f)))), k, 2 * int(_sp8.ceiling(Fk / (f * _sp8.sqrt(2 - 2 * _sp8.cos(rt))))),
+           _ml(8, 2 * int(_sp8.ceiling(P / (f * he)))), tong + 2, 2 * int(_sp8.ceiling(Fk / (f * he * _sp8.cos(rt / 2))))]
     ma_ = (7, None, 10, 14, None, None)
     return (de + "?", str(tong), [_lk(m, str(x)) for x, m in zip(sai, ma_) if x > 0], giai,
             _b8_hinh_hai_luc(1, 1, t, 90 - t / 2), "people")
@@ -7422,7 +7493,7 @@ def _dbp_e(mc):
         giai = (r"As in hauling a gun up a slope inclined at $\alpha$: the right force triangle gives $\left|\overrightarrow{F}\right| = %s\sin\alpha$ (N), so the minimum number of people is the smallest integer not less than $\dfrac{%s\sin\alpha}{%d}$.\\ Old road: $\dfrac{%s\sin %d^\circ}{%d} \approx %s$, so $%d$ people are needed. New road: $\dfrac{%s\sin %d^\circ}{%d} \approx %s$, so $%d$ people are needed. Hence $%d - %d = %d$ fewer people."
                 % (_dbp_so(P), _dbp_so(P), f, _dbp_so(P), a1, f, _b8_tron(P * _sp8.sin(_sp8.pi * a1 / 180) / f, 2),
                    n1, _dbp_so(P), a2, f, _b8_tron(P * _sp8.sin(_sp8.pi * a2 / 180) / f, 2), n2, n1, n2, n1 - n2))
-        sai = [n2, n1, int(_sp8.ceiling(P * (_sp8.cos(_sp8.pi * a2 / 180) - _sp8.cos(_sp8.pi * a1 / 180)) / f)),
+        sai = [_ml(7, n2), _ml(7, n1), _ml(6, int(_sp8.ceiling(P * (_sp8.cos(_sp8.pi * a2 / 180) - _sp8.cos(_sp8.pi * a1 / 180)) / f))),
                n1 - n2 + 1, n1 - n2 - 1, int(_sp8.ceiling(P * _sp8.sin(_sp8.pi * (a1 - a2) / 180) / f))]
         ma_ = (None, None, 13, None, None, None)
         return de + "?", str(n1 - n2), [_lk(m, str(x)) for x, m in zip(sai, ma_) if x > 0], giai, 0, "people"
@@ -7461,16 +7532,16 @@ def _dbp_cong(mc):
         dap = _b8_tron(AP, 1)
         giai = (goc_P + r" Hence $A = \left|\overrightarrow{P}\right|\cdot\left|\overrightarrow{d}\right|\cdot\cos %d^\circ = %s\cdot %d\cdot\cos %d^\circ \approx %s$ (J) $\approx %s$ MJ."
                 % (90 - a, _dbp_so(P), d, 90 - a, _b8_tron(AP * 10 ** 6, 0), dap))
-        sai = [_b8_tron(P * d * _sp8.cos(r) / 10 ** 6, 1), _b8_tron(-AP, 1), _b8_tron(_sp8.sympify(P) * d / 10 ** 6, 1),
-               _b8_tron(AP / 2, 1), _b8_tron(P * d * _sp8.tan(r) / 10 ** 6, 1)]
+        sai = [_ml(6, _b8_tron(P * d * _sp8.cos(r) / 10 ** 6, 1)), _ml(80, _b8_tron(-AP, 1)), _ml(6, _b8_tron(_sp8.sympify(P) * d / 10 ** 6, 1)),
+               _b8_tron(AP / 2, 1), _ml(6, _b8_tron(P * d * _sp8.tan(r) / 10 ** 6, 1))]
     else:
         de += r"Compute the work $A = \overrightarrow{F}\cdot\overrightarrow{d}$ done by the holding force (unit: MJ, $1$ MJ $= 10^6$ J; round the result to one decimal place)."
         dap = _b8_tron(-AP, 1)
         giai = (_dbp_giai_tam_giac(P, a, _b8_tron(P * _sp8.sin(r), 1)) +
                 r"\\ $\overrightarrow{F}$ points up the slope and $\overrightarrow{d}$ points down to the foot of the slope, so the angle between them is $180^\circ$. Hence $A = \left|\overrightarrow{F}\right|\cdot\left|\overrightarrow{d}\right|\cdot\cos 180^\circ = -%s\sin %d^\circ\cdot %d \approx %s$ (J) $\approx %s$ MJ."
                 % (_dbp_so(P), a, d, _b8_tron(-AP * 10 ** 6, 0), dap))
-        sai = [_b8_tron(AP, 1), _b8_tron(-P * d * _sp8.cos(r) / 10 ** 6, 1), _b8_tron(-_sp8.sympify(P) * d / 10 ** 6, 1),
-               _b8_tron(-AP / 2, 1), "0"]
+        sai = [_ml(80, _b8_tron(AP, 1)), _ml(6, _b8_tron(-P * d * _sp8.cos(r) / 10 ** 6, 1)), _ml(6, _b8_tron(-_sp8.sympify(P) * d / 10 ** 6, 1)),
+               _b8_tron(-AP / 2, 1), _ml(6, "0")]
     return de, dap, sai, giai, _b8_hinh_doc(a), "MJ"
 
 
@@ -7732,7 +7803,7 @@ def _b9_nhieu_k(k, dang, kh=None):
     """Phương án nhiễu cho đáp số k: đổi dấu, nghịch đảo, lệch 1, gấp đôi, một nửa.
     kh = (khoá đổi dấu, khoá nghịch đảo, khoá lệch 1, khoá gấp đôi/một nửa) - có thì gắn mã lỗi (02/12/2026)."""
     k = _Fr5(k)
-    ung = [(-k, 0)] + ([(1 / k, 1), (-1 / k, 1)] if k else []) + [(k + 1, 2), (k - 1, 2), (2 * k, 3), (-2 * k, 3), (k / 2, 3)]
+    ung = [(_ml(80, -k), 0)] + ([(_ml(83, 1 / k), 1), (_ml(83, -1 / k), 1)] if k else []) + [(k + 1, 2), (k - 1, 2), (2 * k, 3), (-2 * k, 3), (k / 2, 3)]
     ds = _b9_so(k, dang)
     ra = []
     for u, loai in ung:
@@ -8361,7 +8432,7 @@ def L10_C4_B9_TH044_SA_B_01(socau, dang=2):
                  r""
                  % (a, b, u, a, b, hoi))
         giai2 = giai + r"\\ Hence $m = %d$, $n = %d$, so $%s = %d$." % (m, n, hoi, dap)
-        nhieu = [str(x) for x in (dap + 1, dap - 1, -dap, m - n if hoi != "m - n" else m + n, dap + 2)]
+        nhieu = [str(x) for x in (dap + 1, dap - 1, _ml(80, -dap), m - n if hoi != "m - n" else m + n, dap + 2)]
         cau += MC_SA_answer_const(debai, str(dap), nhieu, giai2, 0, 0, dang)
     return cau
 
@@ -8434,7 +8505,7 @@ def L10_C4_B9_TH045_SA_B_01(socau, dang=2):
                 r""
                 r"t\left(%s\right)$." % (a, b, _B9_0, u) + r"\\ " +
                 r"Since $%s$, $%s$ are not collinear, the corresponding coefficients are equal; %s, which gives %s." % (a, b, so_sanh, ket))
-        nhieu = [str(x) for x in (-dap, dap + 1, dap - 1, t, -t, 2 * dap)]
+        nhieu = [str(x) for x in (_ml(80, -dap), dap + 1, dap - 1, t, _ml(80, -t), 2 * dap)]
         cau += MC_SA_answer_const(debai, str(dap), nhieu, giai, 0, 0, dang)
     return cau
 
@@ -8463,7 +8534,7 @@ def L10_C4_B9_TH046_MC_B_01(socau, dang=1):
             if (t * p).denominator != 1 or (t * q).denominator != 1:
                 continue
             nguoc = random.random() < 0.4          # hỏi AB = k.AC thay vì AC = k.AB
-            k = 1 / t if nguoc else t
+            k = _Fr5(1, 1) / t if nguoc else t      # phân số chính xác (1 / t với t nguyên ra số thực, in thành phân số khổng lồ)
             X, Y = (AB, AC) if nguoc else (AC, AB)
             if _b9_so(k, dang) is None:
                 continue
@@ -8946,8 +9017,8 @@ def _c4m_th043d(dang):
         de = r"Given square $%s$ with side $a$. The length of the vector $%s$ equals" % (A + B + C + D, _bt_ij(h, k, X, Y))
         s = h * h + k * k
         dap = _c4m_tex_can(s, "a")
-        ung = ["%da" % (abs(h) + abs(k)), _c4m_tex_can(abs(h * h - k * k), "a") if h * h != k * k else "0",
-               "%da" % s, _c4m_tex_can(s + 2 * abs(h * k), "a"), _c4m_tex_can(2 * s, "a"), "a", r"a\sqrt{3}",
+        ung = [_ml(4, "%da" % (abs(h) + abs(k))), _ml(80, _c4m_tex_can(abs(h * h - k * k), "a") if h * h != k * k else "0"),
+               _ml(5, "%da" % s), _ml(80, _c4m_tex_can(s + 2 * abs(h * k), "a")), _c4m_tex_can(2 * s, "a"), "a", r"a\sqrt{3}",
                "4a", "3a"]
         giai = (r"Since $%s \perp %s$, the vector $%s$ is a diagonal of the rectangle whose sides are the vectors $%s$ and $%s$, with lengths $%s$ and $%s$."
                 r"" % (X, Y, _bt_ij(h, k, X, Y), _bt_ij(h, 0, X, Y), _bt_ij(0, k, X, Y),
@@ -8975,7 +9046,7 @@ def _c4m_th043d(dang):
             r"" % (X, Y, bt, _bt_ij(h, 0, X, Y), _bt_ij(0, k, X, Y),
                                                                 abs(h), m, p, abs(k), n, q) + r"\\ " +
             r"By the Pythagorean theorem: $\left|%s\right| = \sqrt{%d^2 + %d^2} = %d$." % (bt, p, q, r))
-    ung = [str(p + q), str(abs(p - q)), _c4m_tex_can(m * m + n * n), str(r + 1), str(2 * r)]
+    ung = [_ml(4, str(p + q)), _ml(4, str(abs(p - q))), _ml(81, _c4m_tex_can(m * m + n * n)), str(r + 1), str(2 * r)]
     return de, str(r), ung, giai
 
 
@@ -9060,7 +9131,7 @@ def L10_C4_B9_TH043_MC_C_01(socau, dang=1):
             ten, goc, dich = (A, B, M), _vt(A, M), _vt(A, B)
             debai = (r"Given segment $%s%s$ and a point $%s$ satisfying $%s = %s$. Which of the following statements is \textbf{true}?"
                      % (A, B, M, _bt_ij(x, y, _vt(M, A), _vt(M, B)), _B9_0))
-            ung = [_Fr5(x, x + y), -t, _Fr5(y, x), 1 - t]
+            ung = [_ml(83, _Fr5(x, x + y)), _ml(80, -t), _ml(83, _Fr5(y, x)), _ml(83, 1 - t)]
         else:
             A, B, C, M, I = "A", "B", "C", "M", "I"
             ten, goc, dich = (A, B, C, M, I), _vt(I, M), _vt(I, C)
@@ -9068,9 +9139,9 @@ def L10_C4_B9_TH043_MC_C_01(socau, dang=1):
             debai = (r"Given triangle $ABC$, $I$ the midpoint of side $AB$ and a point $M$ satisfying $%s %s %s = %s$. Which of the following statements is \textbf{true}?"
                      r"" % (tong, "+" if y > 0 else "-",
                                                                  _bt_ij(abs(y), 0, _vt(M, C), ""), _B9_0))
-            ung = [_Fr5(2 * x, 2 * x + y), -t, _Fr5(y, 2 * x), _Fr5(y, x + y) if x + y else 2 * t]
-        lam = lambda s: r"$%s = %s%s$" % (goc, _he5(s), dich)
-        nhieu = [lam(s) for s in _c4m_khac(t, ung + [t + 1, 2 * t, 1 / t, t - 1]) if s != 0][:5]
+            ung = [_ml(83, _Fr5(2 * x, 2 * x + y)), _ml(80, -t), _ml(83, _Fr5(y, 2 * x)), _ml(83, _Fr5(y, x + y) if x + y else 2 * t)]
+        lam = lambda s: gan_ma.noi(s, r"$%s = %s%s$" % (goc, _he5(s), dich))
+        nhieu = [lam(s) for s in _c4m_khac(t, ung + [t + 1, 2 * t, _ml(83, 1 / t), t - 1]) if s != 0][:5]
         cau += MC_SA_answer_text(debai, lam(t), nhieu, _c4m_th043c_giai(kieu, x, y, t, ten), 0, 0, dang)
     return cau
 
@@ -9107,7 +9178,7 @@ def L10_C4_B9_TH043_SA_C_01(socau, dang=2):
         if s is None or dap == 0:
             continue
         so += 1
-        nhieu = [_b9_so(u, 2) for u in (dap + 1, abs(dap - 1), 2 * dap, L - dap if L != 2 * dap else L + dap, L)]
+        nhieu = [_b9_so(u, 2) for u in (dap + 1, abs(dap - 1), 2 * dap, _ml(83, L - dap if L != 2 * dap else L + dap), _ml(83, L))]
         cau += _c4m_ans(debai, s, [u for u in nhieu if u and u != s], giai, 0, 0, dang)
     return cau
 
@@ -9214,7 +9285,7 @@ def _c4m_th052c(dang):
                 + r"\\ " + r"From $%d = %s$ we get $k = %d$; substituting: $%s = %d$, so $m = %d$." % (
                     uy, _c4m_hk(vy), k, ux_tex, k * vx, m0))
         dap = m0
-        ung = [-m0, m0 + 1, m0 - 1, _Fr5(-vx * k - b1, a1), _Fr5(vx * vy - b1, a1) if True else 0]
+        ung = [_ml(80, -m0), m0 + 1, m0 - 1, _ml(80, _Fr5(-vx * k - b1, a1)), _Fr5(vx * vy - b1, a1) if True else 0]
     else:                                          # bằng nhau, hai tham số
         a1, a2 = random.choice([1, 2, -1, 3]), random.choice([1, 2, -1, -2])
         m0, n0 = random.choice([-3, -2, -1, 1, 2, 3, 4]), random.choice([-3, -2, -1, 1, 2, 3, 4])
@@ -9228,13 +9299,13 @@ def _c4m_th052c(dang):
         if dang == 1:
             de += r"Find $m$, $n$ such that $%s = %s$." % (u, v)
             lam = lambda x, y: r"$m = %s$, $n = %s$" % (_b9_ps(x), _b9_ps(y))
-            ung = [(n0, m0), (-m0, n0), (m0, -n0), (_Fr5(vx + b1, a1), n0), (m0, _Fr5(vy + b2, a2)),
-                   (m0 + 1, n0), (m0, n0 - 1), (-m0, -n0)]
+            ung = [_ml(3, (n0, m0)), _ml(80, (-m0, n0)), _ml(80, (m0, -n0)), _ml(80, (_Fr5(vx + b1, a1), n0)), _ml(80, (m0, _Fr5(vy + b2, a2))),
+                   (m0 + 1, n0), (m0, n0 - 1), _ml(80, (-m0, -n0))]
             return de, lam(m0, n0), [lam(*w) for w in _c4m_khac((m0, n0), ung)], giai, True
         hoi, dap = random.choice([("m + n", m0 + n0), ("m - n", m0 - n0), ("mn", m0 * n0)])
         de += r"Given $%s = %s$, find $%s$." % (u, v, hoi)
         giai += r" So $%s = %d$." % (hoi, dap)
-        ung = [dap + 1, dap - 1, -dap, m0 + n0 + 2]
+        ung = [dap + 1, dap - 1, _ml(80, -dap), m0 + n0 + 2]
     s = _b9_so(dap, dang)
     return de, s, [x for x in (_b9_so(w, dang) for w in _c4m_khac(_Fr5(dap), [_Fr5(w) for w in ung])) if x and x != s], \
         giai, False
@@ -9307,7 +9378,7 @@ def L10_C4_B10_TH052_MC_D_01(socau, dang=1):
     cau = ""
     for _ in range(socau):
         (a1, a2, b1, b2, x0, y0), mo, giai = _c4m_th052d()
-        ung = [(y0, x0, 8), (-x0, y0, 9), (x0, -y0, 9), (x0 + 1, y0, 9), (x0, y0 - 1, 9), (-x0, -y0, 9)]
+        ung = [(y0, x0, 8), (-x0, y0, 9), (x0, -y0, 9), (x0 + 1, y0, 5), (x0, y0 - 1, 5), (-x0, -y0, 9)]
         nhieu = [loi(mc, "$%s = %s$" % (c, _bt_ij(x, y, a, b))) for x, y, mc in ung
                  if (x, y) != (x0, y0) and (x * a1 + y * b1, x * a2 + y * b2) != (x0 * a1 + y0 * b1, x0 * a2 + y0 * b2)]
         nhieu = list(dict.fromkeys(nhieu))
@@ -9359,7 +9430,7 @@ def _c4m_th053b(dang):
                 r"$\cos\left(%s, %s\right) = \dfrac{%d}{\sqrt{%d}\cdot\sqrt{%d}} = %s$, so the angle between the two vectors equals "
                 r"$%d^{\circ}$." % (u, v, tich, n1, n2, cosin, goc))
         if dang == 1:
-            ung = {45: [135, 60, 30], 135: [45, 120, 150], 90: [0, 60, 120], 180: [0, 90, 135]}[goc]
+            ung = {45: [_ml(80, 135), _ml(89, 60), _ml(89, 30)], 135: [_ml(80, 45), _ml(89, 120), _ml(89, 150)], 90: [_ml(89, 0), _ml(89, 60), _ml(89, 120)], 180: [_ml(80, 0), _ml(89, 90), _ml(89, 135)]}[goc]
             return de, r"%d^{\circ}" % goc, [r"%d^{\circ}" % g for g in ung], giai
         return de, str(goc), [str(g) for g in dict.fromkeys((180 - goc, 60, 30, 120, 150, 0)) if g != goc], giai
     while True:                                     # vuông góc: tìm m
@@ -9447,7 +9518,7 @@ def _c4m_vd054c():
                                        -A[1], "B'" if cung_phia else "B", _toado(Q[0] - A[0], Q[1] - A[1]),
                                        ("- %d" % A[0]) if A[0] >= 0 else ("+ %d" % -A[0]), Q[1] - A[1], -A[1],
                                        Q[0] - A[0], m))
-        return dict(kieu="tong_do_dai", A=A, B=B, x=m, giai=giai, sai=[_Fr5(A[0] + B[0], 2), A[0], B[0]])
+        return dict(kieu="tong_do_dai", A=A, B=B, x=m, giai=giai, sai=[_ml(5, _Fr5(A[0] + B[0], 2)), _ml(5, A[0]), _ml(5, B[0])])
     while True:
         A = (random.randint(-5, 5), random.choice([1, 2, 3, 4, -1, -2, -3]))
         B = (A[0] + 2 * random.randint(-3, 3), random.choice([1, 2, 3, 4, 5, -1, -2]))
@@ -9460,7 +9531,7 @@ def _c4m_vd054c():
               r"" % (_c4m_tex_vt_so(xi, 0), _b9_ps(abs(yi)), _b9_ps(abs(yi)),
                                                           abs(A[1] + B[1])))
     return dict(kieu="do_dai_tong", A=A, B=B, x=int(xi), gtnn=abs(A[1] + B[1]), giai=giai,
-                sai=[A[0], B[0], 0, xi + 1])
+                sai=[_ml(5, A[0]), _ml(5, B[0]), 0, xi + 1])
 
 
 def L10_C4_B10_VD054_MC_C_01(socau, dang=1):
@@ -9477,7 +9548,7 @@ def L10_C4_B10_VD054_MC_C_01(socau, dang=1):
         debai = (r"In the coordinate plane $Oxy$, given two points $A%s$, $B%s$. The point $M$ on the axis $Ox$ such that $%s$ is smallest has coordinates"
                  r"" % (_toado(*d["A"]), _toado(*d["B"]), bt))
         dap = r"\left(%s;\ 0\right)" % _b9_ps(d["x"])
-        nhieu = [r"\left(%s;\ 0\right)" % _b9_ps(w) for w in _c4m_khac(_Fr5(d["x"]), [_Fr5(w) for w in d["sai"]] +
+        nhieu = [gan_ma.noi(w, r"\left(%s;\ 0\right)" % _b9_ps(w)) for w in _c4m_khac(_Fr5(d["x"]), [_Fr5(w) for w in d["sai"]] +
                  [_Fr5(d["x"] + 1), _Fr5(d["x"] - 1), _Fr5(-d["x"]) if d["x"] else _Fr5(2)])][:4]
         cau += _c4m_ans(debai, dap, nhieu, d["giai"], 0, 0, dang)
     return cau
@@ -9574,9 +9645,9 @@ def _c4m_vd060e(dang):
                 r"\cdot %s = %s$ (J)" % (F, d, cosg, exact[1]))
         if dang == 1:
             de += r"."
-            sai = [str(coef), exact[1].replace(r"\sqrt{2}", r"\sqrt{3}") if g == 45 else
-                   (exact[1].replace(r"\sqrt{3}", "") if g == 30 else r"%s\sqrt{3}" % _b9_ps(_Fr5(coef, 2))),
-                   _b9_ps(_Fr5(coef, 2)) if g != 60 else r"%s\sqrt{3}" % _b9_ps(_Fr5(coef, 2)),
+            sai = [_ml(6, str(coef)), _ml(89, exact[1].replace(r"\sqrt{2}", r"\sqrt{3}") if g == 45 else
+                   (exact[1].replace(r"\sqrt{3}", "") if g == 30 else r"%s\sqrt{3}" % _b9_ps(_Fr5(coef, 2)))),
+                   _ml(89, _b9_ps(_Fr5(coef, 2)) if g != 60 else r"%s\sqrt{3}" % _b9_ps(_Fr5(coef, 2))),
                    str(2 * coef)]
             return de, exact[1] + r"\text{ J}", [s + r"\text{ J}" for s in _c4m_khac(exact[1], sai)], giai + "."
         lt = "" if g in (0, 60) else r" (round the result to the nearest whole number)"
@@ -9604,7 +9675,7 @@ def _c4m_vd060e(dang):
           r"" % (F1, F2, d, " (unit: J)." if dang != 1 else "."))
     giai = (r"$A_1 = %d\cdot %d\cdot\cos 0^{\circ} = %d$ (J); $A_2 = %d\cdot %d\cdot\cos 60^{\circ} = %d$ (J)." % (
         F1, d, F1 * d, F2, d, F2 * d // 2) + r"\\ Total work $A = A_1 + A_2 = %d$ (J)." % A_)
-    sai = [(F1 + F2) * d, F1 * d, F2 * d // 2 + F1 * d // 2, A_ + F2 * d // 2]
+    sai = [_ml(6, (F1 + F2) * d), _ml(7, F1 * d), F2 * d // 2 + F1 * d // 2, A_ + F2 * d // 2]
     if dang == 1:
         return de, str(A_) + r"\text{ J}", [str(w) + r"\text{ J}" for w in _c4m_khac(A_, sai)], giai
     return de, str(A_), [str(w) for w in _c4m_khac(A_, sai)], giai
@@ -9657,7 +9728,7 @@ def L10_C4_B11_VD060_MC_F_01(socau, dang=1):
             giai = (r"Three vectors of equal magnitude making angles of $120^{\circ}$ with each other: construct an equilateral triangle centered at A whose three vertices are the tips of the three vectors; then A is both the center and the centroid, so $\vec{\mu}_1 + \vec{\mu}_2 + \vec{\mu}_3 = \vec{0}$ (the molecule is nonpolar). The magnitude is $0$ D."
                     r""
                     r"")
-            cau += _c4m_ans(de, r"0\text{ D}", [r"%s\text{ D}" % _xx4(float(3 * mu), 2),
+            cau += _c4m_ans(de, r"0\text{ D}", [_ml(1, r"%s\text{ D}" % _xx4(float(3 * mu), 2)),
                                                           r"%s\text{ D}" % mt, r"%s\sqrt{3}\text{ D}" % mt], giai, 0, 0, dang)
             continue
         th = random.choice([60, 90, 120, 100, 110, 150] if dang != 1 else [60, 90, 120])
@@ -9672,7 +9743,7 @@ def L10_C4_B11_VD060_MC_F_01(socau, dang=1):
             de += r"The magnitude of $\vec{\mu}$ equals"
             dap = {60: r"%s\sqrt{3}" % mt, 90: r"%s\sqrt{2}" % mt, 120: mt}[th]
             giai += r" Hence $\left|\vec{\mu}\right| = %s$ (D)." % dap
-            sai = [_xx4(float(2 * mu), 2), r"%s\sqrt{2}" % mt, r"%s\sqrt{3}" % mt, mt,
+            sai = [_ml(1, _xx4(float(2 * mu), 2)), _ml(89, r"%s\sqrt{2}" % mt), _ml(89, r"%s\sqrt{3}" % mt), mt,
                    _xx4(float(mu) / 2, 2)]
             cau += _c4m_ans(de, dap + r"\text{ D}", [s + r"\text{ D}" for s in _c4m_khac(dap, sai)], giai, 0, 0,
                                       dang)
@@ -9844,9 +9915,9 @@ def L10_C4_B11_VD061_MC_C_01(socau, dang=1):
         lam = lambda tam, r: r"Circle with center %s and radius $%s$" % (tam, r)
         I_ = r"$I$ (the midpoint of $AB$)"
         dap = lam(I_, str(R))
-        sai = [lam(I_, str(R * R)) if R > 1 else lam(I_, str(R + 1)),
+        sai = [_ml(5, lam(I_, str(R * R)) if R > 1 else lam(I_, str(R + 1))),
                lam(I_, _c4m_tex_can(abs(k))) if abs(k) != R * R else lam(I_, str(2 * R)),
-               lam("$A$", str(R)), r"The perpendicular bisector of segment $AB$", lam(I_, _b9_ps(_Fr5(R, 2)))]
+               _ml(4, lam("$A$", str(R))), _ml(4, r"The perpendicular bisector of segment $AB$"), lam(I_, _b9_ps(_Fr5(R, 2)))]
         debai = r"Given segment $AB = %d$. The set of points $M$ satisfying $%s$ is" % (L, dk)
         cau += MC_SA_answer_text(debai, dap, _c4m_khac(dap, sai), giai, 0, 0, dang)
     return cau
@@ -10069,3 +10140,20 @@ def L10_C4_TH058_VD061_TL_A_02(socau, dong=1):
                    (hoi_b, r"T_{\min} = %s" % _xx4(-d2 / 2.0), giai_b)]
         cau += TL_answer_text(debai, ds_abcd, 0, 0, dong)
     return cau
+
+
+
+# ---- cuối tệp: gắn đơn vị cho từng hàm sinh câu (loi() dùng để đổi mã cũ -> mới). Không thêm mã nguồn phía dưới dòng này. ----
+for _ten in [n for n, v in list(globals().items()) if _re.match(r"L10_C4_B\d+_(?:NB|TH|VDC|VD)\d{3}", n) and callable(v)
+             and n not in _HAM_MA_MOI]:
+	globals()[_ten] = _gan_don_vi(_ten, globals()[_ten])
+
+
+# ----- MÃ LỖI (cô Lan 29/12/2026): xem gan_ma.py, bảng data/ma_loi/L10_C4.json -----
+gan_ma.ap_dung(globals(), r"^L10_C4_.*_\d\d$")
+
+
+# ----- CLAUDE 29/12/2026 (co Lan): doi cau dan ngau nhien ngay trong ID, xem cach_hoi_chung.py -----
+from cach_hoi_chung import ap_dung_chung
+
+ap_dung_chung(globals(), r"^L10_C4_.*_\d\d$")

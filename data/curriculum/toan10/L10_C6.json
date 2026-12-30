@@ -124,7 +124,17 @@
       "gia_tri_nho_nhat",
       "do_thi_ham_so"
     ],
-    "difficulty_rank": 2
+    "difficulty_rank": 2,
+    "dang_luyen_tap_them": [
+      {
+        "mo_ta": "Giá trị lớn nhất, nhỏ nhất của hàm số bậc hai trên một đoạn (bài đại số, không đọc từ đồ thị)",
+        "mapping_id": [
+          "L10_C6_B15_TH091_MC_B",
+          "L10_C6_B15_TH091_SA_B"
+        ]
+      }
+    ],
+    "ghi_chu_luyen_tap_them": "Các dạng trong dang_luyen_tap_them là LUYỆN TẬP THÊM, không có trong yêu cầu cần đạt của Bộ. Mapping ghi \"ngoai_yccd\": true; khi vào đề, hệ thống cảnh báo để giáo viên quyết định giữ hay bỏ."
   },
   {
     "id": "L10_C6_B15_VD092",
@@ -312,7 +322,17 @@
       "tam_thuc_bac_hai",
       "xet_dau"
     ],
-    "difficulty_rank": 2
+    "difficulty_rank": 2,
+    "dang_luyen_tap_them": [
+      {
+        "mo_ta": "Tìm tham số m để tam thức bậc hai luôn dương",
+        "mapping_id": [
+          "L10_C6_B17_TH100_MC_B",
+          "L10_C6_B17_TH100_SA_B"
+        ]
+      }
+    ],
+    "ghi_chu_luyen_tap_them": "Các dạng trong dang_luyen_tap_them là LUYỆN TẬP THÊM, không có trong yêu cầu cần đạt của Bộ. Mapping ghi \"ngoai_yccd\": true; khi vào đề, hệ thống cảnh báo để giáo viên quyết định giữ hay bỏ."
   },
   {
     "id": "L10_C6_B17_TH101",

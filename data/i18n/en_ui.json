@@ -1160,5 +1160,16 @@
  ", Gemini sửa xong thì dán code mới và gửi lại; nội dung đã dán vẫn giữ nguyên trên trang.": "; when Gemini has fixed it, paste the new code and submit again. What you pasted stays on the page.",
  ", đưa lời nhắn đó cho Gemini sửa, rồi gửi bài mới.": ", give that message to Gemini to fix, then submit a new entry.",
  ", Gemini sửa xong thì dán code mới và bấm lại": ", and when Gemini has fixed it, paste the new code and click again",
- "Đọc lời nhắn của người duyệt ở bảng cuối trang Gửi dạng, nhờ Gemini sửa theo lời nhắn rồi gửi bài mới.": "Read the message from the reviewer in the table at the bottom of the Submit a question type page, ask Gemini to fix it accordingly, then submit a new entry."
+ "Đọc lời nhắn của người duyệt ở bảng cuối trang Gửi dạng, nhờ Gemini sửa theo lời nhắn rồi gửi bài mới.": "Read the message from the reviewer in the table at the bottom of the Submit a question type page, ask Gemini to fix it accordingly, then submit a new entry.",
+ "Năng lực từng chương": "Mastery by chapter",
+ "Bảng mã lỗi": "Error code table",
+ "Không có mã lỗi nào khớp.": "No matching error code.",
+ "Lỗi chung cho mọi chương": "Errors common to all chapters",
+ "Lỗi của học sinh": "Student error",
+ "Mã hoặc tên lỗi": "Code or error name",
+ "Loại": "Type",
+ "Mã": "Code",
+ "Tìm": "Search",
+ "Cách sửa": "How to fix it",
+ "Mã đầy đủ gồm mã năng lực và hai chữ số cuối là số thứ tự lỗi. Hai chữ số cuối từ 80 trở lên, hoặc 00, là lỗi chung: xem bảng cuối trang.": "A full code is the competency code followed by a two-digit error number. Numbers from 80 up, and 00, are common errors: see the last table on this page."
 }

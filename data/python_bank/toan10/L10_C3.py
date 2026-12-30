@@ -1256,6 +1256,20 @@ def L10_C3_B6_VD036_TL_B_01(socau, dong=1):
 
 # ---- Toa do M tren nua duong tron don vi -> gia tri luong giac ----
 # (ten cu cua co: K10_3_3_1_1_H)
+def _rut_can_chuoi(t):
+    """Rút gọn mọi căn bậc hai của số nguyên trong chuỗi: sqrt(16) -> 4, sqrt(12) -> 2sqrt(3)."""
+    def doi(m):
+        n, k = int(m.group(1)), 1
+        for d in range(int(math.isqrt(n)), 1, -1):
+            if n % (d * d) == 0:
+                n, k = n // (d * d), d
+                break
+        if n == 1:
+            return str(k)
+        return ("" if k == 1 else str(k)) + r"\sqrt{%d}" % n
+    return re.sub(r"\\sqrt\{(\d+)\}", doi, t)
+
+
 def L10_C3_B5_NB029_MC_B_01(socau, dang=1):
     gt = []
     dem = len(gt)
@@ -1372,16 +1386,11 @@ def L10_C3_B5_NB029_MC_B_01(socau, dang=1):
                 \\item $x_M = {x_coord}$
                 \\item $y_M = {y_coord}$
             \\end{{itemize}}
-            Giá trị cần tìm là ${gtlg} \\widehat{{ xOM }}$.
-            \\begin{{itemize}}
-                \\item Nếu cần tính $\\cos \\widehat{{ xOM }}$, ta lấy $x_M = {dapso_cos}$.
-                \\item Nếu cần tính $\\sin \\widehat{{ xOM }}$, ta lấy $y_M = {dapso_sin}$.
-            \\end{{itemize}}
-            Do đó, ${gtlg} \\widehat{{ xOM }} = {dapso}$.
+            Vậy ${gtlg} \\widehat{{ xOM }} = {dapso}$.
         """
 
         cauTN += MC_SA_answer_const(debai, dapso, dsnhieu, giai, 0, 0, dang)
-    return cauTN
+    return _rut_can_chuoi(cauTN)
 
 
 
@@ -1517,7 +1526,7 @@ def L10_C3_B5_NB029_MC_C_01(socau, dang=1):
         """
 
         cauTN += MC_SA_answer_const(debai, dapso, dsnhieu, giai, 0, 0, dang)
-    return cauTN
+    return _rut_can_chuoi(cauTN)
 
 
 
@@ -1577,34 +1586,34 @@ def L10_C3_B6_TH032_MC_A_02(socau, dang=1):
     for v in gt:
         a, b, C, c, c_sai1, c_sai2, c_sai3 = v
 
+        vn = lambda x, k=2: ("%.{}f".format(k) % x).replace('.', '{,}')
         # Định dạng đề bài
         debai = f"""
-        Cho tam giác $ABC$ có $\\widehat{{ C }} = {C} ^\\circ$ và các cạnh $AC = {a}$, $BC = {b}$. Tính độ dài cạnh $AB$.
+        Cho tam giác $ABC$ có $\\widehat{{ C }} = {C} ^\\circ$ và các cạnh $AC = {a}$, $BC = {b}$. Tính độ dài cạnh $AB$ (làm tròn kết quả đến hàng phần trăm).
         """
 
         # Định dạng đáp án và các nhiễu (dạng chuỗi đầy đủ)
-        dapso = f"AB \\approx {c}"
-        nhieu1 = f"AB \\approx {c_sai1}"
-        nhieu2 = f"AB \\approx {c_sai2}"
-        nhieu3 = f"AB \\approx {c_sai3}"
+        dapso = f"AB \\approx {vn(c)}"
+        nhieu1 = f"AB \\approx {vn(c_sai1)}"
+        nhieu2 = f"AB \\approx {vn(c_sai2)}"
+        nhieu3 = f"AB \\approx {vn(c_sai3)}"
 
         # Chuẩn bị dsnhieu cho hàm gọi
         dsnhieu = [nhieu1, nhieu2, nhieu3]
 
         # Lời giải
-        cos_C_giai = round(math.cos(C * math.pi / 180), 4)
-        c_square_giai = round(c ** 2, 2)
+        cos_C_giai = vn(math.cos(C * math.pi / 180), 4)
+        c_square_giai = vn(a * a + b * b - 2 * a * b * math.cos(C * math.pi / 180))
 
         giai = f"""
-        Áp dụng Định lí Cosin cho tam giác $ABC$ để tính độ dài cạnh $AB$ (tức cạnh $c$) với góc $\\widehat{{ C }}$ và hai cạnh $AC=b={a}$, $BC=a={b}$.
+        Áp dụng định lí côsin cho tam giác $ABC$ để tính độ dài cạnh $AB$ (tức cạnh $c$) với góc $\\widehat{{ C }}$ và hai cạnh $AC=b={a}$, $BC=a={b}$.
         Công thức: $c^2 = a^2 + b^2 - 2ab \\cos C$.
         Với $a={b}$, $b={a}$, $C = {C}^\\circ$, ta có:
         \\[AB^2 = {b}^2 + {a}^2 - 2 \\cdot {b} \\cdot {a} \\cdot \\cos({C}^\\circ)\\]
         \\[AB^2 = {b ** 2 + a ** 2} - {2 * a * b} \\cdot \\cos({C}^\\circ)\\]
-        Sử dụng $\\cos({C}^\\circ) \\approx {cos_C_giai}$, ta tính được:
+        Bấm máy tính cầm tay ($\\cos {C}^\\circ \\approx {cos_C_giai}$) ta được:
         \\[AB^2 \\approx {c_square_giai}\\]
-        \\[AB = \\sqrt{{AB^2}} \\approx {c}\\]
-        Vậy độ dài cạnh $AB$ xấp xỉ ${c}$.
+        Vậy $AB \\approx {vn(c)}$.
         """
 
         # Chuyển đáp số và nhiễu thành giá trị số đơn thuần (String) để hàm MC_SA_answer_const xử lý.
@@ -1649,10 +1658,10 @@ def L10_C3_B6_VD036_MC_B_01(socau, dang=1):
         c_sai3_val = round(b * math.sin(C_rad) + b, 2)
 
         # Chuyển sang chuỗi và thay thế dấu thập phân
-        c = str(c_val).replace('.', ',')
-        c_sai1 = str(c_sai1_val).replace('.', ',')
-        c_sai2 = str(c_sai2_val).replace('.', ',')
-        c_sai3 = str(c_sai3_val).replace('.', ',')
+        c = ('%.2f' % c_val).replace('.', ',')
+        c_sai1 = ('%.2f' % c_sai1_val).replace('.', ',')
+        c_sai2 = ('%.2f' % c_sai2_val).replace('.', ',')
+        c_sai3 = ('%.2f' % c_sai3_val).replace('.', ',')
 
         v = [b, A, C, B, c, c_sai1, c_sai2, c_sai3]
 
@@ -1701,7 +1710,7 @@ def L10_C3_B6_VD036_MC_B_01(socau, dang=1):
 
         # 5. Định dạng đề bài
         debai = f"""
-        Để đo khoảng cách từ $A$ đến $B$ ngang qua một đầm lầy, người ta chọn điểm $C$ như hình. Người ta đo được khoảng cách từ $A$ đến $C$ bằng ${b}$ m. Và biết rằng từ điểm $A$ nhìn hai điểm $B$ và $C$ dưới một góc bằng $ {A} ^\\circ$, từ điểm $C$ nhìn hai điểm $A$ và $B$ dưới một góc bằng $ {C} ^\\circ$. Tính khoảng cách từ $A$ đến $B$.
+        Để đo khoảng cách từ $A$ đến $B$ ngang qua một đầm lầy, người ta chọn điểm $C$ như hình. Người ta đo được khoảng cách từ $A$ đến $C$ bằng ${b}$ m. Và biết rằng từ điểm $A$ nhìn hai điểm $B$ và $C$ dưới một góc bằng $ {A} ^\\circ$, từ điểm $C$ nhìn hai điểm $A$ và $B$ dưới một góc bằng $ {C} ^\\circ$. Tính khoảng cách từ $A$ đến $B$ (làm tròn kết quả đến hàng phần trăm).
         """
 
         # 6. Định dạng đáp án và nhiễu (chỉ là giá trị số xấp xỉ)
@@ -1723,9 +1732,7 @@ def L10_C3_B6_VD036_MC_B_01(socau, dang=1):
         Thay các giá trị đã biết ($AC=b={b}$, $\\widehat{{B}}={B}^\\circ$, $\\widehat{{C}}={C}^\\circ$):
         \\[AB = \\dfrac{{AC \\cdot \\sin C}}{{\\sin B}} = \\dfrac{{{b} \\cdot \\sin({C}^\\circ)}}{{\\sin({B}^\\circ)}}\\]
 
-        \\textbf{{Bước 3: Tính toán}}
-        \\[AB \\approx \\dfrac{{{b} \\cdot {round(math.sin(C_rad), 4)}}}{{{round(math.sin(B_rad), 4)}}} \\approx {c} \\mathrm{{~m}}\\]
-        Vậy khoảng cách từ $A$ đến $B$ xấp xỉ ${c}$ m.
+        Bấm máy tính cầm tay (chế độ độ) và làm tròn đến hàng phần trăm: khoảng cách từ $A$ đến $B$ xấp xỉ ${c}$ m.
         """
 
         # Sử dụng MC_SA_answer_const với tham số dothi_de
@@ -1790,11 +1797,12 @@ def L10_C3_B6_VD036_MC_C_01(socau, dang=1):
 
         # ---- Format giá trị ----
         def f(x):
-            return str(round(x, 2)).replace('.', ',')
+            return ("%.2f" % x).rstrip('0').rstrip('.').replace('.', ',')
 
         a, b, c = f(a_val), f(b_val), f(c_val)
         b_square = f(b_square_val)
         cos_B_str = f(cos_B)
+        bang_a, bang_c = ["=" if abs(x - round(x, 2)) < 1e-9 else r"\approx" for x in (a_val, c_val)]
         t1_h_str, t2_h_str = f(t1_h), f(t2_h)
 
         z_sai1 = f(math.sqrt(a_val ** 2 + c_val ** 2))
@@ -1815,8 +1823,8 @@ def L10_C3_B6_VD036_MC_C_01(socau, dang=1):
 
         \\textbf{{Bước 1. Tính độ dài các cạnh}}
         \\begin{{itemize}}
-        \\item $AB = c = {vt1} \\cdot {t1_h_str} = {c} \\mathrm{{~(km)}}$
-        \\item $BC = a = {vt2} \\cdot {t2_h_str} = {a} \\mathrm{{~(km)}}$
+        \\item $AB = c = {vt1} \\cdot \\dfrac{{{t1}}}{{60}} {bang_c} {c} \\mathrm{{~(km)}}$
+        \\item $BC = a = {vt2} \\cdot \\dfrac{{{t2}}}{{60}} {bang_a} {a} \\mathrm{{~(km)}}$
         \\end{{itemize}}
 
         \\textbf{{Bước 2. Xác định góc $\\widehat{{ABC}}$}}
@@ -1827,7 +1835,7 @@ def L10_C3_B6_VD036_MC_C_01(socau, dang=1):
         \\textbf{{Bước 3. Áp dụng định lí Cosin}}
         \\[AC^2 = AB^2 + BC^2 - 2AB \\cdot BC \\cdot \\cos(\\widehat{{ABC}})\\]
         Thay số:
-        \\[AC^2 = {c}^2 + {a}^2 - 2 \\cdot {c} \\cdot {a} \\cdot \\cos({Goc_B_deg}^\\circ)\\]
+        \\[AC^2 \\approx {c}^2 + {a}^2 - 2 \\cdot {c} \\cdot {a} \\cdot \\cos({Goc_B_deg}^\\circ)\\]
         Với $\\cos({Goc_B_deg}^\\circ) \\approx {cos_B_str}$, ta được:
         \\[AC^2 \\approx {b_square}\\]
         \\[AC = \\sqrt{{AC^2}} \\approx {b} \\mathrm{{~(km)}}\\]
@@ -2801,7 +2809,7 @@ def L10_C3_B6_TH035_SA_A_01(socau, dang=2):
                 r"\left(%s\right) = %d$, nên $BC = %d$.\\ "
                 r"Lại theo định lí côsin:\\ "
                 r"$\cos B = \dfrac{BC^{2} + AB^{2} - AC^{2}}{2\cdot BC\cdot AB} "
-                r"= \dfrac{%d + %d - %d}{2\cdot %d\cdot %d} = %s$.\\ "
+                r"= \dfrac{%d + %d - %d}{2\cdot %d\cdot %d} \approx %s$.\\ "
                 r"Suy ra $\widehat{B} \approx %s^{\circ}$."
                 % (b, c, b, c, _L(Rational(1, 2) if A == 60 else Rational(-1, 2)), a2, a,
                    a * a, c * c, b * b, a, c, _xx(cos_B, 4), _xx(gocB, 1)))
@@ -2849,6 +2857,9 @@ def L10_C3_TF_D_01(socau, socot=1):
         doi, ke, huyen = random.choice(BO_BA_THAP_PHAN)
         x0, y0 = -ke / huyen, doi / huyen          # lay diem o goc phan tu thu hai
         tan0 = y0 / x0
+        # tang, côtang có thể là số thập phân vô hạn (-7/24, -4/3): viết phân số, không viết dấu "=" với số làm tròn
+        vt = lambda tu, mau: _xx(tu / mau) if abs(round(tu / mau, 2) - tu / mau) < 1e-9 else _tri(Rational(tu, mau))
+        TAN, TAN_D, COT, COT_D = vt(-doi, ke), vt(doi, ke), vt(-ke, doi), vt(ke, doi)
 
         debai = (r"Trong mặt phẳng toạ độ $Oxy$, điểm $M\left(x_{0}; y_{0}\right)$ thuộc nửa "
                  r"đường tròn đơn vị, với $x_{0} = %s$ và $y_{0} = %s$. "
@@ -2867,13 +2878,13 @@ def L10_C3_TF_D_01(socau, socot=1):
                r"Sai. Đó là hoành độ, tức côsin. Sin bằng $%s$." % _xx(y0))]
 
         # c) VD - phai lap ti so tu hai toa do
-        y3 = [(r"{\True $\tan\widehat{xOM} = %s$}" % _xx(tan0),
+        y3 = [(r"{\True $\tan\widehat{xOM} = %s$}" % TAN,
                r"$\tan\widehat{xOM} = \dfrac{\sin\widehat{xOM}}{\cos\widehat{xOM}} "
                r"= \dfrac{y_{0}}{x_{0}} = \dfrac{%s}{%s} = %s$."
-               % (_xx(y0), _xx(x0), _xx(tan0))),
-              (r"{$\tan\widehat{xOM} = %s$}" % _xx(-tan0),
+               % (_xx(y0), _xx(x0), TAN)),
+              (r"{$\tan\widehat{xOM} = %s$}" % TAN_D,
                r"Sai ở dấu. Vì $x_{0} < 0$ và $y_{0} > 0$ nên $\tan\widehat{xOM}$ \textbf{âm}, "
-               r"bằng $%s$." % _xx(tan0))]
+               r"bằng $%s$." % TAN)]
 
         # d) VDC - diem doi xung, phai suy ra quan he hai goc bu nhau
         y4 = [(r"{\True Gọi $N$ là điểm đối xứng với $M$ qua trục $Oy$. "
@@ -2899,12 +2910,11 @@ def L10_C3_TF_D_01(socau, socot=1):
         _tf_them(y2, [(r"$\cos\widehat{xOM} = %s$" % _xx(x0), ly2), (r"$\sin^{2}\widehat{xOM} = %s$" % _xx(y0 * y0, 4), ly2)],
                  [(r"$\cos\widehat{xOM} = %s$" % _xx(-x0), "Sai dấu. " + ly2), (r"$\sin\widehat{xOM} = %s$" % _xx(-y0), "Sai dấu. " + ly2),
                   (r"$\cos\widehat{xOM} = %s$" % _xx(y0), "Nhầm hoành độ với tung độ. " + ly2)])
-        cot0 = x0 / y0
-        ly3 = (r"$\tan\widehat{xOM} = \dfrac{y_{0}}{x_{0}} \approx %s$, $\cot\widehat{xOM} = \dfrac{x_{0}}{y_{0}} \approx %s$."
-               % (_xx(tan0, 4), _xx(cot0, 4)))
-        _tf_them(y3, [(r"$\cot\widehat{xOM} = %s$" % _xx(cot0), ly3), (r"$\tan\widehat{xOM} < 0$", ly3)],
-                 [(r"$\cot\widehat{xOM} = %s$" % _xx(tan0), "Nhầm $\\cot$ với $\\tan$. " + ly3), (r"$\cot\widehat{xOM} = %s$" % _xx(-cot0), "Sai dấu. " + ly3),
-                  (r"$\tan\widehat{xOM} = %s$" % _xx(cot0), "Đảo tử và mẫu. " + ly3), (r"$\tan\widehat{xOM} > 0$", ly3)])
+        ly3 = (r"$\tan\widehat{xOM} = \dfrac{y_{0}}{x_{0}} = %s$, $\cot\widehat{xOM} = \dfrac{x_{0}}{y_{0}} = %s$."
+               % (TAN, COT))
+        _tf_them(y3, [(r"$\cot\widehat{xOM} = %s$" % COT, ly3), (r"$\tan\widehat{xOM} < 0$", ly3)],
+                 [(r"$\cot\widehat{xOM} = %s$" % TAN, "Nhầm $\\cot$ với $\\tan$. " + ly3), (r"$\cot\widehat{xOM} = %s$" % COT_D, "Sai dấu. " + ly3),
+                  (r"$\tan\widehat{xOM} = %s$" % COT, "Đảo tử và mẫu. " + ly3), (r"$\tan\widehat{xOM} > 0$", ly3)])
         ly4 = (r"$N$ đối xứng với $M$ qua $Oy$ nên $N\left(-x_{0}; y_{0}\right)$: $\sin\widehat{xON} = \sin\widehat{xOM}$, "
                r"$\cos\widehat{xON} = -x_{0} = %s$, $\tan\widehat{xON} = -\tan\widehat{xOM}$; hai góc $\widehat{xOM}$, $\widehat{xON}$ bù nhau." % _xx(-x0))
         nd = r"Gọi $N$ là điểm đối xứng với $M$ qua trục $Oy$. Khi đó %s"
@@ -5035,7 +5045,9 @@ def _tri(v):
     if v == 0:
         return "0"
     if float(v) < 0:
-        return "-" + _gon(-v)
+        t = _gon(-v)
+        # -v là tổng hai số hạng, không phải phân số (vd 1 + \\sqrt{3}): đặt dấu trừ ra trước mà thiếu ngoặc là SAI giá trị
+        return "-" + t if t.startswith(r"\dfrac") or not re.search(r"[+-]", t) else re.sub(r"^- ", "-", _L(expand(v)))
     return _gon(v)
 
 
@@ -5075,8 +5087,14 @@ def L10_C3_B5_NB029_MC_A_03(socau, dang=1):
         if w1 is not None and w2 is not None:
             ung.append(simplify(w1 + dau * w2))
         dung = _tri(tong)
-        nhieu = _ba_nhieu(dung, [_tri(x) for x in ung],
-                          buoc=lambda t: _tri(tong + t))
+        # so theo GIÁ TRỊ: cùng một số có thể viết hai cách (\sqrt{3} - 1 và -1 + \sqrt{3}) thì chỉ giữ một
+        khac, da = [], [float(tong)]
+        for x in ung:
+            if min(abs(float(x) - v) for v in da) > 1e-9:
+                khac.append(x)
+                da.append(float(x))
+        nhieu = _ba_nhieu(dung, [_tri(x) for x in khac],
+                          buoc=lambda t: _tri(tong + t + 1))
         debai = r"Giá trị của $%s$ bằng" % bt
         giai = (r"Tra bảng giá trị lượng giác của các góc đặc biệt (hoặc dùng máy tính cầm tay):"
                 r" $\%s %s = %s$, $\%s %s = %s$." % (h1, _goc(d1), _L(v1), h2, _goc(d2), _L(v2))
@@ -7726,6 +7744,19 @@ def _tf_so(mau, v, n, ly, sai, dv="", bdt=None, tu=("lớn hơn", "nhỏ hơn"),
     return dung, sai_ds
 
 
+def _ta_co(v, vf):
+    """Câu "Ta có <giá trị> ≈ <số thập phân>": bỏ khi giá trị là số nguyên, dùng dấu bằng khi đúng bằng."""
+    tp = _x1(vf, 3)
+    if abs(vf - round(vf)) < 1e-9:
+        return ""
+    if abs(vf * 1000 - round(vf * 1000)) < 1e-7:
+        while tp.endswith("0"):
+            tp = tp[:-1]
+        return r" Ta có $%s = %s$." % (_L(v), tp)
+    return r" Ta có $%s \approx %s$." % (_L(v), tp)
+
+
+
 def _tf_ct(mau, v, ly, sai, them=()):
     r"""Phát biểu đúng / sai cho MỘT giá trị chính xác v (sympy).
     mau : chuỗi có một %s cho giá trị LaTeX, ví dụ r"$\cos\alpha = %s$".
@@ -7753,13 +7784,13 @@ def _tf_ct(mau, v, ly, sai, them=()):
         mau_xx = mau.replace("bằng $%s$", "xấp xỉ $%s$")
     hang = " (làm tròn đến hàng phần trăm)"
     if mau_xx and not v.is_Integer and _so_thap_phan_gon(v) is None and _xa_bien(vf, 2) and _x1(vf, 2).rstrip("0").rstrip(",") != _L(v):
-        dung.append((mau_xx % _x1(vf, 2) + hang, ly + r" Ta có $%s \approx %s$." % (_L(v), _x1(vf, 3))))
+        dung.append((mau_xx % _x1(vf, 2) + hang, ly + _ta_co(v, vf)))
         for w, ghi in sai_ok:
             if w.is_real and _x1(float(w), 2) != _x1(vf, 2):
                 sai_ds.append((mau_xx % _x1(float(w), 2) + hang, (ghi.rstrip(".") + ". " if ghi else "") + ly))
     bd = _tf_mau_bdt(mau)
     if bd and abs(vf) > 1e-9:
-        d_, s_ = _tf_bdt(bd[0], vf, ly + r" Ta có $%s \approx %s$." % (_L(v), _x1(vf, 3)), tu=bd[1])
+        d_, s_ = _tf_bdt(bd[0], vf, ly + _ta_co(v, vf), tu=bd[1])
         dung += d_
         sai_ds += s_
     return dung, sai_ds
@@ -8967,7 +8998,7 @@ def L10_C3_B5_TH030_SA_N_02(socau, dang=2):
         giai = (r"$S_{\triangle AOM} = \dfrac{1}{2}\cdot OA\cdot y_M = \dfrac{1}{2}y_M$ nên "
                 r"$y_M = 2\cdot %s = %s$, tức $\sin\widehat{xOM} = %s$."
                 % (_so_thap_phan_gon(S), _so_thap_phan_gon(sn), _so_thap_phan_gon(sn)) + "\\\\\n" +
-                r"$\cos^{2}\widehat{xOM} = 1 - \sin^{2}\widehat{xOM} = %s$." % _so_thap_phan_gon(cs ** 2)
+                r"$\cos^{2}\widehat{xOM} = 1 - \sin^{2}\widehat{xOM} = %s$." % _so_thap_phan_gon(cs ** 2, 7)
                 + "\\\\\n" +
                 r"$M$ nằm bên %s trục tung nên $x_M %s 0$. Vậy $\cos\widehat{xOM} = %s$."
                 % (phia, "<" if dau < 0 else ">", dap))
@@ -13051,9 +13082,9 @@ def _ts_bom():
              r"tối đa $%d$ m. Để đơn giản, ta bỏ qua các đoạn ống đi ngang và coi ống bám thẳng theo sườn dốc từ chân dốc $A$ lên "
              r"đỉnh $C$ của một ngọn núi cao $%d$ m so với chân dốc ($BC = %d$ m, $B$ là hình chiếu của $C$ trên mặt phẳng ngang "
              r"qua $A$), sườn núi nghiêng $%s$ so với mặt phẳng ngang (hình vẽ)." % (h, H, H, _goc(al)))
-    ga = (r"Mỗi trạm bơm đẩy xăng lên cao thêm tối đa $%d$ m nên cần $\dfrac{%d}{%d} \approx %s$ trạm; số trạm là số nguyên nên "
+    ga = (r"Mỗi trạm bơm đẩy xăng lên cao thêm tối đa $%d$ m nên cần $\dfrac{%d}{%d} %s %s$ trạm; số trạm là số nguyên nên "
           r"cần ít nhất $%d$ trạm bơm (với $%d$ trạm chỉ đẩy lên được tối đa $%d$ m, nhỏ hơn $%d$ m)."
-          % (h, H, h, _xx(H / h, 2), n, n - 1, (n - 1) * h, H))
+          % (h, H, h, "=" if abs(round(H / h, 2) - H / h) < 1e-9 else r"\approx", _xx(H / h, 2), n, n - 1, (n - 1) * h, H))
     gb = (r"Trong tam giác $ABC$ vuông tại $B$: $\sin\widehat{BAC} = \dfrac{BC}{AC}$, suy ra "
           r"$AC = \dfrac{BC}{\sin %s} = \dfrac{%d}{\sin %s} \approx %d$ m. Đây là độ dài \textbf{tối thiểu}, vì thực tế ống còn "
           r"có các đoạn đi ngang theo hình bậc thang." % (_goc(al), H, _goc(al), _lt(AC)))
@@ -14862,7 +14893,7 @@ def _ms_q(c, ten):
         X = ten[4]
         g = _ms_goc_t(t, X)
         v = cs[X]
-        ly = (r"Từ $\cos %s = %s$ suy ra $\widehat{%s} = \arccos\left(%s\right) \approx %s^{\circ}$ (bấm máy tính cầm tay, chế độ độ)." % (X, _L(v), X, _L(v), _x1(g, 2)))
+        ly = (r"Từ $\cos %s = %s$ suy ra $\widehat{%s} \approx %s^{\circ}$ (bấm máy tính cầm tay, chế độ độ)." % (X, _L(v), X, _x1(g, 2)))
         sai = [(180 - g, "Nhầm với góc bù"), (math.degrees(math.asin(float(sn[X]))) if cs[X] < 0 else 90 - g, "Dùng nhầm $\\sin$ thay cho $\\cos$"), (g / 2, "Chia thừa cho 2")]
         q.update(v=g, ly=ly, sai=[(w, l) for w, l in sai if 0 < w < 180], xap=True, goc=True, n=1)
         return q
@@ -18182,3 +18213,9 @@ def L10_C3_B6_VD036_SA_B_02(socau, dang=2):
         ung = [_xx(d * _sin_d(A if toi_a else B) / _sin_d(C), 1), _xx(d * _sin_d(goc_doi), 1), _xx(d * _sin_d(C) / _sin_d(goc_doi), 1), _xx(kq + 1, 1)]
         cau += MC_SA_answer_const(debai, dap, ung, giai, _hinh_dao_giua_ho(A, B), 0, dang)
     return cau
+
+
+# ----- CLAUDE 29/12/2026 (co Lan): doi cau dan ngau nhien ngay trong ID, xem cach_hoi_chung.py -----
+from cach_hoi_chung import ap_dung_chung
+
+ap_dung_chung(globals(), r"^L10_C3_.*_\d\d$")

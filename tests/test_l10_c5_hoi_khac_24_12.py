@@ -154,3 +154,15 @@ def test_tf_a_02_doi_sang_so_diem():
         assert dung == bool(m.group(1)), de
         thay[dung] += 1
     assert min(thay.values()) > 90
+
+
+# 30/12/2026: đề có thêm macro ẩn mã lỗi (gan_ma.py); test này đọc nguyên văn đề nên tắt mã, mã kiểm ở test_ma_loi_l10_gan_ma.py
+import gan_ma as _gan_ma  # noqa: E402
+import pytest as _pytest  # noqa: E402
+
+
+@_pytest.fixture(autouse=True)
+def _tat_ma():
+    _gan_ma.BAT = False
+    yield
+    _gan_ma.BAT = True

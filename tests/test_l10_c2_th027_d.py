@@ -110,3 +110,15 @@ def test_mapping_va_tu_sinh():
     assert not m["L10_C2_B4_TH027_SA_D"].get("ngoai_yccd")
     de = {_chay("SA", s).split(r"\shortans")[0] for s in range(100)}
     assert len(de) >= 95
+
+
+# 30/12/2026: đề có thêm macro ẩn mã lỗi (gan_ma.py); test này đọc nguyên văn đề nên tắt mã, mã kiểm ở test_ma_loi_l10_gan_ma.py
+import gan_ma as _gan_ma  # noqa: E402
+import pytest as _pytest  # noqa: E402
+
+
+@_pytest.fixture(autouse=True)
+def _tat_ma():
+    _gan_ma.BAT = False
+    yield
+    _gan_ma.BAT = True

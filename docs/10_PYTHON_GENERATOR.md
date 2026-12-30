@@ -253,3 +253,34 @@ Khi Request yêu cầu `generator_id = L10_C1_B1_VD014_MC_A` với `socau = 3`:
 - Một chương vẫn chỉ có một file Python (`L10_C1.py`, `L10_C2.py`...).
 - Generator Function không gọi AI, không đọc PPCT/Curriculum/Mapping,
   không sinh PDF/Web Test trực tiếp.
+
+---
+
+## Đổi câu dẫn ngẫu nhiên trong ID (cô Lan duyệt 29/12/2026)
+
+Mục đích: cùng một ID, cùng nội dung nhưng mỗi lần ra đề lời hỏi khác nhau, học sinh không thấy là câu đã làm. Không sinh thêm dạng, không gọi AI.
+
+| Tệp | Việc |
+|---|---|
+| `data/python_bank/cach_hoi.py` | Lớp riêng của L10_C6, L10_C7 (đổi câu dẫn, bối cảnh). |
+| `data/python_bank/cach_hoi_chung.py` | Lớp dùng chung cho mọi chương còn lại, Việt và Anh. Cuối tệp chương gọi `ap_dung_chung(globals(), r"^L11_C1_.*_\d\d$")`. |
+| `data/python_bank/mau_cau.py` | Bảng mẫu câu viết tay: `câu gốc \|\| cách khác \|\| cách khác`. `@1` là một công thức, `~1` là một cụm chữ. |
+
+Quy tắc:
+- Muốn thêm cách nói thì thêm vào dòng tương ứng trong `mau_cau.py`; mọi cách viết phải dùng đủ các ô `@`, `~` của câu gốc.
+- Lớp này không đụng số liệu, hình, phương án, đáp án, lời giải. Cách hỏi "... nào sau đây" chỉ dùng khi câu có phương án A, B, C, D.
+- Câu Đúng/Sai chưa có lời yêu cầu thì có thể kèm một lời ngẫu nhiên.
+- Khi chạy test tính toán, `tests/conftest.py` tắt lớp này (`cach_hoi_chung.BAT = False`).
+- Chương mới: thêm hai dòng `ap_dung_chung` ở cuối tệp, rồi chạy `tests/test_cach_hoi_chung.py`.
+
+## Câu nhận biết công thức đếm (cô Lan 29/12/2026)
+
+Không hỏi "bài toán nào là bài toán hoán vị / tình huống nào dùng quy tắc cộng". Phải hỏi công thức, hoặc cho số cụ thể và để phương án ở dạng chưa tính ($5!$, $A_5^3$, $C_5^3$, $5 + 7$, $5\cdot 7$). Bốn phương án phải khác giá trị nhau. Xem `L10_C8_B23_TH125`, `TH126`, `L10_C8_B24_NB131` đến `NB133`.
+
+## Nhiều tình huống trong một ID và quy tắc trình bày số (29/12/2026)
+
+- Chương 8 dùng khung `_cau8`, chương 9 dùng khung `_xs9`: mỗi ID có một danh sách tình huống, mỗi tình huống trả về đề, đáp số, phương án nhiễu, lời giải; MC và SA cùng chữ cái dùng CHUNG danh sách. Thêm tình huống mới thì thêm vào danh sách, không thêm ID.
+- Số đã làm tròn chỉ dùng "≈"; dấu "=" chỉ khi đúng bằng. Đề hỏi số gần đúng phải nói làm tròn đến hàng nào, đáp án giữ đủ chữ số thập phân của hàng đó (2,080 chứ không phải 2,08).
+- Trừ hoặc nhân với một số âm hay một tổng phải có ngoặc.
+- Phương án nhiễu phải khác đáp án về GIÁ TRỊ và về Ý NGHĨA (với số nguyên, "là số chẵn" tương đương "không phải là số lẻ").
+- Lặp để tìm số chưa dùng phải có đường thoát khi hết số.

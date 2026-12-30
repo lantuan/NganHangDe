@@ -77,6 +77,14 @@
     "cach_sua": "Mỗi cặp điểm phân biệt cho 2 vectơ: $n$ điểm cho $n(n-1)$ vectơ khác vectơ-không.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
+   },
+   "06": {
+    "loai": "KN",
+    "ten": "Nhớ sai định nghĩa vectơ, giá, vectơ-không",
+    "mo_ta": "Coi vectơ là đoạn thẳng thường, nhầm giá với đoạn thẳng hoặc độ dài.",
+    "cach_sua": "Vectơ là đoạn thẳng có hướng; giá là đường thẳng đi qua điểm đầu và điểm cuối; độ dài là khoảng cách giữa hai điểm ấy.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
    }
   }
  },
@@ -187,6 +195,46 @@
     "cach_sua": "Dời vectơ thứ hai để có điểm đầu trùng điểm cuối vectơ thứ nhất (hoặc dùng quy tắc hình bình hành cho hai vectơ chung gốc).",
     "bai_bo_tro": [],
     "ngoai_yccd": false
+   },
+   "05": {
+    "loai": "KN",
+    "ten": "Xác định sai tập hợp điểm từ đẳng thức độ dài vectơ",
+    "mo_ta": "Chưa rút gọn vế trái, vế phải về một vectơ.",
+    "cach_sua": "Rút gọn về $MP = MQ$ (đường trung trực của $PQ$) hoặc $MP = r$ (đường tròn tâm $P$, bán kính $r$).",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "06": {
+    "loai": "TT",
+    "ten": "Nhầm sin với cos khi phân tích trọng lực trên mặt dốc",
+    "mo_ta": "Dùng $P\\cos\\alpha$ hoặc $P\\tan\\alpha$ cho thành phần song song với mặt dốc.",
+    "cach_sua": "Trên mặt dốc nghiêng góc $\\alpha$: thành phần song song là $P\\sin\\alpha$, thành phần vuông góc là $P\\cos\\alpha$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "07": {
+    "loai": "DC",
+    "ten": "Trả lời thiếu bước cuối của bài toán",
+    "mo_ta": "Chưa trừ số người đã có, hoặc chỉ tính một trong hai trường hợp.",
+    "cach_sua": "Đọc lại câu hỏi: hỏi số bổ sung hay tổng số, hỏi phần chênh lệch hay từng giá trị.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "08": {
+    "loai": "DC",
+    "ten": "Bỏ qua góc nghiêng của mặt dốc",
+    "mo_ta": "Lấy cả trọng lực làm lực kéo.",
+    "cach_sua": "Kéo vật trên mặt dốc chỉ cần cân bằng thành phần song song với mặt dốc.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "09": {
+    "loai": "DC",
+    "ten": "Bỏ qua góc giữa dây kéo và mặt dốc",
+    "mo_ta": "Coi mọi lực kéo cùng phương với mặt dốc.",
+    "cach_sua": "Chỉ thành phần của lực kéo song song với mặt dốc mới có tác dụng kéo vật lên.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
    }
   }
  },
@@ -263,6 +311,14 @@
     "cach_sua": "Sắp xếp lại để các vectơ nối tiếp: $\\overrightarrow{AB} + \\overrightarrow{BC} + \\overrightarrow{CD} + \\overrightarrow{DA} = \\overrightarrow{AA} = \\vec{0}$.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
+   },
+   "04": {
+    "loai": "KN",
+    "ten": "Nhầm tên các tính chất của phép cộng vectơ",
+    "mo_ta": "Nhầm tính chất giao hoán, kết hợp, cộng với vectơ-không.",
+    "cach_sua": "Giao hoán: đổi chỗ hai số hạng. Kết hợp: đổi cách nhóm. Cộng với vectơ-không: kết quả không đổi.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
    }
   }
  },
@@ -295,6 +351,22 @@
     "ten": "Bỏ qua trường hợp $k=0$ hoặc $\\vec{a}=\\vec{0}$",
     "mo_ta": "Cho rằng $k\\cdot \\vec{a}$ luôn khác vectơ-không.",
     "cach_sua": "$k\\cdot \\vec{a} = \\vec{0}$ khi $k=0$ hoặc $\\vec{a} = \\vec{0}$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "04": {
+    "loai": "KN",
+    "ten": "Cộng, trừ trực tiếp độ dài các vectơ",
+    "mo_ta": "Tính $\\left|h\\vec{u} + k\\vec{v}\\right|$ bằng tổng hai độ dài.",
+    "cach_sua": "Dựng vectơ tổng; khi $\\vec{u} \\perp \\vec{v}$ thì dùng định lí Pythagore.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "05": {
+    "loai": "TT",
+    "ten": "Quên khai căn",
+    "mo_ta": "Lấy tổng bình phương làm độ dài.",
+    "cach_sua": "Tính bình phương độ dài xong phải lấy căn bậc hai.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    }
@@ -548,6 +620,22 @@
     "cach_sua": "Toạ độ điểm $M$ là toạ độ của vectơ $\\overrightarrow{OM}$; toạ độ $\\overrightarrow{AB}$ phải tính bằng hiệu.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
+   },
+   "05": {
+    "loai": "TD",
+    "ten": "Đổi chỗ hoành độ và tung độ",
+    "mo_ta": "Viết hoặc đọc sai thứ tự toạ độ.",
+    "cach_sua": "Hoành độ viết trước, tung độ viết sau.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "06": {
+    "loai": "KN",
+    "ten": "Lập sai đẳng thức vectơ của hình bình hành",
+    "mo_ta": "Dùng $\\overrightarrow{AB} = \\overrightarrow{CD}$ hoặc sai thứ tự đỉnh.",
+    "cach_sua": "$ABCD$ là hình bình hành khi $\\overrightarrow{AB} = \\overrightarrow{DC}$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
    }
   }
  },
@@ -596,6 +684,30 @@
     "ten": "Tìm đỉnh thứ tư của hình bình hành bằng toạ độ sai",
     "mo_ta": "Dùng $\\overrightarrow{AB} = \\overrightarrow{CD}$ thay cho $\\overrightarrow{AB} = \\overrightarrow{DC}$, hoặc không lập đủ hai phương trình.",
     "cach_sua": "$ABCD$ là hình bình hành $\\Leftrightarrow \\overrightarrow{AB} = \\overrightarrow{DC} \\Leftrightarrow (x_B - x_A = x_C - x_D$ và $y_B - y_A = y_C - y_D)$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "03": {
+    "loai": "TD",
+    "ten": "Đổi chỗ hai thành phần toạ độ hoặc hai hệ số",
+    "mo_ta": "Nhầm hoành độ với tung độ, nhầm hệ số của vectơ này với vectơ kia.",
+    "cach_sua": "Ghi rõ từng phương trình theo hoành độ, tung độ.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "04": {
+    "loai": "KN",
+    "ten": "Lấy ngược hệ số tỉ lệ của hai vectơ cùng phương",
+    "mo_ta": "Từ $\\vec{u} = k\\vec{v}$ lại viết $\\vec{v} = k\\vec{u}$.",
+    "cach_sua": "$\\vec{u} = k\\vec{v}$ thì $\\vec{v} = \\dfrac{1}{k}\\vec{u}$ với $k \\ne 0$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "05": {
+    "loai": "KN",
+    "ten": "Viết sai dạng toạ độ của điểm trên trục",
+    "mo_ta": "Điểm thuộc $Oy$ mà lấy tung độ bằng $0$.",
+    "cach_sua": "Điểm thuộc $Ox$ có dạng $\\left(x; 0\\right)$, thuộc $Oy$ có dạng $\\left(0; y\\right)$.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    }
@@ -664,6 +776,30 @@
     "cach_sua": "$D$ nằm giữa $B, C$: $\\overrightarrow{DB} = -\\dfrac{DB}{DC}\\overrightarrow{DC}$ (tỉ số theo độ dài); lập hệ thức vectơ có dấu rồi chuyển sang toạ độ.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
+   },
+   "04": {
+    "loai": "TT",
+    "ten": "Quên khai căn khi tính độ dài",
+    "mo_ta": "Lấy bình phương độ dài làm kết quả.",
+    "cach_sua": "$AB = \\sqrt{\\left(x_B - x_A\\right)^2 + \\left(y_B - y_A\\right)^2}$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "05": {
+    "loai": "TT",
+    "ten": "Lấy ngay hoành độ của điểm đã cho hoặc của trung điểm",
+    "mo_ta": "Không dùng điểm đối xứng hoặc hình chiếu.",
+    "cach_sua": "Hai điểm cùng phía với trục thì lấy đối xứng một điểm rồi nối; tổng vectơ thì đưa về trung điểm.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "06": {
+    "loai": "DC",
+    "ten": "Nhầm khoảng cách theo phương ngang với phương dọc",
+    "mo_ta": "Lấy hiệu hoành độ thay cho hiệu tung độ.",
+    "cach_sua": "Đường thẳng song song với $Ox$: khoảng cách là hiệu tung độ; song song với $Oy$: hiệu hoành độ.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
    }
   }
  },
@@ -687,6 +823,30 @@
     "ten": "Tính toạ độ điểm theo tỉ lệ khoảng cách sai",
     "mo_ta": "Dùng sai tỉ lệ khi điểm chia đoạn thẳng theo số khoảng bằng nhau.",
     "cach_sua": "Điểm chia $AB$ thành $n$ phần bằng nhau: toạ độ $= A + \\dfrac{k}{n}\\overrightarrow{AB}$; đếm số khoảng (không phải số điểm).",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "03": {
+    "loai": "TD",
+    "ten": "Đổi chỗ hoành độ và tung độ",
+    "mo_ta": "Viết hoặc tính nhầm toạ độ này với toạ độ kia.",
+    "cach_sua": "Tính riêng hoành độ, tung độ rồi viết đúng thứ tự.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "04": {
+    "loai": "TT",
+    "ten": "Quên nhân với thời gian",
+    "mo_ta": "Chỉ cộng một lần vectơ vận tốc.",
+    "cach_sua": "Sau $t$ giờ: $x = x_0 + v_1t$, $y = y_0 + v_2t$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "05": {
+    "loai": "TT",
+    "ten": "Quên cộng toạ độ điểm xuất phát",
+    "mo_ta": "Lấy độ dịch chuyển làm vị trí.",
+    "cach_sua": "Vị trí bằng điểm xuất phát cộng độ dịch chuyển.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    }
@@ -720,6 +880,14 @@
     "ten": "Sai định lí cosin",
     "mo_ta": "Quên hệ số 2 hoặc sai dấu: $a^2 = b^2 + c^2 + bc\\cos A$.",
     "cach_sua": "$a^2 = b^2 + c^2 - 2bc\\cos A$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "04": {
+    "loai": "DC",
+    "ten": "Trả lời nhầm đoạn thẳng",
+    "mo_ta": "Tính đúng nhưng trả lời độ dài của phần còn lại.",
+    "cach_sua": "Đối chiếu lại tên đoạn thẳng đề hỏi.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    }
@@ -805,6 +973,14 @@
     "cach_sua": "Dời hai vectơ về cùng một điểm đầu rồi xác định góc; hoặc phân tích theo hai vectơ có tích vô hướng đã biết.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
+   },
+   "05": {
+    "loai": "TT",
+    "ten": "Bỏ sót số hạng khi khai triển tích vô hướng",
+    "mo_ta": "Chỉ lấy một tích trong tổng.",
+    "cach_sua": "$\\overrightarrow{AM} \\cdot \\overrightarrow{BC}$: phân tích theo hai vectơ cạnh rồi nhân đủ các số hạng.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
    }
   }
  },
@@ -836,6 +1012,30 @@
     "ten": "Phân phối sai $\\vec{a}\\cdot(\\vec{b} + \\vec{c})$",
     "mo_ta": "Viết $\\vec{a}\\cdot(\\vec{b} + \\vec{c}) = \\vec{a}\\cdot \\vec{b} + \\vec{c}$, hoặc cho rằng $(\\vec{a}\\cdot \\vec{b})\\vec{c} = \\vec{a}(\\vec{b}\\cdot \\vec{c})$.",
     "cach_sua": "$\\vec{a}\\cdot(\\vec{b} + \\vec{c}) = \\vec{a}\\cdot \\vec{b} + \\vec{a}\\cdot \\vec{c}$. Tích vô hướng không có tính kết hợp.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "04": {
+    "loai": "CT",
+    "ten": "Quên bình phương trong $\\vec{a} \\cdot \\vec{a}$",
+    "mo_ta": "Viết $\\vec{a} \\cdot \\vec{a} = \\left|\\vec{a}\\right|$.",
+    "cach_sua": "$\\vec{a} \\cdot \\vec{a} = \\left|\\vec{a}\\right|^2$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "05": {
+    "loai": "KN",
+    "ten": "Cộng, trừ trực tiếp các độ dài",
+    "mo_ta": "Tính $\\left|3\\vec{a} - \\vec{b}\\right|$ bằng tổng hoặc hiệu hai độ dài.",
+    "cach_sua": "Bình phương rồi khai triển: $\\left|3\\vec{a} - \\vec{b}\\right|^2 = 9\\vec{a}^2 - 6\\vec{a} \\cdot \\vec{b} + \\vec{b}^2$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "06": {
+    "loai": "TT",
+    "ten": "Quên khai căn",
+    "mo_ta": "Lấy bình phương độ dài làm độ dài.",
+    "cach_sua": "Tính $\\left|\\vec{u}\\right|^2$ xong phải lấy căn bậc hai.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    }
@@ -871,6 +1071,30 @@
     "cach_sua": "$|\\vec{F}|^2 = F_1^2 + F_2^2 + 2F_1F_2\\cos\\alpha$, với $\\alpha$ là góc giữa hai vectơ lực đặt chung gốc.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
+   },
+   "05": {
+    "loai": "TT",
+    "ten": "Quên khai căn khi tính độ lớn hợp lực",
+    "mo_ta": "Lấy bình phương độ lớn làm kết quả.",
+    "cach_sua": "Tính $F^2$ xong phải lấy căn bậc hai.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "06": {
+    "loai": "CT",
+    "ten": "Sai công thức tính công",
+    "mo_ta": "Quên nhân cos hoặc dùng sai góc giữa lực và hướng chuyển động.",
+    "cach_sua": "$A = F \\cdot d \\cdot \\cos\\left(\\overrightarrow{F}, \\overrightarrow{d}\\right)$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "07": {
+    "loai": "DC",
+    "ten": "Bỏ sót một lực",
+    "mo_ta": "Chỉ tính công của một trong hai lực.",
+    "cach_sua": "Liệt kê đủ các lực rồi cộng công của từng lực.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
    }
   }
  },
@@ -902,6 +1126,30 @@
     "ten": "Chứng minh vuông góc, thẳng hàng bằng vectơ không đưa về điều kiện chuẩn",
     "mo_ta": "Không biến đổi về $\\vec{a}\\cdot \\vec{b} = 0$ hoặc $\\vec{a} = k\\vec{b}$.",
     "cach_sua": "Vuông góc: chứng minh $\\vec{a}\\cdot \\vec{b} = 0$. Thẳng hàng: chứng minh $\\overrightarrow{AB} = k\\overrightarrow{AC}$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "04": {
+    "loai": "KN",
+    "ten": "Nhận sai tập hợp điểm",
+    "mo_ta": "Nhầm tâm đường tròn, hoặc nhầm đường tròn với đường trung trực.",
+    "cach_sua": "Đưa đẳng thức về $MI^2 = k$: tập hợp là đường tròn tâm $I$, bán kính $\\sqrt{k}$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "05": {
+    "loai": "TT",
+    "ten": "Quên khai căn khi tìm bán kính",
+    "mo_ta": "Lấy $R^2$ làm bán kính.",
+    "cach_sua": "$MI^2 = k$ thì $R = \\sqrt{k}$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "06": {
+    "loai": "TT",
+    "ten": "Quên chia theo tỉ số chia cạnh",
+    "mo_ta": "Phân tích vectơ mà thiếu mẫu số.",
+    "cach_sua": "$M$ thuộc $BC$ với $BM : MC = m : n$ thì $\\overrightarrow{AM} = \\dfrac{n\\overrightarrow{AB} + m\\overrightarrow{AC}}{m + n}$.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    }

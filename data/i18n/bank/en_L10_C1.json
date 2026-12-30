@@ -1214,7 +1214,6 @@
  "r\"$\\overline{P}$ là mệnh đề %s\"": "r\"$\\overline{P}$ is a %s statement\"",
  "r\"$\\overline{P}$ là phủ định của $P$ nên có tính đúng sai ngược với $P$: $\\overline{P}$ \\textbf{%s}.\"": "r\"$\\overline{P}$ is the negation of $P$, so its truth value is opposite to that of $P$: $\\overline{P}$ is \\textbf{%s}.\"",
  "r\"$\\overline{Q}$ là mệnh đề %s\"": "r\"$\\overline{Q}$ is a %s statement\"",
- "r\"$\\pi \\approx 3{,}1416$ còn $\\dfrac{%d}{%d} = %s$\"": "r\"$\\pi \\approx 3{,}1416$ while $\\dfrac{%d}{%d} = %s$\"",
  "r\"$\\sqrt{%d}$ không là số hữu tỉ\"": "r\"$\\sqrt{%d}$ is not a rational number\"",
  "r\"$\\sqrt{%d}$ là số hữu tỉ\"": "r\"$\\sqrt{%d}$ is a rational number\"",
  "r\"$a + b = 2\\sqrt{%d}$ là số vô tỉ\"": "r\"$a + b = 2\\sqrt{%d}$ is an irrational number\"",
@@ -2603,5 +2602,15 @@
  "r'Hai đường thẳng vuông góc khi và chỉ khi góc tạo bởi chúng bằng $90^{\\circ}$'": "r'Two lines are perpendicular if and only if the angle between them equals $90^{\\circ}$'",
  "r'Hai đường thẳng vuông góc khi và chỉ khi góc tạo bởi chúng bằng $90^{\\circ}$.'": "r'Two lines are perpendicular if and only if the angle between them equals $90^{\\circ}$.'",
  "r\"Gọi $A$ là tập hợp các số nguyên dương $n \\le %d$ chia hết cho $%d$ hoặc chia hết cho $%d$, \"\n                 r\"$B$ là tập hợp các số nguyên dương $n \\le %d$ chia hết cho $%d$. Tập $A \\setminus B$ có bao nhiêu phần tử?\"": "r\"Let $A$ be the set of positive integers $n \\le %d$ divisible by $%d$ or by $%d$, \"\n                 r\"and $B$ the set of positive integers $n \\le %d$ divisible by $%d$. How many elements does $A \\setminus B$ have?\"",
- "r\"$|A| = %d + %d - %d = %d$ (các bội của $%d$ bị đếm hai lần).\\\\ \"\n                r\"$A \\cap B$ gồm các số $n \\le %d$ chia hết cho $%d$ hoặc chia hết cho $%d$: \"\n                r\"$%d + %d - %d = %d$ số (các bội của $%d$ bị đếm hai lần).\\\\ \"\n                r\"Vậy $|A \\setminus B| = |A| - |A \\cap B| = %d - %d = %d$.\"": "r\"$|A| = %d + %d - %d = %d$ (the multiples of $%d$ are counted twice).\\\\ \"\n                r\"$A \\cap B$ consists of the numbers $n \\le %d$ divisible by $%d$ or by $%d$: \"\n                r\"$%d + %d - %d = %d$ numbers (the multiples of $%d$ are counted twice).\\\\ \"\n                r\"Hence $|A \\setminus B| = |A| - |A \\cap B| = %d - %d = %d$.\""
+ "r\"$|A| = %d + %d - %d = %d$ (các bội của $%d$ bị đếm hai lần).\\\\ \"\n                r\"$A \\cap B$ gồm các số $n \\le %d$ chia hết cho $%d$ hoặc chia hết cho $%d$: \"\n                r\"$%d + %d - %d = %d$ số (các bội của $%d$ bị đếm hai lần).\\\\ \"\n                r\"Vậy $|A \\setminus B| = |A| - |A \\cap B| = %d - %d = %d$.\"": "r\"$|A| = %d + %d - %d = %d$ (the multiples of $%d$ are counted twice).\\\\ \"\n                r\"$A \\cap B$ consists of the numbers $n \\le %d$ divisible by $%d$ or by $%d$: \"\n                r\"$%d + %d - %d = %d$ numbers (the multiples of $%d$ are counted twice).\\\\ \"\n                r\"Hence $|A \\setminus B| = |A| - |A \\cap B| = %d - %d = %d$.\"",
+ "r\"$\\pi \\approx 3{,}1416$ còn $\\dfrac{%d}{%d} %s %s$\"": "r\"$\\pi \\approx 3{,}1416$ while $\\dfrac{%d}{%d} %s %s$\"",
+ "f'${k}$ là {khac_dung}'": "f'${k}$ is {khac_dung}'",
+ "f'${k}$ là {khac_sai}'": "f'${k}$ is {khac_sai}'",
+ "f'${k}$ không phải là {khac_dung}'": "f'${k}$ is not {khac_dung}'",
+ "f'${k}$ không phải là {tc_sai}'": "f'${k}$ is not {tc_sai}'",
+ "f'Mệnh đề phủ định của mệnh đề \"$P$\" là mệnh đề '\n            f'\"Không phải $P$\". '\n            f'Do đó phủ định của mệnh đề '\n            f\"``{md_goc}'' là ``{dapso}''.\"": "f'The negation of the statement \"$P$\" is the statement '\n            f'\"Not $P$\". '\n            f'Hence the negation of the statement '\n            f\"``{md_goc}'' is ``{dapso}''.\"",
+ "r'Hai đường thẳng song song khi và chỉ khi chúng đồng phẳng và không có điểm chung'": "r'Two lines are parallel if and only if they are coplanar and have no point in common'",
+ "r'Hai đường thẳng song song khi và chỉ khi chúng đồng phẳng và không có điểm chung.'": "r'Two lines are parallel if and only if they are coplanar and have no point in common.'",
+ "f\"Vẽ biểu đồ Ven biểu diễn các tập hợp trên.\"": "f\"Draw a Venn diagram representing the sets above.\"",
+ "f\"Biểu đồ Ven biểu diễn ba tập hợp như hình sau (số ghi trong mỗi phần là số học sinh của phần đó): {tikz_venn}\"": "f\"The Venn diagram of the three sets is shown below (the number in each region is the number of students in that region): {tikz_venn}\""
 }

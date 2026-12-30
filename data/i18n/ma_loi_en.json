@@ -490,5 +490,35 @@
   "L10_C4_B11_059": "Unit 059 (Lesson 11): Describe the properties of the dot product.",
   "L10_C4_B11_060": "Unit 060 (Lesson 11): Use vectors and vector operations to explain some phenomena related to Physics and Chemistry.",
   "L10_C4_B11_061": "Unit 061 (Lesson 11): Apply knowledge of vectors to solve some geometry problems and some real-life problems."
+ },
+ "91": {
+  "ten": "Letting the denominator be 0 (forgetting the condition that it is nonzero)",
+  "mo_ta": "Finding a domain, solving an equation or finding a parameter without excluding the values that make the denominator $0$.",
+  "cach_sua": "$\\dfrac{A}{B}$ is defined only when $B \\ne 0$. Write this condition first, then exclude the values that break it."
+ },
+ "92": {
+  "ten": "Letting the expression under the square root be negative",
+  "mo_ta": "Taking the square root of a negative number, or writing the condition in the wrong direction.",
+  "cach_sua": "$\\sqrt{A}$ is defined when $A \\ge 0$; for $\\dfrac{1}{\\sqrt{A}}$ we need $A > 0$."
+ },
+ "93": {
+  "ten": "Not checking the result against the conditions",
+  "mo_ta": "Accepting solutions that break the conditions of the equation, the parameter or the real situation.",
+  "cach_sua": "Substitute back into the conditions (nonzero denominator, nonnegative radicand, positive length, positive integer count) before concluding."
+ },
+ "94": {
+  "ten": "Not reversing the inequality when multiplying or dividing by a negative number",
+  "mo_ta": "Multiplying or dividing both sides by a negative number but keeping the direction.",
+  "cach_sua": "Reverse the inequality sign when multiplying (dividing) by a negative number: $-2x > 6 \\Leftrightarrow x < -3$."
+ },
+ "95": {
+  "ten": "Forgetting to convert units or converting them incorrectly",
+  "mo_ta": "Computing with quantities in different units (minutes and hours, cm and m).",
+  "cach_sua": "Convert every quantity to the same unit before computing; reread the unit asked for."
+ },
+ "96": {
+  "ten": "Rounding incorrectly or too early",
+  "mo_ta": "Wrong last digit, wrong place value, or rounding an intermediate result.",
+  "cach_sua": "Keep exact values in the calculator until the last step, then round once to the required place."
  }
 }

@@ -235,6 +235,70 @@ CHO_PHEP_NHIEU_HAM = {
     "L10_C3_B6_VD036_MC_Q",   # duong tron qua 3 diem (VDC): _01 dia co, _02 ho nuoc
     "L10_C3_B6_VD036_TL_K",   # duong tron qua 3 diem: _01 dia co, _02 ho nuoc
     "L10_C3_TF_O",            # duong tron qua 3 diem: _01 dia co, _02 ho nuoc
+    "L10_C6_B15_NB086_MC_A",  # 29/12/2026: tinh huong thuc te / cong thuc
+    "L10_C6_B15_NB087_MC_A",  # 29/12/2026: hai dieu kien / mot dieu kien
+    "L10_C6_B15_NB087_SA_A",  # 29/12/2026: dem so nguyen / tim dau mut m
+    "L10_C6_B15_TH088_MC_A",  # 29/12/2026: cong thuc / bang / hai cong thuc
+    "L10_C6_B15_TH088_SA_A",  # 29/12/2026: nhu MC_A
+    "L10_C6_B15_TH090_MC_A",  # 29/12/2026: chon khang dinh / chon khoang
+    "L10_C6_B15_TH090_SA_A",  # 29/12/2026: tong do dai / tinh a + b
+    "L10_C6_B15_TH091_MC_A",  # 29/12/2026: gia tri / vi tri x
+    "L10_C6_B15_TH091_SA_A",  # 29/12/2026: nhu MC_A
+    "L10_C6_B15_VD092_MC_A",  # 29/12/2026: cuoc dien thoai / tien taxi
+    "L10_C6_B15_VD092_SA_A",  # 29/12/2026: nhu MC_A
+    "L10_C6_B16_NB096_MC_A",  # 29/12/2026: _02 hoi nguoc: parabol nao co truc doi xung x = k
+    "L10_C6_B16_NB096_SA_A",  # 29/12/2026: _02 tung do dinh
+    "L10_C6_B16_TH093_MC_A",  # 29/12/2026: _02 dien o trong m trong bang
+    "L10_C6_B16_TH093_SA_A",  # 29/12/2026: _02 dien o trong m trong bang
+    "L10_C6_B16_TH094_MC_A",  # 29/12/2026: _02 cho bang bien thien chon ham so
+    "L10_C6_B16_TH094_SA_A",  # 29/12/2026: _02 cho bang bien thien va a, tim b
+    "L10_C6_B16_TH095_MC_A",  # 29/12/2026: _02 cho cong thuc, chon mot trong bon hinh
+    "L10_C6_B16_TH097_MC_A",  # 29/12/2026: _02 khoang dong bien, nghich bien tu do thi; _03 dau cua a va c
+    "L10_C6_B16_TH097_SA_A",  # 29/12/2026: _02 dau mut m cua khoang don dieu tu do thi
+    "L10_C6_B16_VD098_MC_A",  # 29/12/2026: _02 cau treo; _03 cong parabol hoi nguoc chieu cao
+    "L10_C6_B16_VD098_SA_A",  # 29/12/2026: _02 cau treo; _03 cong parabol hoi nguoc chieu cao
+    "L10_C6_B17_NB099_MC_A",  # 29/12/2026: _02 doc he so a, b, c; _03 dieu kien cua m
+    "L10_C6_B17_TH100_MC_A",  # 29/12/2026: _02 tam thuc luon duong (luon am); _03 cho bang xet dau chon tam thuc
+    "L10_C6_B17_TH100_SA_A",  # 29/12/2026: _02 am (duong) tren (m; n), tinh n - m
+    "L10_C6_B17_TH101_MC_A",  # 29/12/2026: _02 vo nghiem / tap nghiem R; _03 phai chuyen ve
+    "L10_C6_B17_TH101_SA_A",  # 29/12/2026: _02 nghiem nguyen lon nhat, nho nhat; _03 phai chuyen ve
+    "L10_C6_B17_TH102_MC_A",  # 29/12/2026: _02 do thi co luoi, khong cho cong thuc; _03 parabol tiep xuc hoac khong cat Ox
+    "L10_C6_B17_TH102_SA_A",  # 29/12/2026: _02 do thi co luoi, khong cho cong thuc
+    "L10_C6_B18_TH104_MC_A",  # 29/12/2026: _02 hai ve deu la tam thuc bac hai; _03 so nghiem
+    "L10_C6_B18_TH104_SA_A",  # 29/12/2026: _02 nghiem lon nhat; _03 so nghiem
+    "L10_C6_B18_TH105_MC_A",  # 29/12/2026: _02 phai chuyen ve; _03 so nghiem
+    "L10_C6_B18_TH105_SA_A",  # 29/12/2026: _02 phai chuyen ve
+    "L10_C6_B16_VD098_MC_B",  # 29/12/2026: rao vuon / do cao qua bong
+    "L10_C6_B16_VD098_SA_B",  # 29/12/2026: rao vuon / do cao qua bong
+    "L10_C6_B16_VD098_TL_B",  # 29/12/2026: gia ve / rao vuon
+    "L10_C7_B19_TH107_MC_A",  # 29/12/2026: _02 biet vecto chi phuong
+    "L10_C7_B19_TH107_MC_B",  # 29/12/2026: _02 phuong trinh tham so, _03 hai diem tren hai truc
+    "L10_C7_B19_TH108_MC_A",  # 29/12/2026: _02 tu phuong trinh tong quat ve ham so
+    "L10_C7_B20_TH109_MC_A",  # 29/12/2026: _02 chon duong thang song song, vuong goc
+    "L10_C7_B20_TH110_MC_A",  # 29/12/2026: _02 duong thang cho boi phuong trinh tham so
+    "L10_C7_B20_TH110_SA_A",  # 29/12/2026: _02 duong thang cho boi phuong trinh tham so
+    "L10_C7_B20_TH111_MC_A",  # 29/12/2026: _02 he so bat ki
+    "L10_C7_B20_TH111_SA_A",  # 29/12/2026: _02 he so bat ki
+    "L10_C7_B21_TH115_MC_A",  # 29/12/2026: _02 dang binh phuong
+    "L10_C7_B21_TH115_SA_A",  # 29/12/2026: _02 tinh a + b + R
+    "L10_C7_B21_TH116_MC_A",  # 29/12/2026: _02 duong tron o dang khai trien
+    "L10_C7_B21_VD113_MC_A",  # 29/12/2026: _02 qua goc toa do va hai diem tren hai truc
+    "L10_C7_B21_VD117_MC_A",  # 29/12/2026: _01 may bay mo hinh (thay bai ve tinh), _02 vong du quay
+    "L10_C7_B22_NB118_MC_A",  # 29/12/2026: _02 co so lieu cu the
+    "L10_C7_B22_NB119_MC_A",  # 29/12/2026: _02 phan biet phuong trinh gan giong nhau
+    "L10_C7_B22_TH120_MC_A",  # 29/12/2026: _02 dinh va tieu diem, _03 truc lon va tieu cu
+    "L10_C7_B22_TH120_SA_A",  # 29/12/2026: _02 biet hai yeu to tim yeu to con lai
+    "L10_C7_B22_TH121_MC_A",  # 29/12/2026: _02 dinh va tieu diem
+    "L10_C7_B22_TH122_MC_A",  # 29/12/2026: _02 duong chuan, _03 di qua mot diem
+    "L10_C7_B21_VD113_SA_A",  # 29/12/2026: _02 qua goc toa do va hai diem tren hai truc
+    "L10_C7_B19_VD107_MC_B",  # 29/12/2026: _01 duong cao, _02 trung tuyen
+    "L10_C7_B19_VD107_SA_B",  # 29/12/2026: _01 duong cao, _02 trung tuyen
+    "L10_C7_B21_TH112_MC_A",  # 29/12/2026: _01 tam va ban kinh, _02 tam va mot diem, _03 duong kinh
+    "L10_C7_B19_NB106_MC_C",  # 29/12/2026: _01 vecto phap tuyen, _02 vecto chi phuong
+    "L10_C7_B19_NB106_SA_C",  # 29/12/2026: _01 vecto phap tuyen, _02 vecto chi phuong
+    "L10_C7_B21_TH112_SA_A",  # 29/12/2026: _01 tam va ban kinh, _02 tam va mot diem, _03 duong kinh
+    "L10_C7_B22_NB119_MC_B",  # 29/12/2026: _01 parabol, _02 elip va hypebol
+    "L10_C7_B22_NB119_SA_B",  # 29/12/2026: _01 parabol, _02 elip va hypebol
     "L10_C6_B15_VD092_MC_B",  # cuoc dien thoai VDC: biet tien tim phut / hai goi / bac thang 3 muc
     "L10_C6_B15_VD092_SA_B",  # nhu MC_B (ban tra loi ngan)
     "L10_C6_B15_VD092_TL_B",  # a) ham tren mot khoang, b) dung ham tren tung khoang: hai goi / bac thang

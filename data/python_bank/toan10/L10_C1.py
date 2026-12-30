@@ -917,10 +917,14 @@ def L10_C1_B1_NB005_MC_A_01(socau, dang=1):
 
         tc = random.choice([c1_dung, c2_dung])
 
-        dsnhieu = [f'${k}$ là {c1_sai}', f'${k}$ là {c2_sai}']
-        thuoc_tinh_dung_con_lai = c2_dung if tc == c1_dung else c1_dung
-        dsnhieu.append(f'${k}$ không phải là {thuoc_tinh_dung_con_lai}')
-
+        # "k là số chẵn" tương đương với "k không phải là số lẻ" (tương tự số nguyên tố,
+        # hợp số khi k > 1), nên không được dùng làm phương án nhiễu cho chính tính chất đó.
+        if tc == c1_dung:
+            tc_sai, khac_dung, khac_sai = c1_sai, c2_dung, c2_sai
+        else:
+            tc_sai, khac_dung, khac_sai = c2_sai, c1_dung, c1_sai
+        dsnhieu = [f'${k}$ là {khac_dung}', f'${k}$ là {khac_sai}',
+                   f'${k}$ không phải là {khac_dung}', f'${k}$ không phải là {tc_sai}']
         dsnhieu = random.sample(dsnhieu, 3)
 
         da_dung_k.add(k)
@@ -1066,7 +1070,7 @@ def L10_C1_B1_NB005_MC_B_01(socau, dang=1):
             f'Mệnh đề phủ định của mệnh đề "$P$" là mệnh đề '
             f'"Không phải $P$". '
             f'Do đó phủ định của mệnh đề '
-            f'``{md_goc}'' là ``{dapso}''.'
+            f"``{md_goc}'' là ``{dapso}''."
         )
 
         if [debai, dapso, dsnhieu] not in gt:
@@ -1691,7 +1695,7 @@ def L10_C1_B1_NB007_MC_A_02(socau, dang=1):
         r'Một số là số chính phương khi và chỉ khi căn bậc hai của nó là số nguyên',
         r'Một tứ giác là hình chữ nhật khi và chỉ khi nó có bốn góc vuông',
         r'Một hình thang là hình thang cân khi và chỉ khi hai cạnh bên bằng nhau',
-        r'Hai góc đối đỉnh bằng nhau khi và chỉ khi chúng là hai góc đối đỉnh',
+        r'Hai đường thẳng song song khi và chỉ khi chúng đồng phẳng và không có điểm chung',
         r'Một số chia hết cho $9$ khi và chỉ khi tổng các chữ số của nó chia hết cho $9$',
         r'Một tam giác cân khi và chỉ khi nó có hai cạnh bằng nhau',
         r'Một số nguyên là số chẵn khi và chỉ khi nó không có số dư khi chia cho $2$',
@@ -1873,7 +1877,7 @@ def L10_C1_B1_NB007_MC_C_02(socau, dang=1):
         r'Một số là số chính phương khi và chỉ khi căn bậc hai của nó là số nguyên.',
         r'Một tứ giác là hình chữ nhật khi và chỉ khi nó có bốn góc vuông.',
         r'Một hình thang là hình thang cân khi và chỉ khi hai cạnh bên bằng nhau.',
-        r'Hai góc đối đỉnh bằng nhau khi và chỉ khi chúng là hai góc đối đỉnh.',
+        r'Hai đường thẳng song song khi và chỉ khi chúng đồng phẳng và không có điểm chung.',
         r'Một số chia hết cho $9$ khi và chỉ khi tổng các chữ số của nó chia hết cho $9$.',
         r'Một tam giác cân khi và chỉ khi nó có hai cạnh bằng nhau.',
         r'Một số nguyên là số chẵn khi và chỉ khi nó không có số dư khi chia cho $2$.',
@@ -7613,8 +7617,9 @@ def L10_C1_B1_VD014_TL_A_01(socau, dong=1):
         pq_dung = (sP % sQ == 0)
         qp_dung = (sQ % sP == 0)
         # phan vi du khi menh de sai: so chia het cho so nho ma khong chia het cho so lon
-        vd_pq = sQ if not pq_dung else None
-        vd_qp = sP if not qp_dung else None
+        # (vd lay n = 5: chia het cho 5 nhung khong chia het cho 15)
+        vd_pq = sP if not pq_dung else None
+        vd_qp = sQ if not qp_dung else None
 
         debai = (r"Cho $n$ là một số tự nhiên và hai mệnh đề\\ "
                  r"$P$: ``$n$ chia hết cho $%d$'' \quad và \quad $Q$: ``$n$ chia hết cho $%d$''."
@@ -7892,8 +7897,8 @@ def _md_so(loai=None):
         tu, mau, dung = random.choice([(22, 7, True), (10, 3, True), (16, 5, True), (157, 50, False),
                                        (31, 10, False), (25, 8, False)])
         return dict(p=r"$\pi < \dfrac{%d}{%d}$" % (tu, mau), phu=r"$\pi \ge \dfrac{%d}{%d}$" % (tu, mau),
-                    dung=dung, ly_do=r"$\pi \approx 3{,}1416$ còn $\dfrac{%d}{%d} = %s$"
-                    % (tu, mau, ("%.4f" % (tu / mau)).replace(".", "{,}")))
+                    dung=dung, ly_do=r"$\pi \approx 3{,}1416$ còn $\dfrac{%d}{%d} %s %s$"
+                    % (tu, mau, "=" if 10000 * tu % mau == 0 else r"\approx", ("%.4f" % (tu / mau)).rstrip("0").replace(".", "{,}")))
     k = random.choice([i for i in range(2, 120) if i % 2 or i == 2])
     nt = _la_nguyen_to(k)
     uoc = next((d for d in range(2, k) if k % d == 0), None)
@@ -9599,8 +9604,8 @@ def L10_C1_B2_TH019_TL_A_01(socau, dong=1):
             \\node at (1,1.5) {{{n}}};
         \\end{{tikzpicture}}"""
 
-        hoi_a = f"Vẽ biểu đồ Venn biểu diễn các tập hợp trên."
-        giai_a = f"Biểu đồ Venn được vẽ bằng TikZ như sau: \\n {tikz_venn}"
+        hoi_a = f"Vẽ biểu đồ Ven biểu diễn các tập hợp trên."
+        giai_a = f"Biểu đồ Ven biểu diễn ba tập hợp như hình sau (số ghi trong mỗi phần là số học sinh của phần đó): {tikz_venn}"
 
         hoi_b = f"Tính tổng số học sinh chỉ thích duy nhất một môn."
         dap_b = m + n + p
@@ -11808,7 +11813,7 @@ def _th003_c_kho(m, k):
     r"""Hai kho khẳng định về $a = \sqrt{m} + k$, $b = \sqrt{m} - k$: (đúng, sai), mỗi phần tử (khẳng định, lí do).
     Dùng chung cho TH003_MC_C và TH003_SA_C."""
     S2, P_, H = 2 * (m + k * k), m - k * k, 2 * k
-    dung_ds = [(r"$a^{2} + b^{2} = %d$" % S2, r"$a^{2} + b^{2} = \left(m + 2k\sqrt{m} + k^{2}\right) + \left(m - 2k\sqrt{m} + k^{2}\right)$"),
+    dung_ds = [(r"$a^{2} + b^{2} = %d$" % S2, r"$a^{2} + b^{2} = 2\left(%d + %d\right) = %d$" % (m, k * k, S2)),
                (r"$ab = %d$" % P_, r"$ab = \left(\sqrt{%d}\right)^{2} - %d^{2}$" % (m, k)),
                (r"$a - b = %d$" % H, r"$a - b = 2\cdot %d$" % k),
                (r"$\left(a + b\right)^{2} = %d$" % (4 * m), r"$a + b = 2\sqrt{%d}$" % m),
@@ -15833,3 +15838,9 @@ def L10_C1_B2_NB017_SA_I_01(socau, dang=2):
         nhieu = [str(x) for x in range(0, 5) if x != dap]
         cau += MC_SA_answer_const(debai, str(dap), nhieu, giai, 0, 0, dang)
     return cau
+
+
+# ----- CLAUDE 29/12/2026 (co Lan): doi cau dan ngau nhien ngay trong ID, xem cach_hoi_chung.py -----
+from cach_hoi_chung import ap_dung_chung
+
+ap_dung_chung(globals(), r"^L10_C1_.*_\d\d$")

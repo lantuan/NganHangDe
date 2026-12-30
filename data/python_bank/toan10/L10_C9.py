@@ -23,66 +23,518 @@ import DefChung as dc
 
 # ---- Gieo dong xu n lan, tat ca cung mot mat (thi nghiem lap) ----
 # (tên cũ của cô: K10_9_TN_1_H)
-def L10_C9_B27_TH154_MC_A_01(socau,dang=1):
-	gt = []
-	dem = len(gt)
-	while dem < socau:
-		tung_xu = np.randint(3, 5)
-		SN = np.choice(['sấp', 'ngửa'])
-		trang_thai = np.choice(['liên tiếp', 'đồng thời'])
+# ---------------------------------------------------------------------
+# KHUNG CHUNG NHIỀU TÌNH HUỐNG (CLAUDE 29/12/2026, cô Lan cho tự nghĩ thêm; cô duyệt lại).
+# Mỗi kiểu bài là một hàm không tham số trả về (đề, số kết quả thuận lợi, số kết quả có thể, các xác suất nhiễu, lời giải).
+# Trắc nghiệm viết đáp số bằng phân số; trả lời ngắn (và khi mẫu số quá lớn) viết số thập phân, đề ghi rõ cách làm tròn.
+# ---------------------------------------------------------------------
+from fractions import Fraction as _Ps9
 
-		v = [tung_xu, SN, trang_thai]
-		if v not in gt:
-			gt.append(v)
-			dem += 1
+XD9 = "\\\\\n"
 
-	cauTN = ''
-	for v in gt:
-		tung_xu, SN, trang_thai = v[0], v[1], v[2]
 
-		if v[2] == 'liên tiếp':
-			debai = f"""Gieo một đồng xu cân đối liên tiếp {v[0]} lần. Gọi $E$ là biến cố: ``Tất cả các mặt đều là mặt {v[1]}''. Tính xác suất của biến cố $E$."""
-		else:
-			debai = f"""Gieo đồng thời {v[0]} đồng xu cân đối. Gọi $E$ là biến cố: ``Tất cả các mặt đều là mặt {v[1]}''. Tính xác suất của biến cố $E$."""
+def _xoay9(n):
+    """Dãy chỉ mục 0..n-1 xáo ngẫu nhiên, hết một vòng mới lặp lại."""
+    while True:
+        yield from random.sample(range(n), n)
 
-		dapso = f"""P(E)= \\dfrac{{1}}{{ { 2 ** v[0]} }}"""
 
-		nhieu1 = f"""P(E) = \\dfrac{{1}}{{ {dc.calculate_permutations(int(v[0]),int(v[0]))}  }}"""
-		nhieu2 = f"""P(E) = \\dfrac{{1}}{{ {v[0]} }}"""
-		nhieu3 = f"""P(E) = \\dfrac{{1}}{{ {dc.calculate_coefficient(int(v[0]),2)} }}"""
+def _tex9(x):
+    x = _Ps9(x)
+    return "%d" % x.numerator if x.denominator == 1 else r"\dfrac{%d}{%d}" % (x.numerator, x.denominator)
 
-		# Gom vào danh sách
-		dsnhieu = [nhieu1, nhieu2, nhieu3]
 
-		# Đảm bảo các phần tử trong dsnhieu là khác nhau
-		i = 1
-		while len(set(dsnhieu)) < len(dsnhieu):
-			seen = set()
-			for idx in range(len(dsnhieu)):
-				if dsnhieu[idx] in seen:
-					# Nếu trùng, sửa mẫu số để khác đi bằng cách cộng thêm i
-					# Lấy mẫu số hiện tại từ chuỗi latex
-					match = re.search(r'\{1\}\{\s*(\d+)\s*\}', dsnhieu[idx])
-					if match:
-						value = int(match.group(1)) + i
-						dsnhieu[idx] = f"""P(E) = \\dfrac{{1}}{{ {value} }}"""
-				seen.add(dsnhieu[idx])
-			i += 1
+def _tp9(x, n=2):
+    """Số thập phân làm tròn đến n chữ số (nửa làm tròn lên), dấu phẩy, bỏ số 0 thừa."""
+    k = math.floor(_Ps9(x) * 10 ** n + _Ps9(1, 2))
+    s = ("%d.%0*d" % (k // 10 ** n, n, k % 10 ** n)).rstrip("0").rstrip(".")
+    return s.replace(".", ",")
 
-		if v[2] == 'liên tiếp':
-			giai = f"""
-				Một đồng xu khi tung có hai trường hợp xảy ra là sấp hoặc ngửa. Nên khi tung đồng xu ${v[0]}$ lần liên tiếp thì $n(\\Omega) = 2^{v[0]}$.\\ \\\\
-				Để ra tất cả các mặt đều {v[1]} thì chỉ có 1 trường hợp. Do đó, xác suất cần tìm là $P(E) = \\dfrac{{1}}{{ 2^{v[0]} }}$.
-			"""
-		else:
-			giai = f"""
-				Một đồng xu khi tung có hai trường hợp xảy ra là sấp hoặc ngửa. Nên đối với ${v[0]}$ đồng xu thì $n(\\Omega) = 2^{v[0]}$.\\ \\\\
-				Để ra tất cả các mặt đều {v[1]} thì chỉ có 1 trường hợp. Do đó, xác suất cần tìm là $P(E) = \\dfrac{{1}}{{ 2^{v[0]} }}$.
-			"""
 
-		# Câu này không có hình vẽ nên chỉ cần gọi 1 hàm dưới đây để sinh code tex
-		cauTN += MC_SA_answer_const(debai, dapso, dsnhieu, giai, 0, 0, dang)  # Đồ thị phần nào không có thì nhập 0, nếu có thì nhập tên đồ thị vào đúng vị trí của nó
-	return cauTN
+def _ma9(dapso, nhieu, uu_tien=False):
+    """MÃ LỖI (29/12/2026, bảng data/ma_loi/L10_C9.json, cô Lan duyệt lại). nhieu: giá trị hoặc cặp (giá trị, mã NN).
+    Trả (danh sách giá trị, {giá trị: mã}). Một giá trị ứng với hai lỗi khác nhau thì KHÔNG gắn mã (chỉ gắn khi chắc chắn).
+    uu_tien: đưa giá trị có mã lên trước (câu trả lời ngắn chỉ giữ ba giá trị)."""
+    gt, ma = [], {}
+    for x in nhieu:
+        v, k = x if isinstance(x, tuple) else (x, None)
+        if v == dapso:
+            continue
+        if v not in gt:
+            gt.append(v)
+            ma[v] = k
+        elif k is not None and ma[v] is None:
+            ma[v] = k
+        elif k is not None and ma[v] != k:
+            ma[v] = 0
+    if uu_tien:
+        gt.sort(key=lambda v: not ma[v])
+    return gt, {v: k for v, k in ma.items() if k}
+
+
+def _gan9(v, ma, khuon="$%s$"):
+    """Chuỗi phương án nhiễu, kèm mã lỗi nếu có."""
+    return loi(ma[v], khuon % v) if v in ma else khuon % v
+
+
+def _xs9(socau, cac_kieu, dang):
+    """Sinh socau câu tính xác suất, đề đôi một khác nhau. dang 1: trắc nghiệm; dang 2: trả lời ngắn."""
+    xoay, da_co, cau, thu = _xoay9(len(cac_kieu)), set(), "", 0
+    while len(da_co) < socau:
+        thu += 1
+        if thu > 400 * socau:
+            raise CauHongError("Chuong 9: khong sinh du %d cau khac nhau" % socau)
+        de, tu, mau, nhieu, giai = cac_kieu[next(xoay)]()
+        p = _Ps9(tu, mau)
+        if de in da_co or not 0 < p < 1 or ((dang == 2 or p.denominator > 2000) and not _Ps9(1, 20) <= p <= _Ps9(19, 20)):
+            continue
+        da_co.add(de)
+        nhieu, ma = _ma9(p, [(_Ps9(x[0]), x[1]) if isinstance(x, tuple) else _Ps9(x) for x in nhieu])
+        nhieu = [x for x in nhieu if 0 < x < 1]
+        giai += XD9 + r"Vậy xác suất cần tìm là $\dfrac{%d}{%d}" % (tu, mau)
+        if dang != 2 and p.denominator <= 2000:
+            if p.denominator != mau:
+                giai += " = " + _tex9(p)
+            ds = nhieu + [_Ps9(tu + j, mau) for j in (1, -1, 2, -2, 3, -3) if 0 < tu + j < mau] + [_Ps9(j, 2 * mau) for j in range(1, min(2 * mau, 16))]
+            ds = [x for i, x in enumerate(ds) if x != p and x not in ds[:i]][:3]
+            cau += MC_SA_answer_text(de, "$%s$" % _tex9(p), [loi(ma[x], "$%s$" % _tex9(x)) if x in ma else "$%s$" % _tex9(x) for x in ds], giai + "$.", 0, 0, dang)
+            continue
+        dap = _tp9(p)
+        if _Ps9(p) * 100 == int(p * 100):
+            giai += " = %s$." % dap
+            de += " " + r"Viết kết quả dưới dạng số thập phân."
+        else:
+            giai += r" \approx %s$." % dap
+            de += " " + r"Viết kết quả dưới dạng số thập phân, làm tròn đến hàng phần trăm."
+        ds, ma = _ma9(dap, [(_tp9(x), ma.get(x)) for x in nhieu + [p + _Ps9(j, 25) for j in (1, -1, 2, -2, 3, -3, 4, -4)] if _Ps9(1, 100) <= x < 1],
+                      uu_tien=dang == 2)
+        ds = ds[:3]
+        cau += MC_SA_answer_text(de, "$%s$" % dap, [_gan9(x, ma) for x in ds], giai, 0, 0, dang)
+    return cau
+
+
+def _hai_xuc_xac():
+    return [(a, b) for a in range(1, 7) for b in range(1, 7)]
+
+
+def _liet_ke9(cap):
+    return "; ".join("$(%d;%d)$" % c for c in cap)
+
+
+LY_36 = r"Mỗi con xúc xắc có $6$ kết quả nên $n(\Omega) = 6\cdot 6 = 36$."
+
+
+# ----- TH151: định nghĩa cổ điển, phép thử đơn giản -----
+def _k_tong():
+    s = random.randint(3, 11)
+    cap = [c for c in _hai_xuc_xac() if sum(c) == s]
+    de = (r"Gieo đồng thời hai con xúc xắc cân đối và đồng chất. Tính xác suất của biến cố $A$: ``Tổng số chấm xuất hiện trên hai con xúc xắc bằng $%d$''." % s)
+    giai = LY_36 + XD9 + r"Các kết quả thuận lợi cho $A$ là: %s. Do đó $n(A) = %d$." % (_liet_ke9(cap), len(cap))
+    return de, len(cap), 36, [_Ps9(len(cap) + 1, 36), (_Ps9(len(cap), 6), 2), (_Ps9(1, 11), 3), (_Ps9(len(cap), 12), 2)], giai
+
+
+def _k_hieu():
+    d = random.randint(0, 4)
+    cap = [c for c in _hai_xuc_xac() if abs(c[0] - c[1]) == d]
+    de = (r"Gieo đồng thời hai con xúc xắc cân đối và đồng chất. Tính xác suất của biến cố $A$: ``Số chấm xuất hiện trên hai con xúc xắc bằng nhau''." if d == 0 else
+          r"Gieo đồng thời hai con xúc xắc cân đối và đồng chất. Tính xác suất của biến cố $A$: ``Số chấm xuất hiện trên hai con xúc xắc hơn kém nhau $%d$ đơn vị''." % d)
+    giai = LY_36 + XD9 + r"Các kết quả thuận lợi cho $A$ là: %s. Do đó $n(A) = %d$." % (_liet_ke9(cap), len(cap))
+    return de, len(cap), 36, [(_Ps9(6 - d, 36), 4), (_Ps9(1, 6), 3), (_Ps9(len(cap), 12), 2), _Ps9(len(cap) + 2, 36)], giai
+
+
+def _k_the():
+    n, k = random.choice([15, 20, 24, 25, 30, 40, 50]), random.randint(3, 9)
+    m = n // k
+    de = (r"Một hộp có $%d$ tấm thẻ cùng loại được đánh số từ $1$ đến $%d$. Rút ngẫu nhiên một tấm thẻ. Tính xác suất để số ghi trên thẻ chia hết cho $%d$." % (n, n, k))
+    giai = (r"Rút một trong $%d$ tấm thẻ nên $n(\Omega) = %d$." % (n, n)
+            + XD9 + r"Các số từ $1$ đến $%d$ chia hết cho $%d$ là các bội của $%d$: từ $%d$ đến $%d$, có $%d$ số." % (n, k, k, k, m * k, m))
+    return de, m, n, [_Ps9(m + 1, n), (_Ps9(1, k), 5), (_Ps9(k, n), 5), (1 - _Ps9(m, n), 6)], giai
+
+
+TH151_HAI_LOAI = [
+    (r"Chọn ngẫu nhiên $2$ học sinh từ một tổ có $%d$ nam và $%d$ nữ. Tính xác suất để chọn được $1$ nam và $1$ nữ.",
+     r"Chọn ngẫu nhiên $2$ học sinh từ một tổ có $%d$ nam và $%d$ nữ. Tính xác suất để hai học sinh được chọn cùng giới tính."),
+    (r"Một hộp bút có $%d$ bút xanh và $%d$ bút đen. Lấy ngẫu nhiên cùng lúc $2$ chiếc bút. Tính xác suất để lấy được $1$ bút xanh và $1$ bút đen.",
+     r"Một hộp bút có $%d$ bút xanh và $%d$ bút đen. Lấy ngẫu nhiên cùng lúc $2$ chiếc bút. Tính xác suất để hai chiếc bút lấy ra cùng màu."),
+    (r"Trong tủ có $%d$ quyển sách Toán và $%d$ quyển sách Vật lí, các quyển sách đôi một khác nhau. Lấy ngẫu nhiên $2$ quyển. Tính xác suất để lấy được $1$ quyển Toán và $1$ quyển Vật lí.",
+     r"Trong tủ có $%d$ quyển sách Toán và $%d$ quyển sách Vật lí, các quyển sách đôi một khác nhau. Lấy ngẫu nhiên $2$ quyển. Tính xác suất để hai quyển sách lấy ra cùng môn."),
+]
+
+
+def _k_hai_loai(mau):
+    a, b = random.randint(3, 9), random.randint(3, 9)
+    n, C = a + b, math.comb
+    om = C(n, 2)
+    ly = r"Chọn $2$ trong $%d$ phần tử, không kể thứ tự: $n(\Omega) = C_{%d}^{2} = %d$." % (n, n, om)
+    if random.random() < 0.5:
+        return (mau[0] % (a, b), a * b, om, [(_Ps9(a + b, om), 7), (_Ps9(a * b, n * n), 2), (1 - _Ps9(a * b, om), 6)],
+                ly + XD9 + r"Theo quy tắc nhân, số kết quả thuận lợi là $%d\cdot %d = %d$." % (a, b, a * b))
+    t = C(a, 2) + C(b, 2)
+    return (mau[1] % (a, b), t, om, [(_Ps9(C(a, 2), om), 8), (_Ps9(C(b, 2), om), 8), (_Ps9(a * b, om), 6)],
+            ly + XD9 + r"Số kết quả thuận lợi là $C_{%d}^{2} + C_{%d}^{2} = %d + %d = %d$." % (a, b, C(a, 2), C(b, 2), t))
+
+
+def _k_so_hai_chu_so():
+    k = random.choice([4, 5, 6, 7, 8, 9, 0])
+    if k == 0:
+        de = r"Chọn ngẫu nhiên một số tự nhiên có hai chữ số. Tính xác suất để số được chọn có hai chữ số giống nhau."
+        t, ly = 9, r"Các số có hai chữ số giống nhau là $11; 22; \ldots; 99$, có $9$ số."
+    else:
+        de = r"Chọn ngẫu nhiên một số tự nhiên có hai chữ số. Tính xác suất để số được chọn chia hết cho $%d$." % k
+        ds = [x for x in range(10, 100) if x % k == 0]
+        t = len(ds)
+        ly = r"Các số có hai chữ số chia hết cho $%d$ là $%d; %d; \ldots; %d$, có $(%d - %d) : %d + 1 = %d$ số." % (k, ds[0], ds[1], ds[-1], ds[-1], ds[0], k, t)
+    return de, t, 90, [(_Ps9(t, 100), 2), _Ps9(t + 1, 90), _Ps9(t - 1, 90), (_Ps9(t, 99), 2)], r"Có $90$ số tự nhiên có hai chữ số nên $n(\Omega) = 90$." + XD9 + ly
+
+
+def _k_bi_doi():
+    """Bài gốc của cô Lan (K10_9_Ngan_3_VD): chọn bi, biến cố đối của "toàn một màu" / "có cả hai màu"."""
+    r = random.randint(3, 4)
+    a, b = random.randint(r, 9), random.randint(r, 9)
+    n, C = a + b, math.comb
+    om, cung = C(n, r), C(a, r) + C(b, r)
+    MOT, HAI = r"chỉ có toàn bi đỏ hoặc toàn bi xanh", r"có cả bi đỏ và bi xanh"
+    toan = random.random() < 0.5
+    dk, doi, t = (MOT, HAI, om - cung) if toan else (HAI, MOT, cung)
+    de = (r"Chọn ngẫu nhiên $%d$ viên bi từ một túi đựng $%d$ viên bi đỏ và $%d$ viên bi xanh đôi một khác nhau. Gọi $A$ là biến cố: ``Trong $%d$ viên bi %s''. Tính $P\left(\overline{A}\right)$."
+          % (r, a, b, r, dk))
+    giai = (r"Không gian mẫu có $n(\Omega) = C_{%d}^{%d} = %d$ phần tử. Biến cố $\overline{A}$ là: ``Trong $%d$ viên bi %s''." % (n, r, om, r, doi)
+            + XD9 + r"Số cách chọn toàn bi đỏ hoặc toàn bi xanh là $C_{%d}^{%d} + C_{%d}^{%d} = %d$." % (a, r, b, r, cung))
+    if toan:
+        giai += XD9 + r"Do đó $n\left(\overline{A}\right) = %d - %d = %d$." % (om, cung, t)
+    return de, t, om, [(_Ps9(om - t, om), 6), (_Ps9(C(a, r), om), 8 if not toan else None), (_Ps9(C(b, r), om), 8 if not toan else None)], giai
+
+
+def _k_cau_da_hoc():
+    n, r = random.randint(10, 20), 2
+    m = random.randint(n // 2, n - 3)
+    om, t = math.comb(n, r), math.comb(m, r)
+    de = (r"Đề cương ôn tập có $%d$ câu hỏi, bạn Dũng đã học thuộc $%d$ câu. Khi kiểm tra, cô giáo chọn ngẫu nhiên $2$ câu trong đề cương. Tính xác suất để Dũng đã học thuộc cả hai câu được chọn." % (n, m))
+    giai = (r"Chọn $2$ trong $%d$ câu: $n(\Omega) = C_{%d}^{2} = %d$." % (n, n, om)
+            + XD9 + r"Chọn $2$ trong $%d$ câu đã học thuộc: $C_{%d}^{2} = %d$ kết quả thuận lợi." % (m, m, t))
+    return de, t, om, [(_Ps9(m, n), 9), (_Ps9(m * m, n * n), 10), _Ps9(2, m)], giai
+
+
+def _kieu_th151():
+    return ([_k_tong, _k_hieu, _k_the, _k_so_hai_chu_so, _k_bi_doi, _k_cau_da_hoc] + [lambda m=m: _k_hai_loai(m) for m in TH151_HAI_LOAI])
+
+
+# ----- TH152: biến cố đối -----
+def _k_it_nhat_mot_mat():
+    n, m = random.randint(2, 9), random.randint(1, 6)
+    de = r"Gieo một con xúc xắc cân đối liên tiếp $%d$ lần. Tính xác suất để có ít nhất một lần xuất hiện mặt $%d$ chấm." % (n, m)
+    a, b = 6 ** n, 5 ** n
+    giai = (r"Không gian mẫu có $n(\Omega) = 6^{%d} = %d$ phần tử." % (n, a)
+            + XD9 + r"Biến cố đối là: ``Không lần nào xuất hiện mặt $%d$ chấm'', có $5^{%d} = %d$ kết quả thuận lợi." % (m, n, b)
+            + XD9 + r"Do đó số kết quả thuận lợi cho biến cố đã cho là $%d - %d = %d$." % (a, b, a - b))
+    return de, a - b, a, [(_Ps9(b, a), 1), (_Ps9(1, 6), 2), _Ps9(5, 6), _Ps9(n, 6 * n + 6)], giai
+
+
+def _k_it_nhat_mot_ngua():
+    n, mat, kia = random.randint(3, 6), *random.choice([(r"ngửa", r"sấp"), (r"sấp", r"ngửa")])
+    de = random.choice([r"Tung một đồng xu cân đối liên tiếp $%d$ lần. Tính xác suất để có ít nhất một lần xuất hiện mặt %s.",
+                        r"Tung đồng thời $%d$ đồng xu cân đối. Tính xác suất để có ít nhất một đồng xu xuất hiện mặt %s."]) % (n, mat)
+    giai = (r"Không gian mẫu có $n(\Omega) = 2^{%d} = %d$ phần tử." % (n, 2 ** n)
+            + XD9 + r"Biến cố đối là: ``Tất cả đều là mặt %s'', có $1$ kết quả thuận lợi." % kia
+            + XD9 + r"Do đó số kết quả thuận lợi cho biến cố đã cho là $%d - 1 = %d$." % (2 ** n, 2 ** n - 1))
+    return de, 2 ** n - 1, 2 ** n, [(_Ps9(1, 2 ** n), 1), (_Ps9(1, 2), 2), (_Ps9(n, 2 ** n), 3), _Ps9(2 * n - 1, 2 * n)], giai
+
+
+TH152_IT_NHAT = [
+    (r"Một tổ có $%d$ học sinh nam và $%d$ học sinh nữ. Chọn ngẫu nhiên $%d$ học sinh đi trực nhật. Tính xác suất để có ít nhất một học sinh nữ được chọn.", r"Tất cả học sinh được chọn đều là nam"),
+    (r"Một hộp có $%d$ sản phẩm tốt và $%d$ sản phẩm lỗi. Lấy ngẫu nhiên cùng lúc $%d$ sản phẩm để kiểm tra. Tính xác suất để lấy được ít nhất một sản phẩm lỗi.", r"Tất cả sản phẩm được lấy đều tốt"),
+    (r"Một túi có $%d$ viên kẹo dừa và $%d$ viên kẹo cam. Lấy ngẫu nhiên cùng lúc $%d$ viên kẹo. Tính xác suất để lấy được ít nhất một viên kẹo cam.", r"Tất cả viên kẹo được lấy đều là kẹo dừa"),
+]
+
+
+def _k_it_nhat_loai_hai(mau):
+    de, doi = mau
+    a, b, r = random.randint(5, 10), random.randint(2, 6), random.choice([2, 3])
+    n, C = a + b, math.comb
+    om, bu = C(n, r), C(a, r)
+    giai = (r"Không gian mẫu có $n(\Omega) = C_{%d}^{%d} = %d$ phần tử." % (n, r, om)
+            + XD9 + r"Biến cố đối là: ``%s'', có $C_{%d}^{%d} = %d$ kết quả thuận lợi." % (doi, a, r, bu)
+            + XD9 + r"Do đó số kết quả thuận lợi cho biến cố đã cho là $%d - %d = %d$." % (om, bu, om - bu))
+    return de % (a, b, r), om - bu, om, [(_Ps9(bu, om), 1), (_Ps9(b, n), 2), (_Ps9(C(b, r), om), 4), (_Ps9(b * C(a, r - 1), om), 3)], giai
+
+
+def _k_khong_chia_het():
+    N, k = random.choice([20, 25, 40, 50, 30, 60]), random.randint(3, 9)
+    m = N // k
+    de = (r"Chọn ngẫu nhiên một số nguyên dương không vượt quá $%d$. Gọi $A$ là biến cố ``Số được chọn chia hết cho $%d$''. Tính xác suất của biến cố đối $\overline{A}$." % (N, k))
+    giai = (r"Không gian mẫu gồm các số $1; 2; \ldots; %d$ nên $n(\Omega) = %d$." % (N, N)
+            + XD9 + r"Các số chia hết cho $%d$ là $%d; \ldots; %d$, gồm $%d$ số, nên $n(A) = %d$." % (k, k, m * k, m, m)
+            + XD9 + r"Do đó $n\left(\overline{A}\right) = %d - %d = %d$." % (N, m, N - m))
+    return de, N - m, N, [(_Ps9(m, N), 1), _Ps9(N - m - 1, N), (_Ps9(k - 1, k), 5), _Ps9(N - k, N)], giai
+
+
+def _k_hai_mat_doi():
+    if random.random() < 0.4:
+        de, doi, cap = (r"Gieo đồng thời hai con xúc xắc cân đối và đồng chất. Tính xác suất để số chấm xuất hiện trên hai con xúc xắc khác nhau.",
+                        r"Hai con xúc xắc có số chấm bằng nhau", [c for c in _hai_xuc_xac() if c[0] == c[1]])
+    else:
+        t = random.randint(4, 6)
+        de = r"Gieo đồng thời hai con xúc xắc cân đối và đồng chất. Tính xác suất để tổng số chấm xuất hiện trên hai con xúc xắc không nhỏ hơn $%d$." % t
+        doi, cap = r"Tổng số chấm nhỏ hơn $%d$" % t, [c for c in _hai_xuc_xac() if sum(c) < t]
+    m = len(cap)
+    giai = (LY_36 + XD9 + r"Biến cố đối là: ``%s'', có các kết quả thuận lợi: %s, gồm $%d$ kết quả." % (doi, _liet_ke9(cap), m)
+            + XD9 + r"Do đó số kết quả thuận lợi cho biến cố đã cho là $36 - %d = %d$." % (m, 36 - m))
+    return de, 36 - m, 36, [(_Ps9(m, 36), 1), _Ps9(35 - m, 36), (_Ps9(1, 2), 6)], giai
+
+
+def _kieu_th152():
+    return ([_k_it_nhat_mot_mat, _k_it_nhat_mot_ngua, _k_khong_chia_het, _k_hai_mat_doi] + [lambda m=m: _k_it_nhat_loai_hai(m) for m in TH152_IT_NHAT])
+
+
+# ----- TH154: thí nghiệm lặp, sơ đồ hình cây -----
+def _k_cung_mat():
+    """Bài gốc của cô Lan (K10_9_TN_1_H): tất cả các mặt giống nhau."""
+    n, mat = random.randint(3, 5), random.choice([r"sấp", r"ngửa"])
+    de = random.choice([r"Gieo một đồng xu cân đối liên tiếp $%d$ lần. Gọi $E$ là biến cố: ``Tất cả các mặt xuất hiện đều là mặt %s''. Tính xác suất của biến cố $E$.",
+                        r"Gieo đồng thời $%d$ đồng xu cân đối. Gọi $E$ là biến cố: ``Tất cả các mặt xuất hiện đều là mặt %s''. Tính xác suất của biến cố $E$."]) % (n, mat)
+    giai = (r"Vẽ sơ đồ hình cây có $%d$ tầng, mỗi nhánh toả ra $2$ nhánh (sấp, ngửa) nên $n(\Omega) = 2^{%d} = %d$." % (n, n, 2 ** n)
+            + XD9 + r"Chỉ có $1$ nhánh cho tất cả các mặt đều là mặt %s." % mat)
+    return de, 1, 2 ** n, [(_Ps9(1, n), 1), (_Ps9(1, 2 * n), 1), (_Ps9(1, n * n), 1), (_Ps9(1, 2), 2)], giai
+
+
+def _k_dung_j_ngua():
+    n = random.choice([3, 4])
+    j = random.randint(1, n - 1)
+    t = math.comb(n, j)
+    de = r"Tung một đồng xu cân đối liên tiếp $%d$ lần. Dùng sơ đồ hình cây, tính xác suất để mặt ngửa xuất hiện đúng $%d$ lần." % (n, j)
+    ds = [x for x in ("".join(y) for y in _day_SN(n)) if x.count("N") == j]
+    giai = (r"Sơ đồ hình cây có $%d$ tầng, mỗi nhánh toả ra $2$ nhánh $S$ (sấp), $N$ (ngửa) nên $n(\Omega) = 2^{%d} = %d$." % (n, n, 2 ** n)
+            + XD9 + r"Các nhánh có đúng $%d$ chữ $N$ là: $%s$, gồm $%d$ kết quả." % (j, "$; $".join(ds), t))
+    return de, t, 2 ** n, [(_Ps9(j, n), 3), (_Ps9(1, 2 ** n), 4), _Ps9(j, 2 ** n), (_Ps9(1, 2), 2)], giai
+
+
+def _day_SN(n):
+    return [[("S", "N")[(x >> (n - 1 - i)) & 1] for i in range(n)] for x in range(2 ** n)]
+
+
+def _k_xuc_xac_hai_lan():
+    s = random.randint(3, 11)
+    cap = [c for c in _hai_xuc_xac() if sum(c) == s]
+    de = r"Gieo một con xúc xắc cân đối hai lần liên tiếp. Tính xác suất để tổng số chấm trong hai lần gieo bằng $%d$." % s
+    giai = (r"Sơ đồ hình cây có hai tầng, mỗi nhánh toả ra $6$ nhánh nên $n(\Omega) = 6\cdot 6 = 36$."
+            + XD9 + r"Các nhánh cho tổng bằng $%d$ là: %s, gồm $%d$ kết quả." % (s, _liet_ke9(cap), len(cap)))
+    return de, len(cap), 36, [(_Ps9(len(cap), 12), 1), (_Ps9(1, 11), 5), _Ps9(1, 6), _Ps9(len(cap) + 1, 36)], giai
+
+
+def _k_bi_hoan_lai():
+    a, b = random.sample(range(2, 8), 2)
+    n = a + b
+    kieu = random.randint(0, 1)
+    de = (r"Một hộp có $%d$ viên bi đỏ và $%d$ viên bi vàng cùng kích thước. Lấy ngẫu nhiên một viên bi, ghi lại màu rồi trả lại hộp, sau đó lại lấy ngẫu nhiên một viên bi. " % (a, b)
+          + (r"Tính xác suất để cả hai lần đều lấy được bi đỏ." if kieu == 0 else r"Tính xác suất để hai lần lấy được hai viên bi khác màu."))
+    ly = r"Vì viên bi được trả lại nên lần nào cũng có $%d$ kết quả, $n(\Omega) = %d\cdot %d = %d$." % (n, n, n, n * n)
+    if kieu == 0:
+        return de, a * a, n * n, [(_Ps9(a, n), 2), (_Ps9(a * (a - 1), n * (n - 1)), 6), (_Ps9(2 * a, n * n), 7)], ly + XD9 + r"Lần nào cũng có $%d$ kết quả lấy được bi đỏ nên có $%d\cdot %d = %d$ kết quả thuận lợi." % (a, a, a, a * a)
+    return (de, 2 * a * b, n * n, [(_Ps9(a * b, n * n), 4), (_Ps9(2 * a * b, n * (n - 1)), 6), (_Ps9(a * a + b * b, n * n), 8)],
+            ly + XD9 + r"Đỏ rồi vàng có $%d\cdot %d = %d$ kết quả, vàng rồi đỏ cũng có $%d$ kết quả, tổng cộng $%d$ kết quả thuận lợi." % (a, b, a * b, a * b, 2 * a * b))
+
+
+def _k_kim_quay():
+    n = random.choice([5, 6, 8, 10])
+    m = random.randint(1, n - 2)
+    de = (r"Một đĩa tròn được chia thành $%d$ phần bằng nhau, trong đó có $%d$ phần sơn đỏ. Quay mũi tên gắn ở tâm đĩa hai lần, lần nào mũi tên cũng dừng ở một phần bất kì với khả năng như nhau. Tính xác suất để mũi tên dừng ở phần sơn đỏ đúng một lần." % (n, m))
+    giai = (r"Mỗi lần quay có $%d$ kết quả nên $n(\Omega) = %d\cdot %d = %d$." % (n, n, n, n * n)
+            + XD9 + r"Chỉ lần thứ nhất dừng ở phần sơn đỏ: $%d\cdot %d = %d$ kết quả; chỉ lần thứ hai: cũng có $%d$ kết quả. Tổng cộng có $%d$ kết quả thuận lợi."
+            % (m, n - m, m * (n - m), m * (n - m), 2 * m * (n - m)))
+    return de, 2 * m * (n - m), n * n, [(_Ps9(m * (n - m), n * n), 4), (_Ps9(m, n), 2), _Ps9(m * m, n * n)], giai
+
+
+def _k_doan_trac_nghiem():
+    n = random.choice([2, 3])
+    j = random.randint(0, n - 1)
+    t = math.comb(n, j) * 3 ** (n - j)
+    de = (r"Một bạn chọn ngẫu nhiên phương án trả lời cho $%d$ câu trắc nghiệm, mỗi câu có $4$ phương án và chỉ có một phương án đúng. " % n
+          + (r"Tính xác suất để bạn đó trả lời sai tất cả các câu." if j == 0 else r"Tính xác suất để có đúng $%d$ câu được trả lời đúng." % j))
+    giai = r"Sơ đồ hình cây có $%d$ tầng, mỗi nhánh toả ra $4$ nhánh nên $n(\Omega) = 4^{%d} = %d$." % (n, n, 4 ** n) + XD9
+    giai += (r"Mỗi câu có $3$ phương án sai nên có $3^{%d} = %d$ kết quả thuận lợi." % (n, t) if j == 0 else
+             r"Có $C_{%d}^{%d} = %d$ cách chọn $%d$ câu trả lời đúng, mỗi câu còn lại có $3$ phương án sai, nên có $%d\cdot 3^{%d} = %d$ kết quả thuận lợi." % (n, j, math.comb(n, j), j, math.comb(n, j), n - j, t))
+    return de, t, 4 ** n, [(_Ps9(3 ** (n - j), 4 ** n), 4 if j else None), (_Ps9(j, n), 3 if j else None), _Ps9(j, 4), _Ps9(1, 4 ** n), (1 - _Ps9(t, 4 ** n), 8)], giai
+
+
+def _k_hai_mat_cho_truoc():
+    """Bài gốc của cô Lan (K10_9_Ngan_4_VD): đúng một lần mặt m1 và đúng một lần mặt m2."""
+    n = random.randint(3, 8)
+    m1, m2 = random.sample(range(1, 7), 2)
+    t = n * (n - 1) * 4 ** (n - 2)
+    de = (r"Gieo một con xúc xắc cân đối liên tiếp $%d$ lần. Tính xác suất để mặt $%d$ chấm xuất hiện đúng một lần và mặt $%d$ chấm xuất hiện đúng một lần." % (n, m1, m2))
+    giai = (r"Không gian mẫu có $n(\Omega) = 6^{%d} = %d$ phần tử." % (n, 6 ** n)
+            + XD9 + r"Chọn lần xuất hiện mặt $%d$ chấm và lần xuất hiện mặt $%d$ chấm: $A_{%d}^{2} = %d$ cách; mỗi lần gieo còn lại có $4$ kết quả." % (m1, m2, n, n * (n - 1))
+            + XD9 + r"Số kết quả thuận lợi là $%d\cdot 4^{%d} = %d$." % (n * (n - 1), n - 2, t))
+    return de, t, 6 ** n, [(_Ps9(t, 2 * 6 ** n), 4), _Ps9(2, 6), (_Ps9(4 ** (n - 2), 6 ** n), 4), _Ps9(1, 36)], giai
+
+
+def _kieu_th154():
+    return [_k_cung_mat, _k_dung_j_ngua, _k_xuc_xac_hai_lan, _k_bi_hoan_lai, _k_kim_quay, _k_doan_trac_nghiem, _k_hai_mat_cho_truoc]
+
+
+# ----- VD155 (vận dụng cao): bài toán thực tiễn dùng tổ hợp -----
+def _k_tich_le():
+    """Bài gốc của cô Lan (K10_9_TN_2_VD): lập số, chọn số, tích là số lẻ."""
+    while True:
+        ds = sorted(random.sample(range(1, 10), random.randint(5, 7)))
+        le = len([x for x in ds if x % 2])
+        if abs(2 * le - len(ds)) <= 1:
+            break
+    n, k, r = len(ds), random.choice([3, 4]), random.choice([2, 3])
+    tat, sl = math.perm(n, k), le * math.perm(n - 1, k - 1)
+    om, t = math.comb(tat, r), math.comb(sl, r)
+    de = (r"Từ các chữ số $%s$, lập tất cả các số tự nhiên có $%d$ chữ số đôi một khác nhau. Chọn ngẫu nhiên $%d$ số trong các số lập được. Tính xác suất để tích của $%d$ số được chọn là một số lẻ."
+          % ("$, $".join(str(x) for x in ds), k, r, r))
+    giai = (r"Số các số lập được là $A_{%d}^{%d} = %d$, nên $n(\Omega) = C_{%d}^{%d} = %d$." % (n, k, tat, tat, r, om)
+            + XD9 + r"Trong đó có $%d\cdot A_{%d}^{%d} = %d$ số lẻ (chữ số tận cùng là một trong $%d$ chữ số lẻ)." % (le, n - 1, k - 1, sl, le)
+            + XD9 + r"Tích là số lẻ khi cả $%d$ số đều lẻ, có $C_{%d}^{%d} = %d$ kết quả thuận lợi." % (r, sl, r, t))
+    return de, t, om, [(1 - _Ps9(t, om), 1), (_Ps9(le, n), 2), _Ps9(r * sl, r * tat + tat), _Ps9(1, 2 ** (r + 1))], giai
+
+
+def _k_ngoi_canh():
+    n = random.randint(6, 10)
+    x, y = random.choice([(r"Hà", r"Minh"), (r"Lan", r"Tuấn"), (r"An", r"Bình")])
+    kieu = random.randint(0, 1)
+    de = (r"Xếp ngẫu nhiên $%d$ học sinh, trong đó có %s và %s, vào một hàng ghế gồm $%d$ ghế, mỗi người một ghế. " % (n, x, y, n)
+          + (r"Tính xác suất để %s và %s ngồi cạnh nhau." if kieu == 0 else r"Tính xác suất để có đúng một người ngồi giữa %s và %s.") % (x, y))
+    f = math.factorial
+    cap = n - 1 if kieu == 0 else n - 2
+    t = 2 * cap * f(n - 2)
+    giai = (r"Mỗi cách xếp là một hoán vị nên $n(\Omega) = %d! = %d$." % (n, f(n))
+            + XD9 + r"Số cách chọn hai ghế thoả mãn cho hai bạn là $%d$, đổi chỗ hai bạn có $2$ cách, xếp $%d$ học sinh còn lại có $%d!$ cách." % (cap, n - 2, n - 2)
+            + XD9 + r"Số kết quả thuận lợi là $%d\cdot 2\cdot %d! = %d$." % (cap, n - 2, t))
+    return de, t, f(n), [_Ps9(1, n), (_Ps9(cap, n * (n - 1)), 3), (1 - _Ps9(t, f(n)), 1), _Ps9(2, n - 1), _Ps9(2, n + 1)], giai
+
+
+def _k_dat_yeu_cau():
+    n, r = random.randint(10, 16), random.choice([3, 4])
+    m = random.randint(n // 2, n - 3)
+    can = r - 1
+    C = math.comb
+    t = C(m, can) * (n - m) + C(m, r)
+    de = (r"Bộ đề vấn đáp có $%d$ câu hỏi, một thí sinh trả lời được $%d$ câu. Thí sinh bốc ngẫu nhiên $%d$ câu và đạt yêu cầu nếu trả lời được ít nhất $%d$ câu. Tính xác suất để thí sinh đó đạt yêu cầu." % (n, m, r, can))
+    giai = (r"Không gian mẫu có $n(\Omega) = C_{%d}^{%d} = %d$ phần tử." % (n, r, C(n, r))
+            + XD9 + r"Trả lời được đúng $%d$ câu: $C_{%d}^{%d}\cdot %d = %d$ kết quả. Trả lời được cả $%d$ câu: $C_{%d}^{%d} = %d$ kết quả."
+            % (can, m, can, n - m, C(m, can) * (n - m), r, m, r, C(m, r))
+            + XD9 + r"Số kết quả thuận lợi là $%d + %d = %d$." % (C(m, can) * (n - m), C(m, r), t))
+    return de, t, C(n, r), [(_Ps9(C(m, can) * (n - m), C(n, r)), 4), (_Ps9(C(m, r), C(n, r)), 4), (1 - _Ps9(t, C(n, r)), 1), (_Ps9(m, n), 2)], giai
+
+
+def _k_trung_ngay():
+    k = random.choice([3, 4])
+    n, mau = random.choice([
+        (7, r"Có $%d$ bạn, mỗi bạn chọn ngẫu nhiên một ngày trong một tuần để đi tập bơi. Tính xác suất để có ít nhất hai bạn chọn cùng một ngày."),
+        (5, r"Một toà nhà có $5$ tầng phía trên tầng trệt. Từ tầng trệt có $%d$ người vào thang máy, mỗi người ra ngẫu nhiên ở một trong $5$ tầng đó. Tính xác suất để có ít nhất hai người ra cùng một tầng."),
+        (6, r"Có $%d$ khách hàng, mỗi người chọn ngẫu nhiên một trong $6$ quầy thanh toán của siêu thị. Tính xác suất để có ít nhất hai người chọn cùng một quầy.")])
+    om, bu = n ** k, math.perm(n, k)
+    giai = (r"Mỗi người có $%d$ cách chọn nên $n(\Omega) = %d^{%d} = %d$." % (n, n, k, om)
+            + XD9 + r"Biến cố đối là các lựa chọn đôi một khác nhau, có $A_{%d}^{%d} = %d$ kết quả." % (n, k, bu)
+            + XD9 + r"Số kết quả thuận lợi là $%d - %d = %d$." % (om, bu, om - bu))
+    return mau % k, om - bu, om, [(_Ps9(bu, om), 1), _Ps9(1, n), _Ps9(math.comb(n, k), om), _Ps9(k, n)], giai
+
+
+def _k_du_ba_khoi():
+    a, b, c = [random.randint(3, 7) for _ in range(3)]
+    n = a + b + c
+    om, t = math.comb(n, 3), a * b * c
+    de = (r"Đội tuyển của trường có $%d$ học sinh khối 10, $%d$ học sinh khối 11 và $%d$ học sinh khối 12. Chọn ngẫu nhiên $3$ học sinh đi dự trại hè. Tính xác suất để $3$ học sinh được chọn có đủ cả ba khối." % (a, b, c))
+    giai = (r"Không gian mẫu có $n(\Omega) = C_{%d}^{3} = %d$ phần tử." % (n, om)
+            + XD9 + r"Mỗi khối chọn một học sinh, theo quy tắc nhân có $%d\cdot %d\cdot %d = %d$ kết quả thuận lợi." % (a, b, c, t))
+    return de, t, om, [(1 - _Ps9(t, om), 1), (_Ps9(n, om), 5), _Ps9(3, n), (_Ps9(1, 3), 6)], giai
+
+
+def _k_cung_bang():
+    n = random.randint(4, 8)
+    de = (r"Chia ngẫu nhiên $%d$ đội bóng, trong đó có đúng hai đội của huyện nhà, thành hai bảng $A$ và $B$, mỗi bảng $%d$ đội. Tính xác suất để hai đội của huyện nhà nằm ở cùng một bảng." % (2 * n, n))
+    om, t = math.comb(2 * n, n), 2 * math.comb(2 * n - 2, n - 2)
+    giai = (r"Chọn $%d$ đội cho bảng $A$, các đội còn lại vào bảng $B$: $n(\Omega) = C_{%d}^{%d} = %d$." % (n, 2 * n, n, om)
+            + XD9 + r"Hai đội của huyện nhà ở bảng $A$: chọn thêm $%d$ trong $%d$ đội còn lại, có $C_{%d}^{%d} = %d$ cách; ở bảng $B$ cũng có $%d$ cách." % (n - 2, 2 * n - 2, 2 * n - 2, n - 2, t // 2, t // 2)
+            + XD9 + r"Số kết quả thuận lợi là $2\cdot %d = %d$." % (t // 2, t))
+    return de, t, om, [(_Ps9(1, 2), 6), (_Ps9(t // 2, om), 4), (1 - _Ps9(t, om), 1), _Ps9(1, n)], giai
+
+
+# ----- VD155_MC_B: lập số tự nhiên rồi tính xác suất -----
+def _k_moi_so_khac_nhau():
+    """Bài gốc của cô Lan (K10_9_TN_3_VD): các số được chọn đều có chữ số đôi một khác nhau."""
+    ds = sorted(random.sample(range(1, 10), random.randint(5, 7)))
+    n, k, r = len(ds), random.choice([3, 4]), random.choice([2, 3])
+    tat, kh = n ** k, math.perm(n, k)
+    om, t = math.comb(tat, r), math.comb(kh, r)
+    de = (r"Từ các chữ số $%s$, lập tất cả các số tự nhiên có $%d$ chữ số (các chữ số có thể giống nhau). Chọn ngẫu nhiên $%d$ số trong các số lập được. Tính xác suất để số nào trong $%d$ số được chọn cũng có các chữ số đôi một khác nhau."
+          % ("$, $".join(str(x) for x in ds), k, r, r))
+    giai = (r"Số các số lập được là $%d^{%d} = %d$, nên $n(\Omega) = C_{%d}^{%d} = %d$." % (n, k, tat, tat, r, om)
+            + XD9 + r"Trong đó có $A_{%d}^{%d} = %d$ số có các chữ số đôi một khác nhau." % (n, k, kh)
+            + XD9 + r"Số kết quả thuận lợi là $C_{%d}^{%d} = %d$." % (kh, r, t))
+    return de, t, om, [(_Ps9(kh, tat), 2), (1 - _Ps9(t, om), 1), _Ps9(1, n), _Ps9(r, n)], giai
+
+
+def _k_lap_so_mot(dk):
+    ds = sorted(random.sample(range(1, 10), random.randint(5, 7)))
+    n, k = len(ds), random.choice([3, 4])
+    om = math.perm(n, k)
+    dau = r"Từ các chữ số $%s$, lập tất cả các số tự nhiên có $%d$ chữ số đôi một khác nhau. Chọn ngẫu nhiên một số trong các số lập được. " % ("$, $".join(str(x) for x in ds), k)
+    ly = r"Không gian mẫu có $n(\Omega) = A_{%d}^{%d} = %d$ phần tử." % (n, k, om) + XD9
+    if dk == "co_chu_so":
+        d = random.choice(ds)
+        t = k * math.perm(n - 1, k - 1)
+        return (dau + r"Tính xác suất để số được chọn có mặt chữ số $%d$." % d, t, om, [_Ps9(1, n), (1 - _Ps9(t, om), 1), _Ps9(1, k)],
+                ly + r"Chọn vị trí cho chữ số $%d$ có $%d$ cách, các vị trí còn lại có $A_{%d}^{%d} = %d$ cách, nên có $%d$ kết quả thuận lợi." % (d, k, n - 1, k - 1, t // k, t))
+    if dk == "co_hai_chu_so":
+        d, e = sorted(random.sample(ds, 2))
+        t = k * (k - 1) * math.perm(n - 2, k - 2)
+        return (dau + r"Tính xác suất để số được chọn có mặt cả hai chữ số $%d$ và $%d$." % (d, e), t, om, [(_Ps9(k * k, n * n), 7), _Ps9(2, n), (1 - _Ps9(t, om), 1)],
+                ly + r"Xếp hai chữ số $%d$ và $%d$ vào $%d$ vị trí có $A_{%d}^{2} = %d$ cách, các vị trí còn lại có $A_{%d}^{%d} = %d$ cách, nên có $%d$ kết quả thuận lợi."
+                % (d, e, k, k, k * (k - 1), n - 2, k - 2, math.perm(n - 2, k - 2), t))
+    c = len([x for x in ds if x % 2 == 0])
+    if c in (0, n):
+        return dau, 1, 1, [], ""                                   # bộ chữ số không dùng được, khung tự chọn bộ khác
+    if dk == "dau_cuoi":
+        l = n - c
+        t = c * (c - 1) * math.perm(n - 2, k - 2)
+        return (dau + r"Tính xác suất để số được chọn có chữ số đầu tiên và chữ số cuối cùng đều là chữ số chẵn.", t, om, [(_Ps9(c * c, n * n), 7), (_Ps9(c, n), 2), _Ps9(l * (l - 1), n * (n - 1))],
+                ly + r"Chọn hai chữ số chẵn cho vị trí đầu và vị trí cuối có $A_{%d}^{2} = %d$ cách, các vị trí ở giữa có $A_{%d}^{%d} = %d$ cách, nên có $%d$ kết quả thuận lợi."
+                % (c, c * (c - 1), n - 2, k - 2, math.perm(n - 2, k - 2), t))
+    t = om - math.perm(n - c, k)                                   # "có chữ số chẵn": dùng biến cố đối
+    return (dau + r"Tính xác suất để số được chọn có ít nhất một chữ số chẵn.", t, om, [(1 - _Ps9(t, om), 1), (_Ps9(c, n), 2), _Ps9(k * c, k * n + 1)],
+            ly + r"Biến cố đối là số được chọn gồm toàn chữ số lẻ, có $%d$ kết quả, nên có $%d - %d = %d$ kết quả thuận lợi." % (om - t, om, om - t, t))
+
+
+# ----- VD155_SA_A: chọn ngẫu nhiên điểm có toạ độ nguyên -----
+def _k_diem_nguyen(dk):
+    """Bài gốc của cô Lan (K10_9_Ngan_1_VD) là điều kiện "chan": x và y đều chia hết cho 2."""
+    a, c, d = random.randint(-5, -1), random.randint(2, 5), random.randint(2, 5)
+    X, Y = list(range(a, c + 1)), list(range(0, d + 1))
+    om = len(X) * len(Y)
+    xc, yc = len([x for x in X if x % 2 == 0]), len([y for y in Y if y % 2 == 0])
+    xl, yl = len(X) - xc, len(Y) - yc
+    de = (r"Trong mặt phẳng toạ độ $Oxy$, cho hình chữ nhật $ABCD$ với $A(%d;0)$, $B(%d;%d)$, $C(%d;%d)$, $D(%d;0)$. Chọn ngẫu nhiên một điểm có toạ độ $(x;y)$, với $x$, $y$ là các số nguyên, nằm trong hình chữ nhật $ABCD$ (kể cả các điểm nằm trên cạnh). "
+          % (a, a, d, c, d, c))
+    ly = (r"Có $%d$ giá trị nguyên của $x$ từ $%d$ đến $%d$, có $%d$ giá trị nguyên của $y$ từ $0$ đến $%d$ nên $n(\Omega) = %d\cdot %d = %d$." % (len(X), a, c, len(Y), d, len(X), len(Y), om) + XD9)
+    if dk == "chan":
+        t = xc * yc
+        return (de + r"Tính xác suất để $x$ và $y$ đều chia hết cho $2$.", t, om, [(_Ps9(1, 4), 6), (_Ps9(t, (len(X) - 1) * (len(Y) - 1)), 8), (_Ps9(xc, len(X)), 2)],
+                ly + r"Có $%d$ giá trị chẵn của $x$ và $%d$ giá trị chẵn của $y$ nên có $%d\cdot %d = %d$ kết quả thuận lợi." % (xc, yc, xc, yc, t))
+    if dk == "tong_chan":
+        t = xc * yc + xl * yl
+        return (de + r"Tính xác suất để $x + y$ là số chẵn.", t, om, [(_Ps9(xc * yc, om), 4), (1 - _Ps9(t, om), 1), (_Ps9(1, 2), 6)],
+                ly + r"Tổng $x + y$ chẵn khi $x$, $y$ cùng chẵn ($%d\cdot %d = %d$ kết quả) hoặc cùng lẻ ($%d\cdot %d = %d$ kết quả), nên có $%d$ kết quả thuận lợi."
+                % (xc, yc, xc * yc, xl, yl, xl * yl, t))
+    if dk == "tren_canh":
+        t = om - (len(X) - 2) * (len(Y) - 2)
+        return (de + r"Tính xác suất để điểm được chọn nằm trên một cạnh của hình chữ nhật.", t, om, [(1 - _Ps9(t, om), 1), (_Ps9(4, om), 9), _Ps9(2 * (len(X) + len(Y)), om + 1)],
+                ly + r"Số điểm nằm hẳn bên trong hình chữ nhật là $%d\cdot %d = %d$, nên số điểm nằm trên cạnh là $%d - %d = %d$."
+                % (len(X) - 2, len(Y) - 2, om - t, om, om - t, t))
+    t = len([1 for x in X for y in Y if x * y < 0])
+    return (de + r"Tính xác suất để điểm được chọn có hoành độ và tung độ trái dấu.", t, om, [(_Ps9(-a, len(X)), 10), _Ps9(-a * len(Y), om), (_Ps9(c * d, om), 11)],
+            ly + r"Vì $y \ge 0$ nên toạ độ trái dấu khi $x < 0$ ($%d$ giá trị) và $y > 0$ ($%d$ giá trị), có $%d\cdot %d = %d$ kết quả thuận lợi." % (-a, d, -a, d, t))
+
+
+def L10_C9_B27_TH154_MC_A_01(socau, dang=1):
+    """Xác suất trong thí nghiệm lặp (sơ đồ hình cây): bảy kiểu bài _kieu_th154, trong đó có bài gốc K10_9_TN_1_H của cô Lan.
+
+    CLAUDE 29/12/2026 thêm kiểu bài - co Lan duyet lai.
+    """
+    return _xs9(socau, _kieu_th154(), dang)
 # ###==== Cách dùng: socau=4, dang = 0 tự luận, dạng = 1 trắc nghiệm
 # print(K10_9_TN_1_H(socau,dang))
 # ##############################################
@@ -90,96 +542,12 @@ def L10_C9_B27_TH154_MC_A_01(socau,dang=1):
 
 # ---- Lap so tu cac chu so, chon so, xac suat tich le ----
 # (tên cũ của cô: K10_9_TN_2_VD)
-def L10_C9_B27_VD155_MC_A_01(socau,dang=1):
-	gt = []
-	dem = len(gt)
-	while dem < socau:
-		len_nums = np.randint(5,8)
-		Nums = [1, 2, 3, 4, 5, 6, 7, 8, 9]
+def L10_C9_B27_VD155_MC_A_01(socau, dang=1):
+    """Bài toán xác suất thực tiễn dùng tổ hợp (vận dụng cao): sáu kiểu bài, có bài gốc K10_9_TN_2_VD của cô Lan.
 
-		while True:
-			nums = random.sample(Nums, len_nums)
-			num_odd = len([x for x in nums if x % 2 == 1])
-			num_even = len(nums) - num_odd
-			if abs(num_odd - num_even) <= 1:  # Chênh lệch giữa số lẻ và chẵn không quá 1
-				break
-
-		nums.sort()
-
-		chu_so = np.choice(['ba', 'bốn'])
-		chon = np.choice(['hai', 'ba'])
-
-		lam_tron = np.choice(['chục', 'trăm'])
-
-		v = [len_nums, nums, chu_so, chon, lam_tron]
-		if v not in gt:
-			gt.append(v)
-			dem += 1
-
-	cauTN = ''
-
-	for v in gt:
-		len_nums, nums, chu_so, chon, lam_tron = v[0], v[1], v[2], v[3], v[4]
-
-		if v[2] == 'ba':
-			num_chu_so = 3
-		else:
-			num_chu_so = 4
-
-		if v[3] == 'hai':
-			num_chon = 2
-		else:
-			num_chon = 3
-
-		if v[4] == 'chục':
-			num_lam_tron = 1
-		else:
-			num_lam_tron = 2
-
-		odd_count = sum(1 for n in nums if n % 2 == 1)
-		len_odd_count = odd_count * dc.calculate_permutations(v[0]-1,num_chu_so-1)
-
-		debai = f"""Từ các chữ số {", ".join(str(num) for num in v[1])}, lập các số có {num_chu_so} chữ số khác nhau. 
-			Chọn {v[3]} số trong các số có {v[2]} chữ số đó.
-			Tính xác suất để tích {v[3]} số được chọn là số lẻ. (Làm tròn đến hàng phần {v[4]})"""
-		dapso = f"""{round(dc.calculate_coefficient(len_odd_count, num_chon)/dc.calculate_coefficient(dc.calculate_permutations(v[0], num_chu_so), num_chon), num_lam_tron)}"""
-
-		dapso = float(dapso)
-		Sai_so = [round(i * 0.01, 2) for i in range(-50, 51) if i != 0]  # sai số từ -0.5 đến 0.5, bỏ 0
-
-		# Lọc ra các sai số thỏa điều kiện khi cộng vào dapso sẽ ra giá trị nằm trong [0.2, 0.8]
-		Sai_so_hop_le = [x for x in Sai_so if 0.2 <= (dapso + x) <= 0.8]
-
-		# Chọn 3 sai số ngẫu nhiên từ danh sách hợp lệ
-		if len(Sai_so_hop_le) >= 3:
-			sai_so = random.sample(Sai_so_hop_le, 3)
-		else:
-			raise ValueError("Không đủ sai số hợp lệ để tạo các lựa chọn nhiễu")
-
-		# Tạo các đáp án nhiễu
-		nhieu1 = f"{round(dapso + sai_so[0], 4)}".replace(".", ",")
-		nhieu2 = f"{round(dapso + sai_so[1], 4)}".replace(".", ",")
-		nhieu3 = f"{round(dapso + sai_so[2], 4)}".replace(".", ",")
-
-		dapso = f"{round(dapso, 4)}".replace(".", ",")
-
-		# Gom vào danh sách
-		dsnhieu = [nhieu1, nhieu2, nhieu3]
-
-		giai = f"""
-			Số các số có {v[2]} khác nhau là $A_{v[0]}^{num_chu_so} = {dc.calculate_permutations(v[0], num_chu_so)}$.\\\\
-			Nên số phần tử của không gian mẫu bằng 
-			$n(\\Omega) = C_{dc.calculate_permutations(v[0], num_chu_so)}^{num_chon} = {dc.calculate_coefficient(dc.calculate_permutations(v[0], num_chu_so), num_chon)}$.\\\\
-			Trong đó có các số lẻ là ${odd_count} \\times A_{v[0]-1}^{num_chu_so - 1} = {len_odd_count}$.\\\\
-			Để tích các số được chọn là số lẻ thì các số chọn phải là số lẻ. Tức ta được số cách chọn là\\\\
-			$C_{{ {len_odd_count} }}^{{ {num_chon} }} = {dc.calculate_coefficient(len_odd_count, num_chon)}$.\\\\
-			Vậy xác suất cần tìm là $\\dfrac{{ {dc.calculate_coefficient(len_odd_count, num_chon)} }}{{ {dc.calculate_coefficient(dc.calculate_permutations(v[0], num_chu_so), num_chon)} }}
-			\\approx {dapso}$.
-		"""
-
-		# Câu này không có hình vẽ nên chỉ cần gọi 1 hàm dưới đây để sinh code tex
-		cauTN += MC_SA_answer_const(debai, dapso, dsnhieu, giai, 0, 0, dang)  # Đồ thị phần nào không có thì nhập 0, nếu có thì nhập tên đồ thị vào đúng vị trí của nó
-	return cauTN
+    CLAUDE 29/12/2026: sửa kí hiệu C_{60}^2 bị in thành C_6 0^2, thêm kiểu bài - co Lan duyet lai.
+    """
+    return _xs9(socau, [_k_tich_le, _k_ngoi_canh, _k_dat_yeu_cau, _k_trung_ngay, _k_du_ba_khoi, _k_cung_bang], dang)
 # ###==== Cách dùng: socau=4
 # print(K10_9_TN_1_H(socau,dang))
 # ##############################################
@@ -187,83 +555,12 @@ def L10_C9_B27_VD155_MC_A_01(socau,dang=1):
 
 # ---- Lap so tu nhien, chon so, xac suat ----
 # (tên cũ của cô: K10_9_TN_3_VD)
-def L10_C9_B27_VD155_MC_B_01(socau,dang=1):
-	gt = []
-	dem = len(gt)
-	while dem < socau:
-		len_nums = np.randint(5,8)
-		Nums = [1,2,3,4,5,6,7,8,9]
-		nums = random.sample(Nums, len_nums)
-		nums.sort()
+def L10_C9_B27_VD155_MC_B_01(socau, dang=1):
+    """Lập số tự nhiên từ các chữ số cho trước rồi tính xác suất: năm kiểu, có bài gốc K10_9_TN_3_VD của cô Lan.
 
-		chu_so = np.choice(['ba', 'bốn'])
-		chon = np.choice(['hai', 'ba'])
-
-		lam_tron = np.choice(['chục', 'trăm'])
-
-		v = [len_nums, nums, chu_so, chon, lam_tron]
-		if v not in gt:
-			gt.append(v)
-			dem += 1
-
-	cauTN = ''
-
-	for v in gt:
-		len_nums, nums, chu_so, chon, lam_tron = v[0], v[1], v[2], v[3], v[4]
-
-		if v[2] == 'ba':
-			num_chu_so = 3
-		else:
-			num_chu_so = 4
-
-		if v[3] == 'hai':
-			num_chon = 2
-		else:
-			num_chon = 3
-
-		if v[4] == 'chục':
-			num_lam_tron = 1
-		else:
-			num_lam_tron = 2
-
-		debai = f"""Từ các chữ số {", ".join(str(num) for num in v[1])}, lập các số tự nhiên có {num_chu_so} chữ số. 
-			Chọn {v[3]} số trong các số có {num_chu_so} chữ số đó. 
-			Tính xác suất để {v[3]} số được chọn này, mỗi số đều là số có {num_chu_so} chữ số khác nhau. (Làm tròn đến hàng phần {v[4]})"""
-		dapso = f"""{round(dc.calculate_coefficient(dc.calculate_permutations(v[0], num_chu_so),num_chon) / dc.calculate_coefficient(len_nums ** num_chu_so, num_chon), num_lam_tron)}"""
-
-		dapso = float(dapso)
-		Sai_so = [i * 0.1 for i in range(-5, 6) if i != 0]
-
-		# Lọc ra các sai số thỏa điều kiện khi cộng vào dapso sẽ ra giá trị nằm trong [0.2, 0.8]
-		Sai_so_hop_le = [x for x in Sai_so if 0.2 <= (dapso + x) <= 0.8]
-
-		# Chọn 3 sai số ngẫu nhiên từ danh sách hợp lệ
-		if len(Sai_so_hop_le) >= 3:
-			sai_so = random.sample(Sai_so_hop_le, 3)
-		else:
-			raise ValueError("Không đủ sai số hợp lệ để tạo các lựa chọn nhiễu")
-
-		# Tạo các đáp án nhiễu
-		nhieu1 = f"{dapso + sai_so[0]:.{num_lam_tron}f}".replace(".", ",")
-		nhieu2 = f"{dapso + sai_so[1]:.{num_lam_tron}f}".replace(".", ",")
-		nhieu3 = f"{dapso + sai_so[2]:.{num_lam_tron}f}".replace(".", ",")
-
-		dapso  = f"{dapso:.{num_lam_tron}f}".replace(".", ",")
-
-		# Gom vào danh sách
-		dsnhieu = [nhieu1, nhieu2, nhieu3]
-
-		giai = f"""
-			Ta có $n(\\Omega) = {len_nums}^{num_chu_so} = {len_nums ** num_chu_so}$.\\\\
-			Số các số có {v[2]} khác nhau là $A_{v[0]}^{num_chu_so} = {dc.calculate_permutations(v[0], num_chu_so)}$.\\\\
-			Vậy xác suất cần tìm là $\\dfrac{{ C_{{ {dc.calculate_permutations(v[0], num_chu_so)} }}^{{ {num_chon} }} }}{{ C_{{ {len_nums ** num_chu_so } }}^{{ {num_chon} }} }}
-			= \\dfrac{{ {dc.calculate_coefficient(dc.calculate_permutations(v[0], num_chu_so),num_chon)} }}{{ {dc.calculate_coefficient(len_nums ** num_chu_so, num_chon)} }}
-			\\approx {dapso}$.
-		"""
-
-		# Câu này không có hình vẽ nên chỉ cần gọi 1 hàm dưới đây để sinh code tex
-		cauTN += MC_SA_answer_const(debai, dapso, dsnhieu, giai, 0, 0, dang)  # Đồ thị phần nào không có thì nhập 0, nếu có thì nhập tên đồ thị vào đúng vị trí của nó
-	return cauTN
+    CLAUDE 29/12/2026 thêm kiểu bài - co Lan duyet lai.
+    """
+    return _xs9(socau, [_k_moi_so_khac_nhau] + [lambda d=d: _k_lap_so_mot(d) for d in ("co_chu_so", "co_hai_chu_so", "dau_cuoi", "co_chan")], dang)
 # ###==== Cách dùng: socau=4
 # print(K10_9_TN_1_H(socau,dang))
 # ##############################################
@@ -271,61 +568,48 @@ def L10_C9_B27_VD155_MC_B_01(socau,dang=1):
 
 # ---- Nhan biet quan he giua hai bien co (chon hai ban truc co do) ----
 # (tên cũ của cô: K10_9_TN_4_B)
-def L10_C9_B26_NB144_MC_A_01(socau,dang=1):
-	gt = []
-	dem = len(gt)
-	while dem < socau:
-		Nums = [7,8,9,10,11,12]
-		nums = np.choice(Nums)
-		boy = np.randint(3,nums-3)
-		girl = nums - boy
+def L10_C9_B26_NB144_MC_A_01(socau, dang=1):
+    """Nhận biết biến cố: quan hệ giữa hai biến cố (bài gốc K10_9_TN_4_B của cô Lan là mẫu đầu) và biến cố cho bằng tập hợp.
 
-		v = [Nums, boy, girl]
-		if v not in gt:
-			gt.append(v)
-			dem += 1
-
-	cauTN = ''
-
-	for v in gt:
-		Nums, boy, girl = v[0], v[1], v[2]
-
-		debai = f"""
-			Tổ 1 lớp 10C1A của trường THPT chuyên Hùng Vương cần chọn ra hai bạn đi trực cờ đỏ trái buổi. 
-			Biết rằng tổ có {boy} bạn nam và {girl} bạn nữ. Gọi $A$ là biến cố: ``Hai bạn được chọn đều là nam'', 
-			$B$ là biến cố: ``Hai bạn được chọn đều là nữ''. Trong các khẳng định sau, khẳng định nào đúng?
-		"""
-		dapso = f"""A \\cap B = \\varnothing """
-
-		# Tạo các đáp án nhiễu
-		nhieu1 = f""" A = C_{{ \\Omega }}B """
-		nhieu2 = f""" A \\cup B = \\Omega """
-		nhieu3 = f""" \\overline{{ A }} = B """
-
-		# Gom vào danh sách
-		dsnhieu = [nhieu1, nhieu2, nhieu3]
-
-		giai = f"""
-
-			Chọn hai bạn từ tổ có ${boy}$ bạn nam và ${girl}$ bạn nữ.\\\\
-
-			$A$: ``hai bạn được chọn đều là nam''; $B$: ``hai bạn được chọn đều là nữ''.\\\\
-
-			$\\bullet$ Một kết quả không thể vừa là ``cả hai đều nam'' vừa là ``cả hai đều nữ'',
-
-			nên hai biến cố $A$ và $B$ không bao giờ cùng xảy ra: $A \\cap B = \\varnothing$ (hai biến cố xung khắc).\\\\
-
-			$\\bullet$ $A \\cup B \\ne \\Omega$ vì còn trường hợp chọn được một nam và một nữ.\\\\
-
-			$\\bullet$ $A \\ne B$ và $A$ cũng không phải biến cố đối của $B$, vì biến cố đối của $B$
-
-			còn chứa trường hợp một nam một nữ.
-
-		"""
-
-		# Câu này không có hình vẽ nên chỉ cần gọi 1 hàm dưới đây để sinh code tex
-		cauTN += MC_SA_answer_const(debai, dapso, dsnhieu, giai, 0, 0, dang)  # Đồ thị phần nào không có thì nhập 0, nếu có thì nhập tên đồ thị vào đúng vị trí của nó
-	return cauTN
+    CLAUDE 29/12/2026: thêm bốn bối cảnh và kiểu câu "tập hợp mô tả biến cố nào" - co Lan duyet lai.
+    """
+    HAI_BIEN_CO = [
+        (r"Tổ 1 lớp 10C1A của trường THPT chuyên Hùng Vương có $%d$ bạn nam và $%d$ bạn nữ, cần chọn ngẫu nhiên hai bạn đi trực cờ đỏ trái buổi.",
+         r"Hai bạn được chọn đều là nam", r"Hai bạn được chọn đều là nữ"),
+        (r"Một hộp có $%d$ viên bi xanh và $%d$ viên bi đỏ. Lấy ngẫu nhiên cùng lúc hai viên bi.", r"Hai viên bi lấy ra đều màu xanh", r"Hai viên bi lấy ra đều màu đỏ"),
+        (r"Trên kệ có $%d$ quyển sách Toán và $%d$ quyển sách Ngữ văn. Lấy ngẫu nhiên hai quyển sách.", r"Hai quyển sách lấy ra đều là sách Toán", r"Hai quyển sách lấy ra đều là sách Ngữ văn"),
+        (r"Một đội tình nguyện có $%d$ thành viên khối 10 và $%d$ thành viên khối 11. Chọn ngẫu nhiên hai thành viên đi khảo sát.",
+         r"Hai thành viên được chọn đều thuộc khối 10", r"Hai thành viên được chọn đều thuộc khối 11"),
+        (r"Một túi có $%d$ viên kẹo dâu và $%d$ viên kẹo bạc hà. Lấy ngẫu nhiên cùng lúc hai viên kẹo.", r"Hai viên kẹo lấy ra đều là kẹo dâu", r"Hai viên kẹo lấy ra đều là kẹo bạc hà"),
+    ]
+    # biến cố khi gieo một con xúc xắc: (phát biểu, tập hợp)
+    XUC_XAC = [(r"Số chấm xuất hiện là số chẵn", {2, 4, 6}), (r"Số chấm xuất hiện là số lẻ", {1, 3, 5}), (r"Số chấm xuất hiện lớn hơn $4$", {5, 6}),
+               (r"Số chấm xuất hiện nhỏ hơn $3$", {1, 2}), (r"Số chấm xuất hiện chia hết cho $3$", {3, 6}), (r"Số chấm xuất hiện là số nguyên tố", {2, 3, 5}),
+               (r"Số chấm xuất hiện là ước của $4$", {1, 2, 4}), (r"Số chấm xuất hiện không nhỏ hơn $4$", {4, 5, 6})]
+    xoay, da_co, cauTN = _xoay9(8), set(), ""
+    while len(da_co) < socau:
+        i = next(xoay)
+        if i < 5:
+            mo, A, B = HAI_BIEN_CO[i]
+            a, b = random.randint(3, 9), random.randint(3, 9)
+            debai = (mo % (a, b) + r" Gọi $A$ là biến cố: ``%s'', $B$ là biến cố: ``%s''. Trong các khẳng định sau, khẳng định nào đúng?" % (A, B))
+            dung, nhieu = r"$A \cap B = \varnothing$", [loi(1, r"$A = \Omega$"), loi(2, r"$A \cup B = \Omega$"), loi(3, r"$\overline{A} = B$")]
+            giai = (r"$\bullet$ Hai biến cố $A$ và $B$ không thể cùng xảy ra nên $A \cap B = \varnothing$."
+                    + XD9 + r"$\bullet$ Có thể chọn được hai phần tử khác loại, kết quả này không thuộc $A$ và cũng không thuộc $B$. Do đó $A \cup B \ne \Omega$, $A \ne \Omega$ và $B$ không phải là biến cố đối của $A$.")
+        else:
+            (dung, tap), *khac = random.sample(XUC_XAC, 4)
+            debai = random.choice([
+                r"Gieo một con xúc xắc cân đối. Tập hợp $E = \{%s\}$ gồm các kết quả thuận lợi cho biến cố nào sau đây?",
+                r"Gieo một con xúc xắc cân đối và quan sát số chấm xuất hiện. Biến cố nào sau đây được mô tả bởi tập hợp $E = \{%s\}$?"]) % "; ".join(str(x) for x in sorted(tap))
+            nhieu = [loi(4, r"``%s''" % x) for x, _ in khac]
+            giai = (r"Trong các số $1; 2; 3; 4; 5; 6$, các kết quả thuận lợi cho biến cố ``%s'' là đúng các phần tử của tập hợp $E = \{%s\}$."
+                    % (dung, "; ".join(str(x) for x in sorted(tap))))
+            dung = r"``%s''" % dung
+        if debai in da_co:
+            continue
+        da_co.add(debai)
+        cauTN += MC_SA_answer_text(debai, dung, nhieu, giai, 0, 0, dang)
+    return cauTN
 # ###==== Cách dùng: socau=4
 # print(K10_9_TN_1_H(socau,dang))
 # ##############################################
@@ -338,44 +622,11 @@ def L10_C9_B26_NB144_MC_A_01(socau,dang=1):
 # .randint -> ham nem AttributeError, khong ra duoc cau nao. Doi thanh
 # np.randint(...) cho dung.
 def L10_C9_B27_TH152_MC_A_01(socau, dang=1):
-    gt = []
-    dem = len(gt)
+    """Xác suất của biến cố đối: bảy kiểu bài _kieu_th152, có bài gốc K10_C9_B26_XacSuatBienCo_MC_VD của cô Lan.
 
-    while dem < socau:
-        lan = np.randint(5, 10)
-        mat = np.randint(1, 7)
-
-        v = [lan, mat]
-        if v not in gt:
-            gt.append(v)
-            dem += 1
-
-    cauTN = ''
-    for v in gt:
-        lan, mat = v[0], v[1]
-
-        # Tính toán xác suất: 1 - (5/6)^lan
-        # Sử dụng math.pow hoặc lũy thừa trực tiếp
-        xac_suat = 1 - (5 / 6) ** lan
-        dapso = str(round(xac_suat, 2)).replace('.', ',')
-
-        # Các đáp án nhiễu
-        nhieu1 = str(round((5 / 6) ** lan, 2)).replace('.', ',')
-        nhieu2 = str(round((5 * lan) / (6 * lan), 2)).replace('.', ',')  # Ví dụ nhiễu
-        nhieu3 = str(round(1 - (5 * lan) / (6 * lan), 2)).replace('.', ',')
-        dsnhieu = [nhieu1, nhieu2, nhieu3]
-
-        debai = f"""Gieo một con xúc xắc cân đối liên tiếp ${lan}$ lần. Tính xác suất để có ít nhất một lần xuất hiện mặt ${mat}$ chấm."""
-
-        giai = f"""
-            Không gian mẫu $n(\\Omega) = 6^{lan}$.\\\\
-            Để không lần nào xuất hiện mặt ${mat}$ chấm thì mỗi lần gieo có $5$ khả năng xảy ra (các mặt khác mặt ${mat}$), nên có tất cả $5^{lan}$ trường hợp thuận lợi cho biến cố đối.\\\\
-            Xác suất để không lần nào xuất hiện mặt ${mat}$ chấm là $\\left(\\dfrac{{5}}{{6}}\\right)^{lan}$.\\\\
-            Vậy xác suất cần tìm là $1 - \\left(\\dfrac{{5}}{{6}}\\right)^{lan} \\approx {dapso}$.
-        """
-
-        cauTN += MC_SA_answer_text(debai, dapso, dsnhieu, giai, 0, 0, dang)
-    return cauTN
+    CLAUDE 29/12/2026: ghi rõ cách làm tròn, thêm kiểu bài - co Lan duyet lai.
+    """
+    return _xs9(socau, _kieu_th152(), dang)
 # ###==== Cách dùng: socau=4 và socot=0
 
 # ##############################################
@@ -384,56 +635,11 @@ def L10_C9_B27_TH152_MC_A_01(socau, dang=1):
 # ---- Chon diem nguyen trong hinh, tinh xac suat ----
 # (tên cũ của cô: K10_9_Ngan_1_VD)
 def L10_C9_B27_VD155_SA_A_01(socau):
-	gt=[]
-	dem=len(gt)
+    """Chọn ngẫu nhiên điểm có toạ độ nguyên trong hình chữ nhật: bốn điều kiện, có bài gốc K10_9_Ngan_1_VD của cô Lan.
 
-	def count_even_numbers(x_A, x_C):
-		# Tìm số lớn nhất chia hết cho 2 trong khoảng từ x_A đến x_C
-		x_max = x_C // 2 * 2
-
-		# Tìm số nhỏ nhất chia hết cho 2 trong khoảng từ x_A đến x_C
-		x_min = (x_A + 1) // 2 * 2
-
-		# Tính số phần tử chia hết cho 2 trong khoảng từ x_min đến x_max
-		count = (x_max - x_min) // 2 + 1
-
-		return count
-
-	while dem<socau:
-		xA = np.randint(-5,-1)
-		yA = 0
-		xB = xA
-		yB = np.randint(2,5)
-		xC = np.randint(2,6)
-		yC = yB
-		xD = xC
-		yD = yA
-
-		v = [xA, yA, xB, yB, xC, yC, xD, yD]
-		if v not in gt:
-			gt.append(v)
-			dem+=1
-	cauTF = ''
-	for v in gt:
-		xA, yA, xB, yB, xC, yC, xD, yD = v[0], v[1], v[2], v[3], v[4], v[5], v[6], v[7]
-
-		kq = round((count_even_numbers(xA,xC) * count_even_numbers(yA, yC)) / ((xC - xA + 1) * (yC - yA + 1)),2)
-		dapso = str(kq).replace('.', ',')
-
-		debai = f"""Trong hệ trục tọa độ $Oxy$ cho $A({xA};{yA})$, $B({xB};{yB})$, $C({xC};{yC})$, $D({xD};{yD})$. Chọn ngẫu nhiên một điểm có tọa độ $(x;y)$; 
-		(với $x,y$ là các số nguyên) nằm trong hình chữ nhật $ABCD$ (kể cả các điểm nằm trên cạnh).
-		 Tính xác suất để $x$ và $y$ chia hết cho $2$."""
-
-		giai = f"""Ta có $\\Omega = \\left\\lbrace (x;y), {xA}\\le x \\le {xC} , {yA}\\le y \\le {yC} \\right\\rbrace$ với $x,y \\in \\mathbb{{Z}}$.\\\\
-		Suy ra $n\\left( \\Omega \\right) = {xC - xA + 1} \\cdot {yC - yA + 1}={(xC - xA + 1) * (yC - yA + 1)}$. \\\\
-		Ta có $x,y$ đều chia hết cho $2$ nên $A$ có số phần tử là ${count_even_numbers(xA,xC)} \\cdot {count_even_numbers(yA, yC)} = {count_even_numbers(xA,xC) * count_even_numbers(yA, yC)}$.\\\\
-		Suy ra $\\mathrm{{P}}(A)=\\dfrac{{ {count_even_numbers(xA,xC) * count_even_numbers(yA, yC)} }}{{ {(xC - xA + 1) * (yC - yA + 1)}  }} = {dapso} $."""
-
-		dsnhieu = ((count_even_numbers(xA,xC) * count_even_numbers(yA, yC)) / ((xC - xA) * (yC - yA)),
-				   (count_even_numbers(xA,xC-2) * count_even_numbers(yA, yC-2)) / ((xC - xA + 1) * (yC - yA + 1)),
-				   (count_even_numbers(xA,xC-2) * count_even_numbers(yA, yC-2)) / ((xC - xA) * (yC - yA)))
-		cauTF+= MC_SA_answer_text(debai,dapso,dsnhieu,giai,0,0,2)
-	return cauTF
+    CLAUDE 29/12/2026: ghi rõ cách làm tròn, thêm điều kiện - co Lan duyet lai.
+    """
+    return _xs9(socau, [lambda d=d: _k_diem_nguyen(d) for d in ("chan", "tong_chan", "tren_canh", "trai_dau")], 2)
 # ###==== Cách dùng: socau=4 và socot=0
 # print(K10_9_Ngan_1_VD(24))
 # ##############################################
@@ -441,61 +647,12 @@ def L10_C9_B27_VD155_SA_A_01(socau):
 
 # ---- Chon bi tu tui bi do va bi xanh ----
 # (tên cũ của cô: K10_9_Ngan_3_VD)
-def L10_C9_B27_TH151_SA_A_01(socau): ####bị lỗi xác suất rất nhỏ
-	gt=[]
-	dem=len(gt)
+def L10_C9_B27_TH151_SA_A_01(socau):
+    """Trả lời ngắn, cùng các kiểu bài với TH151_MC_A, trong đó có bài gốc K10_9_Ngan_3_VD của cô Lan.
 
-	while dem<socau:
-		vienbi = np.randint(3,7)
-		vienbi_chu = num2words(vienbi, lang='vi')
-		red = np.randint(vienbi,10)
-		blue = np.randint(vienbi,10)
-		while blue == red:
-			blue = np.randint(vienbi,10)
-		DK = ['chỉ có toàn bi đỏ hoặc toàn bi xanh', 'có cả bi đỏ và bi xanh']
-		dk = np.choice(DK)
-		DK.remove(dk)
-
-		v = [vienbi, vienbi_chu, red, blue, dk, DK]
-		if v not in gt:
-			gt.append(v)
-			dem+=1
-	cauTF = ''
-	for v in gt:
-		vienbi, vienbi_chu, red, blue, dk, DK = v[0], v[1], v[2], v[3], v[4], v[5]
-
-		def binomial_coefficient(n, k):
-				# Hàm này tính tổ hợp chập n lấy k.
-				# Haram n: Số nguyên không âm
-				# param k: Số nguyên không âm
-				# return: Giá trị tổ hợp chập n lấy k
-			return math.factorial(n) // (math.factorial(k) * math.factorial(n - k))  # Sử dụng math.factorial()
-
-		khonggianmau = binomial_coefficient(red+blue, vienbi)
-		cungmau = binomial_coefficient(red, vienbi) + binomial_coefficient(blue, vienbi)
-		khacmau = khonggianmau - cungmau
-
-		if dk == 'chỉ có toàn bi đỏ hoặc toàn bi xanh':
-			kq = round(khacmau / khonggianmau, 2)
-			nhieu = round(cungmau / khonggianmau, 5)
-		else:
-			kq = round(cungmau / khonggianmau, 2)
-			nhieu = round(khacmau / khonggianmau, 5)
-		dapso = str(kq).replace('.', ',')
-
-		debai = f"""Chọn ngẫu nhiên {vienbi_chu} viên bi từ một túi đựng ${red}$ viên bi đỏ và ${blue}$ viên bi xanh đôi một khác nhau. 
-				Gọi $A$ là biến cố: ``Trong {vienbi_chu} viên bi {dk}''. Tính $P(\\overline{{A}})$."""
-
-		giai = f"""Không gian mẫu $n(\\Omega) = C_{{{blue + red}}}^{vienbi} = {khonggianmau}$. 
-				$\\overline{{A}}$: ``Trong {vienbi_chu} viên bi {DK[0]}''.\\ \\\\ 
-				Nên kết quả là ${dapso}$.
-				"""
-
-		dsnhieu = (str(nhieu).replace('.', ','),
-				   str(round(binomial_coefficient(red, vienbi) / khonggianmau,5)).replace('.', ','),
-				   str(round(binomial_coefficient(blue, vienbi) / khonggianmau,5)).replace('.', ','))
-		cauTF+= MC_SA_answer_text(debai,dapso,dsnhieu,giai,0,0,2)
-	return cauTF
+    CLAUDE 29/12/2026: ghi rõ cách làm tròn, bỏ bộ số cho xác suất quá nhỏ, thêm kiểu bài - co Lan duyet lai.
+    """
+    return _xs9(socau, _kieu_th151(), 2)
 # ###==== Cách dùng: socau=4 và socot=0
 # print(K10_9_Ngan_3_VD(24))
 # ##############################################
@@ -504,63 +661,11 @@ def L10_C9_B27_TH151_SA_A_01(socau): ####bị lỗi xác suất rất nhỏ
 # ---- Gieo xuc xac, dung mot lan mat m1 va mot lan mat m2 ----
 # (tên cũ của cô: K10_9_Ngan_4_VD)
 def L10_C9_B27_TH154_SA_A_01(socau):
-	gt=[]
-	dem=len(gt)
+    """Trả lời ngắn, cùng các kiểu bài với TH154_MC_A, trong đó có bài gốc K10_9_Ngan_4_VD của cô Lan.
 
-	while dem<socau:
-		lan = np.randint(5,10)
-		while lan == 6:
-			lan = np.randint(5,10)
-
-		mat1 = np.randint(1,7)
-		mat2 = np.randint(1,7)
-		while mat1 == mat2:
-			mat2 = np.randint(1,7)
-
-		v = [lan, mat1, mat2]
-		if v not in gt:
-			gt.append(v)
-			dem+=1
-	cauTF = ''
-	for v in gt:
-		lan, mat1, mat2 = v[0], v[1], v[2]
-
-		def calculate_permutations(n, k):
-			"""
-			Tính số chỉnh hợp chập k của n phần tử.
-
-			Args:
-				n (int): Số phần tử trong tập hợp.
-				k (int): Kích thước của các chỉnh hợp.
-
-			Returns:
-				int: Số chỉnh hợp chập k của n phần tử.
-			"""
-			# Tính số chỉnh hợp chập k
-			permutations = math.factorial(n) // math.factorial(n - k)
-			return permutations
-
-		def binomial_coefficient(n, k):
-				# Hàm này tính tổ hợp chập n lấy k.
-				# Haram n: Số nguyên không âm
-				# param k: Số nguyên không âm
-				# return: Giá trị tổ hợp chập n lấy k
-			return math.factorial(n) // (math.factorial(k) * math.factorial(n - k))  # Sử dụng math.factorial()
-
-		kq = round((calculate_permutations(lan,2) * (4 ** (lan-2)))/ (6 ** lan),2)
-		dapso = str(kq).replace('.', ',')
-
-		debai = f"""Gieo một con xúc xắc cân đối liên tiếp ${lan}$ lần. Tính xác suất để luôn xuất hiện đúng một lần mặt ${mat1}$ chấm và một lần mặt ${mat2}$ chấm."""
-
-		giai = f"""Không gian mẫu $n(\\Omega) = 6^{lan}$.\\\\
-		Để có đúng một lần mặt ${mat1}$ chấm và ${mat2}$ chấm thì có tất cả số trường hợp là $A_{lan}^2 \\cdot 4^{lan - 2} = {calculate_permutations(6,2) * 4 ** (lan-2)}$. 
-		Nên xác suất cần tìm là $\\dfrac{{ {calculate_permutations(lan,2) * 4 ** (lan-2)} }} {{ 6^{lan} }} = {dapso}$."""
-
-		dsnhieu = (str(round((calculate_permutations(6,2) * (4 ** (lan-2))) / (6 ** lan),2)).replace('.', ','),
-				   str(round((4**(lan-2)) / (6 * lan),2)).replace('.', ','),
-				   str(round((calculate_permutations(6,2)) / (6 * lan),2)).replace('.', ','))
-		cauTF+= MC_SA_answer_text(debai,dapso,dsnhieu,giai,0,0,2)
-	return cauTF
+    CLAUDE 29/12/2026: sửa lời giải cũ (dùng nhầm A_6^2 thay cho A_n^2), ghi rõ cách làm tròn, thêm kiểu bài - co Lan duyet lai.
+    """
+    return _xs9(socau, _kieu_th154(), 2)
 # ###==== Cách dùng: socau=4 và socot=0
 # print(K10_9_Ngan_4_VD(24))
 # ##############################################
@@ -595,25 +700,36 @@ class _Tf9Lai(Exception):
 
 
 def _tf9_y(dung, sai):
-    """Một ý: dung/sai là danh sách (phát biểu, lời giải). Cần >= 3 mỗi loại, phát biểu không trùng nhau."""
+    """Một ý: dung/sai là danh sách (phát biểu, lời giải, mã năng lực) và (phát biểu, lời giải, (mã năng lực, mã lỗi)). Cần >= 4 mỗi loại, phát biểu không trùng nhau."""
     da, d2, s2 = set(), [], []
     for ds, ra in ((dung, d2), (sai, s2)):
-        for p, g in ds:
+        for p, g, m in ds:
             if p not in da:
                 da.add(p)
-                ra.append((p, g))
-    if len(d2) < 3 or len(s2) < 3:
+                ra.append((p, g, m))
+    if len(d2) < 4 or len(s2) < 4:                 # 29/12/2026: nâng từ 3 lên 4 (cô Lan muốn nhiều phát biểu hơn)
         raise _Tf9Lai()
-    return ([(r"{\True %s}" % p, "Đúng. " + g) for p, g in d2] +
-            [(r"{%s}" % p, "Sai. " + g) for p, g in s2])
+    return ([(y_dung(m, r"{\True %s}" % p), "Đúng. " + g) for p, g, m in d2] +
+            [(y_sai(*m, r"{%s}" % p), "Sai. " + g) for p, g, m in s2])
 
 
-def _tf9_xs(mo_ta, dung, sai_ds, ly):
+def _tf9_nhan(ds, muc, nhan):
+    """Gắn đơn vị (phát biểu đúng) hoặc đơn vị + mã lỗi (phát biểu sai) cho từng phát biểu, theo thứ tự trong nhan.
+    nhan: "145 147" hoặc "145.01 147.02 151.00"; muc: NB, TH, VD, VDC của ý."""
+    nhan = nhan.split()
+    if len(nhan) != len(ds):
+        raise ValueError("_tf9_nhan: %d phat bieu, %d nhan" % (len(ds), len(nhan)))
+    def dv(x):
+        return "L10_C9_B%s_%s%s" % ("26" if int(x) <= 150 else "27", muc, x)
+    return [(p, g, (dv(m[:3]), int(m[4:])) if "." in m else dv(m)) for (p, g), m in zip(ds, nhan)]
+
+
+def _tf9_xs(mo_ta, dung, sai_ds, ly, mnl):
     """Phát biểu "Xác suất để <mo_ta> bằng X": một phát biểu đúng + các phát biểu sai có giá trị KHÁC giá trị đúng."""
     mau = r"Xác suất để %s bằng $%s$"
-    d = [(mau % (mo_ta, _tf9_ps(dung)), ly)]
-    s = [(mau % (mo_ta, _tf9_ps(x)), ly) for x in dict.fromkeys(_Fr9(v) for v in sai_ds)
-         if x != _Fr9(dung) and 0 <= x <= 1]
+    d = [(mau % (mo_ta, _tf9_ps(dung)), ly, mnl)]
+    gia_tri, ma = _ma9(_Fr9(dung), [(_Fr9(v[0]), v[1]) if isinstance(v, tuple) else _Fr9(v) for v in sai_ds])
+    s = [(mau % (mo_ta, _tf9_ps(x)), ly, (mnl, ma.get(x, 0))) for x in gia_tri if 0 <= x <= 1]
     return d, s
 
 
@@ -644,15 +760,15 @@ def L10_C9_TF_A_01(socau, socot=1):
             debai = r"Gieo đồng thời hai con xúc xắc cân đối và đồng chất. Xét tính đúng sai của các khẳng định sau:"
             # a) NB - nhận biết khái niệm: biến cố không thể, chắc chắn, biến cố đối, tính chất của xác suất
             y_a = _tf9_y(
-                [(r"Biến cố ``Tổng số chấm bằng $13$'' là biến cố không thể",
+                _tf9_nhan([(r"Biến cố ``Tổng số chấm bằng $13$'' là biến cố không thể",
                   r"Tổng số chấm lớn nhất là $6 + 6 = 12$ nên biến cố không bao giờ xảy ra."),
                  (r"Biến cố ``Tổng số chấm không vượt quá $12$'' là biến cố chắc chắn",
                   r"Tổng số chấm luôn thuộc $\{2; 3; \ldots; 12\}$ nên biến cố luôn xảy ra."),
                  (r"Biến cố ``Tổng số chấm là số chẵn'' và biến cố ``Tổng số chấm là số lẻ'' là hai biến cố đối nhau",
                   r"Mỗi kết quả có tổng hoặc chẵn hoặc lẻ, không thể cả hai."),
                  (r"Với mọi biến cố $A$ của phép thử thì $0 \le P(A) \le 1$",
-                  r"Đây là tính chất cơ bản của xác suất.")],
-                [(r"Biến cố ``Tổng số chấm bằng $13$'' là biến cố chắc chắn",
+                  r"Đây là tính chất cơ bản của xác suất.")], "NB", "145 146 147 153"),
+                _tf9_nhan([(r"Biến cố ``Tổng số chấm bằng $13$'' là biến cố chắc chắn",
                   r"Tổng số chấm lớn nhất là $12$ nên đây là biến cố không thể."),
                  (r"Biến cố ``Tổng số chấm lớn hơn $1$'' là biến cố không thể",
                   r"Tổng số chấm nhỏ nhất là $2 > 1$ nên đây là biến cố chắc chắn."),
@@ -660,21 +776,23 @@ def L10_C9_TF_A_01(socau, socot=1):
                   r"Hai biến cố này không cùng xảy ra nhưng có kết quả (ví dụ tổng bằng $2$) không thuộc biến cố "
                   r"nào, nên chúng không phải hai biến cố đối nhau."),
                  (r"Nếu $\overline{A}$ là biến cố đối của $A$ thì $P(\overline{A}) = P(A) - 1$",
-                  r"Đúng phải là $P(\overline{A}) = 1 - P(A)$.")])
+                  r"Đúng phải là $P(\overline{A}) = 1 - P(A)$.")], "NB", "145.01 146.01 147.01 153.03"))
             # b) TH - một bước: đếm không gian mẫu, đếm kết quả thuận lợi đơn giản
             ly_om = r"Mỗi con có $6$ kết quả nên $n(\Omega) = 6\cdot 6 = 36$."
             y_b = _tf9_y(
-                [(r"Không gian mẫu có $36$ phần tử", ly_om),
+                _tf9_nhan([(r"Không gian mẫu có $36$ phần tử", ly_om),
                  (r"Biến cố ``Hai mặt xuất hiện có số chấm bằng nhau'' có $6$ kết quả thuận lợi",
                   r"Các kết quả là $(1;1), (2;2), \ldots, (6;6)$."),
                  (r"Xác suất để con xúc xắc thứ nhất xuất hiện mặt $%d$ chấm bằng $\dfrac{1}{6}$" % m,
-                  r"Có $6$ kết quả $(%d; j)$ với $j = 1, \ldots, 6$ nên xác suất bằng $\dfrac{6}{36} = \dfrac{1}{6}$." % m)],
-                [(r"Không gian mẫu có $12$ phần tử", ly_om),
+                  r"Có $6$ kết quả $(%d; j)$ với $j = 1, \ldots, 6$ nên xác suất bằng $\dfrac{6}{36} = \dfrac{1}{6}$." % m),
+                 (r"Biến cố ``Cả hai con xúc xắc đều xuất hiện mặt $%d$ chấm'' có đúng $1$ kết quả thuận lợi" % m,
+                  r"Chỉ có kết quả $(%d; %d)$." % (m, m))], "TH", "150 150 151 150"),
+                _tf9_nhan([(r"Không gian mẫu có $12$ phần tử", ly_om),
                  (r"Không gian mẫu có $21$ phần tử", ly_om + r" Hai con xúc xắc là khác nhau nên $(1;2)$ và $(2;1)$ là hai kết quả khác nhau."),
                  (r"Biến cố ``Hai mặt xuất hiện có số chấm bằng nhau'' có $12$ kết quả thuận lợi",
                   r"Chỉ có $6$ kết quả $(1;1), (2;2), \ldots, (6;6)$."),
                  (r"Xác suất để con xúc xắc thứ nhất xuất hiện mặt $%d$ chấm bằng $\dfrac{1}{36}$" % m,
-                  r"Có $6$ kết quả $(%d; j)$ nên xác suất bằng $\dfrac{6}{36} = \dfrac{1}{6}$." % m)])
+                  r"Có $6$ kết quả $(%d; j)$ nên xác suất bằng $\dfrac{6}{36} = \dfrac{1}{6}$." % m)], "TH", "150.01 150.02 150.03 151.00"))
             # c) VD - đếm kết quả thuận lợi của biến cố về tổng, tích rồi tính xác suất
             ly_k = (r"Tổng bằng $%d$ có $%d$ kết quả thuận lợi nên xác suất bằng $\dfrac{%d}{36} = %s$."
                     % (k, dem[k], dem[k], _tf9_ps(_Fr9(dem[k], 36))))
@@ -682,9 +800,11 @@ def L10_C9_TF_A_01(socau, socot=1):
                      r"tích chẵn có xác suất $1 - \dfrac{1}{4} = \dfrac{3}{4}$.")
             y_c = _tf9_y(*_tf9_gop(
                 _tf9_xs(r"tổng số chấm bằng $%d$" % k, _Fr9(dem[k], 36),
-                        [_Fr9(dem.get(k + 1, 0), 36), _Fr9(dem[k], 21), _Fr9(1, 11)], ly_k),
-                _tf9_xs(r"tích số chấm là một số lẻ", _Fr9(1, 4), [_Fr9(1, 2), _Fr9(3, 4)], ly_le),
-                _tf9_xs(r"tích số chấm là một số chẵn", _Fr9(3, 4), [_Fr9(1, 2), _Fr9(1, 4)], ly_le)))
+                        [_Fr9(dem.get(k + 1, 0), 36), (_Fr9(dem[k], 21), 4), (_Fr9(1, 11), 3)], ly_k, "L10_C9_B27_VD151"),
+                _tf9_xs(r"tích số chấm là một số lẻ", _Fr9(1, 4), [_Fr9(1, 2), (_Fr9(3, 4), 6)], ly_le, "L10_C9_B27_VD151"),
+                _tf9_xs(r"tích số chấm là một số chẵn", _Fr9(3, 4), [_Fr9(1, 2), (_Fr9(1, 4), 6)], ly_le, "L10_C9_B27_VD151"),
+                _tf9_xs(r"số chấm trên hai con xúc xắc hơn kém nhau $1$ đơn vị", _Fr9(5, 18), [(_Fr9(5, 36), 4), _Fr9(1, 6)],
+                        r"Có $5$ kết quả $(1;2), (2;3), \ldots, (5;6)$ và $5$ kết quả đổi thứ tự, xác suất $\dfrac{10}{36} = \dfrac{5}{18}$.", "L10_C9_B27_VD151")))
             # d) VDC - nhiều bước: cộng nhiều trường hợp, dùng biến cố đối
             nho = sum(dem[s] for s in range(2, t))
             ly_t = (r"Tổng nhỏ hơn $%d$ gồm các tổng $2, \ldots, %d$ với $%s = %d$ kết quả, xác suất $%s$."
@@ -695,10 +815,12 @@ def L10_C9_TF_A_01(socau, socot=1):
                     r"$\dfrac{12}{36} = \dfrac{1}{3}$.")
             y_d = _tf9_y(*_tf9_gop(
                 _tf9_xs(r"tổng số chấm nhỏ hơn $%d$" % t, _Fr9(nho, 36),
-                        [_Fr9(nho + dem[t], 36), _Fr9(t - 2, 36)], ly_t),
+                        [(_Fr9(nho + dem[t], 36), 7), _Fr9(t - 2, 36)], ly_t, "L10_C9_B27_VDC152"),
                 _tf9_xs(r"có ít nhất một con xúc xắc xuất hiện mặt $%d$ chấm" % m, _Fr9(11, 36),
-                        [_Fr9(1, 3), _Fr9(1, 6), _Fr9(25, 36)], ly_m),
-                _tf9_xs(r"tổng số chấm chia hết cho $3$", _Fr9(1, 3), [_Fr9(1, 4), _Fr9(11, 36)], ly_3)))
+                        [(_Fr9(1, 3), 8), (_Fr9(1, 6), 2), (_Fr9(25, 36), 1)], ly_m, "L10_C9_B27_VDC152"),
+                _tf9_xs(r"tổng số chấm chia hết cho $3$", _Fr9(1, 3), [_Fr9(1, 4), _Fr9(11, 36)], ly_3, "L10_C9_B27_VDC151"),
+                _tf9_xs(r"tích số chấm chia hết cho $5$", _Fr9(11, 36), [_Fr9(1, 5), (_Fr9(1, 3), 8), (_Fr9(1, 6), 2)],
+                        r"Tích chia hết cho $5$ khi có ít nhất một con xuất hiện mặt $5$ chấm. Biến cố đối có $5\cdot 5 = 25$ kết quả, nên xác suất bằng $1 - \dfrac{25}{36} = \dfrac{11}{36}$.", "L10_C9_B27_VDC152")))
         except _Tf9Lai:
             continue
         da_co.add((k, m, t))
@@ -727,30 +849,37 @@ def L10_C9_TF_B_01(socau, socot=1):
                      r"Xét tính đúng sai của các khẳng định sau:" % (n, n, n, n))
             # a) NB - nhận biết biến cố không thể, chắc chắn, biến cố đối
             y_a = _tf9_y(
-                [(r"Biến cố ``Dãy có đúng $%d$ chữ số $1$'' là biến cố không thể" % (n + 1),
+                _tf9_nhan([(r"Biến cố ``Dãy có đúng $%d$ chữ số $1$'' là biến cố không thể" % (n + 1),
                   r"Dãy chỉ có $%d$ chữ số nên không thể có $%d$ chữ số $1$." % (n, n + 1)),
                  (r"Biến cố ``Dãy có không quá $%d$ chữ số $1$'' là biến cố chắc chắn" % n,
                   r"Dãy có $%d$ chữ số nên số chữ số $1$ luôn không quá $%d$." % (n, n)),
                  (r"Biến cố ``Dãy có ít nhất một chữ số $0$'' là biến cố đối của biến cố ``Dãy gồm toàn chữ số $1$''",
-                  r"Một dãy hoặc gồm toàn chữ số $1$, hoặc có ít nhất một chữ số $0$, không thể cả hai.")],
-                [(r"Biến cố ``Dãy có đúng $%d$ chữ số $1$'' là biến cố chắc chắn" % (n + 1),
+                  r"Một dãy hoặc gồm toàn chữ số $1$, hoặc có ít nhất một chữ số $0$, không thể cả hai."),
+                 (r"Việc chọn ngẫu nhiên một dãy nhị phân $%d$ bit là một phép thử ngẫu nhiên" % n, r"Không biết trước dãy nào sẽ được chọn.")], "NB", "145 146 147 142"),
+                _tf9_nhan([(r"Biến cố ``Dãy có đúng $%d$ chữ số $1$'' là biến cố chắc chắn" % (n + 1),
                   r"Dãy chỉ có $%d$ chữ số nên đây là biến cố không thể." % n),
                  (r"Biến cố ``Dãy có không quá $%d$ chữ số $1$'' là biến cố không thể" % n,
                   r"Biến cố này luôn xảy ra, là biến cố chắc chắn."),
                  (r"Biến cố ``Dãy có ít nhất một chữ số $0$'' là biến cố đối của biến cố ``Dãy có ít nhất một chữ số $1$''",
                   r"Hai biến cố này cùng xảy ra với dãy $1\,0\,0\ldots 0$; biến cố đối của ``có ít nhất một chữ số $0$'' "
-                  r"là ``gồm toàn chữ số $1$''.")])
+                  r"là ``gồm toàn chữ số $1$''."),
+                 (r"Biến cố ``Dãy gồm toàn chữ số $0$'' là biến cố đối của biến cố ``Dãy gồm toàn chữ số $1$''",
+                  r"Dãy $1\,0\,0\ldots 0$ không thuộc biến cố nào trong hai biến cố đó nên chúng không phải hai biến cố đối nhau.")], "NB", "145.01 146.01 147.02 147.01"))
             # b) TH - một bước: quy tắc nhân đếm số dãy
             ly_N = r"Mỗi vị trí có $2$ cách chọn nên có $2^{%d} = %d$ dãy." % (n, N)
             y_b = _tf9_y(
-                [(r"Có $%d$ dãy nhị phân $%d$ bit" % (N, n), ly_N),
+                _tf9_nhan([(r"Có $%d$ dãy nhị phân $%d$ bit" % (N, n), ly_N),
                  (r"Có đúng $1$ dãy gồm toàn chữ số $0$", r"Đó là dãy $0\,0\ldots 0$."),
                  (r"Có $%d$ dãy có $x_1 = 1$" % (N // 2), r"$x_1 = 1$, mỗi vị trí còn lại có $2$ cách nên có $2^{%d} = %d$ dãy."
-                  % (n - 1, N // 2))],
-                [(r"Có $%d$ dãy nhị phân $%d$ bit" % (2 * n, n), ly_N),
+                  % (n - 1, N // 2)),
+                 (r"Có $%d$ dãy có $x_1 = 1$ và $x_2 = 0$" % (N // 4),
+                  r"Hai vị trí đầu đã xác định, mỗi vị trí còn lại có $2$ cách nên có $2^{%d} = %d$ dãy." % (n - 2, N // 4))], "TH", "150 150 150 150"),
+                _tf9_nhan([(r"Có $%d$ dãy nhị phân $%d$ bit" % (2 * n, n), ly_N),
                  (r"Có $%d$ dãy nhị phân $%d$ bit" % (n * n, n), ly_N),
                  (r"Có $%d$ dãy có $x_1 = 1$" % (n - 1),
-                  r"$x_1 = 1$, mỗi vị trí còn lại có $2$ cách nên có $2^{%d} = %d$ dãy." % (n - 1, N // 2))])
+                  r"$x_1 = 1$, mỗi vị trí còn lại có $2$ cách nên có $2^{%d} = %d$ dãy." % (n - 1, N // 2)),
+                 (r"Có $%d$ dãy có $x_1 = 1$ và $x_2 = 0$" % (N // 2),
+                  r"Hai vị trí đầu đã xác định, mỗi vị trí còn lại có $2$ cách nên có $2^{%d} = %d$ dãy." % (n - 2, N // 4))], "TH", "150.01 150.04 150.01 150.00"))
             # c) VD - xác suất theo định nghĩa cổ điển, đếm bằng tổ hợp
             ck = _tf9_C(n, k)
             ly_k = (r"Chọn $%d$ vị trí trong $%d$ vị trí để đặt chữ số $1$: $C_{%d}^{%d} = %d$ dãy, xác suất "
@@ -760,10 +889,12 @@ def L10_C9_TF_B_01(socau, socot=1):
             ly_dc = r"Chọn tuỳ ý $x_1, \ldots, x_{%d}$ rồi lấy $x_{%d} = x_1$: $2^{%d}$ dãy, xác suất $\dfrac{1}{2}$." % (n - 1, n, n - 1)
             y_c = _tf9_y(*_tf9_gop(
                 _tf9_xs(r"dãy có đúng $%d$ chữ số $1$" % k, _Fr9(ck, N),
-                        [_Fr9(math.perm(n, k), N), _Fr9(_tf9_C(n, k - 1), N), _Fr9(k, n)], ly_k),
+                        [(_Fr9(math.perm(n, k), N), 12), _Fr9(_tf9_C(n, k - 1), N), (_Fr9(k, n), 11)], ly_k, "L10_C9_B27_VD151"),
                 _tf9_xs(r"đọc dãy từ trái sang phải hay từ phải sang trái đều như nhau", _Fr9(2 ** (n // 2), N),
-                        [_Fr9(1, N), _Fr9(1, 2), _Fr9(n // 2, N)], ly_dx),
-                _tf9_xs(r"$x_1 = x_{%d}$" % n, _Fr9(1, 2), [_Fr9(1, 4), _Fr9(2, N)], ly_dc)))
+                        [_Fr9(1, N), _Fr9(1, 2), _Fr9(n // 2, N)], ly_dx, "L10_C9_B27_VD151"),
+                _tf9_xs(r"$x_1 = x_{%d}$" % n, _Fr9(1, 2), [_Fr9(1, 4), _Fr9(2, N)], ly_dc, "L10_C9_B27_VD151"),
+                _tf9_xs(r"ba chữ số đầu tiên của dãy giống nhau", _Fr9(1, 4), [(_Fr9(1, 8), 8), (_Fr9(3, n), 11)],
+                        r"Ba chữ số đầu là $000$ hoặc $111$, các chữ số còn lại tuỳ ý: $2\cdot 2^{%d} = %d$ dãy, xác suất $\dfrac{1}{4}$." % (n - 3, N // 4), "L10_C9_B27_VD151")))
             # d) VDC - đếm có điều kiện (liền nhau, không kề nhau), biến cố đối
             ly_j = (r"$%d$ chữ số $1$ đứng liền nhau tạo một khối, khối đó bắt đầu ở một trong $%d - %d + 1 = %d$ vị trí, "
                     r"xác suất $%s$." % (j, n, j, n - j + 1, _tf9_ps(_Fr9(n - j + 1, N))))
@@ -774,10 +905,13 @@ def L10_C9_TF_B_01(socau, socot=1):
                 N, _tf9_ps(_Fr9(N - 1, N)))
             y_d = _tf9_y(*_tf9_gop(
                 _tf9_xs(r"dãy có đúng $%d$ chữ số $1$ và các chữ số $1$ đứng liền nhau" % j, _Fr9(n - j + 1, N),
-                        [_Fr9(n - j, N), _Fr9(_tf9_C(n, j), N), _Fr9(n, N)], ly_j),
+                        [_Fr9(n - j, N), (_Fr9(_tf9_C(n, j), N), 1), _Fr9(n, N)], ly_j, "L10_C9_B27_VDC151"),
                 _tf9_xs(r"dãy có đúng hai chữ số $1$ và hai chữ số $1$ này không đứng cạnh nhau", _Fr9(kk, N),
-                        [_Fr9(_tf9_C(n, 2), N), _Fr9(n - 1, N)], ly_kk),
-                _tf9_xs(r"dãy có ít nhất một chữ số $1$", _Fr9(N - 1, N), [_Fr9(1, N), _Fr9(1, 2)], ly_1)))
+                        [(_Fr9(_tf9_C(n, 2), N), 1), (_Fr9(n - 1, N), 6)], ly_kk, "L10_C9_B27_VDC151"),
+                _tf9_xs(r"dãy có ít nhất một chữ số $1$", _Fr9(N - 1, N), [(_Fr9(1, N), 1), (_Fr9(1, 2), 6)], ly_1, "L10_C9_B27_VDC152"),
+                _tf9_xs(r"dãy có ít nhất hai chữ số $1$", _Fr9(N - 1 - n, N), [(_Fr9(N - 1, N), 9), (_Fr9(N - n, N), 9), (_Fr9(_tf9_C(n, 2), N), 3)],
+                        r"Biến cố đối là ``dãy có không quá một chữ số $1$'', có $1 + %d = %d$ dãy, nên xác suất bằng $1 - \dfrac{%d}{%d} = %s$."
+                        % (n, n + 1, n + 1, N, _tf9_ps(_Fr9(N - 1 - n, N))), "L10_C9_B27_VDC152")))
         except _Tf9Lai:
             continue
         da_co.add((n, k, j))
@@ -805,29 +939,34 @@ def _tf9_banh_xe(socau, socot, k_lan):
                      r"%s lần. Xét tính đúng sai của các khẳng định sau:" % (n, m, t, CHU[k]))
             # a) NB - nhận biết phép thử ngẫu nhiên, biến cố đối, tính chất xác suất
             y_a = _tf9_y(
-                [(r"Việc quay bánh xe %s lần là một phép thử ngẫu nhiên" % CHU[k],
+                _tf9_nhan([(r"Việc quay bánh xe %s lần là một phép thử ngẫu nhiên" % CHU[k],
                   r"Không biết trước mũi tên sẽ dừng ở đâu."),
                  (r"Biến cố ``Cả %s lần đều được cộng điểm'' và biến cố ``Có ít nhất một lần bị trừ điểm'' là hai biến cố "
                   r"đối nhau" % CHU[k], r"Mỗi kết quả thuộc đúng một trong hai biến cố đó."),
-                 (r"Nếu $A$ là một biến cố thì $P(\overline{A}) = 1 - P(A)$", r"Đây là công thức xác suất của biến cố đối.")],
-                [(r"Việc quay bánh xe %s lần không phải là phép thử ngẫu nhiên vì đã biết bánh xe có $%d$ vị trí"
+                 (r"Nếu $A$ là một biến cố thì $P(\overline{A}) = 1 - P(A)$", r"Đây là công thức xác suất của biến cố đối."),
+                 (r"Biến cố ``Mũi tên luôn dừng ở vị trí được cộng điểm hoặc bị trừ điểm'' là biến cố chắc chắn",
+                  r"Mỗi vị trí của bánh xe hoặc được cộng điểm, hoặc bị trừ điểm nên biến cố này luôn xảy ra.")], "NB", "142 147 153 146"),
+                _tf9_nhan([(r"Việc quay bánh xe %s lần không phải là phép thử ngẫu nhiên vì đã biết bánh xe có $%d$ vị trí"
                   % (CHU[k], n), r"Biết các kết quả có thể nhưng không biết trước kết quả nào xảy ra."),
                  (r"Biến cố ``Cả %s lần đều được cộng điểm'' và biến cố ``Cả %s lần đều bị trừ điểm'' là hai biến cố đối "
                   r"nhau" % (CHU[k], CHU[k]), r"Còn các kết quả vừa có lần cộng vừa có lần trừ không thuộc biến cố nào."),
-                 (r"Nếu $A$ là một biến cố thì $P(\overline{A}) = P(A) - 1$", r"Đúng phải là $P(\overline{A}) = 1 - P(A)$.")])
+                 (r"Nếu $A$ là một biến cố thì $P(\overline{A}) = P(A) - 1$", r"Đúng phải là $P(\overline{A}) = 1 - P(A)$."),
+                 (r"Biến cố ``Có ít nhất một lần được cộng điểm'' là biến cố chắc chắn", r"Có thể tất cả các lần quay đều bị trừ điểm nên biến cố này không phải lúc nào cũng xảy ra.")], "NB", "142.02 147.01 153.03 146.02"))
             # b) TH - một bước: quy tắc nhân đếm không gian mẫu và kết quả thuận lợi
             ly_om = r"Mỗi lần quay có $%d$ kết quả nên $n(\Omega) = %d^{%d} = %d$." % (n, n, k, Om)
             ly_c = r"Mỗi lần quay có $%d$ vị trí cộng điểm nên có $%d^{%d} = %d$ kết quả." % (m, m, k, m ** k)
             y_b = _tf9_y(
-                [(r"Không gian mẫu có $%d$ phần tử" % Om, ly_om),
+                _tf9_nhan([(r"Không gian mẫu có $%d$ phần tử" % Om, ly_om),
                  (r"Biến cố ``Cả %s lần đều được cộng điểm'' có $%d$ kết quả thuận lợi" % (CHU[k], m ** k), ly_c),
                  (r"Xác suất để lần quay đầu tiên được cộng điểm bằng $%s$" % _tf9_ps(_Fr9(m, n)),
-                  r"Lần đầu có $%d$ vị trí cộng điểm trong $%d$ vị trí." % (m, n))],
-                [x for x in [(r"Không gian mẫu có $%d$ phần tử" % (k * n), ly_om),
+                  r"Lần đầu có $%d$ vị trí cộng điểm trong $%d$ vị trí." % (m, n)),
+                 (r"Biến cố ``Cả %s lần đều bị trừ điểm'' có $%d$ kết quả thuận lợi" % (CHU[k], t ** k),
+                  r"Mỗi lần quay có $%d$ vị trí trừ điểm nên có $%d^{%d} = %d$ kết quả." % (t, t, k, t ** k))], "TH", "150 150 151 150"),
+                [x for x in _tf9_nhan([(r"Không gian mẫu có $%d$ phần tử" % (k * n), ly_om),
                              (r"Không gian mẫu có $%d$ phần tử" % math.perm(n, k), ly_om + r" Các lần quay có thể dừng ở cùng một vị trí."),
                              (r"Biến cố ``Cả %s lần đều được cộng điểm'' có $%d$ kết quả thuận lợi" % (CHU[k], k * m), ly_c),
                              (r"Xác suất để lần quay đầu tiên được cộng điểm bằng $%s$" % _tf9_ps(_Fr9(m, Om)),
-                              r"Lần đầu có $%d$ vị trí cộng điểm trong $%d$ vị trí, xác suất $%s$." % (m, n, _tf9_ps(_Fr9(m, n))))]
+                              r"Lần đầu có $%d$ vị trí cộng điểm trong $%d$ vị trí, xác suất $%s$." % (m, n, _tf9_ps(_Fr9(m, n))))], "TH", "150.01 150.05 150.01 151.02")
                  if not (r"$%d$ phần tử" % Om in x[0]) and not (r"$%d$ kết quả thuận lợi" % m ** k in x[0])])
             # c) VD - xác suất các biến cố "đều cộng", "đều trừ", "các vị trí đôi một khác nhau"
             ly_cc = r"$P = \dfrac{%d^{%d}}{%d^{%d}} = %s$." % (m, k, n, k, _tf9_ps(_Fr9(m ** k, Om)))
@@ -836,10 +975,13 @@ def _tf9_banh_xe(socau, socot, k_lan):
             ly_kn = (r"Số kết quả các lần dừng ở các vị trí đôi một khác nhau là $A_{%d}^{%d} = %d$, nên "
                      r"$P = \dfrac{%d}{%d} = %s$." % (n, k, kn, kn, Om, _tf9_ps(_Fr9(kn, Om))))
             y_c = _tf9_y(*_tf9_gop(
-                _tf9_xs(r"cả %s lần đều được cộng điểm" % CHU[k], _Fr9(m ** k, Om), [_Fr9(m, n), _Fr9(k * m, Om)], ly_cc),
-                _tf9_xs(r"cả %s lần đều bị trừ điểm" % CHU[k], _Fr9(t ** k, Om), [_Fr9(t, n), _Fr9(k * t, Om)], ly_tt),
+                _tf9_xs(r"cả %s lần đều được cộng điểm" % CHU[k], _Fr9(m ** k, Om), [(_Fr9(m, n), 2), (_Fr9(k * m, Om), 7)], ly_cc, "L10_C9_B27_VD154"),
+                _tf9_xs(r"cả %s lần đều bị trừ điểm" % CHU[k], _Fr9(t ** k, Om), [(_Fr9(t, n), 2), (_Fr9(k * t, Om), 7)], ly_tt, "L10_C9_B27_VD154"),
                 _tf9_xs(r"%s lần quay dừng ở %s vị trí đôi một khác nhau" % (CHU[k], CHU[k]), _Fr9(kn, Om),
-                        [_Fr9(_tf9_C(n, k), Om), _Fr9(1, n)], ly_kn)))
+                        [_Fr9(_tf9_C(n, k), Om), _Fr9(1, n)], ly_kn, "L10_C9_B27_VD154"),
+                _tf9_xs(r"lần quay đầu tiên được cộng điểm và lần quay thứ hai bị trừ điểm", _Fr9(m * t, n * n), [(_Fr9(m + t, n * n), 7), (_Fr9(2 * m * t, n * n), 9), (_Fr9(m, n), 2)],
+                        r"Lần đầu có $%d$ vị trí cộng điểm, lần thứ hai có $%d$ vị trí trừ điểm nên $P = \dfrac{%d\cdot %d}{%d\cdot %d} = %s$."
+                        % (m, t, m, t, n, n, _tf9_ps(_Fr9(m * t, n * n))), "L10_C9_B27_VD154")))
             # d) VDC - nhiều bước: biến cố đối, đếm theo vị trí của lần trừ điểm
             ly_it = (r"Biến cố đối là ``cả %s lần đều được cộng điểm'' nên $P = 1 - %s = %s$."
                      % (CHU[k], _tf9_ps(_Fr9(m ** k, Om)), _tf9_ps(1 - _Fr9(m ** k, Om))))
@@ -853,11 +995,14 @@ def _tf9_banh_xe(socau, socot, k_lan):
                        % (m, k, t, k, cung, _tf9_ps(_Fr9(cung, Om))))
             y_d = _tf9_y(*_tf9_gop(
                 _tf9_xs(r"có ít nhất một lần bị trừ điểm", 1 - _Fr9(m ** k, Om),
-                        [_Fr9(t ** k, Om), _Fr9(t, n), 1 - _Fr9(m, n)], ly_it),
+                        [(_Fr9(t ** k, Om), 4), (_Fr9(t, n), 2), (1 - _Fr9(m, n), 2)], ly_it, "L10_C9_B27_VDC152"),
                 _tf9_xs(r"có đúng một lần bị trừ điểm", _Fr9(mot, Om),
-                        [_Fr9(m ** (k - 1) * t, Om), _Fr9(t, n), _Fr9(k * t, Om)], ly_mot),
+                        [(_Fr9(m ** (k - 1) * t, Om), 4), (_Fr9(t, n), 2), _Fr9(k * t, Om)], ly_mot, "L10_C9_B27_VDC154"),
                 _tf9_xs(r"các lần quay đều cùng một loại (cùng được cộng điểm hoặc cùng bị trừ điểm)", _Fr9(cung, Om),
-                        [_Fr9(m ** k, Om), _Fr9(cung, 2 * Om), _Fr9(2, n)], ly_cung)))
+                        [(_Fr9(m ** k, Om), 10), _Fr9(cung, 2 * Om), _Fr9(2, n)], ly_cung, "L10_C9_B27_VDC154"),
+                _tf9_xs(r"có ít nhất một lần được cộng điểm", 1 - _Fr9(t ** k, Om), [(_Fr9(m ** k, Om), 4), (_Fr9(m, n), 2), (1 - _Fr9(m ** k, Om), 9)],
+                        r"Biến cố đối là ``cả %s lần đều bị trừ điểm'' nên $P = 1 - %s = %s$."
+                        % (CHU[k], _tf9_ps(_Fr9(t ** k, Om)), _tf9_ps(1 - _Fr9(t ** k, Om))), "L10_C9_B27_VDC152")))
         except _Tf9Lai:
             continue
         da_co.add((n, m))
@@ -907,40 +1052,48 @@ def L10_C9_TF_E_01(socau, socot=1):
                      r"Xét tính đúng sai của các khẳng định sau:" % (a, b, c))
             # a) NB - nhận biết phép thử, không gian mẫu, biến cố chắc chắn / không thể
             y_a = _tf9_y(
-                [(r"Không gian mẫu của phép thử là tập hợp tất cả các kết quả có thể xảy ra của phép thử",
+                _tf9_nhan([(r"Không gian mẫu của phép thử là tập hợp tất cả các kết quả có thể xảy ra của phép thử",
                   r"Đó là định nghĩa không gian mẫu."),
                  (r"Phép thử ngẫu nhiên là phép thử mà ta không biết trước được kết quả của nó",
                   r"Đó là định nghĩa phép thử ngẫu nhiên."),
-                 (r"Xác suất của biến cố chắc chắn bằng $1$", r"Đó là tính chất cơ bản của xác suất.")],
-                [(r"Phép thử ngẫu nhiên là phép thử mà ta biết trước được kết quả của nó",
+                 (r"Xác suất của biến cố chắc chắn bằng $1$", r"Đó là tính chất cơ bản của xác suất."),
+                 (r"Biến cố ``Hai mảnh giấy quỳ khác màu nhau'' là biến cố đối của biến cố ``Hai mảnh giấy quỳ cùng màu nhau''",
+                  r"Hai mảnh giấy quỳ hoặc cùng màu, hoặc khác màu, không thể cả hai.")], "NB", "143 142 153 147"),
+                _tf9_nhan([(r"Phép thử ngẫu nhiên là phép thử mà ta biết trước được kết quả của nó",
                   r"Phép thử ngẫu nhiên là phép thử mà ta KHÔNG biết trước được kết quả."),
                  (r"Xác suất của biến cố không thể bằng $1$", r"Xác suất của biến cố không thể bằng $0$."),
                  (r"Biến cố ``Cả hai mảnh giấy quỳ đều hoá đỏ'' là biến cố chắc chắn",
-                  r"Có thể chọn được lọ không phải axit, nên biến cố không phải lúc nào cũng xảy ra.")])
+                  r"Có thể chọn được lọ không phải axit, nên biến cố không phải lúc nào cũng xảy ra."),
+                 (r"Biến cố ``Cả hai mảnh giấy quỳ đều hoá đỏ'' là biến cố đối của biến cố ``Cả hai mảnh giấy quỳ đều hoá xanh''",
+                  r"Có thể chọn được một lọ axit và một lọ bazơ, khi đó cả hai biến cố đều không xảy ra.")], "NB", "142.01 153.02 146.02 147.01"))
             # b) TH - một bước: đếm bằng tổ hợp chập 2
             ly_om = r"Chọn $2$ lọ trong $%d$ lọ: $n(\Omega) = C_{%d}^{2} = %d$." % (N, N, Om)
             y_b = _tf9_y(
-                [(r"Không gian mẫu có $%d$ phần tử" % Om, ly_om),
+                _tf9_nhan([(r"Không gian mẫu có $%d$ phần tử" % Om, ly_om),
                  (r"Biến cố ``Cả hai mảnh giấy quỳ đều hoá đỏ'' có $%d$ kết quả thuận lợi" % _tf9_C(a, 2),
                   r"Chọn $2$ lọ trong $%d$ lọ axit: $C_{%d}^{2} = %d$." % (a, a, _tf9_C(a, 2))),
                  (r"Biến cố ``Cả hai mảnh giấy quỳ đều không đổi màu'' có $%d$ kết quả thuận lợi" % _tf9_C(c, 2),
-                  r"Chọn $2$ lọ trong $%d$ lọ trung tính: $C_{%d}^{2} = %d$." % (c, c, _tf9_C(c, 2)))],
-                [(r"Không gian mẫu có $%d$ phần tử" % (N * N), ly_om),
+                  r"Chọn $2$ lọ trong $%d$ lọ trung tính: $C_{%d}^{2} = %d$." % (c, c, _tf9_C(c, 2))),
+                 (r"Có $%d$ kết quả thuận lợi để chọn được một lọ có tính bazơ và một lọ trung tính" % (b * c),
+                  r"Theo quy tắc nhân có $%d\cdot %d = %d$ kết quả." % (b, c, b * c))], "TH", "150 150 150 150"),
+                _tf9_nhan([(r"Không gian mẫu có $%d$ phần tử" % (N * N), ly_om),
                  (r"Không gian mẫu có $%d$ phần tử" % (2 * N), ly_om),
                  (r"Biến cố ``Cả hai mảnh giấy quỳ đều hoá đỏ'' có $%d$ kết quả thuận lợi" % (a * a),
                   r"Chọn $2$ lọ khác nhau trong $%d$ lọ axit: $C_{%d}^{2} = %d$." % (a, a, _tf9_C(a, 2))),
                  (r"Biến cố ``Cả hai mảnh giấy quỳ đều không đổi màu'' có $%d$ kết quả thuận lợi" % (2 * c),
-                  r"Chọn $2$ lọ trong $%d$ lọ trung tính: $C_{%d}^{2} = %d$." % (c, c, _tf9_C(c, 2)))])
+                  r"Chọn $2$ lọ trong $%d$ lọ trung tính: $C_{%d}^{2} = %d$." % (c, c, _tf9_C(c, 2)))], "TH", "150.06 150.01 150.06 150.01"))
             # c) VD - xác suất theo định nghĩa cổ điển
             dd, xx, kk = _tf9_C(a, 2), _tf9_C(b, 2), _tf9_C(c, 2)
             ly = lambda so, ten: r"%s: $P = \dfrac{%d}{%d} = %s$." % (ten, so, Om, _tf9_ps(_Fr9(so, Om)))
             y_c = _tf9_y(*_tf9_gop(
-                _tf9_xs(r"cả hai mảnh giấy quỳ đều hoá đỏ", _Fr9(dd, Om), [_Fr9(xx, Om), _Fr9(a, N), _Fr9(dd, N * N)],
-                        ly(dd, r"Có $C_{%d}^{2} = %d$ cách chọn hai lọ axit" % (a, dd))),
-                _tf9_xs(r"cả hai mảnh giấy quỳ đều hoá xanh", _Fr9(xx, Om), [_Fr9(dd, Om), _Fr9(b, N), _Fr9(xx, N * N)],
-                        ly(xx, r"Có $C_{%d}^{2} = %d$ cách chọn hai lọ bazơ" % (b, xx))),
-                _tf9_xs(r"hai mảnh giấy quỳ có cùng màu", _Fr9(dd + xx + kk, Om), [_Fr9(dd + xx, Om), _Fr9(3, N)],
-                        ly(dd + xx + kk, r"Cùng màu khi hai lọ cùng loại: $%d + %d + %d = %d$ cách" % (dd, xx, kk, dd + xx + kk)))))
+                _tf9_xs(r"cả hai mảnh giấy quỳ đều hoá đỏ", _Fr9(dd, Om), [_Fr9(xx, Om), (_Fr9(a, N), 9), (_Fr9(dd, N * N), 2)],
+                        ly(dd, r"Có $C_{%d}^{2} = %d$ cách chọn hai lọ axit" % (a, dd)), "L10_C9_B27_VD151"),
+                _tf9_xs(r"cả hai mảnh giấy quỳ đều hoá xanh", _Fr9(xx, Om), [_Fr9(dd, Om), (_Fr9(b, N), 9), (_Fr9(xx, N * N), 2)],
+                        ly(xx, r"Có $C_{%d}^{2} = %d$ cách chọn hai lọ bazơ" % (b, xx)), "L10_C9_B27_VD151"),
+                _tf9_xs(r"hai mảnh giấy quỳ có cùng màu", _Fr9(dd + xx + kk, Om), [(_Fr9(dd + xx, Om), 8), _Fr9(3, N)],
+                        ly(dd + xx + kk, r"Cùng màu khi hai lọ cùng loại: $%d + %d + %d = %d$ cách" % (dd, xx, kk, dd + xx + kk)), "L10_C9_B27_VD151"),
+                _tf9_xs(r"một mảnh giấy quỳ hoá đỏ và một mảnh không đổi màu", _Fr9(a * c, Om), [(_Fr9(a + c, Om), 7), (_Fr9(a * c, N * N), 2), (_Fr9(2 * a * c, Om), 13)],
+                        ly(a * c, r"Chọn một lọ axit và một lọ trung tính có $%d\cdot %d = %d$ cách" % (a, c, a * c)), "L10_C9_B27_VD151")))
             # d) VDC - nhiều bước: biến cố đối, đếm hai loại khác nhau
             kd = _tf9_C(N - a, 2)
             ly_it = (r"Biến cố đối ``không mảnh nào hoá đỏ'' (hai lọ đều không phải axit) có $C_{%d}^{2} = %d$ kết quả, "
@@ -949,11 +1102,13 @@ def L10_C9_TF_E_01(socau, socot=1):
                      % (dd + xx + kk, dd + xx + kk, Om, _tf9_ps(1 - _Fr9(dd + xx + kk, Om))))
             ly_dx = r"Chọn một lọ axit và một lọ bazơ: $%d\cdot %d = %d$ cách, $P = %s$." % (a, b, a * b, _tf9_ps(_Fr9(a * b, Om)))
             y_d = _tf9_y(*_tf9_gop(
-                _tf9_xs(r"có ít nhất một mảnh giấy quỳ hoá đỏ", 1 - _Fr9(kd, Om), [_Fr9(dd, Om), _Fr9(kd, Om), _Fr9(a, N)], ly_it),
+                _tf9_xs(r"có ít nhất một mảnh giấy quỳ hoá đỏ", 1 - _Fr9(kd, Om), [(_Fr9(dd, Om), 4), (_Fr9(kd, Om), 1), (_Fr9(a, N), 2)], ly_it, "L10_C9_B27_VDC152"),
                 _tf9_xs(r"hai mảnh giấy quỳ có màu khác nhau", 1 - _Fr9(dd + xx + kk, Om),
-                        [_Fr9(a * b, Om), _Fr9(dd + xx + kk, Om)], ly_kh),
-                _tf9_xs(r"một mảnh hoá đỏ và một mảnh hoá xanh", _Fr9(a * b, Om), [_Fr9(2 * a * b, Om), _Fr9(a * b, N * N),
-                                                                                 _Fr9(a + b, Om)], ly_dx)))
+                        [(_Fr9(a * b, Om), 3), (_Fr9(dd + xx + kk, Om), 1)], ly_kh, "L10_C9_B27_VDC152"),
+                _tf9_xs(r"một mảnh hoá đỏ và một mảnh hoá xanh", _Fr9(a * b, Om), [(_Fr9(2 * a * b, Om), 13), (_Fr9(a * b, N * N), 2),
+                                                                                 (_Fr9(a + b, Om), 7)], ly_dx, "L10_C9_B27_VDC151"),
+                _tf9_xs(r"có đúng một mảnh giấy quỳ hoá đỏ", _Fr9(a * (N - a), Om), [(1 - _Fr9(kd, Om), 14), (_Fr9(a, N), 9), (_Fr9(a * b, Om), 8)],
+                        r"Chọn một lọ axit và một lọ không phải axit: $%d\cdot %d = %d$ cách, $P = %s$." % (a, N - a, a * (N - a), _tf9_ps(_Fr9(a * (N - a), Om))), "L10_C9_B27_VDC151")))
         except _Tf9Lai:
             continue
         da_co.add((a, b, c))
@@ -989,322 +1144,419 @@ def _ba_nhieu9(dapso, ung_vien, buoc=None):
 
 
 def L10_C9_B26_NB142_MC_A_01(socau, dang=1):
-    """Nhận biết phép thử ngẫu nhiên."""
-    NGAU_NHIEN = ["Gieo một con xúc xắc cân đối và quan sát số chấm xuất hiện",
-                  "Tung một đồng xu và quan sát mặt xuất hiện",
-                  "Rút ngẫu nhiên một tấm thẻ từ hộp có 10 tấm thẻ đánh số",
-                  "Chọn ngẫu nhiên một học sinh trong lớp và xem bạn đó là nam hay nữ"]
-    KHONG = ["Đun nước ở điều kiện thường đến $100^{\\circ}\\mathrm{C}$ và quan sát nước có sôi hay không",
-             "Tính tổng hai số tự nhiên $3$ và $5$",
-             "Đo chiều dài của một chiếc bàn bằng thước",
-             "Thả một hòn đá từ trên cao và quan sát nó rơi xuống hay bay lên",
-             "Cộng hai số chẵn và xét xem kết quả có chẵn không"]
-    gt = []
-    while len(gt) < socau:
-        v = (_rd.randrange(len(NGAU_NHIEN)), tuple(_rd.sample(range(len(KHONG)), 3)))
-        if v not in gt:
-            gt.append(v)
+    """Nhận biết phép thử ngẫu nhiên (hoặc hoạt động KHÔNG phải phép thử ngẫu nhiên).
 
-    cauTN = ''
-    for i, bo in gt:
-        dung = NGAU_NHIEN[i]
-        giai = (r"Phép thử ngẫu nhiên là phép thử mà ta \textbf{không đoán trước được} "
-                r"kết quả của nó, tuy vẫn biết tập hợp tất cả các kết quả có thể xảy ra.\\ "
-                r"$\bullet$ ``%s'': không biết trước kết quả nào sẽ xảy ra, nên đây là "
-                r"phép thử ngẫu nhiên.\\ "
-                r"$\bullet$ Các hoạt động còn lại đều cho kết quả \textbf{biết trước}, "
-                r"không phải phép thử ngẫu nhiên." % dung)
-        cauTN += MC_SA_answer_text(
-            r"Trong các hoạt động sau, hoạt động nào là một \textbf{phép thử ngẫu nhiên}?",
-            dung, [KHONG[j] for j in bo], giai, 0, 0, dang)
+    CLAUDE 29/12/2026: thêm hoạt động và cách hỏi ngược - co Lan duyet lai.
+    """
+    NGAU_NHIEN = [r"Gieo một con xúc xắc cân đối và quan sát số chấm xuất hiện",
+                  r"Tung một đồng xu và quan sát mặt xuất hiện",
+                  r"Rút ngẫu nhiên một tấm thẻ từ hộp có $10$ tấm thẻ đánh số khác nhau và xem số ghi trên thẻ",
+                  r"Chọn ngẫu nhiên một học sinh trong lớp có cả nam và nữ rồi xem bạn đó là nam hay nữ",
+                  r"Quay mũi tên trên một đĩa tròn chia thành nhiều phần khác màu và xem mũi tên dừng ở phần màu nào",
+                  r"Lấy ngẫu nhiên một viên bi từ hộp có bi xanh và bi đỏ rồi xem màu của viên bi",
+                  r"Hai bạn chơi oẳn tù tì một lượt và xem ai thắng",
+                  r"Bốc thăm một trong $5$ câu hỏi thi khác nhau và xem bốc được câu nào",
+                  r"Mở ngẫu nhiên một trang của quyển sách và xem số trang"]
+    KHONG = [r"Đun nước ở điều kiện thường đến $100^{\circ}\mathrm{C}$ và quan sát nước có sôi hay không",
+             r"Tính tổng hai số tự nhiên $3$ và $5$",
+             r"Đếm số ngày của tháng Một",
+             r"Thả một hòn đá từ trên cao và quan sát nó rơi xuống hay bay lên",
+             r"Cộng hai số chẵn và xét xem kết quả có chẵn không",
+             r"Lấy một viên bi từ hộp chỉ có bi đỏ và xem màu của viên bi",
+             r"Đếm số cạnh của một hình lục giác",
+             r"Vẽ một tam giác và tính tổng số đo ba góc của tam giác đó",
+             r"Tìm nghiệm của phương trình $2x - 6 = 0$"]
+    da_co, cauTN = [], ""
+    while len(da_co) < socau:
+        nguoc = random.random() < 0.4
+        mot, ba = (KHONG, NGAU_NHIEN) if nguoc else (NGAU_NHIEN, KHONG)
+        dung, bo = random.choice(mot), [loi(98 if nguoc else 1, x) for x in random.sample(ba, 3)]
+        if (dung, set(bo)) in da_co:
+            continue
+        da_co.append((dung, set(bo)))
+        giai = r"Phép thử ngẫu nhiên là phép thử mà ta \textbf{không đoán trước được} kết quả của nó, tuy vẫn biết tập hợp tất cả các kết quả có thể xảy ra." + XD9
+        if nguoc:
+            debai = r"Trong các hoạt động sau, hoạt động nào \textbf{không phải} là phép thử ngẫu nhiên?"
+            giai += (r"$\bullet$ ``%s'': kết quả đã biết trước nên không phải là phép thử ngẫu nhiên." % dung
+                     + XD9 + r"$\bullet$ Các hoạt động còn lại đều không biết trước kết quả nào xảy ra nên là phép thử ngẫu nhiên.")
+        else:
+            debai = r"Trong các hoạt động sau, hoạt động nào là một \textbf{phép thử ngẫu nhiên}?"
+            giai += (r"$\bullet$ ``%s'': không biết trước kết quả nào sẽ xảy ra nên đây là phép thử ngẫu nhiên." % dung
+                     + XD9 + r"$\bullet$ Các hoạt động còn lại đều có kết quả biết trước nên không phải là phép thử ngẫu nhiên.")
+        cauTN += MC_SA_answer_text(debai, dung, bo, giai, 0, 0, dang)
     return cauTN
 
 
 def L10_C9_B26_NB143_MC_A_01(socau, dang=1):
-    """Nhận biết không gian mẫu của một phép thử đơn giản."""
-    gt = []
-    while len(gt) < socau:
-        v = _rd.choice(["xucxac", "dongxu", "the"])
-        n = _rd.randint(5, 12)
-        if (v, n) not in gt:
-            gt.append((v, n))
+    """Nhận biết không gian mẫu của một phép thử đơn giản: tám phép thử.
 
-    cauTN = ''
-    for loai, n in gt:
-        if loai == "xucxac":
-            debai = (r"Gieo một con xúc xắc cân đối và quan sát số chấm xuất hiện. "
-                     r"Không gian mẫu của phép thử là")
-            dung = r"$\Omega = \left\{1; 2; 3; 4; 5; 6\right\}$"
-            nhieu = [r"$\Omega = \left\{1; 2; 3; 4; 5\right\}$",
-                     r"$\Omega = \left\{0; 1; 2; 3; 4; 5; 6\right\}$",
-                     r"$\Omega = \left\{2; 4; 6\right\}$"]
-            giai = (r"Không gian mẫu là tập hợp \textbf{tất cả} các kết quả có thể xảy ra "
-                    r"của phép thử.\\ Con xúc xắc có sáu mặt, số chấm từ $1$ đến $6$, nên "
-                    r"$\Omega = \left\{1; 2; 3; 4; 5; 6\right\}$ và $n\left(\Omega\right) = 6$.")
-        elif loai == "dongxu":
-            debai = (r"Tung một đồng xu cân đối và quan sát mặt xuất hiện "
-                     r"($S$: mặt sấp, $N$: mặt ngửa). Không gian mẫu của phép thử là")
-            dung = r"$\Omega = \left\{S; N\right\}$"
-            nhieu = [r"$\Omega = \left\{S\right\}$", r"$\Omega = \left\{N\right\}$",
-                     r"$\Omega = \left\{S; N; SN\right\}$"]
-            giai = (r"Tung một đồng xu chỉ có hai kết quả có thể xảy ra là sấp hoặc ngửa, "
-                    r"nên $\Omega = \left\{S; N\right\}$ và $n\left(\Omega\right) = 2$.")
+    CLAUDE 29/12/2026: thêm phép thử (trước chỉ có xúc xắc, đồng xu, thẻ) - co Lan duyet lai.
+    """
+    def tap(ds):
+        return r"$\Omega = \{%s\}$" % "; ".join(str(x) for x in ds)
+
+    def xuc_xac():
+        return (r"Gieo một con xúc xắc cân đối và quan sát số chấm xuất hiện. Không gian mẫu của phép thử là", tap(range(1, 7)),
+                [loi(1, tap(range(1, 6))), loi(2, tap(range(7))), loi(3, tap([2, 4, 6])), loi(3, tap([6]))], r"Con xúc xắc có sáu mặt với số chấm từ $1$ đến $6$.")
+
+    def dong_xu():
+        return (r"Tung một đồng xu cân đối và quan sát mặt xuất hiện ($S$: mặt sấp, $N$: mặt ngửa). Không gian mẫu của phép thử là", tap("SN"),
+                [loi(1, tap("S")), loi(1, tap("N")), loi(2, tap(["S", "N", "SN"]))], r"Tung một đồng xu chỉ có hai kết quả là sấp hoặc ngửa.")
+
+    def hai_dong_xu():
+        return (r"Tung một đồng xu cân đối hai lần liên tiếp ($S$: mặt sấp, $N$: mặt ngửa). Không gian mẫu của phép thử là", tap(["SS", "SN", "NS", "NN"]),
+                [loi(1, tap(["SS", "NN"])), loi(4, tap(["SS", "SN", "NN"])), loi(5, tap("SN")), loi(1, tap(["SN", "NS"]))], r"Mỗi lần tung có hai kết quả, hai kết quả $SN$ và $NS$ là khác nhau.")
+
+    def the():
+        n = random.randint(5, 20)
+        return (r"Một hộp có $%d$ tấm thẻ được đánh số từ $1$ đến $%d$. Rút ngẫu nhiên một tấm thẻ. Số phần tử của không gian mẫu là" % (n, n), "$%d$" % n,
+                [loi(1, "$%d$" % (n - 1)), loi(2, "$%d$" % (n + 1)), "$%d$" % (2 * n)], r"Mỗi kết quả của phép thử là rút được một trong $%d$ tấm thẻ khác nhau." % n)
+
+    def ba_ban():
+        x, y, z = sorted(random.sample(["M", "N", "P", "Q", "R"], 3))
+        cap = [x + y, y + z, x + z]
+        return (r"Chọn ngẫu nhiên $2$ bạn trong ba bạn kí hiệu là $%s$, $%s$, $%s$ để đi trực nhật. Không gian mẫu của phép thử là" % (x, y, z), tap(cap),
+                [loi(5, tap([x, y, z])), loi(1, tap(cap[:2])), loi(5, tap([x + y + z]))], r"Mỗi kết quả là một cách chọn $2$ bạn, không kể thứ tự.")
+
+    def ngay_trong_tuan():
+        return (r"Hỏi ngẫu nhiên một học sinh xem ngày sinh nhật năm nay của bạn đó rơi vào thứ mấy trong tuần. Số phần tử của không gian mẫu là", "$7$",
+                [loi(1, "$6$"), "$12$", "$30$"], r"Mỗi kết quả là một trong bảy ngày trong tuần, từ thứ Hai đến Chủ nhật.")
+
+    def so_chan():
+        n = random.randint(4, 9)
+        dung = [2 * i for i in range(1, n) if 2 * i < 2 * n]
+        return (r"Chọn ngẫu nhiên một số nguyên dương chẵn nhỏ hơn $%d$. Không gian mẫu của phép thử là" % (2 * n), tap(dung),
+                [loi(2, tap(dung + [2 * n])), loi(2, tap([0] + dung)), loi(2, tap([x - 1 for x in dung])), loi(2, tap(range(1, 2 * n)))], r"Các số nguyên dương chẵn nhỏ hơn $%d$ là các số từ $2$ đến $%d$." % (2 * n, 2 * n - 2))
+
+    def tran_dau():
+        return (r"Hai đội bóng thi đấu một trận vòng bảng, quan sát kết quả của đội chủ nhà ($T$: thắng, $H$: hoà, $B$: thua). Không gian mẫu của phép thử là", tap("THB"),
+                [loi(1, tap("TB")), loi(1, tap("T")), loi(1, tap("TH"))], r"Đội chủ nhà có thể thắng, hoà hoặc thua.")
+
+    kieu = [xuc_xac, dong_xu, hai_dong_xu, the, ba_ban, ngay_trong_tuan, so_chan, tran_dau]
+    xoay, da_co, cauTN = _xoay9(len(kieu)), [], ""
+    while len(da_co) < socau:
+        debai, dung, nhieu, ly_do = kieu[next(xoay)]()
+        if debai in da_co:
+            continue
+        da_co.append(debai)
+        giai = r"Không gian mẫu là tập hợp \textbf{tất cả} các kết quả có thể xảy ra của phép thử." + XD9 + ly_do + XD9 + r"Vậy đáp án đúng là %s." % dung
+        cauTN += MC_SA_answer_text(debai, dung, nhieu, giai, 0, 0, dang)
+    return cauTN
+
+
+def _phep_thu9():
+    """Phép thử kèm các biến cố không thể, chắc chắn và có thể xảy ra (dùng chung cho NB145, NB146)."""
+    m, n = random.randint(7, 12), random.randint(8, 20)
+    a, b = random.randint(3, 9), random.randint(3, 9)
+    return random.choice([
+        (r"Gieo một con xúc xắc cân đối.",
+         [r"Số chấm xuất hiện bằng $%d$" % m, r"Số chấm xuất hiện lớn hơn $6$", r"Số chấm xuất hiện nhỏ hơn $1$"],
+         [r"Số chấm xuất hiện nhỏ hơn $%d$" % m, r"Số chấm xuất hiện là số nguyên dương", r"Số chấm xuất hiện không vượt quá $6$"],
+         [r"Số chấm xuất hiện là số chẵn", r"Số chấm xuất hiện lớn hơn $4$", r"Số chấm xuất hiện bằng $6$", r"Số chấm xuất hiện là số nguyên tố"]),
+        (r"Gieo đồng thời hai con xúc xắc cân đối.",
+         [r"Tổng số chấm xuất hiện bằng $1$", r"Tổng số chấm xuất hiện lớn hơn $12$", r"Tích số chấm xuất hiện bằng $7$"],
+         [r"Tổng số chấm xuất hiện không nhỏ hơn $2$", r"Tổng số chấm xuất hiện nhỏ hơn $13$", r"Tích số chấm xuất hiện không vượt quá $36$"],
+         [r"Tổng số chấm xuất hiện bằng $12$", r"Hai con xúc xắc có số chấm bằng nhau", r"Tích số chấm xuất hiện là số lẻ", r"Tổng số chấm xuất hiện lớn hơn $2$"]),
+        (r"Một hộp có $%d$ tấm thẻ được đánh số từ $1$ đến $%d$. Rút ngẫu nhiên một tấm thẻ." % (n, n),
+         [r"Số ghi trên thẻ bằng $0$", r"Số ghi trên thẻ lớn hơn $%d$" % n, r"Số ghi trên thẻ chia hết cho $%d$" % (n + 1)],
+         [r"Số ghi trên thẻ là số tự nhiên khác $0$", r"Số ghi trên thẻ không vượt quá $%d$" % n, r"Số ghi trên thẻ nhỏ hơn $%d$" % (n + 1)],
+         [r"Số ghi trên thẻ là số lẻ", r"Số ghi trên thẻ bằng $%d$" % n, r"Số ghi trên thẻ lớn hơn $1$", r"Số ghi trên thẻ chia hết cho $5$"]),
+        (r"Một hộp chỉ có $%d$ viên bi xanh và $%d$ viên bi đỏ. Lấy ngẫu nhiên cùng lúc hai viên bi." % (a, b),
+         [r"Lấy được một viên bi vàng", r"Hai viên bi lấy ra đều màu trắng", r"Lấy được ba viên bi xanh"],
+         [r"Lấy được ít nhất một viên bi xanh hoặc bi đỏ", r"Không lấy được viên bi vàng nào", r"Lấy được không quá hai viên bi đỏ"],
+         [r"Hai viên bi lấy ra cùng màu", r"Hai viên bi lấy ra khác màu", r"Lấy được ít nhất một viên bi đỏ", r"Hai viên bi lấy ra đều màu xanh"]),
+        (r"Tung một đồng xu cân đối ba lần liên tiếp.",
+         [r"Mặt ngửa xuất hiện đúng bốn lần", r"Không xuất hiện cả mặt sấp và mặt ngửa"],
+         [r"Mặt ngửa xuất hiện không quá ba lần", r"Có ít nhất hai lần tung cho kết quả giống nhau"],
+         [r"Cả ba lần đều xuất hiện mặt sấp", r"Mặt ngửa xuất hiện đúng một lần", r"Lần tung đầu tiên xuất hiện mặt ngửa", r"Có ít nhất một lần xuất hiện mặt sấp"]),
+        (r"Chọn ngẫu nhiên một số tự nhiên có hai chữ số.",
+         [r"Số được chọn nhỏ hơn $10$", r"Số được chọn chia hết cho $100$", r"Số được chọn lớn hơn $99$"],
+         [r"Số được chọn lớn hơn $9$", r"Số được chọn không vượt quá $99$", r"Chữ số hàng chục của số được chọn khác $0$"],
+         [r"Số được chọn chia hết cho $10$", r"Số được chọn lớn hơn $10$", r"Số được chọn có hai chữ số giống nhau", r"Số được chọn là số lẻ"]),
+    ])
+
+
+def _nhan_bien_co(socau, dang, chac_chan):
+    da_co, cauTN = [], ""
+    while len(da_co) < socau:
+        phep_thu, khong, chac, thuong = _phep_thu9()
+        dung, nguoc = (random.choice(chac), random.choice(khong)) if chac_chan else (random.choice(khong), random.choice(chac))
+        hai = random.sample(thuong, 2)
+        if (phep_thu, dung) in da_co and len(da_co) < 60:
+            continue
+        da_co.append((phep_thu, dung))
+        if chac_chan:
+            debai = phep_thu + r" Biến cố nào sau đây là \textbf{biến cố chắc chắn}?"
+            giai = (r"Biến cố chắc chắn là biến cố \textbf{luôn xảy ra} khi thực hiện phép thử."
+                    + XD9 + r"$\bullet$ ``%s'': luôn xảy ra, là biến cố chắc chắn." % dung
+                    + XD9 + r"$\bullet$ ``%s'': không bao giờ xảy ra, là biến cố không thể." % nguoc)
         else:
-            debai = (r"Một hộp có $%d$ tấm thẻ được đánh số từ $1$ đến $%d$. Rút ngẫu nhiên "
-                     r"một tấm thẻ. Số phần tử của không gian mẫu là" % (n, n))
-            dung = r"$%d$" % n
-            nhieu = [r"$%d$" % (n - 1), r"$%d$" % (n + 1), r"$%d$" % (2 * n)]
-            giai = (r"Mỗi kết quả của phép thử là rút được một tấm thẻ, mà có $%d$ tấm thẻ "
-                    r"khác nhau nên $n\left(\Omega\right) = %d$." % (n, n))
-        cauTN += MC_SA_answer_text(debai, dung, _ba_nhieu9(dung, nhieu), giai, 0, 0, dang)
+            debai = phep_thu + r" Biến cố nào sau đây là \textbf{biến cố không thể}?"
+            giai = (r"Biến cố không thể là biến cố \textbf{không bao giờ xảy ra} khi thực hiện phép thử."
+                    + XD9 + r"$\bullet$ ``%s'': không bao giờ xảy ra, là biến cố không thể." % dung
+                    + XD9 + r"$\bullet$ ``%s'': luôn xảy ra, là biến cố chắc chắn." % nguoc)
+        giai += XD9 + r"$\bullet$ Hai biến cố còn lại có thể xảy ra hoặc không xảy ra."
+        cauTN += MC_SA_answer_text(debai, r"``%s''" % dung, [loi(1, r"``%s''" % nguoc)] + [loi(2, r"``%s''" % x) for x in hai], giai, 0, 0, dang)
     return cauTN
 
 
 def L10_C9_B26_NB145_MC_A_01(socau, dang=1):
-    """Nhận biết biến cố không thể."""
-    gt = []
-    while len(gt) < socau:
-        m = _rd.randint(7, 12)
-        if m not in gt:
-            gt.append(m)
+    """Nhận biết biến cố không thể, sáu phép thử _phep_thu9.
 
-    cauTN = ''
-    for m in gt:
-        debai = (r"Gieo một con xúc xắc cân đối. Biến cố nào sau đây là "
-                 r"\textbf{biến cố không thể}?")
-        dung = r"``Số chấm xuất hiện bằng $%d$''" % m
-        nhieu = [r"``Số chấm xuất hiện là số chẵn''",
-                 r"``Số chấm xuất hiện lớn hơn $4$''",
-                 r"``Số chấm xuất hiện nhỏ hơn $7$''"]
-        giai = (r"Biến cố không thể là biến cố \textbf{không bao giờ xảy ra}.\\ "
-                r"Con xúc xắc chỉ có số chấm từ $1$ đến $6$, nên ``số chấm bằng $%d$'' "
-                r"không bao giờ xảy ra: đó là biến cố không thể.\\ "
-                r"Các biến cố còn lại đều có thể xảy ra (riêng ``nhỏ hơn $7$'' thì luôn "
-                r"xảy ra, là biến cố chắc chắn)." % m)
-        cauTN += MC_SA_answer_text(debai, dung, _ba_nhieu9(dung, nhieu), giai, 0, 0, dang)
-    return cauTN
+    CLAUDE 29/12/2026: thêm phép thử (trước chỉ có xúc xắc) - co Lan duyet lai.
+    """
+    return _nhan_bien_co(socau, dang, False)
 
 
 def L10_C9_B26_NB146_MC_A_01(socau, dang=1):
-    """Nhận biết biến cố chắc chắn."""
-    gt = []
-    while len(gt) < socau:
-        m = _rd.randint(7, 12)
-        if m not in gt:
-            gt.append(m)
+    """Nhận biết biến cố chắc chắn, sáu phép thử _phep_thu9.
 
-    cauTN = ''
-    for m in gt:
-        debai = (r"Gieo một con xúc xắc cân đối. Biến cố nào sau đây là "
-                 r"\textbf{biến cố chắc chắn}?")
-        dung = r"``Số chấm xuất hiện nhỏ hơn $%d$''" % m
-        nhieu = [r"``Số chấm xuất hiện là số lẻ''",
-                 r"``Số chấm xuất hiện lớn hơn $%d$''" % m,
-                 r"``Số chấm xuất hiện bằng $6$''"]
-        giai = (r"Biến cố chắc chắn là biến cố \textbf{luôn xảy ra} trong mọi kết quả của "
-                r"phép thử.\\ "
-                r"Số chấm của con xúc xắc chỉ từ $1$ đến $6$, mà $6 < %d$, nên ``số chấm "
-                r"nhỏ hơn $%d$'' luôn đúng: đó là biến cố chắc chắn.\\ "
-                r"Còn ``lớn hơn $%d$'' thì không bao giờ xảy ra (biến cố không thể), hai "
-                r"biến cố kia thì lúc xảy ra lúc không." % (m, m, m))
-        cauTN += MC_SA_answer_text(debai, dung, _ba_nhieu9(dung, nhieu), giai, 0, 0, dang)
-    return cauTN
+    CLAUDE 29/12/2026: thêm phép thử (trước chỉ có xúc xắc) - co Lan duyet lai.
+    """
+    return _nhan_bien_co(socau, dang, True)
 
 
 def L10_C9_B26_NB147_MC_A_01(socau, dang=1):
-    """Nhận biết biến cố đối."""
-    CAP = [("số chấm xuất hiện là số chẵn", "số chấm xuất hiện là số lẻ"),
-           ("số chấm xuất hiện lớn hơn $4$", "số chấm xuất hiện nhỏ hơn hoặc bằng $4$"),
-           ("số chấm xuất hiện là $6$", "số chấm xuất hiện khác $6$"),
-           ("số chấm xuất hiện chia hết cho $3$", "số chấm xuất hiện không chia hết cho $3$")]
-    gt = []
-    while len(gt) < socau:
-        i = _rd.randrange(len(CAP))
-        if i not in gt:
-            gt.append(i)
+    """Nhận biết biến cố đối: năm phép thử, mười hai cặp biến cố đối.
 
-    cauTN = ''
-    for i in gt:
-        A, doi = CAP[i]
-        khac = [CAP[j][0] for j in range(len(CAP)) if j != i]
-        debai = (r"Gieo một con xúc xắc cân đối. Gọi $A$ là biến cố ``%s''. "
-                 r"Biến cố đối $\overline{A}$ của $A$ là" % A)
-        dung = r"``%s''" % doi
-        nhieu = [r"``%s''" % t for t in khac] + [r"``số chấm xuất hiện bằng $7$''"]
-        giai = (r"Biến cố đối $\overline{A}$ gồm \textbf{tất cả} các kết quả của không gian "
-                r"mẫu mà $A$ \textbf{không} xảy ra.\\ "
-                r"$A$ là ``%s'' nên $\overline{A}$ là ``%s''.\\ "
-                r"Lưu ý: $\overline{A}$ phải phủ kín phần còn lại của không gian mẫu, "
-                r"chứ không phải một biến cố tuỳ ý khác." % (A, doi))
-        cauTN += MC_SA_answer_text(debai, dung, _ba_nhieu9(dung, nhieu), giai, 0, 0, dang)
+    CLAUDE 29/12/2026: thêm phép thử (trước chỉ có xúc xắc) - co Lan duyet lai.
+    """
+    # (phép thử, A, biến cố đối của A, ba phương án sai kèm mã lỗi: 01 không cùng xảy ra với A nhưng chưa phải đối, 02 có thể cùng xảy ra với A)
+    CAP = [
+        (r"Gieo một con xúc xắc cân đối.", r"Số chấm xuất hiện là số chẵn", r"Số chấm xuất hiện là số lẻ",
+         [(r"Số chấm xuất hiện là số nguyên tố", 2), (r"Số chấm xuất hiện bằng $1$", 1), (r"Số chấm xuất hiện lớn hơn $3$", 2)]),
+        (r"Gieo một con xúc xắc cân đối.", r"Số chấm xuất hiện lớn hơn $4$", r"Số chấm xuất hiện nhỏ hơn hoặc bằng $4$",
+         [(r"Số chấm xuất hiện nhỏ hơn $4$", 1), (r"Số chấm xuất hiện bằng $4$", 1), (r"Số chấm xuất hiện lớn hơn hoặc bằng $4$", 2)]),
+        (r"Gieo một con xúc xắc cân đối.", r"Số chấm xuất hiện bằng $6$", r"Số chấm xuất hiện khác $6$",
+         [(r"Số chấm xuất hiện bằng $1$", 1), (r"Số chấm xuất hiện nhỏ hơn $5$", 1), (r"Số chấm xuất hiện là số lẻ", 1)]),
+        (r"Gieo một con xúc xắc cân đối.", r"Số chấm xuất hiện chia hết cho $3$", r"Số chấm xuất hiện không chia hết cho $3$",
+         [(r"Số chấm xuất hiện chia hết cho $2$", 2), (r"Số chấm xuất hiện nhỏ hơn $3$", 1), (r"Số chấm xuất hiện là số chẵn", 2)]),
+        (r"Tung một đồng xu cân đối ba lần liên tiếp.", r"Có ít nhất một lần xuất hiện mặt sấp", r"Cả ba lần đều xuất hiện mặt ngửa",
+         [(r"Có ít nhất một lần xuất hiện mặt ngửa", 2), (r"Cả ba lần đều xuất hiện mặt sấp", 2), (r"Có đúng một lần xuất hiện mặt ngửa", 2)]),
+        (r"Tung một đồng xu cân đối ba lần liên tiếp.", r"Cả ba lần đều xuất hiện mặt sấp", r"Có ít nhất một lần xuất hiện mặt ngửa",
+         [(r"Cả ba lần đều xuất hiện mặt ngửa", 1), (r"Có ít nhất một lần xuất hiện mặt sấp", 2), (r"Có đúng một lần xuất hiện mặt ngửa", 1)]),
+        (r"Một hộp có $5$ viên bi xanh và $4$ viên bi đỏ. Lấy ngẫu nhiên cùng lúc hai viên bi.", r"Hai viên bi lấy ra cùng màu", r"Hai viên bi lấy ra khác màu",
+         [(r"Hai viên bi lấy ra đều màu xanh", 2), (r"Hai viên bi lấy ra đều màu đỏ", 2), (r"Có ít nhất một viên bi đỏ được lấy ra", 2)]),
+        (r"Một hộp có $5$ viên bi xanh và $4$ viên bi đỏ. Lấy ngẫu nhiên cùng lúc hai viên bi.", r"Có ít nhất một viên bi đỏ được lấy ra", r"Hai viên bi lấy ra đều màu xanh",
+         [(r"Hai viên bi lấy ra đều màu đỏ", 2), (r"Có ít nhất một viên bi xanh được lấy ra", 2), (r"Có đúng một viên bi đỏ được lấy ra", 2)]),
+        (r"Chọn ngẫu nhiên ba học sinh từ một lớp có cả nam và nữ.", r"Cả ba học sinh được chọn đều là nam", r"Có ít nhất một học sinh nữ được chọn",
+         [(r"Cả ba học sinh được chọn đều là nữ", 1), (r"Có đúng một học sinh nữ được chọn", 1), (r"Có ít nhất một học sinh nam được chọn", 2)]),
+        (r"Chọn ngẫu nhiên ba học sinh từ một lớp có cả nam và nữ.", r"Có nhiều nhất một học sinh nữ được chọn", r"Có ít nhất hai học sinh nữ được chọn",
+         [(r"Có ít nhất một học sinh nữ được chọn", 2), (r"Có đúng hai học sinh nữ được chọn", 1), (r"Có đúng một học sinh nữ được chọn", 2)]),
+        (r"Gieo đồng thời hai con xúc xắc cân đối.", r"Tích số chấm xuất hiện là số lẻ", r"Có ít nhất một con xúc xắc xuất hiện mặt có số chấm chẵn",
+         [(r"Cả hai con xúc xắc đều xuất hiện mặt có số chấm chẵn", 1), (r"Cả hai con xúc xắc đều xuất hiện mặt có số chấm lẻ", 2), (r"Có ít nhất một con xúc xắc xuất hiện mặt có số chấm lẻ", 2)]),
+        (r"Gieo đồng thời hai con xúc xắc cân đối.", r"Tổng số chấm xuất hiện lớn hơn $9$", r"Tổng số chấm xuất hiện không vượt quá $9$",
+         [(r"Tổng số chấm xuất hiện nhỏ hơn $9$", 1), (r"Tổng số chấm xuất hiện bằng $9$", 1), (r"Tổng số chấm xuất hiện không nhỏ hơn $9$", 2)]),
+    ]
+
+    xoay, cauTN = _xoay9(len(CAP)), ""
+    for _ in range(socau):
+        phep_thu, A, doi, sai = CAP[next(xoay)]
+        debai = phep_thu + r" Gọi $A$ là biến cố ``%s''. Biến cố đối $\overline{A}$ của $A$ là" % A
+        giai = (r"Biến cố đối $\overline{A}$ xảy ra khi và chỉ khi $A$ không xảy ra."
+                + XD9 + r"``%s'' không xảy ra nghĩa là ``%s''." % (A, doi)
+                + XD9 + r"Với mỗi biến cố còn lại, có kết quả của phép thử làm cho cả nó và $A$ cùng xảy ra hoặc cùng không xảy ra, nên không phải là biến cố đối của $A$.")
+        cauTN += MC_SA_answer_text(debai, r"``%s''" % doi, [loi(k, r"``%s''" % x) for x, k in sai], giai, 0, 0, dang)
     return cauTN
 
 
 def L10_C9_B26_NB148_MC_A_01(socau, dang=1):
-    """Nhận biết nguyên lí xác suất bé."""
-    gt = list(range(socau))
-    cauTN = ''
-    for _ in gt:
-        debai = (r"Theo \textbf{nguyên lí xác suất bé}, khẳng định nào sau đây đúng?")
-        dung = (r"Nếu một biến cố có xác suất rất bé thì trong một phép thử, "
-                r"biến cố đó \textbf{gần như không xảy ra}")
-        nhieu = [r"Nếu một biến cố có xác suất rất bé thì biến cố đó \textbf{không bao giờ} xảy ra",
-                 r"Nếu một biến cố có xác suất rất bé thì biến cố đó \textbf{chắc chắn} xảy ra",
-                 r"Nếu một biến cố có xác suất rất bé thì xác suất của biến cố đối của nó cũng rất bé"]
-        giai = (r"Nguyên lí xác suất bé: nếu một biến cố có xác suất \textbf{rất bé} thì "
-                r"trong một phép thử, biến cố đó \textbf{gần như không xảy ra}.\\ "
-                r"$\bullet$ Không được nói ``không bao giờ xảy ra'': xác suất bé vẫn khác $0$, "
-                r"biến cố vẫn có thể xảy ra.\\ "
-                r"$\bullet$ Nếu $P\left(A\right)$ rất bé thì $P\left(\overline{A}\right) "
-                r"= 1 - P\left(A\right)$ lại rất \textbf{gần} $1$, không hề bé.")
+    """Nhận biết nguyên lí xác suất bé: phát biểu nguyên lí hoặc áp dụng vào một tình huống (số liệu giả định).
+
+    CLAUDE 29/12/2026: thêm sáu tình huống (trước chỉ hỏi phát biểu) - co Lan duyet lai.
+    """
+    # (tình huống có xác suất rất bé, điều "gần như không xảy ra", "không bao giờ", "chắc chắn")
+    TINH_HUONG = [
+        (r"Giả sử xác suất để một người mua một tờ vé số trúng giải đặc biệt là $%s$. Bác Tư mua một tờ vé số.", r"bác Tư trúng giải đặc biệt"),
+        (r"Giả sử xác suất để một bóng đèn mới mua bị hỏng ngay ngày đầu là $%s$. Bạn Hoà mua một bóng đèn loại đó.", r"bóng đèn bạn Hoà mua bị hỏng ngay ngày đầu"),
+        (r"Giả sử xác suất để một chuyến thang máy của toà nhà gặp sự cố là $%s$. Cô Mai đi một chuyến thang máy.", r"chuyến thang máy cô Mai đi gặp sự cố"),
+        (r"Giả sử xác suất để một người đoán bừa đúng mật khẩu của một tài khoản trong một lần thử là $%s$. Một người đoán bừa một lần.", r"người đó đoán đúng mật khẩu"),
+        (r"Giả sử xác suất để một bưu phẩm của một công ty bị thất lạc là $%s$. Chị Hạnh gửi một bưu phẩm qua công ty đó.", r"bưu phẩm của chị Hạnh bị thất lạc"),
+        (r"Giả sử xác suất để một hộp sữa của nhà máy bị lỗi bao bì là $%s$. Anh Nam mua một hộp sữa của nhà máy đó.", r"hộp sữa anh Nam mua bị lỗi bao bì"),
+    ]
+    PHAT_BIEU = [r"Theo \textbf{nguyên lí xác suất bé}, khẳng định nào sau đây đúng?",
+                 r"Khẳng định nào sau đây là nội dung của \textbf{nguyên lí xác suất bé}?"]
+    xoay, da_co, cauTN = _xoay9(len(TINH_HUONG) + 1), [], ""
+    while len(da_co) < socau:
+        i = next(xoay)
+        if i == len(TINH_HUONG):
+            debai = random.choice(PHAT_BIEU)
+            dung = r"Nếu một biến cố có xác suất rất bé thì trong một phép thử, biến cố đó \textbf{gần như không xảy ra}"
+            nhieu = [loi(1, r"Nếu một biến cố có xác suất rất bé thì biến cố đó \textbf{không bao giờ} xảy ra"),
+                     loi(2, r"Nếu một biến cố có xác suất rất bé thì biến cố đó \textbf{chắc chắn} xảy ra"),
+                     loi(3, r"Nếu một biến cố có xác suất rất bé thì xác suất của biến cố đối của nó cũng rất bé")]
+        else:
+            tinh_huong, viec = TINH_HUONG[i]
+            p = random.choice(["0.00001", "0.00002", "0.000001", "0.00005", "0.000003"])
+            debai = tinh_huong % p.replace(".", ",") + r" Theo nguyên lí xác suất bé, kết luận nào sau đây hợp lí?"
+            dung = r"Gần như không xảy ra việc %s" % viec
+            nhieu = [loi(1, r"Không bao giờ xảy ra việc %s" % viec), loi(2, r"Chắc chắn xảy ra việc %s" % viec),
+                     loi(4, r"Khả năng xảy ra và khả năng không xảy ra việc %s là như nhau" % viec)]
+        if debai in da_co and len(da_co) < 30:
+            continue
+        da_co.append(debai)
+        giai = (r"Nguyên lí xác suất bé: nếu một biến cố có xác suất \textbf{rất bé} thì trong một phép thử, biến cố đó \textbf{gần như không xảy ra}."
+                + XD9 + r"$\bullet$ Không nói ``không bao giờ xảy ra'' vì xác suất bé vẫn khác $0$."
+                + XD9 + r"$\bullet$ Nếu $P\left(A\right)$ rất bé thì $P\left(\overline{A}\right) = 1 - P\left(A\right)$ rất gần $1$.")
         cauTN += MC_SA_answer_text(debai, dung, nhieu, giai, 0, 0, dang)
     return cauTN
 
 
 def L10_C9_B26_NB149_MC_A_01(socau, dang=1):
-    """Nhận biết định nghĩa cổ điển của xác suất."""
-    gt = list(range(socau))
-    cauTN = ''
-    for _ in gt:
-        debai = (r"Cho phép thử có không gian mẫu $\Omega$ gồm hữu hạn kết quả \textbf{đồng "
-                 r"khả năng}, và $E$ là một biến cố. Theo định nghĩa cổ điển, xác suất của "
-                 r"biến cố $E$ được tính bằng")
-        dung = r"$P\left(E\right) = \dfrac{n\left(E\right)}{n\left(\Omega\right)}$"
-        nhieu = [r"$P\left(E\right) = \dfrac{n\left(\Omega\right)}{n\left(E\right)}$",
-                 r"$P\left(E\right) = n\left(E\right)\cdot n\left(\Omega\right)$",
-                 r"$P\left(E\right) = n\left(\Omega\right) - n\left(E\right)$"]
-        giai = (r"Định nghĩa cổ điển của xác suất: khi các kết quả của phép thử là đồng khả "
-                r"năng thì\\ "
-                r"$P\left(E\right) = \dfrac{n\left(E\right)}{n\left(\Omega\right)} "
-                r"= \dfrac{\text{số kết quả thuận lợi cho } E}{\text{số kết quả có thể xảy ra}}$.\\ "
-                r"Vì $n\left(E\right) \le n\left(\Omega\right)$ nên luôn có "
-                r"$0 \le P\left(E\right) \le 1$; các công thức còn lại không bảo đảm điều này.")
+    """Nhận biết định nghĩa cổ điển của xác suất: công thức, biểu thức với số cụ thể (chưa rút gọn), điều kiện áp dụng.
+
+    CLAUDE 29/12/2026: thêm ba kiểu (trước chỉ hỏi công thức) - co Lan duyet lai.
+    """
+    xoay, da_co, cauTN = _xoay9(4), [], ""
+    while len(da_co) < socau:
+        kieu, E = next(xoay), random.choice(["E", "A", "B"])
+        P = r"P\left(%s\right) = " % E
+        giai = (r"Khi các kết quả của phép thử là đồng khả năng, xác suất của biến cố $%s$ là $%s\dfrac{n\left(%s\right)}{n\left(\Omega\right)}$, trong đó $n\left(%s\right)$ là số kết quả thuận lợi cho $%s$, $n\left(\Omega\right)$ là số kết quả có thể xảy ra." % (E, P, E, E, E))
+        if kieu == 0:
+            debai = (r"Cho phép thử có không gian mẫu $\Omega$ gồm hữu hạn kết quả \textbf{đồng khả năng} và $%s$ là một biến cố. Theo định nghĩa cổ điển, xác suất của biến cố $%s$ được tính bằng" % (E, E))
+            dung = r"$%s\dfrac{n\left(%s\right)}{n\left(\Omega\right)}$" % (P, E)
+            nhieu = [loi(1, r"$%s\dfrac{n\left(\Omega\right)}{n\left(%s\right)}$" % (P, E)), loi(2, r"$%sn\left(%s\right)\cdot n\left(\Omega\right)$" % (P, E)),
+                     loi(2, r"$%sn\left(\Omega\right) - n\left(%s\right)$" % (P, E))]
+        elif kieu == 3:
+            debai = r"Định nghĩa cổ điển của xác suất áp dụng cho phép thử có hữu hạn kết quả và thoả mãn thêm điều kiện nào sau đây?"
+            dung = r"Các kết quả có thể xảy ra của phép thử là đồng khả năng"
+            nhieu = [loi(3, x) for x in (r"Các kết quả có thể xảy ra của phép thử là các số tự nhiên", r"Phép thử chỉ có hai kết quả có thể xảy ra", r"Phép thử phải được thực hiện nhiều lần")]
+        else:
+            om = random.choice([12, 15, 20, 24, 28, 36, 45, 50])
+            t = random.randint(3, om // 2 - 1)
+            if kieu == 1:
+                debai = (r"Một phép thử có $%d$ kết quả đồng khả năng, trong đó có $%d$ kết quả thuận lợi cho biến cố $%s$. Xác suất của biến cố $%s$ là" % (om, t, E, E))
+            else:
+                debai = r"Cho phép thử có các kết quả đồng khả năng với $n\left(\Omega\right) = %d$ và biến cố $%s$ có $n\left(%s\right) = %d$. Khi đó" % (om, E, E, t)
+            dung = r"$%s\dfrac{%d}{%d}$" % (P, t, om)
+            nhieu = [loi(1, r"$%s\dfrac{%d}{%d}$" % (P, om, t)), loi(4, r"$%s\dfrac{%d}{%d}$" % (P, om - t, om)), loi(5, r"$%s\dfrac{1}{%d}$" % (P, om))]
+            giai += XD9 + r"Ở đây số kết quả thuận lợi là $%d$, số kết quả có thể xảy ra là $%d$." % (t, om)
+        if debai in da_co and kieu != 3 and len(da_co) < 40:
+            continue
+        da_co.append(debai)
         cauTN += MC_SA_answer_text(debai, dung, nhieu, giai, 0, 0, dang)
     return cauTN
 
 
 def L10_C9_B27_NB153_MC_A_01(socau, dang=1):
-    """Mô tả các tính chất cơ bản của xác suất."""
+    """Mô tả các tính chất cơ bản của xác suất: chọn khẳng định đúng hoặc khẳng định sai.
+
+    CLAUDE 29/12/2026: thêm khẳng định và cách hỏi ngược - co Lan duyet lai.
+    """
     DUNG = [r"$0 \le P\left(E\right) \le 1$ với mọi biến cố $E$",
             r"$P\left(\Omega\right) = 1$",
             r"$P\left(\varnothing\right) = 0$",
-            r"$P\left(\overline{E}\right) = 1 - P\left(E\right)$"]
+            r"$P\left(\overline{E}\right) = 1 - P\left(E\right)$ với mọi biến cố $E$",
+            r"$P\left(E\right) + P\left(\overline{E}\right) = 1$ với mọi biến cố $E$",
+            r"Xác suất của biến cố chắc chắn bằng $1$",
+            r"Xác suất của biến cố không thể bằng $0$"]
     SAI = [r"$P\left(E\right)$ có thể lớn hơn $1$",
            r"$P\left(\Omega\right) = 0$",
            r"$P\left(\varnothing\right) = 1$",
-           r"$P\left(\overline{E}\right) = P\left(E\right) - 1$",
-           r"$P\left(E\right)$ có thể là một số âm"]
-    gt = []
-    while len(gt) < socau:
-        v = (_rd.randrange(len(DUNG)), tuple(_rd.sample(range(len(SAI)), 3)))
-        if v not in gt:
-            gt.append(v)
-
-    cauTN = ''
-    for i, bo in gt:
-        dung = DUNG[i]
-        giai = (r"Các tính chất cơ bản của xác suất:\\ "
-                r"$\bullet$ $0 \le P\left(E\right) \le 1$ với mọi biến cố $E$;\\ "
-                r"$\bullet$ $P\left(\Omega\right) = 1$ (biến cố chắc chắn) và "
-                r"$P\left(\varnothing\right) = 0$ (biến cố không thể);\\ "
-                r"$\bullet$ $P\left(\overline{E}\right) = 1 - P\left(E\right)$.\\ "
-                r"Đối chiếu thì chỉ có %s là đúng." % dung)
-        cauTN += MC_SA_answer_text(
-            r"Khẳng định nào sau đây về xác suất là \textbf{đúng}?",
-            dung, [SAI[j] for j in bo], giai, 0, 0, dang)
+           r"$P\left(\overline{E}\right) = P\left(E\right) - 1$ với mọi biến cố $E$",
+           r"$P\left(E\right)$ có thể là một số âm",
+           r"$P\left(\overline{E}\right) = -P\left(E\right)$ với mọi biến cố $E$",
+           r"Xác suất của mọi biến cố đều nhỏ hơn $1$",
+           r"Xác suất của mọi biến cố đều lớn hơn $0$"]
+    MA_SAI = dict(zip(SAI, (1, 2, 2, 3, 1, 3, 4, 4)))                 # mã lỗi của từng khẳng định sai
+    da_co, cauTN = [], ""
+    while len(da_co) < socau:
+        nguoc = random.random() < 0.4
+        dung, bo = (random.choice(SAI), random.sample(DUNG, 3)) if nguoc else (random.choice(DUNG), random.sample(SAI, 3))
+        bo = [loi(98 if nguoc else MA_SAI[x], x) for x in bo]
+        if (dung, set(bo)) in da_co:
+            continue
+        da_co.append((dung, set(bo)))
+        giai = (r"Các tính chất cơ bản của xác suất:"
+                + XD9 + r"$\bullet$ $0 \le P\left(E\right) \le 1$ với mọi biến cố $E$;"
+                + XD9 + r"$\bullet$ $P\left(\Omega\right) = 1$ (biến cố chắc chắn) và $P\left(\varnothing\right) = 0$ (biến cố không thể);"
+                + XD9 + r"$\bullet$ $P\left(\overline{E}\right) = 1 - P\left(E\right)$." + XD9)
+        if nguoc:
+            debai = r"Khẳng định nào sau đây về xác suất là \textbf{sai}?"
+            giai += r"Đối chiếu, khẳng định sai là: %s." % dung
+        else:
+            debai = r"Khẳng định nào sau đây về xác suất là \textbf{đúng}?"
+            giai += r"Đối chiếu, khẳng định đúng là: %s." % dung
+        cauTN += MC_SA_answer_text(debai, dung, bo, giai, 0, 0, dang)
     return cauTN
 
 
 def L10_C9_B27_VD155_TL_A_01(socau, dong=1):
-    """Tự luận: gieo hai con xúc xắc - mô tả không gian mẫu và tính xác suất."""
-    gt = []
-    while len(gt) < socau:
-        tong = _rd.randint(4, 10)
-        if tong not in gt:
-            gt.append(tong)
+    """Tự luận: mô tả không gian mẫu và tính xác suất, năm bối cảnh, mỗi câu hai ý.
 
-    cauTN = ''
-    for tong in gt:
-        thuan_loi = [(i, j) for i in range(1, 7) for j in range(1, 7) if i + j == tong]
-        k = len(thuan_loi)
-        from math import gcd as _gcd
-        g = _gcd(k, 36)
-        debai = (r"Gieo đồng thời hai con xúc xắc cân đối. Gọi $E$ là biến cố "
-                 r"``tổng số chấm xuất hiện trên hai con xúc xắc bằng $%d$''." % tong)
-        ds_abcd = [
-            (r"Tính số phần tử của không gian mẫu.", r"36",
-             r"Mỗi con xúc xắc có $6$ kết quả, hai con gieo đồng thời nên mỗi kết quả của "
-             r"phép thử là một cặp $\left(i; j\right)$.\\ "
-             r"Vậy $n\left(\Omega\right) = 6\cdot 6 = 36$."),
-            (r"Tính xác suất của biến cố $E$.",
-             r"\dfrac{%d}{%d}" % (k // g, 36 // g),
-             r"Các kết quả thuận lợi cho $E$ là các cặp có tổng bằng $%d$:\\ "
-             r"$%s$, tất cả có $n\left(E\right) = %d$ cặp.\\ "
-             r"Vậy $P\left(E\right) = \dfrac{n\left(E\right)}{n\left(\Omega\right)} "
-             r"= \dfrac{%d}{36} = \dfrac{%d}{%d}$."
-             % (tong, ", ".join(r"\left(%d; %d\right)" % c for c in thuan_loi),
-                k, k, k // g, 36 // g)),
-        ]
-        cauTN += TL_answer_text(debai, ds_abcd, 0, 0, dong)
+    CLAUDE 29/12/2026: thêm bốn bối cảnh (trước chỉ có hai con xúc xắc) - co Lan duyet lai.
+    """
+    C = math.comb
+    HOI_OM = r"Tính số phần tử của không gian mẫu."
+
+    def ps(t, om):
+        p = _Ps9(t, om)
+        return r"\dfrac{%d}{%d}" % (t, om) + ("" if p.denominator == om else " = " + _tex9(p))
+
+    def hai_xuc_xac():
+        s, m = random.randint(4, 10), random.randint(1, 6)
+        cap = [c for c in _hai_xuc_xac() if sum(c) == s]
+        k = len(cap)
+        return (r"Gieo đồng thời hai con xúc xắc cân đối.", 36, LY_36,
+                r"Tính xác suất của biến cố $E$: ``Tổng số chấm xuất hiện trên hai con xúc xắc bằng $%d$''." % s, k,
+                r"Các kết quả thuận lợi cho $E$ là: %s, có $n\left(E\right) = %d$." % (_liet_ke9(cap), k),
+                r"Tính xác suất của biến cố $F$: ``Có ít nhất một con xúc xắc xuất hiện mặt $%d$ chấm''." % m, 11,
+                r"Biến cố đối của $F$ là ``Không con xúc xắc nào xuất hiện mặt $%d$ chấm'', có $5\cdot 5 = 25$ kết quả. Do đó $n\left(F\right) = 36 - 25 = 11$." % m)
+
+    def hai_loai(mau, hoi1, hoi2, doi):
+        a, b = random.randint(5, 10), random.randint(3, 8)
+        om, t1, t2 = C(a + b, 3), C(a, 2) * b, C(a + b, 3) - C(a, 3)
+        return (mau % (a, b), om, r"Chọn $3$ trong $%d$ phần tử, không kể thứ tự, nên $n\left(\Omega\right) = C_{%d}^{3} = %d$." % (a + b, a + b, om),
+                hoi1, t1, r"Theo quy tắc nhân, $n\left(E\right) = C_{%d}^{2}\cdot %d = %d$." % (a, b, t1),
+                hoi2, t2, r"Biến cố đối của $F$ là ``%s'', có $C_{%d}^{3} = %d$ kết quả. Do đó $n\left(F\right) = %d - %d = %d$." % (doi, a, C(a, 3), om, C(a, 3), t2))
+
+    def the():
+        n = random.choice([10, 12, 14, 16, 18, 20])
+        om, l = C(n, 2), n // 2
+        return (r"Một hộp có $%d$ tấm thẻ được đánh số từ $1$ đến $%d$. Rút ngẫu nhiên cùng lúc hai tấm thẻ." % (n, n), om,
+                r"Chọn $2$ trong $%d$ tấm thẻ, không kể thứ tự, nên $n\left(\Omega\right) = C_{%d}^{2} = %d$." % (n, n, om),
+                r"Tính xác suất của biến cố $E$: ``Hai số ghi trên hai thẻ đều là số chẵn''.", C(l, 2),
+                r"Có $%d$ tấm thẻ ghi số chẵn nên $n\left(E\right) = C_{%d}^{2} = %d$." % (l, l, C(l, 2)),
+                r"Tính xác suất của biến cố $F$: ``Tổng hai số ghi trên hai thẻ là số lẻ''.", l * l,
+                r"Tổng là số lẻ khi có một số chẵn và một số lẻ, nên $n\left(F\right) = %d\cdot %d = %d$." % (l, l, l * l))
+
+    def xep_hang():
+        n = random.randint(5, 8)
+        f = math.factorial
+        return (r"Xếp ngẫu nhiên $%d$ học sinh, trong đó có bạn An và bạn Bình, thành một hàng ngang." % n, f(n),
+                r"Mỗi cách xếp là một hoán vị của $%d$ phần tử nên $n\left(\Omega\right) = %d! = %d$." % (n, n, f(n)),
+                r"Tính xác suất của biến cố $E$: ``Bạn An đứng đầu hàng bên trái''.", f(n - 1),
+                r"Xếp An đứng đầu hàng bên trái, $%d$ bạn còn lại xếp tuỳ ý, nên $n\left(E\right) = %d! = %d$." % (n - 1, n - 1, f(n - 1)),
+                r"Tính xác suất của biến cố $F$: ``Bạn An và bạn Bình đứng cạnh nhau''.", 2 * f(n - 1),
+                r"Coi An và Bình là một khối, có $%d!$ cách xếp khối đó và các bạn còn lại, đổi chỗ An và Bình có $2$ cách, nên $n\left(F\right) = 2\cdot %d! = %d$." % (n - 1, n - 1, 2 * f(n - 1)))
+
+    kieu = [hai_xuc_xac, the, xep_hang,
+            lambda: hai_loai(r"Một nhóm nghiên cứu có $%d$ kĩ sư và $%d$ bác sĩ. Chọn ngẫu nhiên $3$ người đi công tác.",
+                             r"Tính xác suất của biến cố $E$: ``Chọn được $2$ kĩ sư và $1$ bác sĩ''.", r"Tính xác suất của biến cố $F$: ``Chọn được ít nhất một bác sĩ''.", r"Cả ba người được chọn đều là kĩ sư"),
+            lambda: hai_loai(r"Một lô hàng có $%d$ sản phẩm loại I và $%d$ sản phẩm loại II. Lấy ngẫu nhiên cùng lúc $3$ sản phẩm để kiểm tra.",
+                             r"Tính xác suất của biến cố $E$: ``Lấy được $2$ sản phẩm loại I và $1$ sản phẩm loại II''.", r"Tính xác suất của biến cố $F$: ``Lấy được ít nhất một sản phẩm loại II''.",
+                             r"Cả ba sản phẩm được lấy đều là loại I")]
+    xoay, da_co, cauTN, thu = _xoay9(len(kieu)), [], "", 0
+    while len(da_co) < socau:
+        debai, om, ly_om, hoi_e, e, ly_e, hoi_f, f, ly_f = kieu[next(xoay)]()
+        thu += 1
+        if (debai, hoi_e) in da_co and thu < 50 * socau:
+            continue
+        da_co.append((debai, hoi_e))
+        # Đúng hai ý: ý đầu hỏi không gian mẫu hoặc biến cố E (kèm bước đếm không gian mẫu), ý sau hỏi biến cố F
+        cauTN += TL_answer_text(debai, [random.choice([
+            (HOI_OM, "%d" % om, ly_om),
+            (hoi_e, _tex9(_Ps9(e, om)), ly_om + XD9 + ly_e + XD9 + r"Vậy $P\left(E\right) = \dfrac{n\left(E\right)}{n\left(\Omega\right)} = %s$." % ps(e, om))]),
+            (hoi_f, _tex9(_Ps9(f, om)), ly_f + XD9 + r"Vậy $P\left(F\right) = \dfrac{n\left(F\right)}{n\left(\Omega\right)} = %s$." % ps(f, om))], 0, 0, dong)
     return cauTN
 
 
 def L10_C9_B27_TH151_MC_A_01(socau, dang=1):
-    """Tính xác suất của biến cố bằng định nghĩa cổ điển.
+    """Tính xác suất bằng định nghĩa cổ điển trong phép thử đơn giản: chín kiểu bài _kieu_th151.
 
-    Gieo hai con xúc xắc cân đối - thí nghiệm đơn giản nhất mà học sinh
-    lập được không gian mẫu đầy đủ ($n(\\Omega)=36$), đúng mức Thông hiểu:
-    chỉ cần đếm số kết quả thuận lợi rồi chia.
-
-    CLAUDE THEM 28/09/2026 - co Lan kiem tra lai ID va mo ta
-    (mapping L10_C9_B27_TH151_MC_A da co san nhung chua co ham).
+    CLAUDE 29/12/2026: thêm kiểu bài (trước chỉ có tổng hai con xúc xắc) - co Lan duyet lai.
     """
-    def _phan_so(tu, mau):
-        g = math.gcd(tu, mau)
-        tu, mau = tu // g, mau // g
-        if mau == 1:
-            return "$%d$" % tu
-        return "$\\dfrac{%d}{%d}$" % (tu, mau)
-
-    da_ra = []
-    ket_qua = ""
-    while len(da_ra) < socau:
-        # tong tu 3 den 11 de so ket qua thuan loi luon >= 2
-        tong = random.randint(3, 11)
-        if tong in da_ra:
-            if len(set(range(3, 12))) <= len(da_ra):
-                break
-            continue
-        da_ra.append(tong)
-
-        # so cap (a;b) voi a+b = tong, 1 <= a,b <= 6
-        cap = [(a, tong - a) for a in range(1, 7) if 1 <= tong - a <= 6]
-        thuan_loi = len(cap)
-        dapso = _phan_so(thuan_loi, 36)
-
-        liet_ke = "; ".join("$(%d;%d)$" % (a, b) for a, b in cap)
-        debai = ("Gieo đồng thời hai con xúc xắc cân đối và đồng chất. "
-                 "Tính xác suất của biến cố $A$: ``Tổng số chấm xuất hiện "
-                 "trên hai con xúc xắc bằng $%d$''." % tong)
-
-        giai = ("Mỗi con xúc xắc có $6$ mặt nên số kết quả có thể xảy ra là\\\\\n"
-                "$n(\\Omega) = 6 \\cdot 6 = 36$.\\\\\n"
-                "Các kết quả thuận lợi cho $A$ là: %s.\\\\\n"
-                "Do đó $n(A) = %d$.\\\\\n"
-                "Vậy $P(A) = \\dfrac{n(A)}{n(\\Omega)} = \\dfrac{%d}{36} = %s$."
-                % (liet_ke, thuan_loi, thuan_loi,
-                   dapso.strip("$")))
-
-        # nhieu: dem thua/thieu mot cap, hoac chia nham cho 6 (so mat mot con)
-        ung_vien = [_phan_so(thuan_loi + 1, 36),
-                    _phan_so(thuan_loi - 1, 36),
-                    _phan_so(thuan_loi, 6),
-                    _phan_so(thuan_loi + 2, 36),
-                    _phan_so(thuan_loi, 12)]
-        dsnhieu = _ba_nhieu9(dapso, ung_vien,
-                             buoc=lambda k: _phan_so(thuan_loi + 2 + k, 36))
-        ket_qua += MC_SA_answer_text(debai, dapso, dsnhieu, giai, 0, 0, dang)
-    return ket_qua
+    return _xs9(socau, _kieu_th151(), dang)
 
 
 # ==========================================================
@@ -1321,203 +1573,152 @@ def _so_tp(x, n=2):
 
 
 def L10_C9_B26_NB143_SA_A_01(socau):
-    """Số phần tử của không gian mẫu.
+    """Số phần tử của không gian mẫu: tám phép thử.
 
-    CLAUDE THEM 28/09/2026 - co Lan kiem tra lai ID va mo ta.
+    CLAUDE 29/12/2026: thêm phép thử (trước chỉ có đồng xu, xúc xắc) - co Lan duyet lai.
     """
-    PHEP_THU = [
-        ("Tung một đồng xu liên tiếp {n_chu} lần", lambda n: 2 ** n,
-         [2, 3, 4, 5],
-         r"Mỗi lần tung có $2$ kết quả (sấp hoặc ngửa). Tung {n_chu} lần nên "
-         r"$n(\Omega) = 2^{{{n}}} = {kq}$."),
-        ("Gieo một con xúc xắc cân đối {n_chu} lần", lambda n: 6 ** n,
-         [1, 2],
-         r"Mỗi lần gieo có $6$ kết quả. Gieo {n_chu} lần nên "
-         r"$n(\Omega) = 6^{{{n}}} = {kq}$."),
-    ]
-    gt = []
-    while len(gt) < socau:
-        i = random.randrange(len(PHEP_THU))
-        n = random.choice(PHEP_THU[i][2])
-        if (i, n) not in gt:
-            gt.append((i, n))
+    HOI = r" Số phần tử của không gian mẫu $n(\Omega)$ bằng bao nhiêu?"
 
-    cau = ""
-    for i, n in gt:
-        mau, tinh, _ds, mau_giai = PHEP_THU[i]
-        kq = tinh(n)
-        n_chu = num2words(n, lang="vi")
-        debai = (mau.format(n_chu=n_chu) +
-                 r" và quan sát kết quả. Số phần tử của không gian mẫu "
-                 r"$n(\Omega)$ bằng bao nhiêu?")
-        giai = mau_giai.format(n_chu=n_chu, n=n, kq=kq)
-        # math_type luôn dựng bốn phương án rồi mới bỏ đi khi dang=2, nên
-        # câu trả lời ngắn vẫn phải truyền đủ ba phương án nhiễu.
-        nhieu = _ba_nhieu9(kq, [kq * 2, kq // 2, kq + n, kq - n],
-                           buoc=lambda t: kq + 10 * t)
-        cau += MC_SA_answer_const(debai, kq, nhieu, giai, 0, 0, 2)
+    def kieu(i):
+        n = random.randint(2, 7)
+        a, b = random.randint(3, 9), random.randint(3, 9)
+        return [
+            lambda: (r"Tung một đồng xu liên tiếp $%d$ lần và quan sát kết quả." % n, 2 ** n, r"Mỗi lần tung có $2$ kết quả nên $n(\Omega) = 2^{%d} = %d$." % (n, 2 ** n), [(2 * n, 6), (n * n, 7)]),
+            lambda: (r"Gieo một con xúc xắc $%d$ lần liên tiếp và quan sát số chấm xuất hiện." % (n % 3 + 1), 6 ** (n % 3 + 1),
+                     r"Mỗi lần gieo có $6$ kết quả nên $n(\Omega) = 6^{%d} = %d$." % (n % 3 + 1, 6 ** (n % 3 + 1)), [(6 * (n % 3 + 1), 6)]),
+            lambda: (r"Tung một đồng xu và gieo một con xúc xắc, quan sát mặt đồng xu và số chấm xuất hiện.", 12, r"Đồng xu có $2$ kết quả, con xúc xắc có $6$ kết quả nên $n(\Omega) = 2\cdot 6 = 12$.", [(8, 6)]),
+            lambda: (r"Một hộp có $%d$ tấm thẻ được đánh số từ $1$ đến $%d$. Rút ngẫu nhiên một tấm thẻ và xem số ghi trên thẻ." % (5 * a + b, 5 * a + b), 5 * a + b,
+                     r"Có thể rút được một trong $%d$ tấm thẻ khác nhau nên $n(\Omega) = %d$." % (5 * a + b, 5 * a + b), [(5 * a + b - 1, 1), (5 * a + b + 1, 2)]),
+            lambda: (r"Một đĩa tròn được chia thành $%d$ phần bằng nhau, đánh số từ $1$ đến $%d$. Quay mũi tên hai lần và ghi lại số ở phần mà mũi tên dừng lại trong từng lần." % (a, a), a * a,
+                     r"Mỗi lần quay có $%d$ kết quả nên $n(\Omega) = %d\cdot %d = %d$." % (a, a, a, a * a), [(2 * a, 6), (a * (a - 1), 8)]),
+            lambda: (r"Chọn ngẫu nhiên một bạn trong $%d$ bạn nam và một bạn trong $%d$ bạn nữ để ghép thành một đôi nhảy." % (a, b), a * b,
+                     r"Có $%d$ cách chọn bạn nam và $%d$ cách chọn bạn nữ nên $n(\Omega) = %d\cdot %d = %d$." % (a, b, a, b, a * b), [(a + b, 6)]),
+            lambda: (r"Chọn ngẫu nhiên một số tự nhiên có $%d$ chữ số." % (n % 3 + 1 if n % 3 else 2), 9 * 10 ** (n % 3 if n % 3 else 1),
+                     r"Số các số tự nhiên có $%d$ chữ số là $9\cdot 10^{%d} = %d$ nên $n(\Omega) = %d$." % ((n % 3 + 1 if n % 3 else 2), (n % 3 if n % 3 else 1), *[9 * 10 ** (n % 3 if n % 3 else 1)] * 2), [(10 ** (n % 3 + 1 if n % 3 else 2), 9)]),
+            lambda: (r"Chọn ngẫu nhiên cùng lúc hai học sinh từ một nhóm có $%d$ học sinh." % (a + 2), math.comb(a + 2, 2),
+                     r"Mỗi kết quả là một cách chọn $2$ trong $%d$ học sinh nên $n(\Omega) = C_{%d}^{2} = %d$." % (a + 2, a + 2, math.comb(a + 2, 2)), [((a + 2) * (a + 1), 10), (2 * (a + 2), 6)]),
+        ][i]()
+
+    xoay, da_co, cau = _xoay9(8), set(), ""
+    while len(da_co) < socau:
+        de, kq, giai, sai = kieu(next(xoay))
+        if de in da_co:
+            continue
+        da_co.add(de)
+        gia_tri, ma = _ma9(kq, sai + [kq * 2, kq // 2, kq + 1, kq - 1])
+        nhieu = [_gan9(x, ma, "%s") for x in _ba_nhieu9(kq, gia_tri, buoc=lambda t: kq + 10 * t)]
+        cau += MC_SA_answer_const(de + HOI, kq, nhieu, giai, 0, 0, 2)
     return cau
 
 
+def _phep_thu_liet_ke():
+    """Các phép thử liệt kê được không gian mẫu: (đề, danh sách kết quả, {phát biểu: điều kiện}). Dùng cho TH150."""
+    n, k = random.randint(8, 12), random.randint(2, 4)
+    ten = random.sample(["M", "N", "P", "Q", "R"], 4)
+    ten.sort()
+    x = ten[0]
+    return [
+        (r"Tung một đồng xu liên tiếp hai lần, kí hiệu $S$ là mặt sấp và $N$ là mặt ngửa.", ["".join(y) for y in _day_SN(2)], {
+            r"Kết quả hai lần tung giống nhau": lambda w: w[0] == w[1], r"Kết quả hai lần tung khác nhau": lambda w: w[0] != w[1],
+            r"Có ít nhất một lần xuất hiện mặt ngửa": lambda w: "N" in w, r"Lần tung thứ nhất xuất hiện mặt sấp": lambda w: w[0] == "S",
+            r"Lần tung thứ hai xuất hiện mặt sấp": lambda w: w[1] == "S"}),
+        (r"Tung một đồng xu liên tiếp ba lần, kí hiệu $S$ là mặt sấp và $N$ là mặt ngửa.", ["".join(y) for y in _day_SN(3)], {
+            r"Mặt ngửa xuất hiện đúng một lần": lambda w: w.count("N") == 1, r"Mặt ngửa xuất hiện đúng hai lần": lambda w: w.count("N") == 2,
+            r"Cả ba lần xuất hiện cùng một mặt": lambda w: len(set(w)) == 1, r"Hai lần tung đầu tiên đều xuất hiện mặt sấp": lambda w: w[:2] == "SS",
+            r"Lần tung đầu tiên và lần tung cuối cùng xuất hiện hai mặt khác nhau": lambda w: w[0] != w[2]}),
+        (r"Gieo một con xúc xắc cân đối và đồng chất, quan sát số chấm xuất hiện.", list(range(1, 7)), {
+            r"Số chấm xuất hiện là số nguyên tố": lambda v: v in (2, 3, 5), r"Số chấm xuất hiện là số chẵn": lambda v: v % 2 == 0,
+            r"Số chấm xuất hiện lớn hơn $4$": lambda v: v > 4, r"Số chấm xuất hiện là ước của $6$": lambda v: 6 % v == 0,
+            r"Số chấm xuất hiện không chia hết cho $3$": lambda v: v % 3 != 0}),
+        (r"Một hộp có $%d$ tấm thẻ được đánh số từ $1$ đến $%d$. Rút ngẫu nhiên một tấm thẻ và xem số ghi trên thẻ." % (n, n), list(range(1, n + 1)), {
+            r"Số ghi trên thẻ chia hết cho $%d$" % k: lambda v: v % k == 0, r"Số ghi trên thẻ là số lẻ": lambda v: v % 2 == 1,
+            r"Số ghi trên thẻ là số nguyên tố": lambda v: v in (2, 3, 5, 7, 11), r"Số ghi trên thẻ nhỏ hơn $5$": lambda v: v < 5,
+            r"Số ghi trên thẻ là số chính phương": lambda v: v in (1, 4, 9)}),
+        (r"Chọn ngẫu nhiên hai bạn trong bốn bạn được kí hiệu là $%s$ để đi trực nhật." % "$, $".join(ten), [ten[i] + ten[j] for i in range(4) for j in range(i + 1, 4)], {
+            r"Bạn $%s$ được chọn" % x: lambda w: x in w, r"Bạn $%s$ không được chọn" % x: lambda w: x not in w,
+            r"Có đúng một trong hai bạn $%s$, $%s$ được chọn" % (ten[0], ten[1]): lambda w: (ten[0] in w) != (ten[1] in w),
+            r"Có ít nhất một trong hai bạn $%s$, $%s$ được chọn" % (ten[0], ten[1]): lambda w: ten[0] in w or ten[1] in w}),
+    ]
+
+
 def L10_C9_B26_TH150_MC_A_01(socau, dang=1):
-    r"""Mô tả không gian mẫu và biến cố khi tung đồng xu, gieo xúc xắc.
+    r"""Mô tả biến cố bằng tập hợp trong các thí nghiệm đơn giản: năm phép thử _phep_thu_liet_ke.
 
-    CLAUDE THEM 28/09/2026 - co Lan kiem tra lai ID va mo ta.
-
-    Phương án nhiễu là các TẬP HỢP khác của cùng phép thử, nên chắc chắn
-    chỉ có một phương án đúng.
+    Phương án nhiễu là các tập hợp khác của cùng phép thử. CLAUDE 29/12/2026: thêm phép thử - co Lan duyet lai.
     """
-    DONG_XU = {
-        "Kết quả hai lần tung giống nhau": r"\{SS;\ NN\}",
-        "Kết quả hai lần tung khác nhau": r"\{SN;\ NS\}",
-        "Có ít nhất một lần xuất hiện mặt ngửa": r"\{SN;\ NS;\ NN\}",
-        "Lần tung thứ nhất xuất hiện mặt sấp": r"\{SS;\ SN\}",
-    }
-    XUC_XAC = {
-        "Số chấm xuất hiện là số nguyên tố": r"\{2;\ 3;\ 5\}",
-        "Số chấm xuất hiện là số chẵn": r"\{2;\ 4;\ 6\}",
-        "Số chấm xuất hiện lớn hơn $4$": r"\{5;\ 6\}",
-        "Số chấm xuất hiện là ước của $6$": r"\{1;\ 2;\ 3;\ 6\}",
-    }
+    def tap(ds):
+        return r"\{%s\}" % "; ".join(str(x) for x in ds)
 
-    gt = []
-    while len(gt) < socau:
-        loai = random.choice(["xu", "xx"])
-        bang = DONG_XU if loai == "xu" else XUC_XAC
-        mo_ta = random.choice(list(bang.keys()))
-        if (loai, mo_ta) not in gt:
-            gt.append((loai, mo_ta))
-
-    cauTN = ""
-    for loai, mo_ta in gt:
-        bang = DONG_XU if loai == "xu" else XUC_XAC
-        dung = "$A = %s$" % bang[mo_ta]
-        nhieu = ["$A = %s$" % v for k, v in bang.items() if k != mo_ta]
-
-        if loai == "xu":
-            debai = (r"Tung một đồng xu liên tiếp hai lần, kí hiệu $S$ là mặt "
-                     r"sấp và $N$ là mặt ngửa. Không gian mẫu là "
-                     r"$\Omega = \{SS;\ SN;\ NS;\ NN\}$. Gọi $A$ là biến cố "
-                     r"``%s''. Khẳng định nào sau đây \textbf{đúng}?" % mo_ta)
-            giai = (r"Liệt kê các kết quả của $\Omega = \{SS;\ SN;\ NS;\ NN\}$ "
-                    r"thoả mãn ``%s'', ta được" % mo_ta)
-            nhieu.append(r"$A = \{SS;\ SN;\ NS;\ NN\}$")
-        else:
-            debai = (r"Gieo một con xúc xắc cân đối và đồng chất, quan sát số "
-                     r"chấm xuất hiện. Không gian mẫu là "
-                     r"$\Omega = \{1;\ 2;\ 3;\ 4;\ 5;\ 6\}$. Gọi $A$ là biến "
-                     r"cố ``%s''. Khẳng định nào sau đây \textbf{đúng}?" % mo_ta)
-            giai = (r"Xét từng phần tử của $\Omega = \{1;\ 2;\ 3;\ 4;\ 5;\ 6\}$ "
-                    r"xem có thoả mãn ``%s'' hay không, ta được" % mo_ta)
-            nhieu.append(r"$A = \{1;\ 2;\ 3;\ 4;\ 5;\ 6\}$")
-
-        giai = giai + "\\\\\n" + dung + "."
+    xoay, da_co, cauTN = _xoay9(5), set(), ""
+    while len(da_co) < socau:
+        mo, om, bc = _phep_thu_liet_ke()[next(xoay)]
+        mo_ta = random.choice(list(bc))
+        if (mo, mo_ta) in da_co:
+            continue
+        da_co.add((mo, mo_ta))
+        dung = "$A = %s$" % tap([x for x in om if bc[mo_ta](x)])
+        gia_tri, ma = _ma9(dung, [("$A = %s$" % tap([x for x in om if f(x)]), 7) for k, f in bc.items() if k != mo_ta])
+        doi = "$A = %s$" % tap([x for x in om if not bc[mo_ta](x)])
+        nhieu = [_gan9(x, ma, "%s") for x in gia_tri if x != doi] + [loi(8, doi)]        # tập các kết quả KHÔNG thuận lợi: mã 08
+        debai = mo + r" Không gian mẫu là $\Omega = %s$. Gọi $A$ là biến cố ``%s''. Khẳng định nào sau đây \textbf{đúng}?" % (tap(om), mo_ta)
+        giai = r"Xét từng phần tử của $\Omega = %s$, giữ lại các kết quả làm cho biến cố ``%s'' xảy ra, ta được" % (tap(om), mo_ta) + XD9 + dung + "."
         cauTN += MC_SA_answer_text(debai, dung, nhieu, giai, 0, 0, dang)
     return cauTN
 
 
 def L10_C9_B26_TH150_SA_A_01(socau):
-    r"""Số phần tử của biến cố.
+    r"""Số phần tử của biến cố: hai con xúc xắc (sáu điều kiện) và các phép thử _phep_thu_liet_ke.
 
-    CLAUDE THEM 28/09/2026 - co Lan kiem tra lai ID va mo ta.
-
-    Gieo hai con xúc xắc nên $n(\Omega) = 36$; học sinh phải đếm được số
-    cặp $(a; b)$ thoả mãn điều kiện - đúng mức Thông hiểu.
+    CLAUDE 29/12/2026: thêm điều kiện và phép thử (trước chỉ có hai con xúc xắc) - co Lan duyet lai.
     """
-    DIEU_KIEN = [
-        ("Tổng số chấm trên hai con xúc xắc bằng $%d$",
-         lambda s: lambda a, b: a + b == s, [5, 6, 7, 8, 9]),
-        ("Tổng số chấm trên hai con xúc xắc là số chia hết cho $%d$",
-         lambda k: lambda a, b: (a + b) % k == 0, [3, 4, 5]),
-        ("Số chấm trên hai con xúc xắc hơn kém nhau $%d$ đơn vị",
-         lambda d: lambda a, b: abs(a - b) == d, [1, 2, 3]),
-    ]
-    gt = []
-    while len(gt) < socau:
-        i = random.randrange(len(DIEU_KIEN))
-        t = random.choice(DIEU_KIEN[i][2])
-        if (i, t) not in gt:
-            gt.append((i, t))
+    def xuc_xac():
+        s, k, d = random.randint(4, 10), random.randint(3, 5), random.randint(1, 3)
+        mo_ta, f = random.choice([
+            (r"Tổng số chấm trên hai con xúc xắc bằng $%d$" % s, lambda a, b: a + b == s),
+            (r"Tổng số chấm trên hai con xúc xắc là số chia hết cho $%d$" % k, lambda a, b: (a + b) % k == 0),
+            (r"Số chấm trên hai con xúc xắc hơn kém nhau $%d$ đơn vị" % d, lambda a, b: abs(a - b) == d),
+            (r"Tích số chấm trên hai con xúc xắc bằng $%d$" % (2 * s), lambda a, b: a * b == 2 * s),
+            (r"Số chấm trên con xúc xắc thứ nhất gấp đôi số chấm trên con xúc xắc thứ hai", lambda a, b: a == 2 * b),
+            (r"Tổng số chấm trên hai con xúc xắc không vượt quá $%d$" % k, lambda a, b: a + b <= k)])
+        cap = [c for c in _hai_xuc_xac() if f(*c)]
+        if not cap:
+            return xuc_xac()
+        # mã lỗi: 02 đếm (a; b) và (b; a) là một; 08 đếm các kết quả không thuận lợi
+        khong_thu_tu = len({tuple(sorted(c)) for c in cap}) if set(cap) == {(b, a) for a, b in cap} else len(cap)
+        return (r"Gieo đồng thời hai con xúc xắc cân đối và đồng chất.", mo_ta, len(cap),
+                r"Mỗi kết quả là một cặp $(a; b)$ với $a$, $b$ lần lượt là số chấm trên con thứ nhất và con thứ hai." + XD9
+                + r"Các kết quả thuận lợi cho $A$ là: %s." % _liet_ke9(cap), [(khong_thu_tu, 2), (36 - len(cap), 8)])
 
-    cau = ""
-    for i, t in gt:
-        mau, tao, _ds = DIEU_KIEN[i]
-        kiem = tao(t)
-        cap = [(a, b) for a in range(1, 7) for b in range(1, 7) if kiem(a, b)]
-        kq = len(cap)
-        mo_ta = mau % t
+    def liet_ke(i):
+        mo, om, bc = _phep_thu_liet_ke()[i]
+        mo_ta = random.choice(list(bc))
+        ds = [str(x) for x in om if bc[mo_ta](x)]
+        return mo, mo_ta, len(ds), r"Các kết quả thuận lợi cho $A$ là: $%s$." % "$; $".join(ds), [(len(om) - len(ds), 8)]
 
-        debai = (r"Gieo đồng thời hai con xúc xắc cân đối và đồng chất. Gọi "
-                 r"$A$ là biến cố ``%s''. Tính số phần tử $n(A)$ của biến cố "
-                 r"$A$." % mo_ta)
-
-        liet_ke = "; ".join("$(%d;%d)$" % (a, b) for a, b in cap)
-        giai = (r"Mỗi kết quả là một cặp $(a; b)$ với $a$, $b$ lần lượt là số "
-                r"chấm trên con thứ nhất và con thứ hai, nên "
-                r"$n(\Omega) = 6\cdot 6 = 36$."
-                "\\\\\n"
-                r"Các kết quả thuận lợi cho $A$ là: %s."
-                "\\\\\n"
-                r"Vậy $n(A) = %d$." % (liet_ke, kq))
-
-        nhieu = _ba_nhieu9(kq, [36 - kq, kq * 2, kq + 1, kq - 1],
-                           buoc=lambda t: kq + 2 * t)
+    kieu = [xuc_xac, xuc_xac, xuc_xac, lambda: liet_ke(1), lambda: liet_ke(3), lambda: liet_ke(4)]
+    xoay, da_co, cau = _xoay9(len(kieu)), set(), ""
+    while len(da_co) < socau:
+        mo, mo_ta, kq, giai, sai = kieu[next(xoay)]()
+        if (mo, mo_ta) in da_co:
+            continue
+        da_co.add((mo, mo_ta))
+        debai = mo + r" Gọi $A$ là biến cố ``%s''. Tính số phần tử $n(A)$ của biến cố $A$." % mo_ta
+        giai += XD9 + r"Vậy $n(A) = %d$." % kq
+        gia_tri, ma = _ma9(kq, sai + [2 * kq, kq + 1, kq - 1])
+        nhieu = [_gan9(x, ma, "%s") for x in _ba_nhieu9(kq, gia_tri, buoc=lambda t: kq + 2 * t)]
         cau += MC_SA_answer_const(debai, kq, nhieu, giai, 0, 0, 2)
     return cau
 
 
 def L10_C9_B27_TH152_SA_A_01(socau):
-    r"""Xác suất của biến cố đối.
+    """Trả lời ngắn, cùng các kiểu bài với TH152_MC_A.
 
-    CLAUDE THEM 28/09/2026 - co Lan kiem tra lai ID va mo ta.
-
-    Số liệu chọn sao cho $P(\overline{A})$ là SỐ THẬP PHÂN HỮU HẠN: câu
-    trả lời ngắn chấm bằng cách so khớp đúng chuỗi, nếu đáp số là phân số
-    vô hạn tuần hoàn như $\dfrac{5}{6}$ thì học sinh làm đúng vẫn có thể
-    gõ ra số khác.
+    CLAUDE 29/12/2026: thêm kiểu bài (trước chỉ có số không chia hết cho k) - co Lan duyet lai.
     """
-    BO = []
-    for N in (20, 25, 40, 50):
-        for k in range(3, 10):
-            m = N // k                      # số bội của k trong [1; N]
-            p = 1 - m / N
-            if abs(p * 100 - round(p * 100)) < 1e-9 and 0 < m < N:
-                BO.append((N, k, m, p))
+    return _xs9(socau, _kieu_th152(), 2)
 
-    gt = []
-    thu = 0
-    while len(gt) < socau and thu < 200:
-        thu += 1
-        i = random.randrange(len(BO))
-        if i not in gt:
-            gt.append(i)
 
-    cau = ""
-    for i in gt:
-        N, k, m, p = BO[i]
-        debai = (r"Chọn ngẫu nhiên một số nguyên dương không vượt quá $%d$. "
-                 r"Gọi $A$ là biến cố ``Số được chọn chia hết cho $%d$''. "
-                 r"Tính xác suất của biến cố đối $\overline{A}$ (viết kết quả "
-                 r"dưới dạng số thập phân)." % (N, k))
+# ----- CLAUDE 29/12/2026 (co Lan): doi cau dan ngau nhien ngay trong ID, xem cach_hoi_chung.py -----
+from cach_hoi_chung import ap_dung_chung
 
-        giai = (r"Không gian mẫu gồm các số $1;\ 2;\ \ldots;\ %d$ nên "
-                r"$n(\Omega) = %d$." % (N, N) +
-                "\\\\\n"
-                r"Các số chia hết cho $%d$ và không vượt quá $%d$ là "
-                r"$%d;\ %d;\ \ldots;\ %d$, gồm $%d$ số, nên $n(A) = %d$."
-                % (k, N, k, 2 * k, m * k, m, m) +
-                "\\\\\n"
-                r"Do đó $P(A) = \dfrac{%d}{%d} = %s$."
-                % (m, N, _so_tp(m / N, 3)) +
-                "\\\\\n"
-                r"Vì $\overline{A}$ là biến cố đối của $A$ nên"
-                "\\\\\n"
-                r"$P\left(\overline{A}\right) = 1 - P(A) = 1 - %s = %s$."
-                % (_so_tp(m / N, 3), _so_tp(p, 3)))
-
-        nhieu = _ba_nhieu9(_so_tp(p, 3),
-                           [_so_tp(1 - p, 3), _so_tp(p / 2, 3),
-                            _so_tp(m / k / N, 4), _so_tp(1 - p / 2, 3)],
-                           buoc=lambda t: _so_tp(p - t / 100.0, 3))
-        cau += MC_SA_answer_text(debai, _so_tp(p, 3), nhieu, giai, 0, 0, 2)
-    return cau
+ap_dung_chung(globals(), r"^L10_C9_.*_\d\d$")

@@ -230,3 +230,11 @@ Chi tiết xem docs/16_CHANGELOG.md (2026-12-03).
 - Các trang còn lại: nền ivory (#faf8f4), chữ mực (#1a1c22), màu chính navy (#1b2a49), điểm nhấn vàng champagne (#b08d57 / #d9b872).
 - Dùng chung: `static/css/giao_dien.css` (nạp cuối `<head>`), font Be Vietnam Pro, tiêu đề lớn Playfair Display.
 - Mẫu mới nên dùng đúng tên token Tailwind có sẵn (primary, surface, on-surface…), không viết màu cứng.
+
+
+===============================================================================
+
+# Cập nhật 2026-12-30 — Bảng mã lỗi trong mục Lớp
+
+- `teacher/ma_loi.html` (`/gv/lop/ma-loi`): tra mã lỗi theo chương, có ô tìm. Dữ liệu từ `bang_ma_loi_service`.
+- `static/js/ma_loi.js`: dùng chung cho các trang giáo viên. `MaLoi.the(ma, chu)` tạo mã bấm được, `MaLoi.ten(ten)` in tên lỗi có công thức. Trang dùng phải nạp `student/mathjax.html` trước.

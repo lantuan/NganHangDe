@@ -26,7 +26,10 @@ import math
 import random
 import re
 
+from cach_hoi import ap_dung, mot_cach  # đa dạng lời văn (cô Lan 29/12/2026)
 from math_type import *
+import gan_ma
+from gan_ma import ml as _ml  # mã lỗi của phương án nhiễu
 from sa_bon_ki_tu import sa_bon_ki_tu  # trả lời ngắn: đáp số tối đa 4 kí tự (cô Lan 28/10/2026)
 
 DAU_THAP_PHAN = ","
@@ -125,30 +128,38 @@ def _dinh(a, b, c):
 # ---------------------------------------------------------------------
 
 def _hinh_parabola(a, b, c, x_tu=None, x_den=None):
-    """Đồ thị parabol y = ax^2 + bx + c với trục toạ độ và đỉnh."""
+    """Đồ thị parabol y = ax^2 + bx + c, có gióng toạ độ đỉnh và ghi giao điểm với trục hoành.
+
+    SUA 29/12/2026: bản cũ không ghi số nào trên hai trục nên học sinh không đọc được đỉnh và nghiệm từ hình."""
     xi, yi = _dinh(a, b, c)
+    ng = _nghiem_bac_hai(a, b, c)
     if x_tu is None:
-        x_tu, x_den = xi - 3, xi + 3
-    # lấy biên y theo giá trị thực của hàm ở hai đầu và ở đỉnh
-    cac_y = [a * t * t + b * t + c for t in (x_tu, x_den, xi)]
-    y_tu, y_den = min(cac_y) - 1, max(cac_y) + 1
-    return (
-        "\\begin{tikzpicture}[>=stealth,x=0.8cm,y=0.55cm,thick,"
-        "line join=round]\n"
-        "\\draw[->] (%s,0) -- (%s,0) node[below right]{\\footnotesize $x$};\n"
-        % (_toa6(x_tu - 0.5), _toa6(x_den + 0.5)) +
-        "\\draw[->] (0,%s) -- (0,%s) node[left]{\\footnotesize $y$};\n"
-        % (_toa6(y_tu - 0.5), _toa6(y_den + 0.5)) +
-        "\\node[below left] at (0,0) {\\footnotesize $O$};\n"
-        "\\clip (%s,%s) rectangle (%s,%s);\n"
-        % (_toa6(x_tu - 0.5), _toa6(y_tu - 0.5),
-           _toa6(x_den + 0.5), _toa6(y_den + 0.5)) +
-        "\\draw[very thick,smooth,samples=120,domain=%s:%s] "
-        "plot(\\x,{(%s)*(\\x)*(\\x) + (%s)*(\\x) + (%s)});\n"
-        % (_toa6(x_tu), _toa6(x_den), _toa6(a), _toa6(b), _toa6(c)) +
-        "\\fill[black] (%s,%s) circle[radius=2pt];\n"
-        % (_toa6(xi), _toa6(yi)) +
-        "\\end{tikzpicture}")
+        t = (ng[1] - ng[0]) / 2.0 + 0.7 if ng else 2.2
+        x_tu, x_den = xi - t, xi + t
+    cac_y = [a * t * t + b * t + c for t in (x_tu, x_den, xi)] + [0]
+    y_tu, y_den = min(cac_y) - 0.6, max(cac_y) + 0.6
+    x_trai, x_phai = min(x_tu, 0) - 0.6, max(x_den, 0) + 0.6
+    dv = min(0.55, 5.5 / (y_den - y_tu))
+    ra = ["\\begin{tikzpicture}[>=stealth,x=0.8cm,y=%scm,thick,line join=round]" % _toa6(dv),
+          "\\draw[->] (%s,0) -- (%s,0) node[below]{\\footnotesize $x$};" % (_toa6(x_trai), _toa6(x_phai)),
+          "\\draw[->] (0,%s) -- (0,%s) node[left]{\\footnotesize $y$};" % (_toa6(y_tu), _toa6(y_den)),
+          "\\node[below left,inner sep=1.5pt] at (0,0) {\\footnotesize $O$};",
+          "\\draw[very thick,smooth,samples=120,domain=%s:%s] plot(\\x,{(%s)*(\\x)*(\\x) + (%s)*(\\x) + (%s)});"
+          % (_toa6(x_tu), _toa6(x_den), _toa6(a), _toa6(b), _toa6(c))]
+    if yi:
+        if xi:
+            ra.append("\\draw[dashed,thin] (%s,0) node[%s]{\\scriptsize $%s$} -- (%s,%s) -- (0,%s) node[%s]"
+                      "{\\scriptsize $%s$};" % (_toa6(xi), "above" if yi < 0 else "below", _xx6(xi), _toa6(xi), _toa6(yi),
+                                               _toa6(yi), "left" if xi > 0 else "right", _xx6(yi)))
+        else:
+            ra.append("\\node[%s right] at (0,%s) {\\scriptsize $%s$};" % ("below" if yi < 0 else "above", _toa6(yi), _xx6(yi)))
+    for x, ben in zip(ng or (), ("left", "right")):
+        if x:
+            ra.append("\\node[%s %s,inner sep=2pt] at (%s,0) {\\scriptsize $%s$};"
+                      % ("below" if a > 0 else "above", ben, _toa6(x), _xx6(x)))
+    ra.append("\\fill[black] (%s,%s) circle[radius=2pt];" % (_toa6(xi), _toa6(yi)))
+    ra.append("\\end{tikzpicture}")
+    return "\n".join(ra)
 
 
 def _hinh_gap_khuc(diem):
@@ -159,13 +170,20 @@ def _hinh_gap_khuc(diem):
     y_tu, y_den = min(ys) - 1, max(ys) + 1
     ra = ["\\begin{tikzpicture}[>=stealth,x=0.8cm,y=0.8cm,thick,"
           "line join=round]"]
-    ra.append("\\draw[help lines,line width=0.2pt] (%s,%s) grid (%s,%s);"
+    ra.append("\\draw[help lines,line width=0.2pt] (%s,%s) grid[step=1] (%s,%s);"
               % (_toa6(x_tu), _toa6(y_tu), _toa6(x_den), _toa6(y_den)))
     ra.append("\\draw[->] (%s,0) -- (%s,0) node[below right]"
               "{\\footnotesize $x$};" % (_toa6(x_tu), _toa6(x_den)))
     ra.append("\\draw[->] (0,%s) -- (0,%s) node[left]{\\footnotesize $y$};"
               % (_toa6(y_tu), _toa6(y_den)))
     ra.append("\\node[below left] at (0,0) {\\footnotesize $O$};")
+    # 29/12/2026: lưới bước 1 ĐƠN VỊ (trước là 1 cm nên lệch số nguyên) và ghi số trên hai trục
+    for v in range(x_tu + 1, x_den):
+        if v:
+            ra.append("\\draw (%d,0.08) -- (%d,-0.08) node[below,inner sep=1pt]{\\scriptsize $%d$};" % (v, v, v))
+    for v in range(y_tu + 1, y_den):
+        if v:
+            ra.append("\\draw (0.08,%d) -- (-0.08,%d) node[left,inner sep=1pt]{\\scriptsize $%d$};" % (v, v, v))
     duong = " -- ".join("(%s,%s)" % (_toa6(x), _toa6(y)) for x, y in diem)
     ra.append("\\draw[very thick] %s;" % duong)
     for x, y in diem:
@@ -268,12 +286,12 @@ def L10_C6_B15_NB086_MC_A_01(socau, dang=1):
          r"với mỗi độ dài cạnh $a$ chỉ có \textbf{đúng một} diện tích"),
     ]
     KHONG_HAM = [
-        r"Ứng với mỗi học sinh của lớp, ta ghi lại các môn học mà bạn ấy "
-        r"thích (một bạn có thể thích nhiều môn)",
-        r"Ứng với mỗi số thực $x$, ta ghi lại các số $y$ sao cho $y^2 = x$",
-        r"Ứng với mỗi tháng trong năm, ta ghi lại các ngày có mưa",
-        r"Ứng với mỗi lớp trong trường, ta ghi lại tên các bạn học sinh "
-        r"của lớp",
+        _ml(1, r"Ứng với mỗi học sinh của lớp, ta ghi lại các môn học mà bạn ấy "
+        r"thích (một bạn có thể thích nhiều môn)"),
+        _ml(1, r"Ứng với mỗi số thực $x$, ta ghi lại các số $y$ sao cho $y^2 = x$"),
+        _ml(1, r"Ứng với mỗi tháng trong năm, ta ghi lại các ngày có mưa"),
+        _ml(1, r"Ứng với mỗi lớp trong trường, ta ghi lại tên các bạn học sinh "
+        r"của lớp"),
     ]
     gt = []
     while len(gt) < socau:
@@ -320,11 +338,11 @@ def L10_C6_B15_NB087_MC_A_01(socau, dang=1):
     for a, b in gt:
         dung = (r"$D = \left[%d;\ +\infty\right) \setminus \left\{%d\right\}$"
                 % (a, b))
-        nhieu = [r"$D = \left(%d;\ +\infty\right) \setminus \left\{%d\right\}$"
-                 % (a, b),
-                 r"$D = \left[%d;\ +\infty\right)$" % a,
-                 r"$D = \mathbb{R} \setminus \left\{%d\right\}$" % b,
-                 r"$D = \left[%d;\ %d\right)$" % (a, b)]
+        nhieu = [_ml(1, r"$D = \left(%d;\ +\infty\right) \setminus \left\{%d\right\}$"
+                 % (a, b)),
+                 _ml(91, r"$D = \left[%d;\ +\infty\right)$" % a),
+                 _ml(92, r"$D = \mathbb{R} \setminus \left\{%d\right\}$" % b),
+                 _ml(6, r"$D = \left[%d;\ %d\right)$" % (a, b))]
         debai = (r"Tìm tập xác định $D$ của hàm số "
                  r"$y = \dfrac{\sqrt{x %s %d}}{x %s %d}$."
                  % ("-" if a >= 0 else "+", abs(a),
@@ -380,14 +398,14 @@ def L10_C6_B15_NB087_SA_A_01(socau):
                 r"Các số nguyên thuộc $D$ là $%d;\ %d;\ \ldots;\ %d$, gồm "
                 r"$%d - \left(%d\right) + 1 = %d$ số."
                 % (a, a + 1, b, b, a, kq))
-        nhieu = _ba_nhieu6(kq, [b - a, kq + 1, abs(a) + abs(b)],
+        nhieu = _ba_nhieu6(kq, [_ml(5, b - a), kq + 1, abs(a) + abs(b)],
                            buoc=lambda t: kq + 2 * t)
         cau += MC_SA_answer_const(debai, kq, nhieu, giai, 0, 0, 2)
     return cau
 
 
-def L10_C6_B15_NB089_MC_A_01(socau, dang=1):
-    r"""Nhận ra đồ thị của một hàm số.
+def L10_C6_B15_NB086_MC_A_03(socau, dang=1):
+    r"""Nhận ra BẢNG giá trị cho $y$ là hàm số của $x$ (29/12/2026: chuyển từ NB089_MC_A_01, cô Lan duyệt).
 
     Chính là bài K10_6_15_1_1 của cô Lan, nhưng SỬA LỖI: bản của cô hỏi
     "đại lượng $y$ nào LÀ hàm số của $x$" mà lại đặt \True vào bảng $X1$
@@ -424,7 +442,7 @@ def L10_C6_B15_NB089_MC_A_01(socau, dang=1):
             lap = random.choice(Xs)
             Xs = sorted(Xs + [lap])
             Ys = random.sample(range(-8, 12), 5)
-            nhieu.append(_bang_xy(Xs, Ys))
+            nhieu.append(_ml(1, _bang_xy(Xs, Ys)))
 
         debai = (r"Cho các bảng giá trị tương ứng của hai đại lượng $x$ và "
                  r"$y$. Bảng nào cho ta $y$ là \textbf{hàm số} của $x$?")
@@ -520,15 +538,15 @@ def L10_C6_B15_TH090_MC_A_01(socau, dang=1):
         nguoc = "nghịch biến" if tang else "đồng biến"
         dung = (r"Hàm số %s trên khoảng $\left(%d;\ %d\right)$"
                 % (chieu, x1, x2))
-        nhieu = [r"Hàm số %s trên khoảng $\left(%d;\ %d\right)$"
-                 % (nguoc, x1, x2)]
+        nhieu = [_ml(1, r"Hàm số %s trên khoảng $\left(%d;\ %d\right)$"
+                 % (nguoc, x1, x2))]
         for j in range(len(diem) - 1):
             if j == i:
                 continue
             (u1, v1), (u2, v2) = diem[j], diem[j + 1]
             sai_chieu = "nghịch biến" if v2 > v1 else "đồng biến"
-            nhieu.append(r"Hàm số %s trên khoảng $\left(%d;\ %d\right)$"
-                         % (sai_chieu, u1, u2))
+            nhieu.append(_ml(1, r"Hàm số %s trên khoảng $\left(%d;\ %d\right)$"
+                         % (sai_chieu, u1, u2)))
 
         debai = (r"Cho đồ thị hàm số $y = f(x)$ như hình vẽ. Khẳng định nào "
                  r"sau đây \textbf{đúng}?")
@@ -538,7 +556,7 @@ def L10_C6_B15_TH090_MC_A_01(socau, dang=1):
                 "\\\\\n"
                 r"Trên khoảng $\left(%d;\ %d\right)$, đồ thị đi từ điểm "
                 r"$\left(%d;\ %d\right)$ tới điểm $\left(%d;\ %d\right)$: "
-                r"giá trị $y$ %s từ $%d$ lên $%d$."
+                r"giá trị $y$ %s từ $%d$ đến $%d$."
                 % (x1, x2, x1, y1, x2, y2,
                    "tăng" if tang else "giảm", y1, y2) +
                 "\\\\\n"
@@ -671,8 +689,8 @@ def L10_C6_B15_VD092_MC_A_01(socau, dang=1):
         tong_phut = bao + vuot
         kq = tron * 1000 + vuot * them
         dung = r"$%s$ đồng" % "{:,}".format(kq).replace(",", "\\,")
-        ung_vien = [tron * 1000 + tong_phut * them,
-                    tron * 1000, vuot * them,
+        ung_vien = [_ml(1, tron * 1000 + tong_phut * them),
+                    _ml(2, tron * 1000), _ml(3, vuot * them),
                     tron * 1000 + bao * them]
         nhieu = [r"$%s$ đồng" % "{:,}".format(x).replace(",", "\\,")
                  for x in _ba_nhieu6(kq, ung_vien,
@@ -910,7 +928,7 @@ def L10_C6_B15_VD092_MC_B_01(socau, dang=1):
         M = T * 1000 + vuot * c
         x = B + vuot
         dap = r"$%d$ phút" % x
-        nhieu = [r"$%d$ phút" % v for v in _ba_nhieu6(x, [vuot, M // c, (M // c) + B, x + 10],
+        nhieu = [r"$%d$ phút" % v for v in _ba_nhieu6(x, [_ml(4, vuot), _ml(5, M // c), _ml(5, (M // c) + B), x + 10],
                                                         buoc=lambda t: x + 10 * t)]
         debai = (r"Một gói cước điện thoại giá $%d$ nghìn đồng một tháng, được gọi miễn phí $%d$ "
                  r"phút; mỗi phút vượt quá $%d$ phút phải trả thêm $%d$ đồng. Tháng đó bạn An trả "
@@ -935,7 +953,7 @@ def L10_C6_B15_VD092_MC_B_02(socau, dang=1):
     for _ in range(socau):
         T, B, c, d, x = _bo_hai_goi()
         dap = r"$%d$ phút" % x
-        sai = [round(1000 * T / d), round(1000 * T / (d - c)), round((1000 * T + c * B) / (d - c))]
+        sai = [_ml(2, round(1000 * T / d)), round(1000 * T / (d - c)), _ml(80, round((1000 * T + c * B) / (d - c)))]
         nhieu = [r"$%d$ phút" % v for v in _ba_nhieu6(x, sai, buoc=lambda t: x + 10 * t)]
         debai = _de_hai_goi(T, B, c, d) + r" Trong một tháng, gọi bao nhiêu phút thì số tiền phải trả theo hai gói bằng nhau?"
         cau += MC_SA_answer_text(debai, dap, nhieu, _giai_hai_goi(T, B, c, d, x), 0, 0, dang)
@@ -951,8 +969,8 @@ def L10_C6_B15_VD092_MC_B_03(socau, dang=1):
     for _ in range(socau):
         a, b, p1, p2, p3, x, y = _bo_bac_thang()
         dap = r"$%s$ nghìn đồng" % _nghin6(y)
-        sai = [x * p3, x * p1, a * p1 + (x - a) * p2]
-        nhieu = [r"$%s$ nghìn đồng" % _nghin6(v)
+        sai = [_ml(6, x * p3), _ml(6, x * p1), _ml(7, a * p1 + (x - a) * p2)]
+        nhieu = [r"$%s$ nghìn đồng" % gan_ma.noi(v, _nghin6(v))
                  for v in _ba_nhieu6(y, sai, buoc=lambda t: y + 5000 * t)]
         debai = _de_bac_thang(a, b, p1, p2, p3) + r" Tháng đó bạn An gọi $%d$ phút. Số tiền cước An phải trả là" % x
         cau += MC_SA_answer_text(debai, dap, nhieu, _giai_bac_thang_tien(a, b, p1, p2, p3, x, y), 0, 0, dang)
@@ -1092,14 +1110,14 @@ def L10_C6_B16_NB096_MC_A_01(socau, dang=1):
         xi, yi = _dinh(a, b, c)
         dung = (r"$I\left(%s;\ %s\right)$, trục đối xứng $x = %s$"
                 % (_xx6(xi), _xx6(yi), _xx6(xi)))
-        nhieu = [r"$I\left(%s;\ %s\right)$, trục đối xứng $x = %s$"
-                 % (_xx6(-xi), _xx6(yi), _xx6(-xi)),
-                 r"$I\left(%s;\ %s\right)$, trục đối xứng $x = %s$"
-                 % (_xx6(yi), _xx6(xi), _xx6(yi)),
-                 r"$I\left(%s;\ %s\right)$, trục đối xứng $y = %s$"
-                 % (_xx6(xi), _xx6(yi), _xx6(yi)),
-                 r"$I\left(%s;\ %s\right)$, trục đối xứng $x = %s$"
-                 % (_xx6(xi), _xx6(-yi), _xx6(xi))]
+        nhieu = [_ml(1, r"$I\left(%s;\ %s\right)$, trục đối xứng $x = %s$"
+                 % (_xx6(-xi), _xx6(yi), _xx6(-xi))),
+                 _ml(2, r"$I\left(%s;\ %s\right)$, trục đối xứng $x = %s$"
+                 % (_xx6(yi), _xx6(xi), _xx6(yi))),
+                 _ml(6, r"$I\left(%s;\ %s\right)$, trục đối xứng $y = %s$"
+                 % (_xx6(xi), _xx6(yi), _xx6(yi))),
+                 _ml(7, r"$I\left(%s;\ %s\right)$, trục đối xứng $x = %s$"
+                 % (_xx6(xi), _xx6(-yi), _xx6(xi)))]
         debai = (r"Cho hàm số $y = %s$. Toạ độ đỉnh $I$ và trục đối xứng của "
                  r"parabol là" % _tam_thuc(a, b, c))
         giai = (r"Parabol $y = ax^2 + bx + c$ có đỉnh "
@@ -1170,8 +1188,8 @@ def L10_C6_B16_TH093_MC_A_01(socau, dang=1):
                     r"$y$ & %s \\\hline\end{tabular}" % (cot, d1, d2))
 
         dung = _bang(cac_y)
-        nhieu = [_bang([-v for v in cac_y]),
-                 _bang([a * t + b for t in cac_x]),
+        nhieu = [_ml(2, _bang([-v for v in cac_y])),
+                 _ml(1, _bang([a * t + b for t in cac_x])),
                  _bang([v + 1 for v in cac_y])]
         debai = (r"Cho hàm số $y = %s$. Bảng giá trị nào sau đây là "
                  r"\textbf{đúng}?" % _tam_thuc(a, b, c))
@@ -1203,28 +1221,28 @@ def L10_C6_B16_TH094_MC_A_01(socau, dang=1):
             dung = (r"Hàm số nghịch biến trên $\left(-\infty;\ %s\right)$ và "
                     r"đồng biến trên $\left(%s;\ +\infty\right)$"
                     % (_xx6(xi), _xx6(xi)))
-            nhieu = [r"Hàm số đồng biến trên $\left(-\infty;\ %s\right)$ và "
+            nhieu = [_ml(3, r"Hàm số đồng biến trên $\left(-\infty;\ %s\right)$ và "
                      r"nghịch biến trên $\left(%s;\ +\infty\right)$"
-                     % (_xx6(xi), _xx6(xi)),
-                     r"Hàm số đồng biến trên toàn bộ $\mathbb{R}$",
-                     r"Hàm số nghịch biến trên toàn bộ $\mathbb{R}$",
-                     r"Hàm số đồng biến trên $\left(-\infty;\ %s\right)$ và "
+                     % (_xx6(xi), _xx6(xi))),
+                     _ml(4, r"Hàm số đồng biến trên toàn bộ $\mathbb{R}$"),
+                     _ml(4, r"Hàm số nghịch biến trên toàn bộ $\mathbb{R}$"),
+                     _ml(2, r"Hàm số đồng biến trên $\left(-\infty;\ %s\right)$ và "
                      r"nghịch biến trên $\left(%s;\ +\infty\right)$"
-                     % (_xx6(yi), _xx6(yi))]
+                     % (_xx6(yi), _xx6(yi)))]
             ly_do = (r"Vì $a = %d > 0$ nên parabol quay bề lõm lên trên: hàm "
                      r"số nghịch biến trước đỉnh rồi đồng biến sau đỉnh." % a)
         else:
             dung = (r"Hàm số đồng biến trên $\left(-\infty;\ %s\right)$ và "
                     r"nghịch biến trên $\left(%s;\ +\infty\right)$"
                     % (_xx6(xi), _xx6(xi)))
-            nhieu = [r"Hàm số nghịch biến trên $\left(-\infty;\ %s\right)$ và "
+            nhieu = [_ml(3, r"Hàm số nghịch biến trên $\left(-\infty;\ %s\right)$ và "
                      r"đồng biến trên $\left(%s;\ +\infty\right)$"
-                     % (_xx6(xi), _xx6(xi)),
-                     r"Hàm số đồng biến trên toàn bộ $\mathbb{R}$",
-                     r"Hàm số nghịch biến trên toàn bộ $\mathbb{R}$",
-                     r"Hàm số nghịch biến trên $\left(-\infty;\ %s\right)$ và "
+                     % (_xx6(xi), _xx6(xi))),
+                     _ml(4, r"Hàm số đồng biến trên toàn bộ $\mathbb{R}$"),
+                     _ml(4, r"Hàm số nghịch biến trên toàn bộ $\mathbb{R}$"),
+                     _ml(2, r"Hàm số nghịch biến trên $\left(-\infty;\ %s\right)$ và "
                      r"đồng biến trên $\left(%s;\ +\infty\right)$"
-                     % (_xx6(yi), _xx6(yi))]
+                     % (_xx6(yi), _xx6(yi)))]
             ly_do = (r"Vì $a = %d < 0$ nên parabol quay bề lõm xuống dưới: "
                      r"hàm số đồng biến trước đỉnh rồi nghịch biến sau đỉnh."
                      % a)
@@ -1259,10 +1277,10 @@ def L10_C6_B16_TH095_MC_A_01(socau, dang=1):
         xi, yi = _dinh(a, b, c)
         hinh = _hinh_parabola(a, b, c)
         dung = r"$y = %s$" % _tam_thuc(a, b, c)
-        nhieu = [r"$y = %s$" % _tam_thuc(-a, b, c),
-                 r"$y = %s$" % _tam_thuc(a, -b, c),
-                 r"$y = %s$" % _tam_thuc(-a, -b, -c),
-                 r"$y = %s$" % _tam_thuc(a, b, -c)]
+        nhieu = [_ml(1, r"$y = %s$" % _tam_thuc(-a, b, c)),
+                 _ml(2, r"$y = %s$" % _tam_thuc(a, -b, c)),
+                 _ml(1, r"$y = %s$" % _tam_thuc(-a, -b, -c)),
+                 _ml(3, r"$y = %s$" % _tam_thuc(a, b, -c))]
         debai = (r"Parabol trong hình bên là đồ thị của hàm số nào sau đây?")
         giai = (r"Nhìn hình: bề lõm quay %s nên $a %s 0$; parabol cắt trục "
                 r"hoành tại hai điểm có hoành độ $%s$ và $%s$."
@@ -1301,13 +1319,13 @@ def L10_C6_B16_TH097_MC_A_01(socau, dang=1):
         cuc = "nhỏ" if a > 0 else "lớn"
         dung = (r"Hàm số đạt giá trị %s nhất bằng $%s$ tại $x = %s$"
                 % (cuc, _xx6(yi), _xx6(xi)))
-        nhieu = [r"Hàm số đạt giá trị %s nhất bằng $%s$ tại $x = %s$"
-                 % ("lớn" if a > 0 else "nhỏ", _xx6(yi), _xx6(xi)),
-                 r"Hàm số đạt giá trị %s nhất bằng $%s$ tại $x = %s$"
-                 % (cuc, _xx6(xi), _xx6(yi)),
-                 r"Hàm số không có giá trị %s nhất" % cuc,
-                 r"Hàm số đạt giá trị %s nhất bằng $%s$ tại $x = %s$"
-                 % (cuc, _xx6(yi), _xx6(x1))]
+        nhieu = [_ml(5, r"Hàm số đạt giá trị %s nhất bằng $%s$ tại $x = %s$"
+                 % ("lớn" if a > 0 else "nhỏ", _xx6(yi), _xx6(xi))),
+                 _ml(1, r"Hàm số đạt giá trị %s nhất bằng $%s$ tại $x = %s$"
+                 % (cuc, _xx6(xi), _xx6(yi))),
+                 _ml(5, r"Hàm số không có giá trị %s nhất" % cuc),
+                 _ml(3, r"Hàm số đạt giá trị %s nhất bằng $%s$ tại $x = %s$"
+                 % (cuc, _xx6(yi), _xx6(x1)))]
         debai = (r"Cho đồ thị hàm số $y = %s$ như hình bên. Khẳng định nào "
                  r"sau đây \textbf{đúng}?" % _tam_thuc(a, b, c))
         giai = (r"Hệ số $a = %d %s 0$ nên bề lõm quay %s, do đó hàm số đạt "
@@ -1353,7 +1371,7 @@ def L10_C6_B16_VD098_MC_A_01(socau, dang=1):
         y0 = 4.0 * h * x0 * (L - x0) / (L * L)
         dung = r"$%s$ m" % _xx6(y0)
         nhieu = [r"$%s$ m" % x for x in _ba_nhieu6(
-            _xx6(y0), [_xx6(h), _xx6(h - y0), _xx6(y0 * 2), _xx6(x0)],
+            _xx6(y0), [_ml(6, _xx6(h)), _ml(6, _xx6(h - y0)), _xx6(y0 * 2), _xx6(x0)],
             buoc=lambda t: _xx6(y0 + t / 2.0))]
         debai = (r"Một chiếc cổng có dạng parabol, chân cổng rộng $%d$ m và "
                  r"đỉnh cổng cao $%d$ m so với mặt đất. Tính chiều cao của "
@@ -1478,12 +1496,12 @@ def L10_C6_B17_NB099_MC_A_01(socau, dang=1):
     cauTN = ""
     for a, b, c in gt:
         dung = r"$f(x) = %s$" % _tam_thuc(a, b, c)
-        nhieu = [r"$f(x) = %dx %s %d$" % (a, "+" if c >= 0 else "-", abs(c)),
-                 r"$f(x) = %dx^3 %s %d$" % (a, "+" if c >= 0 else "-",
-                                            abs(c)),
-                 r"$f(x) = \dfrac{%d}{x} %s %d$"
-                 % (a, "+" if c >= 0 else "-", abs(c)),
-                 r"$f(x) = %s$" % (("%d" % c) if c else "5")]
+        nhieu = [_ml(7, r"$f(x) = %dx %s %d$" % (a, "+" if c >= 0 else "-", abs(c))),
+                 _ml(7, r"$f(x) = %dx^3 %s %d$" % (a, "+" if c >= 0 else "-",
+                                            abs(c))),
+                 _ml(7, r"$f(x) = \dfrac{%d}{x} %s %d$"
+                 % (a, "+" if c >= 0 else "-", abs(c))),
+                 _ml(7, r"$f(x) = %s$" % (("%d" % c) if c else "5"))]
         debai = (r"Trong các biểu thức sau, biểu thức nào là \textbf{tam "
                  r"thức bậc hai}?")
         giai = (r"Tam thức bậc hai (một ẩn) là biểu thức có dạng "
@@ -1492,9 +1510,7 @@ def L10_C6_B17_NB099_MC_A_01(socau, dang=1):
                 r"Chỉ $f(x) = %s$ có đúng dạng ấy với $a = %d \ne 0$."
                 % (_tam_thuc(a, b, c), a) +
                 "\\\\\n"
-                r"Các biểu thức còn lại: một cái bậc nhất, một cái bậc ba, "
-                r"một cái có ẩn ở mẫu, một cái là hằng số - đều không phải "
-                r"tam thức bậc hai.")
+                r"Các biểu thức còn lại không có dạng ấy nên không phải là tam thức bậc hai.")
         cauTN += MC_SA_answer_text(debai, dung, nhieu, giai, 0, 0, dang)
     return cauTN
 
@@ -1525,13 +1541,13 @@ def L10_C6_B17_TH100_MC_A_01(socau, dang=1):
         dung = (r"$f(x) %s 0$ khi $x \in \left(%s;\ %s\right)$ và "
                 r"$f(x) %s 0$ khi $x$ ở ngoài đoạn $\left[%s;\ %s\right]$"
                 % (trong, _xx6(x1), _xx6(x2), ngoai, _xx6(x1), _xx6(x2)))
-        nhieu = [r"$f(x) %s 0$ khi $x \in \left(%s;\ %s\right)$ và "
+        nhieu = [_ml(3, r"$f(x) %s 0$ khi $x \in \left(%s;\ %s\right)$ và "
                  r"$f(x) %s 0$ khi $x$ ở ngoài đoạn $\left[%s;\ %s\right]$"
-                 % (ngoai, _xx6(x1), _xx6(x2), trong, _xx6(x1), _xx6(x2)),
-                 r"$f(x) %s 0$ với mọi $x \in \mathbb{R}$" % ngoai,
-                 r"$f(x) %s 0$ với mọi $x \in \mathbb{R}$" % trong,
-                 r"$f(x) %s 0$ khi $x \in \left(%s;\ %s\right)$"
-                 % (trong, _xx6(x2), _xx6(x1))]
+                 % (ngoai, _xx6(x1), _xx6(x2), trong, _xx6(x1), _xx6(x2))),
+                 _ml(5, r"$f(x) %s 0$ với mọi $x \in \mathbb{R}$" % ngoai),
+                 _ml(5, r"$f(x) %s 0$ với mọi $x \in \mathbb{R}$" % trong),
+                 _ml(4, r"$f(x) %s 0$ khi $x < %s$ và $f(x) %s 0$ khi $x > %s$"
+                 % (trong, _xx6(x1), ngoai, _xx6(x2)))]
         debai = (r"Cho tam thức bậc hai $f(x) = %s$ có bảng xét dấu như hình "
                  r"bên. Khẳng định nào sau đây \textbf{đúng}?"
                  % _tam_thuc(a, b, c))
@@ -1592,7 +1608,7 @@ def L10_C6_B17_TH101_MC_A_01(socau, dang=1):
                  r"$S = \left(-\infty;\ %s\right] \cup "
                  r"\left[%s;\ +\infty\right)$" % (_xx6(x1), _xx6(x2)),
                  r"$S = \mathbb{R}$", r"$S = \varnothing$"]
-        nhieu = [t for t in nhieu if t != dung]
+        nhieu = [_ml(3 if "mathbb" in t or "varnothing" in t else (2 if ("cup" in t) != trong_khoang else 1), t, True) for t in nhieu if t != dung]
         debai = (r"Tìm tập nghiệm $S$ của bất phương trình "
                  r"$%s %s 0$." % (_tam_thuc(a, b, c), dau))
         giai = (r"Tam thức $f(x) = %s$ có hai nghiệm $x_1 = %s$, "
@@ -1609,9 +1625,9 @@ def L10_C6_B17_TH101_MC_A_01(socau, dang=1):
                  r"Bất phương trình đòi $f(x) %s 0$, tức là lấy phần "
                  r"\textbf{ngoài} khoảng hai nghiệm." % dau) +
                 "\\\\\n" +
-                (r"Dấu %s là dấu \textbf{ngặt} nên hai nghiệm KHÔNG thuộc "
+                (r"Dấu $%s$ là dấu \textbf{ngặt} nên hai nghiệm \textbf{không} thuộc "
                  r"tập nghiệm." % dau if mo else
-                 r"Dấu %s cho phép lấy dấu bằng nên hai nghiệm THUỘC tập "
+                 r"Dấu $%s$ cho phép lấy dấu bằng nên hai nghiệm \textbf{thuộc} tập "
                  r"nghiệm." % dau) +
                 "\\\\\n"
                 r"Vậy $%s$." % S)
@@ -1664,7 +1680,7 @@ def L10_C6_B17_TH101_SA_A_01(socau):
                 "\\\\\n"
                 r"Vậy có $%d$ nghiệm nguyên." % kq)
         nhieu = _ba_nhieu6(kq, [kq + 2, kq - 1 if kq > 1 else kq + 1,
-                                int(x2 - x1)],
+                                _ml(5, int(x2 - x1))],
                            buoc=lambda t: kq + 3 * t)
         cau += MC_SA_answer_const(debai, kq, nhieu, giai, 0, 0, 2)
     return cau
@@ -1701,7 +1717,7 @@ def L10_C6_B17_TH102_MC_A_01(socau, dang=1):
                  r"\left(%s;\ +\infty\right)$" % (_xx6(x1), _xx6(x2)),
                  r"$S = \left[%s;\ %s\right]$" % (_xx6(x1), _xx6(x2)),
                  r"$S = \mathbb{R}$"]
-        nhieu = [t for t in nhieu if t != dung]
+        nhieu = [_ml(4 if "mathbb" in t else (2 if ("cup" in t) != trong_khoang else 3), t, True) for t in nhieu if t != dung]
         debai = (r"Cho đồ thị hàm số $y = f(x) = %s$ như hình bên. Tìm tập "
                  r"nghiệm của bất phương trình $f(x) %s 0$."
                  % (_tam_thuc(a, b, c), dau))
@@ -1733,9 +1749,9 @@ def L10_C6_B17_VD103_MC_A_01(socau, dang=1):
     """
     gt = []
     while len(gt) < socau:
-        v0 = random.choice([20, 25, 30, 40])
+        v0 = random.choice([20, 25, 30, 35, 40])
         # chọn mức h sao cho hai nghiệm đẹp
-        t1 = random.choice([1, 2])
+        t1 = random.choice([1, 2, 3])
         t2 = v0 / 5.0 - t1
         if t2 <= t1 or abs(t2 - round(t2)) > 1e-9:
             continue
@@ -1751,13 +1767,12 @@ def L10_C6_B17_VD103_MC_A_01(socau, dang=1):
         khoang = t2 - t1
         dung = r"$%s$ giây" % _xx6(khoang)
         nhieu = [r"$%s$ giây" % x for x in _ba_nhieu6(
-            _xx6(khoang), [_xx6(t1), _xx6(t2), _xx6(t1 + t2),
+            _xx6(khoang), [_ml(1, _xx6(t1)), _ml(1, _xx6(t2)), _ml(80, _xx6(t1 + t2)),
                            _xx6(v0 / 5.0)],
             buoc=lambda t: _xx6(khoang + t))]
-        debai = (r"Một quả bóng được ném thẳng đứng lên cao với vận tốc ban "
-                 r"đầu $%d$ m/s. Độ cao của bóng (tính bằng mét) sau $t$ "
+        debai = (r"Một quả bóng được ném thẳng đứng lên cao. Giả sử độ cao của bóng (tính bằng mét) sau $t$ "
                  r"giây là $h(t) = -5t^2 + %dt$. Hỏi bóng ở độ cao lớn hơn "
-                 r"$%d$ m trong khoảng thời gian bao lâu?" % (v0, v0, h))
+                 r"$%d$ m trong khoảng thời gian bao lâu?" % (v0, h))
         giai = (r"Yêu cầu dẫn tới bất phương trình $h(t) > %d$:" % h +
                 "\\\\\n"
                 r"$-5t^2 + %dt > %d \Leftrightarrow -5t^2 + %dt - %d > 0$."
@@ -1785,7 +1800,7 @@ def L10_C6_B17_VD103_TL_A_01(socau, dong=1):
     gt = []
     while len(gt) < socau:
         v0 = random.choice([20, 30, 40])
-        t1 = random.choice([1, 2])
+        t1 = random.choice([1, 2, 3])
         t2 = v0 / 5.0 - t1
         if t2 <= t1 or abs(t2 - round(t2)) > 1e-9:
             continue
@@ -1799,9 +1814,8 @@ def L10_C6_B17_VD103_TL_A_01(socau, dong=1):
         t_dinh = v0 / 10.0
         h_max = -5.0 * t_dinh * t_dinh + v0 * t_dinh
 
-        debai = (r"Một quả bóng được ném thẳng đứng lên cao với vận tốc ban "
-                 r"đầu $%d$ m/s. Độ cao của bóng (mét) sau $t$ giây là "
-                 r"$h(t) = -5t^2 + %dt$." % (v0, v0))
+        debai = (r"Một quả bóng được ném thẳng đứng lên cao. Giả sử độ cao của bóng (mét) sau $t$ giây là "
+                 r"$h(t) = -5t^2 + %dt$." % v0)
 
         hoi_a = r"Tính độ cao lớn nhất mà bóng đạt được."
         giai_a = (r"$h(t)$ là hàm số bậc hai với $a = -5 < 0$ nên đạt giá "
@@ -1890,11 +1904,11 @@ def L10_C6_B18_TH104_MC_A_01(socau, dang=1):
         hq, nghiem = list(hq), list(nghiem)
         dung = r"$S = \left\{%s\right\}$" % ";\\ ".join(
             "%d" % x for x in nghiem)
-        nhieu = [r"$S = \left\{%s\right\}$" % ";\\ ".join("%d" % x
-                                                          for x in hq),
-                 r"$S = \varnothing$",
-                 r"$S = \left\{%d\right\}$" % hq[-1],
-                 r"$S = \left\{%d\right\}$" % hq[0]]
+        nhieu = [_ml(1, r"$S = \left\{%s\right\}$" % ";\\ ".join("%d" % x
+                                                          for x in hq)),
+                 _ml(2, r"$S = \varnothing$"),
+                 _ml(2, r"$S = \left\{%d\right\}$" % hq[-1]),
+                 _ml(2, r"$S = \left\{%d\right\}$" % hq[0])]
         nhieu = [t for t in nhieu if t != dung]
         ve_phai = "%dx %s %d" % (d, "+" if e >= 0 else "-", abs(e))
         debai = (r"Giải phương trình $\sqrt{%s} = \sqrt{%s}$."
@@ -1956,7 +1970,7 @@ def L10_C6_B18_TH104_SA_A_01(socau):
                 % (ve_phai, ", ".join("$x = %d$" % x for x in nghiem)) +
                 "\\\\\n"
                 r"Vậy tổng các nghiệm bằng $%d$." % kq)
-        nhieu = _ba_nhieu6(kq, [sum(hq), kq + 1, -kq],
+        nhieu = _ba_nhieu6(kq, [_ml(1, sum(hq)), kq + 1, _ml(3, -kq)],
                            buoc=lambda t: kq + 2 * t)
         cau += MC_SA_answer_const(debai, kq, nhieu, giai, 0, 0, 2)
     return cau
@@ -2005,11 +2019,11 @@ def L10_C6_B18_TH105_MC_A_01(socau, dang=1):
         hq, nghiem = list(hq), list(nghiem)
         dung = r"$S = \left\{%s\right\}$" % ";\\ ".join("%d" % x
                                                         for x in nghiem)
-        nhieu = [r"$S = \left\{%s\right\}$" % ";\\ ".join("%d" % x
-                                                          for x in hq),
-                 r"$S = \varnothing$",
-                 r"$S = \left\{%d\right\}$" % hq[-1],
-                 r"$S = \left\{%d\right\}$" % hq[0]]
+        nhieu = [_ml(1, r"$S = \left\{%s\right\}$" % ";\\ ".join("%d" % x
+                                                          for x in hq)),
+                 _ml(2, r"$S = \varnothing$"),
+                 _ml(2, r"$S = \left\{%d\right\}$" % hq[-1]),
+                 _ml(2, r"$S = \left\{%d\right\}$" % hq[0])]
         nhieu = [t for t in nhieu if t != dung]
         ve_phai = "%dx %s %d" % (d, "+" if e >= 0 else "-", abs(e))
         debai = (r"Giải phương trình $\sqrt{%s} = %s$."
@@ -2073,7 +2087,7 @@ def L10_C6_B18_TH105_SA_A_01(socau):
                           for x in hq) + "." +
                 "\\\\\n"
                 r"Vậy phương trình có $%d$ nghiệm." % kq)
-        nhieu = _ba_nhieu6(kq, [len(hq), 0, kq + 2],
+        nhieu = _ba_nhieu6(kq, [_ml(1, len(hq)), _ml(2, 0), kq + 2],
                            buoc=lambda t: kq + t)
         cau += MC_SA_answer_const(debai, kq, nhieu, giai, 0, 0, 2)
     return cau
@@ -2082,6 +2096,24 @@ def L10_C6_B18_TH105_SA_A_01(socau):
 # =====================================================================
 # CÂU ĐÚNG/SAI - bốn ý phải TĂNG DẦN mức độ NB, TH, VD, VDC
 # =====================================================================
+
+def _nd6(kho_dung, kho_sai, dung, sai, giai):
+    """Thêm vào một ý: một phát biểu đúng và các phát biểu sai cùng khuôn (TF_A, TF_B)."""
+    kho_dung.append((r"{\True %s}" % dung, "Đúng. %s" % giai))
+    kho_sai.extend((r"{%s}" % p, "Sai. %s" % giai) for p in sai)
+
+
+def _nd6y(kho_dung, kho_sai, dung, sai, giai):
+    """Như _nd6, dùng cho TF_C đến TF_F."""
+    kho_dung.append(_T(dung, giai))
+    kho_sai.extend(_F(p, giai) for p in sai)
+
+
+def _ket_tf(de):
+    """Câu dẫn của câu Đúng/Sai, có thể kèm một lời yêu cầu (lấy ngẫu nhiên)."""
+    ket = mot_cach(r" || Xét tính đúng, sai của mỗi phát biểu sau. || Mỗi phát biểu sau đây đúng hay sai? || Hãy cho biết mỗi phát biểu sau đúng hay sai. || Trong các phát biểu sau, phát biểu nào đúng, phát biểu nào sai?")
+    return de + (" " + ket if ket else "")
+
 
 def L10_C6_TF_A_01(socau, socot=1):
     r"""Đúng/Sai - hàm số; hàm số bậc hai.
@@ -2138,16 +2170,16 @@ def L10_C6_TF_A_01(socau, socot=1):
              r"Đúng. Hàm số có dạng $y = ax^2 + bx + c$ với $a = %d \ne 0$." % a),
         ]
         ya_sai = [
-            (r"{Đây là hàm số bậc nhất}",
+            (_ml(6, r"{Đây là hàm số bậc nhất}"),
              r"Sai. Hàm số chứa $x^2$ với hệ số $a = %d \ne 0$ nên là hàm số "
              r"bậc hai." % a),
-            (r"{Tập xác định của hàm số là $\mathbb{R}\setminus\left\{0\right\}$}",
+            (_ml(3, r"{Tập xác định của hàm số là $\mathbb{R}\setminus\left\{0\right\}$}"),
              r"Sai. Không có mẫu và không có căn nên không loại giá trị nào; "
              r"tập xác định là $\mathbb{R}$."),
-            (r"{Đồ thị của hàm số là một đường thẳng}",
+            (_ml(6, r"{Đồ thị của hàm số là một đường thẳng}"),
              r"Sai. Vì $a = %d \ne 0$ nên đây là hàm số bậc hai, đồ thị là "
              r"parabol chứ không phải đường thẳng." % a),
-            (r"{Đồ thị của hàm số có bề lõm quay %s}" % lom_sai,
+            (_ml(1, r"{Đồ thị của hàm số có bề lõm quay %s}" % lom_sai),
              r"Sai. Vì $a = %d %s 0$ nên bề lõm quay %s, không phải %s."
              % (a, dau_a, lom, lom_sai)),
         ]
@@ -2181,27 +2213,27 @@ def L10_C6_TF_A_01(socau, socot=1):
              r"Đúng. $f(-1) = a - b + c = %d$." % fm1),
         ]
         yb_sai = [
-            ((r"{Đỉnh của parabol là $I\left(%s;\ %s\right)$}"
+            (_ml(2, (r"{Đỉnh của parabol là $I\left(%s;\ %s\right)$}"
               % (_xx6(yi), _xx6(xi))) if xi_n != yi_n else
              (r"{Đỉnh của parabol là $I\left(%s;\ %s\right)$}"
-              % (_xx6(xi), _xx6(yi + 1))),
+              % (_xx6(xi), _xx6(yi + 1)))),
              (r"Sai. Hai toạ độ bị viết ngược: đỉnh là "
               r"$I\left(%s;\ %s\right)$." % (_xx6(xi), _xx6(yi)))
              if xi_n != yi_n else
              (r"Sai. Tung độ đỉnh là $y_I = f\left(%s\right) = %s$."
               % (_xx6(xi), _xx6(yi)))),
-            ((r"{Trục đối xứng của đồ thị là đường thẳng $x = %s$}" % _xx6(-xi))
+            (_ml(1, (r"{Trục đối xứng của đồ thị là đường thẳng $x = %s$}" % _xx6(-xi))
              if xi_n != 0 else
-             r"{Trục đối xứng của đồ thị là trục hoành}",
+             r"{Trục đối xứng của đồ thị là trục hoành}"),
              (r"Sai. Trục đối xứng là $x = -\dfrac{b}{2a} = %s$, không đổi dấu."
               % _xx6(xi)) if xi_n != 0 else
              r"Sai. Trục đối xứng là $x = -\dfrac{b}{2a} = 0$, tức trục tung."),
-            (r"{Đồ thị cắt trục tung tại điểm $\left(0;\ %d\right)$}" % c_sai,
+            (_ml(5, r"{Đồ thị cắt trục tung tại điểm $\left(0;\ %d\right)$}" % c_sai),
              r"Sai. Cho $x = 0$ được $y = f(0) = %d$, không phải $%d$."
              % (c, c_sai)),
-            (r"{Điểm $M\left(1;\ %d\right)$ thuộc đồ thị của hàm số}" % f1_sai,
+            (_ml(80, r"{Điểm $M\left(1;\ %d\right)$ thuộc đồ thị của hàm số}" % f1_sai),
              r"Sai. $f(1) = a + b + c = %d$, không phải $%d$." % (f1, f1_sai)),
-            (r"{Giá trị của hàm số tại $x = -1$ bằng $%d$}" % fm1_sai,
+            (_ml(80, r"{Giá trị của hàm số tại $x = -1$ bằng $%d$}" % fm1_sai),
              r"Sai. $f(-1) = a - b + c = %d$, không phải $%d$." % (fm1, fm1_sai)),
         ]
 
@@ -2236,28 +2268,28 @@ def L10_C6_TF_A_01(socau, socot=1):
              % (cuc, _xx6(yi), r"\ge" if a > 0 else r"\le", _xx6(yi))),
         ]
         yc_sai = [
-            (r"{Với mọi $x$ ta có $f(x) %s %s$}"
-             % (r"\le" if a > 0 else r"\ge", _xx6(yi)),
+            (_ml(5, r"{Với mọi $x$ ta có $f(x) %s %s$}"
+             % (r"\le" if a > 0 else r"\ge", _xx6(yi))),
              r"Sai. Vì $a = %d %s 0$ nên $f(x) %s %s$ với mọi $x$, bất đẳng "
              r"thức đã cho bị ngược." % (a, dau_a, r"\ge" if a > 0 else r"\le",
                                          _xx6(yi))),
-            (r"{Hàm số đạt giá trị %s nhất bằng $%s$}" % (ngc, _xx6(yi)),
+            (_ml(5, r"{Hàm số đạt giá trị %s nhất bằng $%s$}" % (ngc, _xx6(yi))),
              r"Sai. Với $a = %d %s 0$ thì hàm số chỉ có giá trị %s nhất, "
              r"KHÔNG có giá trị %s nhất." % (a, dau_a, cuc, ngc)),
-            (r"{Hàm số %s trên khoảng $\left(%s;\ +\infty\right)$}"
-             % (bien_sai, _xx6(xi)),
+            (_ml(4, r"{Hàm số %s trên khoảng $\left(%s;\ +\infty\right)$}"
+             % (bien_sai, _xx6(xi))),
              r"Sai. Vì $a = %d %s 0$ nên bên phải đỉnh hàm số %s, không phải "
              r"%s." % (a, dau_a, bien, bien_sai)),
-            (r"{Tập giá trị của hàm số là $%s$}"
+            (_ml(5, r"{Tập giá trị của hàm số là $%s$}"
              % (r"\left(-\infty;\ %s\right]" % _xx6(yi) if a > 0
-                else r"\left[%s;\ +\infty\right)" % _xx6(yi)),
+                else r"\left[%s;\ +\infty\right)" % _xx6(yi))),
              r"Sai. Với $a = %d %s 0$ hàm số chỉ có giá trị %s nhất bằng "
              r"$%s$ nên tập giá trị là $%s$."
              % (a, dau_a, cuc, _xx6(yi),
                 r"\left[%s;\ +\infty\right)" % _xx6(yi) if a > 0
                 else r"\left(-\infty;\ %s\right]" % _xx6(yi))),
-            (r"{$f\left(%s\right) > f\left(%s\right)$}"
-             % (_xx6(xi + 1), _xx6(xi - 1)),
+            (_ml(9, r"{$f\left(%s\right) > f\left(%s\right)$}"
+             % (_xx6(xi + 1), _xx6(xi - 1))),
              r"Sai. Hai điểm $x = %s$ và $x = %s$ đối xứng nhau qua trục đối "
              r"xứng $x = %s$ nên $f\left(%s\right) = f\left(%s\right)$."
              % (_xx6(xi + 1), _xx6(xi - 1), _xx6(xi),
@@ -2303,33 +2335,68 @@ def L10_C6_TF_A_01(socau, socot=1):
              r"nghiệm $x = %s$." % (_xx6(yi), _xx6(yi), _xx6(xi))),
         ]
         yd_sai = [
-            (r"{Phương trình $f(x) = %s$ có hai nghiệm phân biệt}" % _xx6(yi),
+            (_ml(10, r"{Phương trình $f(x) = %s$ có hai nghiệm phân biệt}" % _xx6(yi)),
              r"Sai. Đường thẳng $y = %s$ đi qua đỉnh của parabol nên chỉ có "
              r"một điểm chung, phương trình có nghiệm kép $x = %s$."
              % (_xx6(yi), _xx6(xi))),
-            (r"{Đồ thị hàm số không cắt trục hoành}",
+            (_ml(11, r"{Đồ thị hàm số không cắt trục hoành}"),
              r"Sai. $\Delta = \left(%d\right)^2 - 4\cdot %d\cdot %d = %d > 0$ "
              r"nên phương trình $f(x) = 0$ có hai nghiệm phân biệt, đồ thị "
              r"cắt trục hoành tại hai điểm." % (b, a, c, b * b - 4 * a * c)),
-            (r"{Gọi $A$, $B$ là hai giao điểm của đồ thị với trục hoành thì "
-             r"$AB = %d$}" % (d_ab // 2),
+            (_ml(12, r"{Gọi $A$, $B$ là hai giao điểm của đồ thị với trục hoành thì "
+             r"$AB = %d$}" % (d_ab // 2)),
              r"Sai. Hai giao điểm là $A\left(%d;\ 0\right)$ và "
              r"$B\left(%d;\ 0\right)$ nên $AB = %d$ (không phải một nửa)."
              % (x1, x2, d_ab)),
-            (r"{Gọi $I$ là đỉnh, $A$, $B$ là hai giao điểm của đồ thị với "
+            (_ml(13, r"{Gọi $I$ là đỉnh, $A$, $B$ là hai giao điểm của đồ thị với "
              r"trục hoành thì tam giác $IAB$ có diện tích bằng $%d$}"
-             % (d_ab * abs(yi_n)),
+             % (d_ab * abs(yi_n))),
              r"Sai. $S = \dfrac{1}{2}\cdot AB\cdot d\left(I,\ Ox\right) = "
              r"\dfrac{1}{2}\cdot %d\cdot %d = %d$ (đã quên hệ số "
              r"$\dfrac{1}{2}$)." % (d_ab, abs(yi_n), dien_tich)),
-            (r"{Tổng các hoành độ giao điểm của đồ thị với trục hoành bằng "
-             r"$%d$}" % tong_sai,
+            (_ml(80, r"{Tổng các hoành độ giao điểm của đồ thị với trục hoành bằng "
+             r"$%d$}" % tong_sai),
              r"Sai. Theo định lí Viète, $x_1 + x_2 = -\dfrac{b}{a} = %d$, "
              r"không phải $%d$." % (tong, tong_sai)),
         ]
+        # THÊM 29/12/2026 (cô Lan: mỗi ý nên có nhiều hơn 3 phát biểu đúng, 3 phát biểu sai)
+        dau = 1 if a > 0 else -1
+        ss1, ss2 = (">", "<") if a > 0 else ("<", ">")
+        _nd6(ya_dung, ya_sai,
+              mot_cach(r"Hoành độ đỉnh của đồ thị được tính theo công thức $x = -\dfrac{b}{2a}$ || Công thức tính hoành độ đỉnh của parabol là $x = -\dfrac{b}{2a}$"),
+              [_ml(4, mot_cach(r"Hoành độ đỉnh của đồ thị được tính theo công thức $x = -\dfrac{b}{a}$ || Công thức tính hoành độ đỉnh của parabol là $x = -\dfrac{b}{a}$"))],
+              r"Đỉnh của parabol $y = ax^2 + bx + c$ có hoành độ $-\dfrac{b}{2a}$.")
+        _nd6(ya_dung, ya_sai,
+              mot_cach(r"Hệ số tự do của hàm số bằng $%d$ || Hàm số có hệ số tự do $c = %d$") % (c,),
+              [_ml(8, mot_cach(r"Hệ số tự do của hàm số bằng $%d$ || Hàm số có hệ số tự do $c = %d$") % (c_sai,))] if list(map(str, (c_sai,))) != list(map(str, (c,))) else [],
+              r"Các hệ số là $a = %d$, $b = %d$, $c = %d$." % (a, b, c,))
+        _nd6(yb_dung, yb_sai,
+              mot_cach(r"Khi $x = 2$ thì $f(x) = %d$ || Ta có $f(2) = %d$") % (4 * a + 2 * b + c,),
+              [_ml(80, mot_cach(r"Khi $x = 2$ thì $f(x) = %d$ || Ta có $f(2) = %d$") % (4 * a - 2 * b + c,))] if list(map(str, (4 * a - 2 * b + c,))) != list(map(str, (4 * a + 2 * b + c,))) else [],
+              r"$f(2) = 4a + 2b + c = %d$." % (4 * a + 2 * b + c,))
+        _nd6(yb_dung, yb_sai,
+              mot_cach(r"Đỉnh của đồ thị cách trục hoành một khoảng bằng $%d$ || Khoảng cách từ đỉnh của parabol đến trục hoành là $%d$") % (abs(yi_n),),
+              [mot_cach(r"Đỉnh của đồ thị cách trục hoành một khoảng bằng $%d$ || Khoảng cách từ đỉnh của parabol đến trục hoành là $%d$") % (abs(yi_n) + 1,)] if list(map(str, (abs(yi_n) + 1,))) != list(map(str, (abs(yi_n),))) else [],
+              r"Tung độ đỉnh là $y_I = %s$ nên khoảng cách bằng $%d$." % (_xx6(yi), abs(yi_n),))
+        _nd6(yc_dung, yc_sai,
+              r"Hàm số %s trên khoảng $\left(-\infty;\ %s\right)$" % (bien_sai, _xx6(xi),),
+              [_ml(4, r"Hàm số %s trên khoảng $\left(-\infty;\ %s\right)$" % (bien, _xx6(xi),))] if list(map(str, (bien, _xx6(xi),))) != list(map(str, (bien_sai, _xx6(xi),))) else [],
+              r"Vì $a = %d$ nên bên trái đỉnh hàm số %s." % (a, bien_sai,))
+        _nd6(yc_dung, yc_sai,
+              mot_cach(r"So sánh hai giá trị của hàm số ta được $f\left(%s\right) %s f\left(%s\right)$ || Ta có $f\left(%s\right) %s f\left(%s\right)$") % (_xx6(xi + 3), ss1, _xx6(xi + 1),),
+              [_ml(9, mot_cach(r"So sánh hai giá trị của hàm số ta được $f\left(%s\right) %s f\left(%s\right)$ || Ta có $f\left(%s\right) %s f\left(%s\right)$") % (_xx6(xi + 3), ss2, _xx6(xi + 1),))] if list(map(str, (_xx6(xi + 3), ss2, _xx6(xi + 1),))) != list(map(str, (_xx6(xi + 3), ss1, _xx6(xi + 1),))) else [],
+              r"Hai điểm này cùng nằm bên phải đỉnh, ở đó hàm số %s." % (bien,))
+        _nd6(yd_dung, yd_sai,
+              mot_cach(r"Đường thẳng $y = %s$ cắt đồ thị tại hai điểm phân biệt || Đồ thị của hàm số và đường thẳng $y = %s$ có đúng hai điểm chung") % (_xx6(yi + dau),),
+              [_ml(11, mot_cach(r"Đường thẳng $y = %s$ cắt đồ thị tại hai điểm phân biệt || Đồ thị của hàm số và đường thẳng $y = %s$ có đúng hai điểm chung") % (_xx6(yi - dau),))] if list(map(str, (_xx6(yi - dau),))) != list(map(str, (_xx6(yi + dau),))) else [],
+              r"Đỉnh có tung độ $%s$ và bề lõm quay %s nên chỉ các đường thẳng $y = m$ nằm về phía bề lõm so với đỉnh mới cắt đồ thị tại hai điểm." % (_xx6(yi), lom,))
+        _nd6(yd_dung, yd_sai,
+              mot_cach(r"Tích các hoành độ giao điểm của đồ thị với trục hoành bằng $%d$ || Đồ thị cắt trục hoành tại hai điểm có tích hai hoành độ bằng $%d$") % (x1 * x2,),
+              [_ml(80, mot_cach(r"Tích các hoành độ giao điểm của đồ thị với trục hoành bằng $%d$ || Đồ thị cắt trục hoành tại hai điểm có tích hai hoành độ bằng $%d$") % (-x1 * x2,))] if list(map(str, (-x1 * x2,))) != list(map(str, (x1 * x2,))) else [],
+              r"Theo định lí Viète, $x_1x_2 = \dfrac{c}{a} = \dfrac{%d}{%d} = %d$." % (c, a, x1 * x2,))
         ds_abcd = (ya_dung + ya_sai, yb_dung + yb_sai,
                    yc_dung + yc_sai, yd_dung + yd_sai)
-        cauTF += TF_baitoan_du(debai, ds_abcd, 0, 0, socot)
+        cauTF += TF_baitoan_du(_ket_tf(debai), ds_abcd, 0, 0, socot)
     return cauTF
 
 
@@ -2401,21 +2468,21 @@ def L10_C6_TF_B_01(socau, socot=1):
              % (_tam_thuc(a, b, c), a)),
         ]
         ya_sai = [
-            (r"{Biệt thức của tam thức là $\Delta = %d$}" % delta_sai,
+            (_ml(3, r"{Biệt thức của tam thức là $\Delta = %d$}" % delta_sai),
              r"Sai. Công thức là $b^2 - 4ac$ chứ không phải $b^2 + 4ac$; "
              r"giá trị đúng là $%d$." % delta),
-            (r"{Vì $\Delta = %d > 0$ nên $f(x) = 0$ có nghiệm kép}" % delta,
+            (_ml(8, r"{Vì $\Delta = %d > 0$ nên $f(x) = 0$ có nghiệm kép}" % delta),
              r"Sai. Nghiệm kép chỉ xảy ra khi $\Delta = 0$; ở đây $\Delta > 0$ "
              r"nên có hai nghiệm phân biệt."),
-            (r"{Nếu $\Delta < 0$ thì $f(x)$ trái dấu với hệ số $a$ với mọi "
-             r"$x \in \mathbb{R}$}",
+            (_ml(4, r"{Nếu $\Delta < 0$ thì $f(x)$ trái dấu với hệ số $a$ với mọi "
+             r"$x \in \mathbb{R}$}"),
              r"Sai. Khi $\Delta < 0$ tam thức luôn cùng dấu với $a$."),
-            (r"{Nếu $\Delta = 0$ thì $f(x)$ trái dấu với hệ số $a$ với mọi "
-             r"$x \ne -\dfrac{b}{2a}$}",
+            (_ml(4, r"{Nếu $\Delta = 0$ thì $f(x)$ trái dấu với hệ số $a$ với mọi "
+             r"$x \ne -\dfrac{b}{2a}$}"),
              r"Sai. Khi $\Delta = 0$ tam thức cùng dấu với $a$ với mọi "
              r"$x \ne -\dfrac{b}{2a}$."),
-            (r"{Hệ số $a$ của tam thức bằng $%d$}" % b if b != a else
-             r"{Hệ số $a$ của tam thức bằng $%d$}" % (a + 1),
+            (_ml(1, r"{Hệ số $a$ của tam thức bằng $%d$}" % b if b != a else
+             r"{Hệ số $a$ của tam thức bằng $%d$}" % (a + 1)),
              r"Sai. $a$ là hệ số của $x^2$, bằng $%d$." % a),
         ]
 
@@ -2436,19 +2503,19 @@ def L10_C6_TF_B_01(socau, socot=1):
              r"Đúng. Thay $x = %s$ vào $f(x)$ được $0$." % s1),
         ]
         yb_sai = [
-            (r"{Tam thức vô nghiệm}",
+            (_ml(6, r"{Tam thức vô nghiệm}"),
              r"Sai. $\Delta = %d > 0$ nên tam thức có hai nghiệm phân biệt."
              % delta),
-            (r"{Tổng hai nghiệm của tam thức bằng $%d$}" % tong_sai,
+            (_ml(80, r"{Tổng hai nghiệm của tam thức bằng $%d$}" % tong_sai),
              r"Sai. Theo định lí Viète, $x_1 + x_2 = -\dfrac{b}{a} = %d$, "
              r"không phải $%d$." % (tong, tong_sai)),
-            (r"{Tích hai nghiệm của tam thức bằng $%d$}" % tich_sai,
+            (_ml(80, r"{Tích hai nghiệm của tam thức bằng $%d$}" % tich_sai),
              r"Sai. Theo định lí Viète, $x_1 x_2 = \dfrac{c}{a} = %d$, "
              r"không phải $%d$." % (tich, tich_sai)),
-            (r"{Tại $x = %s$ thì $f(x)$ cùng dấu với $a$}" % _xx6(x1 + 1),
+            (_ml(3, r"{Tại $x = %s$ thì $f(x)$ cùng dấu với $a$}" % _xx6(x1 + 1)),
              r"Sai. $x = %s$ nằm trong khoảng hai nghiệm $\left(%s;\ %s\right)$ "
              r"nên $f(x)$ trái dấu với $a$." % (_xx6(x1 + 1), s1, s2)),
-            (r"{$x = %s$ là một nghiệm của tam thức}" % _xx6(x1 - 1),
+            (_ml(6, r"{$x = %s$ là một nghiệm của tam thức}" % _xx6(x1 - 1)),
              r"Sai. Hai nghiệm của tam thức là $%s$ và $%s$, không có $%s$."
              % (s1, s2, _xx6(x1 - 1))),
         ]
@@ -2482,22 +2549,22 @@ def L10_C6_TF_B_01(socau, socot=1):
              % (s1, s2, s1, s2)),
         ]
         yc_sai = [
-            (r"{$f(x)$ %s khi $x$ nằm trong khoảng hai nghiệm}" % ngoai,
+            (_ml(1, r"{$f(x)$ %s khi $x$ nằm trong khoảng hai nghiệm}" % ngoai),
              r"Sai. Trong khoảng hai nghiệm thì $f(x)$ %s, còn ngoài khoảng "
              r"hai nghiệm mới %s." % (trong, ngoai)),
-            (r"{$f\left(%s\right)$ %s}" % (_xx6(xi), ngoai),
+            (_ml(1, r"{$f\left(%s\right)$ %s}" % (_xx6(xi), ngoai)),
              r"Sai. $x = %s$ nằm giữa hai nghiệm $%s$ và $%s$ nên $f(x)$ %s."
              % (_xx6(xi), s1, s2, trong)),
-            (r"{Bất phương trình $f(x) %s 0$ có đúng $%d$ nghiệm nguyên}"
-             % (op, N + 2),
+            (_ml(2, r"{Bất phương trình $f(x) %s 0$ có đúng $%d$ nghiệm nguyên}"
+             % (op, N + 2)),
              r"Sai. Dấu $%s$ không lấy hai đầu mút nên chỉ có $%d$ số nguyên "
              r"trong khoảng $%s$." % (op, N, trong_mo)),
-            (r"{Bất phương trình $f(x) %s 0$ có đúng $%d$ nghiệm nguyên}"
-             % (op_le, N),
+            (_ml(2, r"{Bất phương trình $f(x) %s 0$ có đúng $%d$ nghiệm nguyên}"
+             % (op_le, N)),
              r"Sai. Dấu $%s$ lấy cả hai đầu mút $%s$ và $%s$ nên có $%d$ số "
              r"nguyên, không phải $%d$." % (op_le, s1, s2, N + 2, N)),
-            (r"{Bất phương trình $f(x) %s 0$ và $f(x) %s 0$ có cùng tập "
-             r"nghiệm}" % (op, op_le),
+            (_ml(2, r"{Bất phương trình $f(x) %s 0$ và $f(x) %s 0$ có cùng tập "
+             r"nghiệm}" % (op, op_le)),
              r"Sai. Tập nghiệm của $f(x) %s 0$ lấy thêm hai đầu mút $%s$ và "
              r"$%s$ là nghiệm của $f(x) = 0$." % (op_le, s1, s2)),
         ]
@@ -2535,29 +2602,66 @@ def L10_C6_TF_B_01(socau, socot=1):
              r"$f(x)$ trái dấu với $a$." % delta),
         ]
         yd_sai = [
-            (r"{Bất phương trình $f(x) < 0$ vô nghiệm}",
+            (_ml(3, r"{Bất phương trình $f(x) < 0$ vô nghiệm}"),
              r"Sai. Tam thức có hai nghiệm phân biệt nên nó đổi dấu, chắc "
              r"chắn có khoảng làm $f(x) < 0$; tập nghiệm là $%s$." % S_lt),
-            (r"{Tập nghiệm của bất phương trình $f(x) < 0$ là $%s$}"
-             % S_lt_sai,
+            (_ml(1, r"{Tập nghiệm của bất phương trình $f(x) < 0$ là $%s$}"
+             % S_lt_sai),
              r"Sai. Với $a = %d %s 0$, $f(x) < 0$ khi $x \in %s$; tập đã cho "
              r"là tập của $f(x) > 0$." % (a, dau_a, S_lt)),
-            (r"{Tập nghiệm của bất phương trình $f(x) \ge 0$ là $%s$}"
-             % (ngoai_mo if a > 0 else trong_mo),
+            (_ml(2, r"{Tập nghiệm của bất phương trình $f(x) \ge 0$ là $%s$}"
+             % (ngoai_mo if a > 0 else trong_mo)),
              r"Sai. Bất phương trình có dấu $\ge$ nên phải lấy cả hai đầu "
              r"mút $%s$ và $%s$; tập nghiệm đúng là $%s$." % (s1, s2, S_ge)),
-            (r"{Tập nghiệm của bất phương trình $f(x) \le 0$ là $%s$}"
-             % (trong_mo if a > 0 else ngoai_mo),
+            (_ml(2, r"{Tập nghiệm của bất phương trình $f(x) \le 0$ là $%s$}"
+             % (trong_mo if a > 0 else ngoai_mo)),
              r"Sai. Bất phương trình có dấu $\le$ nên phải lấy cả hai đầu "
              r"mút $%s$ và $%s$; tập nghiệm đúng là $%s$." % (s1, s2, S_le)),
-            (r"{Bất phương trình $f(x) \ge 0$ nghiệm đúng với mọi $x \in "
-             r"\mathbb{R}$}",
+            (_ml(3, r"{Bất phương trình $f(x) \ge 0$ nghiệm đúng với mọi $x \in "
+             r"\mathbb{R}$}"),
              r"Sai. $\Delta = %d > 0$ nên tam thức đổi dấu, không thể "
              r"$f(x) \ge 0$ với mọi $x$." % delta),
         ]
+        # THÊM 29/12/2026 (cô Lan: mỗi ý nên có nhiều hơn 3 phát biểu đúng, 3 phát biểu sai)
+        yd6 = a * xi * xi + b * xi + c
+        cuc6 = "nhỏ nhất" if a > 0 else "lớn nhất"
+        S6 = sum(range(x1 + 1, x2))
+        gg1, gg2 = (">", "<") if a > 0 else ("<", ">")
+        _nd6(ya_dung, ya_sai,
+              mot_cach(r"Hệ số $b$ của tam thức bằng $%d$ || Tam thức đã cho có $b = %d$") % (b,),
+              [_ml(2, mot_cach(r"Hệ số $b$ của tam thức bằng $%d$ || Tam thức đã cho có $b = %d$") % (-b,))] if list(map(str, (-b,))) != list(map(str, (b,))) else [],
+              r"Hệ số của $x$ là $%d$." % (b,))
+        _nd6(ya_dung, ya_sai,
+              mot_cach(r"Hệ số tự do của tam thức bằng $%d$ || Tam thức đã cho có $c = %d$") % (c,),
+              [_ml(2, mot_cach(r"Hệ số tự do của tam thức bằng $%d$ || Tam thức đã cho có $c = %d$") % (-c,))] if list(map(str, (-c,))) != list(map(str, (c,))) else [],
+              r"Hạng tử không chứa $x$ là $%d$." % (c,))
+        _nd6(yb_dung, yb_sai,
+              mot_cach(r"Giá trị của tam thức tại $x = %s$ bằng $0$ || Khi $x = %s$ thì $f(x) = 0$") % (s2,),
+              [_ml(6, mot_cach(r"Giá trị của tam thức tại $x = %s$ bằng $0$ || Khi $x = %s$ thì $f(x) = 0$") % (_xx6(x2 + 1),))] if list(map(str, (_xx6(x2 + 1),))) != list(map(str, (s2,))) else [],
+              r"Tam thức chỉ bằng $0$ tại $x = %s$ và $x = %s$." % (s1, s2,))
+        _nd6(yb_dung, yb_sai,
+              mot_cach(r"Nghiệm lớn hơn nghiệm nhỏ của tam thức $%d$ đơn vị || Hiệu giữa nghiệm lớn và nghiệm nhỏ của tam thức bằng $%d$") % (x2 - x1,),
+              [_ml(1, mot_cach(r"Nghiệm lớn hơn nghiệm nhỏ của tam thức $%d$ đơn vị || Hiệu giữa nghiệm lớn và nghiệm nhỏ của tam thức bằng $%d$") % (x2 - x1 + 1,))] if list(map(str, (x2 - x1 + 1,))) != list(map(str, (x2 - x1,))) else [],
+              r"Hai nghiệm là $%s$ và $%s$ nên hiệu bằng $%d$." % (s1, s2, x2 - x1,))
+        _nd6(yc_dung, yc_sai,
+              mot_cach(r"Với mọi $x > %s$ thì $f(x)$ luôn mang dấu của $a$ || Khi $x > %s$, giá trị $f(x)$ luôn cùng dấu với $a$") % (s2,),
+              [_ml(1, mot_cach(r"Với mọi $x > %s$ thì $f(x)$ luôn mang dấu của $a$ || Khi $x > %s$, giá trị $f(x)$ luôn cùng dấu với $a$") % (s1,))] if list(map(str, (s1,))) != list(map(str, (s2,))) else [],
+              r"$f(x)$ cùng dấu với $a$ khi $x < %s$ hoặc $x > %s$, trái dấu với $a$ khi $%s < x < %s$." % (s1, s2, s1, s2,))
+        _nd6(yc_dung, yc_sai,
+              mot_cach(r"Tổng các nghiệm nguyên của bất phương trình $f(x) %s 0$ bằng $%d$ || Cộng tất cả các nghiệm nguyên của bất phương trình $f(x) %s 0$ được $%d$") % (op, S6,),
+              [mot_cach(r"Tổng các nghiệm nguyên của bất phương trình $f(x) %s 0$ bằng $%d$ || Cộng tất cả các nghiệm nguyên của bất phương trình $f(x) %s 0$ được $%d$") % (op, S6 + 1,)] if list(map(str, (op, S6 + 1,))) != list(map(str, (op, S6,))) else [],
+              r"Tập nghiệm là $%s$; tổng các số nguyên thuộc khoảng này bằng $%d$." % (trong_mo, S6,))
+        _nd6(yd_dung, yd_sai,
+              mot_cach(r"Điều kiện cần và đủ để phương trình $f(x) = m$ có hai nghiệm phân biệt là $m %s %d$ || Muốn phương trình $f(x) = m$ có hai nghiệm phân biệt thì điều kiện cần và đủ là $m %s %d$") % (gg1, yd6,),
+              [_ml(6, mot_cach(r"Điều kiện cần và đủ để phương trình $f(x) = m$ có hai nghiệm phân biệt là $m %s %d$ || Muốn phương trình $f(x) = m$ có hai nghiệm phân biệt thì điều kiện cần và đủ là $m %s %d$") % (gg2, yd6,))] if list(map(str, (gg2, yd6,))) != list(map(str, (gg1, yd6,))) else [],
+              r"Phương trình viết lại thành $f(x) - m = 0$; biệt thức dương khi và chỉ khi $m %s %d$." % (gg1, yd6,))
+        _nd6(yd_dung, yd_sai,
+              r"Giá trị %s của $f(x)$ trên đoạn $%s$ bằng $%d$" % (cuc6, trong_dong, yd6,),
+              [r"Giá trị %s của $f(x)$ trên đoạn $%s$ bằng $%d$" % (cuc6, trong_dong, 0,)] if list(map(str, (cuc6, trong_dong, 0,))) != list(map(str, (cuc6, trong_dong, yd6,))) else [],
+              r"Hoành độ đỉnh $x = %d$ thuộc đoạn đó và $f\left(%d\right) = %d$; tại hai đầu mút $f(x) = 0$." % (xi, xi, yd6,))
         ds_abcd = (ya_dung + ya_sai, yb_dung + yb_sai,
                    yc_dung + yc_sai, yd_dung + yd_sai)
-        cauTF += TF_baitoan_du(debai, ds_abcd, 0, 0, socot)
+        cauTF += TF_baitoan_du(_ket_tf(debai), ds_abcd, 0, 0, socot)
     return cauTF
 
 
@@ -2596,8 +2700,8 @@ def L10_C6_B15_VD092_SA_A_01(socau, dang=2):
                 r"Tiền cước $= %d\,000 + %d\cdot %d = %s$ (đồng) $= %s$ (nghìn đồng)."
                 % (tron, them, vuot, _tien6(kq), _nghin6(kq)))
         dap = _nghin6(kq)
-        nhieu = [_nghin6(v) for v in _ba_nhieu6(kq, [tron * 1000 + tong_phut * them, tron * 1000,
-                                                    vuot * them], buoc=lambda t: kq + 1000 * t)]
+        nhieu = [gan_ma.noi(v, _nghin6(v)) for v in _ba_nhieu6(kq, [_ml(1, tron * 1000 + tong_phut * them), _ml(2, tron * 1000),
+                                                    _ml(3, vuot * them)], buoc=lambda t: kq + 1000 * t)]
         cau += MC_SA_answer_const(debai, dap, nhieu, giai, 0, 0, dang)
     return cau
 
@@ -2633,7 +2737,7 @@ def L10_C6_B16_VD098_SA_A_01(socau):
                 "\\\\\n"
                 r"Tại $x = %d$: $y = %s\cdot %d\cdot\left(%d - %d\right) "
                 r"= %s$ (m)." % (x0, _xx6(a, 4), x0, x0, L, _xx6(y0)))
-        nhieu = _ba_nhieu6(_xx6(y0), [_xx6(h), _xx6(h - y0), _xx6(y0 * 2)],
+        nhieu = _ba_nhieu6(_xx6(y0), [_ml(6, _xx6(h)), _ml(6, _xx6(h - y0)), _xx6(y0 * 2)],
                            buoc=lambda t: _xx6(y0 + t / 2.0))
         cau += MC_SA_answer_text(debai, _xx6(y0), nhieu, giai, 0, 0, 2)
     return cau
@@ -2643,8 +2747,8 @@ def L10_C6_B17_VD103_SA_A_01(socau):
     """Trả lời ngắn: khoảng thời gian vật cao hơn một mức cho trước."""
     gt = []
     while len(gt) < socau:
-        v0 = random.choice([20, 25, 30, 40])
-        t1 = random.choice([1, 2])
+        v0 = random.choice([20, 25, 30, 35, 40])
+        t1 = random.choice([1, 2, 3])
         t2 = v0 / 5.0 - t1
         if t2 <= t1 or abs(t2 - round(t2)) > 1e-9:
             continue
@@ -2665,12 +2769,12 @@ def L10_C6_B17_VD103_SA_A_01(socau):
                 % (h, v0, h) +
                 "\\\\\n"
                 r"Tam thức có hai nghiệm $t = %d$, $t = %d$; hệ số "
-                r"$a = -5 < 0$ nên tam thức dương ở TRONG khoảng hai nghiệm."
+                r"$a = -5 < 0$ nên tam thức dương ở trong khoảng hai nghiệm."
                 % (t1, t2) +
                 "\\\\\n"
                 r"$t \in \left(%d;\ %d\right)$, dài $%d - %d = %d$ (giây)."
                 % (t1, t2, t2, t1, kq))
-        nhieu = _ba_nhieu6(kq, [t1, t2, t1 + t2, int(v0 / 5)],
+        nhieu = _ba_nhieu6(kq, [_ml(1, t1), _ml(1, t2), _ml(80, t1 + t2), int(v0 / 5)],
                            buoc=lambda t: kq + t)
         cau += MC_SA_answer_const(debai, kq, nhieu, giai, 0, 0, 2)
     return cau
@@ -3031,8 +3135,8 @@ def L10_C6_B17_TH100_SA_A_01(socau):
                 r"\left(%s;\ %s\right)$ (dấu ngặt nên không lấy hai đầu mút)."
                 % (dau_hoi, _xx6(x1), _xx6(x2)) +
                 "\\\\\n"
-                r"Các số nguyên thuộc khoảng là $%d;\ \ldots;\ %d$, gồm "
-                r"$%d$ số." % (x1 + 1, x2 - 1, kq))
+                r"Các số nguyên thuộc khoảng là $%s$, gồm $%d$ số."
+                % (r";\ ".join(str(v) for v in range(x1 + 1, x2 - 1 + 1)), kq))
         nhieu = _ba_nhieu6(kq, [kq + 1, kq + 2, kq - 1 if kq > 1 else kq + 3],
                            buoc=lambda t: kq + 3 + t, ma={kq + 1: 1, kq + 2: 2})
         cau += MC_SA_answer_const(debai, kq, nhieu, giai, hinh, 0, 2)
@@ -3066,12 +3170,2024 @@ def L10_C6_B17_TH102_SA_A_01(socau):
                 r"(dấu ngặt nên không lấy hai nghiệm)."
                 % (_xx6(x1), _xx6(x2), phia, _xx6(x1), _xx6(x2)) +
                 "\\\\\n"
-                r"Các số nguyên thuộc khoảng là $%d;\ \ldots;\ %d$, gồm "
-                r"$%d$ số." % (x1 + 1, x2 - 1, kq))
+                r"Các số nguyên thuộc khoảng là $%s$, gồm $%d$ số."
+                % (r";\ ".join(str(v) for v in range(x1 + 1, x2 - 1 + 1)), kq))
         nhieu = _ba_nhieu6(kq, [kq + 1, kq + 2, kq - 1 if kq > 1 else kq + 3],
                            buoc=lambda t: kq + 3 + t, ma={kq + 1: 1, kq + 2: 2})
         cau += MC_SA_answer_const(debai, kq, nhieu, giai, hinh, 0, 2)
     return cau
+
+
+# ======================================================================
+# BÀI 15. HÀM SỐ - BỔ SUNG CÁCH HỎI (CLAUDE THEM 29/12/2026 - co Lan duyet lai).
+# Trước đợt này mỗi dạng của Bài 15 chỉ có một hàm _01 nên đề hay lặp lại một kiểu câu.
+#   Biến thể _02, _03: cùng dạng, khác cách cho / cách hỏi.
+#   Dạng mới (chữ B): NB087_B tập giá trị từ đồ thị; NB089_B điểm thuộc đồ thị.
+# Đặt TRƯỚC vòng bọc _lam_sach_latex để các hàm này cũng được làm sạch.
+# ======================================================================
+def _gap_khuc6(so_doan, buoc=(1, 2), y_max=4):
+    """Đồ thị gấp khúc đổi chiều liên tiếp, so_doan đoạn, hoành độ cách nhau 1 hoặc 2.
+
+    Các tung độ đôi một khác nhau nên điểm cao nhất, thấp nhất là duy nhất."""
+    while True:
+        xs = [random.randint(-4, -2)]
+        for _ in range(so_doan):
+            xs.append(xs[-1] + random.randint(*buoc))
+        ys = random.sample(range(-3, y_max + 1), so_doan + 1)
+        d = [ys[i + 1] - ys[i] for i in range(so_doan)]
+        if all(d[i] * d[i + 1] < 0 for i in range(so_doan - 1)):
+            return list(zip(xs, ys))
+
+
+def _khoang6(a, b):
+    return r"\left(%d;\ %d\right)" % (a, b)
+
+
+def _hinh_nho6(net):
+    """Hình nhỏ cho phương án: hệ trục và một đường (net: danh sách lệnh vẽ)."""
+    return (r"\begin{tikzpicture}[>=stealth,x=0.55cm,y=0.55cm,line join=round]"
+            r"\draw[->] (-2.6,0) -- (2.8,0) node[below]{\footnotesize $x$};"
+            r"\draw[->] (0,-2.4) -- (0,2.7) node[left]{\footnotesize $y$};"
+            r"\node[below left] at (0,0) {\footnotesize $O$};"
+            + "".join(r"\draw[very thick,smooth] %s;" % n for n in net)
+            + r"\end{tikzpicture}")
+
+
+def L10_C6_B15_NB086_MC_A_02(socau, dang=1):
+    r"""Nhận ra công thức cho (hoặc không cho) $y$ là hàm số của $x$."""
+    cauTN, da_co = "", set()
+    while len(da_co) < socau:
+        a, b, c, k, r = (random.randint(2, 6), random.randint(1, 9), random.randint(2, 5),
+                         random.randint(2, 9), random.randint(2, 6))
+        la_ham = [_ml(98, r"$y = %dx + %d$" % (a, b)), _ml(98, r"$y = %dx^2$" % c), _ml(98, r"$y = \left|x\right| + %d$" % k),
+                  _ml(98, r"$2x + y = %d$" % (b + 3)), _ml(98, r"$y = x^2 - %dx$" % a)]
+        khong = [(_ml(1, r"$y^2 = %dx$" % c), c, r"$y^2 = %d$" % (c * c), "%d" % c),
+                 (_ml(1, r"$x^2 + y^2 = %d$" % (r * r)), 0, r"$y^2 = %d$" % (r * r), "%d" % r),
+                 (_ml(1, r"$\left|y\right| = x + %d$" % k), 0, r"$\left|y\right| = %d$" % k, "%d" % k),
+                 (_ml(1, r"$x = y^2 - %d$" % (c * c)), 0, r"$y^2 = %d$" % (c * c), "%d" % c)]
+        hoi_khong = random.choice([True, False])
+        if hoi_khong:
+            sai = random.choice(khong)
+            dung, nhieu, vd = sai[0], random.sample(la_ham, 3), sai
+            cau_hoi = r"Công thức nào sau đây \textbf{không} cho ta $y$ là hàm số của $x$?"
+        else:
+            chon = random.sample(khong, 3)
+            dung, nhieu, vd = random.choice(la_ham), [t[0] for t in chon], chon[0]
+            cau_hoi = r"Công thức nào sau đây cho ta $y$ là hàm số của $x$?"
+        if (dung, tuple(nhieu)) in da_co:
+            continue
+        da_co.add((dung, tuple(nhieu)))
+        giai = (r"$y$ là hàm số của $x$ khi ứng với \textbf{mỗi} giá trị của $x$ thuộc tập xác định "
+                r"chỉ có \textbf{đúng một} giá trị của $y$." "\\\\\n"
+                r"Với công thức %s, lấy $x = %d$ thì %s, suy ra $y = %s$ hoặc $y = -%s$: một giá trị "
+                r"của $x$ ứng với \textbf{hai} giá trị của $y$, nên $y$ không phải là hàm số của $x$."
+                % (vd[0], vd[1], vd[2], vd[3], vd[3]) + "\\\\\n")
+        if hoi_khong:
+            giai += r"Với ba công thức còn lại, mỗi giá trị của $x$ chỉ cho đúng một giá trị của $y$."
+        else:
+            giai += (r"Hai công thức %s và %s cũng không cho hàm số vì lí do tương tự." % (nhieu[1], nhieu[2])
+                     + "\\\\\n"
+                     r"Với công thức %s, mỗi giá trị của $x$ chỉ cho đúng một giá trị của $y$, nên $y$ là "
+                     r"hàm số của $x$." % dung)
+        cauTN += MC_SA_answer_text(cau_hoi, dung, nhieu, giai, 0, 0, dang)
+    return cauTN
+
+
+def L10_C6_B15_NB087_MC_A_02(socau, dang=1):
+    r"""Tập xác định của hàm chỉ có MỘT điều kiện: căn bậc hai hoặc phân thức."""
+    cauTN, da_co = "", set()
+    while len(da_co) < socau:
+        can = random.choice([True, False])
+        a = random.choice([-3, -2, -1, 1, 2, 3, 4])
+        r = random.choice([-5, -4, -3, -2, -1, 1, 2, 3, 4, 5])
+        tu = random.randint(1, 9)
+        if (can, a, r) in da_co:
+            continue
+        da_co.add((can, a, r))
+        bt = _tam_thuc_bac_nhat6(a, -a * r)
+        tru_r = r"$D = \mathbb{R} \setminus \left\{%d\right\}$" % r
+        phai, trai = r"$D = \left[%d;\ +\infty\right)$" % r, r"$D = \left(-\infty;\ %d\right]$" % r
+        if can:
+            ct = r"\sqrt{%s}" % bt
+            dung, nguoc = (phai, trai) if a > 0 else (trai, phai)
+            ho = (r"$D = \left(%d;\ +\infty\right)$" if a > 0 else r"$D = \left(-\infty;\ %d\right)$") % r
+            nhieu = [_ml((92,94)[a<0], nguoc), _ml(1, ho), _ml(7, tru_r)]
+            giai = (r"Hàm số xác định khi biểu thức dưới dấu căn không âm:" "\\\\\n"
+                    r"$%s \ge 0 \Leftrightarrow x %s %d$." % (bt, r"\ge" if a > 0 else r"\le", r))
+            if a < 0:
+                giai += ("\\\\\n" r"(Chia hai vế cho số âm $%d$ thì bất phương trình đổi chiều.)" % a)
+        else:
+            ct = r"\dfrac{%d}{%s}" % (tu, bt)
+            dung = tru_r
+            nhieu = [_ml(80, r"$D = \mathbb{R} \setminus \left\{%d\right\}$" % (-r)),
+                     _ml(7, r"$D = \left(%d;\ +\infty\right)$" % r), _ml(91, r"$D = \mathbb{R}$")]
+            giai = (r"Hàm số xác định khi mẫu thức khác $0$:" "\\\\\n"
+                    r"$%s \ne 0 \Leftrightarrow x \ne %d$." % (bt, r))
+        giai += "\\\\\n" r"Vậy %s." % dung
+        cauTN += MC_SA_answer_text(r"Tập xác định $D$ của hàm số $y = %s$ là" % ct, dung, nhieu, giai,
+                                   0, 0, dang)
+    return cauTN
+
+
+def _tam_thuc_bac_nhat6(a, b):
+    """ax + b viết gọn (a khác 0)."""
+    s = {1: "x", -1: "-x"}.get(a, "%dx" % a)
+    return s if b == 0 else "%s %s %d" % (s, "+" if b > 0 else "-", abs(b))
+
+
+def L10_C6_B15_NB087_SA_A_02(socau):
+    r"""Trả lời ngắn: tập xác định của $\sqrt{ax + b}$ là nửa khoảng, tìm đầu mút $m$."""
+    cau, da_co = "", set()
+    while len(da_co) < socau:
+        a = random.choice([-5, -4, -3, -2, 2, 3, 4, 5])
+        r = random.choice([v for v in range(-9, 13) if v != 0])
+        if (a, r) in da_co:
+            continue
+        da_co.add((a, r))
+        b = -a * r
+        bt = _tam_thuc_bac_nhat6(a, b)
+        tap = r"\left[m;\ +\infty\right)" if a > 0 else r"\left(-\infty;\ m\right]"
+        debai = (r"Tập xác định của hàm số $y = \sqrt{%s}$ là nửa khoảng $%s$. Tìm số $m$." % (bt, tap))
+        giai = (r"Hàm số xác định khi biểu thức dưới dấu căn không âm:" "\\\\\n"
+                r"$%s \ge 0 \Leftrightarrow x %s %d$." % (bt, r"\ge" if a > 0 else r"\le", r) + "\\\\\n"
+                r"Tập xác định là $%s$. Vậy $m = %d$." % (tap.replace("m", str(r)), r))
+        nhieu = _ba_nhieu6(r, [_ml(80, -r), b, _ml(82, -b)], buoc=lambda t, r=r: r + t)
+        cau += MC_SA_answer_const(debai, r, nhieu, giai, 0, 0, 2)
+    return cau
+
+
+def _de_tap_gia_tri6():
+    """Đồ thị gấp khúc 3 hoặc 4 đoạn; tập giá trị khác đoạn [x đầu; x cuối] và khác đoạn tạo bởi hai đầu mút."""
+    while True:
+        diem = _gap_khuc6(random.choice([3, 4]))
+        xs, ys = [p[0] for p in diem], [p[1] for p in diem]
+        m, M = min(ys), max(ys)
+        if (m, M) != (xs[0], xs[-1]) and {m, M} != {ys[0], ys[-1]}:
+            return diem, xs, ys, m, M
+
+
+def _giai_tap_gia_tri6(m, M):
+    return (r"Tập giá trị của hàm số gồm tung độ của tất cả các điểm thuộc đồ thị." "\\\\\n"
+            r"Điểm thấp nhất của đồ thị có tung độ $%d$, điểm cao nhất có tung độ $%d$, và đồ thị là một "
+            r"đường liền nét nên $y$ nhận mọi giá trị từ $%d$ đến $%d$." % (m, M, m, M) + "\\\\\n"
+            r"Vậy tập giá trị của hàm số là $\left[%d;\ %d\right]$" % (m, M))
+
+
+def L10_C6_B15_NB087_MC_B_01(socau, dang=1):
+    r"""Đọc tập giá trị của hàm số từ đồ thị - có hình vẽ."""
+    cauTN, da_co = "", set()
+    while len(da_co) < socau:
+        diem, xs, ys, m, M = _de_tap_gia_tri6()
+        if tuple(diem) in da_co:
+            continue
+        da_co.add(tuple(diem))
+
+        def doan(u, v):
+            return r"$\left[%d;\ %d\right]$" % (min(u, v), max(u, v))
+        nhieu = _ba_nhieu6(doan(m, M), [_ml(2, doan(xs[0], xs[-1])), _ml(4, doan(ys[0], ys[-1])), doan(0, M), doan(m, 0)],
+                           buoc=lambda t, m=m, M=M: doan(m, M + t))
+        debai = (r"Cho hàm số $y = f(x)$ xác định trên đoạn $\left[%d;\ %d\right]$ và có đồ thị như hình vẽ. "
+                 r"Tập giá trị của hàm số là" % (xs[0], xs[-1]))
+        giai = (_giai_tap_gia_tri6(m, M) + "." "\\\\\n"
+                r"Chú ý: đoạn $\left[%d;\ %d\right]$ là tập xác định (đọc trên trục $Ox$), không phải tập "
+                r"giá trị (đọc trên trục $Oy$)." % (xs[0], xs[-1]))
+        cauTN += MC_SA_answer_text(debai, doan(m, M), nhieu, giai, _hinh_gap_khuc(diem), 0, dang)
+    return cauTN
+
+
+def L10_C6_B15_NB087_SA_B_01(socau):
+    r"""Trả lời ngắn: tập giá trị đọc từ đồ thị có bao nhiêu số nguyên."""
+    cau, da_co = "", set()
+    while len(da_co) < socau:
+        diem, xs, ys, m, M = _de_tap_gia_tri6()
+        if tuple(diem) in da_co:
+            continue
+        da_co.add(tuple(diem))
+        kq = M - m + 1
+        debai = (r"Cho hàm số $y = f(x)$ xác định trên đoạn $\left[%d;\ %d\right]$ và có đồ thị như hình vẽ. "
+                 r"Tập giá trị của hàm số có bao nhiêu số nguyên?" % (xs[0], xs[-1]))
+        giai = (_giai_tap_gia_tri6(m, M) + ", có $%d$ số nguyên: $%s$."
+                % (kq, r";\ ".join(str(v) for v in range(m, M + 1))))
+        nhieu = _ba_nhieu6(kq, [_ml(5, M - m), _ml(2, xs[-1] - xs[0] + 1), len(ys)], buoc=lambda t, kq=kq: kq + t)
+        cau += MC_SA_answer_const(debai, kq, nhieu, giai, _hinh_gap_khuc(diem), 0, 2)
+    return cau
+
+
+def L10_C6_B15_NB089_MC_A_01(socau, dang=1):
+    r"""Nhận ra hình nào là (không là) đồ thị của một hàm số - bốn phương án là bốn hình vẽ."""
+    cauTN = ""
+    for _ in range(socau):
+        s = random.choice([1, -1])          # lật trên/dưới hoặc trái/phải
+        h = random.choice([-0.5, 0, 0.5])   # dịch nhẹ để hình thay đổi
+        la_ham = [
+            [r"plot[domain=-1.6:1.6,samples=60] ({\x+%s},{%d*(1.5*\x*\x-1.8)})" % (_toa6(h), s)],
+            [r"plot[domain=-1.75:1.75,samples=80] ({\x},{%d*(\x*\x*\x-2*\x)*0.95})" % s],
+            ["(-2.2,%s) -- (%s,%s) -- (2.2,%s)" % (_toa6(s * 1.9), _toa6(h), _toa6(-s * 1.2), _toa6(s * 1.6))],
+            ["(-2.2,%s) -- (2.2,%s)" % (_toa6(-s * 1.5), _toa6(s * 2))],
+        ]
+        khong = [
+            [r"plot[domain=-1.9:1.9,samples=60] ({%d*(\x*\x-1.6)},{\x})" % s],
+            [r"(%s,0.2) circle[radius=1.5]" % _toa6(h)],
+            [r"plot[domain=-1.75:1.75,samples=80] ({%d*(\x*\x*\x-2*\x)*0.95},{\x})" % s],
+            ["(%s,1.9) -- (%s,0) -- (%s,-1.9)" % (_toa6(s * 2), _toa6(-s * 1.4), _toa6(s * 2))],
+        ]
+        hoi_khong = random.choice([True, False])
+        nhom_dung, nhom_nhieu = (khong, la_ham) if hoi_khong else (la_ham, khong)
+        dung = _hinh_nho6(random.choice(nhom_dung))
+        nhieu = [_ml(98 if hoi_khong else 3, _hinh_nho6(n), True) for n in random.sample(nhom_nhieu, 3)]
+        debai = (r"Hình nào sau đây \textbf{không} phải là đồ thị của một hàm số $y = f(x)$?" if hoi_khong else
+                 r"Hình nào sau đây là đồ thị của một hàm số $y = f(x)$?")
+        giai = (r"Mỗi giá trị $x$ thuộc tập xác định ứng với đúng một giá trị $y$, nên mọi đường thẳng song "
+                r"song hoặc trùng với trục $Oy$ cắt đồ thị của hàm số tại \textbf{không quá một} điểm." "\\\\\n")
+        giai += (r"Ở hình được chọn, có đường thẳng song song với trục $Oy$ cắt đường đã vẽ tại nhiều hơn một "
+                 r"điểm, nên đó không phải là đồ thị của hàm số. Ba hình còn lại đều là đồ thị của hàm số."
+                 if hoi_khong else
+                 r"Chỉ có hình được chọn thoả mãn điều này. Ở ba hình còn lại, có đường thẳng song song với trục "
+                 r"$Oy$ cắt đường đã vẽ tại nhiều hơn một điểm.")
+        cauTN += MC_SA_answer_text(debai, dung, nhieu, giai, 0, 0, dang)
+    return cauTN
+
+
+def _ham_va_diem6():
+    """Hàm bậc nhất hoặc bậc hai đơn giản: (chuỗi công thức, hàm tính, hàm viết phép thay số, hệ số tự do)."""
+    a = random.choice([-3, -2, 2, 3])
+    b = random.choice([v for v in range(-7, 8) if v != 0])
+    duoi = "%s %d" % ("+" if b > 0 else "-", abs(b))
+    if random.choice([True, False]):
+        return ("%dx %s" % (a, duoi), lambda x: a * x + b,
+                lambda x: r"%d\cdot %s %s" % (a, ("%d" if x >= 0 else r"\left(%d\right)") % x, duoi), b)
+    return ("%dx^2 %s" % (a, duoi), lambda x: a * x * x + b,
+            lambda x: r"%d\cdot %s^2 %s" % (a, ("%d" if x >= 0 else r"\left(%d\right)") % x, duoi), b)
+
+
+def L10_C6_B15_NB089_MC_B_01(socau, dang=1):
+    r"""Điểm nào thuộc đồ thị của hàm số cho bằng công thức."""
+    cauTN, da_co = "", set()
+    while len(da_co) < socau:
+        ct, f, thay, b = _ham_va_diem6()
+        xs = random.sample([-3, -2, -1, 1, 2, 3], 3)
+        x0 = xs[0]
+        y0 = f(x0)
+        # nhiễu: đổi chỗ hoành độ và tung độ; quên cộng hệ số tự do; nhầm dấu hệ số tự do
+        sai = [_ml(1, (y0, x0)), _ml(2, (xs[1], f(xs[1]) - b)), _ml(2, (xs[2], f(xs[2]) - 2 * b))]
+        if f(y0) == x0 or (x0, y0) in sai or (ct, x0) in da_co:
+            continue
+        da_co.add((ct, x0))
+        ten = r"$M\left(%d;\ %d\right)$", r"$N\left(%d;\ %d\right)$", r"$P\left(%d;\ %d\right)$", r"$Q\left(%d;\ %d\right)$"
+        ten = random.sample(ten, 4)
+        x1, y1 = sai[-1]
+        debai = r"Điểm nào sau đây thuộc đồ thị của hàm số $y = %s$?" % ct
+        giai = (r"Điểm $\left(x_0;\ y_0\right)$ thuộc đồ thị của hàm số $y = f(x)$ khi và chỉ khi "
+                r"$y_0 = f\left(x_0\right)$." "\\\\\n"
+                r"Thay $x = %d$: $y = %s = %d$, nên điểm %s thuộc đồ thị." % (x0, thay(x0), y0, ten[0] % (x0, y0))
+                + "\\\\\n"
+                r"Ba điểm còn lại không thoả mãn, chẳng hạn với $x = %d$ thì $y = %s = %d \ne %d$."
+                % (x1, thay(x1), f(x1), y1))
+        cauTN += MC_SA_answer_text(debai, ten[0] % (x0, y0), [t % d for t, d in zip(ten[1:], sai)], giai,
+                                   0, 0, dang)
+    return cauTN
+
+
+@sa_bon_ki_tu
+def L10_C6_B15_NB089_SA_B_01(socau):
+    r"""Trả lời ngắn: điểm $M(x_0; m)$ thuộc đồ thị, tìm $m$."""
+    cau = ""
+    for _ in range(socau):
+        ct, f, thay, b = _ham_va_diem6()
+        x0 = random.choice([-4, -3, -2, -1, 2, 3, 4])
+        kq = f(x0)
+        debai = r"Biết điểm $M\left(%d;\ m\right)$ thuộc đồ thị của hàm số $y = %s$. Tìm $m$." % (x0, ct)
+        giai = (r"Điểm $M\left(%d;\ m\right)$ thuộc đồ thị nên $m$ là giá trị của hàm số tại $x = %d$:" % (x0, x0)
+                + "\\\\\n" r"$m = %s = %d$." % (thay(x0), kq))
+        nhieu = _ba_nhieu6(kq, [_ml(80, -kq), _ml(80, f(-x0)), _ml(1, x0)], buoc=lambda t, kq=kq: kq + 2 * t)
+        cau += MC_SA_answer_const(debai, kq, nhieu, giai, 0, 0, 2)
+    return cau
+
+
+def _de_bang6():
+    """Hàm số cho bằng bảng năm cột: đề, đáp số, nhiễu, lời giải của câu f(u) + f(v)."""
+    while True:
+        X = sorted(random.sample(range(-4, 7), 5))
+        Y = random.sample(range(-6, 10), 5)
+        u, v = random.sample(range(5), 2)
+        kq = Y[u] + Y[v]
+        ung = [_ml(5, X[u] + X[v]), _ml(80, Y[u] - Y[v]), _ml(4, -kq)]
+        if len(set(ung + [kq])) == 4:
+            break
+    bang = (r"\begin{center}" "\n" r"\begin{tabular}{|c|c|c|c|c|c|}\hline $x$ & %s \\\hline $y$ & %s \\\hline"
+            r"\end{tabular}" "\n" r"\end{center}"
+            % (" & ".join("$%d$" % t for t in X), " & ".join("$%d$" % t for t in Y)))
+    debai = (r"Hàm số $y = f(x)$ được cho bằng bảng sau:" "\n" + bang + "\n"
+             r"Tính $f\left(%d\right) + f\left(%d\right)$." % (X[u], X[v]))
+    y2 = ("%d" if Y[v] >= 0 else r"\left(%d\right)") % Y[v]
+    giai = (r"Giá trị $f\left(%d\right)$ là số ở dòng $y$, cùng cột với $x = %d$: $f\left(%d\right) = %d$."
+            % (X[u], X[u], X[u], Y[u]) + "\\\\\n"
+            r"Tương tự $f\left(%d\right) = %d$." % (X[v], Y[v]) + "\\\\\n"
+            r"Vậy $f\left(%d\right) + f\left(%d\right) = %d + %s = %d$." % (X[u], X[v], Y[u], y2, kq))
+    return debai, kq, ung, giai
+
+
+def L10_C6_B15_TH088_MC_A_02(socau, dang=1):
+    r"""Hàm số cho bằng BẢNG: tính $f(a) + f(b)$."""
+    cauTN = ""
+    for _ in range(socau):
+        debai, kq, ung, giai = _de_bang6()
+        cauTN += MC_SA_answer_text(debai, "$%d$" % kq, ["$%d$" % t for t in ung], giai, 0, 0, dang)
+    return cauTN
+
+
+def L10_C6_B15_TH088_SA_A_02(socau):
+    r"""Trả lời ngắn: hàm số cho bằng BẢNG, tính $f(a) + f(b)$ (cặp với MC_A_02)."""
+    cau = ""
+    for _ in range(socau):
+        debai, kq, ung, giai = _de_bang6()
+        cau += MC_SA_answer_const(debai, kq, ung, giai, 0, 0, 2)
+    return cau
+
+
+def _de_hai_cong_thuc6():
+    """Hàm số cho bằng hai công thức trên hai khoảng: đề, đáp số, nhiễu, lời giải."""
+    while True:
+        moc = random.randint(-1, 3)
+        a, b = random.choice([-3, -2, 2, 3, 4]), random.choice([v for v in range(-6, 7) if v])
+        d = random.choice([v for v in range(-6, 7) if v])
+        x0 = random.choice([t for t in range(moc - 3, moc + 4)])
+        tren, duoi = a * x0 + b, x0 * x0 + d
+        kq, kia = (tren, duoi) if x0 < moc else (duoi, tren)
+        ung = [_ml(6, kia), _ml(7, kq + kia), _ml(4, -kq)]
+        if x0 != 0 and len(set(ung + [kq])) == 4:
+            break
+    bt1, bt2 = _tam_thuc_bac_nhat6(a, b), _tam_thuc(1, 0, d)
+    debai = (r"Cho hàm số $f(x) = \begin{cases} %s & \text{nếu } x < %d \\ %s & \text{nếu } x \ge %d \end{cases}$. "
+             r"Tính $f\left(%d\right)$." % (bt1, moc, bt2, moc, x0))
+    so = ("%d" if x0 >= 0 else r"\left(%d\right)") % x0
+    if x0 < moc:
+        thay = r"%d\cdot %s %s %d" % (a, so, "+" if b > 0 else "-", abs(b))
+    else:
+        thay = r"%s^2 %s %d" % (so, "+" if d > 0 else "-", abs(d))
+    giai = (r"Vì $%d %s %d$ nên dùng công thức $f(x) = %s$:" % (x0, "<" if x0 < moc else r"\ge", moc,
+                                                               bt1 if x0 < moc else bt2) + "\\\\\n"
+            r"$f\left(%d\right) = %s = %d$." % (x0, thay, kq))
+    return debai, kq, ung, giai
+
+
+def L10_C6_B15_TH088_MC_A_03(socau, dang=1):
+    r"""Hàm số cho bằng HAI CÔNG THỨC trên hai khoảng: tính $f(x_0)$."""
+    cauTN = ""
+    for _ in range(socau):
+        debai, kq, ung, giai = _de_hai_cong_thuc6()
+        cauTN += MC_SA_answer_text(debai, "$%d$" % kq, ["$%d$" % t for t in ung], giai, 0, 0, dang)
+    return cauTN
+
+
+def L10_C6_B15_TH088_SA_A_03(socau):
+    r"""Trả lời ngắn: hàm số cho bằng HAI CÔNG THỨC, tính $f(x_0)$ (cặp với MC_A_03)."""
+    cau = ""
+    for _ in range(socau):
+        debai, kq, ung, giai = _de_hai_cong_thuc6()
+        cau += MC_SA_answer_const(debai, kq, ung, giai, 0, 0, 2)
+    return cau
+
+
+def L10_C6_B15_TH090_MC_A_02(socau, dang=1):
+    r"""Hỏi thẳng: hàm số đồng biến (nghịch biến) trên khoảng nào; phương án là bốn khoảng."""
+    cauTN, da_co = "", set()
+    while len(da_co) < socau:
+        diem = _gap_khuc6(4)
+        if tuple(diem) in da_co:
+            continue
+        da_co.add(tuple(diem))
+        tang = random.choice([True, False])
+        doan = [(diem[i][0], diem[i + 1][0], diem[i + 1][1] > diem[i][1]) for i in range(4)]
+        cung, nguoc = [d for d in doan if d[2] == tang], [d for d in doan if d[2] != tang]
+        x1, x2, _ = random.choice(cung)
+        gop = random.choice([(diem[i][0], diem[i + 2][0]) for i in range(3)])   # phủ cả hai chiều
+        chieu, di = ("đồng biến", "lên") if tang else ("nghịch biến", "xuống")
+        debai = (r"Cho hàm số $y = f(x)$ có đồ thị như hình vẽ. Hàm số %s trên khoảng nào sau đây?" % chieu)
+        giai = (r"Hàm số %s trên khoảng mà đồ thị đi \textbf{%s} từ trái sang phải." % (chieu, di) + "\\\\\n"
+                r"Trong bốn khoảng đã cho, đồ thị đi %s trên cả khoảng chỉ ở $%s$." % (di, _khoang6(x1, x2))
+                + "\\\\\n"
+                r"Trên khoảng $%s$ đồ thị vừa đi lên vừa đi xuống; trên hai khoảng còn lại đồ thị đi %s."
+                % (_khoang6(*gop), "xuống" if tang else "lên"))
+        nhieu = [_ml(1, "$%s$" % _khoang6(u, v), True) for u, v, _t in nguoc] + [_ml(4, "$%s$" % _khoang6(*gop))]
+        cauTN += MC_SA_answer_text(debai, "$%s$" % _khoang6(x1, x2), nhieu, giai, _hinh_gap_khuc(diem), 0, dang)
+    return cauTN
+
+
+def L10_C6_B15_TH090_SA_A_02(socau):
+    r"""Trả lời ngắn: khoảng dài nhất mà hàm số đồng biến (nghịch biến) là $(a; b)$, tính $a + b$."""
+    cau, da_co = "", set()
+    while len(da_co) < socau:
+        diem = _gap_khuc6(3, buoc=(1, 3))
+        (x0, y0), (a, y1), (b, y2), (x3, y3) = diem
+        if a + b == 0 or tuple(diem) in da_co:
+            continue
+        da_co.add(tuple(diem))
+        chieu, di = ("đồng biến", "lên") if y2 > y1 else ("nghịch biến", "xuống")
+        kq = a + b
+        debai = (r"Cho hàm số $y = f(x)$ xác định trên đoạn $\left[%d;\ %d\right]$ và có đồ thị như hình vẽ. "
+                 r"Khoảng dài nhất mà trên đó hàm số %s là $\left(a;\ b\right)$. Tính $a + b$." % (x0, x3, chieu))
+        giai = (r"Hàm số %s trên khoảng mà đồ thị đi \textbf{%s} từ trái sang phải." % (chieu, di) + "\\\\\n"
+                r"Nhìn hình, đồ thị đi %s trên khoảng $%s$, nên $a = %d$, $b = %d$." % (di, _khoang6(a, b), a, b)
+                + "\\\\\n" r"Vậy $a + b = %d$." % kq)
+        nhieu = _ba_nhieu6(kq, [_ml(5, y1 + y2), _ml(6, b - a), x0 + x3], buoc=lambda t, kq=kq: kq + t)
+        cau += MC_SA_answer_const(debai, kq, nhieu, giai, _hinh_gap_khuc(diem), 0, 2)
+    return cau
+
+
+def _de_vi_tri6():
+    """Hỏi hoành độ điểm cao nhất (thấp nhất): đề, đáp số, nhiễu, lời giải, hình."""
+    while True:
+        diem = _gap_khuc6(4)
+        xs, ys = [p[0] for p in diem], [p[1] for p in diem]
+        lon = random.choice([True, False])
+        y0, y_kia = (max(ys), min(ys)) if lon else (min(ys), max(ys))
+        x0, x_kia = xs[ys.index(y0)], xs[ys.index(y_kia)]
+        if x0 != y0:          # để đọc nhầm tung độ thì ra kết quả khác
+            break
+    con = [x for x in xs if x not in (x0, x_kia, y0)]
+    nhieu = _ba_nhieu6(x0, [_ml(3, y0), _ml(1, x_kia)] + random.sample(con, len(con)))
+    debai = (r"Cho hàm số $y = f(x)$ xác định trên đoạn $\left[%d;\ %d\right]$ và có đồ thị như hình vẽ. "
+             r"Trên đoạn đó, hàm số đạt giá trị %s nhất tại $x$ bằng bao nhiêu?"
+             % (xs[0], xs[-1], "lớn" if lon else "nhỏ"))
+    giai = (r"Hàm số đạt giá trị %s nhất tại hoành độ của điểm \textbf{%s nhất} trên đồ thị."
+            % (("lớn", "cao") if lon else ("nhỏ", "thấp")) + "\\\\\n"
+            r"Điểm đó là $\left(%d;\ %d\right)$." % (x0, y0) + "\\\\\n"
+            r"Vậy hàm số đạt giá trị %s nhất bằng $%d$ tại $x = %d$." % ("lớn" if lon else "nhỏ", y0, x0))
+    return debai, x0, nhieu, giai, _hinh_gap_khuc(diem)
+
+
+def L10_C6_B15_TH091_MC_A_02(socau, dang=1):
+    r"""Đọc từ đồ thị: hàm số đạt giá trị lớn nhất (nhỏ nhất) tại $x$ bằng bao nhiêu."""
+    cauTN = ""
+    for _ in range(socau):
+        debai, kq, nhieu, giai, hinh = _de_vi_tri6()
+        cauTN += MC_SA_answer_text(debai, "$%d$" % kq, ["$%d$" % int(t) for t in nhieu], giai, hinh, 0, dang)
+    return cauTN
+
+
+def L10_C6_B15_TH091_SA_A_02(socau):
+    r"""Trả lời ngắn: hàm số đạt giá trị lớn nhất (nhỏ nhất) tại $x$ bằng bao nhiêu (cặp với MC_A_02)."""
+    cau = ""
+    for _ in range(socau):
+        debai, kq, nhieu, giai, hinh = _de_vi_tri6()
+        cau += MC_SA_answer_const(debai, kq, nhieu, giai, hinh, 0, 2)
+    return cau
+
+
+def _bo_taxi6():
+    """Giá mở cửa t (1 km đầu), p1 cho các km tiếp theo đến hết km thứ B, p2 từ km thứ B + 1 (nghìn đồng)."""
+    p1 = random.randint(13, 17)
+    return random.randint(18, 22), p1, p1 - random.randint(2, 4), random.choice([10, 15, 20, 25]), random.randint(3, 12)
+
+
+def _loi_dan_taxi6(t, p1, p2, B):
+    return (r"Một hãng taxi tính tiền như sau: $1$ km đầu tiên giá $%d$ nghìn đồng; từ km thứ $2$ đến hết km thứ "
+            r"$%d$ giá $%d$ nghìn đồng/km; từ km thứ $%d$ trở đi giá $%d$ nghìn đồng/km."
+            % (t, B, p1, B + 1, p2))
+
+
+def _ham_taxi6(t, p1, p2, B):
+    return (r"Gọi $x$ (km) là quãng đường đi, $y$ (nghìn đồng) là số tiền phải trả. Ta có" "\\\\\n"
+            r"$y = \begin{cases} %d & \text{nếu } 0 < x \le 1 \\ %d + %d\left(x - 1\right) & \text{nếu } 1 < x \le %d "
+            r"\\ %d + %d\left(x - %d\right) & \text{nếu } x > %d \end{cases}$"
+            % (t, t, p1, B, t + p1 * (B - 1), p2, B, B) + "\\\\\n"
+            r"trong đó đi đủ $%d$ km phải trả $%d + %d\cdot %d = %d$ (nghìn đồng)."
+            % (B, t, p1, B - 1, t + p1 * (B - 1)))
+
+
+def _de_taxi_thuan6():
+    t, p1, p2, B, them = _bo_taxi6()
+    x, day = B + them, t + p1 * (B - 1)
+    kq = day + p2 * them
+    de = _loi_dan_taxi6(t, p1, p2, B) + r" Bạn An đi quãng đường $%d$ km." % x
+    ung = [_ml(7, t + p1 * (x - 1)), _ml(8, t + p1 * B + p2 * them), _ml(7, t + p2 * (x - 1))]
+    giai = (_ham_taxi6(t, p1, p2, B) + "\\\\\n"
+            r"Vì $%d > %d$ nên $y = %d + %d\cdot\left(%d - %d\right) = %d$ (nghìn đồng)."
+            % (x, B, day, p2, x, B, kq))
+    return de, kq, _ba_nhieu6(kq, ung, buoc=lambda k: kq + 10 * k), giai
+
+
+def L10_C6_B15_VD092_MC_A_02(socau, dang=1):
+    r"""Tiền taxi (VD): hàm số bậc nhất trên từng khoảng, biết quãng đường tính số tiền."""
+    cauTN = ""
+    for _ in range(socau):
+        de, kq, ung, giai = _de_taxi_thuan6()
+        cauTN += MC_SA_answer_text(de + r" Số tiền An phải trả là", r"$%d$ nghìn đồng" % kq,
+                                   [r"$%d$ nghìn đồng" % int(v) for v in ung], giai, 0, 0, dang)
+    return cauTN
+
+
+def L10_C6_B15_VD092_SA_A_02(socau, dang=2):
+    r"""Trả lời ngắn - tiền taxi (VD), đơn vị nghìn đồng (cặp với MC_A_02)."""
+    cau = ""
+    for _ in range(socau):
+        de, kq, ung, giai = _de_taxi_thuan6()
+        cau += MC_SA_answer_const(de + r" Tính số tiền An phải trả (đơn vị: nghìn đồng).", kq, ung, giai, 0, 0, dang)
+    return cau
+
+
+def _de_taxi_nguoc6():
+    t, p1, p2, B, them = _bo_taxi6()
+    x, day = B + them, t + p1 * (B - 1)
+    M = day + p2 * them
+    de = _loi_dan_taxi6(t, p1, p2, B) + r" Bạn An đã trả $%d$ nghìn đồng cho một chuyến đi." % M
+    ung = [_ml(4, them), x - 1, x + 1, B + them + 2]
+    giai = (_ham_taxi6(t, p1, p2, B) + "\\\\\n"
+            r"Vì $%d > %d$ nên An đã đi quá $%d$ km:" % (M, day, B) + "\\\\\n"
+            r"$%d + %d\left(x - %d\right) = %d \Leftrightarrow x - %d = %d \Leftrightarrow x = %d$."
+            % (day, p2, B, M, B, them, x))
+    return de, x, _ba_nhieu6(x, ung), giai
+
+
+def L10_C6_B15_VD092_MC_B_04(socau, dang=1):
+    r"""Tiền taxi (VDC): biết số tiền, tìm quãng đường - phải xét số tiền thuộc khoảng nào."""
+    cauTN = ""
+    for _ in range(socau):
+        de, kq, ung, giai = _de_taxi_nguoc6()
+        cauTN += MC_SA_answer_text(de + r" Quãng đường An đã đi là", r"$%d$ km" % kq,
+                                   [r"$%d$ km" % int(v) for v in ung], giai, 0, 0, dang)
+    return cauTN
+
+
+def L10_C6_B15_VD092_SA_B_04(socau, dang=2):
+    r"""Trả lời ngắn - tiền taxi (VDC): biết số tiền, tìm quãng đường (cặp với MC_B_04)."""
+    cau = ""
+    for _ in range(socau):
+        de, kq, ung, giai = _de_taxi_nguoc6()
+        cau += MC_SA_answer_const(de + r" Tính quãng đường An đã đi (đơn vị: km).", kq, ung, giai, 0, 0, dang)
+    return cau
+
+
+# ======================================================================
+# BÀI 16, 17, 18 - BỔ SUNG CÁCH HỎI (CLAUDE THEM 29/12/2026 - co Lan duyet lai).
+# Biến thể _02, _03: cùng dạng, khác cách cho / cách hỏi. Chữ mới (B, C): dạng mới.
+# Mỗi đề do một hàm _de_... sinh ra, dùng chung cho bản MC và bản SA cùng dạng nên hai bản luôn khớp nhau.
+# Đặt TRƯỚC vòng bọc _lam_sach_latex để các hàm này cũng được làm sạch.
+# ======================================================================
+def _so6(v):
+    """Số viết trong lời giải: số âm đặt trong ngoặc."""
+    s = _xx6(v, 4)
+    return r"\left(%s\right)" % s if s.startswith("-") else s
+
+
+def _nhieu6(kq, ds, buoc=None):
+    """Từ [(giá trị, mã lỗi hoặc None)] lấy các nhiễu khác nhau, khác đáp số; thiếu thì thêm bằng buoc(k)."""
+    ra, co = [], {kq}
+    for v, ma in ds:
+        if v not in co:
+            co.add(v)
+            ra.append((v, ma))
+    k = 1
+    while len(ra) < 3 and buoc:
+        v = buoc(k)
+        if v not in co:
+            co.add(v)
+            ra.append((v, None))
+        k += 1
+    return ra[:4] if len(ra) > 3 else ra
+
+
+def _ra6(socau, ham_de, loai):
+    """Sinh socau câu khác nhau từ ham_de. loai: 'MC' hoặc 'SA'.
+
+    ham_de() trả về dict: dan (câu dẫn), mc / sa (câu hỏi của từng loại), kq (đáp số), nh [(nhiễu, mã lỗi)],
+    giai, và tuỳ chọn hinh, dv (đơn vị đặt sau số ở phương án), tho=True (kq, nh là chuỗi LaTeX viết sẵn)."""
+    cau, da_co, thu = "", set(), 0
+    while len(da_co) < socau:
+        thu += 1
+        if thu > 400 * max(1, socau):
+            raise CauHongError("%s: khong sinh du %d cau khac nhau" % (ham_de.__name__, socau))
+        d = ham_de()
+        de = d["dan"] + d["mc" if loai == "MC" else "sa"]
+        hinh = d.get("hinh", 0)
+        if loai == "SA" and len(str(d["kq"])) > 4:
+            continue
+        khoa = (de, str(hinh), str(d["kq"]))
+        if khoa in da_co:
+            continue
+        da_co.add(khoa)
+
+        def viet(v, d=d):
+            if d.get("tho") or loai == "SA":
+                return str(v)
+            return "$%s$%s" % (v, d.get("dv", ""))
+        nh = [loi(ma, viet(v)) if ma else viet(v) for v, ma in d["nh"]]
+        if loai == "MC":
+            cau += MC_SA_answer_text(de, viet(d["kq"]), nh, d["giai"], hinh, 0, 1)
+        else:
+            cau += MC_SA_answer_const(de, str(d["kq"]), nh, d["giai"], hinh, 0, 2)
+    return cau
+
+
+def _cau_phat_bieu6(kho, dan, hoi_dem):
+    """Câu nhận biết từ kho phát biểu {chủ đề: ([câu đúng], [(câu sai, câu sửa)], mã lỗi)}.
+
+    MC: bốn phát biểu của bốn chủ đề khác nhau, một đúng ba sai (hoặc một sai ba đúng).
+    SA: đếm số phát biểu đúng trong bốn phát biểu. Không bao giờ có hai phát biểu cùng chủ đề trong một câu."""
+    chu_de = random.sample(list(kho), 4)
+    if hoi_dem:
+        so_dung = random.choice([1, 2, 3])
+        la_dung = [True] * so_dung + [False] * (4 - so_dung)
+        random.shuffle(la_dung)
+    else:
+        hoi_sai = random.choice([True, False])
+        la_dung = [not hoi_sai] + [hoi_sai] * 3
+    pb = []
+    for t, d in zip(chu_de, la_dung):
+        ds_dung, ds_sai, ma = kho[t]
+        if d:
+            pb.append((random.choice(ds_dung), None, ma))
+        else:
+            s, sua = random.choice(ds_sai)
+            pb.append((s, sua, ma))
+    if hoi_dem:
+        liet = "\\\\\n".join("%d. %s." % (i + 1, p[0]) for i, p in enumerate(pb))
+        giai = "\\\\\n".join("%d. %s" % (i + 1, "Đúng." if p[1] is None else "Sai. " + p[1] + ".")
+                             for i, p in enumerate(pb))
+        return dict(dan=dan + r" Trong các phát biểu sau, có bao nhiêu phát biểu \textbf{đúng}?" "\\\\\n" + liet,
+                    mc="", sa="", kq=so_dung, nh=_nhieu6(so_dung, [(4 - so_dung, None)], lambda k: k % 5),
+                    giai=giai + "\\\\\n" + r"Vậy có $%d$ phát biểu đúng." % so_dung)
+    if hoi_sai:
+        giai = r"Phát biểu đã chọn là phát biểu sai. Sửa lại: %s. Ba phát biểu còn lại đều đúng." % (
+            pb[0][1][0].lower() + pb[0][1][1:] if pb[0][1][0] != "$" else pb[0][1])
+        nh = [(p[0], 98) for p in pb[1:]]
+    else:
+        giai = (r"Phát biểu đã chọn là đúng. Ba phát biểu còn lại sai, sửa lại như sau:" "\\\\\n"
+                + "\\\\\n".join(r"$\bullet$ %s." % p[1] for p in pb[1:]))
+        nh = [(p[0], p[2]) for p in pb[1:]]
+    return dict(dan=dan + r" Phát biểu nào sau đây \textbf{%s}?" % ("sai" if hoi_sai else "đúng"), mc="", sa="",
+                kq=pb[0][0], nh=nh, giai=giai, tho=True)
+
+
+# ----------------------------------------------------------------------
+# HÌNH parabol có lưới 1 đơn vị và số trên trục / hình nhỏ cho phương án
+# ----------------------------------------------------------------------
+def _hinh_parabol_luoi(a, xi, yi, cao=5):
+    r"""Parabol $y = a(x - x_I)^2 + y_I$ trên lưới ô vuông 1 đơn vị, có số trên hai trục."""
+    t = math.sqrt(cao / abs(a)) + 0.12
+    y1, y2 = (yi - 1, yi + cao + 1) if a > 0 else (yi - cao - 1, yi + 1)
+    y1, y2 = min(math.floor(y1), -1), max(math.ceil(y2), 1)
+    x1, x2 = min(math.floor(xi - t), -1), max(math.ceil(xi + t), 1)
+    ra = [r"\begin{tikzpicture}[>=stealth,x=0.6cm,y=0.6cm,thick,line join=round]",
+          r"\draw[help lines,line width=0.2pt] (%d,%d) grid[step=1] (%d,%d);" % (x1, y1, x2, y2),
+          r"\draw[->] (%d,0) -- (%s,0) node[below]{\footnotesize $x$};" % (x1, _toa6(x2 + 0.5)),
+          r"\draw[->] (0,%d) -- (0,%s) node[left]{\footnotesize $y$};" % (y1, _toa6(y2 + 0.5)),
+          r"\node[below left,inner sep=1.5pt] at (0,0) {\footnotesize $O$};"]
+    for v in range(x1, x2 + 1):
+        if v:
+            ra.append(r"\draw (%d,0.08) -- (%d,-0.08) node[below,inner sep=1pt]{\scriptsize $%d$};" % (v, v, v))
+    for v in range(y1, y2 + 1):
+        if v:
+            ra.append(r"\draw (0.08,%d) -- (-0.08,%d) node[left,inner sep=1pt]{\scriptsize $%d$};" % (v, v, v))
+    ra.append(r"\draw[very thick,smooth,samples=100,domain=%s:%s] plot(\x,{(%s)*(\x-(%s))*(\x-(%s))+(%s)});"
+              % (_toa6(xi - t), _toa6(xi + t), _toa6(a), _toa6(xi), _toa6(xi), _toa6(yi)))
+    ra.append(r"\fill (%s,%s) circle[radius=2pt];" % (_toa6(xi), _toa6(yi)))
+    ra.append(r"\end{tikzpicture}")
+    return "\n".join(ra)
+
+
+def _hinh_parabol_nho(a, xi, yi):
+    """Hình nhỏ cho phương án: chỉ ghi toạ độ đỉnh trên hai trục (gióng nét đứt). xi, yi khác 0."""
+    t = math.sqrt(4.4 / abs(a))
+    y1, y2 = (min(yi, 0) - 0.6, max(yi + 4.4, 0) + 0.5) if a > 0 else (min(yi - 4.4, 0) - 0.5, max(yi, 0) + 1.8)
+    x1, x2 = min(xi - t, 0) - 0.6, max(xi + t, 0) + 1.3
+    return (r"\begin{tikzpicture}[>=stealth,x=0.42cm,y=0.36cm,line join=round]"
+            r"\draw[->] (%s,0) -- (%s,0) node[below]{\footnotesize $x$};" % (_toa6(x1), _toa6(x2)) +
+            r"\draw[->] (0,%s) -- (0,%s) node[left]{\footnotesize $y$};" % (_toa6(y1), _toa6(y2)) +
+            r"\node[below %s,inner sep=1.5pt] at (0,0) {\footnotesize $O$};" % ("left" if xi > 0 else "right") +
+            r"\draw[very thick,smooth,samples=80,domain=%s:%s] plot(\x,{(%s)*(\x-(%s))*(\x-(%s))+(%s)});"
+            % (_toa6(xi - t), _toa6(xi + t), _toa6(a), _toa6(xi), _toa6(xi), _toa6(yi)) +
+            r"\draw[dashed] (%s,0) node[%s]{\footnotesize $%d$} -- (%s,%s) -- (0,%s) node[%s]{\footnotesize $%d$};"
+            % (_toa6(xi), "below" if yi > 0 else "above", xi, _toa6(xi), _toa6(yi), _toa6(yi),
+               "left" if xi > 0 else "right", yi) +
+            r"\end{tikzpicture}")
+
+
+def _bac_hai_dinh6(ds_a=(-2, -1, 1, 2), khac_0=True, m=4, n=5):
+    """Bộ (a, b, c, xi, yi) có đỉnh nguyên, b và c khác 0."""
+    while True:
+        a, xi, yi = random.choice(ds_a), random.randint(-m, m), random.randint(-n, n)
+        b, c = -2 * a * xi, a * xi * xi + yi
+        if c == 0 or abs(c) > 30 or (khac_0 and (xi == 0 or yi == 0)) or xi == yi or b == 0:
+            continue
+        return a, b, c, xi, yi
+
+
+def _giai_xi6(a, b, xi):
+    return r"$x_I = -\dfrac{b}{2a} = -\dfrac{%d}{2\cdot %s} = %d$" % (b, _so6(a), xi)
+
+
+def _thay6(a, b, c, x):
+    """Chuỗi thay số của ax^2 + bx + c tại x nguyên."""
+    s = _so6(x)
+    dau = "" if a == 1 else r"%d\cdot " % a          # a = -1 viết rõ -1.x^2 để khỏi nhầm với (-x)^2
+    ra = "%s%s^2" % (dau, s)
+    if b:
+        ra += " %s %s" % ("+" if b > 0 else "-", (r"%d\cdot %s" % (abs(b), s)) if abs(b) != 1 else s)
+    if c:
+        ra += " %s %d" % ("+" if c > 0 else "-", abs(c))
+    return ra
+
+
+# ---------------------------------------------------------------------- NB096
+def _de_truc_nguoc6():
+    a, b, c, xi, yi = _bac_hai_dinh6()
+    hoi = r"$x = %d$" % xi
+
+    def pt(a, b, c):
+        return "$y = %s$" % _tam_thuc(a, b, c)
+    c2, c3 = random.choice([v for v in range(-8, 9) if v]), random.choice([v for v in range(-8, 9) if v])
+    nh = [(pt(a, -b, c), 1), (pt(a, -a * xi, c2), 4), (pt(-a, b, c3), 1)]
+    return dict(dan=r"Parabol nào sau đây có trục đối xứng là đường thẳng %s?" % hoi, mc="", sa="",
+                kq=pt(a, b, c), nh=nh, tho=True,
+                giai=r"Parabol $y = ax^2 + bx + c$ có trục đối xứng là đường thẳng $x = -\dfrac{b}{2a}$." "\\\\\n"
+                     r"Với parabol $y = %s$: $-\dfrac{b}{2a} = -\dfrac{%d}{2\cdot %s} = %d$, đúng yêu cầu." % (
+                         _tam_thuc(a, b, c), b, _so6(a), xi) + "\\\\\n"
+                     r"Ba parabol còn lại có trục đối xứng lần lượt là $x = %s$, $x = %s$, $x = %s$, không thoả mãn."
+                     % tuple(_xx6(v) for v in sorted([-xi, xi / 2.0, -xi])))
+
+
+def L10_C6_B16_NB096_MC_A_02(socau, dang=1):
+    r"""Hỏi ngược: parabol nào có trục đối xứng $x = k$."""
+    return _ra6(socau, _de_truc_nguoc6, "MC")
+
+
+def _de_tung_do_dinh6():
+    a, b, c, xi, yi = _bac_hai_dinh6(khac_0=False)
+    return dict(dan=r"Parabol $y = %s$ có đỉnh $I$. Tìm tung độ của điểm $I$." % _tam_thuc(a, b, c), mc="", sa="",
+                kq=yi, nh=_nhieu6(yi, [(xi, 3), (a * xi * xi - b * xi + c, 1), (c, None)], lambda k: yi + k),
+                giai=_giai_xi6(a, b, xi) + "." "\\\\\n"
+                     r"Tung độ đỉnh là giá trị của hàm số tại $x_I = %d$:" % xi + "\\\\\n"
+                     r"$y_I = %s = %d$." % (_thay6(a, b, c, xi), yi))
+
+
+def L10_C6_B16_NB096_SA_A_02(socau):
+    r"""Trả lời ngắn: tung độ đỉnh của parabol."""
+    return _ra6(socau, _de_tung_do_dinh6, "SA")
+
+
+def _de_giao_oy6(mc):
+    a, b, c, xi, yi = _bac_hai_dinh6(khac_0=False)
+    if len({a, b, c, 0}) < 4:
+        return _de_giao_oy6(mc)
+    giai = (r"Giao điểm với trục tung có hoành độ $x = 0$. Thay $x = 0$ vào công thức: $y = %d$." % c + "\\\\\n")
+    dan = r"Parabol $y = %s$ cắt trục tung tại điểm" % _tam_thuc(a, b, c)
+    if mc:
+        def d(x, y):
+            return r"$\left(%d;\ %d\right)$" % (x, y)
+        return dict(dan=dan + " có toạ độ là", mc="", sa="", kq=d(0, c), tho=True,
+                    nh=[(d(c, 0), 5), (d(0, b), 5), (d(0, a), 5)],
+                    giai=giai + r"Vậy parabol cắt trục tung tại điểm $\left(0;\ %d\right)$." % c)
+    return dict(dan=dan + r" có tung độ bằng bao nhiêu?", mc="", sa="", kq=c, nh=[(b, 5), (a, 5), (xi, None)] if
+                xi not in (a, b, c) else _nhieu6(c, [(b, 5), (a, 5)], lambda k: c + k),
+                giai=giai + r"Vậy tung độ của giao điểm là $%d$." % c)
+
+
+def L10_C6_B16_NB096_MC_B_01(socau, dang=1):
+    r"""Giao điểm của parabol với trục tung."""
+    return _ra6(socau, lambda: _de_giao_oy6(True), "MC")
+
+
+def L10_C6_B16_NB096_SA_B_01(socau):
+    r"""Trả lời ngắn: tung độ giao điểm của parabol với trục tung."""
+    return _ra6(socau, lambda: _de_giao_oy6(False), "SA")
+
+
+_KHO_PARABOL6 = {
+    "dinh": ([r"Đỉnh của $(P)$ là điểm $I\left(-\dfrac{b}{2a};\ -\dfrac{\Delta}{4a}\right)$"],
+             [(r"Đỉnh của $(P)$ là điểm $I\left(\dfrac{b}{2a};\ \dfrac{\Delta}{4a}\right)$",
+               r"Đỉnh của $(P)$ là điểm $I\left(-\dfrac{b}{2a};\ -\dfrac{\Delta}{4a}\right)$"),
+              (r"Đỉnh của $(P)$ là điểm $I\left(-\dfrac{\Delta}{4a};\ -\dfrac{b}{2a}\right)$",
+               r"Đỉnh của $(P)$ là điểm $I\left(-\dfrac{b}{2a};\ -\dfrac{\Delta}{4a}\right)$")], 6),
+    "truc": ([r"Trục đối xứng của $(P)$ là đường thẳng $x = -\dfrac{b}{2a}$"],
+             [(r"Trục đối xứng của $(P)$ là đường thẳng $x = \dfrac{b}{2a}$",
+               r"Trục đối xứng của $(P)$ là đường thẳng $x = -\dfrac{b}{2a}$"),
+              (r"Trục đối xứng của $(P)$ là đường thẳng $y = -\dfrac{\Delta}{4a}$",
+               r"Trục đối xứng của $(P)$ là đường thẳng $x = -\dfrac{b}{2a}$")], 6),
+    "tung": ([r"$(P)$ cắt trục tung tại điểm có tung độ bằng $c$"],
+             [(r"$(P)$ cắt trục tung tại điểm có tung độ bằng $b$",
+               r"$(P)$ cắt trục tung tại điểm có tung độ bằng $c$"),
+              (r"$(P)$ cắt trục tung tại điểm có tung độ bằng $a$",
+               r"$(P)$ cắt trục tung tại điểm có tung độ bằng $c$")], 5),
+    "lom": ([r"Nếu $a > 0$ thì $(P)$ có bề lõm quay lên trên", r"Nếu $a < 0$ thì $(P)$ có bề lõm quay xuống dưới"],
+            [(r"Nếu $a > 0$ thì $(P)$ có bề lõm quay xuống dưới", r"Nếu $a > 0$ thì $(P)$ có bề lõm quay lên trên"),
+             (r"Nếu $a < 0$ thì $(P)$ có bề lõm quay lên trên", r"Nếu $a < 0$ thì $(P)$ có bề lõm quay xuống dưới")], 6),
+    "thuoc": ([r"Đỉnh của $(P)$ luôn nằm trên trục đối xứng của $(P)$"],
+              [(r"Đỉnh của $(P)$ luôn nằm trên trục tung", r"Đỉnh của $(P)$ luôn nằm trên trục đối xứng của $(P)$"),
+               (r"Đỉnh của $(P)$ luôn nằm trên trục hoành", r"Đỉnh của $(P)$ luôn nằm trên trục đối xứng của $(P)$")], 6),
+}
+_DAN_PARABOL6 = r"Cho parabol $(P)$: $y = ax^2 + bx + c$ $(a \ne 0)$ và $\Delta = b^2 - 4ac$."
+
+
+def L10_C6_B16_NB096_MC_C_01(socau, dang=1):
+    r"""Nhận biết tính chất, công thức của parabol: chọn phát biểu đúng (sai)."""
+    return _ra6(socau, lambda: _cau_phat_bieu6(_KHO_PARABOL6, _DAN_PARABOL6, False), "MC")
+
+
+def L10_C6_B16_NB096_SA_C_01(socau):
+    r"""Trả lời ngắn: có bao nhiêu phát biểu đúng về parabol."""
+    return _ra6(socau, lambda: _cau_phat_bieu6(_KHO_PARABOL6, _DAN_PARABOL6, True), "SA")
+
+
+# ---------------------------------------------------------------------- TH093
+def _de_o_trong6():
+    """Bảng giá trị có một ô trống m."""
+    a, b, c, xi, yi = _bac_hai_dinh6(khac_0=False, m=3)
+    X = [xi - 2, xi - 1, xi, xi + 1, xi + 2]
+    Y = [a * x * x + b * x + c for x in X]
+    i = random.choice([0, 1, 3, 4])
+    x0, kq = X[i], Y[i]
+    if x0 == 0:
+        return _de_o_trong6()
+    hang = " & ".join("$m$" if j == i else "$%d$" % y for j, y in enumerate(Y))
+    bang = (r"\begin{center}" "\n" r"\begin{tabular}{|c|c|c|c|c|c|}\hline $x$ & %s \\\hline $y$ & %s \\\hline"
+            r"\end{tabular}" "\n" r"\end{center}" % (" & ".join("$%d$" % x for x in X), hang))
+    nh = _nhieu6(kq, [(-a * x0 * x0 + b * x0 + c, 3), (a * x0 + b, 1), (a * x0 * x0 - b * x0 + c, None), (-kq, 2)],
+                 lambda k: kq + k)
+    return dict(dan=r"Cho bảng giá trị của hàm số $y = %s$:" % _tam_thuc(a, b, c) + "\n" + bang + "\n",
+                mc=r"Giá trị của $m$ bằng", sa=r"Tìm $m$.", kq=kq, nh=nh,
+                giai=r"Ô cần tìm ứng với $x = %d$ nên $m$ là giá trị của hàm số tại $x = %d$:" % (x0, x0) + "\\\\\n"
+                     r"$m = %s = %d$." % (_thay6(a, b, c, x0), kq) + "\\\\\n"
+                     r"(Kiểm tra lại: hai giá trị của $x$ đối xứng nhau qua $x_I = %d$ cho cùng một giá trị của $y$.)" % xi)
+
+
+def L10_C6_B16_TH093_MC_A_02(socau, dang=1):
+    r"""Điền ô trống $m$ trong bảng giá trị."""
+    return _ra6(socau, _de_o_trong6, "MC")
+
+
+def L10_C6_B16_TH093_SA_A_02(socau):
+    r"""Trả lời ngắn: điền ô trống $m$ trong bảng giá trị (cặp với MC_A_02)."""
+    return _ra6(socau, _de_o_trong6, "SA")
+
+
+# ---------------------------------------------------------------------- TH094
+def _de_tu_bang_bien_thien6():
+    a, b, c, xi, yi = _bac_hai_dinh6()
+
+    def pt(a, xi, yi):
+        return "$y = %s$" % _tam_thuc(a, -2 * a * xi, a * xi * xi + yi)
+    nh = [(pt(-a, xi, yi), 3), (pt(a, -xi, yi), 1), (pt(a, yi, xi), 2)]
+    return dict(dan=r"Bảng biến thiên trong hình vẽ là của hàm số nào sau đây?", mc="", sa="", kq=pt(a, xi, yi),
+                nh=nh, tho=True, hinh=_hinh_bang_bien_thien(a, b, c),
+                giai=r"Từ bảng biến thiên: đỉnh của parabol là $I\left(%d;\ %d\right)$ và hàm số đạt giá trị %s nhất tại "
+                     r"đỉnh nên $a %s 0$." % (xi, yi, "nhỏ" if a > 0 else "lớn", ">" if a > 0 else "<") + "\\\\\n"
+                     r"Hàm số $y = %s$ có $a = %d %s 0$, " % (_tam_thuc(a, b, c), a, ">" if a > 0 else "<")
+                     + _giai_xi6(a, b, xi) + r" và $y_I = %d$ nên thoả mãn." % yi + "\\\\\n"
+                     r"Ba hàm số còn lại hoặc có dấu của $a$ không đúng, hoặc có đỉnh khác.")
+
+
+def L10_C6_B16_TH094_MC_A_02(socau, dang=1):
+    r"""Cho bảng biến thiên (hình), chọn hàm số tương ứng."""
+    return _ra6(socau, _de_tu_bang_bien_thien6, "MC")
+
+
+def _de_he_so_b6():
+    a, b, c, xi, yi = _bac_hai_dinh6()
+    return dict(dan=r"Hàm số $y = %s + bx + c$ có bảng biến thiên như hình vẽ. Tìm hệ số $b$." % _tam_thuc(a, 0, 0),
+                mc="", sa="", kq=b, nh=_nhieu6(b, [(-b, 1), (-2 * a * yi, 2), (-a * xi, None), (xi, None)], lambda k: b + k),
+                hinh=_hinh_bang_bien_thien(a, b, c),
+                giai=r"Từ bảng biến thiên, đỉnh có hoành độ $x_I = %d$." % xi + "\\\\\n"
+                     r"Mà $x_I = -\dfrac{b}{2a}$ nên $b = -2a\cdot x_I = -2\cdot %s\cdot %s = %d$." % (_so6(a), _so6(xi), b))
+
+
+def L10_C6_B16_TH094_SA_A_02(socau):
+    r"""Trả lời ngắn: cho bảng biến thiên (hình) và hệ số $a$, tìm $b$."""
+    return _ra6(socau, _de_he_so_b6, "SA")
+
+
+# ---------------------------------------------------------------------- TH095
+def _de_chon_hinh6():
+    a, b, c, xi, yi = _bac_hai_dinh6(ds_a=(-1, 1), m=3, n=3)
+    h = _hinh_parabol_nho
+    return dict(dan=r"Đồ thị của hàm số $y = %s$ là hình nào sau đây?" % _tam_thuc(a, b, c), mc="", sa="",
+                kq=h(a, xi, yi), nh=[(h(-a, xi, yi), 1), (h(a, -xi, yi), 2), (h(a, xi, -yi), 3)], tho=True,
+                giai=r"Vì $a = %d %s 0$ nên parabol có bề lõm quay %s." % (
+                    a, ">" if a > 0 else "<", "lên trên" if a > 0 else "xuống dưới") + "\\\\\n"
+                     + _giai_xi6(a, b, xi) + r"; $y_I = %s = %d$." % (_thay6(a, b, c, xi), yi) + "\\\\\n"
+                     r"Vậy đồ thị là parabol có đỉnh $I\left(%d;\ %d\right)$, bề lõm quay %s." % (
+                         xi, yi, "lên trên" if a > 0 else "xuống dưới"))
+
+
+def L10_C6_B16_TH095_MC_A_02(socau, dang=1):
+    r"""Cho công thức, chọn đồ thị đúng trong bốn hình vẽ."""
+    return _ra6(socau, _de_chon_hinh6, "MC")
+
+
+# ---------------------------------------------------------------------- TH097
+def _de_don_dieu_do_thi6(mc):
+    a, b, c, xi, yi = _bac_hai_dinh6(ds_a=(-1, 1), m=3, n=3)
+    dong = random.choice([True, False])
+    sang_phai = dong == (a > 0)          # khoảng (xi; +vc)
+    ten = "đồng biến" if dong else "nghịch biến"
+
+    def k(m, phai):
+        return r"$\left(%d;\ +\infty\right)$" % m if phai else r"$\left(-\infty;\ %d\right)$" % m
+    giai = (r"Đỉnh của parabol là $I\left(%d;\ %d\right)$ và bề lõm quay %s." % (
+        xi, yi, "lên trên" if a > 0 else "xuống dưới") + "\\\\\n"
+        r"Từ trái sang phải, đồ thị đi %s trên khoảng %s nên hàm số %s trên khoảng đó."
+        % ("lên" if dong else "xuống", k(xi, sang_phai), ten))
+    hinh = _hinh_parabol_luoi(a, xi, yi)
+    if mc:
+        # nhiễu phải SAI thật: khoảng cùng phía chỉ sai khi nó chứa đỉnh ở bên trong (khoảng con thì vẫn đơn điệu)
+        ung = [(k(yi, p), 1) for p in (sang_phai, not sang_phai)
+               if p != sang_phai or (yi < xi if sang_phai else yi > xi)]
+        ung += [(k(-xi, p), 2) for p in (sang_phai, not sang_phai)
+                if p != sang_phai or (-xi < xi if sang_phai else -xi > xi)]
+        return dict(dan=r"Hàm số bậc hai $y = f(x)$ có đồ thị như hình vẽ. Hàm số %s trên khoảng nào sau đây?" % ten,
+                    mc="", sa="", kq=k(xi, sang_phai), tho=True, hinh=hinh, giai=giai,
+                    nh=_nhieu6(k(xi, sang_phai), [(k(xi, not sang_phai), 4)] + ung, lambda t: k(xi + t, not sang_phai)))
+    m_khoang = r"\left(m;\ +\infty\right)" if sang_phai else r"\left(-\infty;\ m\right)"
+    return dict(dan=r"Hàm số bậc hai $y = f(x)$ có đồ thị như hình vẽ. Biết $%s$ là khoảng lớn nhất mà trên đó hàm số %s. "
+                    r"Tìm $m$." % (m_khoang, ten), mc="", sa="", kq=xi, hinh=hinh,
+                giai=giai + "\\\\\n" r"Vậy $m = %d$." % xi,
+                nh=_nhieu6(xi, [(yi, 1), (-xi, 2)], lambda t: xi + t))
+
+
+def L10_C6_B16_TH097_MC_A_02(socau, dang=1):
+    r"""Đọc khoảng đồng biến, nghịch biến của hàm số bậc hai từ đồ thị (không cho công thức)."""
+    return _ra6(socau, lambda: _de_don_dieu_do_thi6(True), "MC")
+
+
+def L10_C6_B16_TH097_SA_A_02(socau):
+    r"""Trả lời ngắn: đọc đầu mút $m$ của khoảng đồng biến, nghịch biến từ đồ thị."""
+    return _ra6(socau, lambda: _de_don_dieu_do_thi6(False), "SA")
+
+
+def _de_dau_a_c6():
+    while True:
+        a, b, c, xi, yi = _bac_hai_dinh6(ds_a=(-1, 1), m=2, n=4)
+        if abs(c) <= 6 and abs(c - yi) <= 5:
+            break
+    d = lambda u, v: r"$a %s 0$ và $c %s 0$" % (">" if u > 0 else "<", ">" if v > 0 else "<")
+    return dict(dan=r"Hàm số $y = ax^2 + bx + c$ có đồ thị như hình vẽ. Khẳng định nào sau đây \textbf{đúng}?", mc="",
+                sa="", kq=d(a, c), nh=[(d(-a, c), 5), (d(a, -c), 6), (d(-a, -c), 5)], tho=True,
+                hinh=_hinh_parabol_luoi(a, xi, yi),
+                giai=r"Bề lõm của parabol quay %s nên $a %s 0$." % (
+                    ("lên trên", ">") if a > 0 else ("xuống dưới", "<")) + "\\\\\n"
+                     r"Parabol cắt trục tung tại điểm có tung độ $c$; điểm này nằm phía %s trục hoành nên $c %s 0$."
+                     % (("trên", ">") if c > 0 else ("dưới", "<")))
+
+
+def L10_C6_B16_TH097_MC_A_03(socau, dang=1):
+    r"""Đọc dấu của hệ số $a$ và $c$ từ đồ thị."""
+    return _ra6(socau, _de_dau_a_c6, "MC")
+
+
+def _de_xac_dinh6(mc):
+    """Đồ thị có lưới của y = ax^2 + bx + c (biết a): tìm b và c."""
+    while True:
+        a, b, c, xi, yi = _bac_hai_dinh6(ds_a=(-1, 1), m=2, n=4)
+        if abs(c - yi) <= 5 and b != c:
+            break
+    dan = r"Hàm số $y = %s + bx + c$ có đồ thị như hình vẽ." % _tam_thuc(a, 0, 0)
+    giai = (r"Đồ thị cắt trục tung tại điểm $\left(0;\ %d\right)$ nên $c = %d$." % (c, c) + "\\\\\n"
+            r"Đỉnh có hoành độ $x_I = %d$, mà $x_I = -\dfrac{b}{2a}$ nên $b = -2a\cdot x_I = -2\cdot %s\cdot %s = %d$."
+            % (xi, _so6(a), _so6(xi), b))
+    hinh = _hinh_parabol_luoi(a, xi, yi)
+    if mc:
+        d = lambda u, v: r"$b = %d$, $c = %d$" % (u, v)
+        nh = _nhieu6(d(b, c), [(d(-b, c), 7), (d(b, yi), 8), (d(-b, yi), 7), (d(xi, yi), 8)])
+        return dict(dan=dan + r" Giá trị của $b$ và $c$ là", mc="", sa="", kq=d(b, c), nh=nh, tho=True, hinh=hinh, giai=giai)
+    kq = b + c
+    return dict(dan=dan + r" Tính $b + c$.", mc="", sa="", kq=kq, hinh=hinh,
+                nh=_nhieu6(kq, [(-b + c, 7), (b + yi, 8), (xi + yi, 8)], lambda t: kq + t),
+                giai=giai + "\\\\\n" r"Vậy $b + c = %d + %s = %d$." % (b, _so6(c), kq))
+
+
+def L10_C6_B16_TH097_MC_B_01(socau, dang=1):
+    r"""Tìm hệ số $b$, $c$ của hàm số bậc hai từ đồ thị."""
+    return _ra6(socau, lambda: _de_xac_dinh6(True), "MC")
+
+
+def L10_C6_B16_TH097_SA_B_01(socau):
+    r"""Trả lời ngắn: tìm $b + c$ từ đồ thị hàm số bậc hai (cặp với MC_B)."""
+    return _ra6(socau, lambda: _de_xac_dinh6(False), "SA")
+
+
+# ---------------------------------------------------------------------- VD098
+def _dep6(v, n=2):
+    return abs(v * 10 ** n - round(v * 10 ** n)) < 1e-9
+
+
+def _de_cau_treo6():
+    """Dây cáp cầu treo dạng parabol: tính độ cao của dây tại một vị trí."""
+    while True:
+        nua = random.choice([20, 30, 40, 50, 60, 100])
+        thap = random.choice([2, 3, 4, 5])
+        H = thap + random.choice([10, 15, 18, 20, 25])
+        d = random.choice([t for t in range(10, nua, 5)])
+        kq = thap + (H - thap) * d * d / float(nua * nua)
+        if _dep6(kq, 1):
+            break
+    dan = (r"Một cầu treo có dây cáp chính dạng parabol, hai đầu dây gắn vào đỉnh hai trụ cầu cách nhau $%d$ m. Đỉnh trụ "
+           r"cao $%d$ m so với mặt cầu; điểm thấp nhất của dây nằm chính giữa hai trụ và cách mặt cầu $%d$ m."
+           % (2 * nua, H, thap))
+    hoi = r" Tại vị trí trên mặt cầu cách điểm chính giữa cầu $%d$ m, dây cáp cao bao nhiêu mét so với mặt cầu?" % d
+    g = math.gcd(H - thap, nua * nua)
+    tu, mau = (H - thap) // g, nua * nua // g          # a = tu / mau, phân số tối giản
+    kqs = _xx6(kq)
+    nh = _nhieu6(kqs, [(_xx6(kq - thap), 1), (_xx6(thap + (H - thap) * d / float(nua), 1), 2),
+                       (_xx6(H * d * d / float(nua * nua), 1), 1)], lambda k: _xx6(kq + k))
+    return dict(dan=dan, mc=hoi, sa=hoi, kq=kqs, nh=nh, dv=" m",
+                giai=r"Chọn hệ trục $Oxy$: gốc $O$ là điểm chính giữa cầu, trục $Ox$ nằm trên mặt cầu, đơn vị là mét." "\\\\\n"
+                     r"Dây cáp là một phần của parabol có đỉnh $\left(0;\ %d\right)$ nên có phương trình $y = ax^2 + %d$."
+                     % (thap, thap) + "\\\\\n"
+                     r"Parabol đi qua đỉnh trụ $\left(%d;\ %d\right)$ nên $a\cdot %d^2 + %d = %d$, suy ra "
+                     r"$a = \dfrac{%d}{%d}$." % (nua, H, nua, thap, H, tu, mau) + "\\\\\n"
+                     r"Tại $x = %d$: $y = \dfrac{%d}{%d}\cdot %d^2 + %d = %s$ (m)." % (d, tu, mau, d, thap, kqs))
+
+
+def L10_C6_B16_VD098_MC_A_02(socau, dang=1):
+    r"""Cầu treo có dây cáp dạng parabol (VD): độ cao của dây tại một vị trí."""
+    return _ra6(socau, _de_cau_treo6, "MC")
+
+
+def L10_C6_B16_VD098_SA_A_02(socau):
+    r"""Trả lời ngắn - cầu treo có dây cáp dạng parabol (cặp với MC_A_02)."""
+    return _ra6(socau, _de_cau_treo6, "SA")
+
+
+def _de_cong_nguoc6():
+    """Cổng parabol: biết độ cao tại một điểm gần chân, tính chiều cao của cổng."""
+    while True:
+        L = random.choice([8, 10, 12, 16, 20])
+        h = random.randint(4, 15)
+        x0 = random.choice([1, 2, 3])
+        y0 = 4.0 * h * x0 * (L - x0) / (L * L)
+        if x0 < L / 2 - 1 and _dep6(y0) and h < 1.3 * L:
+            break
+    y0s = _xx6(y0)
+    dan = (r"Một chiếc cổng dạng parabol có hai chân cổng cách nhau $%d$ m. Tại vị trí trên mặt đất nằm giữa hai chân "
+           r"cổng và cách một chân cổng $%d$ m, chiều cao từ mặt đất lên cổng là $%s$ m." % (L, x0, y0s))
+    nh = _nhieu6(_xx6(h), [(_xx6(y0 * L / (2.0 * x0), 1), 2), (_xx6(y0 * L / float(x0), 1), 2), (_xx6(2 * y0, 1), None)],
+                 lambda k: _xx6(h + k))
+    g = math.gcd(4 * h, L * L)
+    pa = r"\dfrac{%d}{%d}" % (4 * h // g, L * L // g)     # |a| = 4h / L^2, phân số tối giản
+    return dict(dan=dan, mc=r" Chiều cao của cổng (tính từ mặt đất đến điểm cao nhất) là",
+                sa=r" Tính chiều cao của cổng, tính từ mặt đất đến điểm cao nhất (đơn vị: mét).", kq=h, nh=nh, dv=" m",
+                giai=r"Chọn hệ trục $Oxy$: gốc $O$ tại chân cổng nói trên, trục $Ox$ đi qua chân cổng còn lại, đơn vị là mét."
+                     "\\\\\n"
+                     r"Parabol đi qua $O\left(0;\ 0\right)$ và $\left(%d;\ 0\right)$ nên có dạng $y = ax\left(x - %d\right)$."
+                     % (L, L) + "\\\\\n"
+                     r"Tại $x = %d$ thì $y = %s$ nên $a\cdot %d\cdot\left(%d - %d\right) = %s$, suy ra $a = -%s$."
+                     % (x0, y0s, x0, x0, L, y0s, pa) + "\\\\\n"
+                     r"Điểm cao nhất ứng với $x = %d$: $y = -%s\cdot %d\cdot\left(%d - %d\right) = %d$ (m)."
+                     % (L // 2, pa, L // 2, L // 2, L, h))
+
+
+def L10_C6_B16_VD098_MC_A_03(socau, dang=1):
+    r"""Cổng parabol (VD), hỏi ngược: biết độ cao tại một điểm, tính chiều cao cổng."""
+    return _ra6(socau, _de_cong_nguoc6, "MC")
+
+
+def L10_C6_B16_VD098_SA_A_03(socau):
+    r"""Trả lời ngắn - cổng parabol, hỏi ngược (cặp với MC_A_03)."""
+    return _ra6(socau, _de_cong_nguoc6, "SA")
+
+
+def _de_rao_vuon6():
+    """Rào ba cạnh mảnh vườn hình chữ nhật sát bờ tường: diện tích lớn nhất."""
+    L = random.choice(range(12, 84, 4))
+    S = L * L // 8
+    dan = (r"Bác Nam dùng $%d$ m lưới để rào một mảnh vườn hình chữ nhật. Một cạnh của mảnh vườn là bức tường có sẵn nên "
+           r"chỉ cần rào ba cạnh còn lại." % L)
+    nh = _nhieu6(S, [(L * L // 16, 4), (L * L // 4, 4), (L // 4, 3), (L // 2, 3)])
+    return dict(dan=dan, mc=r" Diện tích lớn nhất của mảnh vườn là",
+                sa=r" Tính diện tích lớn nhất của mảnh vườn (đơn vị: mét vuông).", kq=S, nh=nh, dv=r" m$^2$",
+                giai=r"Gọi $x$ (m) là độ dài mỗi cạnh vuông góc với bức tường $\left(0 < x < %d\right)$. Cạnh song song với "
+                     r"bức tường dài $%d - 2x$ (m)." % (L // 2, L) + "\\\\\n"
+                     r"Diện tích mảnh vườn: $S = x\left(%d - 2x\right) = -2x^2 + %dx$." % (L, L) + "\\\\\n"
+                     r"Đây là hàm số bậc hai có $a = -2 < 0$ nên $S$ lớn nhất khi $x = -\dfrac{%d}{2\cdot\left(-2\right)} = %d$ "
+                     r"(thoả mãn)." % (L, L // 4) + "\\\\\n"
+                     r"Khi đó $S = %d\cdot\left(%d - 2\cdot %d\right) = %d$ (m$^2$)." % (L // 4, L, L // 4, S))
+
+
+def L10_C6_B16_VD098_MC_B_01(socau, dang=1):
+    r"""Rào vườn sát tường (VD): diện tích lớn nhất."""
+    return _ra6(socau, _de_rao_vuon6, "MC")
+
+
+def L10_C6_B16_VD098_SA_B_01(socau):
+    r"""Trả lời ngắn - rào vườn sát tường, diện tích lớn nhất (cặp với MC_B_01)."""
+    return _ra6(socau, _de_rao_vuon6, "SA")
+
+
+def _de_do_cao_bong6():
+    """Độ cao của quả bóng cho bằng công thức bậc hai: độ cao lớn nhất."""
+    v = random.choice([8, 10, 12, 14, 16, 18, 20])
+    h0 = random.choice([1, 1.2, 1.5, 2])
+    t = v / 10.0
+    kq = v * v / 20.0 + h0
+    ct = r"-5t^2 + %dt + %s" % (v, _xx6(h0))
+    dan = (r"Một quả bóng được đá lên cao. Giả sử độ cao $h$ (mét) của quả bóng so với mặt đất sau $t$ giây được cho bởi "
+           r"công thức $h = %s$." % ct)
+    nh = _nhieu6(_xx6(kq), [(_xx6(t), 3), (_xx6(kq - h0), 1), (_xx6(-5 + v + h0), None), (_xx6(h0), None)],
+                 lambda k: _xx6(kq + k))
+    return dict(dan=dan, mc=r" Độ cao lớn nhất của quả bóng là",
+                sa=r" Tính độ cao lớn nhất của quả bóng (đơn vị: mét).", kq=_xx6(kq), nh=nh, dv=" m",
+                giai=r"$h$ là hàm số bậc hai của $t$ có $a = -5 < 0$ nên $h$ lớn nhất tại đỉnh:" "\\\\\n"
+                     r"$t = -\dfrac{b}{2a} = -\dfrac{%d}{2\cdot\left(-5\right)} = %s$ (giây)." % (v, _xx6(t)) + "\\\\\n"
+                     r"Độ cao lớn nhất: $h = -5\cdot %s^2 + %d\cdot %s + %s = %s$ (m)."
+                     % (_xx6(t), v, _xx6(t), _xx6(h0), _xx6(kq)))
+
+
+def L10_C6_B16_VD098_MC_B_02(socau, dang=1):
+    r"""Độ cao lớn nhất của quả bóng (VD), công thức cho sẵn."""
+    return _ra6(socau, _de_do_cao_bong6, "MC")
+
+
+def L10_C6_B16_VD098_SA_B_02(socau):
+    r"""Trả lời ngắn - độ cao lớn nhất của quả bóng (cặp với MC_B_02)."""
+    return _ra6(socau, _de_do_cao_bong6, "SA")
+
+
+def _bo_doanh_thu6():
+    """Giá p0 (nghìn đồng) bán n0 vé; mỗi lần giảm d nghìn thì bán thêm m vé; tối ưu sau k lần giảm (k nguyên)."""
+    while True:
+        d, m, k = random.choice([2, 5]), random.choice([10, 20]), random.randint(2, 5)
+        A = random.randint(12, 24)               # p0 = d.A
+        B = A - 2 * k                            # n0 = m.B
+        p0, n0 = d * A, m * B
+        if B >= 6 and p0 % 5 == 0 and 30 <= p0 <= 100 and n0 <= 400:
+            return d, m, k, p0, n0
+
+
+def _loi_dan_ve6(d, m, p0, n0):
+    return (r"Một câu lạc bộ kịch bán vé với giá $%d$ nghìn đồng thì mỗi buổi diễn có $%d$ người mua vé. Khảo sát cho thấy "
+            r"cứ giảm giá vé $%d$ nghìn đồng thì có thêm $%d$ người mua vé." % (p0, n0, d, m))
+
+
+def _giai_doanh_thu6(d, m, p0, n0):
+    a, b, c = -d * m, p0 * m - d * n0, p0 * n0
+    return a, b, c, (r"$y = \left(%d - %dx\right)\left(%d + %dx\right) = %s$ (nghìn đồng)"
+                     % (p0, d, n0, m, _tam_thuc(a, b, c)))
+
+
+def _de_doanh_thu6():
+    d, m, k, p0, n0 = _bo_doanh_thu6()
+    a, b, c, ct = _giai_doanh_thu6(d, m, p0, n0)
+    kq = p0 - d * k
+    nh = _nhieu6(kq, [(p0 - 2 * d * k, None), (k, 5), (kq + d, None), (kq - d, None)])
+    return dict(dan=_loi_dan_ve6(d, m, p0, n0),
+                mc=r" Để doanh thu mỗi buổi diễn lớn nhất, giá vé cần đặt là",
+                sa=r" Tính giá vé để doanh thu mỗi buổi diễn lớn nhất (đơn vị: nghìn đồng).", kq=kq, nh=nh,
+                dv=" nghìn đồng",
+                giai=r"Gọi $x$ là số lần giảm giá, mỗi lần $%d$ nghìn đồng $\left(0 \le x < %s\right)$. Khi đó giá vé là "
+                     r"$%d - %dx$ (nghìn đồng) và số người mua vé là $%d + %dx$." % (d, _xx6(p0 / float(d)), p0, d, n0, m)
+                     + "\\\\\n" r"Doanh thu: " + ct + "." "\\\\\n"
+                     r"Vì $a = %d < 0$ nên doanh thu lớn nhất khi $x = -\dfrac{%d}{2\cdot\left(%d\right)} = %d$."
+                     % (a, b, a, k) + "\\\\\n"
+                     r"Giá vé cần đặt: $%d - %d\cdot %d = %d$ (nghìn đồng)." % (p0, d, k, kq))
+
+
+def L10_C6_B16_VD098_MC_C_01(socau, dang=1):
+    r"""Giá vé để doanh thu lớn nhất (VDC): tự lập hàm số bậc hai."""
+    return _ra6(socau, _de_doanh_thu6, "MC")
+
+
+def L10_C6_B16_VD098_SA_C_01(socau):
+    r"""Trả lời ngắn - giá vé để doanh thu lớn nhất (VDC, cặp với MC_C)."""
+    return _ra6(socau, _de_doanh_thu6, "SA")
+
+
+def L10_C6_B16_VD098_TL_B_01(socau, dong=1):
+    r"""Tự luận hai ý - giá vé: a) (VD) lập công thức doanh thu, b) (VDC) giá vé để doanh thu lớn nhất."""
+    cau, da_co = "", set()
+    while len(da_co) < socau:
+        v = _bo_doanh_thu6()
+        if v in da_co:
+            continue
+        da_co.add(v)
+        d, m, k, p0, n0 = v
+        a, b, c, ct = _giai_doanh_thu6(d, m, p0, n0)
+        ys = [(r"Gọi $x$ là số lần giảm giá vé, mỗi lần giảm $%d$ nghìn đồng. Viết công thức tính doanh thu $y$ (nghìn "
+               r"đồng) của mỗi buổi diễn theo $x$." % d, "y = %s" % _tam_thuc(a, b, c),
+               r"Sau $x$ lần giảm, giá vé là $%d - %dx$ (nghìn đồng), số người mua vé là $%d + %dx$." % (p0, d, n0, m)
+               + "\\\\\n" + ct + "."),
+              (r"Giá vé bằng bao nhiêu thì doanh thu mỗi buổi diễn lớn nhất? Tính doanh thu đó.",
+               r"%d \text{ nghìn đồng; } %s \text{ nghìn đồng}" % (p0 - d * k, _tien6(a * k * k + b * k + c)),
+               r"$y = %s$ là hàm số bậc hai có $a = %d < 0$ nên $y$ lớn nhất khi $x = -\dfrac{%d}{2\cdot\left(%d\right)} = %d$."
+               % (_tam_thuc(a, b, c), a, b, a, k) + "\\\\\n"
+               r"Giá vé khi đó: $%d - %d\cdot %d = %d$ (nghìn đồng)." % (p0, d, k, p0 - d * k) + "\\\\\n"
+               r"Doanh thu lớn nhất: $%d\cdot\left(%d + %d\cdot %d\right) = %s$ (nghìn đồng)."
+               % (p0 - d * k, n0, m, k, _tien6(a * k * k + b * k + c)))]
+        cau += TL_answer_text(_loi_dan_ve6(d, m, p0, n0), ys, 0, 0, dong)
+    return cau
+
+
+def L10_C6_B16_VD098_TL_B_02(socau, dong=1):
+    r"""Tự luận hai ý - rào vườn sát tường: a) (VD) lập công thức diện tích, b) (VDC) kích thước để diện tích lớn nhất."""
+    cau = ""
+    for L in random.sample(range(12, 84, 4), socau):
+        S = L * L // 8
+        ys = [(r"Gọi $x$ (m) là độ dài mỗi cạnh vuông góc với bức tường. Viết công thức tính diện tích $S$ (m$^2$) của mảnh "
+               r"vườn theo $x$.", r"S = -2x^2 + %dx" % L,
+               r"Cạnh song song với bức tường dài $%d - 2x$ (m), với $0 < x < %d$." % (L, L // 2) + "\\\\\n"
+               r"$S = x\left(%d - 2x\right) = -2x^2 + %dx$." % (L, L)),
+              (r"Tìm kích thước của mảnh vườn để diện tích lớn nhất và tính diện tích đó.",
+               r"%d \text{ m, } %d \text{ m; } %d \text{ m}^2" % (L // 4, L // 2, S),
+               r"$S = -2x^2 + %dx$ là hàm số bậc hai có $a = -2 < 0$ nên $S$ lớn nhất khi "
+               r"$x = -\dfrac{%d}{2\cdot\left(-2\right)} = %d$ (thoả mãn)." % (L, L, L // 4) + "\\\\\n"
+               r"Cạnh song song với bức tường: $%d - 2\cdot %d = %d$ (m)." % (L, L // 4, L // 2) + "\\\\\n"
+               r"Diện tích lớn nhất: $%d\cdot %d = %d$ (m$^2$)." % (L // 4, L // 2, S))]
+        cau += TL_answer_text(
+            r"Bác Nam dùng $%d$ m lưới để rào một mảnh vườn hình chữ nhật. Một cạnh của mảnh vườn là bức tường có sẵn nên "
+            r"chỉ cần rào ba cạnh còn lại." % L, ys, 0, 0, dong)
+    return cau
+
+
+# ---------------------------------------------------------------------- BÀI 17: NB099
+def _de_he_so6():
+    """Đọc hệ số a, b, c của tam thức viết không theo thứ tự luỹ thừa giảm dần."""
+    a, b, c = random.choice([-4, -3, -2, -1, 1, 2, 3, 4]), random.choice([v for v in range(-7, 8) if v]), \
+        random.choice([v for v in range(-9, 10) if v])
+    if len({a, b, c}) < 3 or len({abs(a), abs(b), abs(c)}) < 3:
+        return _de_he_so6()
+
+    def hang(k, x):
+        return ("" if abs(k) == 1 and x else str(abs(k))) + x
+    ds = [(a, "x^2"), (b, "x"), (c, "")]
+    thu_tu = random.choice([(2, 1, 0), (2, 0, 1), (1, 0, 2), (1, 2, 0)])
+    bt = ""
+    for i in thu_tu:
+        k, x = ds[i]
+        bt += (("-" if k < 0 else "") if not bt else (" - " if k < 0 else " + ")) + hang(k, x)
+
+    def d(u, v, w):
+        return r"$a = %d$, $b = %d$, $c = %d$" % (u, v, w)
+    viet = [ds[i][0] for i in thu_tu]
+    nh = _nhieu6(d(a, b, c), [(d(*viet), 1), (d(abs(a), abs(b), abs(c)), 2), (d(-a, -b, -c), 2), (d(a, c, b), 1)])
+    return dict(dan=r"Tam thức bậc hai $f(x) = %s$ có các hệ số $a$, $b$, $c$ lần lượt là" % bt, mc="", sa="",
+                kq=d(a, b, c), nh=nh, tho=True,
+                giai=r"Viết lại theo luỹ thừa giảm dần của $x$: $f(x) = %s$." % _tam_thuc(a, b, c) + "\\\\\n"
+                     r"Đối chiếu với $f(x) = ax^2 + bx + c$: %s." % d(a, b, c))
+
+
+def L10_C6_B17_NB099_MC_A_02(socau, dang=1):
+    r"""Đọc các hệ số $a$, $b$, $c$ của tam thức bậc hai."""
+    return _ra6(socau, _de_he_so6, "MC")
+
+
+def _de_dieu_kien_m6(mc):
+    k = random.choice([v for v in range(-9, 10) if v])
+    q = random.choice([1, 2, 3])
+    p, r = random.choice([v for v in range(-7, 8) if v]), random.choice([v for v in range(-9, 10) if v])
+    hs = _tam_thuc_bac_nhat6(q, -q * k).replace("x", "m")
+    bt = r"\left(%s\right)x^2 %s %s %s %d" % (hs, "+" if p > 0 else "-", "x" if abs(p) == 1 else "%dx" % abs(p),
+                                             "+" if r > 0 else "-", abs(r))
+    giai = (r"Biểu thức $ax^2 + bx + c$ là tam thức bậc hai khi và chỉ khi $a \ne 0$." "\\\\\n")
+    if mc:
+        return dict(dan=r"Biểu thức $f(x) = %s$ là tam thức bậc hai (ẩn $x$) khi và chỉ khi" % bt, mc="", sa="", tho=True,
+                    kq=r"$m \ne %d$" % k, nh=[(r"$m = %d$" % k, 6), (r"$m \ne %d$" % -k, 2), (r"$m > %d$" % k, 6)],
+                    giai=giai + r"Ở đây $a = %s$ nên điều kiện là $%s \ne 0 \Leftrightarrow m \ne %d$." % (hs, hs, k))
+    return dict(dan=r"Biểu thức $f(x) = %s$ (ẩn $x$) \textbf{không} phải là tam thức bậc hai khi $m$ bằng bao nhiêu?" % bt,
+                mc="", sa="", kq=k, nh=_nhieu6(k, [(-k, 2), (q * k, None), (-q * k, 2)], lambda t: k + t),
+                giai=giai + r"Do đó $f(x)$ không phải là tam thức bậc hai khi $%s = 0 \Leftrightarrow m = %d$." % (hs, k))
+
+
+def L10_C6_B17_NB099_MC_A_03(socau, dang=1):
+    r"""Điều kiện của $m$ để biểu thức là tam thức bậc hai."""
+    return _ra6(socau, lambda: _de_dieu_kien_m6(True), "MC")
+
+
+def L10_C6_B17_NB099_SA_A_01(socau):
+    r"""Trả lời ngắn: giá trị $m$ để biểu thức không phải là tam thức bậc hai (cặp với MC_A_03)."""
+    return _ra6(socau, lambda: _de_dieu_kien_m6(False), "SA")
+
+
+def _de_biet_thuc6():
+    a, b, c = random.choice([-3, -2, -1, 1, 2, 3]), random.choice([v for v in range(-7, 8) if v]), \
+        random.choice([v for v in range(-6, 7) if v])
+    kq = b * b - 4 * a * c
+    nh = _nhieu6(kq, [(b * b + 4 * a * c, 3), (b * b - a * c, 3), (-b * b - 4 * a * c, 3), (b - 4 * a * c, 3)],
+                 lambda k: kq + 4 * k)
+    return dict(dan=r"Biệt thức $\Delta$ của tam thức bậc hai $f(x) = %s$ " % _tam_thuc(a, b, c), mc="là",
+                sa="bằng bao nhiêu?", kq=kq, nh=nh,
+                giai=r"Tam thức có $a = %d$, $b = %d$, $c = %d$." % (a, b, c) + "\\\\\n"
+                     r"$\Delta = b^2 - 4ac = %s^2 - 4\cdot %s\cdot %s = %d$." % (_so6(b), _so6(a), _so6(c), kq))
+
+
+def L10_C6_B17_NB099_MC_B_01(socau, dang=1):
+    r"""Biệt thức của tam thức bậc hai."""
+    return _ra6(socau, _de_biet_thuc6, "MC")
+
+
+def L10_C6_B17_NB099_SA_B_01(socau):
+    r"""Trả lời ngắn: biệt thức của tam thức bậc hai (cặp với MC_B)."""
+    return _ra6(socau, _de_biet_thuc6, "SA")
+
+
+_HAI_NGHIEM6 = r"Nếu $\Delta > 0$ và $x_1 < x_2$ là hai nghiệm của $f(x)$ thì $f(x)$ %s dấu với $a$ với mọi $x \in %s$"
+_TRONG6, _NGOAI6 = r"\left(x_1;\ x_2\right)", r"\left(-\infty;\ x_1\right) \cup \left(x_2;\ +\infty\right)"
+_KHO_DAU6 = {
+    "am": ([r"Nếu $\Delta < 0$ thì $f(x)$ cùng dấu với $a$ với mọi $x \in \mathbb{R}$"],
+           [(r"Nếu $\Delta < 0$ thì $f(x)$ trái dấu với $a$ với mọi $x \in \mathbb{R}$",
+             r"Nếu $\Delta < 0$ thì $f(x)$ cùng dấu với $a$ với mọi $x \in \mathbb{R}$"),
+            (r"Nếu $\Delta < 0$ thì $f(x) < 0$ với mọi $x \in \mathbb{R}$",
+             r"Nếu $\Delta < 0$ thì $f(x)$ cùng dấu với $a$ với mọi $x \in \mathbb{R}$")], 4),
+    "khong": ([r"Nếu $\Delta = 0$ thì $f(x)$ cùng dấu với $a$ với mọi $x \ne -\dfrac{b}{2a}$"],
+              [(r"Nếu $\Delta = 0$ thì $f(x)$ cùng dấu với $a$ với mọi $x \in \mathbb{R}$",
+                r"Nếu $\Delta = 0$ thì $f(x)$ cùng dấu với $a$ với mọi $x \ne -\dfrac{b}{2a}$"),
+               (r"Nếu $\Delta = 0$ thì $f(x)$ trái dấu với $a$ với mọi $x \ne -\dfrac{b}{2a}$",
+                r"Nếu $\Delta = 0$ thì $f(x)$ cùng dấu với $a$ với mọi $x \ne -\dfrac{b}{2a}$")], 4),
+    "trong": ([_HAI_NGHIEM6 % ("trái", _TRONG6)], [(_HAI_NGHIEM6 % ("cùng", _TRONG6), _HAI_NGHIEM6 % ("trái", _TRONG6))], 4),
+    "ngoai": ([_HAI_NGHIEM6 % ("cùng", _NGOAI6)], [(_HAI_NGHIEM6 % ("trái", _NGOAI6), _HAI_NGHIEM6 % ("cùng", _NGOAI6))], 4),
+}
+_DAN_DAU6 = r"Cho tam thức bậc hai $f(x) = ax^2 + bx + c$ $(a \ne 0)$ có $\Delta = b^2 - 4ac$."
+
+
+def L10_C6_B17_NB099_MC_C_01(socau, dang=1):
+    r"""Nhận biết định lí về dấu của tam thức bậc hai: chọn phát biểu đúng (sai)."""
+    return _ra6(socau, lambda: _cau_phat_bieu6(_KHO_DAU6, _DAN_DAU6, False), "MC")
+
+
+def L10_C6_B17_NB099_SA_C_01(socau):
+    r"""Trả lời ngắn: có bao nhiêu phát biểu đúng về dấu của tam thức bậc hai."""
+    return _ra6(socau, lambda: _cau_phat_bieu6(_KHO_DAU6, _DAN_DAU6, True), "SA")
+
+
+# ---------------------------------------------------------------------- TH100
+def _khai_trien6(a, h, k):
+    """a(x - h)^2 + k -> (a, b, c)."""
+    return a, -2 * a * h, a * h * h + k
+
+
+def _bo_ba_loai6(s):
+    """Ba tam thức có hệ số a cùng dấu s: (Δ < 0, Δ = 0, Δ > 0), và một tam thức Δ < 0 có a trái dấu s."""
+    def a():
+        return random.choice([1, 2]) * s
+
+    def h():
+        return random.choice([v for v in range(-4, 5) if v])
+    am = _khai_trien6(a(), h(), s * random.randint(1, 5))
+    khong = _khai_trien6(a(), h(), 0)
+    duong = _khai_trien6(s, h(), -s * random.choice([1, 4, 9]))
+    nguoc = _khai_trien6(-a(), h(), -s * random.randint(1, 5))
+    return am, khong, duong, nguoc
+
+
+def _delta6(t):
+    return t[1] ** 2 - 4 * t[0] * t[2]
+
+
+def _de_luon_mot_dau6():
+    s = random.choice([1, -1])
+    am, khong, duong, nguoc = _bo_ba_loai6(s)
+    if 0 in am + duong + nguoc:
+        return _de_luon_mot_dau6()
+
+    def pt(t):
+        return "$f(x) = %s$" % _tam_thuc(*t)
+    ten = "dương" if s > 0 else "âm"
+    return dict(dan=r"Tam thức bậc hai nào sau đây luôn nhận giá trị %s với mọi $x \in \mathbb{R}$?" % ten, mc="", sa="",
+                kq=pt(am), nh=[(pt(khong), 5), (pt(duong), 5), (pt(nguoc), 4)], tho=True,
+                giai=r"Tam thức luôn %s với mọi $x \in \mathbb{R}$ khi $a %s 0$ và $\Delta < 0$." % (ten, ">" if s > 0 else "<")
+                     + "\\\\\n" + "\\\\\n".join(
+                         r"$\bullet$ %s có $a = %d$, $\Delta = %d$: %s." % (pt(t), t[0], _delta6(t), kl) for t, kl in (
+                             (am, "thoả mãn"), (khong, "bằng $0$ tại $x = %s$ nên không thoả mãn" % _xx6(-khong[1] / (2.0 * khong[0]))),
+                             (duong, "có hai nghiệm phân biệt nên đổi dấu, không thoả mãn"),
+                             (nguoc, "luôn %s, không thoả mãn" % ("âm" if s > 0 else "dương")))))
+
+
+def L10_C6_B17_TH100_MC_A_02(socau, dang=1):
+    r"""Tam thức nào luôn dương (luôn âm) với mọi $x$ - xét cả $\Delta < 0$, $\Delta = 0$, $\Delta > 0$."""
+    return _ra6(socau, _de_luon_mot_dau6, "MC")
+
+
+def _de_tu_bang_xet_dau6():
+    a, b, c, x1, x2 = _bo_bac_hai_dep()
+    if x1 + x2 == 0 or c == 0:
+        return _de_tu_bang_xet_dau6()
+
+    def pt(a, u, v):
+        return "$f(x) = %s$" % _tam_thuc(a, -a * (u + v), a * u * v)
+    ng, tr = ("+", "-") if a > 0 else ("-", "+")
+    return dict(dan=r"Bảng xét dấu trong hình vẽ là của tam thức bậc hai nào sau đây?", mc="", sa="", kq=pt(a, x1, x2),
+                nh=[(pt(-a, x1, x2), 4), (pt(a, -x1, -x2), None), (pt(-a, -x1, -x2), 4)], tho=True,
+                hinh=_hinh_bang_xet_dau("f(x)", [r"-\infty", _xx6(x1), _xx6(x2), r"+\infty"], [ng, tr, ng]),
+                giai=r"Từ bảng xét dấu: $f(x)$ có hai nghiệm $x = %d$ và $x = %d$; ở ngoài khoảng hai nghiệm $f(x)$ mang dấu "
+                     r"``$%s$'' nên $a %s 0$." % (x1, x2, ng, ">" if a > 0 else "<") + "\\\\\n"
+                     r"Tam thức $%s$ có $a = %d %s 0$ và có hai nghiệm $%d$, $%d$ nên thoả mãn."
+                     % (_tam_thuc(a, b, c), a, ">" if a > 0 else "<", x1, x2))
+
+
+def L10_C6_B17_TH100_MC_A_03(socau, dang=1):
+    r"""Cho bảng xét dấu (hình), chọn tam thức tương ứng."""
+    return _ra6(socau, _de_tu_bang_xet_dau6, "MC")
+
+
+def _de_khoang_dau6():
+    a, b, c, x1, x2 = _bo_bac_hai_dep()
+    x2 = x1 + random.randint(2, 9)
+    b, c = -a * (x1 + x2), a * x1 * x2
+    ten = "âm" if a > 0 else "dương"
+    kq = x2 - x1
+    return dict(dan=r"Tam thức bậc hai $f(x) = %s$ nhận giá trị %s khi và chỉ khi $x \in \left(m;\ n\right)$. Tính $n - m$."
+                    % (_tam_thuc(a, b, c), ten), mc="", sa="", kq=kq,
+                nh=_nhieu6(kq, [(x1 + x2, None), (-kq, None), (x2, None), (x1, None)], lambda t: kq + t),
+                giai=r"$f(x) = 0$ có hai nghiệm $x_1 = %d$, $x_2 = %d$; hệ số $a = %d %s 0$." % (
+                    x1, x2, a, ">" if a > 0 else "<") + "\\\\\n"
+                     r"$f(x)$ trái dấu với $a$ khi $x$ nằm trong khoảng hai nghiệm, nên $f(x)$ %s khi và chỉ khi "
+                     r"$x \in \left(%d;\ %d\right)$." % (ten, x1, x2) + "\\\\\n"
+                     r"Vậy $m = %d$, $n = %d$ và $n - m = %d$." % (x1, x2, kq))
+
+
+def L10_C6_B17_TH100_SA_A_02(socau):
+    r"""Trả lời ngắn: tam thức âm (dương) trên khoảng $(m; n)$, tính $n - m$."""
+    return _ra6(socau, _de_khoang_dau6, "SA")
+
+
+def _de_tham_so_m6(mc):
+    """x^2 + 2(m + p)x + k^2 > 0 với mọi x <=> -k - p < m < k - p."""
+    k, p, s = random.randint(2, 6), random.choice([-3, -2, -1, 0, 1, 2, 3]), random.choice([1, -1])
+    he = r"\left(m %s %d\right)x" % ("+" if p > 0 else "-", abs(p)) if p else "mx"
+    ct = r"x^2 %s 2%s + %d" % ("+" if s > 0 else "-", he, k * k)
+    lo, hi = -k - p, k - p
+    mp = "m %s %d" % ("+" if p > 0 else "-", abs(p)) if p else "m"
+    dlt = (r"\left(%s\right)^2" % mp if p else "m^2") + " - %d" % (k * k)
+    giai = (r"$f(x)$ có $a = 1 > 0$ nên $f(x) > 0$ với mọi $x \in \mathbb{R}$ khi và chỉ khi $\Delta' < 0$." "\\\\\n"
+            r"$\Delta' = %s < 0 \Leftrightarrow -%d < %s < %d%s$."
+            % (dlt, k, mp, k, r" \Leftrightarrow %d < m < %d" % (lo, hi) if p else ""))
+    dan = r"Cho tam thức bậc hai $f(x) = %s$, với $m$ là tham số. " % ct
+    if mc:
+        return dict(dan=dan + r"$f(x) > 0$ với mọi $x \in \mathbb{R}$ khi và chỉ khi", mc="", sa="", tho=True,
+                    kq=r"$%d < m < %d$" % (lo, hi), giai=giai,
+                    nh=[(r"$%d \le m \le %d$" % (lo, hi), 5), (r"$m < %d$ hoặc $m > %d$" % (lo, hi), 3), (r"$m < %d$" % hi, 5)])
+    kq = hi - lo - 1
+    return dict(dan=dan + r"Có bao nhiêu số nguyên $m$ để $f(x) > 0$ với mọi $x \in \mathbb{R}$?", mc="", sa="", kq=kq,
+                nh=[(kq + 2, 5), (kq + 1, 1), (k - 1, None)],
+                giai=giai + "\\\\\n" r"Các số nguyên $m$ thoả mãn: $%s$, có $%d$ số." % (
+                    r";\ ".join(str(v) for v in range(lo + 1, hi)), kq))
+
+
+def L10_C6_B17_TH100_MC_B_01(socau, dang=1):
+    r"""Tìm tham số $m$ để tam thức luôn dương (luyện tập thêm, mức VD)."""
+    return _ra6(socau, lambda: _de_tham_so_m6(True), "MC")
+
+
+def L10_C6_B17_TH100_SA_B_01(socau):
+    r"""Trả lời ngắn: đếm số nguyên $m$ để tam thức luôn dương (cặp với MC_B)."""
+    return _ra6(socau, lambda: _de_tham_so_m6(False), "SA")
+
+
+# ---------------------------------------------------------------------- TH101
+def _de_vo_nghiem6():
+    s = random.choice([1, -1])
+    am, khong, duong, nguoc = _bo_ba_loai6(s)
+    if 0 in am + duong + nguoc:
+        return _de_vo_nghiem6()
+    vo = random.choice([True, False])
+    cung, trai = (">", "<") if s > 0 else ("<", ">")
+    dk = r"\ge" if trai == ">" else r"\le"
+
+    def pt(t, dau):
+        return "$%s %s 0$" % (_tam_thuc(*t), dau)
+    h0 = _xx6(-khong[1] / (2.0 * khong[0]))
+    if vo:
+        kq, nh = pt(am, trai), [(pt(am, cung), 3), (pt(khong, dk), 3), (pt(duong, trai), 3)]
+        giai = (r"Tam thức $%s$ có $\Delta = %d < 0$ và $a = %d %s 0$ nên luôn %s; do đó bất phương trình $%s %s 0$ vô "
+                r"nghiệm." % (_tam_thuc(*am), _delta6(am), am[0], cung, "dương" if s > 0 else "âm", _tam_thuc(*am), trai)
+                + "\\\\\n"
+                r"Trong ba bất phương trình còn lại: %s có tập nghiệm $\mathbb{R}$; %s có nghiệm duy nhất $x = %s$; %s có vô "
+                r"số nghiệm (nằm giữa hai nghiệm của tam thức)." % (nh[0][0], nh[1][0], h0, nh[2][0]))
+        hoi = r"Bất phương trình nào sau đây vô nghiệm?"
+    else:
+        kq, nh = pt(am, cung), [(pt(am, trai), 3), (pt(khong, cung), 3), (pt(duong, cung), 3)]
+        giai = (r"Tam thức $%s$ có $\Delta = %d < 0$ và $a = %d %s 0$ nên luôn %s; do đó bất phương trình $%s %s 0$ nghiệm "
+                r"đúng với mọi $x \in \mathbb{R}$." % (_tam_thuc(*am), _delta6(am), am[0], cung, "dương" if s > 0 else "âm",
+                                                       _tam_thuc(*am), cung) + "\\\\\n"
+                r"Trong ba bất phương trình còn lại: %s vô nghiệm; %s không đúng tại $x = %s$; %s không đúng với các giá trị "
+                r"$x$ nằm giữa hai nghiệm của tam thức." % (nh[0][0], nh[1][0], h0, nh[2][0]))
+        hoi = r"Bất phương trình nào sau đây có tập nghiệm là $\mathbb{R}$?"
+    return dict(dan=hoi, mc="", sa="", kq=kq, nh=nh, giai=giai, tho=True)
+
+
+def L10_C6_B17_TH101_MC_A_02(socau, dang=1):
+    r"""Bất phương trình bậc hai nào vô nghiệm (có tập nghiệm $\mathbb{R}$)."""
+    return _ra6(socau, _de_vo_nghiem6, "MC")
+
+
+def _de_nghiem_nguyen6():
+    a = random.choice([-2, -1, 1, 2])
+    x1 = random.randint(-7, 5)
+    x2 = x1 + random.randint(3, 9)
+    chat = random.choice([True, False])
+    dau = {(True, True): "<", (True, False): r"\le", (False, True): ">", (False, False): r"\ge"}[(a > 0, chat)]
+    lon = random.choice([True, False])
+    kq = (x2 - chat) if lon else (x1 + chat)
+    kia = (x2 if chat else x2 - 1) if lon else (x1 if chat else x1 + 1)
+    tt = _tam_thuc(a, -a * (x1 + x2), a * x1 * x2)
+    S = (r"\left(%d;\ %d\right)" if chat else r"\left[%d;\ %d\right]") % (x1, x2)
+    return dict(dan=r"Tìm nghiệm nguyên %s nhất của bất phương trình $%s %s 0$." % ("lớn" if lon else "nhỏ", tt, dau),
+                mc="", sa="", kq=kq, nh=_nhieu6(kq, [(kia, 2), (x1 + chat if lon else x2 - chat, None), (-kq, None)],
+                                               lambda t: kq + 2 * t),
+                giai=r"Tam thức $%s$ có hai nghiệm $x_1 = %d$, $x_2 = %d$ và $a = %d %s 0$." % (
+                    tt, x1, x2, a, ">" if a > 0 else "<") + "\\\\\n"
+                     r"Tập nghiệm của bất phương trình là $S = %s$." % S + "\\\\\n"
+                     r"Nghiệm nguyên %s nhất là $%d$." % ("lớn" if lon else "nhỏ", kq))
+
+
+def L10_C6_B17_TH101_SA_A_02(socau):
+    r"""Trả lời ngắn: nghiệm nguyên lớn nhất (nhỏ nhất) của bất phương trình bậc hai."""
+    return _ra6(socau, _de_nghiem_nguyen6, "SA")
+
+
+def _de_chuyen_ve6(mc):
+    """Bất phương trình phải chuyển vế: ax^2 + bx + c (dấu) px + q."""
+    a = random.choice([-1, 1, 2])
+    x1 = random.randint(-6, 4)
+    x2 = x1 + random.randint(3, 8)
+    p, q = random.choice([v for v in range(-6, 7) if v]), random.choice([v for v in range(-9, 10) if v])
+    b, c = -a * (x1 + x2), a * x1 * x2
+    b1, c1 = b + p, c + q
+    if b1 == 0 or c1 == 0 or b == 0 or abs(b1) > 15 or abs(c1) > 40:
+        return _de_chuyen_ve6(mc)
+    trong = True if not mc else random.choice([True, False])
+    chat = random.choice([True, False])
+    nho = trong == (a > 0)
+    dau = ("<" if chat else r"\le") if nho else (">" if chat else r"\ge")
+    vp = _tam_thuc_bac_nhat6(p, q)
+
+    def tap(trong, chat):
+        if trong:
+            return (r"\left(%d;\ %d\right)" if chat else r"\left[%d;\ %d\right]") % (x1, x2)
+        return (r"\left(-\infty;\ %d\right) \cup \left(%d;\ +\infty\right)" if chat else
+                r"\left(-\infty;\ %d\right] \cup \left[%d;\ +\infty\right)") % (x1, x2)
+    de = "$%s %s %s$" % (_tam_thuc(a, b1, c1), dau, vp)
+    giai = (r"$%s %s %s \Leftrightarrow %s %s 0$." % (_tam_thuc(a, b1, c1), dau, vp, _tam_thuc(a, b, c), dau) + "\\\\\n"
+            r"Tam thức $%s$ có hai nghiệm $x_1 = %d$, $x_2 = %d$ và $a = %d %s 0$." % (
+                _tam_thuc(a, b, c), x1, x2, a, ">" if a > 0 else "<") + "\\\\\n"
+            r"Vậy tập nghiệm của bất phương trình là $S = %s$." % tap(trong, chat))
+    if mc:
+        return dict(dan=r"Tập nghiệm $S$ của bất phương trình %s là" % de, mc="", sa="", tho=True, giai=giai,
+                    kq="$S = %s$" % tap(trong, chat),
+                    nh=[("$S = %s$" % tap(not trong, chat), 1), ("$S = %s$" % tap(trong, not chat), 2),
+                        ("$S = %s$" % tap(not trong, not chat), 1)])
+    lo, hi = (x1 + 1, x2 - 1) if chat else (x1, x2)
+    kq = hi - lo + 1
+    return dict(dan=r"Bất phương trình %s có bao nhiêu nghiệm nguyên?" % de, mc="", sa="", kq=kq,
+                nh=_nhieu6(kq, [(x2 - x1 + 1 if chat else x2 - x1 - 1, 2), (x2 - x1, 5)], lambda t: kq + 2 + t),
+                giai=giai + "\\\\\n" r"Các nghiệm nguyên: $%s$, có $%d$ số." % (
+                    r";\ ".join(str(v) for v in range(lo, hi + 1)), kq))
+
+
+def L10_C6_B17_TH101_MC_A_03(socau, dang=1):
+    r"""Bất phương trình bậc hai phải chuyển vế mới về dạng chuẩn."""
+    return _ra6(socau, lambda: _de_chuyen_ve6(True), "MC")
+
+
+def L10_C6_B17_TH101_SA_A_03(socau):
+    r"""Trả lời ngắn: số nghiệm nguyên của bất phương trình phải chuyển vế (cặp với MC_A_03)."""
+    return _ra6(socau, lambda: _de_chuyen_ve6(False), "SA")
+
+
+# ---------------------------------------------------------------------- TH102
+def _parabol_cat_ox6():
+    a, h = random.choice([1, -1]), random.choice([1, 2])
+    xi = random.randint(-3, 3)
+    return a, xi, -a * h * h, xi - h, xi + h
+
+
+def _de_do_thi_bpt6(mc):
+    a, xi, yi, x1, x2 = _parabol_cat_ox6()
+    chat = random.choice([True, False])
+    trong = random.choice([True, False]) if mc else True
+    nho = trong == (a > 0)
+    dau = ("<" if chat else r"\le") if nho else (">" if chat else r"\ge")
+
+    def tap(trong, chat):
+        if trong:
+            return (r"\left(%d;\ %d\right)" if chat else r"\left[%d;\ %d\right]") % (x1, x2)
+        return (r"\left(-\infty;\ %d\right) \cup \left(%d;\ +\infty\right)" if chat else
+                r"\left(-\infty;\ %d\right] \cup \left[%d;\ +\infty\right)") % (x1, x2)
+    giai = (r"Nghiệm của bất phương trình $f(x) %s 0$ là hoành độ các điểm của đồ thị nằm phía %s trục hoành%s." % (
+        dau, "dưới" if nho else "trên", "" if chat else " hoặc nằm trên trục hoành") + "\\\\\n"
+        r"Đồ thị cắt trục hoành tại $x = %d$ và $x = %d$." % (x1, x2) + "\\\\\n"
+        r"Nhìn hình, tập nghiệm là $S = %s$." % tap(trong, chat))
+    dan = r"Hàm số bậc hai $y = f(x)$ có đồ thị như hình vẽ. "
+    hinh = _hinh_parabol_luoi(a, xi, yi)
+    if mc:
+        return dict(dan=dan + r"Tập nghiệm $S$ của bất phương trình $f(x) %s 0$ là" % dau, mc="", sa="", tho=True, hinh=hinh,
+                    kq="$S = %s$" % tap(trong, chat), giai=giai,
+                    nh=[("$S = %s$" % tap(not trong, chat), 3), ("$S = %s$" % tap(trong, not chat), 2),
+                        ("$S = %s$" % tap(not trong, not chat), 3)])
+    lo, hi = (x1 + 1, x2 - 1) if chat else (x1, x2)
+    kq = hi - lo + 1
+    return dict(dan=dan + r"Bất phương trình $f(x) %s 0$ có bao nhiêu nghiệm nguyên?" % dau, mc="", sa="", kq=kq, hinh=hinh,
+                nh=_nhieu6(kq, [(x2 - x1 + 1 if chat else x2 - x1 - 1, 2), (x2 - x1, 1)], lambda t: kq + 2 + t),
+                giai=giai + "\\\\\n" r"Các nghiệm nguyên: $%s$, có $%d$ số." % (
+                    r";\ ".join(str(v) for v in range(lo, hi + 1)), kq))
+
+
+def L10_C6_B17_TH102_MC_A_02(socau, dang=1):
+    r"""Đọc tập nghiệm từ đồ thị có lưới, không cho công thức, cả dấu $\le$, $\ge$."""
+    return _ra6(socau, lambda: _de_do_thi_bpt6(True), "MC")
+
+
+def L10_C6_B17_TH102_SA_A_02(socau):
+    r"""Trả lời ngắn: số nghiệm nguyên đọc từ đồ thị, không cho công thức (cặp với MC_A_02)."""
+    return _ra6(socau, lambda: _de_do_thi_bpt6(False), "SA")
+
+
+def _de_tiep_xuc6():
+    """Parabol tiếp xúc hoặc không cắt trục hoành."""
+    a, xi = random.choice([1, -1]), random.choice([-3, -2, -1, 1, 2, 3])
+    yi = random.choice([0, 0, a * 1, a * 2])
+    dau = random.choice(["<", r"\le", ">", r"\ge"])
+    R, rong, mot, bo = (r"$S = \mathbb{R}$", r"$S = \varnothing$", r"$S = \left\{%d\right\}$" % xi,
+                        r"$S = \mathbb{R} \setminus \left\{%d\right\}$" % xi)
+    cung = (dau in (">", r"\ge")) == (a > 0)       # bất phương trình lấy phía có đồ thị
+    chat = dau in ("<", ">")
+    if yi:
+        kq = R if cung else rong
+        vi_tri = r"Đồ thị nằm hoàn toàn phía %s trục hoành nên $f(x) %s 0$ với mọi $x \in \mathbb{R}$." % (
+            ("trên", ">") if a > 0 else ("dưới", "<"))
+    else:
+        kq = (bo if chat else R) if cung else (rong if chat else mot)
+        vi_tri = (r"Đồ thị tiếp xúc với trục hoành tại $x = %d$, các điểm còn lại đều nằm phía %s trục hoành: $f(%d) = 0$ và "
+                  r"$f(x) %s 0$ với mọi $x \ne %d$." % (xi, "trên" if a > 0 else "dưới", xi, ">" if a > 0 else "<", xi))
+    return dict(dan=r"Hàm số bậc hai $y = f(x)$ có đồ thị như hình vẽ. Tập nghiệm $S$ của bất phương trình $f(x) %s 0$ là" % dau,
+                mc="", sa="", kq=kq, nh=[(t, 4) for t in (R, rong, mot, bo) if t != kq], tho=True,
+                hinh=_hinh_parabol_luoi(a, xi, yi, 4), giai=vi_tri + "\\\\\n" + r"Vậy %s." % kq)
+
+
+def L10_C6_B17_TH102_MC_A_03(socau, dang=1):
+    r"""Đọc tập nghiệm khi parabol tiếp xúc hoặc không cắt trục hoành."""
+    return _ra6(socau, _de_tiep_xuc6, "MC")
+
+
+# ---------------------------------------------------------------------- VD103
+def _de_manh_vuon6(mc):
+    r = random.randint(3, 15)
+    s = random.choice([v for v in range(2 * r + 4, 2 * r + 24)])
+    S, d = r * (s - r), s - r
+    dan = (r"Một mảnh vườn hình chữ nhật có chu vi $%d$ m và diện tích không nhỏ hơn $%d$ m$^2$." % (2 * s, S))
+    giai = (r"Gọi $x$ (m) là độ dài một cạnh $\left(0 < x < %d\right)$, cạnh kia dài $%d - x$ (m)." % (s, s) + "\\\\\n"
+            r"Theo đề bài: $x\left(%d - x\right) \ge %d \Leftrightarrow -x^2 + %dx - %d \ge 0$." % (s, S, s, S) + "\\\\\n"
+            r"Tam thức $-x^2 + %dx - %d$ có hai nghiệm $%d$ và $%d$, hệ số $a = -1 < 0$ nên $%d \le x \le %d$."
+            % (s, S, r, d, r, d))
+    if mc:
+        return dict(dan=dan + r" Gọi $x$ (m) là độ dài một cạnh của mảnh vườn. Tất cả các giá trị có thể của $x$ là", mc="",
+                    sa="", kq=r"$%d \le x \le %d$" % (r, d), tho=True, giai=giai,
+                    nh=[(r"$%d < x < %d$" % (r, d), 5), (r"$0 < x \le %d$ hoặc $%d \le x < %d$" % (r, d, s), 4),
+                        (r"$0 < x \le %d$" % d, 1)])
+    return dict(dan=dan + r" Hỏi mỗi cạnh của mảnh vườn dài ít nhất bao nhiêu mét?", mc="", sa="", kq=r,
+                nh=_nhieu6(r, [(d, 1), (s, None), (d - r, 1)], lambda t: r + t),
+                giai=giai + "\\\\\n" r"Vậy mỗi cạnh dài ít nhất $%d$ m." % r)
+
+
+def L10_C6_B17_VD103_MC_B_01(socau, dang=1):
+    r"""Kích thước mảnh vườn biết chu vi và diện tích tối thiểu (VD)."""
+    return _ra6(socau, lambda: _de_manh_vuon6(True), "MC")
+
+
+def L10_C6_B17_VD103_SA_B_01(socau):
+    r"""Trả lời ngắn - cạnh nhỏ nhất của mảnh vườn (VD, cặp với MC_B)."""
+    return _ra6(socau, lambda: _de_manh_vuon6(False), "SA")
+
+
+def _bo_loi_nhuan6():
+    """Giá vốn v, bán giá x thì bán được A - Bx chiếc; lợi nhuận >= L khi r1 <= x <= r2."""
+    B, v = random.choice([2, 4, 5, 10]), random.randint(8, 20)
+    r1 = v + random.randint(2, 6)
+    r2 = r1 + random.choice([4, 6, 8, 10])
+    return B, v, r1, r2, B * (r1 + r2 - v), B * (r1 - v) * (r2 - v)
+
+
+def _loi_dan_banh6(B, v, A):
+    return (r"Một tiệm bánh làm mỗi chiếc bánh hết $%d$ nghìn đồng. Nếu bán mỗi chiếc với giá $x$ nghìn đồng thì mỗi ngày tiệm "
+            r"bán được $%d - %dx$ chiếc." % (v, A, B))
+
+
+def _giai_loi_nhuan6(B, v, r1, r2, A, L):
+    b, c = A + B * v, -A * v
+    return (r"Bán một chiếc bánh lãi $x - %d$ (nghìn đồng) nên lợi nhuận mỗi ngày là" % v + "\\\\\n"
+            r"$y = \left(x - %d\right)\left(%d - %dx\right) = %s$ (nghìn đồng)." % (v, A, B, _tam_thuc(-B, b, c)),
+            r"$y \ge %d \Leftrightarrow %s \ge 0$." % (L, _tam_thuc(-B, b, c - L)) + "\\\\\n"
+            r"Tam thức có hai nghiệm $x = %d$ và $x = %d$, hệ số $a = -%d < 0$ nên $%d \le x \le %d$."
+            % (r1, r2, B, r1, r2))
+
+
+def _de_loi_nhuan6(mc):
+    B, v, r1, r2, A, L = _bo_loi_nhuan6()
+    g1, g2 = _giai_loi_nhuan6(B, v, r1, r2, A, L)
+    dan = _loi_dan_banh6(B, v, A)
+    if mc:
+        return dict(dan=dan + r" Để lợi nhuận mỗi ngày không thấp hơn $%d$ nghìn đồng thì giá bán $x$ phải thoả mãn" % L,
+                    mc="", sa="", kq=r"$%d \le x \le %d$" % (r1, r2), tho=True, giai=g1 + "\\\\\n" + g2,
+                    nh=[(r"$%d < x < %d$" % (r1, r2), 5), (r"$x \le %d$ hoặc $x \ge %d$" % (r1, r2), 4), (r"$x \ge %d$" % r1, 1)])
+    return dict(dan=dan + r" Để lợi nhuận mỗi ngày không thấp hơn $%d$ nghìn đồng thì giá bán mỗi chiếc bánh cao nhất là bao "
+                r"nhiêu nghìn đồng?" % L, mc="", sa="", kq=r2,
+                nh=_nhieu6(r2, [(r1, 1), ((r1 + r2) // 2, None), (r2 - v, 3)], lambda t: r2 + t),
+                giai=g1 + "\\\\\n" + g2 + "\\\\\n" r"Vậy giá bán cao nhất là $%d$ nghìn đồng." % r2)
+
+
+def L10_C6_B17_VD103_MC_C_01(socau, dang=1):
+    r"""Khoảng giá bán để lợi nhuận không thấp hơn mức cho trước (VDC)."""
+    return _ra6(socau, lambda: _de_loi_nhuan6(True), "MC")
+
+
+def L10_C6_B17_VD103_SA_C_01(socau):
+    r"""Trả lời ngắn - giá bán cao nhất để đạt lợi nhuận cho trước (VDC, cặp với MC_C)."""
+    return _ra6(socau, lambda: _de_loi_nhuan6(False), "SA")
+
+
+def L10_C6_B17_VD103_TL_B_01(socau, dong=1):
+    r"""Tự luận hai ý - tiệm bánh: a) (VD) lập công thức lợi nhuận, b) (VDC) khoảng giá bán."""
+    cau, da_co = "", set()
+    while len(da_co) < socau:
+        t = _bo_loi_nhuan6()
+        if t in da_co:
+            continue
+        da_co.add(t)
+        B, v, r1, r2, A, L = t
+        g1, g2 = _giai_loi_nhuan6(*t)
+        ys = [(r"Viết công thức tính lợi nhuận $y$ (nghìn đồng) mỗi ngày của tiệm theo $x$.",
+               "y = %s" % _tam_thuc(-B, A + B * v, -A * v), g1),
+              (r"Giá bán $x$ nằm trong khoảng nào thì lợi nhuận mỗi ngày không thấp hơn $%d$ nghìn đồng?" % L,
+               r"%d \le x \le %d" % (r1, r2), g2 + "\\\\\n"
+               r"Vậy giá bán mỗi chiếc bánh từ $%d$ nghìn đồng đến $%d$ nghìn đồng." % (r1, r2))]
+        cau += TL_answer_text(_loi_dan_banh6(B, v, A), ys, 0, 0, dong)
+    return cau
+
+
+# ---------------------------------------------------------------------- BÀI 18: TH104, TH105
+def _tap6(ds):
+    return r"$S = \left\{%s\right\}$" % r";\ ".join("%d" % x for x in ds) if ds else r"$S = \varnothing$"
+
+
+def _nhieu_nghiem6(hq, that):
+    """Nhiễu của câu tìm tập nghiệm: quên thử lại, loại nhầm, đổi dấu."""
+    ds = [(_tap6(hq), 1)]
+    loai_ = [x for x in hq if x not in that]
+    if loai_ and that:
+        ds += [(_tap6(loai_), 2), (_tap6([]), 2)]
+    else:
+        ds += [(_tap6([hq[0]]), 2), (_tap6([hq[1]]), 2), (_tap6([]), 2)]
+    ds.append((_tap6(sorted(-x for x in hq)), 3))
+    return _nhieu6(_tap6(that), ds)
+
+
+def _pt_hai_tam_thuc6(so_nghiem=None):
+    """sqrt(P) = sqrt(Q), P, Q đều bậc hai, P - Q = k(x - r1)(x - r2). Trả (P, Q, hiệu, [r1, r2], nghiệm thật)."""
+    while True:
+        r1 = random.randint(-6, 5)
+        r2 = r1 + random.randint(1, 7)
+        k = random.choice([-2, -1, 1, 2])
+        q = (random.choice([-2, -1, 1, 2]), random.randint(-6, 6), random.randint(-9, 9))
+        h = (k, -k * (r1 + r2), k * r1 * r2)
+        p = tuple(u + v for u, v in zip(q, h))
+        if 0 in (p[0], q[1], q[2], p[1], p[2], h[1], h[2]) or max(map(abs, p + q)) > 20:
+            continue
+        f = {x: q[0] * x * x + q[1] * x + q[2] for x in (r1, r2)}
+        that = [x for x in (r1, r2) if f[x] >= 0]
+        if so_nghiem is None and not that:
+            continue
+        if so_nghiem is not None and len(that) != so_nghiem:
+            continue
+        return p, q, h, [r1, r2], that, f
+
+
+def _giai_hai_can6(p, q, h, hq, that, f):
+    return (r"Bình phương hai vế: $%s = %s \Leftrightarrow %s = 0 \Leftrightarrow x = %d$ hoặc $x = %d$."
+            % (_tam_thuc(*p), _tam_thuc(*q), _tam_thuc(*h), hq[0], hq[1]) + "\\\\\n"
+            r"Thử lại, giá trị của $%s$ tại từng nghiệm:" % _tam_thuc(*q) + "\\\\\n"
+            + "\\\\\n".join(r"$\bullet$ $x = %d$: bằng $%s$ nên %s." % (
+                x, "%d %s 0" % (f[x], ">" if f[x] > 0 else "<") if f[x] else "0", "nhận" if f[x] >= 0 else "loại")
+                for x in hq))
+
+
+def _de_hai_can6(mc):
+    t = _pt_hai_tam_thuc6()
+    p, q, h, hq, that, f = t
+    pt = r"\sqrt{%s} = \sqrt{%s}" % (_tam_thuc(*p), _tam_thuc(*q))
+    if mc:
+        return dict(dan=r"Tập nghiệm $S$ của phương trình $%s$ là" % pt, mc="", sa="", kq=_tap6(that), tho=True,
+                    nh=_nhieu_nghiem6(hq, that), giai=_giai_hai_can6(*t) + "\\\\\n" r"Vậy %s." % _tap6(that))
+    kq = max(that)
+    khac = min(hq) if kq == hq[1] else hq[1]
+    return dict(dan=r"Tìm nghiệm lớn nhất của phương trình $%s$." % pt, mc="", sa="", kq=kq,
+                nh=_nhieu6(kq, [(khac, 1 if khac not in that else None), (-kq, 3), (hq[0] + hq[1], None)], lambda u: kq + u),
+                giai=_giai_hai_can6(*t) + "\\\\\n" r"Vậy nghiệm lớn nhất của phương trình là $x = %d$." % kq)
+
+
+def L10_C6_B18_TH104_MC_A_02(socau, dang=1):
+    r"""Hai căn bằng nhau, cả hai biểu thức dưới dấu căn đều là tam thức bậc hai: tìm tập nghiệm."""
+    return _ra6(socau, lambda: _de_hai_can6(True), "MC")
+
+
+def L10_C6_B18_TH104_SA_A_02(socau):
+    r"""Trả lời ngắn: nghiệm lớn nhất của phương trình hai căn bằng nhau (cặp với MC_A_02)."""
+    return _ra6(socau, lambda: _de_hai_can6(False), "SA")
+
+
+def _nh_so_nghiem6(kq):
+    return [(v, (1 if v > kq else 2)) for v in (0, 1, 2) if v != kq] + [(3, None)]
+
+
+def _de_so_nghiem_hai_can6():
+    kq = random.choice([0, 1, 1, 2])
+    t = _pt_hai_tam_thuc6(kq)
+    pt = r"\sqrt{%s} = \sqrt{%s}" % (_tam_thuc(*t[0]), _tam_thuc(*t[1]))
+    return dict(dan=r"Số nghiệm của phương trình $%s$ " % pt, mc="là", sa="bằng bao nhiêu?", kq=kq, nh=_nh_so_nghiem6(kq),
+                giai=_giai_hai_can6(*t) + "\\\\\n" + (r"Vậy phương trình có $%d$ nghiệm." % kq if kq else
+                                                      r"Vậy phương trình vô nghiệm, số nghiệm bằng $0$."))
+
+
+def L10_C6_B18_TH104_MC_A_03(socau, dang=1):
+    r"""Số nghiệm của phương trình hai căn bằng nhau (có trường hợp vô nghiệm)."""
+    return _ra6(socau, _de_so_nghiem_hai_can6, "MC")
+
+
+def L10_C6_B18_TH104_SA_A_03(socau):
+    r"""Trả lời ngắn: số nghiệm của phương trình hai căn bằng nhau (cặp với MC_A_03)."""
+    return _ra6(socau, _de_so_nghiem_hai_can6, "SA")
+
+
+def _pt_can_nhi_thuc6(so_nghiem):
+    """sqrt(P) = dx + e, P - (dx + e)^2 = k(x - r1)(x - r2)."""
+    while True:
+        r1 = random.randint(-6, 6)
+        r2 = r1 + random.randint(1, 7)
+        d, e = random.choice([-2, -1, 1, 1, 2]), random.choice([v for v in range(-7, 8) if v])
+        k = random.choice([-3, -2, 1, 2, 3])
+        p = (d * d + k, 2 * d * e - k * (r1 + r2), e * e + k * r1 * r2)
+        if 0 in p or max(map(abs, p)) > 25 or r1 + r2 == 0 or r1 * r2 == 0:
+            continue
+        f = {x: d * x + e for x in (r1, r2)}
+        that = [x for x in (r1, r2) if f[x] >= 0]
+        if len(that) != so_nghiem:
+            continue
+        h = (k, -k * (r1 + r2), k * r1 * r2)
+        return p, d, e, h, [r1, r2], that, f
+
+
+def _giai_can_nhi_thuc6(p, d, e, h, hq, that, f):
+    vp = _tam_thuc_bac_nhat6(d, e)
+    return (r"Bình phương hai vế: $%s = \left(%s\right)^2 \Leftrightarrow %s = 0 \Leftrightarrow x = %d$ hoặc $x = %d$."
+            % (_tam_thuc(*p), vp, _tam_thuc(*h), hq[0], hq[1]) + "\\\\\n"
+            r"Vế trái không âm nên vế phải $%s$ phải không âm. Thử lại:" % vp + "\\\\\n"
+            + "\\\\\n".join(r"$\bullet$ $x = %d$: vế phải bằng $%d$ nên %s." % (
+                x, f[x], "nhận" if f[x] >= 0 else "loại") for x in hq))
+
+
+def _de_can_nhi_thuc6(mc):
+    """Phương trình phải chuyển vế: sqrt(P) - dx = e (hoặc sqrt(P) - e = dx), đúng một nghiệm."""
+    t = _pt_can_nhi_thuc6(1)
+    p, d, e, h, hq, that, f = t
+    can = r"\sqrt{%s}" % _tam_thuc(*p)
+    dx = {1: "x", -1: "-x"}.get(d, "%dx" % d)
+    if random.choice([True, False]):
+        pt = "%s %s %s = %d" % (can, "-" if d > 0 else "+", dx.lstrip("-"), e)
+    else:
+        pt = "%s %s %d = %s" % (can, "-" if e > 0 else "+", abs(e), dx)
+    giai = (r"$%s \Leftrightarrow %s = %s$." % (pt, can, _tam_thuc_bac_nhat6(d, e)) + "\\\\\n" + _giai_can_nhi_thuc6(*t))
+    if mc:
+        return dict(dan=r"Tập nghiệm $S$ của phương trình $%s$ là" % pt, mc="", sa="", kq=_tap6(that), tho=True,
+                    nh=_nhieu_nghiem6(hq, that), giai=giai + "\\\\\n" r"Vậy %s." % _tap6(that))
+    kq = that[0]
+    loai_ = [x for x in hq if x != kq][0]
+    return dict(dan=r"Tìm nghiệm của phương trình $%s$." % pt, mc="", sa="", kq=kq,
+                nh=_nhieu6(kq, [(loai_, 4), (-kq, 3), (hq[0] + hq[1], None)], lambda u: kq + u),
+                giai=giai + "\\\\\n" r"Vậy phương trình có nghiệm $x = %d$." % kq)
+
+
+def L10_C6_B18_TH105_MC_A_02(socau, dang=1):
+    r"""Phương trình chứa căn phải chuyển vế về dạng $\sqrt{ax^2+bx+c} = dx+e$: tìm tập nghiệm."""
+    return _ra6(socau, lambda: _de_can_nhi_thuc6(True), "MC")
+
+
+def L10_C6_B18_TH105_SA_A_02(socau):
+    r"""Trả lời ngắn: nghiệm của phương trình chứa căn phải chuyển vế (cặp với MC_A_02)."""
+    return _ra6(socau, lambda: _de_can_nhi_thuc6(False), "SA")
+
+
+def _de_so_nghiem_nhi_thuc6():
+    kq = random.choice([0, 1, 1, 2])
+    t = _pt_can_nhi_thuc6(kq)
+    pt = r"\sqrt{%s} = %s" % (_tam_thuc(*t[0]), _tam_thuc_bac_nhat6(t[1], t[2]))
+    return dict(dan=r"Số nghiệm của phương trình $%s$ " % pt, mc="là", sa="bằng bao nhiêu?", kq=kq, nh=_nh_so_nghiem6(kq),
+                giai=_giai_can_nhi_thuc6(*t) + "\\\\\n" + (r"Vậy phương trình có $%d$ nghiệm." % kq if kq else
+                                                           r"Vậy phương trình vô nghiệm, số nghiệm bằng $0$."))
+
+
+def L10_C6_B18_TH105_MC_A_03(socau, dang=1):
+    r"""Số nghiệm của phương trình căn bằng nhị thức (có trường hợp vô nghiệm)."""
+    return _ra6(socau, _de_so_nghiem_nhi_thuc6, "MC")
+
+
+def _de_he_tuong_duong6():
+    t = _pt_can_nhi_thuc6(1)
+    while t[6][t[5][0]] in (0, 1):        # khi đó hệ quên bình phương vẫn ra đúng nghiệm nên nhiễu không còn sai
+        t = _pt_can_nhi_thuc6(1)
+    f, g = _tam_thuc(*t[0]), _tam_thuc_bac_nhat6(t[1], t[2])
+    vuong = r"\left(%s\right)^2" % g
+
+    def he(u, v):
+        return r"$\begin{cases} %s \\ %s \end{cases}$" % (u, v)
+    return dict(dan=r"Phương trình $\sqrt{%s} = %s$ tương đương với hệ nào sau đây?" % (f, g), mc="", sa="", tho=True,
+                kq=he(r"%s \ge 0" % g, "%s = %s" % (f, vuong)),
+                nh=[(he(r"%s \ge 0" % f, "%s = %s" % (f, vuong)), 4), (he(r"%s \ge 0" % g, "%s = %s" % (f, g)), 5),
+                    (he(r"%s \le 0" % g, "%s = %s" % (f, vuong)), 4)],
+                giai=r"Vế trái là căn bậc hai nên không âm, do đó vế phải phải không âm: $%s \ge 0$." % g + "\\\\\n"
+                     r"Khi đó bình phương hai vế ta được phương trình tương đương $%s = %s$." % (f, vuong) + "\\\\\n"
+                     r"Không cần thêm điều kiện $%s \ge 0$ vì biểu thức này bằng một bình phương nên đã không âm." % f)
+
+
+def L10_C6_B18_TH105_MC_B_01(socau, dang=1):
+    r"""Chọn hệ tương đương với phương trình $\sqrt{ax^2+bx+c} = dx+e$."""
+    return _ra6(socau, _de_he_tuong_duong6, "MC")
+
+
+# ---------------------------------------------------------------------- TỰ LUẬN HAI Ý, HAI ĐƠN VỊ KIẾN THỨC
+def _tl6(socau, ham_de, dong):
+    cau, da_co = "", set()
+    while len(da_co) < socau:
+        debai, ys = ham_de()
+        if (debai, ys[0][0], ys[1][0]) in da_co:
+            continue
+        da_co.add((debai, ys[0][0], ys[1][0]))
+        cau += TL_answer_text(debai, ys, 0, 0, dong)
+    return cau
+
+
+def _y_giai_bpt6(a, b, c, x1, x2):
+    """Ý giải bất phương trình bậc hai có hai nghiệm nguyên."""
+    chat, nho = random.choice([True, False]), random.choice([True, False])
+    dau = ("<" if chat else r"\le") if nho else (">" if chat else r"\ge")
+    trong = nho == (a > 0)
+    if trong:
+        S = (r"\left(%d;\ %d\right)" if chat else r"\left[%d;\ %d\right]") % (x1, x2)
+    else:
+        S = (r"\left(-\infty;\ %d\right) \cup \left(%d;\ +\infty\right)" if chat else
+             r"\left(-\infty;\ %d\right] \cup \left[%d;\ +\infty\right)") % (x1, x2)
+    tt = _tam_thuc(a, b, c)
+    return (r"Giải bất phương trình $%s %s 0$." % (tt, dau), "S = " + S,
+            r"Tam thức $%s$ có hai nghiệm $x_1 = %d$, $x_2 = %d$ và hệ số $a = %d %s 0$." % (
+                tt, x1, x2, a, ">" if a > 0 else "<") + "\\\\\n"
+            r"Tam thức %s dấu với $a$ khi $x$ nằm %s khoảng hai nghiệm." % (("trái", "trong") if trong else ("cùng", "ngoài"))
+            + "\\\\\n" r"Vậy tập nghiệm của bất phương trình là $S = %s$." % S)
+
+
+def _de_tl_bbt_can6():
+    a, b, c, xi, yi = _bac_hai_dinh6()
+    t = _pt_can_nhi_thuc6(1)
+    cuc = "nhỏ" if a > 0 else "lớn"
+    pt = r"\sqrt{%s} = %s" % (_tam_thuc(*t[0]), _tam_thuc_bac_nhat6(t[1], t[2]))
+    return (r"Thực hiện các yêu cầu sau.",
+            [(r"Lập bảng biến thiên của hàm số $y = %s$. Từ đó tìm giá trị %s nhất của hàm số." % (_tam_thuc(a, b, c), cuc),
+              r"\text{Giá trị %s nhất bằng } %d \text{ tại } x = %d" % (cuc, yi, xi),
+              r"Hàm số có $a = %d %s 0$; đỉnh có %s, $y_I = %d$." % (a, ">" if a > 0 else "<", _giai_xi6(a, b, xi), yi)
+              + "\\\\\n" r"Bảng biến thiên:" "\\\\\n" + _hinh_bang_bien_thien(a, b, c) + "\\\\\n"
+              r"Vậy giá trị %s nhất của hàm số bằng $%d$, đạt được khi $x = %d$." % (cuc, yi, xi)),
+             (r"Giải phương trình $%s$." % pt, r"x = %d" % t[5][0],
+              _giai_can_nhi_thuc6(*t) + "\\\\\n" r"Vậy phương trình có nghiệm $x = %d$." % t[5][0])])
+
+
+def L10_C6_TH094_TH105_TL_A_01(socau, dong=1):
+    r"""Tự luận hai ý: a) lập bảng biến thiên, tìm giá trị lớn (nhỏ) nhất; b) giải phương trình chứa căn."""
+    return _tl6(socau, _de_tl_bbt_can6, dong)
+
+
+def _de_tl_do_thi_bpt6():
+    while True:
+        a, h, xi = random.choice([1, -1]), random.choice([1, 2]), random.choice([-3, -2, -1, 1, 2, 3])
+        x1, x2, yi = xi - h, xi + h, -a * h * h
+        b, c = -2 * a * xi, a * x1 * x2
+        if c:
+            break
+    cac = [(x, a * x * x + b * x + c) for x in range(xi - 2, xi + 3)]
+    return (r"Cho hàm số $y = %s$." % _tam_thuc(a, b, c),
+            [(r"Vẽ đồ thị của hàm số.", r"\text{Parabol có đỉnh } I\left(%d;\ %d\right)" % (xi, yi),
+              r"Đồ thị là parabol có đỉnh $I\left(%d;\ %d\right)$, trục đối xứng $x = %d$, bề lõm quay %s." % (
+                  xi, yi, xi, "lên trên" if a > 0 else "xuống dưới") + "\\\\\n"
+              r"Parabol đi qua các điểm: %s." % ", ".join(r"$\left(%d;\ %d\right)$" % t for t in cac if t[0] != xi) + "\\\\\n"
+              + _hinh_parabol_luoi(a, xi, yi)),
+             _y_giai_bpt6(a, b, c, x1, x2)])
+
+
+def L10_C6_TH095_TH101_TL_A_01(socau, dong=1):
+    r"""Tự luận hai ý: a) vẽ đồ thị hàm số bậc hai; b) giải bất phương trình bậc hai."""
+    return _tl6(socau, _de_tl_do_thi_bpt6, dong)
+
+
+def _de_tl_bpt_can6():
+    a, b, c, x1, x2 = _bo_bac_hai_dep()
+    t = _pt_hai_tam_thuc6(1)
+    pt = r"\sqrt{%s} = \sqrt{%s}" % (_tam_thuc(*t[0]), _tam_thuc(*t[1]))
+    if b == 0 or c == 0:
+        return _de_tl_bpt_can6()
+    return (r"Thực hiện các yêu cầu sau.",
+            [_y_giai_bpt6(a, b, c, x1, x2),
+             (r"Giải phương trình $%s$." % pt, r"x = %d" % t[4][0],
+              _giai_hai_can6(*t) + "\\\\\n" r"Vậy phương trình có nghiệm $x = %d$." % t[4][0])])
+
+
+def L10_C6_TH101_TH104_TL_A_01(socau, dong=1):
+    r"""Tự luận hai ý: a) giải bất phương trình bậc hai; b) giải phương trình hai căn bằng nhau."""
+    return _tl6(socau, _de_tl_bpt_can6, dong)
 
 
 # ----------------------------------------------------------------------
@@ -3079,9 +5195,11 @@ def L10_C6_B17_TH102_SA_A_01(socau):
 # "+ -3", "0x". Gói mọi hàm L10_C6_* để chuỗi trả về luôn gọn, đúng toán học.
 # ----------------------------------------------------------------------
 def _lam_sach_latex(s):
-    s = re.sub(r"(?<![\d.,^{])1x(?![A-Za-z0-9])", "x", s)
-    s = re.sub(r"(?:(?<=[x)}])|(?<=\^\d)) [+-] 0(?![\d.,A-Za-z])", "", s)
+    s = re.sub(r"(?<![\d.,^}])(?<!\^\{)1x(?![A-Za-z0-9])", "x", s)  # 29/12/2026: cả "\sqrt{1x - 2}"
+    # 29/12/2026: không bỏ "+ 0" sau số âm trong ngoặc, vd tổng (-3) + 0 + 1
+    s = re.sub(r"(?:(?<=[x}])|(?<=[^\d]\))|(?<=\^\d)) [+-] 0(?![\d.,A-Za-z])", "", s)
     s = re.sub(r" [+-] 0x(?![\^A-Za-z])", "", s)
+    s = re.sub(r"\\cdot -(\d+(?:,\d+)?)", r"\\cdot \\left(-\1\\right)", s)
     s = re.sub(r"\+ -(?=\d)", "- ", s)
     s = re.sub(r"- -(?=\d)", "+ ", s)
     return s
@@ -3225,13 +5343,13 @@ def L10_C6_TF_C_01(socau, socot=1):
                    r"Tại $x=%s$ mẫu $%s=0$." % (_f(r), ma)),
             ]
             fa = [
-                _F(r"Tập xác định của hàm số $y=%s$ là $%s=%s\setminus\{%s\}$" % (ya, _D, _R, _f(-r)),
+                _F(_ml(80, r"Tập xác định của hàm số $y=%s$ là $%s=%s\setminus\{%s\}$" % (ya, _D, _R, _f(-r))),
                    r"Mẫu bằng $0$ khi $x=%s$ nên phải loại $x=%s$, \textbf{không phải} $x=%s$." % (_f(r), _f(r), _f(-r))),
-                _F(r"Hàm số $y=%s$ xác định tại $x=%s$" % (ya, _f(r)),
+                _F(_ml(91, r"Hàm số $y=%s$ xác định tại $x=%s$" % (ya, _f(r))),
                    r"Tại $x=%s$ mẫu bằng $0$ nên hàm số \textbf{không xác định}." % _f(r)),
-                _F(r"Tập xác định của hàm số $y=%s$ là $%s=%s$" % (ya, _D, _R),
+                _F(_ml(91, r"Tập xác định của hàm số $y=%s$ là $%s=%s$" % (ya, _D, _R)),
                    r"Hàm số phân thức còn phải loại điểm làm mẫu bằng $0$, đó là $x=%s$." % _f(r)),
-                _F(r"Hàm số $y=%s$ không xác định tại $x=%s$" % (ya, _f(t)),
+                _F(_ml(3, r"Hàm số $y=%s$ không xác định tại $x=%s$" % (ya, _f(t))),
                    r"Tại $x=%s$ mẫu bằng $%s\ne0$ nên hàm số xác định." % (_f(t), _f(t - r))),
             ]
             # b) TH: căn thức bậc nhất
@@ -3254,13 +5372,13 @@ def L10_C6_TF_C_01(socau, socot=1):
                    r"Tại $x=%s$ biểu thức dưới căn bằng $%s<0$." % (_f(b0 - sg), _f(p * (b0 - sg) + q))),
             ]
             fb = [
-                _F(r"Tập xác định của hàm số $y=%s$ là $%s=%s$" % (yb, _D, dsai[0]),
+                _F(_ml(1, r"Tập xác định của hàm số $y=%s$ là $%s=%s$" % (yb, _D, dsai[0])),
                    r"Biểu thức dưới căn được phép bằng $0$ nên phải lấy cả $x=%s$: $%s=%s$." % (_f(b0), _D, dok)),
-                _F(r"Tập xác định của hàm số $y=%s$ là $%s=%s$" % (yb, _D, dsai[1]),
+                _F(_ml(92, r"Tập xác định của hàm số $y=%s$ là $%s=%s$" % (yb, _D, dsai[1])),
                    r"Giải $%s\ge0$ ra $x%s%s$ nên $%s=%s$." % (_lin(p, q), cmp_, _f(b0), _D, dok)),
-                _F(r"Tập xác định của hàm số $y=%s$ là $%s=%s$" % (yb, _D, dsai[2]),
+                _F(_ml(80, r"Tập xác định của hàm số $y=%s$ là $%s=%s$" % (yb, _D, dsai[2])),
                    r"Đầu mút của tập xác định là nghiệm của $%s=0$, tức $x=%s$ (không phải $x=%s$)." % (_lin(p, q), _f(b0), _f(-b0))),
-                _F(r"Hàm số $y=%s$ xác định tại $x=%s$" % (yb, _f(b0 - sg)),
+                _F(_ml(92, r"Hàm số $y=%s$ xác định tại $x=%s$" % (yb, _f(b0 - sg))),
                    r"Tại $x=%s$ biểu thức dưới căn bằng $%s<0$ nên hàm số không xác định." % (_f(b0 - sg), _f(p * (b0 - sg) + q))),
             ]
             # c) VD: căn chia nhị thức
@@ -3282,15 +5400,15 @@ def L10_C6_TF_C_01(socau, socot=1):
                    r"Tại $x=%s$: $%s\ge0$ và mẫu bằng $%s\ne0$." % (_f(t2), _f(p2 * t2 + q2), _f(t2 - r2))),
             ]
             fc = [
-                _F(r"Tập xác định của hàm số $y=%s$ là $%s=%s$" % (yc, _D, _half(c0, True)),
+                _F(_ml(91, r"Tập xác định của hàm số $y=%s$ là $%s=%s$" % (yc, _D, _half(c0, True))),
                    r"Còn phải loại $x=%s$ vì làm mẫu bằng $0$: $%s=%s$." % (_f(r2), _D, dok2)),
-                _F(r"Tập xác định của hàm số $y=%s$ là $%s=%s\setminus\{%s\}$" % (yc, _D, _half(c0, True, False), _f(r2)),
+                _F(_ml(1, r"Tập xác định của hàm số $y=%s$ là $%s=%s\setminus\{%s\}$" % (yc, _D, _half(c0, True, False), _f(r2))),
                    r"Tại $x=%s$ biểu thức dưới căn bằng $0$ vẫn xác định nên phải lấy cả $x=%s$." % (_f(c0), _f(c0))),
-                _F(r"Hàm số $y=%s$ xác định tại $x=%s$" % (yc, _f(r2)),
+                _F(_ml(91, r"Hàm số $y=%s$ xác định tại $x=%s$" % (yc, _f(r2))),
                    r"Tại $x=%s$ mẫu bằng $0$ nên hàm số không xác định." % _f(r2)),
-                _F(r"Tập xác định của hàm số $y=%s$ là $%s=%s\setminus\{%s\}$" % (yc, _D, _R, _f(r2)),
+                _F(_ml(92, r"Tập xác định của hàm số $y=%s$ là $%s=%s\setminus\{%s\}$" % (yc, _D, _R, _f(r2))),
                    r"Phải thêm điều kiện của căn: $x\ge%s$." % _f(c0)),
-                _F(r"Hàm số $y=%s$ không xác định tại $x=%s$" % (yc, _f(c0)),
+                _F(_ml(1, r"Hàm số $y=%s$ không xác định tại $x=%s$" % (yc, _f(c0))),
                    r"Tại $x=%s$ biểu thức dưới căn bằng $0$, mẫu bằng $%s\ne0$ nên hàm số xác định." % (_f(c0), _f(c0 - r2))),
             ]
             # d) VDC: phân thức chứa tham số m
@@ -3311,17 +5429,62 @@ def L10_C6_TF_C_01(socau, socot=1):
                    r"Với $m=%s$ mẫu là $(x-%s)^2-%s=(x-%s)(x-%s)$, bằng $0$ tại $x=%s$ hoặc $x=%s$." % (_f(m2), _f(pa), _f(s2 * s2), _f(pa - s2), _f(pa + s2), _f(pa - s2), _f(pa + s2))),
             ]
             fd = [
-                _F(r"Hàm số $y=%s$ có tập xác định là $%s$ khi và chỉ khi $m\ge%s$" % (yd, _R, _f(pa * pa)),
+                _F(_ml(91, r"Hàm số $y=%s$ có tập xác định là $%s$ khi và chỉ khi $m\ge%s$" % (yd, _R, _f(pa * pa))),
                    r"Với $m=%s$ mẫu bằng $(x-%s)^2$ triệt tiêu tại $x=%s$, nên $m=%s$ \textbf{không} thoả; điều kiện đúng là $m>%s$." % (_f(pa * pa), _f(pa), _f(pa), _f(pa * pa), _f(pa * pa))),
-                _F(r"Hàm số $y=%s$ có tập xác định là $%s$ khi và chỉ khi $m<%s$" % (yd, _R, _f(pa * pa)),
+                _F(_ml(9, r"Hàm số $y=%s$ có tập xác định là $%s$ khi và chỉ khi $m<%s$" % (yd, _R, _f(pa * pa))),
                    r"Khi $m<%s$ thì $\Delta'>0$, mẫu có nghiệm nên phải loại các điểm đó; điều kiện đúng là $m>%s$." % (_f(pa * pa), _f(pa * pa))),
-                _F(r"Với $m=%s$, hàm số $y=%s$ có tập xác định là $%s\setminus\{%s\}$" % (_f(m1), yd, _R, _f(pa)),
+                _F(_ml(9, r"Với $m=%s$, hàm số $y=%s$ có tập xác định là $%s\setminus\{%s\}$" % (_f(m1), yd, _R, _f(pa))),
                    r"Với $m=%s>%s$ mẫu luôn khác $0$ nên tập xác định là $%s$." % (_f(m1), _f(pa * pa), _R)),
-                _F(r"Với $m=%s$, hàm số $y=%s$ có tập xác định là $%s$" % (_f(pa * pa), yd, _R),
+                _F(_ml(91, r"Với $m=%s$, hàm số $y=%s$ có tập xác định là $%s$" % (_f(pa * pa), yd, _R)),
                    r"Với $m=%s$ mẫu là $(x-%s)^2=0$ tại $x=%s$ nên phải loại $x=%s$." % (_f(pa * pa), _f(pa), _f(pa), _f(pa))),
-                _F(r"Với $m=%s$, hàm số $y=%s$ có tập xác định là $%s$" % (_f(m2), yd, _R),
+                _F(_ml(91, r"Với $m=%s$, hàm số $y=%s$ có tập xác định là $%s$" % (_f(m2), yd, _R)),
                    r"Với $m=%s<%s$ thì $\Delta'>0$, mẫu bằng $0$ tại $x=%s$ và $x=%s$." % (_f(m2), _f(pa * pa), _f(pa - s2), _f(pa + s2))),
             ]
+            # THÊM 29/12/2026 (cô Lan: mỗi ý nên có nhiều hơn 3 phát biểu đúng, 3 phát biểu sai)
+            nho6 = -((-b0.numerator) // b0.denominator) if right else b0.numerator // b0.denominator
+            cucn = "nhỏ" if right else "lớn"
+            dem6 = r2 + 2 - c0
+            hrm = 10 - pa * pa
+            _nd6y(sa, fa,
+                  mot_cach(r"Điều kiện xác định của hàm số $y=%s$ là $x\ne%s$ || Hàm số $y=%s$ có điều kiện xác định $x\ne%s$") % (ya, _f(r),),
+                  [_ml(80, mot_cach(r"Điều kiện xác định của hàm số $y=%s$ là $x\ne%s$ || Hàm số $y=%s$ có điều kiện xác định $x\ne%s$") % (ya, _f(-r),))] if list(map(str, (ya, _f(-r),))) != list(map(str, (ya, _f(r),))) else [],
+                  r"Mẫu $%s\ne0\Leftrightarrow x\ne%s$." % (ma, _f(r),))
+            _nd6y(sa, fa,
+                  mot_cach(r"Có đúng một số thực không thuộc tập xác định của hàm số $y=%s$ || Tập xác định của hàm số $y=%s$ là tập các số thực bỏ đi đúng một số") % (ya,),
+                  [_ml(91, mot_cach(r"Mọi số thực đều thuộc tập xác định của hàm số $y=%s$ || Không có số thực nào bị loại khỏi tập xác định của hàm số $y=%s$") % (ya,))],
+                  r"Chỉ có $x=%s$ làm mẫu bằng $0$." % (_f(r),))
+            _nd6y(sa, fa,
+                  r"Hàm số $y=%s$ xác định trên khoảng $(%s;+\infty)$" % (ya, _f(r),),
+                  [_ml(91, r"Hàm số $y=%s$ xác định trên khoảng $(%s;+\infty)$" % (ya, _f(r - 1),))] if list(map(str, (ya, _f(r - 1),))) != list(map(str, (ya, _f(r),))) else [],
+                  r"Khoảng đã cho nằm trong tập xác định khi và chỉ khi nó không chứa $x=%s$." % (_f(r),))
+            _nd6y(sb, fb,
+                  mot_cach(r"Điều kiện xác định của hàm số $y=%s$ là $%s\ge0$ || Hàm số $y=%s$ có điều kiện xác định $%s\ge0$") % (yb, _lin(p, q),),
+                  [_ml(1, mot_cach(r"Điều kiện xác định của hàm số $y=%s$ là $%s>0$ || Hàm số $y=%s$ có điều kiện xác định $%s>0$") % (yb, _lin(p, q),))],
+                  r"Biểu thức dưới căn bậc hai phải không âm; nó được phép bằng $0$ tại $x=%s$." % (_f(b0),))
+            _nd6y(sb, fb,
+                  r"Số nguyên %s nhất thuộc tập xác định của hàm số $y=%s$ là $%s$" % (cucn, yb, _f(nho6),),
+                  [_ml(92, r"Số nguyên %s nhất thuộc tập xác định của hàm số $y=%s$ là $%s$" % (cucn, yb, _f(nho6 - sg),))] if list(map(str, (cucn, yb, _f(nho6 - sg),))) != list(map(str, (cucn, yb, _f(nho6),))) else [],
+                  r"Tập xác định là $%s$." % (dok,))
+            _nd6y(sb, fb,
+                  mot_cach(r"Mọi số thuộc khoảng $%s$ đều thuộc tập xác định của hàm số $y=%s$ || Khoảng $%s$ là một tập con của tập xác định của hàm số $y=%s$") % (_half(b0, right, False), yb,),
+                  [_ml(92, mot_cach(r"Mọi số thuộc khoảng $%s$ đều thuộc tập xác định của hàm số $y=%s$ || Khoảng $%s$ là một tập con của tập xác định của hàm số $y=%s$") % (_half(b0, not right, False), yb,))] if list(map(str, (_half(b0, not right, False), yb,))) != list(map(str, (_half(b0, right, False), yb,))) else [],
+                  r"Tập xác định là $%s$." % (dok,))
+            _nd6y(sc, fc,
+                  mot_cach(r"Điều kiện xác định của hàm số $y=%s$ là $x\ge%s$ và $x\ne%s$ || Hàm số $y=%s$ có điều kiện xác định $x\ge%s$ và $x\ne%s$") % (yc, _f(c0), _f(r2),),
+                  [_ml(1, mot_cach(r"Điều kiện xác định của hàm số $y=%s$ là $x>%s$ và $x\ne%s$ || Hàm số $y=%s$ có điều kiện xác định $x>%s$ và $x\ne%s$") % (yc, _f(c0), _f(r2),))],
+                  r"Cần $%s\ge0$ và $%s\ne0$." % (_lin(p2, q2), _lin(1, -r2),))
+            _nd6y(sc, fc,
+                  r"Trong đoạn $[%s;%s]$ có đúng $%d$ số nguyên thuộc tập xác định của hàm số $y=%s$" % (_f(c0 - 2), _f(r2 + 2), dem6, yc,),
+                  [_ml(91, r"Trong đoạn $[%s;%s]$ có đúng $%d$ số nguyên thuộc tập xác định của hàm số $y=%s$" % (_f(c0 - 2), _f(r2 + 2), dem6 + 1, yc,))] if list(map(str, (_f(c0 - 2), _f(r2 + 2), dem6 + 1, yc,))) != list(map(str, (_f(c0 - 2), _f(r2 + 2), dem6, yc,))) else [],
+                  r"Đó là các số nguyên từ $%s$ đến $%s$, trừ số $%s$." % (_f(c0), _f(r2 + 2), _f(r2),))
+            _nd6y(sd, fd,
+                  mot_cach(r"Có đúng $%d$ số nguyên $m$ thuộc đoạn $[-10;10]$ để hàm số $y=%s$ có tập xác định là $%s$ || Với đúng $%d$ giá trị nguyên của $m$ thuộc đoạn $[-10;10]$, hàm số $y=%s$ xác định trên $%s$") % (hrm, yd, _R,),
+                  [_ml(91, mot_cach(r"Có đúng $%d$ số nguyên $m$ thuộc đoạn $[-10;10]$ để hàm số $y=%s$ có tập xác định là $%s$ || Với đúng $%d$ giá trị nguyên của $m$ thuộc đoạn $[-10;10]$, hàm số $y=%s$ xác định trên $%s$") % (hrm + 1, yd, _R,))] if list(map(str, (hrm + 1, yd, _R,))) != list(map(str, (hrm, yd, _R,))) else [],
+                  r"Điều kiện là $m>%s$; các số nguyên từ $%s$ đến $10$ gồm $%d$ số." % (_f(pa * pa), _f(pa * pa + 1), hrm,))
+            _nd6y(sd, fd,
+                  mot_cach(r"Với mọi $m<%s$, tập xác định của hàm số $y=%s$ là tập $%s$ bỏ đi đúng hai số || Khi $m<%s$, có đúng hai số thực không thuộc tập xác định của hàm số $y=%s$ trên $%s$") % (_f(pa * pa), yd, _R,),
+                  [_ml(9, mot_cach(r"Với mọi $m<%s$, tập xác định của hàm số $y=%s$ là tập $%s$ bỏ đi đúng một số || Khi $m<%s$, có đúng một số thực không thuộc tập xác định của hàm số $y=%s$ trên $%s$") % (_f(pa * pa), yd, _R,))],
+                  r"Khi $m<%s$ thì $\Delta'=%s-m>0$ nên mẫu có hai nghiệm phân biệt." % (_f(pa * pa), _f(pa * pa),))
             ds = [_Y(sa, fa), _Y(sb, fb), _Y(sc, fc), _Y(sd, fd)]
             debai = r"Xét tính đúng, sai của các khẳng định sau về tập xác định của hàm số."
             return debai, ds
@@ -3362,15 +5525,15 @@ def L10_C6_TF_D_01(socau, socot=1):
                    r"Hệ số $a=%s%s0$ nên bề lõm hướng %s." % (_f(a), ">" if up else "<", ct)),
             ]
             fa = [
-                _F(r"Đỉnh của $(P)$ là điểm $I%s$" % _pt(-h, k),
+                _F(_ml(1, r"Đỉnh của $(P)$ là điểm $I%s$" % _pt(-h, k)),
                    r"Hoành độ đỉnh $x_I=-\dfrac{b}{2a}=%s$ (không phải $%s$); đỉnh là $I%s$." % (_f(h), _f(-h), I)),
-                _F(r"Đỉnh của $(P)$ là điểm $I%s$" % _pt(h, -k),
+                _F(_ml(7, r"Đỉnh của $(P)$ là điểm $I%s$" % _pt(h, -k)),
                    r"Tung độ đỉnh $y_I=f(%s)=%s$ (không phải $%s$)." % (_f(h), _f(k), _f(-k))),
-                _F(r"Trục đối xứng của $(P)$ là đường thẳng $x=%s$" % _f(-h),
+                _F(_ml(1, r"Trục đối xứng của $(P)$ là đường thẳng $x=%s$" % _f(-h)),
                    r"Trục đối xứng là $x=-\dfrac{b}{2a}=%s$." % _f(h)),
-                _F(r"$(P)$ cắt trục tung tại điểm $%s$" % _pt(0, b),
+                _F(_ml(5, r"$(P)$ cắt trục tung tại điểm $%s$" % _pt(0, b)),
                    r"Giao điểm với $Oy$ có tung độ $c=%s$, không phải hệ số $b$." % _f(c)),
-                _F(r"Parabol $(P)$ có bề lõm hướng %s" % ct2,
+                _F(_ml(6, r"Parabol $(P)$ có bề lõm hướng %s" % ct2),
                    r"Hệ số $a=%s%s0$ nên bề lõm hướng %s." % (_f(a), ">" if up else "<", ct)),
             ]
             # b) TH: đơn điệu, cực trị
@@ -3387,15 +5550,15 @@ def L10_C6_TF_D_01(socau, socot=1):
                    r"Vì $a%s0$ nên giá trị %s là $y_I=%s$ tại $x=%s$." % (">" if up else "<", ext_t, _f(k), _f(h))),
             ]
             fb = [
-                _F(r"Hàm số %s trên khoảng $(%s;+\infty)$" % (right_f, _f(h)),
+                _F(_ml(4, r"Hàm số %s trên khoảng $(%s;+\infty)$" % (right_f, _f(h))),
                    r"Vì $a%s0$ nên hàm số %s (không phải %s) trên $(%s;+\infty)$." % (">" if up else "<", right_t, right_f, _f(h))),
-                _F(r"Hàm số %s trên khoảng $(-\infty;%s)$" % (right_t, _f(h)),
+                _F(_ml(4, r"Hàm số %s trên khoảng $(-\infty;%s)$" % (right_t, _f(h))),
                    r"Vì $a%s0$ nên hàm số %s (không phải %s) trên $(-\infty;%s)$." % (">" if up else "<", right_f, right_t, _f(h))),
-                _F(r"Hàm số đạt giá trị %s bằng $%s$ tại $x=%s$" % (ext_f, _f(k), _f(h)),
+                _F(_ml(5, r"Hàm số đạt giá trị %s bằng $%s$ tại $x=%s$" % (ext_f, _f(k), _f(h))),
                    r"Vì $a%s0$ nên $y_I=%s$ là giá trị %s, hàm số không có giá trị %s." % (">" if up else "<", _f(k), ext_t, ext_f)),
-                _F(r"Hàm số đạt giá trị %s bằng $%s$ tại $x=%s$" % (ext_t, _f(k), _f(-h)),
+                _F(_ml(2, r"Hàm số đạt giá trị %s bằng $%s$ tại $x=%s$" % (ext_t, _f(k), _f(-h))),
                    r"Giá trị %s đạt tại đỉnh, tức $x=%s$ (không phải $x=%s$)." % (ext_t, _f(h), _f(-h))),
-                _F(r"Hàm số đồng biến trên $%s$" % _R,
+                _F(_ml(4, r"Hàm số đồng biến trên $%s$" % _R),
                    r"Hàm số bậc hai đổi chiều biến thiên tại hoành độ đỉnh $x=%s$ nên không đơn điệu trên toàn $%s$." % (_f(h), _R)),
             ]
             # c) VD: điểm thuộc đồ thị, giao Ox, tập giá trị
@@ -3417,13 +5580,13 @@ def L10_C6_TF_D_01(socau, socot=1):
                    r"Vì $a%s0$ và $y_I=%s$ nên tập giá trị là $%s$." % (">" if up else "<", _f(k), rng_t)),
             ]
             fc = [
-                _F(r"Điểm $N%s$ thuộc đồ thị $(P)$" % _pt(t, yt + dd),
+                _F(_ml(14, r"Điểm $N%s$ thuộc đồ thị $(P)$" % _pt(t, yt + dd)),
                    r"Với $x=%s$ thì $y=%s\ne%s$." % (_f(t), _f(yt), _f(yt + dd))),
-                _F(r"Đồ thị $(P)$ có đúng $%d$ điểm chung với trục hoành" % n_bad,
+                _F(_ml(11, r"Đồ thị $(P)$ có đúng $%d$ điểm chung với trục hoành" % n_bad),
                    r"$\Delta=%s$ nên số điểm chung là $%d$, không phải $%d$." % (_f(disc), n_ox, n_bad)),
-                _F(r"Tập giá trị của hàm số là $%s$" % rng_f,
+                _F(_ml(5, r"Tập giá trị của hàm số là $%s$" % rng_f),
                    r"Vì $a%s0$ nên tập giá trị là $%s$." % (">" if up else "<", rng_t)),
-                _F(r"Tập giá trị của hàm số là $%s$" % _R,
+                _F(_ml(5, r"Tập giá trị của hàm số là $%s$" % _R),
                    r"Hàm số bậc hai có giá trị cực trị tại đỉnh nên tập giá trị không phải toàn $%s$." % _R),
             ]
             # d) VDC: y=m, đoạn
@@ -3453,21 +5616,64 @@ def L10_C6_TF_D_01(socau, socot=1):
                    r"Đỉnh $x=%s\in[%s;%s]$; so sánh $f(%s)=%s$ và $f(%s)=%s$ (đỉnh cho giá trị %s $%s$) nên giá trị %s là $%s$." % (_f(h), _f(u), _f(v), _f(u), _f(f(u)), _f(v), _f(f(v)), ext_o, _f(k), ext_e, _f(val))),
             ]
             fd = [
-                _F(r"Đường thẳng $y=m$ cắt $(P)$ tại hai điểm phân biệt khi và chỉ khi $m%s%s$" % (ineq_f, _f(k)),
+                _F(_ml(5, r"Đường thẳng $y=m$ cắt $(P)$ tại hai điểm phân biệt khi và chỉ khi $m%s%s$" % (ineq_f, _f(k))),
                    r"Với $m%s%s$ đường thẳng $y=m$ nằm ngoài miền giá trị nên không cắt $(P)$; điều kiện đúng là $m%s%s$." % (ineq_f, _f(k), ineq, _f(k))),
-                _F(r"Đường thẳng $y=m$ cắt $(P)$ tại hai điểm phân biệt khi và chỉ khi $m%s%s$" % (ineq_e, _f(k)),
+                _F(_ml(10, r"Đường thẳng $y=m$ cắt $(P)$ tại hai điểm phân biệt khi và chỉ khi $m%s%s$" % (ineq_e, _f(k))),
                    r"Với $m=%s$ đường thẳng chỉ có một điểm chung với $(P)$ nên phải là $m%s%s$." % (_f(k), ineq, _f(k))),
-                _F(r"Có đúng $%d$ giá trị nguyên của $m$ thuộc đoạn $[%s;%s]$ để đường thẳng $y=m$ cắt $(P)$ tại hai điểm phân biệt" % (cnt + 1, _f(-M), _f(M)),
+                _F(_ml(10, r"Có đúng $%d$ giá trị nguyên của $m$ thuộc đoạn $[%s;%s]$ để đường thẳng $y=m$ cắt $(P)$ tại hai điểm phân biệt" % (cnt + 1, _f(-M), _f(M))),
                    r"Điều kiện $m%s%s$ chỉ cho $%d$ giá trị nguyên (không tính $m=%s$)." % (ineq, _f(k), cnt, _f(k))),
                 _F(r"Giá trị %s của hàm số trên đoạn $[%s;%s]$ bằng $%s$" % (ext_e, _f(u), _f(v), _f(val + dd)),
                    r"Giá trị %s là $%s$ (so sánh $f(%s)=%s$ và $f(%s)=%s$)." % (ext_e, _f(val), _f(u), _f(f(u)), _f(v), _f(f(v)))),
-                _F(r"Đường thẳng $y=%s$ không có điểm chung với $(P)$" % _f(k),
+                _F(_ml(10, r"Đường thẳng $y=%s$ không có điểm chung với $(P)$" % _f(k)),
                    r"Đường thẳng $y=%s$ chạm $(P)$ tại đỉnh $I%s$." % (_f(k), I)),
             ]
+            # THÊM 29/12/2026 (cô Lan: mỗi ý nên có nhiều hơn 3 phát biểu đúng, 3 phát biểu sai)
+            ge6, le6 = (r"\ge", r"\le") if up else (r"\le", r"\ge")
+            du6 = 1 if up else -1
+            _nd6y(sa, fa,
+                  mot_cach(r"Đỉnh của $(P)$ có hoành độ bằng $%s$ || Hoành độ đỉnh của parabol $(P)$ là $%s$") % (_f(h),),
+                  [_ml(1, mot_cach(r"Đỉnh của $(P)$ có hoành độ bằng $%s$ || Hoành độ đỉnh của parabol $(P)$ là $%s$") % (_f(-h),))] if list(map(str, (_f(-h),))) != list(map(str, (_f(h),))) else [],
+                  r"$x_I=-\dfrac{b}{2a}=%s$." % (_f(h),))
+            _nd6y(sa, fa,
+                  mot_cach(r"Hệ số $a$ của hàm số bằng $%s$ || Trong công thức của hàm số, hệ số của $x^2$ là $%s$") % (_f(a),),
+                  [_ml(8, mot_cach(r"Hệ số $a$ của hàm số bằng $%s$ || Trong công thức của hàm số, hệ số của $x^2$ là $%s$") % (_f(b),))] if list(map(str, (_f(b),))) != list(map(str, (_f(a),))) else [],
+                  r"Hệ số của $x^2$ là $%s$, hệ số của $x$ là $%s$." % (_f(a), _f(b),))
+            _nd6y(sb, fb,
+                  r"Hàm số %s trên khoảng $%s$" % (right_t, _pt(h + 1, h + 4),),
+                  [_ml(4, r"Hàm số %s trên khoảng $%s$" % (right_f, _pt(h + 1, h + 4),))] if list(map(str, (right_f, _pt(h + 1, h + 4),))) != list(map(str, (right_t, _pt(h + 1, h + 4),))) else [],
+                  r"Khoảng này nằm bên phải hoành độ đỉnh $x=%s$, ở đó hàm số %s." % (_f(h), right_t,))
+            _nd6y(sb, fb,
+                  mot_cach(r"Giá trị của hàm số tại $x=%s$ bằng $%s$ || Khi $x=%s$ thì $y=%s$") % (_f(h + 1), _f(k + a),),
+                  [_ml(80, mot_cach(r"Giá trị của hàm số tại $x=%s$ bằng $%s$ || Khi $x=%s$ thì $y=%s$") % (_f(h + 1), _f(k - a),))] if list(map(str, (_f(h + 1), _f(k - a),))) != list(map(str, (_f(h + 1), _f(k + a),))) else [],
+                  r"Thay $x=%s$ được $y=%s$." % (_f(h + 1), _f(k + a),))
+            _nd6y(sb, fb,
+                  r"Hàm số không có giá trị %s trên $%s$" % (ext_f, _R,),
+                  [_ml(5, r"Hàm số không có giá trị %s trên $%s$" % (ext_t, _R,))] if list(map(str, (ext_t, _R,))) != list(map(str, (ext_f, _R,))) else [],
+                  r"Hệ số $a=%s$ nên trên $%s$ hàm số chỉ có giá trị %s." % (_f(a), _R, ext_t,))
+            _nd6y(sc, fc,
+                  mot_cach(r"Hai điểm của $(P)$ có hoành độ $%s$ và $%s$ có cùng tung độ || Tại $x=%s$ và $x=%s$, hàm số nhận cùng một giá trị") % (_f(h - 2), _f(h + 2),),
+                  [_ml(9, mot_cach(r"Hai điểm của $(P)$ có hoành độ $%s$ và $%s$ có cùng tung độ || Tại $x=%s$ và $x=%s$, hàm số nhận cùng một giá trị") % (_f(h - 2), _f(h + 1),))] if list(map(str, (_f(h - 2), _f(h + 1),))) != list(map(str, (_f(h - 2), _f(h + 2),))) else [],
+                  r"Hai điểm của $(P)$ có cùng tung độ khi hai hoành độ đối xứng nhau qua trục $x=%s$." % (_f(h),))
+            _nd6y(sc, fc,
+                  mot_cach(r"Mọi điểm $(x;y)$ thuộc $(P)$ đều thoả mãn $y%s%s$ || Tung độ của mọi điểm thuộc $(P)$ thoả mãn $y%s%s$") % (ge6, _f(k),),
+                  [_ml(5, mot_cach(r"Mọi điểm $(x;y)$ thuộc $(P)$ đều thoả mãn $y%s%s$ || Tung độ của mọi điểm thuộc $(P)$ thoả mãn $y%s%s$") % (le6, _f(k),))] if list(map(str, (le6, _f(k),))) != list(map(str, (ge6, _f(k),))) else [],
+                  r"Tại đỉnh $I%s$, hàm số đạt giá trị %s." % (I, ext_t,))
+            _nd6y(sc, fc,
+                  mot_cach(r"Đỉnh của $(P)$ cách trục hoành một khoảng bằng $%s$ || Khoảng cách từ đỉnh của $(P)$ đến trục hoành là $%s$") % (_f(abs(k)),),
+                  [_ml(1, mot_cach(r"Đỉnh của $(P)$ cách trục hoành một khoảng bằng $%s$ || Khoảng cách từ đỉnh của $(P)$ đến trục hoành là $%s$") % (_f(abs(h)),))] if list(map(str, (_f(abs(h)),))) != list(map(str, (_f(abs(k)),))) else [],
+                  r"Đỉnh là $I%s$, khoảng cách đến trục hoành bằng giá trị tuyệt đối của tung độ." % (I,))
+            _nd6y(sd, fd,
+                  mot_cach(r"Phương trình $%s=%s$ vô nghiệm || Không có giá trị nào của $x$ để $%s=%s$") % (yq, _f(k - du6),),
+                  [_ml(11, mot_cach(r"Phương trình $%s=%s$ vô nghiệm || Không có giá trị nào của $x$ để $%s=%s$") % (yq, _f(k + du6),))] if list(map(str, (yq, _f(k + du6),))) != list(map(str, (yq, _f(k - du6),))) else [],
+                  r"Phương trình có nghiệm khi và chỉ khi vế phải thuộc tập giá trị $%s$." % (rng_t,))
+            _nd6y(sd, fd,
+                  r"Trên đoạn $[%s;%s]$, hàm số có giá trị %s bằng $%s$" % (_f(h + 1), _f(h + 3), ext_t, _f(k + a),),
+                  [_ml(15, r"Trên đoạn $[%s;%s]$, hàm số có giá trị %s bằng $%s$" % (_f(h + 1), _f(h + 3), ext_t, _f(k),))] if list(map(str, (_f(h + 1), _f(h + 3), ext_t, _f(k),))) != list(map(str, (_f(h + 1), _f(h + 3), ext_t, _f(k + a),))) else [],
+                  r"Hoành độ đỉnh $x=%s$ không thuộc đoạn này; trên đoạn này hàm số %s nên giá trị %s đạt tại $x=%s$ và bằng $%s$." % (_f(h), right_t, ext_t, _f(h + 1), _f(k + a),))
             ds = [_Y(sa, fa), _Y(sb, fb), _Y(sc, fc), _Y(sd, fd)]
             return debai, ds
         debai, ds = _lap(xay)
-        cauTF += TF_baitoan_du(debai, ds, 0, 0, socot)
+        cauTF += TF_baitoan_du(_ket_tf(debai), ds, 0, 0, socot)
     return cauTF
 
 
@@ -3502,13 +5708,13 @@ def L10_C6_TF_E_01(socau, socot=1):
                    r"Theo Vi-ét: $x_1+x_2=-\dfrac{b}{a}=%s$." % _f(r1 + r2)),
             ]
             fa = [
-                _F(r"Tam thức $f(x)$ có hai nghiệm phân biệt $x=%s$ và $x=%s$" % (_f(-r1), _f(-r2)),
+                _F(_ml(80, r"Tam thức $f(x)$ có hai nghiệm phân biệt $x=%s$ và $x=%s$" % (_f(-r1), _f(-r2))),
                    r"Nghiệm của $f(x)$ là $%s$ và $%s$ (thử: $f(%s)=0$)." % (_f(r1), _f(r2), _f(r1))),
-                _F(r"Biệt thức của $f(x)$ là $\Delta=%s$" % _f(Dsai),
+                _F(_ml(3, r"Biệt thức của $f(x)$ là $\Delta=%s$" % _f(Dsai)),
                    r"$\Delta=b^2-4ac=%s$." % _f(D0)),
-                _F(r"Tam thức $f(x)$ vô nghiệm",
+                _F(_ml(8, r"Tam thức $f(x)$ vô nghiệm"),
                    r"$\Delta=%s>0$ nên $f(x)$ có hai nghiệm phân biệt." % _f(D0)),
-                _F(r"Tổng hai nghiệm của $f(x)$ bằng $%s$" % _f(-(r1 + r2)),
+                _F(_ml(80, r"Tổng hai nghiệm của $f(x)$ bằng $%s$" % _f(-(r1 + r2))),
                    r"Theo Vi-ét: $x_1+x_2=-\dfrac{b}{a}=%s$." % _f(r1 + r2)),
             ]
             # b) TH: xét dấu
@@ -3530,13 +5736,13 @@ def L10_C6_TF_E_01(socau, socot=1):
                    r"Ngoài đoạn hai nghiệm, $f(x)$ cùng dấu với $a=%s$ (tức $f(x)$ mang dấu %s)." % (_f(a), same)),
             ]
             fb = [
-                _F(r"$f(%s)%s0$" % (_f(t_in2), op(t_in2)),
+                _F(_ml(3, r"$f(%s)%s0$" % (_f(t_in2), op(t_in2))),
                    r"$f(%s)=%s$ nên $f(%s)%s0$." % (_f(t_in2), _f(f(t_in2)), _f(t_in2), sg(t_in2))),
-                _F(r"$f(%s)%s0$" % (_f(t_r), op(t_r)),
+                _F(_ml(3, r"$f(%s)%s0$" % (_f(t_r), op(t_r))),
                    r"$f(%s)=%s$ nên $f(%s)%s0$." % (_f(t_r), _f(f(t_r)), _f(t_r), sg(t_r))),
-                _F(r"$f(x)$ cùng dấu với hệ số $a$ khi $x\in(%s;%s)$" % (_f(r1), _f(r2)),
+                _F(_ml(3, r"$f(x)$ cùng dấu với hệ số $a$ khi $x\in(%s;%s)$" % (_f(r1), _f(r2))),
                    r"Trong khoảng hai nghiệm, $f(x)$ trái dấu với $a=%s$ (mang dấu %s)." % (_f(a), opp)),
-                _F(r"$f(x)$ trái dấu với hệ số $a$ khi $x\in(-\infty;%s)$" % _f(r1),
+                _F(_ml(3, r"$f(x)$ trái dấu với hệ số $a$ khi $x\in(-\infty;%s)$" % _f(r1)),
                    r"Với $x<%s$ thì $f(x)$ cùng dấu với $a$." % _f(r1)),
             ]
             # c) VD: bất phương trình
@@ -3559,13 +5765,13 @@ def L10_C6_TF_E_01(socau, socot=1):
                    r"$f(%s)=%s$ %s $0$." % (_f(t_in), _f(f(t_in)), "$\\le$" if leq else "$\\ge$")),
             ]
             fc = [
-                _F(r"Tập nghiệm của bất phương trình $f(x)%s0$ là $(%s;%s)$" % (sym, _f(r1), _f(r2)),
+                _F(_ml(2, r"Tập nghiệm của bất phương trình $f(x)%s0$ là $(%s;%s)$" % (sym, _f(r1), _f(r2))),
                    r"Dấu $%s$ cho phép lấy cả hai nghiệm $%s$ và $%s$: tập nghiệm là $[%s;%s]$." % (sym, _f(r1), _f(r2), _f(r1), _f(r2))),
-                _F(r"Bất phương trình $f(x)%s0$ có đúng $%d$ nghiệm nguyên" % (sym, N + 1),
+                _F(_ml(5, r"Bất phương trình $f(x)%s0$ có đúng $%d$ nghiệm nguyên" % (sym, N + 1)),
                    r"Có $%d$ nghiệm nguyên từ $%s$ đến $%s$." % (N, _f(r1), _f(r2))),
                 _F(r"Tổng các nghiệm nguyên của bất phương trình $f(x)%s0$ bằng $%s$" % (sym, _f(S2)),
                    r"Tổng các số nguyên từ $%s$ đến $%s$ bằng $%s$." % (_f(r1), _f(r2), _f(S))),
-                _F(r"$x=%s$ là một nghiệm của bất phương trình $f(x)%s0$" % (_f(r2 + 1), sym),
+                _F(_ml(1, r"$x=%s$ là một nghiệm của bất phương trình $f(x)%s0$" % (_f(r2 + 1), sym)),
                    r"$f(%s)=%s$ không thoả $f(x)%s0$." % (_f(r2 + 1), _f(f(r2 + 1)), sym)),
             ]
             # d) VDC: tham số m
@@ -3586,21 +5792,64 @@ def L10_C6_TF_E_01(socau, socot=1):
                    r"$g(x)\ge0,\forall x\Leftrightarrow\Delta'\le0\Leftrightarrow m\ge%s$; các giá trị nguyên $%s,\ldots,%s$ gồm $%d$ số." % (_f(pm * pm), _f(pm * pm), _f(M), cnt)),
             ]
             fd = [
-                _F(r"$g(x)>0$ với mọi $x\in%s$ khi và chỉ khi $m\ge%s$" % (_R, _f(pm * pm)),
+                _F(_ml(6, r"$g(x)>0$ với mọi $x\in%s$ khi và chỉ khi $m\ge%s$" % (_R, _f(pm * pm))),
                    r"Với $m=%s$ thì $g(%s)=0$ nên $g(x)>0$ không còn đúng với mọi $x$; điều kiện đúng là $m>%s$." % (_f(pm * pm), _f(pm), _f(pm * pm))),
-                _F(r"$g(x)>0$ với mọi $x\in%s$ khi và chỉ khi $m<%s$" % (_R, _f(pm * pm)),
+                _F(_ml(6, r"$g(x)>0$ với mọi $x\in%s$ khi và chỉ khi $m<%s$" % (_R, _f(pm * pm))),
                    r"Với $m<%s$ thì $\Delta'>0$, $g$ đổi dấu; điều kiện đúng là $m>%s$." % (_f(pm * pm), _f(pm * pm))),
-                _F(r"Với $m=%s$ thì $g(x)>0$ với mọi $x\in%s$" % (_f(pm * pm), _R),
+                _F(_ml(6, r"Với $m=%s$ thì $g(x)>0$ với mọi $x\in%s$" % (_f(pm * pm), _R)),
                    r"Với $m=%s$ thì $g(%s)=0$, không phải $>0$." % (_f(pm * pm), _f(pm))),
-                _F(r"Với $m=%s$ thì $g(x)\ge0$ với mọi $x\in%s$" % (_f(pm * pm - 1), _R),
+                _F(_ml(6, r"Với $m=%s$ thì $g(x)\ge0$ với mọi $x\in%s$" % (_f(pm * pm - 1), _R)),
                    r"Với $m=%s$ thì $\Delta'=1>0$ nên $g$ nhận cả giá trị âm (vd $g(%s)=-1$)." % (_f(pm * pm - 1), _f(pm))),
-                _F(r"Có đúng $%d$ giá trị nguyên của $m$ thuộc đoạn $[%s;%s]$ để $g(x)\ge0$ với mọi $x\in%s$" % (cnt + 1, _f(-M), _f(M), _R),
+                _F(_ml(6, r"Có đúng $%d$ giá trị nguyên của $m$ thuộc đoạn $[%s;%s]$ để $g(x)\ge0$ với mọi $x\in%s$" % (cnt + 1, _f(-M), _f(M), _R)),
                    r"Điều kiện $m\ge%s$ cho $%d$ giá trị nguyên trong đoạn." % (_f(pm * pm), cnt)),
             ]
+            # THÊM 29/12/2026 (cô Lan: mỗi ý nên có nhiều hơn 3 phát biểu đúng, 3 phát biểu sai)
+            dau6, dau7 = ("trái dấu", "cùng dấu") if r1 * r2 < 0 else ("cùng dấu", "trái dấu")
+            op6 = ">" if leq else "<"
+            _nd6y(sa, fa,
+                  mot_cach(r"Hệ số $a$ của tam thức $f(x)$ bằng $%s$ || Hệ số của $x^2$ trong $f(x)$ là $%s$") % (_f(a),),
+                  [_ml(2, mot_cach(r"Hệ số $a$ của tam thức $f(x)$ bằng $%s$ || Hệ số của $x^2$ trong $f(x)$ là $%s$") % (_f(-a),))] if list(map(str, (_f(-a),))) != list(map(str, (_f(a),))) else [],
+                  r"$f(x)=%s$ có $a=%s$." % (fx, _f(a),))
+            _nd6y(sa, fa,
+                  mot_cach(r"Tích hai nghiệm của $f(x)$ bằng $%s$ || Hai nghiệm của $f(x)$ có tích bằng $%s$") % (_f(r1 * r2),),
+                  [_ml(80, mot_cach(r"Tích hai nghiệm của $f(x)$ bằng $%s$ || Hai nghiệm của $f(x)$ có tích bằng $%s$") % (_f(-r1 * r2),))] if list(map(str, (_f(-r1 * r2),))) != list(map(str, (_f(r1 * r2),))) else [],
+                  r"Theo Vi-ét: $x_1x_2=\dfrac{c}{a}=%s$." % (_f(r1 * r2),))
+            _nd6y(sa, fa,
+                  mot_cach(r"Hệ số tự do của $f(x)$ bằng $%s$ || Khi $x=0$ thì $f(x)=%s$") % (_f(c),),
+                  [_ml(2, mot_cach(r"Hệ số tự do của $f(x)$ bằng $%s$ || Khi $x=0$ thì $f(x)=%s$") % (_f(-c),))] if list(map(str, (_f(-c),))) != list(map(str, (_f(c),))) else [],
+                  r"$f(0)=c=%s$." % (_f(c),))
+            _nd6y(sb, fb,
+                  mot_cach(r"$f(x)$ trái dấu với hệ số $a$ khi $x\in(%s;%s)$ || Khi $x\in(%s;%s)$, $f(x)$ và hệ số $a$ trái dấu nhau") % (_f(r1), _f(r2),),
+                  [_ml(3, mot_cach(r"$f(x)$ trái dấu với hệ số $a$ khi $x\in(%s;%s)$ || Khi $x\in(%s;%s)$, $f(x)$ và hệ số $a$ trái dấu nhau") % (_f(r2), _f(r2 + 2),))] if list(map(str, (_f(r2), _f(r2 + 2),))) != list(map(str, (_f(r1), _f(r2),))) else [],
+                  r"$f(x)$ chỉ trái dấu với $a$ ở trong khoảng hai nghiệm $(%s;%s)$." % (_f(r1), _f(r2),))
+            _nd6y(sb, fb,
+                  mot_cach(r"Hai nghiệm của $f(x)$ %s || Phương trình $f(x)=0$ có hai nghiệm %s") % (dau6,),
+                  [mot_cach(r"Hai nghiệm của $f(x)$ %s || Phương trình $f(x)=0$ có hai nghiệm %s") % (dau7,)] if list(map(str, (dau7,))) != list(map(str, (dau6,))) else [],
+                  r"Hai nghiệm là $%s$ và $%s$, tích hai nghiệm bằng $%s$." % (_f(r1), _f(r2), _f(r1 * r2),))
+            _nd6y(sb, fb,
+                  mot_cach(r"Giá trị của $f(x)$ tại $x=%s$ bằng $0$ || Khi $x=%s$ thì $f(x)=0$") % (_f(r2),),
+                  [_ml(6, mot_cach(r"Giá trị của $f(x)$ tại $x=%s$ bằng $0$ || Khi $x=%s$ thì $f(x)=0$") % (_f(r2 + 1),))] if list(map(str, (_f(r2 + 1),))) != list(map(str, (_f(r2),))) else [],
+                  r"$f(x)$ chỉ bằng $0$ tại $x=%s$ và $x=%s$." % (_f(r1), _f(r2),))
+            _nd6y(sc, fc,
+                  mot_cach(r"Nghiệm nguyên lớn nhất của bất phương trình $f(x)%s0$ là $%s$ || Trong các nghiệm nguyên của bất phương trình $f(x)%s0$, số lớn nhất là $%s$") % (sym, _f(r2),),
+                  [_ml(2, mot_cach(r"Nghiệm nguyên lớn nhất của bất phương trình $f(x)%s0$ là $%s$ || Trong các nghiệm nguyên của bất phương trình $f(x)%s0$, số lớn nhất là $%s$") % (sym, _f(r2 - 1),))] if list(map(str, (sym, _f(r2 - 1),))) != list(map(str, (sym, _f(r2),))) else [],
+                  r"Tập nghiệm là $[%s;%s]$." % (_f(r1), _f(r2),))
+            _nd6y(sc, fc,
+                  mot_cach(r"Bất phương trình $f(x)%s0$ nghiệm đúng khi $x<%s$ hoặc $x>%s$ || Các nghiệm của bất phương trình $f(x)%s0$ là $x<%s$ hoặc $x>%s$") % (op6, _f(r1), _f(r2),),
+                  [_ml(1, mot_cach(r"Bất phương trình $f(x)%s0$ nghiệm đúng khi $%s<x<%s$ || Các nghiệm của bất phương trình $f(x)%s0$ là $%s<x<%s$") % (op6, _f(r1), _f(r2),))],
+                  r"$f(x)$ cùng dấu với $a=%s$ ở ngoài đoạn $[%s;%s]$ và trái dấu với $a$ ở trong khoảng hai nghiệm." % (_f(a), _f(r1), _f(r2),))
+            _nd6y(sd, fd,
+                  mot_cach(r"Điều kiện cần và đủ để phương trình $g(x)=0$ có hai nghiệm phân biệt là $m<%s$ || Tam thức $g(x)$ có hai nghiệm phân biệt khi và chỉ khi $m<%s$") % (_f(pm * pm),),
+                  [_ml(6, mot_cach(r"Điều kiện cần và đủ để phương trình $g(x)=0$ có hai nghiệm phân biệt là $m>%s$ || Tam thức $g(x)$ có hai nghiệm phân biệt khi và chỉ khi $m>%s$") % (_f(pm * pm),))],
+                  r"$\Delta'=%s-m>0\Leftrightarrow m<%s$." % (_f(pm * pm), _f(pm * pm),))
+            _nd6y(sd, fd,
+                  mot_cach(r"Giá trị nhỏ nhất của $g(x)$ bằng $m-%s$ || Khi $x$ thay đổi, $g(x)$ có giá trị nhỏ nhất là $m-%s$") % (_f(pm * pm),),
+                  [_ml(80, mot_cach(r"Giá trị nhỏ nhất của $g(x)$ bằng $m+%s$ || Khi $x$ thay đổi, $g(x)$ có giá trị nhỏ nhất là $m+%s$") % (_f(pm * pm),))],
+                  r"$g(x)=(x-%s)^2+m-%s\ge m-%s$, dấu bằng xảy ra khi $x=%s$." % (_f(pm), _f(pm * pm), _f(pm * pm), _f(pm),))
             ds = [_Y(sa, fa), _Y(sb, fb), _Y(sc, fc), _Y(sd, fd)]
             return debai, ds
         debai, ds = _lap(xay)
-        cauTF += TF_baitoan_du(debai, ds, 0, 0, socot)
+        cauTF += TF_baitoan_du(_ket_tf(debai), ds, 0, 0, socot)
     return cauTF
 
 
@@ -3636,13 +5885,13 @@ def L10_C6_TF_F_01(socau, socot=1):
                    r"Vế trái là căn bậc hai nên $\ge0$, suy ra vế phải $x-%s\ge0$, tức $x\ge%s$." % (_f(s) if s >= 0 else "(%s)" % _f(s), _f(s))),
             ]
             fa = [
-                _F(r"$x=%s$ là nghiệm của phương trình (1)" % _f(rb),
+                _F(_ml(1, r"$x=%s$ là nghiệm của phương trình (1)" % _f(rb)),
                    r"Với $x=%s$ vế phải bằng $%s<0$ trong khi vế trái $\ge0$ nên không thoả." % (_f(rb), _f(-w))),
-                _F(r"$x=%s$ không là nghiệm của phương trình (1)" % _f(rg),
+                _F(_ml(2, r"$x=%s$ không là nghiệm của phương trình (1)" % _f(rg)),
                    r"Thay $x=%s$ hai vế cùng bằng $%s$ nên $x=%s$ là nghiệm." % (_f(rg), _f(u), _f(rg))),
-                _F(r"Nghiệm của phương trình (1) (nếu có) phải thoả $x\le%s$" % _f(s),
+                _F(_ml(4, r"Nghiệm của phương trình (1) (nếu có) phải thoả $x\le%s$" % _f(s)),
                    r"Cần vế phải $x-%s\ge0$, tức $x\ge%s$." % (_f(s) if s >= 0 else "(%s)" % _f(s), _f(s))),
-                _F(r"Phương trình (1) có hai nghiệm là $x=%s$ và $x=%s$" % (_f(rg), _f(rb)),
+                _F(_ml(1, r"Phương trình (1) có hai nghiệm là $x=%s$ và $x=%s$" % (_f(rg), _f(rb))),
                    r"$x=%s$ là nghiệm ngoại lai, (1) chỉ có nghiệm $x=%s$." % (_f(rb), _f(rg))),
             ]
             # b) TH
@@ -3655,13 +5904,13 @@ def L10_C6_TF_F_01(socau, socot=1):
                    r"Trong hai nghiệm của phương trình hệ quả, chỉ $x=%s$ thoả $x\ge%s$; $x=%s$ bị loại." % (_f(rg), _f(s), _f(rb))),
             ]
             fb = [
-                _F(r"Bình phương hai vế của (1) ta được phương trình hệ quả $%s=0$" % hq_sai,
+                _F(_ml(82, r"Bình phương hai vế của (1) ta được phương trình hệ quả $%s=0$" % hq_sai),
                    r"Khai triển $(x-%s)^2$ đúng sẽ được $%s=0$." % (_f(s), hq)),
-                _F(r"Tập nghiệm của phương trình (1) là $S=\{%s;%s\}$" % (_f(rb), _f(rg)),
+                _F(_ml(1, r"Tập nghiệm của phương trình (1) là $S=\{%s;%s\}$" % (_f(rb), _f(rg))),
                    r"$x=%s$ không thoả điều kiện $x\ge%s$ nên bị loại; $S=\{%s\}$." % (_f(rb), _f(s), _f(rg))),
-                _F(r"Tập nghiệm của phương trình (1) là $S=\{%s\}$" % _f(rb),
+                _F(_ml(1, r"Tập nghiệm của phương trình (1) là $S=\{%s\}$" % _f(rb)),
                    r"Chính $x=%s$ mới thoả (1), còn $x=%s$ là nghiệm ngoại lai." % (_f(rg), _f(rb))),
-                _F(r"Phương trình (1) vô nghiệm",
+                _F(_ml(2, r"Phương trình (1) vô nghiệm"),
                    r"Phương trình có nghiệm $x=%s$." % _f(rg)),
             ]
             # c) VD
@@ -3675,13 +5924,14 @@ def L10_C6_TF_F_01(socau, socot=1):
                    r"Vì $|%s|\ge0$ nên chỉ cần bình phương: $%s=(x-%s)^2$, hai nghiệm $%s$ và $%s$ đều thoả." % (_lin(1, -s), rad, s_, _f(rb), _f(rg))),
             ]
             fc = [
-                _F(r"Phương trình (1) có đúng hai nghiệm",
+                _F(_ml(1, r"Phương trình (1) có đúng hai nghiệm"),
                    r"Nghiệm $x=%s$ bị loại do vế phải âm, (1) chỉ có một nghiệm." % _f(rb)),
-                _F(r"Tổng các nghiệm của phương trình (1) bằng $%s$" % _f(rg + rb),
-                   r"$%s$ là tổng hai nghiệm của phương trình hệ quả; (1) chỉ có nghiệm $x=%s$ nên tổng bằng $%s$." % (_f(rg + rb), _f(rg), _f(rg))),
-                _F(r"Phương trình $\sqrt{%s}=%s$ có nghiệm $x=%s$" % (rad, _lin(-1, s), _f(rg)),
+                # 29/12/2026: khi rb = 0 thì rg + rb = rg nên phát biểu này lại ĐÚNG - chỉ dùng khi rb khác 0
+                *([_F(_ml(1, r"Tổng các nghiệm của phương trình (1) bằng $%s$" % _f(rg + rb)),
+                   r"$%s$ là tổng hai nghiệm của phương trình hệ quả; (1) chỉ có nghiệm $x=%s$ nên tổng bằng $%s$." % (_f(rg + rb), _f(rg), _f(rg)))] if rb else []),
+                _F(_ml(4, r"Phương trình $\sqrt{%s}=%s$ có nghiệm $x=%s$" % (rad, _lin(-1, s), _f(rg))),
                    r"Với $x=%s$ vế phải bằng $%s<0$ nên không thoả; phương trình này chỉ có nghiệm $x=%s$." % (_f(rg), _f(-u), _f(rb))),
-                _F(r"Phương trình (1) vô nghiệm",
+                _F(_ml(2, r"Phương trình (1) vô nghiệm"),
                    r"$x=%s$ là nghiệm của (1)." % _f(rg)),
             ]
             # d) VDC: tham số m, (2) có nghiệm
@@ -3716,17 +5966,974 @@ def L10_C6_TF_F_01(socau, socot=1):
                    r"Thay $m=%s$ vào (2) được $\sqrt{%s}=%s$, chính là (1)." % (_f(s), rad, _lin(1, -s))),
             ]
             fd = [
-                _F(r"Phương trình (2) có nghiệm khi và chỉ khi $m\le%s$" % _fr(m0),
+                _F(_ml(6, r"Phương trình (2) có nghiệm khi và chỉ khi $m\le%s$" % _fr(m0)),
                    r"Điều kiện đúng là $m\ge%s$." % _fr(m0)),
-                _F(r"Có đúng $%d$ giá trị nguyên của $m$ thuộc đoạn $[%s;%s]$ để phương trình (2) có nghiệm" % (cnt + 1, _f(-M), _f(M)),
+                _F(_ml(6, r"Có đúng $%d$ giá trị nguyên của $m$ thuộc đoạn $[%s;%s]$ để phương trình (2) có nghiệm" % (cnt + 1, _f(-M), _f(M))),
                    r"Điều kiện $m\ge%s$ cho $%d$ giá trị nguyên trong đoạn." % (_fr(m0), cnt)),
-                _F(r"Với $m=%s$ thì phương trình (2) có nghiệm" % _f(ceil_m0 - 1),
+                _F(_ml(6, r"Với $m=%s$ thì phương trình (2) có nghiệm" % _f(ceil_m0 - 1)),
                    r"Có $m=%s<%s$ nên $\Delta<0$, (2) vô nghiệm." % (_f(ceil_m0 - 1), _fr(m0))),
-                _F(r"Phương trình (2) có nghiệm với mọi giá trị của $m$",
+                _F(_ml(6, r"Phương trình (2) có nghiệm với mọi giá trị của $m$"),
                    r"Với $m<%s$ phương trình (2) vô nghiệm." % _fr(m0)),
             ]
+            # THÊM 29/12/2026 (cô Lan: mỗi ý nên có nhiều hơn 3 phát biểu đúng, 3 phát biểu sai)
+            _nd6y(sa, fa,
+                  r"Khi $x=%s$, biểu thức dưới dấu căn của phương trình (1) bằng $%s$" % (_f(rg), _f(u * u),),
+                  [r"Khi $x=%s$, biểu thức dưới dấu căn của phương trình (1) bằng $%s$" % (_f(rg), _f(u),)] if list(map(str, (_f(rg), _f(u),))) != list(map(str, (_f(rg), _f(u * u),))) else [],
+                  r"Thay $x=%s$ vào $%s$ được $%s$." % (_f(rg), rad, _f(u * u),))
+            _nd6y(sa, fa,
+                  mot_cach(r"Khi $x=%s$, vế phải của phương trình (1) bằng $%s$ || Tại $x=%s$, vế phải của phương trình (1) nhận giá trị $%s$") % (_f(rb), _f(-w),),
+                  [_ml(80, mot_cach(r"Khi $x=%s$, vế phải của phương trình (1) bằng $%s$ || Tại $x=%s$, vế phải của phương trình (1) nhận giá trị $%s$") % (_f(rb), _f(w),))] if list(map(str, (_f(rb), _f(w),))) != list(map(str, (_f(rb), _f(-w),))) else [],
+                  r"Vế phải là $%s$; thay $x=%s$ được $%s$." % (_lin(1, -s), _f(rb), _f(-w),))
+            _nd6y(sa, fa,
+                  mot_cach(r"Khi giải phương trình (1) bằng cách bình phương hai vế, cần thử lại các nghiệm tìm được || Bình phương hai vế của phương trình (1) có thể làm xuất hiện nghiệm ngoại lai"),
+                  [_ml(1, mot_cach(r"Khi giải phương trình (1) bằng cách bình phương hai vế, không cần thử lại các nghiệm tìm được || Bình phương hai vế của phương trình (1) không bao giờ làm xuất hiện nghiệm ngoại lai"))],
+                  r"Bình phương hai vế chỉ cho phương trình hệ quả; ở đây $x=%s$ là nghiệm ngoại lai." % (_f(rb),))
+            _nd6y(sb, fb,
+                  mot_cach(r"$x=%s$ là nghiệm của phương trình hệ quả $%s=0$ nhưng không thoả mãn (1) || Số $%s$ là nghiệm của phương trình hệ quả $%s=0$ nhưng bị loại khi thử lại vào (1)") % (_f(rb), hq,),
+                  [_ml(2, mot_cach(r"$x=%s$ là nghiệm của phương trình hệ quả $%s=0$ nhưng không thoả mãn (1) || Số $%s$ là nghiệm của phương trình hệ quả $%s=0$ nhưng bị loại khi thử lại vào (1)") % (_f(rg), hq,))] if list(map(str, (_f(rg), hq,))) != list(map(str, (_f(rb), hq,))) else [],
+                  r"Phương trình hệ quả có hai nghiệm $%s$ và $%s$; chỉ $x=%s$ thoả mãn (1)." % (_f(rb), _f(rg), _f(rg),))
+            _nd6y(sb, fb,
+                  mot_cach(r"Tích hai nghiệm của phương trình hệ quả $%s=0$ bằng $%s$ || Phương trình hệ quả $%s=0$ có hai nghiệm với tích bằng $%s$") % (hq, _f(rg * rb),),
+                  [_ml(80, mot_cach(r"Tích hai nghiệm của phương trình hệ quả $%s=0$ bằng $%s$ || Phương trình hệ quả $%s=0$ có hai nghiệm với tích bằng $%s$") % (hq, _f(-rg * rb),))] if list(map(str, (hq, _f(-rg * rb),))) != list(map(str, (hq, _f(rg * rb),))) else [],
+                  r"Hai nghiệm là $%s$ và $%s$." % (_f(rb), _f(rg),))
+            _nd6y(sc, fc,
+                  mot_cach(r"Nghiệm của phương trình (1) thuộc khoảng $(%s;%s)$ || Khoảng $(%s;%s)$ chứa nghiệm của phương trình (1)") % (_f(s), _f(rg + 1),),
+                  [_ml(4, mot_cach(r"Nghiệm của phương trình (1) thuộc khoảng $(%s;%s)$ || Khoảng $(%s;%s)$ chứa nghiệm của phương trình (1)") % (_f(rb - 1), _f(s),))] if list(map(str, (_f(rb - 1), _f(s),))) != list(map(str, (_f(s), _f(rg + 1),))) else [],
+                  r"Phương trình (1) chỉ có nghiệm $x=%s$." % (_f(rg),))
+            _nd6y(sc, fc,
+                  mot_cach(r"Số nghiệm của phương trình (1) nhỏ hơn số nghiệm của phương trình hệ quả $%s=0$ || Phương trình (1) có ít nghiệm hơn phương trình hệ quả $%s=0$") % (hq,),
+                  [_ml(1, mot_cach(r"Số nghiệm của phương trình (1) bằng số nghiệm của phương trình hệ quả $%s=0$ || Phương trình (1) và phương trình hệ quả $%s=0$ có số nghiệm bằng nhau") % (hq,))],
+                  r"Phương trình hệ quả có hai nghiệm, trong đó $x=%s$ bị loại." % (_f(rb),))
+            _nd6y(sc, fc,
+                  r"Phương trình $\sqrt{%s}=%s$ có nghiệm $x=%s$" % (rad, _lin(-1, s), _f(rb),),
+                  [],
+                  r"Tại $x=%s$ hai vế cùng bằng $%s$." % (_f(rb), _f(w),))
+            _nd6y(sd, fd,
+                  mot_cach(r"Khi $m=%s$ thì phương trình (2) vô nghiệm || Phương trình (2) không có nghiệm nào khi $m=%s$") % (_f(ceil_m0 - 1),),
+                  [_ml(6, mot_cach(r"Khi $m=%s$ thì phương trình (2) vô nghiệm || Phương trình (2) không có nghiệm nào khi $m=%s$") % (_f(m_in),))] if list(map(str, (_f(m_in),))) != list(map(str, (_f(ceil_m0 - 1),))) else [],
+                  r"Phương trình (2) có nghiệm khi và chỉ khi $m\ge%s$." % (_fr(m0),))
+            _nd6y(sd, fd,
+                  mot_cach(r"Số nguyên $m$ nhỏ nhất để phương trình (2) có nghiệm là $%s$ || Giá trị nguyên nhỏ nhất của $m$ để phương trình (2) có nghiệm bằng $%s$") % (_f(ceil_m0),),
+                  [_ml(6, mot_cach(r"Số nguyên $m$ nhỏ nhất để phương trình (2) có nghiệm là $%s$ || Giá trị nguyên nhỏ nhất của $m$ để phương trình (2) có nghiệm bằng $%s$") % (_f(ceil_m0 + 1),))] if list(map(str, (_f(ceil_m0 + 1),))) != list(map(str, (_f(ceil_m0),))) else [],
+                  r"Phương trình (2) có nghiệm khi và chỉ khi $m\ge%s$." % (_fr(m0),))
             ds = [_Y(sa, fa), _Y(sb, fb), _Y(sc, fc), _Y(sd, fd)]
             return debai, ds
         debai, ds = _lap(xay)
-        cauTF += TF_baitoan_du(debai, ds, 0, 0, socot)
+        cauTF += TF_baitoan_du(_ket_tf(debai), ds, 0, 0, socot)
     return cauTF
+
+
+def _lam_sach_tf(ham):
+    """TF_C..TF_F: "(x--2)" -> "(x+2)", "(x-0)" -> "x", "m^2-0" -> "m^2" (CLAUDE THEM 29/12/2026)."""
+    @functools.wraps(ham)
+    def boc(*a, **k):
+        s = re.sub(r"\(x--(?=\d)", "(x+", ham(*a, **k))
+        s = re.sub(r"\(x-0\)", "x", s)
+        return re.sub(r"m\^2-0(?![\d{.,])", "m^2", s)
+    return boc
+
+
+for _ten in ("L10_C6_TF_C_01", "L10_C6_TF_D_01", "L10_C6_TF_E_01", "L10_C6_TF_F_01"):
+    globals()[_ten] = _lam_sach_tf(globals()[_ten])
+
+
+# ======================================================================
+# CÁCH HỎI (cô Lan 29/12/2026): cùng số liệu, cùng đáp án, khác lời văn. Xem cach_hoi.py.
+# Mỗi dòng: [câu gốc, các cách nói tương đương]. Muốn thêm cách hỏi: thêm một chuỗi vào dòng tương ứng.
+# ======================================================================
+CACH_HOI = [
+    [r"Một nhà mạng có hai gói cước. Gói A: @1 nghìn đồng một tháng, được gọi miễn phí @2 phút, mỗi phút vượt quá @3 phút trả thêm @4 đồng. Gói B: không mất cước tháng, mỗi phút gọi trả @5 đồng.",
+     r"Khách hàng của một nhà mạng được chọn một trong hai gói cước. Gói A: mỗi tháng trả @1 nghìn đồng, có @2 phút gọi miễn phí, sau @3 phút thì mỗi phút trả thêm @4 đồng. Gói B: không có cước tháng, gọi phút nào trả phút ấy với giá @5 đồng/phút.",
+     r"Một nhà mạng đưa ra hai cách tính cước. Gói A: cước tháng @1 nghìn đồng, miễn phí @2 phút gọi, mỗi phút ngoài @3 phút đó tính thêm @4 đồng. Gói B: không thu cước tháng, mỗi phút gọi tính @5 đồng."],
+    [r"Một nhà mạng tính cước gọi điện theo ba mức: @1 phút đầu tiên giá @2 đồng/phút; từ phút thứ @3 đến phút thứ @4 giá @5 đồng/phút; từ phút thứ @6 trở đi giá @7 đồng/phút.",
+     r"Cước gọi điện hằng tháng của một nhà mạng chia làm ba mức: @1 phút đầu tính @2 đồng/phút; các phút từ thứ @3 đến thứ @4 tính @5 đồng/phút; kể từ phút thứ @6 tính @7 đồng/phút.",
+     r"Khách hàng của một nhà mạng trả @2 đồng/phút cho @1 phút gọi đầu tiên trong tháng, trả @5 đồng/phút từ phút thứ @3 đến phút thứ @4 và trả @7 đồng/phút từ phút thứ @6 trở đi."],
+    [r"Một hãng taxi tính tiền như sau: @1 km đầu tiên giá @2 nghìn đồng; từ km thứ @3 đến hết km thứ @4 giá @5 nghìn đồng/km; từ km thứ @6 trở đi giá @7 nghìn đồng/km.",
+     r"Bảng giá của một hãng taxi: @1 km đầu tiên giá @2 nghìn đồng; các km từ thứ @3 đến hết thứ @4 giá @5 nghìn đồng/km; kể từ km thứ @6 giá @7 nghìn đồng/km.",
+     r"Khi đi taxi của một hãng, hành khách trả @2 nghìn đồng cho @1 km đầu tiên, trả @5 nghìn đồng/km từ km thứ @3 đến hết km thứ @4 và trả @7 nghìn đồng/km từ km thứ @6 trở đi."],
+    [r"Một gói cước điện thoại có giá @1 nghìn đồng một tháng và được gọi miễn phí @2 phút. Mỗi phút gọi vượt quá @3 phút phải trả thêm @4 đồng.",
+     r"Một nhà mạng bán gói cước @1 nghìn đồng mỗi tháng, trong đó có @2 phút gọi miễn phí. Từ sau phút thứ @3, mỗi phút gọi tính thêm @4 đồng.",
+     r"Với gói cước @1 nghìn đồng một tháng, khách hàng được gọi miễn phí @2 phút. Khi gọi quá @3 phút, mỗi phút vượt thêm phải trả @4 đồng."],
+    [r"Một gói cước điện thoại có giá @1 nghìn đồng một tháng, được gọi miễn phí @2 phút; mỗi phút gọi vượt quá @3 phút phải trả thêm @4 đồng.",
+     r"Một nhà mạng bán gói cước @1 nghìn đồng mỗi tháng, trong đó có @2 phút gọi miễn phí; từ sau phút thứ @3, mỗi phút gọi tính thêm @4 đồng.",
+     r"Với gói cước @1 nghìn đồng một tháng, khách hàng được gọi miễn phí @2 phút. Khi gọi quá @3 phút, mỗi phút vượt thêm phải trả @4 đồng."],
+    [r"Cho hàm số @1. Lập bảng giá trị của hàm số khi @2 nhận lần lượt các giá trị @3. Tổng các giá trị của @4 trong bảng bằng bao nhiêu?",
+     r"Lập bảng giá trị của hàm số @1 với @2 lần lượt bằng @3. Tính tổng các giá trị của @4 trong bảng.",
+     r"Khi @2 lần lượt bằng @3, hàm số @1 nhận các giá trị @4 tương ứng. Tính tổng các giá trị @4 đó."],
+    [r"Gọi @1 là số lần giảm giá vé, mỗi lần giảm @2 nghìn đồng. Viết công thức tính doanh thu @3 (nghìn đồng) của mỗi buổi diễn theo @4.",
+     r"Giả sử có @1 đợt giảm giá vé, mỗi đợt giảm @2 nghìn đồng. Lập công thức biểu thị doanh thu @3 (nghìn đồng) của mỗi buổi diễn theo @4.",
+     r"Mỗi lần giảm giá vé @2 nghìn đồng, gọi @1 là số lần giảm. Hãy biểu diễn doanh thu @3 (nghìn đồng) của mỗi buổi diễn theo @4."],
+    [r"Một gói cước điện thoại giá @1 nghìn đồng một tháng, được gọi miễn phí @2 phút; mỗi phút vượt quá @3 phút phải trả thêm @4 đồng.",
+     r"Một nhà mạng bán gói cước @1 nghìn đồng mỗi tháng, trong đó có @2 phút gọi miễn phí; từ sau phút thứ @3, mỗi phút gọi tính thêm @4 đồng.",
+     r"Với gói cước @1 nghìn đồng một tháng, khách hàng được gọi miễn phí @2 phút. Khi gọi quá @3 phút, mỗi phút vượt thêm phải trả @4 đồng."],
+    [r"Một quả bóng được đá lên cao. Giả sử độ cao @1 (mét) của quả bóng so với mặt đất sau @2 giây được cho bởi công thức @3.",
+     r"Bạn Hùng đá một quả bóng lên cao. Sau @2 giây, quả bóng ở độ cao @1 (mét) so với mặt đất, với @3.",
+     r"Sau khi được đá lên @2 giây, một quả bóng có độ cao so với mặt đất là @1 (mét), tính theo công thức @3."],
+    [r"Gọi @1 (m) là độ dài mỗi cạnh vuông góc với bức tường. Viết công thức tính diện tích @2 (m@3) của mảnh vườn theo @4.",
+     r"Biết mỗi cạnh vuông góc với bức tường dài @1 (m). Lập công thức biểu thị diện tích @2 (m@3) của mảnh vườn theo @4.",
+     r"Đặt @1 (m) là độ dài mỗi cạnh vuông góc với bức tường. Hãy biểu diễn diện tích @2 (m@3) của mảnh vườn theo @4."],
+    [r"Tại vị trí trên mặt đất nằm giữa hai chân cổng và cách một chân cổng @1 m, chiều cao từ mặt đất lên cổng là @2 m.",
+     r"Từ một điểm trên mặt đất nằm giữa hai chân cổng và cách một chân cổng @1 m, người ta đo được chiều cao lên đến cổng là @2 m.",
+     r"Biết tại điểm trên mặt đất nằm giữa hai chân cổng, cách một chân cổng @1 m thì cổng cao @2 m."],
+    [r"Để lợi nhuận mỗi ngày không thấp hơn @1 nghìn đồng thì giá bán mỗi chiếc bánh cao nhất là bao nhiêu nghìn đồng?",
+     r"Muốn mỗi ngày lãi ít nhất @1 nghìn đồng thì chỉ được bán mỗi chiếc bánh với giá cao nhất là bao nhiêu nghìn đồng?",
+     r"Tính giá bán cao nhất (nghìn đồng) của mỗi chiếc bánh để lợi nhuận mỗi ngày đạt từ @1 nghìn đồng trở lên."],
+    [r"Lập bảng biến thiên của hàm số @1. Biết hàm số đồng biến trên khoảng @2 và nghịch biến trên khoảng @3. Tìm @4.",
+     r"Hàm số @1 đồng biến trên khoảng @2 và nghịch biến trên khoảng @3. Lập bảng biến thiên của hàm số rồi tìm @4.",
+     r"Dựa vào bảng biến thiên của hàm số @1, tìm số @4 sao cho hàm số nghịch biến trên khoảng @3 và đồng biến trên khoảng @2."],
+    [r"Lập bảng biến thiên của hàm số @1. Biết hàm số nghịch biến trên khoảng @2 và đồng biến trên khoảng @3. Tìm @4.",
+     r"Hàm số @1 nghịch biến trên khoảng @2 và đồng biến trên khoảng @3. Lập bảng biến thiên của hàm số rồi tìm @4.",
+     r"Dựa vào bảng biến thiên của hàm số @1, tìm số @4 sao cho hàm số đồng biến trên khoảng @3 và nghịch biến trên khoảng @2."],
+    [r"Cho các bảng giá trị tương ứng của hai đại lượng @1 và @2. Bảng nào cho ta @3 là \textbf{hàm số} của @4?",
+     r"Mỗi bảng sau ghi các giá trị tương ứng của hai đại lượng @1 và @2. Đại lượng @3 là \textbf{hàm số} của @4 trong bảng nào?",
+     r"Hai đại lượng @1 và @2 nhận các giá trị tương ứng như trong các bảng dưới đây. Bảng nào xác định @3 là \textbf{hàm số} của @4?",
+     r"Dưới đây là các bảng giá trị tương ứng của @1 và @2. Theo bảng nào thì @3 là \textbf{hàm số} của @4?"],
+    [r"Gọi @1 là đỉnh, @2, @3 là hai giao điểm của đồ thị với trục hoành thì tam giác @4 có diện tích bằng @5",
+     r"Đồ thị có đỉnh @1 và cắt trục hoành tại @2, @3; khi đó diện tích tam giác @4 bằng @5",
+     r"Tam giác @4 có diện tích bằng @5, trong đó @1 là đỉnh còn @2, @3 là hai giao điểm của đồ thị với trục hoành"],
+    [r"Gọi @1 là số phút gọi trong tháng. Khi @2, viết công thức tính số tiền @3 (đồng) phải trả theo gói A.",
+     r"Một khách hàng dùng gói A gọi @1 phút trong tháng. Khi @2, hãy biểu thị số tiền @3 (đồng) phải trả theo @1.",
+     r"Kí hiệu @1 là số phút gọi trong tháng. Lập công thức tính số tiền @3 (đồng) phải trả theo gói A khi @2."],
+    [r"Đỉnh trụ cao @1 m so với mặt cầu; điểm thấp nhất của dây nằm chính giữa hai trụ và cách mặt cầu @2 m.",
+     r"Biết đỉnh mỗi trụ cao hơn mặt cầu @1 m, còn điểm thấp nhất của dây ở chính giữa hai trụ và cao hơn mặt cầu @2 m.",
+     r"Điểm thấp nhất của dây ở chính giữa hai trụ, cách mặt cầu @2 m; hai đỉnh trụ cùng cao @1 m so với mặt cầu."],
+    [r"Một quả bóng được ném thẳng đứng lên cao. Giả sử độ cao của bóng (tính bằng mét) sau @1 giây là @2.",
+     r"Từ mặt đất, bạn Hùng ném một quả bóng thẳng đứng lên cao; sau @1 giây, độ cao của bóng (tính bằng mét) là @2.",
+     r"Độ cao (tính bằng mét) của một quả bóng sau khi được ném thẳng đứng lên @1 giây là @2."],
+    [r"Một cầu treo có dây cáp chính dạng parabol, hai đầu dây gắn vào đỉnh hai trụ cầu cách nhau @1 m.",
+     r"Dây cáp chính của một cây cầu treo có dạng parabol, được mắc vào đỉnh của hai trụ cầu cách nhau @1 m.",
+     r"Hai trụ của một cây cầu treo cách nhau @1 m. Dây cáp chính nối hai đỉnh trụ có dạng parabol."],
+    [r"Tại vị trí trên mặt cầu cách điểm chính giữa cầu @1 m, dây cáp cao bao nhiêu mét so với mặt cầu?",
+     r"Hỏi tại điểm trên mặt cầu cách điểm chính giữa cầu @1 m, dây cáp cách mặt cầu bao nhiêu mét?",
+     r"Tính độ cao (mét) của dây cáp so với mặt cầu tại vị trí cách điểm chính giữa cầu @1 m."],
+    [r"Một chiếc cổng trường có dạng parabol, chân cổng rộng @1 m và đỉnh cổng cao @2 m so với mặt đất.",
+     r"Cổng của một trường học có dạng parabol với bề rộng chân cổng là @1 m; điểm cao nhất của cổng cách mặt đất @2 m.",
+     r"Một trường học xây cổng hình parabol. Hai chân cổng cách nhau @1 m, đỉnh cổng cách mặt đất @2 m."],
+    [r"Có đúng @1 giá trị nguyên của @2 thuộc đoạn @3 để đường thẳng @4 cắt @5 tại hai điểm phân biệt",
+     r"Trên đoạn @3 có đúng @1 số nguyên @2 sao cho đường thẳng @4 cắt @5 tại hai điểm phân biệt",
+     r"Số giá trị nguyên của @2 thuộc đoạn @3 để đường thẳng @4 có hai điểm chung phân biệt với @5 là @1"],
+    [r"Gọi @1 là số phút gọi trong tháng và @2 là số tiền cước (đồng). Viết công thức của hàm số @3.",
+     r"Biết @2 (đồng) là số tiền cước khi gọi @1 phút trong tháng. Lập công thức của hàm số @3.",
+     r"Kí hiệu @1 là số phút gọi trong tháng, @2 là số tiền cước tính bằng đồng. Hãy viết công thức biểu thị hàm số @3."],
+    [r"Một chiếc cổng có dạng parabol, chân cổng rộng @1 m và đỉnh cổng cao @2 m so với mặt đất.",
+     r"Cổng vào một công viên có dạng parabol với bề rộng chân cổng là @1 m; điểm cao nhất của cổng cách mặt đất @2 m.",
+     r"Người ta xây một cổng chào hình parabol. Hai chân cổng cách nhau @1 m, đỉnh cổng cách mặt đất @2 m."],
+    [r"Một quả bóng được ném thẳng đứng lên cao. Giả sử độ cao của bóng (mét) sau @1 giây là @2.",
+     r"Từ mặt đất, bạn Hùng ném một quả bóng thẳng đứng lên cao; sau @1 giây, độ cao của bóng (mét) là @2.",
+     r"Độ cao (mét) của một quả bóng sau khi được ném thẳng đứng lên @1 giây là @2."],
+    [r"Cho tam thức bậc hai @1, với @2 là tham số. Có bao nhiêu số nguyên @3 để @4 với mọi @5?",
+     r"Cho tam thức bậc hai @1 (@2 là tham số). Đếm số giá trị nguyên của @3 sao cho @4 với mọi @5.",
+     r"Có bao nhiêu giá trị nguyên của tham số @2 để tam thức bậc hai @1 thoả mãn @4 với mọi @5?"],
+    [r"Gọi @1 là số phút gọi trong tháng. Khi @2, viết công thức tính số tiền cước @3 (đồng).",
+     r"Một khách hàng gọi @1 phút trong tháng. Khi @2, hãy biểu thị số tiền cước @3 (đồng) theo @1.",
+     r"Kí hiệu @1 là số phút gọi trong tháng. Lập công thức tính số tiền cước @3 (đồng) khi @2."],
+    [r"Một câu lạc bộ kịch bán vé với giá @1 nghìn đồng thì mỗi buổi diễn có @2 người mua vé.",
+     r"Khi giá vé là @1 nghìn đồng, mỗi buổi diễn của một câu lạc bộ kịch có @2 người mua vé.",
+     r"Một câu lạc bộ kịch đang bán vé @1 nghìn đồng và có @2 người mua vé cho mỗi buổi diễn."],
+    [r"Giá bán @1 nằm trong khoảng nào thì lợi nhuận mỗi ngày không thấp hơn @2 nghìn đồng?",
+     r"Tìm các giá trị của giá bán @1 để lợi nhuận mỗi ngày ít nhất là @2 nghìn đồng.",
+     r"Muốn mỗi ngày lãi từ @2 nghìn đồng trở lên thì giá bán @1 phải thoả mãn điều kiện gì?"],
+    [r"Biểu thức @1 (ẩn @2) \textbf{không} phải là tam thức bậc hai khi @3 bằng bao nhiêu?",
+     r"Với giá trị nào của @3 thì biểu thức @1 (ẩn @2) \textbf{không} phải là tam thức bậc hai?",
+     r"Tìm @3 để biểu thức @1 (ẩn @2) \textbf{không} phải là tam thức bậc hai.",
+     r"Cho biểu thức @1 (ẩn @2). Biểu thức đó \textbf{không} là tam thức bậc hai khi @3 bằng bao nhiêu?"],
+    [r"Trong một tháng, gọi bao nhiêu phút thì số tiền phải trả theo hai gói bằng nhau?",
+     r"Hai gói cước có số tiền phải trả bằng nhau khi số phút gọi trong tháng bằng bao nhiêu?",
+     r"Hỏi phải gọi bao nhiêu phút trong một tháng để dùng gói nào cũng trả số tiền như nhau?"],
+    [r"Gọi @1 (m) là độ dài một cạnh của mảnh vườn. Tất cả các giá trị có thể của @2 là",
+     r"Kí hiệu @1 (m) là độ dài một cạnh của mảnh vườn. Khi đó @2 có thể nhận tất cả các giá trị thoả mãn",
+     r"Biết một cạnh của mảnh vườn dài @1 (m). Tìm tất cả các giá trị có thể của @2."],
+    [r"Để lợi nhuận mỗi ngày không thấp hơn @1 nghìn đồng thì giá bán @2 phải thoả mãn",
+     r"Muốn mỗi ngày lãi ít nhất @1 nghìn đồng thì giá bán @2 phải thoả mãn",
+     r"Lợi nhuận mỗi ngày đạt từ @1 nghìn đồng trở lên khi và chỉ khi giá bán @2 thoả mãn"],
+    [r"Giá vé bằng bao nhiêu thì doanh thu mỗi buổi diễn lớn nhất? Tính doanh thu đó.",
+     r"Tìm giá vé để doanh thu mỗi buổi diễn lớn nhất và tính doanh thu lớn nhất đó.",
+     r"Doanh thu lớn nhất của mỗi buổi diễn là bao nhiêu và khi đó giá vé bằng bao nhiêu?"],
+    [r"Chọn hệ trục @1 với gốc @2 tại chân cổng bên trái và trục @3 nằm dọc mặt đất.",
+     r"Đặt hệ trục @1 sao cho gốc @2 trùng với chân cổng bên trái, trục @3 nằm dọc mặt đất.",
+     r"Xét hệ trục @1 có trục @3 nằm dọc mặt đất, gốc @2 là chân cổng bên trái."],
+    [r"Một mảnh vườn hình chữ nhật có chu vi @1 m và diện tích không nhỏ hơn @2 m@3.",
+     r"Người ta muốn làm một mảnh vườn hình chữ nhật có chu vi @1 m sao cho diện tích ít nhất là @2 m@3.",
+     r"Một mảnh vườn dạng hình chữ nhật có chu vi bằng @1 m, diện tích của nó từ @2 m@3 trở lên."],
+    [r"Có đúng @1 giá trị nguyên của @2 thuộc đoạn @3 để phương trình (@4) có nghiệm",
+     r"Trên đoạn @3 có đúng @1 số nguyên @2 sao cho phương trình (@4) có nghiệm",
+     r"Số giá trị nguyên của @2 thuộc đoạn @3 để phương trình (@4) có nghiệm là @1"],
+    [r"Tính số phút gọi trong một tháng để số tiền phải trả theo hai gói bằng nhau.",
+     r"Hai gói cước có số tiền phải trả bằng nhau khi số phút gọi trong tháng bằng bao nhiêu?",
+     r"Hỏi phải gọi bao nhiêu phút trong một tháng để dùng gói nào cũng trả số tiền như nhau?"],
+    [r"Tính chiều cao của cổng tại điểm cách chân cổng bên trái @1 m (đơn vị: mét).",
+     r"Tại điểm cách chân cổng bên trái @1 m, cổng cao bao nhiêu mét?",
+     r"Hỏi tại vị trí cách chân cổng bên trái @1 m thì chiều cao của cổng là bao nhiêu mét?"],
+    [r"Nếu bán mỗi chiếc với giá @1 nghìn đồng thì mỗi ngày tiệm bán được @2 chiếc.",
+     r"Với giá bán @1 nghìn đồng một chiếc, mỗi ngày tiệm bán được @2 chiếc.",
+     r"Mỗi ngày tiệm bán được @2 chiếc nếu giá bán mỗi chiếc là @1 nghìn đồng."],
+    [r"Một cạnh của mảnh vườn là bức tường có sẵn nên chỉ cần rào ba cạnh còn lại.",
+     r"Vì có một cạnh là bức tường có sẵn nên bác chỉ phải rào ba cạnh còn lại.",
+     r"Bác tận dụng một bức tường có sẵn làm một cạnh và chỉ rào ba cạnh còn lại."],
+    [r"Khảo sát cho thấy cứ giảm giá vé @1 nghìn đồng thì có thêm @2 người mua vé.",
+     r"Qua khảo sát, mỗi lần giảm giá vé @1 nghìn đồng thì số người mua vé tăng thêm @2 người.",
+     r"Theo khảo sát, cứ mỗi @1 nghìn đồng giảm trên giá vé sẽ có thêm @2 người mua vé."],
+    [r"Trong tháng, bạn An gọi hết @1 phút. Hỏi An phải trả bao nhiêu tiền cước?",
+     r"Tháng vừa rồi, bạn An gọi tổng cộng @1 phút. Số tiền cước An phải trả là bao nhiêu?",
+     r"Biết trong tháng bạn An đã gọi @1 phút, tính số tiền cước An phải trả."],
+    [r"Tính chiều cao của cổng, tính từ mặt đất đến điểm cao nhất (đơn vị: mét).",
+     r"Khoảng cách từ điểm cao nhất của cổng đến mặt đất là bao nhiêu mét?",
+     r"Hỏi điểm cao nhất của cổng cách mặt đất bao nhiêu mét?"],
+    [r"Một quả bóng được ném thẳng đứng lên cao, độ cao sau @1 giây là @2 (mét).",
+     r"Từ mặt đất, bạn Hùng ném một quả bóng thẳng đứng lên cao; sau @1 giây, bóng ở độ cao @2 (mét).",
+     r"Độ cao của một quả bóng sau khi được ném thẳng đứng lên @1 giây là @2 (mét)."],
+    [r"Lập bảng biến thiên của hàm số @1. Từ đó tìm giá trị nhỏ nhất của hàm số.",
+     r"Tìm giá trị nhỏ nhất của hàm số @1 bằng cách lập bảng biến thiên.",
+     r"Lập bảng biến thiên rồi suy ra giá trị nhỏ nhất của hàm số @1."],
+    [r"Lập bảng biến thiên của hàm số @1. Từ đó tìm giá trị lớn nhất của hàm số.",
+     r"Tìm giá trị lớn nhất của hàm số @1 bằng cách lập bảng biến thiên.",
+     r"Lập bảng biến thiên rồi suy ra giá trị lớn nhất của hàm số @1."],
+    [r"Tìm kích thước của mảnh vườn để diện tích lớn nhất và tính diện tích đó.",
+     r"Mảnh vườn có kích thước như thế nào thì diện tích lớn nhất? Tính diện tích lớn nhất đó.",
+     r"Tính diện tích lớn nhất của mảnh vườn và cho biết khi đó mảnh vườn có kích thước bao nhiêu."],
+    [r"Cho tam thức bậc hai @1, với @2 là tham số. @3 với mọi @4 khi và chỉ khi",
+     r"Cho tam thức bậc hai @1 (@2 là tham số). Điều kiện để @3 với mọi @4 là",
+     r"Tìm tất cả các giá trị của tham số @2 để tam thức bậc hai @1 thoả mãn @3 với mọi @4."],
+    [r"Viết công thức tính lợi nhuận @1 (nghìn đồng) mỗi ngày của tiệm theo @2.",
+     r"Lập công thức biểu thị lợi nhuận mỗi ngày @1 (nghìn đồng) của tiệm theo @2.",
+     r"Hãy biểu diễn lợi nhuận @1 (nghìn đồng) mà tiệm thu được mỗi ngày theo @2."],
+    [r"Phương trình (@1) là trường hợp riêng của phương trình (@2) ứng với @3",
+     r"Khi @3, phương trình (@2) trở thành phương trình (@1)",
+     r"Thay @3 vào phương trình (@2) ta được phương trình (@1)"],
+    [r"Tính giá vé để doanh thu mỗi buổi diễn lớn nhất (đơn vị: nghìn đồng).",
+     r"Doanh thu mỗi buổi diễn lớn nhất khi giá vé bằng bao nhiêu nghìn đồng?",
+     r"Hỏi phải bán vé với giá bao nhiêu nghìn đồng để doanh thu mỗi buổi diễn lớn nhất?"],
+    [r"Xét tính đúng, sai của các khẳng định sau về tập xác định của hàm số.",
+     r"Mỗi khẳng định sau về tập xác định của hàm số đúng hay sai?",
+     r"Cho các khẳng định sau về tập xác định của hàm số. Xác định khẳng định nào đúng, khẳng định nào sai.",
+     r"Các khẳng định sau nói về tập xác định của hàm số. Khẳng định nào đúng, khẳng định nào sai?",
+     r"Hãy cho biết mỗi khẳng định sau về tập xác định của hàm số là đúng hay sai.",
+     r"Dưới đây là một số khẳng định về tập xác định của hàm số. Xét tính đúng, sai của từng khẳng định.",
+     r"Bạn hãy kiểm tra các khẳng định sau về tập xác định của hàm số rồi cho biết khẳng định nào đúng, khẳng định nào sai."],
+    [r"Trong các tình huống sau, tình huống nào cho ta một \textbf{hàm số}?",
+     r"Tình huống nào dưới đây xác định một \textbf{hàm số}?",
+     r"Hãy chọn tình huống cho ta một \textbf{hàm số}.",
+     r"Có một \textbf{hàm số} trong tình huống nào sau đây?"],
+    [r"Một chiếc xe tải cao @1 m có thể đi qua cổng được không? Giải thích.",
+     r"Hỏi một xe tải có chiều cao @1 m có đi qua được cổng không? Vì sao?",
+     r"Một xe tải cao @1 m muốn đi qua cổng. Xe có đi qua được không? Giải thích."],
+    [r"Trong các biểu thức sau, biểu thức nào là \textbf{tam thức bậc hai}?",
+     r"Biểu thức nào dưới đây là \textbf{tam thức bậc hai}?",
+     r"Hãy chọn biểu thức là \textbf{tam thức bậc hai}.",
+     r"Biểu thức nào sau đây là một \textbf{tam thức bậc hai}?"],
+    [r"Một chiếc cổng dạng parabol có chân cổng rộng @1 m và đỉnh cao @2 m.",
+     r"Cổng vào một công viên có dạng parabol với bề rộng chân cổng là @1 m; điểm cao nhất của cổng cách mặt đất @2 m.",
+     r"Người ta xây một cổng chào hình parabol. Hai chân cổng cách nhau @1 m, đỉnh cổng cách mặt đất @2 m."],
+    [r"Tập xác định của hàm số có bao nhiêu phần tử là \textbf{số nguyên}?",
+     r"Có bao nhiêu \textbf{số nguyên} thuộc tập xác định của hàm số?",
+     r"Trong tập xác định của hàm số có tất cả bao nhiêu \textbf{số nguyên}?",
+     r"Đếm số các \textbf{số nguyên} thuộc tập xác định của hàm số đó."],
+    [r"Tam thức bậc hai @1 nhận giá trị dương khi và chỉ khi @2. Tính @3.",
+     r"Biết tam thức bậc hai @1 dương khi và chỉ khi @2. Giá trị của @3 bằng bao nhiêu?",
+     r"Cho tam thức bậc hai @1. Biết tam thức mang dấu dương khi và chỉ khi @2, tính @3."],
+    [r"Hình nào sau đây \textbf{không} phải là đồ thị của một hàm số @1?",
+     r"Đường cong trong hình nào dưới đây \textbf{không} là đồ thị của một hàm số @1?",
+     r"Hãy chọn hình \textbf{không} biểu diễn đồ thị của một hàm số dạng @1.",
+     r"Trong các hình sau, hình nào \textbf{không} phải là đồ thị của hàm số @1?"],
+    [r"Biết @1 là khoảng lớn nhất mà trên đó hàm số nghịch biến. Tìm @2.",
+     r"Gọi @1 là khoảng nghịch biến lớn nhất của hàm số. Tính @2.",
+     r"Khoảng nghịch biến lớn nhất của hàm số là @1. Số @2 bằng bao nhiêu?"],
+    [r"Công thức nào sau đây \textbf{không} cho ta @1 là hàm số của @2?",
+     r"Với công thức nào dưới đây thì @1 \textbf{không} phải là hàm số của @2?",
+     r"Đại lượng @1 \textbf{không} phải là hàm số của @2 khi hai đại lượng liên hệ với nhau bởi công thức nào sau đây?",
+     r"Hãy chọn công thức \textbf{không} xác định @1 là một hàm số của biến số @2."],
+    [r"Trên đoạn đó, hàm số đạt giá trị lớn nhất tại @1 bằng bao nhiêu?",
+     r"Tìm giá trị của @1 mà tại đó hàm số đạt giá trị lớn nhất trên đoạn đã cho.",
+     r"Hàm số đạt giá trị lớn nhất trên đoạn đó khi @1 bằng bao nhiêu?"],
+    [r"Trên đoạn đó, hàm số đạt giá trị nhỏ nhất tại @1 bằng bao nhiêu?",
+     r"Tìm giá trị của @1 mà tại đó hàm số đạt giá trị nhỏ nhất trên đoạn đã cho.",
+     r"Hàm số đạt giá trị nhỏ nhất trên đoạn đó khi @1 bằng bao nhiêu?"],
+    [r"Tam thức bậc hai nào sau đây luôn nhận giá trị dương với mọi @1?",
+     r"Trong các tam thức bậc hai dưới đây, tam thức nào luôn dương với mọi @1?",
+     r"Với mọi @1, tam thức bậc hai nào sau đây chỉ nhận giá trị dương?",
+     r"Hãy chọn tam thức bậc hai luôn mang dấu dương với mọi @1."],
+    [r"Biết @1 là khoảng lớn nhất mà trên đó hàm số đồng biến. Tìm @2.",
+     r"Gọi @1 là khoảng đồng biến lớn nhất của hàm số. Tính @2.",
+     r"Khoảng đồng biến lớn nhất của hàm số là @1. Số @2 bằng bao nhiêu?"],
+    [r"Bảng xét dấu trong hình vẽ là của tam thức bậc hai nào sau đây?",
+     r"Tam thức bậc hai nào dưới đây có bảng xét dấu như hình vẽ?",
+     r"Hình vẽ bên là bảng xét dấu của tam thức bậc hai nào sau đây?",
+     r"Trong các tam thức bậc hai sau, tam thức nào có bảng xét dấu cho trong hình vẽ?"],
+    [r"Tam thức bậc hai @1 nhận giá trị âm khi và chỉ khi @2. Tính @3.",
+     r"Biết tam thức bậc hai @1 âm khi và chỉ khi @2. Giá trị của @3 bằng bao nhiêu?",
+     r"Cho tam thức bậc hai @1. Biết tam thức mang dấu âm khi và chỉ khi @2, tính @3."],
+    [r"Có đúng @1 giá trị nguyên của @2 thuộc đoạn @3 để @4 với mọi @5",
+     r"Trên đoạn @3 có đúng @1 số nguyên @2 sao cho @4 với mọi @5",
+     r"Số giá trị nguyên của @2 thuộc đoạn @3 để @4 với mọi @5 là @1"],
+    [r"Tháng đó bạn An trả @1 đồng tiền cước. Tính số phút An đã gọi.",
+     r"Tiền cước tháng đó của bạn An là @1 đồng. Hỏi An đã gọi bao nhiêu phút?",
+     r"Bạn An đã gọi bao nhiêu phút nếu tiền cước tháng đó là @1 đồng?"],
+    [r"Trong các phát biểu sau, có bao nhiêu phát biểu \textbf{đúng}?",
+     r"Có bao nhiêu phát biểu \textbf{đúng} trong các phát biểu dưới đây?",
+     r"Đếm số phát biểu \textbf{đúng} trong các phát biểu sau."],
+    [r"Tính chiều cao của cổng tại điểm cách chân cổng bên trái @1 m.",
+     r"Tại điểm cách chân cổng bên trái @1 m, cổng cao bao nhiêu mét?",
+     r"Hỏi tại vị trí cách chân cổng bên trái @1 m thì chiều cao của cổng là bao nhiêu mét?"],
+    [r"Hỏi bóng ở độ cao lớn hơn @1 m trong khoảng thời gian bao lâu?",
+     r"Trong bao lâu thì bóng ở cao hơn @1 m?",
+     r"Khoảng thời gian bóng ở độ cao trên @1 m kéo dài bao lâu?"],
+    [r"Đồ thị hàm số cắt trục hoành tại hai điểm có hoành độ @1 và @2",
+     r"Hai giao điểm của đồ thị hàm số với trục hoành có hoành độ là @1 và @2",
+     r"Trục hoành cắt đồ thị hàm số tại hai điểm có hoành độ lần lượt là @1 và @2"],
+    [r"Đường thẳng @1 cắt @2 tại hai điểm phân biệt khi và chỉ khi @3",
+     r"Điều kiện cần và đủ để đường thẳng @1 cắt @2 tại hai điểm phân biệt là @3",
+     r"Đường thẳng @1 và @2 có hai điểm chung phân biệt khi và chỉ khi @3"],
+    [r"Cho hàm số @1 xác định trên đoạn @2 và có đồ thị như hình vẽ.",
+     r"Hình vẽ bên là đồ thị của hàm số @1 xác định trên đoạn @2.",
+     r"Hàm số @1 có tập xác định là @2 và có đồ thị cho trong hình vẽ.",
+     r"Quan sát đồ thị của hàm số @1 trên đoạn @2 trong hình vẽ."],
+    [r"Khoảng dài nhất mà trên đó hàm số nghịch biến là @1. Tính @2.",
+     r"Gọi @1 là khoảng nghịch biến có độ dài lớn nhất của hàm số. Tính @2.",
+     r"Trong các khoảng nghịch biến của hàm số, khoảng dài nhất là @1. Giá trị của @2 bằng bao nhiêu?"],
+    [r"Cho hàm số @1. Toạ độ đỉnh @2 và trục đối xứng của parabol là",
+     r"Parabol @1 có toạ độ đỉnh @2 và trục đối xứng là",
+     r"Đồ thị của hàm số @1 là một parabol. Toạ độ đỉnh @2 và trục đối xứng của parabol đó là",
+     r"Tìm toạ độ đỉnh @2 và trục đối xứng của parabol @1."],
+    [r"Tam thức bậc hai nào sau đây luôn nhận giá trị âm với mọi @1?",
+     r"Trong các tam thức bậc hai dưới đây, tam thức nào luôn âm với mọi @1?",
+     r"Với mọi @1, tam thức bậc hai nào sau đây chỉ nhận giá trị âm?",
+     r"Hãy chọn tam thức bậc hai luôn mang dấu âm với mọi @1."],
+    [r"Tổng các hoành độ giao điểm của đồ thị với trục hoành bằng @1",
+     r"Các giao điểm của đồ thị với trục hoành có tổng các hoành độ bằng @1",
+     r"Cộng các hoành độ giao điểm của đồ thị với trục hoành ta được @1"],
+    [r"Cho hàm số @1. Tìm giá trị lớn nhất của hàm số trên đoạn @2.",
+     r"Trên đoạn @2, hàm số @1 có giá trị lớn nhất bằng bao nhiêu?",
+     r"Giá trị lớn nhất của hàm số @1 trên đoạn @2 bằng bao nhiêu?",
+     r"Khi $x$ thay đổi trên đoạn @2, giá trị lớn nhất của hàm số @1 bằng bao nhiêu?"],
+    [r"Parabol @1 cắt trục tung tại điểm có tung độ bằng bao nhiêu?",
+     r"Tính tung độ giao điểm của parabol @1 với trục tung.",
+     r"Đồ thị của hàm số @1 cắt trục $Oy$ tại điểm có tung độ bằng bao nhiêu?",
+     r"Giao điểm của trục tung và đồ thị hàm số @1 có tung độ bằng bao nhiêu?"],
+    [r"Một chiếc cổng dạng parabol có hai chân cổng cách nhau @1 m.",
+     r"Cổng của một khu du lịch có dạng parabol, khoảng cách giữa hai chân cổng là @1 m.",
+     r"Người ta dựng một cổng chào hình parabol, hai chân cổng cách nhau @1 m."],
+    [r"Gọi @1, @2 là hai giao điểm của đồ thị với trục hoành thì @3",
+     r"Đồ thị cắt trục hoành tại hai điểm @1, @2 thoả mãn @3",
+     r"Biết đồ thị cắt trục hoành tại @1 và @2, khi đó @3"],
+    [r"Khoảng dài nhất mà trên đó hàm số đồng biến là @1. Tính @2.",
+     r"Gọi @1 là khoảng đồng biến có độ dài lớn nhất của hàm số. Tính @2.",
+     r"Trong các khoảng đồng biến của hàm số, khoảng dài nhất là @1. Giá trị của @2 bằng bao nhiêu?"],
+    [r"Tính tổng độ dài các khoảng mà trên đó hàm số nghịch biến.",
+     r"Tổng độ dài tất cả các khoảng nghịch biến của hàm số bằng bao nhiêu?",
+     r"Hãy tính tổng độ dài các khoảng nghịch biến của hàm số."],
+    [r"Bác Nam dùng @1 m lưới để rào một mảnh vườn hình chữ nhật.",
+     r"Bác Nam có @1 m lưới và dùng hết số lưới đó để rào một mảnh vườn hình chữ nhật.",
+     r"Để rào một mảnh vườn hình chữ nhật, bác Nam dùng hết @1 m lưới."],
+    [r"Tính diện tích lớn nhất của mảnh vườn (đơn vị: mét vuông).",
+     r"Mảnh vườn có diện tích lớn nhất bằng bao nhiêu mét vuông?",
+     r"Hỏi có thể rào được mảnh vườn có diện tích lớn nhất là bao nhiêu mét vuông?"],
+    [r"Cho các phương trình @1 (@2) và @3 (@4) với @5 là tham số.",
+     r"Xét hai phương trình: @1 (@2) và @3 (@4), trong đó @5 là tham số.",
+     r"Với @5 là tham số, cho hai phương trình @1 (@2) và @3 (@4).",
+     r"Cho hai phương trình @1 (@2) và @3 (@4), ở đó @5 là tham số thực.",
+     r"Ta xét hai phương trình sau, với @5 là tham số: @1 (@2) và @3 (@4).",
+     r"Có hai phương trình chứa căn thức: @1 (@2) và @3 (@4), trong đó @5 là tham số.",
+     r"Hai phương trình được cho như sau: @1 (@2) và @3 (@4), với @5 là tham số thực."],
+    [r"Bình phương hai vế của (@1) ta được phương trình hệ quả @2",
+     r"Phương trình hệ quả thu được khi bình phương hai vế của (@1) là @2",
+     r"Từ (@1), bình phương hai vế và rút gọn ta được phương trình @2"],
+    [r"Cho hàm số @1. Bảng giá trị nào sau đây là \textbf{đúng}?",
+     r"Bảng nào dưới đây là bảng giá trị \textbf{đúng} của hàm số @1?",
+     r"Khi lập bảng giá trị của hàm số @1, ta được bảng nào sau đây là \textbf{đúng}?",
+     r"Hãy chọn bảng giá trị \textbf{đúng} của hàm số @1."],
+    [r"Chiều cao của cổng (tính từ mặt đất đến điểm cao nhất) là",
+     r"Khoảng cách từ điểm cao nhất của cổng đến mặt đất là",
+     r"Hỏi điểm cao nhất của cổng cách mặt đất bao nhiêu mét?"],
+    [r"Tính tổng độ dài các khoảng mà trên đó hàm số đồng biến.",
+     r"Tổng độ dài tất cả các khoảng đồng biến của hàm số bằng bao nhiêu?",
+     r"Hãy tính tổng độ dài các khoảng đồng biến của hàm số."],
+    [r"Giá trị nhỏ nhất của hàm số trên đoạn đó bằng bao nhiêu?",
+     r"Trên đoạn đó, hàm số có giá trị nhỏ nhất bằng bao nhiêu?",
+     r"Tìm giá trị nhỏ nhất của hàm số trên đoạn đã cho.",
+     r"Dựa vào đồ thị, hãy tìm giá trị nhỏ nhất của hàm số trên đoạn đó."],
+    [r"Giá trị lớn nhất của hàm số trên đoạn đó bằng bao nhiêu?",
+     r"Trên đoạn đó, hàm số có giá trị lớn nhất bằng bao nhiêu?",
+     r"Tìm giá trị lớn nhất của hàm số trên đoạn đã cho.",
+     r"Dựa vào đồ thị, hãy tìm giá trị lớn nhất của hàm số trên đoạn đó."],
+    [r"Nếu tháng đó phải trả @1 đồng thì đã gọi bao nhiêu phút?",
+     r"Biết tiền cước tháng đó là @1 đồng, tính số phút đã gọi.",
+     r"Tháng đó đã gọi bao nhiêu phút nếu số tiền phải trả là @1 đồng?"],
+    [r"Bảng biến thiên trong hình vẽ là của hàm số nào sau đây?",
+     r"Hàm số nào dưới đây có bảng biến thiên như hình vẽ?",
+     r"Hình vẽ bên là bảng biến thiên của hàm số nào sau đây?",
+     r"Trong các hàm số sau, hàm số nào có bảng biến thiên cho trong hình vẽ?"],
+    [r"Parabol trong hình bên là đồ thị của hàm số nào sau đây?",
+     r"Hàm số nào dưới đây có đồ thị là parabol ở hình bên?",
+     r"Đường cong ở hình bên là đồ thị của hàm số nào sau đây?",
+     r"Trong các hàm số sau, hàm số nào có đồ thị như hình bên?"],
+    [r"Bất phương trình @1 có bao nhiêu nghiệm \textbf{nguyên}?",
+     r"Có bao nhiêu số \textbf{nguyên} là nghiệm của bất phương trình @1?",
+     r"Đếm số nghiệm \textbf{nguyên} của bất phương trình @1.",
+     r"Số nghiệm \textbf{nguyên} của bất phương trình @1 bằng bao nhiêu?"],
+    [r"Bất phương trình @1 có tập nghiệm khác tập nghiệm của @2",
+     r"Hai bất phương trình @1 và @2 có tập nghiệm khác nhau",
+     r"Tập nghiệm của @1 không trùng với tập nghiệm của @2"],
+    [r"Tập xác định của hàm số @1 là nửa khoảng @2. Tìm số @3.",
+     r"Biết hàm số @1 có tập xác định là nửa khoảng @2. Số @3 bằng bao nhiêu?",
+     r"Hàm số @1 xác định khi và chỉ khi $x$ thuộc nửa khoảng @2. Tính @3.",
+     r"Cho hàm số @1 có tập xác định là @2. Tính giá trị của @3."],
+    [r"Cho đồ thị hàm số @1 xác định trên đoạn @2 như hình vẽ.",
+     r"Hình vẽ bên là đồ thị của hàm số @1 xác định trên đoạn @2.",
+     r"Hàm số @1 xác định trên đoạn @2 có đồ thị cho trong hình vẽ.",
+     r"Quan sát đồ thị của hàm số @1 trên đoạn @2 trong hình vẽ."],
+    [r"Parabol nào sau đây có trục đối xứng là đường thẳng @1?",
+     r"Đường thẳng @1 là trục đối xứng của parabol nào sau đây?",
+     r"Trong các parabol dưới đây, parabol nào nhận đường thẳng @1 làm trục đối xứng?",
+     r"Hàm số nào sau đây có đồ thị nhận đường thẳng @1 làm trục đối xứng?"],
+    [r"Hàm số @1 có bảng biến thiên như hình vẽ. Tìm hệ số @2.",
+     r"Hình vẽ bên là bảng biến thiên của hàm số @1. Hệ số @2 bằng bao nhiêu?",
+     r"Biết hàm số @1 có bảng biến thiên cho trong hình vẽ. Tính hệ số @2."],
+    [r"Biểu thức @1 là tam thức bậc hai (ẩn @2) khi và chỉ khi",
+     r"Điều kiện để biểu thức @1 là tam thức bậc hai (ẩn @2) là",
+     r"Với điều kiện nào thì biểu thức @1 là một tam thức bậc hai theo ẩn @2?",
+     r"Cho biểu thức @1. Biểu thức đó là tam thức bậc hai (ẩn @2) khi và chỉ khi"],
+    [r"Tam thức bậc hai @1 có các hệ số @2, @3, @4 lần lượt là",
+     r"Cho tam thức bậc hai @1. Các hệ số @2, @3, @4 của tam thức lần lượt bằng",
+     r"Viết tam thức bậc hai @1 dưới dạng $ax^2 + bx + c$ thì @2, @3, @4 lần lượt là",
+     r"Tìm các hệ số @2, @3, @4 (theo thứ tự đó) của tam thức bậc hai @1."],
+    [r"Để doanh thu mỗi buổi diễn lớn nhất, giá vé cần đặt là",
+     r"Doanh thu mỗi buổi diễn lớn nhất khi giá vé bằng",
+     r"Hỏi phải bán vé với giá bao nhiêu để doanh thu mỗi buổi diễn lớn nhất?"],
+    [r"Tổng các nghiệm nguyên của bất phương trình @1 bằng @2",
+     r"Bất phương trình @1 có tổng các nghiệm nguyên bằng @2",
+     r"Cộng tất cả các nghiệm nguyên của bất phương trình @1 ta được @2"],
+    [r"Viết công thức hàm số biểu diễn hình dạng chiếc cổng.",
+     r"Tìm hàm số bậc hai có đồ thị là hình dạng của chiếc cổng.",
+     r"Lập công thức của hàm số bậc hai mô tả hình dạng chiếc cổng."],
+    [r"Cho tam thức bậc hai @1 có bảng xét dấu như hình bên.",
+     r"Hình bên là bảng xét dấu của tam thức bậc hai @1.",
+     r"Tam thức bậc hai @1 có bảng xét dấu cho trong hình bên.",
+     r"Quan sát bảng xét dấu của tam thức bậc hai @1 ở hình bên."],
+    [r"Hỏi mỗi cạnh của mảnh vườn dài ít nhất bao nhiêu mét?",
+     r"Độ dài mỗi cạnh của mảnh vườn nhỏ nhất có thể là bao nhiêu mét?",
+     r"Tính độ dài nhỏ nhất có thể của một cạnh mảnh vườn (đơn vị: mét)."],
+    [r"@1 trái dấu với @2 khi @3 nằm trong khoảng hai nghiệm",
+     r"Khi @3 nằm trong khoảng hai nghiệm, @1 và @2 trái dấu",
+     r"Với @3 ở trong khoảng hai nghiệm thì @1 trái dấu với @2"],
+    [r"@1 cùng dấu với @2 khi @3 nằm trong khoảng hai nghiệm",
+     r"Khi @3 nằm trong khoảng hai nghiệm, @1 và @2 cùng dấu",
+     r"Với @3 ở trong khoảng hai nghiệm thì @1 cùng dấu với @2"],
+    [r"Biệt thức @1 của tam thức bậc hai @2 bằng bao nhiêu?",
+     r"Tính biệt thức @1 của tam thức bậc hai @2.",
+     r"Tam thức bậc hai @2 có biệt thức @1 bằng bao nhiêu?",
+     r"Cho tam thức bậc hai @2. Tính giá trị của biệt thức @1."],
+    [r"Hỏi bóng ở độ cao lớn hơn @1 m trong bao nhiêu giây?",
+     r"Trong bao nhiêu giây thì bóng ở cao hơn @1 m?",
+     r"Khoảng thời gian bóng ở độ cao trên @1 m kéo dài bao nhiêu giây?"],
+    [r"Tính số tiền cước An phải trả (đơn vị: nghìn đồng).",
+     r"Hỏi An phải trả bao nhiêu nghìn đồng tiền cước?",
+     r"Số tiền cước An phải trả là bao nhiêu nghìn đồng?"],
+    [r"Tìm nghiệm nguyên nhỏ nhất của bất phương trình @1.",
+     r"Số nguyên nhỏ nhất thoả mãn bất phương trình @1 là số nào?",
+     r"Nghiệm nguyên nhỏ nhất của bất phương trình @1 bằng bao nhiêu?",
+     r"Trong các số nguyên thoả mãn bất phương trình @1, tìm số nhỏ nhất."],
+    [r"Tìm nghiệm nguyên lớn nhất của bất phương trình @1.",
+     r"Số nguyên lớn nhất thoả mãn bất phương trình @1 là số nào?",
+     r"Nghiệm nguyên lớn nhất của bất phương trình @1 bằng bao nhiêu?",
+     r"Trong các số nguyên thoả mãn bất phương trình @1, tìm số lớn nhất."],
+    [r"Một tiệm bánh làm mỗi chiếc bánh hết @1 nghìn đồng.",
+     r"Chi phí để một tiệm bánh làm ra mỗi chiếc bánh là @1 nghìn đồng.",
+     r"Một tiệm bánh tốn @1 nghìn đồng để làm ra một chiếc bánh."],
+    [r"Hàm số đạt giá trị lớn nhất tại @1 bằng bao nhiêu?",
+     r"Tìm giá trị của @1 mà tại đó hàm số đạt giá trị lớn nhất.",
+     r"Với @1 bằng bao nhiêu thì hàm số đạt giá trị lớn nhất?"],
+    [r"Hàm số đạt giá trị nhỏ nhất tại @1 bằng bao nhiêu?",
+     r"Tìm giá trị của @1 mà tại đó hàm số đạt giá trị nhỏ nhất.",
+     r"Với @1 bằng bao nhiêu thì hàm số đạt giá trị nhỏ nhất?"],
+    [r"Phương trình (@1) có nghiệm với mọi giá trị của @2",
+     r"Với mọi giá trị của @2, phương trình (@1) đều có nghiệm",
+     r"Phương trình (@1) luôn có nghiệm, không phụ thuộc giá trị của @2"],
+    [r"Công thức nào sau đây cho ta @1 là hàm số của @2?",
+     r"Với công thức nào dưới đây thì @1 là hàm số của @2?",
+     r"Đại lượng @1 là hàm số của @2 khi hai đại lượng liên hệ với nhau bởi công thức nào sau đây?",
+     r"Hãy chọn công thức xác định @1 là một hàm số của biến số @2."],
+    [r"Bất phương trình nào sau đây có tập nghiệm là @1?",
+     r"Tập @1 là tập nghiệm của bất phương trình nào sau đây?",
+     r"Trong các bất phương trình dưới đây, bất phương trình nào có tập nghiệm bằng @1?",
+     r"Hãy chọn bất phương trình có tập nghiệm là @1."],
+    [r"Hàm số @1 có tập xác định là @2 khi và chỉ khi @3",
+     r"Tập xác định của hàm số @1 là @2 khi và chỉ khi @3",
+     r"Điều kiện cần và đủ để hàm số @1 có tập xác định @2 là @3"],
+    [r"Biết điểm @1 thuộc đồ thị của hàm số @2. Tìm @3.",
+     r"Đồ thị của hàm số @2 đi qua điểm @1. Tính @3.",
+     r"Cho hàm số @2. Tìm @3 để điểm @1 nằm trên đồ thị của hàm số.",
+     r"Điểm @1 nằm trên đồ thị của hàm số @2. Giá trị của @3 bằng bao nhiêu?"],
+    [r"Tính độ cao lớn nhất của quả bóng (đơn vị: mét).",
+     r"Quả bóng đạt độ cao lớn nhất bằng bao nhiêu mét?",
+     r"Hỏi quả bóng lên đến độ cao lớn nhất là bao nhiêu mét?"],
+    [r"Tìm khoảng thời gian bóng ở độ cao lớn hơn @1 m.",
+     r"Trong khoảng thời gian nào thì bóng ở cao hơn @1 m?",
+     r"Xác định khoảng thời gian mà độ cao của bóng vượt quá @1 m."],
+    [r"Tính tổng tất cả các nghiệm của phương trình @1.",
+     r"Tổng các nghiệm của phương trình @1 bằng bao nhiêu?",
+     r"Giải phương trình @1 rồi tính tổng các nghiệm tìm được.",
+     r"Cho phương trình @1. Tính tổng các nghiệm của phương trình đó."],
+    [r"Bất phương trình @1 không nghiệm đúng với mọi @2",
+     r"Không phải mọi @2 đều thoả mãn bất phương trình @1",
+     r"Có giá trị @2 không thoả mãn bất phương trình @1"],
+    [r"Giá trị lớn nhất của hàm số trên đoạn @1 bằng @2",
+     r"Trên đoạn @1, hàm số có giá trị lớn nhất bằng @2",
+     r"Hàm số đạt giá trị lớn nhất trên đoạn @1 bằng @2"],
+    [r"Giá trị nhỏ nhất của hàm số trên đoạn @1 bằng @2",
+     r"Trên đoạn @1, hàm số có giá trị nhỏ nhất bằng @2",
+     r"Hàm số đạt giá trị nhỏ nhất trên đoạn @1 bằng @2"],
+    [r"Cho hàm số được cho bằng công thức @1. Tính @2.",
+     r"Hàm số @1 nhận giá trị @2 bằng bao nhiêu?",
+     r"Xét hàm số @1. Giá trị @2 bằng bao nhiêu?",
+     r"Cho hàm số @1. Hãy tính giá trị @2."],
+    [r"Tính số tiền phải trả nếu tháng đó gọi @1 phút.",
+     r"Tháng đó gọi @1 phút thì phải trả bao nhiêu tiền?",
+     r"Nếu gọi @1 phút trong tháng thì số tiền phải trả là bao nhiêu?"],
+    [r"Parabol @1 có đỉnh @2. Tìm tung độ của điểm @3.",
+     r"Gọi @2 là đỉnh của parabol @1. Tung độ của điểm @3 bằng bao nhiêu?",
+     r"Đồ thị của hàm số @1 là một parabol có đỉnh @2. Tính tung độ của @3.",
+     r"Cho parabol @1 với đỉnh @2. Điểm @3 có tung độ bằng bao nhiêu?"],
+    [r"bất phương trình @1 có bao nhiêu nghiệm nguyên?",
+     r"có bao nhiêu số nguyên là nghiệm của bất phương trình @1?",
+     r"số nghiệm nguyên của bất phương trình @1 bằng bao nhiêu?"],
+    [r"Bất phương trình @1 có bao nhiêu nghiệm nguyên?",
+     r"Có bao nhiêu số nguyên là nghiệm của bất phương trình @1?",
+     r"Đếm số nghiệm nguyên của bất phương trình @1.",
+     r"Số nghiệm nguyên của bất phương trình @1 bằng bao nhiêu?"],
+    [r"Phương trình @1 tương đương với hệ nào sau đây?",
+     r"Hệ nào dưới đây tương đương với phương trình @1?",
+     r"Để giải phương trình @1, ta đưa về hệ tương đương nào sau đây?",
+     r"Hãy chọn hệ tương đương với phương trình @1."],
+    [r"Tập giá trị của hàm số có bao nhiêu số nguyên?",
+     r"Có bao nhiêu số nguyên thuộc tập giá trị của hàm số?",
+     r"Trong tập giá trị của hàm số có tất cả bao nhiêu số nguyên?",
+     r"Đếm số các số nguyên thuộc tập giá trị của hàm số đó."],
+    [r"Bạn An đã trả @1 nghìn đồng cho một chuyến đi.",
+     r"Một chuyến đi của bạn An hết @1 nghìn đồng.",
+     r"Sau một chuyến đi, bạn An phải trả @1 nghìn đồng."],
+    [r"Tính số tiền An phải trả (đơn vị: nghìn đồng).",
+     r"Hỏi An phải trả bao nhiêu nghìn đồng?",
+     r"Số tiền An phải trả là bao nhiêu nghìn đồng?"],
+    [r"Parabol @1 cắt trục tung tại điểm có toạ độ là",
+     r"Toạ độ giao điểm của parabol @1 với trục tung là",
+     r"Đồ thị của hàm số @1 cắt trục $Oy$ tại điểm nào sau đây?",
+     r"Giao điểm của trục tung và đồ thị hàm số @1 có toạ độ là"],
+    [r"Cho hàm số @1 có bảng biến thiên như hình bên.",
+     r"Hàm số @1 có bảng biến thiên cho trong hình bên.",
+     r"Hình bên là bảng biến thiên của hàm số @1.",
+     r"Quan sát bảng biến thiên của hàm số @1 ở hình bên."],
+    [r"Cho tam thức bậc hai @1 và @2 (@3 là tham số).",
+     r"Xét hai tam thức bậc hai @1 và @2, trong đó @3 là tham số.",
+     r"Với @3 là tham số, cho hai tam thức bậc hai @1 và @2.",
+     r"Cho @1 và @2 là hai tam thức bậc hai, @3 là tham số.",
+     r"Có hai tam thức bậc hai @1 và @2, với @3 là tham số thực.",
+     r"Hai tam thức bậc hai được cho bởi @1 và @2 (@3 là tham số thực).",
+     r"Ta xét hai tam thức bậc hai @1 và @2, ở đó @3 là tham số."],
+    [r"Đồ thị @1 có đúng @2 điểm chung với trục hoành",
+     r"Số điểm chung của @1 và trục hoành bằng @2",
+     r"Trục hoành và đồ thị @1 có đúng @2 điểm chung"],
+    [r"Hình nào sau đây là đồ thị của một hàm số @1?",
+     r"Đường cong trong hình nào dưới đây là đồ thị của một hàm số @1?",
+     r"Hãy chọn hình biểu diễn đồ thị của một hàm số dạng @1.",
+     r"Trong các hình sau, hình nào là đồ thị của hàm số @1?"],
+    [r"Tháng đó bạn An trả tất cả @1 đồng tiền cước.",
+     r"Tiền cước tháng đó của bạn An là @1 đồng.",
+     r"Cuối tháng, bạn An phải trả tổng cộng @1 đồng tiền cước."],
+    [r"Cho hàm số @1. Tìm hoành độ đỉnh của parabol.",
+     r"Parabol @1 có đỉnh với hoành độ bằng bao nhiêu?",
+     r"Đồ thị của hàm số @1 là một parabol. Hoành độ đỉnh của parabol đó bằng bao nhiêu?",
+     r"Tính hoành độ đỉnh của parabol @1."],
+    [r"Số nghiệm của phương trình @1 bằng bao nhiêu?",
+     r"Phương trình @1 có tất cả bao nhiêu nghiệm?",
+     r"Tìm số nghiệm của phương trình @1.",
+     r"Đếm số nghiệm của phương trình @1."],
+    [r"Phương trình hệ quả @1 có hai nghiệm @2 và @3",
+     r"Hai nghiệm của phương trình hệ quả @1 là @2 và @3",
+     r"Giải phương trình hệ quả @1 ta được hai nghiệm @2 và @3"],
+    [r"Tổng các nghiệm của phương trình (@1) bằng @2",
+     r"Phương trình (@1) có tổng các nghiệm bằng @2",
+     r"Cộng các nghiệm của phương trình (@1) ta được @2"],
+    [r"Phương trình (@1) có nghiệm khi và chỉ khi @2",
+     r"Điều kiện cần và đủ để phương trình (@1) có nghiệm là @2",
+     r"Phương trình (@1) có ít nhất một nghiệm khi và chỉ khi @2"],
+    [r"Điểm nào sau đây thuộc đồ thị của hàm số @1?",
+     r"Đồ thị của hàm số @1 đi qua điểm nào sau đây?",
+     r"Trong các điểm dưới đây, điểm nào nằm trên đồ thị của hàm số @1?",
+     r"Cho hàm số @1. Đồ thị của hàm số đó đi qua điểm nào sau đây?"],
+    [r"Bất phương trình @1 và @2 có cùng tập nghiệm",
+     r"Hai bất phương trình @1 và @2 tương đương với nhau",
+     r"Tập nghiệm của @1 trùng với tập nghiệm của @2"],
+    [r"Bất phương trình @1 có đúng @2 nghiệm nguyên",
+     r"Có đúng @2 số nguyên thoả mãn bất phương trình @1",
+     r"Số nghiệm nguyên của bất phương trình @1 bằng @2"],
+    [r"Đường thẳng @1 có đúng một điểm chung với @2",
+     r"Đường thẳng @1 và @2 có một điểm chung duy nhất",
+     r"Số điểm chung của đường thẳng @1 với @2 bằng một"],
+    [r"Hàm số nghịch biến trên khoảng nào sau đây?",
+     r"Khoảng nào dưới đây là khoảng nghịch biến của hàm số?",
+     r"Trên khoảng nào sau đây thì hàm số nghịch biến?",
+     r"Hàm số đã cho nghịch biến trên khoảng"],
+    [r"Hàm số đạt giá trị nhỏ nhất bằng bao nhiêu?",
+     r"Giá trị nhỏ nhất của hàm số bằng bao nhiêu?",
+     r"Tìm giá trị nhỏ nhất của hàm số."],
+    [r"Hàm số đạt giá trị lớn nhất bằng bao nhiêu?",
+     r"Giá trị lớn nhất của hàm số bằng bao nhiêu?",
+     r"Tìm giá trị lớn nhất của hàm số."],
+    [r"Tìm tập nghiệm @1 của bất phương trình @2.",
+     r"Tập nghiệm @1 của bất phương trình @2 là",
+     r"Giải bất phương trình @2, ta được tập nghiệm @1 là",
+     r"Bất phương trình @2 có tập nghiệm @1 bằng"],
+    [r"Trục đối xứng của đồ thị là đường thẳng @1",
+     r"Đường thẳng @1 là trục đối xứng của đồ thị hàm số",
+     r"Đồ thị hàm số nhận đường thẳng @1 làm trục đối xứng"],
+    [r"Hàm số đạt giá trị lớn nhất bằng @1 tại @2",
+     r"Khi @2, hàm số đạt giá trị lớn nhất và giá trị đó bằng @1",
+     r"Giá trị lớn nhất của hàm số là @1, đạt được khi @2"],
+    [r"Hàm số đạt giá trị nhỏ nhất bằng @1 tại @2",
+     r"Khi @2, hàm số đạt giá trị nhỏ nhất và giá trị đó bằng @1",
+     r"Giá trị nhỏ nhất của hàm số là @1, đạt được khi @2"],
+    [r"Bất phương trình @1 nghiệm đúng với mọi @2",
+     r"Mọi @2 đều thoả mãn bất phương trình @1",
+     r"Bất phương trình @1 đúng với tất cả @2"],
+    [r"Hàm số đồng biến trên khoảng nào sau đây?",
+     r"Khoảng nào dưới đây là khoảng đồng biến của hàm số?",
+     r"Trên khoảng nào sau đây thì hàm số đồng biến?",
+     r"Hàm số đã cho đồng biến trên khoảng"],
+    [r"Đồ thị của hàm số @1 là hình nào sau đây?",
+     r"Hình nào dưới đây là đồ thị của hàm số @1?",
+     r"Hàm số @1 có đồ thị là đường cong trong hình nào sau đây?",
+     r"Hãy chọn hình vẽ đúng đồ thị của hàm số @1."],
+    [r"Tam thức có hai nghiệm phân biệt @1 và @2",
+     r"Hai nghiệm phân biệt của tam thức là @1 và @2",
+     r"Tam thức có đúng hai nghiệm là @1 và @2"],
+    [r"Đường thẳng @1 không có điểm chung với @2",
+     r"Đường thẳng @1 không cắt @2",
+     r"Đường thẳng @1 và @2 không có điểm chung nào"],
+    [r"Phương trình @1 có hai nghiệm là @2 và @3",
+     r"Hai nghiệm của phương trình @1 là @2 và @3",
+     r"Giải phương trình @1 ta được hai nghiệm @2 và @3"],
+    [r"Hàm số bậc hai @1 có đồ thị như hình vẽ.",
+     r"Parabol trong hình vẽ là đồ thị của hàm số bậc hai @1.",
+     r"Cho hàm số bậc hai @1 có đồ thị là parabol trong hình vẽ.",
+     r"Hình vẽ bên là đồ thị của hàm số bậc hai @1."],
+    [r"Tập nghiệm @1 của bất phương trình @2 là",
+     r"Tìm tập nghiệm @1 của bất phương trình @2.",
+     r"Bất phương trình @2 có tập nghiệm @1 bằng",
+     r"Tập hợp @1 các nghiệm của bất phương trình @2 là"],
+    [r"Tìm nghiệm lớn nhất của phương trình @1.",
+     r"Nghiệm lớn nhất của phương trình @1 bằng bao nhiêu?",
+     r"Giải phương trình @1 và cho biết nghiệm lớn nhất.",
+     r"Trong các nghiệm của phương trình @1, tìm nghiệm lớn nhất."],
+    [r"Tập nghiệm của bất phương trình @1 là @2",
+     r"Bất phương trình @1 có tập nghiệm là @2",
+     r"Giải bất phương trình @1 ta được tập nghiệm @2"],
+    [r"@1 là một nghiệm của bất phương trình @2",
+     r"Bất phương trình @2 nhận @1 làm một nghiệm",
+     r"Giá trị @1 thoả mãn bất phương trình @2"],
+    [r"Tính quãng đường An đã đi (đơn vị: km).",
+     r"Hỏi An đã đi bao nhiêu km?",
+     r"Quãng đường An đã đi dài bao nhiêu km?"],
+    [r"Biệt thức @1 của tam thức bậc hai @2 là",
+     r"Tam thức bậc hai @2 có biệt thức @1 bằng",
+     r"Tính biệt thức @1 của tam thức bậc hai @2.",
+     r"Cho tam thức bậc hai @2. Giá trị của biệt thức @1 là"],
+    [r"Bất phương trình nào sau đây vô nghiệm?",
+     r"Trong các bất phương trình dưới đây, bất phương trình nào không có nghiệm?",
+     r"Tập nghiệm của bất phương trình nào sau đây là tập rỗng?",
+     r"Hãy chọn bất phương trình vô nghiệm."],
+    [r"Tìm tập nghiệm của bất phương trình @1.",
+     r"Tập nghiệm của bất phương trình @1 là",
+     r"Từ đồ thị suy ra tập nghiệm của bất phương trình @1 là",
+     r"Dựa vào đồ thị, tìm tập nghiệm của bất phương trình @1."],
+    [r"Phương trình @1 có hai nghiệm phân biệt",
+     r"Có đúng hai số thực phân biệt là nghiệm của phương trình @1",
+     r"Phương trình @1 có đúng hai nghiệm thực khác nhau"],
+    [r"Với @1, hàm số @2 có tập xác định là @3",
+     r"Khi @1 thì tập xác định của hàm số @2 là @3",
+     r"Hàm số @2 có tập xác định là @3 khi @1"],
+    [r"Tính số phút An đã gọi trong tháng đó.",
+     r"Hỏi trong tháng đó An đã gọi tất cả bao nhiêu phút?",
+     r"Số phút An đã gọi trong tháng đó là bao nhiêu?"],
+    [r"Có bao nhiêu số nguyên @1 thoả mãn @2?",
+     r"Đếm số các số nguyên @1 thoả mãn @2.",
+     r"Số các số nguyên @1 để @2 là bao nhiêu?"],
+    [r"Tính độ cao lớn nhất mà bóng đạt được.",
+     r"Bóng lên đến độ cao lớn nhất là bao nhiêu mét?",
+     r"Tìm độ cao lớn nhất của bóng."],
+    [r"Cho hàm số @1 có đồ thị là parabol @2.",
+     r"Gọi @2 là parabol biểu diễn đồ thị của hàm số @1.",
+     r"Xét parabol @2 là đồ thị của hàm số @1.",
+     r"Đồ thị của hàm số @1 là parabol @2.",
+     r"Trong mặt phẳng toạ độ, parabol @2 là đồ thị của hàm số @1.",
+     r"Một hàm số có công thức @1, đồ thị của hàm số đó là parabol @2.",
+     r"Vẽ đồ thị của hàm số @1 ta được parabol @2."],
+    [r"Trục đối xứng của đồ thị là trục hoành",
+     r"Đồ thị hàm số nhận trục hoành làm trục đối xứng",
+     r"Trục hoành là trục đối xứng của đồ thị hàm số"],
+    [r"Tập nghiệm của phương trình (@1) là @2",
+     r"Phương trình (@1) có tập nghiệm là @2",
+     r"Giải phương trình (@1) ta được tập nghiệm @2"],
+    [r"Với @1 thì phương trình (@2) có nghiệm",
+     r"Khi @1, phương trình (@2) có nghiệm",
+     r"Phương trình (@2) có ít nhất một nghiệm khi @1"],
+    [r"Khẳng định nào sau đây \textbf{đúng}?",
+     r"Mệnh đề nào dưới đây \textbf{đúng}?",
+     r"Trong các khẳng định sau, khẳng định nào \textbf{đúng}?",
+     r"Hãy chọn khẳng định \textbf{đúng}."],
+    [r"Cho hàm số @1 có đồ thị như hình vẽ.",
+     r"Đường cong trong hình vẽ là đồ thị của hàm số @1.",
+     r"Hình vẽ bên là đồ thị của hàm số @1.",
+     r"Hàm số @1 có đồ thị cho trong hình vẽ."],
+    [r"Phát biểu nào sau đây \textbf{đúng}?",
+     r"Mệnh đề nào dưới đây \textbf{đúng}?",
+     r"Trong các phát biểu sau, phát biểu nào \textbf{đúng}?",
+     r"Hãy chọn phát biểu \textbf{đúng}."],
+    [r"Tập nghiệm @1 của phương trình @2 là",
+     r"Tìm tập nghiệm @1 của phương trình @2.",
+     r"Phương trình @2 có tập nghiệm @1 bằng",
+     r"Giải phương trình @2, ta được tập nghiệm @1 là"],
+    [r"Phương trình @1 có bao nhiêu nghiệm?",
+     r"Tìm số nghiệm của phương trình @1.",
+     r"Số nghiệm của phương trình @1 bằng bao nhiêu?",
+     r"Đếm số nghiệm của phương trình @1."],
+    [r"Tích hai nghiệm của tam thức bằng @1",
+     r"Tam thức có hai nghiệm với tích bằng @1",
+     r"Nhân hai nghiệm của tam thức với nhau ta được @1"],
+    [r"Tổng hai nghiệm của tam thức bằng @1",
+     r"Tam thức có hai nghiệm với tổng bằng @1",
+     r"Cộng hai nghiệm của tam thức ta được @1"],
+    [r"Phương trình (@1) có đúng một nghiệm",
+     r"Phương trình (@1) có nghiệm duy nhất",
+     r"Số nghiệm của phương trình (@1) bằng một"],
+    [r"Phương trình (@1) có đúng hai nghiệm",
+     r"Phương trình (@1) có hai nghiệm phân biệt",
+     r"Số nghiệm của phương trình (@1) bằng hai"],
+    [r"Phát biểu nào sau đây \textbf{sai}?",
+     r"Mệnh đề nào dưới đây \textbf{sai}?",
+     r"Trong các phát biểu sau, phát biểu nào \textbf{sai}?",
+     r"Hãy chọn phát biểu \textbf{sai}."],
+    [r"Diện tích lớn nhất của mảnh vườn là",
+     r"Mảnh vườn có diện tích lớn nhất bằng",
+     r"Hỏi diện tích mảnh vườn lớn nhất là bao nhiêu?"],
+    [r"Hàm số đạt giá trị lớn nhất bằng @1",
+     r"Giá trị lớn nhất của hàm số bằng @1",
+     r"Hàm số có giá trị lớn nhất là @1"],
+    [r"Hàm số đạt giá trị nhỏ nhất bằng @1",
+     r"Giá trị nhỏ nhất của hàm số bằng @1",
+     r"Hàm số có giá trị nhỏ nhất là @1"],
+    [r"Tìm tập xác định @1 của hàm số @2.",
+     r"Tập xác định @1 của hàm số @2 là tập hợp nào sau đây?",
+     r"Hàm số @2 có tập xác định @1 là",
+     r"Cho hàm số @2. Tập xác định @1 của hàm số đó là"],
+    [r"Cho đồ thị hàm số @1 như hình bên.",
+     r"Hàm số @1 có đồ thị cho trong hình bên.",
+     r"Hình bên là đồ thị của hàm số @1.",
+     r"Quan sát đồ thị của hàm số @1 ở hình bên."],
+    [r"Tháng đó An đã gọi bao nhiêu phút?",
+     r"Hỏi trong tháng đó An đã gọi tất cả bao nhiêu phút?",
+     r"Số phút An đã gọi trong tháng đó là bao nhiêu?"],
+    [r"Đồ thị hàm số không cắt trục hoành",
+     r"Đồ thị hàm số và trục hoành không có điểm chung",
+     r"Trục hoành không cắt đồ thị của hàm số"],
+    [r"@1 là nghiệm của phương trình (@2)",
+     r"Phương trình (@2) nhận @1 làm nghiệm",
+     r"Giá trị @1 thoả mãn phương trình (@2)"],
+    [r"Hàm số @1 được cho bằng bảng sau:",
+     r"Cho hàm số @1 xác định bởi bảng giá trị dưới đây:",
+     r"Bảng sau ghi các giá trị của hàm số @1:",
+     r"Một hàm số @1 có các giá trị cho trong bảng:"],
+    [r"Cho đồ thị hàm số @1 như hình vẽ.",
+     r"Hàm số @1 có đồ thị cho trong hình vẽ.",
+     r"Hình vẽ bên là đồ thị của hàm số @1.",
+     r"Quan sát đồ thị của hàm số @1 trong hình vẽ."],
+    [r"Cho tam thức bậc hai @1 @2 có @3.",
+     r"Xét tam thức bậc hai @1 @2, đặt @3.",
+     r"Kí hiệu @3 là biệt thức của tam thức bậc hai @1 @2."],
+    [r"Giá trị của hàm số tại @1 bằng @2",
+     r"Khi @1 thì hàm số nhận giá trị @2",
+     r"Tại @1, hàm số có giá trị bằng @2"],
+    [r"Hàm số nghịch biến trên khoảng @1",
+     r"Trên khoảng @1, hàm số nghịch biến",
+     r"Khoảng @1 là một khoảng nghịch biến của hàm số"],
+    [r"Tập xác định @1 của hàm số @2 là",
+     r"Tìm tập xác định @1 của hàm số @2.",
+     r"Hàm số @2 có tập xác định @1 là",
+     r"Cho hàm số @2. Khi đó tập xác định @1 của hàm số là"],
+    [r"Hàm số @1 có đồ thị như hình vẽ.",
+     r"Parabol trong hình vẽ là đồ thị của hàm số @1.",
+     r"Cho hàm số @1 có đồ thị là parabol trong hình vẽ.",
+     r"Hình vẽ bên là đồ thị của hàm số @1."],
+    [r"Số nghiệm của phương trình @1 là",
+     r"Phương trình @1 có số nghiệm là",
+     r"Phương trình @1 có tất cả bao nhiêu nghiệm?",
+     r"Tìm số nghiệm của phương trình @1."],
+    [r"Đồ thị cắt trục tung tại điểm @1",
+     r"Giao điểm của đồ thị với trục tung là @1",
+     r"Đồ thị hàm số cắt trục $Oy$ tại @1"],
+    [r"Phương trình @1 có nghiệm kép @2",
+     r"Nghiệm kép của phương trình @1 là @2",
+     r"Phương trình @1 có đúng một nghiệm (nghiệm kép) là @2"],
+    [r"Tập xác định của hàm số @1 là @2",
+     r"Hàm số @1 có tập xác định là @2",
+     r"Hàm số @1 xác định khi và chỉ khi $x$ thuộc @2"],
+    [r"Cho bảng giá trị của hàm số @1:",
+     r"Bảng sau ghi một số giá trị của hàm số @1:",
+     r"Bạn Hoa lập bảng giá trị của hàm số @1 như sau:",
+     r"Dưới đây là bảng giá trị của hàm số @1:"],
+    [r"Độ cao lớn nhất của quả bóng là",
+     r"Quả bóng đạt độ cao lớn nhất bằng",
+     r"Hỏi quả bóng lên đến độ cao lớn nhất là bao nhiêu mét?"],
+    [r"Tìm nghiệm của phương trình @1.",
+     r"Giải phương trình @1.",
+     r"Nghiệm của phương trình @1 bằng bao nhiêu?",
+     r"Số nào là nghiệm của phương trình @1?"],
+    [r"Điểm @1 thuộc đồ thị của hàm số",
+     r"Đồ thị của hàm số đi qua điểm @1",
+     r"Điểm @1 nằm trên đồ thị hàm số"],
+    [r"Hàm số đồng biến trên khoảng @1",
+     r"Trên khoảng @1, hàm số đồng biến",
+     r"Khoảng @1 là một khoảng đồng biến của hàm số"],
+    [r"Hàm số @1 không xác định tại @2",
+     r"Tại @2, hàm số @1 không xác định",
+     r"Hàm số @1 không xác định khi @2"],
+    [r"@1 cùng dấu với hệ số @2 khi @3",
+     r"Khi @3 thì @1 và hệ số @2 cùng dấu",
+     r"Với @3, @1 mang dấu của hệ số @2"],
+    [r"@1 trái dấu với hệ số @2 khi @3",
+     r"Khi @3 thì @1 và hệ số @2 trái dấu",
+     r"Với @3, @1 mang dấu ngược với dấu của hệ số @2"],
+    [r"@1 với mọi @2 khi và chỉ khi @3",
+     r"Điều kiện cần và đủ để @1 với mọi @2 là @3",
+     r"Ta có @1 đúng với mọi @2 khi và chỉ khi @3"],
+    [r"Sau bao lâu thì bóng chạm đất?",
+     r"Hỏi bóng chạm đất sau bao nhiêu giây?",
+     r"Tính thời gian từ lúc ném đến lúc bóng chạm đất."],
+    [r"Hệ số @1 của tam thức bằng @2",
+     r"Tam thức có hệ số @1 bằng @2",
+     r"Trong tam thức đã cho, hệ số @1 là @2"],
+    [r"@1 là một nghiệm của tam thức",
+     r"Số @1 là nghiệm của tam thức đã cho",
+     r"Tam thức nhận @1 làm một nghiệm"],
+    [r"Tại @1 thì @2 cùng dấu với @3",
+     r"Khi @1, @2 và @3 cùng dấu",
+     r"Với @1 thì @2 và @3 có cùng dấu"],
+    [r"Bất phương trình @1 vô nghiệm",
+     r"Tập nghiệm của bất phương trình @1 là tập rỗng",
+     r"Không có số thực nào thoả mãn bất phương trình @1"],
+    [r"Bạn An đi quãng đường @1 km.",
+     r"Bạn An đi một chuyến dài @1 km.",
+     r"Một chuyến đi của bạn An dài @1 km."],
+    [r"Tháng đó bạn An gọi @1 phút.",
+     r"Trong tháng, bạn An gọi tổng cộng @1 phút.",
+     r"Bạn An đã gọi @1 phút trong tháng đó."],
+    [r"Cho parabol @1: @2 @3 và @4.",
+     r"Xét parabol @1 có phương trình @2 @3, đặt @4.",
+     r"Gọi @1 là đồ thị của hàm số @2 @3 và kí hiệu @4.",
+     r"Trong mặt phẳng toạ độ, cho parabol @1 có phương trình @2 @3 với @4."],
+    [r"Tập giá trị của hàm số là @1",
+     r"Hàm số có tập giá trị là @1",
+     r"Tập hợp tất cả các giá trị của hàm số là @1"],
+    [r"Phương trình @1 có nghiệm @2",
+     r"@2 là nghiệm của phương trình @1",
+     r"Giá trị @2 thoả mãn phương trình @1"],
+    [r"Số tiền cước An phải trả là",
+     r"Bạn An phải trả số tiền cước là",
+     r"Hỏi An phải trả bao nhiêu tiền cước?"],
+    [r"Phương trình (@1) vô nghiệm",
+     r"Phương trình (@1) không có nghiệm",
+     r"Không có giá trị nào của $x$ thoả mãn phương trình (@1)"],
+    [r"Thực hiện các yêu cầu sau.",
+     r"Giải các bài toán sau.",
+     r"Em hãy làm các ý sau."],
+    [r"Tập giá trị của hàm số là",
+     r"Hàm số đã cho có tập giá trị là",
+     r"Tìm tập giá trị của hàm số đó.",
+     r"Dựa vào đồ thị, tập giá trị của hàm số là"],
+    [r"Giải bất phương trình @1.",
+     r"Tìm tập nghiệm của bất phương trình @1.",
+     r"Tìm tất cả các giá trị của $x$ thoả mãn bất phương trình @1."],
+    [r"Hàm số @1 xác định tại @2",
+     r"Tại @2, hàm số @1 xác định",
+     r"Hàm số @1 có xác định khi @2"],
+    [r"Cho tam thức bậc hai @1.",
+     r"Xét tam thức bậc hai @1.",
+     r"Cho biểu thức @1 là một tam thức bậc hai.",
+     r"Cho @1 là một tam thức bậc hai.",
+     r"Một tam thức bậc hai được cho bởi công thức @1.",
+     r"Ta xét tam thức bậc hai có công thức @1."],
+    [r"Với @1 thì @2 với mọi @3",
+     r"Khi @1, ta có @2 với mọi @3",
+     r"Nếu @1 thì @2 đúng với mọi @3"],
+    [r"Quãng đường An đã đi là",
+     r"Độ dài quãng đường An đã đi là",
+     r"Hỏi An đã đi quãng đường dài bao nhiêu?"],
+    [r"Giá trị của @1 và @2 là",
+     r"Các hệ số @1 và @2 lần lượt là",
+     r"Tìm các hệ số @1 và @2.",
+     r"Dựa vào đồ thị, giá trị của @1 và @2 là"],
+    [r"Điểm @1 thuộc đồ thị @2",
+     r"Đồ thị @2 đi qua điểm @1",
+     r"Điểm @1 nằm trên @2"],
+    [r"Số tiền An phải trả là",
+     r"Bạn An phải trả số tiền là",
+     r"Hỏi An phải trả bao nhiêu tiền?"],
+    [r"Đỉnh của parabol là @1",
+     r"Đồ thị hàm số là một parabol có đỉnh @1",
+     r"Parabol có đỉnh là điểm @1"],
+    [r"Giải phương trình @1.",
+     r"Tìm tất cả các nghiệm của phương trình @1.",
+     r"Tìm nghiệm của phương trình @1."],
+    [r"Vẽ đồ thị của hàm số.",
+     r"Vẽ parabol là đồ thị của hàm số đã cho.",
+     r"Hãy vẽ đồ thị hàm số trên mặt phẳng toạ độ."],
+    [r"Đây là hàm số bậc hai",
+     r"Hàm số đã cho là hàm số bậc hai",
+     r"Hàm số trên là một hàm số bậc hai"],
+    [r"Giá trị của @1 bằng",
+     r"Số @1 trong bảng bằng",
+     r"Giá trị thích hợp của @1 trong bảng là",
+     r"Trong bảng trên, @1 bằng"],
+    [r"@1 trái dấu với @2}",
+     r"@1 và @2 trái dấu}",
+     r"@1 và @2 có dấu ngược nhau}"],
+    [r"@1 cùng dấu với @2}",
+     r"@1 và @2 cùng dấu}",
+     r"@1 và @2 có cùng một dấu}"],
+    [r"Với mọi @1 ta có @2",
+     r"Bất đẳng thức @2 đúng với mọi @1",
+     r"Ta luôn có @2 với mọi @1"],
+    [r"Tam thức vô nghiệm",
+     r"Tam thức đã cho không có nghiệm",
+     r"Không có số thực nào là nghiệm của tam thức"],
+    [r"Cho hàm số @1.",
+     r"Xét hàm số @1.",
+     r"Cho hàm số có công thức @1.",
+     r"Một hàm số được cho bởi công thức @1.",
+     r"Ta xét hàm số có công thức @1.",
+     r"Có một hàm số với công thức @1."],
+    [r"Tính @1.",
+     r"Hãy tính giá trị của @1.",
+     r"Giá trị của @1 bằng bao nhiêu?",
+     r"Tìm giá trị của @1."],
+    [r"Tìm @1.",
+     r"Tính @1.",
+     r"Hỏi @1 bằng bao nhiêu?",
+     r"Xác định giá trị của @1."],
+]
+
+BOI_CANH = [
+    (r"_VD092_", [[("An", t)] for t in ("An", "Minh", "Linh", "Huy", "Trang", "Khoa", "Mai", "Long")]),
+    (r"_VD098_", [[("Nam", t)] for t in ("Nam", "Long", "Minh", "Khoa", "Sang", "Thanh")]),
+    (r"_VD(?:098|103)_", [[("mảnh vườn", "mảnh vườn")], [("mảnh vườn", "khu đất")], [("mảnh vườn", "sân chơi")]]),
+    (r"_VD098_", [[("câu lạc bộ kịch", "câu lạc bộ kịch")], [("câu lạc bộ kịch", "đoàn xiếc")],
+                  [("câu lạc bộ kịch", "đoàn múa rối")]]),
+    (r"_VD103_", [[("tiệm bánh", "tiệm bánh")],
+                  [("tiệm bánh", "tiệm thủ công"), ("chiếc bánh", "chiếc túi"), ("tiệm", "tiệm")],
+                  [("tiệm bánh", "tiệm lưu niệm"), ("chiếc bánh", "chiếc nón"), ("tiệm", "tiệm")]]),
+]
+
+# ----- MÃ LỖI (cô Lan 29/12/2026): xem gan_ma.py, bảng data/ma_loi/L10_C6.json -----
+gan_ma.ap_dung(globals(), r"^L10_C6_.*_\d\d$")
+
+
+ap_dung(globals(), r"^L10_C6_.*_\d\d$", CACH_HOI, BOI_CANH)

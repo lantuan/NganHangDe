@@ -10,6 +10,8 @@ GOC = Path(__file__).resolve().parent.parent
 BANK = GOC / "data" / "python_bank"
 BANK_EN = GOC / "data" / "python_bank_en"
 sys.path.insert(0, str(BANK))
+import cach_hoi_chung  # noqa: E402
+cach_hoi_chung.BAT = False      # so trên lời văn gốc; câu dẫn hai thứ tiếng đổi độc lập nhau (cô Lan 29/12/2026)
 
 
 def nap(duong, ten):

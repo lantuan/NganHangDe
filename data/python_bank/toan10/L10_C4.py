@@ -17,6 +17,8 @@ import math
 import random
 
 from math_type import *
+import gan_ma
+from gan_ma import ml as _ml  # mã lỗi của phương án nhiễu
 
 # CLAUDE THEM 13/12/2026 - cô Lan duyệt lại. Bảng mã lỗi MỚI (data/ma_loi/L10_C4.json, 25 đơn vị, 80 mã, làm theo đề chẩn đoán).
 # Các hàm viết trước đó gắn mã theo bảng CŨ (178 mã) qua loi(số, phương án). Để không sửa từng dòng, loi() đổi số cũ -> số mới theo
@@ -37,7 +39,7 @@ _DOI_MA = {
     "039": {1: 2, 2: 1, 3: 1, 4: 1, 5: 1, 6: 1, 7: 1, 8: 90, 9: 1, 10: 1, 11: 1, 12: 84, 13: 83, 14: 83, 15: 84, 16: 1},
     "040": {1: 4, 2: 2, 3: 1, 4: 1, 5: 4, 6: 2, 7: 3, 8: 3, 9: 2, 10: 1, 11: 1, 12: 90, 13: 89, 14: 84, 15: None, 16: 89, 17: 84, 18: 2, 19: 2},
     "041": {1: 3, 2: 1, 3: 1, 4: 2, 5: 2, 6: 2, 7: 2, 8: 1, 9: 4, 10: 1, 11: 1, 12: 1},
-    "042": {1: None, 2: None, 3: 1, 4: 1, 5: 2, 6: 80, 7: 2},
+    "042": {1: 4, 2: 4, 3: 1, 4: 1, 5: 2, 6: 80, 7: 2},
     "043": {1: 2, 2: 1, 3: 2, 4: 2, 5: 1, 6: 83, 7: 83},
     "044": {1: 1, 2: 2, 3: 2, 4: 1, 5: 81, 6: 80, 7: None, 8: None},
     "045": {1: 4, 2: 4, 3: 1, 4: 1, 5: 1, 6: 1, 7: 1, 8: 83},
@@ -45,16 +47,16 @@ _DOI_MA = {
     "047": {1: 1, 2: 2, 3: 1, 4: 1, 5: 3, 6: 83},
     "048": {1: 1, 2: 1, 3: 3, 4: 2, 5: 3, 6: 83},
     "049": {1: 1, 2: 80, 3: 80, 4: 80, 5: 2},
-    "050": {1: 1, 2: 1, 3: None, 4: 4},
+    "050": {1: 1, 2: 1, 3: 5, 4: 4},
     "051": {1: 1, 2: 1, 3: 1, 4: None},
-    "052": {1: 80, 2: 1, 3: 81, 4: None, 5: None, 6: None, 7: None, 8: None, 9: None},
+    "052": {1: 80, 2: 1, 3: 81, 4: 3, 5: None, 6: 4, 7: 80, 8: 3, 9: 80},
     "053": {1: 1, 2: 1, 3: 1, 4: None},
     "054": {1: 1, 2: 1, 3: 1, 4: 1, 5: 1, 6: 1, 7: 2, 8: 1},
-    "055": {1: 2, 2: 2, 3: 2, 4: None},
+    "055": {1: 2, 2: 2, 3: 2, 4: 3},
     "056": {1: 1, 2: 1, 3: None, 4: 1},
     "057": {1: 1, 2: 1, 3: 3, 4: 3},
     "058": {1: 1, 2: 1, 3: 1, 4: 1, 5: 89},
-    "059": {1: 3, 2: 3, 3: None, 4: 2},
+    "059": {1: 3, 2: 3, 3: 4, 4: 2},
     "060": {1: 1, 2: 1, 3: 3, 4: None},
     "061": {1: 1, 2: 1, 3: 1, 4: None},
 }
@@ -66,6 +68,11 @@ def loi(khoa, gia_tri):
 		return loi_moi(n, gia_tri)
 	moi = _DOI_MA.get(_DV, {}).get(n, n if _DV not in _DOI_MA else None)
 	return gia_tri if moi is None else loi_moi(moi, gia_tri)
+
+
+def _ma_tf(ma, nn):
+	"""Mã của ý SAI trong câu Đúng/Sai viết theo bảng CŨ -> số theo bảng mới (30/12/2026); không có thì 0."""
+	return nn if nn >= 80 else _DOI_MA[ma[-3:]].get(nn) or 0
 
 
 def _gan_don_vi(ten, ham):
@@ -772,7 +779,7 @@ def L10_C4_B10_TH052_MC_B_01(socau, dang=1):
         xc, yc = xa + u, ya + v
         xb, yb = xa + k * u, ya + k * v
         dung = r"$%s = %d\,%s$" % (_vt("A", "B"), k, _vt("A", "C"))
-        nhieu = [loi(7, r"$%s = %d\,%s$" % (_vt("A", "B"), k + 1, _vt("A", "C"))),
+        nhieu = [loi(5, r"$%s = %d\,%s$" % (_vt("A", "B"), k + 1, _vt("A", "C"))),
                  loi(7, r"$%s = %d\,%s$" % (_vt("A", "B"), -k, _vt("A", "C"))),
                  loi(6, r"$%s = %d\,%s$" % (_vt("A", "C"), k, _vt("A", "B"))),
                  loi(6, r"$%s = %d\,%s$" % (_vt("B", "C"), k, _vt("A", "C")))]
@@ -870,18 +877,18 @@ def L10_C4_B9_TH047_MC_A_01(socau, dang=1):
         kh = r"\overrightarrow{0}"
         if kieu == 0:
             dung = r"$%s + %s = %s$" % (_vt(I, A), _vt(I, B), kh)
-            nhieu = [r"$%s + %s = %s$" % (_vt(A, I), _vt(I, B), kh),
-                     r"$%s - %s = %s$" % (_vt(I, A), _vt(I, B), kh),
-                     r"$%s + %s = 2%s$" % (_vt(I, A), _vt(I, B), _vt(I, A))]
+            nhieu = [_ml(1, r"$%s + %s = %s$" % (_vt(A, I), _vt(I, B), kh)),
+                     _ml(80, r"$%s - %s = %s$" % (_vt(I, A), _vt(I, B), kh)),
+                     _ml(1, r"$%s + %s = 2%s$" % (_vt(I, A), _vt(I, B), _vt(I, A)))]
             them = (r"Vì $%s$ là trung điểm $%s$ nên $%s$ và $%s$ là hai "
                     r"vectơ đối nhau, do đó $%s + %s = %s$."
                     % (I, A + B, _vt(I, A), _vt(I, B),
                        _vt(I, A), _vt(I, B), kh))
         else:
             dung = r"$%s + %s = 2%s$" % (_vt(M, A), _vt(M, B), _vt(M, I))
-            nhieu = [r"$%s + %s = %s$" % (_vt(M, A), _vt(M, B), _vt(M, I)),
-                     r"$%s + %s = 3%s$" % (_vt(M, A), _vt(M, B), _vt(M, I)),
-                     r"$%s + %s = 2%s$" % (_vt(M, A), _vt(M, B), _vt(A, B))]
+            nhieu = [_ml(2, r"$%s + %s = %s$" % (_vt(M, A), _vt(M, B), _vt(M, I))),
+                     _ml(2, r"$%s + %s = 3%s$" % (_vt(M, A), _vt(M, B), _vt(M, I))),
+                     _ml(2, r"$%s + %s = 2%s$" % (_vt(M, A), _vt(M, B), _vt(A, B)))]
             them = (r"Với điểm $%s$ bất kì: $%s = %s + %s$ và "
                     r"$%s = %s + %s$." % (M, _vt(M, A), _vt(M, I), _vt(I, A),
                                           _vt(M, B), _vt(M, I), _vt(I, B)) +
@@ -930,11 +937,11 @@ def L10_C4_B9_TH048_MC_A_01(socau, dang=1):
         if kieu == 0:
             dung = r"$%s + %s + %s = %s$" % (_vt(G, A), _vt(G, B),
                                              _vt(G, C), kh)
-            nhieu = [r"$%s + %s + %s = %s$" % (_vt(A, G), _vt(G, B),
-                                               _vt(G, C), kh),
-                     r"$%s + %s + %s = 3%s$" % (_vt(G, A), _vt(G, B),
-                                                _vt(G, C), _vt(G, A)),
-                     r"$%s + %s = %s$" % (_vt(G, B), _vt(G, C), kh)]
+            nhieu = [_ml(1, r"$%s + %s + %s = %s$" % (_vt(A, G), _vt(G, B),
+                                               _vt(G, C), kh)),
+                     _ml(1, r"$%s + %s + %s = 3%s$" % (_vt(G, A), _vt(G, B),
+                                                _vt(G, C), _vt(G, A))),
+                     _ml(1, r"$%s + %s = %s$" % (_vt(G, B), _vt(G, C), kh))]
             giai = (r"Tính chất trọng tâm: $%s$ là trọng tâm tam giác $%s$ "
                     r"khi và chỉ khi $%s + %s + %s = %s$."
                     % (G, ten, _vt(G, A), _vt(G, B), _vt(G, C), kh) +
@@ -948,12 +955,12 @@ def L10_C4_B9_TH048_MC_A_01(socau, dang=1):
         else:
             dung = (r"$\left|%s\right| = 2\left|%s\right|$"
                     % (_vt(A, G), _vt(I, G)))
-            nhieu = [r"$\left|%s\right| = 3\left|%s\right|$"
-                     % (_vt(A, I), _vt(A, G)),
-                     r"$\left|%s\right| = \left|%s\right|$"
-                     % (_vt(G, A), _vt(G, I)),
-                     r"$\left|%s\right| = 2\left|%s\right|$"
-                     % (_vt(I, A), _vt(I, G))]
+            nhieu = [_ml(3, r"$\left|%s\right| = 3\left|%s\right|$"
+                     % (_vt(A, I), _vt(A, G))),
+                     _ml(3, r"$\left|%s\right| = \left|%s\right|$"
+                     % (_vt(G, A), _vt(G, I))),
+                     _ml(3, r"$\left|%s\right| = 2\left|%s\right|$"
+                     % (_vt(I, A), _vt(I, G)))]
             giai = (r"Trọng tâm $%s$ nằm trên trung tuyến $%s$ và chia trung "
                     r"tuyến theo tỉ lệ $%s = \dfrac{2}{3}%s$, "
                     r"$%s = \dfrac{1}{3}%s$." % (G, A + I, _vt(A, G),
@@ -1164,7 +1171,7 @@ def L10_C4_B10_NB049_MC_A_03(socau, dang=1):
                     r"$0$: $%s = %s$." % (j, j, vt, _bt_ij(x, 0) + " + 0" + j))
         else:
             them = (r"Không có hạng tử chứa $%s$, tức là hệ số của $%s$ bằng "
-                    r"$0$: $%s = 0%s + %s$." % (i, i, vt, i, _bt_ij(0, y)))
+                    r"$0$: $%s = 0%s %s %s$." % (i, i, vt, i, "+" if y > 0 else "-", _bt_ij(0, abs(y))))
         giai = (r"Toạ độ của vectơ: hoành độ là hệ số của $%s$, tung độ là hệ "
                 r"số của $%s$." % (i, j) +
                 "\\\\\n" + them +
@@ -1256,7 +1263,7 @@ def L10_C4_B10_TH050_SA_B_01(socau, dang=2):
                 "\\\\\n"
                 r"Vậy $D%s$, hoành độ của $D$ bằng $%d$."
                 % (_toado(xd, yd), xd))
-        nhieu = _ba_nhieu4(xd, [xa + xb - xc, xb + xc - xa, -xd, xd + 1],
+        nhieu = _ba_nhieu4(xd, [_ml(6, xa + xb - xc), _ml(6, xb + xc - xa), _ml(80, -xd), xd + 1],
                            buoc=lambda t: xd + 2 * t)
         cau += MC_SA_answer_const(debai, xd, nhieu, giai, 0, 0, dang)
     return cau
@@ -1330,8 +1337,8 @@ def L10_C4_B10_TH051_SA_A_01(socau):
                 r"\sqrt{\left(%d\right)^2 + \left(%d\right)^2} "
                 r"= \sqrt{%d} = %d$."
                 % (u, v, u * u + v * v, r))
-        nhieu = _ba_nhieu4(r, [abs(u) + abs(v), u * u + v * v,
-                               abs(abs(u) - abs(v)), r + 2],
+        nhieu = _ba_nhieu4(r, [_ml(1, abs(u) + abs(v)), _ml(1, u * u + v * v),
+                               _ml(1, abs(abs(u) - abs(v))), r + 2],
                            buoc=lambda t: r + 3 * t)
         cau += MC_SA_answer_const(debai, r, nhieu, giai, 0, 0, 2)
     return cau
@@ -1415,7 +1422,7 @@ def L10_C4_B10_TH052_SA_A_01(socau):
                    _toado(c1, m * a2 - b2)) +
                 "\\\\\n"
                 r"Vậy hoành độ cần tìm là $%d$." % c1)
-        nhieu = _ba_nhieu4(c1, [m * a1 + b1, a1 - b1, m * a2 - b2, -c1],
+        nhieu = _ba_nhieu4(c1, [_ml(80, m * a1 + b1), _ml(81, a1 - b1), _ml(3, m * a2 - b2), _ml(80, -c1)],
                            buoc=lambda t: c1 + 2 * t)
         cau += MC_SA_answer_const(debai, c1, nhieu, giai, 0, 0, 2)
     return cau
@@ -1495,8 +1502,8 @@ def L10_C4_B10_TH053_SA_A_01(socau):
                 r"$%s \cdot %s = \left(%d\right)\cdot\left(%d\right) + "
                 r"\left(%d\right)\cdot\left(%d\right) = %d$."
                 % (_vt("A", "B"), _vt("A", "C"), u1, v1, u2, v2, kq))
-        nhieu = _ba_nhieu4(kq, [u1 * v1 - u2 * v2, u1 * v2 - u2 * v1,
-                                u1 * v2 + u2 * v1, kq + 3],
+        nhieu = _ba_nhieu4(kq, [_ml(1, u1 * v1 - u2 * v2), _ml(1, u1 * v2 - u2 * v1),
+                                _ml(1, u1 * v2 + u2 * v1), kq + 3],
                            buoc=lambda t: kq + 4 * t)
         cau += MC_SA_answer_const(debai, kq, nhieu, giai, 0, 0, 2)
     return cau
@@ -1598,8 +1605,8 @@ def L10_C4_B10_VD054_TL_A_01(socau, dong=1):
                   r"\dfrac{1}{2}\cdot %d \cdot %d = %s$ (đơn vị diện tích)."
                   % (r, r, _xx4(dt)))
 
-        ds_abcd = [(hoi_a, r"%s = \left(%d;\ %d\right)"
-                    % (_vt("A", "B"), u, v), giai_a),
+        ds_abcd = [(hoi_a, r"%s = \left(%d;\ %d\right),\ %s = \left(%d;\ %d\right)"
+                    % (_vt("A", "B"), u, v, _vt("A", "C"), -v, u), giai_a),
                    (hoi_b, r"%s \cdot %s = 0"
                     % (_vt("A", "B"), _vt("A", "C")), giai_b),
                    (hoi_c, r"S = %s" % _xx4(dt), giai_c)]
@@ -1631,7 +1638,8 @@ def L10_C4_B10_VD055_MC_A_01(socau, dang=1):
         nhieu = [loi(1, r"$%s$" % _toado(x0 + vx, y0 + vy)),
                  loi(2, r"$%s$" % _toado(t * vx, t * vy)),
                  loi(3, r"$%s$" % _toado(x0 - t * vx, y0 - t * vy)),
-                 loi(4, r"$%s$" % _toado(y1, x1))]
+                 loi(4, r"$%s$" % _toado(y1, x1)),
+                 r"$%s$" % _toado(x1 + vx, y1 + vy)]
         debai = (r"Một ca nô xuất phát từ vị trí $A%s$ trên mặt phẳng toạ độ "
                  r"$Oxy$ (đơn vị trên mỗi trục là ki-lô-mét) và chuyển động "
                  r"thẳng đều với vectơ vận tốc $\overrightarrow{v} = %s$ "
@@ -1918,7 +1926,7 @@ def _cau_goc_vecto(socau, dang, TD, hinh, ten_hinh, CAP, GOC, tra_loi_ngan=False
         if tra_loi_ngan:
             debai = (r"Cho %s như hình vẽ. Góc giữa hai vectơ $%s$ và $%s$ bằng bao nhiêu độ?"
                      % (ten_hinh, _vt(*v1), _vt(*v2)))
-            cauTN += MC_SA_answer_const(debai, str(g), [str(x) for x in (uu_tien + con)[:3]], giai, hinh, 0, dang)
+            cauTN += MC_SA_answer_const(debai, str(g), [_ml(1 if x in uu_tien else 0, str(x), True) for x in (uu_tien + con)[:3]], giai, hinh, 0, dang)
             continue
         cauTN += MC_SA_answer_text(debai, dung, nhieu, giai, hinh, 0, dang)
     return cauTN
@@ -2119,7 +2127,7 @@ def L10_C4_B11_TH058_SA_A_01(socau):
         giai = (r"$%s \cdot %s = \left|%s\right|\cdot\left|%s\right|\cdot"
                 r"\cos %d^{\circ} = %d \cdot %d \cdot %s = %d$."
                 % (a, b, a, b, goc, p, q, c_tex, kq))
-        nhieu = _ba_nhieu4(kq, [-kq, p * q, p + q, kq + 2],
+        nhieu = _ba_nhieu4(kq, [_ml(80, -kq), _ml(1, p * q), _ml(1, p + q), kq + 2],
                            buoc=lambda t: kq + 3 * t)
         cau += MC_SA_answer_const(debai, kq, nhieu, giai, 0, 0, 2)
     return cau
@@ -2515,7 +2523,7 @@ def _tf_pool(ma, ds):
         if dung:
             out.append((y_dung(ma, r"{\True %s}" % nd), "Đúng. " + giai))
         else:
-            out.append((y_sai(ma, nn, r"{%s}" % nd), "Sai. " + giai))
+            out.append((y_sai(ma, _ma_tf(ma, nn), r"{%s}" % nd), "Sai. " + giai))
     return out
 
 
@@ -2860,7 +2868,7 @@ def L10_C4_B10_VD054_SA_B_01(socau, dang=2):
                 r"$DA = \sqrt{\left(%d\right)^2 + \left(%d\right)^2} = "
                 r"\sqrt{%d} = %d$."
                 % (xa - xd, ya - yd, (xa - xd) ** 2 + (ya - yd) ** 2, kq))
-        nhieu = _ba_nhieu4(kq, [r, kq * kq, kq + 1, abs(u) + abs(v)],
+        nhieu = _ba_nhieu4(kq, [_ml(90, r), _ml(4, kq * kq), kq + 1, _ml(90, abs(u) + abs(v))],
                            buoc=lambda t: kq + 3 * t)
         cau += MC_SA_answer_const(debai, kq, nhieu, giai, 0, 0, dang)
     return cau
@@ -2895,7 +2903,7 @@ def L10_C4_B10_VD055_SA_A_01(socau):
                 "\\\\\n"
                 r"Hoành độ vị trí mới: $%d + %d\cdot\left(%d\right) = %d$."
                 % (x0, t, vx, x1))
-        nhieu = _ba_nhieu4(x1, [x0 + vx, t * vx, x0 - t * vx, y0 + t * vy],
+        nhieu = _ba_nhieu4(x1, [_ml(4, x0 + vx), _ml(5, t * vx), _ml(80, x0 - t * vx), _ml(3, y0 + t * vy)],
                            buoc=lambda k: x1 + 2 * k)
         cau += MC_SA_answer_const(debai, x1, nhieu, giai, 0, 0, 2)
     return cau
@@ -2936,8 +2944,8 @@ def L10_C4_B10_VD056_SA_A_01(socau):
                 r"\left(%d\right)\left(%d\right)\right| = "
                 r"\dfrac{1}{2}\cdot %d = %d$."
                 % (u1, v2, v1, u2, abs(d), S))
-        nhieu = _ba_nhieu4(S, [abs(d), S + 1, 2 * S + 1,
-                               abs(u1 * v1 + u2 * v2)],
+        nhieu = _ba_nhieu4(S, [_ml(1, abs(d)), S + 1, 2 * S + 1,
+                               _ml(1, abs(u1 * v1 + u2 * v2))],
                            buoc=lambda t: S + 3 * t)
         cau += MC_SA_answer_const(debai, S, nhieu, giai, 0, 0, 2)
     return cau
@@ -2978,7 +2986,7 @@ def L10_C4_B11_VD060_SA_A_01(socau):
                 "\\\\\n"
                 r"Vậy $\left|\overrightarrow{F_3}\right| = \sqrt{%d} = %d$."
                 % (k * k, k))
-        nhieu = _ba_nhieu4(k, [p + q, abs(p - q), k * k, k + 2],
+        nhieu = _ba_nhieu4(k, [_ml(1, p + q), _ml(1, abs(p - q)), _ml(5, k * k), k + 2],
                            buoc=lambda t: k + 3 * t)
         cau += MC_SA_answer_const(debai, k, nhieu, giai, 0, 0, 2)
     return cau
@@ -3392,7 +3400,7 @@ def _c4_dem_diem():
               r"$%d$ cách chọn, điểm cuối có $%d$ cách chọn nên có $%d \cdot %d = %d$ vectơ" % (k, k - 1, k, k - 1, dap))
         if k <= 4:
             ly += ": " + _c4_ds_vt([(X, Y) for X in dinh for Y in dinh if X != Y])
-        return de, dap, ly + ".", [k * (k - 1) // 2, k, k * k, 2 * k]
+        return de, dap, ly + ".", [_ml(5, k * (k - 1) // 2), _ml(5, k), _ml(5, k * k), _ml(5, 2 * k)]
     if kieu == 1:
         k = random.choice([4, 5, 6, 7])
         ten = ", ".join("$%s$" % c for c in "ABCDEFG"[:k])
@@ -3404,14 +3412,14 @@ def _c4_dem_diem():
         khac = [c for c in "ABCDEFG"[:k] if c != X]
         ly = (r"Điểm %s phải khác $%s$ (vectơ khác vectơ-không) nên có $%d$ vectơ: %s."
               % ("cuối" if dau else "đầu", X, dap, _c4_ds_vt([(X, Y) if dau else (Y, X) for Y in khac])))
-        return de, dap, ly, [k, 2 * (k - 1), k * (k - 1)]
+        return de, dap, ly, [_ml(5, k), _ml(5, 2 * (k - 1)), _ml(5, k * (k - 1))]
     k = random.choice([3, 4, 5])
     de = (r"Cho $%d$ điểm phân biệt, trong đó không có ba điểm nào thẳng hàng. Có bao nhiêu vectơ khác vectơ-không có "
           r"điểm đầu và điểm cuối thuộc các điểm đã cho?" % k)
     dap = k * (k - 1)
     ly = (r"Mỗi cặp hai điểm phân biệt $X$, $Y$ cho đúng hai vectơ $\overrightarrow{XY}$ và $\overrightarrow{YX}$. Có $%d$ "
           r"cặp điểm nên có $2 \cdot %d = %d$ vectơ." % (k * (k - 1) // 2, k * (k - 1) // 2, dap))
-    return de, dap, ly, [k * (k - 1) // 2, k * k, 2 * k]
+    return de, dap, ly, [_ml(5, k * (k - 1) // 2), _ml(5, k * k), _ml(5, 2 * k)]
 
 
 def L10_C4_B7_NB037_MC_B_01(socau, dang=1):
@@ -3668,7 +3676,7 @@ def _c4_do_dai(so):
             ly = r"$%s = %s$ (cạnh hình vuông)" % (C + D, _c4_tx(a))
         # KHOA LOI (02/12/2026, docs/31) - CLAUDE THEM, co Lan duyet lai
         if v == (C, D):      # dap so la chinh canh a: cac nhieu khac khong co khoa chac chan
-            return mo, v, L, ly, [a, 2 * a, cheo / 2 if O not in v else cheo, a * _sq4(3)], H
+            return mo, v, L, ly, [_ml(90, a), _ml(90, 2 * a), _ml(90, cheo / 2 if O not in v else cheo), _ml(90, a * _sq4(3))], H
         return mo, v, L, ly, [
             (a, "05"),                                            # lay do dai canh lam dap so
             (2 * a, "01") if O not in v else 2 * a,                     # AC = AB + BC thay vi Pythagore
@@ -3689,7 +3697,7 @@ def _c4_do_dai(so):
             v, L = random.choice([((A, B), canh), ((C, D), canh), ((O, A), _R4(d1, 2)), ((B, O), _R4(d2, 2))])
             ly = (r"Hai đường chéo vuông góc tại trung điểm $%s$: $%s = %s$, $%s = %s$; $%s = \sqrt{%s^{2} + %s^{2}} = %s$"
                   % (O, O + A, _c4_tx(_R4(d1, 2)), O + B, _c4_tx(_R4(d2, 2)), A + B, _c4_tx(_R4(d1, 2)), _c4_tx(_R4(d2, 2)), _c4_tx(canh)))
-            return mo, v, L, ly, [d1, d2, _R4(d1 + d2, 2)], H
+            return mo, v, L, ly, [_ml(90, d1), _ml(90, d2), _ml(90, _R4(d1 + d2, 2))], H
         r3 = math.sqrt(3)
         H["P"].update({A: (0, 1.2), B: (1.2 * r3, 0), C: (2.4 * r3, 1.2), D: (1.2 * r3, 2.4), O: (1.2 * r3, 1.2)})
         mo = (r"Cho hình thoi $%s$ tâm $%s$ có cạnh bằng $%s$ và $\widehat{%s} = 60^{\circ}$."
@@ -3698,7 +3706,7 @@ def _c4_do_dai(so):
         ly = (r"Tam giác $%s$ cân tại $%s$ có góc $60^{\circ}$ nên đều: $%s = %s$. $%s$ là đường cao của tam giác đều cạnh $%s$ "
               r"nên $%s = \dfrac{%s\sqrt{3}}{2}$, $%s = 2%s = %s\sqrt{3}$" % (A + B + D, A, B + D, _c4_tx(a), A + O, _c4_tx(a), A + O,
                                                                               _c4_tx(a), A + C, A + O, _c4_tx(a)))
-        return mo, v, L, ly, [a, a * _sq4(3), a * _sq4(3) / 2, a / 2, a * _sq4(2)], H
+        return mo, v, L, ly, [_ml(90, a), _ml(90, a * _sq4(3)), _ml(90, a * _sq4(3) / 2), _ml(90, a / 2), _ml(90, a * _sq4(2))], H
     if kieu == "luc_giac":
         H = _c4_hinh("luc_giac")
         mo = r"Cho lục giác đều $ABCDEF$ tâm $O$ có cạnh bằng $%s$." % _c4_tx(a)
@@ -3707,7 +3715,7 @@ def _c4_do_dai(so):
         ly = (r"Lục giác đều được chia thành sáu tam giác đều cạnh $%s$ chung đỉnh $O$ nên $OA = OB = \ldots = %s$, "
               r"$AD = BE = CF = 2 \cdot %s$; $AC = BD = \ldots = 2 \cdot \dfrac{%s\sqrt{3}}{2} = %s\sqrt{3}$ (gấp đôi đường cao tam "
               r"giác đều)" % (_c4_tx(a), _c4_tx(a), _c4_tx(a), _c4_tx(a), _c4_tx(a)))
-        return mo, v, L, ly, [a, 2 * a, a * _sq4(3), a * _sq4(3) / 2, a * _sq4(2)], H
+        return mo, v, L, ly, [_ml(90, a), _ml(90, 2 * a), _ml(90, a * _sq4(3)), _ml(90, a * _sq4(3) / 2), _ml(90, a * _sq4(2))], H
     H = _c4_hinh("tg_trung_diem")
     M, N, Q = [t for t in H["P"] if t not in "ABC"]
     r3 = math.sqrt(3)
@@ -3717,7 +3725,7 @@ def _c4_do_dai(so):
     v, L = random.choice([(("A", M), a * _sq4(3) / 2), ((N, "B"), a * _sq4(3) / 2), ((M, N), a / 2), ((Q, "B"), a / 2)])
     ly = (r"Đường trung tuyến của tam giác đều cũng là đường cao, có độ dài $\dfrac{%s\sqrt{3}}{2}$; đoạn nối hai trung điểm "
           r"(đường trung bình) và nửa cạnh đều bằng $\dfrac{%s}{2}$" % (_c4_tx(a), _c4_tx(a)))
-    return mo, v, L, ly, [a, a * _sq4(3), a * _sq4(3) / 2, a / 2, a * _sq4(2) / 2], H
+    return mo, v, L, ly, [_ml(90, a), _ml(90, a * _sq4(3)), _ml(90, a * _sq4(3) / 2), _ml(90, a / 2), _ml(90, a * _sq4(2) / 2)], H
 
 
 def _c4_nhieu(ung, dap):
@@ -4000,7 +4008,7 @@ _C4_HUONG = {(1, 0): "đông", (-1, 0): "tây", (0, 1): "bắc", (0, -1): "nam",
 def _c4_luoi(ds, nhan, rong=10, cao=6, la_ban=False):
     """Lưới ô vuông với các mũi tên ds = [(x0, y0, dx, dy)] và nhãn."""
     out = ["\\begin{tikzpicture}[>=stealth,x=0.5cm,y=0.5cm,scale=1]",
-           "\\draw[gray!50, very thin] (0,0) grid (%d,%d);" % (rong, cao)]
+           "\\draw[gray!50, very thin] (0,0) grid[step=1] (%d,%d);" % (rong, cao)]
     for (x0, y0, dx, dy), t in zip(ds, nhan):
         out.append("\\draw[->, very thick] (%d,%d) -- (%d,%d) node[midway, %s]{\\footnotesize $%s$};"
                    % (x0, y0, x0 + dx, y0 + dy, "above" if dy == 0 else "right", t))
@@ -4679,7 +4687,7 @@ def L10_C4_B9_TH043_SA_A_01(socau, dang=2):
                      % (a, a, m, kt, a))
             giai = (r"$\left|%s%s\right| = \left|%s\right|\cdot\left|%s\right| = %s\cdot %d = %s$."
                     % (kt, a, kt, a, _xx4(float(abs(k)), 2), m, _xx4(float(n), 2)))
-            ung = [m, float(k) * m, n + m, abs(n - m), 2 * n]
+            ung = [_ml(2, m), _ml(1, float(k) * m), _ml(2, n + m), _ml(2, abs(n - m)), 2 * n]
         else:
             dap = _Fr5(m)
             debai = (r"Cho hai vectơ $%s$, $%s$ thoả mãn $%s = %s%s$ và $\left|%s\right| = %s$. Tính $\left|%s\right|$."
@@ -4687,7 +4695,7 @@ def L10_C4_B9_TH043_SA_A_01(socau, dang=2):
             giai = (r"$\left|%s\right| = \left|%s\right|\cdot\left|%s\right| = %s\left|%s\right|$ nên "
                     r"$\left|%s\right| = %s : %s = %d$."
                     % (b, kt, a, _xx4(float(abs(k)), 2), a, a, _xx4(float(n), 2), _xx4(float(abs(k)), 2), m))
-            ung = [n, float(n) * float(abs(k)), m + 1, m - 1, 2 * m]
+            ung = [_ml(2, n), _ml(2, float(n) * float(abs(k))), m + 1, m - 1, 2 * m]
         ds = _xx4(float(dap), 2)
         nhieu = [_xx4(float(x), 2) for x in ung if _xx4(float(x), 2) != ds and float(x) > 0]
         cau += MC_SA_answer_const(debai, ds, nhieu + ["%d" % (int(float(dap)) + j) for j in (1, 2, 3)], giai, 0, 0, dang)
@@ -4768,7 +4776,7 @@ def L10_C4_B10_TH052_SA_B_01(socau, dang=2):
                 % (_toado(*ab), _toado(*ac), ab[0], _xx4(float(k), 2), ac[0], ab[1], _xx4(float(k), 2), ac[1],
                    _he5(k) if k not in (1, -1) else str(k), _xx4(float(k), 2)))
         dap = _xx4(float(k), 2)
-        ung = [_xx4(float(1 / k), 2), _xx4(-float(k), 2), _xx4(float(k) + 1, 2), _xx4(float(k) - 1, 2)]
+        ung = [_ml(4, _xx4(float(1 / k), 2)), _ml(80, _xx4(-float(k), 2)), _xx4(float(k) + 1, 2), _xx4(float(k) - 1, 2)]
         cau += MC_SA_answer_const(debai, dap, ung, giai, 0, 0, dang)
     return cau
 
@@ -4942,7 +4950,7 @@ def L10_C4_B10_NB049_SA_A_01(socau, dang=2):
                      r"vectơ $%s = %s$. Biết $%s = m\overrightarrow{i} + n\overrightarrow{j}$. Tìm $%s$."
                      % (u, _toado(x, y), u, "m" if kieu == "td_m" else "n"))
             giai = (r"$%s = %s$ nghĩa là $%s = %s$, nên $m = %d$, $n = %d$." % (u, _toado(x, y), u, _bt_ij(x, y), x, y))
-        ung = [y if dap == x else x, -dap, dap + 1, dap - 1, dap + 2, dap - 2]
+        ung = [_ml(1, y if dap == x else x), _ml(80, -dap), dap + 1, dap - 1, dap + 2, dap - 2]
         cau += MC_SA_answer_const(debai, str(dap), [str(t) for t in ung], giai, 0, 0, dang)
     return cau
 
@@ -4966,8 +4974,8 @@ def L10_C4_B10_TH050_SA_A_01(socau, dang=2):
                  r"$\overrightarrow{AB}$." % (_toado(xa, ya), _toado(xb, yb), hoi))
         giai = (r"$\overrightarrow{AB} = \left(x_B - x_A;\ y_B - y_A\right) = \left(%d - \left(%d\right);\ %d - \left(%d\right)"
                 r"\right) = %s$. Vậy %s của $\overrightarrow{AB}$ bằng $%d$." % (xb, xa, yb, ya, _toado(dx, dy), hoi, dap))
-        ung = [(xa - xb) if hoi == "hoành độ" else (ya - yb), (xa + xb) if hoi == "hoành độ" else (ya + yb),
-               dy if hoi == "hoành độ" else dx, dap + 1, dap - 1, dap + 2]
+        ung = [_ml(1, (xa - xb) if hoi == "hoành độ" else (ya - yb)), _ml(1, (xa + xb) if hoi == "hoành độ" else (ya + yb)),
+               _ml(5, dy if hoi == "hoành độ" else dx), dap + 1, dap - 1, dap + 2]
         cau += MC_SA_answer_const(debai, str(dap), [str(t) for t in ung], giai, 0, 0, dang)
     return cau
 
@@ -5062,25 +5070,25 @@ def _b7_dinh_nghia():
     xy, yx = _vt(X, Y), _vt(Y, X)
     return [
         (r"Vectơ là một đoạn thẳng", "có hướng",
-         ["có hướng dương và hướng âm", "có hai đầu mút", "có độ dài bằng $1$", "nằm ngang"],
+         [_ml(6, "có hướng dương và hướng âm"), _ml(6, "có hai đầu mút"), _ml(6, "có độ dài bằng $1$"), _ml(6, "nằm ngang")],
          "Vectơ là một đoạn thẳng có hướng, nghĩa là trong hai điểm mút đã chỉ rõ điểm nào là điểm đầu, điểm nào là điểm cuối."),
         (r"Giá của vectơ $%s$ ($%s \ne %s$) là" % (xy, X, Y), r"đường thẳng $%s$" % (X + Y),
-         [r"đoạn thẳng $%s$" % (X + Y), r"độ dài đoạn thẳng $%s$" % (X + Y), r"tia $%s$" % (X + Y), r"điểm $%s$" % Y],
+         [_ml(6, r"đoạn thẳng $%s$" % (X + Y)), _ml(3, r"độ dài đoạn thẳng $%s$" % (X + Y)), _ml(6, r"tia $%s$" % (X + Y)), _ml(6, r"điểm $%s$" % Y)],
          r"Đường thẳng đi qua điểm đầu và điểm cuối của một vectơ gọi là giá của vectơ đó; giá của $%s$ là đường thẳng $%s$." % (xy, X + Y)),
         (r"Độ dài của vectơ $%s$ là" % xy, r"độ dài đoạn thẳng $%s$" % (X + Y),
-         [r"đường thẳng $%s$" % (X + Y), r"tia $%s$" % (Y + X), r"vectơ $%s$" % yx, r"số $1$"],
+         [_ml(6, r"đường thẳng $%s$" % (X + Y)), _ml(6, r"tia $%s$" % (Y + X)), _ml(3, r"vectơ $%s$" % yx), _ml(6, r"số $1$")],
          r"Độ dài của vectơ là khoảng cách giữa điểm đầu và điểm cuối: $\left|%s\right| = %s$." % (xy, X + Y)),
         (r"Hai vectơ được gọi là cùng phương nếu", "giá của chúng song song hoặc trùng nhau",
-         ["chúng có cùng độ dài", "giá của chúng vuông góc với nhau", "chúng có chung điểm đầu", "giá của chúng cắt nhau"],
+         [_ml(2, "chúng có cùng độ dài"), _ml(2, "giá của chúng vuông góc với nhau"), _ml(2, "chúng có chung điểm đầu"), _ml(2, "giá của chúng cắt nhau")],
          "Theo định nghĩa: hai vectơ cùng phương nếu giá của chúng song song hoặc trùng nhau."),
         (r"Hai vectơ cùng phương thì", "chúng cùng hướng hoặc ngược hướng",
-         ["chúng luôn cùng hướng", "chúng có cùng độ dài", "chúng bằng nhau", "giá của chúng luôn trùng nhau"],
+         [_ml(2, "chúng luôn cùng hướng"), _ml(2, "chúng có cùng độ dài"), _ml(2, "chúng bằng nhau"), _ml(2, "giá của chúng luôn trùng nhau")],
          "Nếu hai vectơ cùng phương thì chúng chỉ có thể cùng hướng hoặc ngược hướng."),
         (r"Hai vectơ cùng hướng thì", "chúng cùng phương",
-         ["chúng bằng nhau", "chúng có cùng độ dài", "giá của chúng vuông góc", "chúng có chung điểm cuối"],
+         [_ml(2, "chúng bằng nhau"), _ml(2, "chúng có cùng độ dài"), _ml(2, "giá của chúng vuông góc"), _ml(2, "chúng có chung điểm cuối")],
          "Hai vectơ cùng hướng trước hết phải cùng phương (giá song song hoặc trùng nhau)."),
         (r"Vectơ-không là vectơ", "có điểm đầu và điểm cuối trùng nhau",
-         ["có độ dài bằng $1$", "không có giá", "có điểm đầu là gốc toạ độ", "không cùng phương với vectơ nào"],
+         [_ml(6, "có độ dài bằng $1$"), _ml(6, "không có giá"), _ml(6, "có điểm đầu là gốc toạ độ"), _ml(6, "không cùng phương với vectơ nào")],
          r"Vectơ có điểm đầu và điểm cuối trùng nhau gọi là vectơ-không, kí hiệu $\overrightarrow{0}$."),
         (r"Ba điểm phân biệt $%s$, $%s$, $%s$ thẳng hàng khi và chỉ khi hai vectơ $%s$ và $%s$" % (X, Y, Z, xy, _vt(X, Z)),
          "cùng phương",
@@ -5526,7 +5534,7 @@ def L10_C4_TF_C_01(socau, socot=1):
             continue
         # Đơn vị + mức từng ý (CLAUDE GAN 02/12/2026 - cô Lan duyệt); đơn vị chưa mã hoá lỗi -> ý sai ghi .00
         ma_y = ("L10_C4_B7_NB038", "L10_C4_B7_TH037", "L10_C4_B8_VD040", "L10_C4_B8_VDC040")
-        kho = [[(y_dung(ma, t) if r"\True" in t else y_sai(ma, _TFC_NN.get(t, 0), t), g) for t, g in y] for ma, y in zip(ma_y, kho)]
+        kho = [[(y_dung(ma, t) if r"\True" in t else y_sai(ma, _ma_tf(ma, _TFC_NN.get(t, 0)), t), g) for t, g in y] for ma, y in zip(ma_y, kho)]
         debai = H["mo"] + " Xét tính đúng sai của các khẳng định sau:"
         cauTF += TF_baitoan_du(debai, kho, _c4_tikz(H), 0, socot)
         da += 1
@@ -6372,7 +6380,7 @@ def _b8_luc_cau(dang):
     if can_bang:
         giai += r"\\ Vậy $%s %s %s\ \text{N}$." % (hoi, r"\approx" if tron else "=", dap)
     cos = _sp8.cos(_sp8.pi * g / 180)
-    ung = [p + q, abs(p - q), _sp8.sqrt(_sp8.nsimplify(p * p + q * q - 2 * p * q * cos)), _sp8.sqrt(p * p + q * q)]
+    ung = [_ml(1, p + q), _ml(1, abs(p - q)), _ml(3, _sp8.sqrt(_sp8.nsimplify(p * p + q * q - 2 * p * q * cos))), _ml(3, _sp8.sqrt(p * p + q * q))]
     ds = []
     for x in ung:
         t = _b8_luc_so(x)[0]
@@ -6470,7 +6478,7 @@ def _b8_giai_tong(u, w, p, q, g, dv, dap, tron):
 def _b8_nhieu_tong(p, q, g, so_le, dap, them=()):
     """Nhiễu: cộng độ lớn, hiệu độ lớn, nhầm dấu côsin, bỏ góc (định lí Pythagore), rồi số lân cận."""
     cos = _sp8.cos(_sp8.pi * g / 180)
-    ung = [p + q, abs(p - q), _sp8.sqrt(_sp8.sympify(p * p + q * q - 2 * p * q * cos)), _sp8.sqrt(p * p + q * q)]
+    ung = [_ml(1, p + q), _ml(1, abs(p - q)), _ml(3, _sp8.sqrt(_sp8.sympify(p * p + q * q - 2 * p * q * cos))), _ml(3, _sp8.sqrt(p * p + q * q))]
     ung = [x * k for x in ung for k in ([1] + list(them))]
     ds = []
     for x in ung:
@@ -6777,8 +6785,8 @@ def _b8_tap_hop(kieu):
                 break
         dk = r"\left|%s\right| = \left|%s\right|" % (t1, t2)
         dap = tt(P, Q)
-        ung = [tt(X1, X2), tt(P, X2) if X2 != Q else tt(X1, Q), r"đường thẳng $%s$" % "".join(sorted((P, Q))),
-               r"đường tròn đường kính $%s$" % "".join(sorted((P, Q)))]
+        ung = [_ml(5, tt(X1, X2)), _ml(5, tt(P, X2) if X2 != Q else tt(X1, Q)), _ml(5, r"đường thẳng $%s$" % "".join(sorted((P, Q)))),
+               _ml(5, r"đường tròn đường kính $%s$" % "".join(sorted((P, Q))))]
         giai_a = _b8h_giai(t1, b1, c1, _vt("M", P)) + r"\\ " + _b8h_giai(t2, b2, c2, _vt("M", Q))
         dap_a = r"%s = %s,\ %s = %s" % (t1, _vt("M", P), t2, _vt("M", Q))
         giai_b = (r"Điều kiện trở thành $\left|%s\right| = \left|%s\right|$, tức là $M%s = M%s$: $M$ cách đều hai điểm "
@@ -6803,9 +6811,9 @@ def _b8_tap_hop(kieu):
         r = "".join(sorted(Z + W))
         dk = r"\left|%s\right| = \left|%s\right|" % (t1, t2)
         dap = tron(P, r)
-        ung = [tron(X1, r), r"đường tròn đường kính $%s$" % r, tt(P, X1),
-               tron(P, ban_kinh_sai) if ban_kinh_sai and set(ban_kinh_sai) != set(r) else tron(P, r[0] + P)
-               if r[0] != P else None]
+        ung = [_ml(5, tron(X1, r)), _ml(5, r"đường tròn đường kính $%s$" % r), _ml(5, tt(P, X1)),
+               _ml(5, tron(P, ban_kinh_sai) if ban_kinh_sai and set(ban_kinh_sai) != set(r) else tron(P, r[0] + P)
+               if r[0] != P else None)]
         giai_a = _b8h_giai(t1, b1, c1, _vt("M", P)) + r"\\ " + g2 + r", nên $\left|%s\right| = %s$." % (t2, r)
         dap_a = r"%s = %s,\ \left|%s\right| = %s" % (t1, _vt("M", P), t2, r)
         giai_b = (r"Điều kiện trở thành $M%s = %s$ ($%s$ là độ dài không đổi). Vậy tập hợp các điểm $M$ là %s."
@@ -6942,7 +6950,7 @@ def _b8nb_dien_hieu():
 
 def _b8nb_dien_tinh_chat():
     X, Y, Z, T, a, b, c = _b8nb_ten()
-    TEN = ["tính chất giao hoán", "tính chất kết hợp", "tính chất của vectơ-không", "quy tắc ba điểm"]
+    TEN = [_ml(4, "tính chất giao hoán"), _ml(4, "tính chất kết hợp"), _ml(4, "tính chất của vectơ-không"), _ml(4, "quy tắc ba điểm")]
     dang_thuc = [r"$%s + %s = %s + %s$" % (a, b, b, a),
                  r"$\left(%s + %s\right) + %s = %s + \left(%s + %s\right)$" % (a, b, c, a, b, c),
                  r"$%s + \overrightarrow{0} = \overrightarrow{0} + %s = %s$" % (a, a, a)]
@@ -7349,7 +7357,7 @@ def _b8_vd040c(mc):
         giai += (r"\\ Cần $k$ người với $%d k \ge %s$, tức $k \ge %s$. Vậy cần tối thiểu $%d$ người."
                  % (nguoi, _b8_tron(Fk, 1), _b8_tron(Fk / nguoi, 2), n))
         dap = str(n)
-        ung = [int(_sp8.ceiling(Wk / nguoi)), n - 1, int(_sp8.ceiling(P / nguoi)), int(_sp8.ceiling(P * _sp8.tan(r) / nguoi)),
+        ung = [_ml(6, int(_sp8.ceiling(Wk / nguoi))), n - 1, _ml(8, int(_sp8.ceiling(P / nguoi))), _ml(6, int(_sp8.ceiling(P * _sp8.tan(r) / nguoi))),
                n + 1, int(_sp8.ceiling(Fk / nguoi / 2))]
         nhieu = [str(x) for x in ung]
         ma_t = {t: m for t, m in reversed(list(zip(nhieu, (13, 15, 14, 14, None, 16))))}      # 02/12/2026, co Lan duyet lai
@@ -7360,7 +7368,7 @@ def _b8_vd040c(mc):
         so_le = 1 if kn else 0
         dap = _b8_tron(v, so_le)
         doi = (Wk if hoi.startswith("luc") else Fk) / (1000 if kn else 1)
-        ung = [doi, _sp8.sympify(P) / (1000 if kn else 1), v * 2, P * _sp8.tan(r) / (1000 if kn else 1), v / 2]
+        ung = [_ml(6, doi), _ml(8, _sp8.sympify(P) / (1000 if kn else 1)), v * 2, _ml(6, P * _sp8.tan(r) / (1000 if kn else 1)), v / 2]
         nhieu = [_b8_tron(x, so_le) for x in ung]
         ma_t = {t: m for t, m in reversed(list(zip(nhieu, (13, 14, 16, 14, 16))))}
         don_vi = "kN" if kn else "N"
@@ -7484,8 +7492,8 @@ def _dbp_02(mc):
     giai = (_dbp_giai_tam_giac(P, a, _b8_tron(Fk, 1)) +
             r"\\ Cần $k$ người với $%d k \ge %s$, tức $k \ge %s$, nên cần tối thiểu $%d$ người. Vậy phải bổ sung tối thiểu "
             r"$%d - 30 = %d$ người." % (f, _b8_tron(Fk, 1), _b8_tron(Fk / f, 2), n, n, them))
-    ung = [int(_sp8.ceiling(P * _sp8.cos(r) / f)) - 30, n, them - 1, int(_sp8.ceiling(P / f)) - 30,
-           int(_sp8.ceiling(P * _sp8.tan(r) / f)) - 30, them + 1]
+    ung = [_ml(6, int(_sp8.ceiling(P * _sp8.cos(r) / f)) - 30), _ml(7, n), them - 1, _ml(8, int(_sp8.ceiling(P / f)) - 30),
+           _ml(6, int(_sp8.ceiling(P * _sp8.tan(r) / f)) - 30), them + 1]
     ma_ = (13, 17, 15, 14, 14, 15)       # 02/12/2026: 17 = quen tru so nguoi ban dau (40)
     return de + "?", str(them), [_lk(m, str(x)) for x, m in zip(ung, ma_) if x > 0], giai, _b8_hinh_doc(a), "người"
 
@@ -7518,7 +7526,7 @@ def _dbp_03(mc):
             r"Cần $k$ người với $%d k \ge %s$, tức $k \ge %s$. Vậy cần tối thiểu $%d$ người."
             % (a, b, b, 90 + b, _dbp_so(P), a, 90 + b, _dbp_so(P), a, b, _b8_tron(Fk, 1), 90 + b, 90 - b, b, f,
                _b8_tron(Fk, 1), _b8_tron(Fk / f, 2), n))
-    sai = [P * _sp8.sin(r), P * _sp8.sin(r) * _sp8.cos(rb), P * _sp8.sin(r + rb), P * _sp8.cos(r) / _sp8.cos(rb)]
+    sai = [_ml(9, P * _sp8.sin(r)), _ml(6, P * _sp8.sin(r) * _sp8.cos(rb)), P * _sp8.sin(r + rb), _ml(6, P * _sp8.cos(r) / _sp8.cos(rb))]
     ung = [int(_sp8.ceiling(x / f)) for x in sai] + [n + 1, n - 1]
     ma_ = (None, None, None, 13, None, 15)
     return de + "?", str(n), [_lk(m, str(x)) for x, m in zip(ung, ma_) if x > 0], giai, _b8_hinh_doc(a, b), "người"
@@ -7545,8 +7553,8 @@ def _dbp_04(mc):
                    r"khẩu pháo?" % _dbp_so(T0))
         giai += (r"\\ Với $k$ sợi dây, mỗi sợi chịu $\dfrac{%s}{k}$ (N). Cần $\dfrac{%s}{k} \le %s$, tức $k \ge %s$. Vậy cần "
                  r"tối thiểu $%d$ sợi dây." % (_b8_tron(Fk, 1), _b8_tron(Fk, 1), _dbp_so(T0), _b8_tron(Fk / T0, 2), k_min))
-        ung = [int(_sp8.ceiling(P * _sp8.cos(r) / T0)), k_min + 1, k_min - 1, int(_sp8.ceiling(P / T0)),
-               int(_sp8.ceiling(P * _sp8.tan(r) / T0))]
+        ung = [_ml(6, int(_sp8.ceiling(P * _sp8.cos(r) / T0))), k_min + 1, k_min - 1, _ml(8, int(_sp8.ceiling(P / T0))),
+               _ml(6, int(_sp8.ceiling(P * _sp8.tan(r) / T0)))]
         ma_ = (13, None, 15, 14, 14)
         return de, str(k_min), [_lk(m, str(x)) for x, m in zip(ung, ma_) if x > 0], giai, hinh, "sợi dây"
     k = k_min + random.choice([1, 2])
@@ -7556,7 +7564,7 @@ def _dbp_04(mc):
     dap = _b8_tron(T, 0)
     giai += (r"\\ Khi một sợi đứt, $%d$ sợi còn lại chia đều lực $\left|\overrightarrow{F}\right|$, mỗi sợi chịu "
              r"$\dfrac{%s}{%d} \approx %s$ (N)." % (k - 1, _b8_tron(Fk, 1), k - 1, dap))
-    ung = [_b8_tron(Fk / k, 0), _b8_tron(P * _sp8.cos(r) / (k - 1), 0), _b8_tron(P / (k - 1), 0), _b8_tron(Fk / (k - 2), 0)
+    ung = [_b8_tron(Fk / k, 0), _ml(6, _b8_tron(P * _sp8.cos(r) / (k - 1), 0)), _ml(8, _b8_tron(P / (k - 1), 0)), _b8_tron(Fk / (k - 2), 0)
            if k > 2 else _b8_tron(Fk, 0)]
     ung = [_lk(m, t) for t, m in zip(ung, (None, 13, 14, None))]
     return de, dap, ung, giai, hinh, "N"
@@ -7682,8 +7690,8 @@ def _dbp_d(mc):
             r"Cần $%s k \ge %s$, tức $k \ge %s$, nên mỗi nhóm tối thiểu $%d$ người. Vậy cần tối thiểu tổng cộng $%d$ người."
             % (f, t, f, f, f, t, f, t, f, t, _b8_tron(f * he, 2), _b8_tron(f * he, 2), _b8_tron(Fk, 1),
                _b8_tron(Fk / (f * he), 2), k, tong))
-    sai = [2 * int(_sp8.ceiling(Fk / (2 * f))), k, 2 * int(_sp8.ceiling(Fk / (f * _sp8.sqrt(2 - 2 * _sp8.cos(rt))))),
-           2 * int(_sp8.ceiling(P / (f * he))), tong + 2, 2 * int(_sp8.ceiling(Fk / (f * he * _sp8.cos(rt / 2))))]
+    sai = [_ml(9, 2 * int(_sp8.ceiling(Fk / (2 * f)))), k, 2 * int(_sp8.ceiling(Fk / (f * _sp8.sqrt(2 - 2 * _sp8.cos(rt))))),
+           _ml(8, 2 * int(_sp8.ceiling(P / (f * he)))), tong + 2, 2 * int(_sp8.ceiling(Fk / (f * he * _sp8.cos(rt / 2))))]
     ma_ = (7, None, 10, 14, None, None)
     return (de + "?", str(tong), [_lk(m, str(x)) for x, m in zip(sai, ma_) if x > 0], giai,
             _b8_hinh_hai_luc(1, 1, t, 90 - t / 2), "người")
@@ -7711,7 +7719,7 @@ def _dbp_e(mc):
                 r"\approx %s$, cần $%d$ người. Vậy ít hơn $%d - %d = %d$ người."
                 % (_dbp_so(P), _dbp_so(P), f, _dbp_so(P), a1, f, _b8_tron(P * _sp8.sin(_sp8.pi * a1 / 180) / f, 2),
                    n1, _dbp_so(P), a2, f, _b8_tron(P * _sp8.sin(_sp8.pi * a2 / 180) / f, 2), n2, n1, n2, n1 - n2))
-        sai = [n2, n1, int(_sp8.ceiling(P * (_sp8.cos(_sp8.pi * a2 / 180) - _sp8.cos(_sp8.pi * a1 / 180)) / f)),
+        sai = [_ml(7, n2), _ml(7, n1), _ml(6, int(_sp8.ceiling(P * (_sp8.cos(_sp8.pi * a2 / 180) - _sp8.cos(_sp8.pi * a1 / 180)) / f))),
                n1 - n2 + 1, n1 - n2 - 1, int(_sp8.ceiling(P * _sp8.sin(_sp8.pi * (a1 - a2) / 180) / f))]
         ma_ = (None, None, 13, None, None, None)
         return de + "?", str(n1 - n2), [_lk(m, str(x)) for x, m in zip(sai, ma_) if x > 0], giai, 0, "người"
@@ -7761,8 +7769,8 @@ def _dbp_cong(mc):
         giai = (goc_P + r" Do đó $A = \left|\overrightarrow{P}\right|\cdot\left|\overrightarrow{d}\right|\cdot\cos %d^\circ "
                 r"= %s\cdot %d\cdot\cos %d^\circ \approx %s$ (J) $\approx %s$ MJ."
                 % (90 - a, _dbp_so(P), d, 90 - a, _b8_tron(AP * 10 ** 6, 0), dap))
-        sai = [_b8_tron(P * d * _sp8.cos(r) / 10 ** 6, 1), _b8_tron(-AP, 1), _b8_tron(_sp8.sympify(P) * d / 10 ** 6, 1),
-               _b8_tron(AP / 2, 1), _b8_tron(P * d * _sp8.tan(r) / 10 ** 6, 1)]
+        sai = [_ml(6, _b8_tron(P * d * _sp8.cos(r) / 10 ** 6, 1)), _ml(80, _b8_tron(-AP, 1)), _ml(6, _b8_tron(_sp8.sympify(P) * d / 10 ** 6, 1)),
+               _b8_tron(AP / 2, 1), _ml(6, _b8_tron(P * d * _sp8.tan(r) / 10 ** 6, 1))]
     else:
         de += r"Tính công $A = \overrightarrow{F}\cdot\overrightarrow{d}$ của lực ghìm (đơn vị: MJ, $1$ MJ $= 10^6$ J; " \
               r"làm tròn kết quả đến hàng phần mười)."
@@ -7772,8 +7780,8 @@ def _dbp_cong(mc):
                 r"bằng $180^\circ$. Do đó $A = \left|\overrightarrow{F}\right|\cdot\left|\overrightarrow{d}\right|\cdot\cos "
                 r"180^\circ = -%s\sin %d^\circ\cdot %d \approx %s$ (J) $\approx %s$ MJ."
                 % (_dbp_so(P), a, d, _b8_tron(-AP * 10 ** 6, 0), dap))
-        sai = [_b8_tron(AP, 1), _b8_tron(-P * d * _sp8.cos(r) / 10 ** 6, 1), _b8_tron(-_sp8.sympify(P) * d / 10 ** 6, 1),
-               _b8_tron(-AP / 2, 1), "0"]
+        sai = [_ml(80, _b8_tron(AP, 1)), _ml(6, _b8_tron(-P * d * _sp8.cos(r) / 10 ** 6, 1)), _ml(6, _b8_tron(-_sp8.sympify(P) * d / 10 ** 6, 1)),
+               _b8_tron(-AP / 2, 1), _ml(6, "0")]
     return de, dap, sai, giai, _b8_hinh_doc(a), "MJ"
 
 
@@ -8050,7 +8058,7 @@ def _b9_nhieu_k(k, dang, kh=None):
     """Phương án nhiễu cho đáp số k: đổi dấu, nghịch đảo, lệch 1, gấp đôi, một nửa.
     kh = (khoá đổi dấu, khoá nghịch đảo, khoá lệch 1, khoá gấp đôi/một nửa) - có thì gắn mã lỗi (02/12/2026)."""
     k = _Fr5(k)
-    ung = [(-k, 0)] + ([(1 / k, 1), (-1 / k, 1)] if k else []) + [(k + 1, 2), (k - 1, 2), (2 * k, 3), (-2 * k, 3), (k / 2, 3)]
+    ung = [(_ml(80, -k), 0)] + ([(_ml(83, 1 / k), 1), (_ml(83, -1 / k), 1)] if k else []) + [(k + 1, 2), (k - 1, 2), (2 * k, 3), (-2 * k, 3), (k / 2, 3)]
     ds = _b9_so(k, dang)
     ra = []
     for u, loai in ung:
@@ -8679,7 +8687,7 @@ def L10_C4_B9_TH044_SA_B_01(socau, dang=2):
                  r"$\overrightarrow{u} = m%s + n%s$ với $m$, $n$ là các số thực. Tính $%s$."
                  % (a, b, u, a, b, hoi))
         giai2 = giai + r"\\ Suy ra $m = %d$, $n = %d$ nên $%s = %d$." % (m, n, hoi, dap)
-        nhieu = [str(x) for x in (dap + 1, dap - 1, -dap, m - n if hoi != "m - n" else m + n, dap + 2)]
+        nhieu = [str(x) for x in (dap + 1, dap - 1, _ml(80, -dap), m - n if hoi != "m - n" else m + n, dap + 2)]
         cau += MC_SA_answer_const(debai, str(dap), nhieu, giai2, 0, 0, dang)
     return cau
 
@@ -8752,7 +8760,7 @@ def L10_C4_B9_TH045_SA_B_01(socau, dang=2):
                 r"$\overrightarrow{u}$ khi và chỉ khi có số $t$ để $\overrightarrow{v} = t\overrightarrow{u} = "
                 r"t\left(%s\right)$." % (a, b, _B9_0, u) + r"\\ " +
                 r"Vì $%s$, $%s$ không cùng phương nên hệ số tương ứng bằng nhau; %s, suy ra %s." % (a, b, so_sanh, ket))
-        nhieu = [str(x) for x in (-dap, dap + 1, dap - 1, t, -t, 2 * dap)]
+        nhieu = [str(x) for x in (_ml(80, -dap), dap + 1, dap - 1, t, _ml(80, -t), 2 * dap)]
         cau += MC_SA_answer_const(debai, str(dap), nhieu, giai, 0, 0, dang)
     return cau
 
@@ -8781,7 +8789,7 @@ def L10_C4_B9_TH046_MC_B_01(socau, dang=1):
             if (t * p).denominator != 1 or (t * q).denominator != 1:
                 continue
             nguoc = random.random() < 0.4          # hỏi AB = k.AC thay vì AC = k.AB
-            k = 1 / t if nguoc else t
+            k = _Fr5(1, 1) / t if nguoc else t      # phân số chính xác (1 / t với t nguyên ra số thực, in thành phân số khổng lồ)
             X, Y = (AB, AC) if nguoc else (AC, AB)
             if _b9_so(k, dang) is None:
                 continue
@@ -9264,8 +9272,8 @@ def _c4m_th043d(dang):
         de = r"Cho hình vuông $%s$ cạnh $a$. Độ dài của vectơ $%s$ bằng" % (A + B + C + D, _bt_ij(h, k, X, Y))
         s = h * h + k * k
         dap = _c4m_tex_can(s, "a")
-        ung = ["%da" % (abs(h) + abs(k)), _c4m_tex_can(abs(h * h - k * k), "a") if h * h != k * k else "0",
-               "%da" % s, _c4m_tex_can(s + 2 * abs(h * k), "a"), _c4m_tex_can(2 * s, "a"), "a", r"a\sqrt{3}",
+        ung = [_ml(4, "%da" % (abs(h) + abs(k))), _ml(80, _c4m_tex_can(abs(h * h - k * k), "a") if h * h != k * k else "0"),
+               _ml(5, "%da" % s), _ml(80, _c4m_tex_can(s + 2 * abs(h * k), "a")), _c4m_tex_can(2 * s, "a"), "a", r"a\sqrt{3}",
                "4a", "3a"]
         giai = (r"Vì $%s \perp %s$ nên vectơ $%s$ là đường chéo của hình chữ nhật có hai cạnh là các vectơ $%s$ và $%s$, "
                 r"có độ dài $%s$ và $%s$." % (X, Y, _bt_ij(h, k, X, Y), _bt_ij(h, 0, X, Y), _bt_ij(0, k, X, Y),
@@ -9293,7 +9301,7 @@ def _c4m_th043d(dang):
             r"độ dài $%d\cdot %d = %d$ và $%d\cdot %d = %d$." % (X, Y, bt, _bt_ij(h, 0, X, Y), _bt_ij(0, k, X, Y),
                                                                 abs(h), m, p, abs(k), n, q) + r"\\ " +
             r"Theo định lí Pythagore: $\left|%s\right| = \sqrt{%d^2 + %d^2} = %d$." % (bt, p, q, r))
-    ung = [str(p + q), str(abs(p - q)), _c4m_tex_can(m * m + n * n), str(r + 1), str(2 * r)]
+    ung = [_ml(4, str(p + q)), _ml(4, str(abs(p - q))), _ml(81, _c4m_tex_can(m * m + n * n)), str(r + 1), str(2 * r)]
     return de, str(r), ung, giai
 
 
@@ -9378,7 +9386,7 @@ def L10_C4_B9_TH043_MC_C_01(socau, dang=1):
             ten, goc, dich = (A, B, M), _vt(A, M), _vt(A, B)
             debai = (r"Cho đoạn thẳng $%s%s$ và điểm $%s$ thoả mãn $%s = %s$. Khẳng định nào sau đây \textbf{đúng}?"
                      % (A, B, M, _bt_ij(x, y, _vt(M, A), _vt(M, B)), _B9_0))
-            ung = [_Fr5(x, x + y), -t, _Fr5(y, x), 1 - t]
+            ung = [_ml(83, _Fr5(x, x + y)), _ml(80, -t), _ml(83, _Fr5(y, x)), _ml(83, 1 - t)]
         else:
             A, B, C, M, I = "A", "B", "C", "M", "I"
             ten, goc, dich = (A, B, C, M, I), _vt(I, M), _vt(I, C)
@@ -9386,9 +9394,9 @@ def L10_C4_B9_TH043_MC_C_01(socau, dang=1):
             debai = (r"Cho tam giác $ABC$, $I$ là trung điểm của cạnh $AB$ và điểm $M$ thoả mãn $%s %s %s = %s$. "
                      r"Khẳng định nào sau đây \textbf{đúng}?" % (tong, "+" if y > 0 else "-",
                                                                  _bt_ij(abs(y), 0, _vt(M, C), ""), _B9_0))
-            ung = [_Fr5(2 * x, 2 * x + y), -t, _Fr5(y, 2 * x), _Fr5(y, x + y) if x + y else 2 * t]
-        lam = lambda s: r"$%s = %s%s$" % (goc, _he5(s), dich)
-        nhieu = [lam(s) for s in _c4m_khac(t, ung + [t + 1, 2 * t, 1 / t, t - 1]) if s != 0][:5]
+            ung = [_ml(83, _Fr5(2 * x, 2 * x + y)), _ml(80, -t), _ml(83, _Fr5(y, 2 * x)), _ml(83, _Fr5(y, x + y) if x + y else 2 * t)]
+        lam = lambda s: gan_ma.noi(s, r"$%s = %s%s$" % (goc, _he5(s), dich))
+        nhieu = [lam(s) for s in _c4m_khac(t, ung + [t + 1, 2 * t, _ml(83, 1 / t), t - 1]) if s != 0][:5]
         cau += MC_SA_answer_text(debai, lam(t), nhieu, _c4m_th043c_giai(kieu, x, y, t, ten), 0, 0, dang)
     return cau
 
@@ -9425,7 +9433,7 @@ def L10_C4_B9_TH043_SA_C_01(socau, dang=2):
         if s is None or dap == 0:
             continue
         so += 1
-        nhieu = [_b9_so(u, 2) for u in (dap + 1, abs(dap - 1), 2 * dap, L - dap if L != 2 * dap else L + dap, L)]
+        nhieu = [_b9_so(u, 2) for u in (dap + 1, abs(dap - 1), 2 * dap, _ml(83, L - dap if L != 2 * dap else L + dap), _ml(83, L))]
         cau += _c4m_ans(debai, s, [u for u in nhieu if u and u != s], giai, 0, 0, dang)
     return cau
 
@@ -9532,7 +9540,7 @@ def _c4m_th052c(dang):
                 + r"\\ " + r"Từ $%d = %s$ được $k = %d$; thay vào: $%s = %d$, suy ra $m = %d$." % (
                     uy, _c4m_hk(vy), k, ux_tex, k * vx, m0))
         dap = m0
-        ung = [-m0, m0 + 1, m0 - 1, _Fr5(-vx * k - b1, a1), _Fr5(vx * vy - b1, a1) if True else 0]
+        ung = [_ml(80, -m0), m0 + 1, m0 - 1, _ml(80, _Fr5(-vx * k - b1, a1)), _Fr5(vx * vy - b1, a1) if True else 0]
     else:                                          # bằng nhau, hai tham số
         a1, a2 = random.choice([1, 2, -1, 3]), random.choice([1, 2, -1, -2])
         m0, n0 = random.choice([-3, -2, -1, 1, 2, 3, 4]), random.choice([-3, -2, -1, 1, 2, 3, 4])
@@ -9546,13 +9554,13 @@ def _c4m_th052c(dang):
         if dang == 1:
             de += r"Tìm $m$, $n$ để $%s = %s$." % (u, v)
             lam = lambda x, y: r"$m = %s$, $n = %s$" % (_b9_ps(x), _b9_ps(y))
-            ung = [(n0, m0), (-m0, n0), (m0, -n0), (_Fr5(vx + b1, a1), n0), (m0, _Fr5(vy + b2, a2)),
-                   (m0 + 1, n0), (m0, n0 - 1), (-m0, -n0)]
+            ung = [_ml(3, (n0, m0)), _ml(80, (-m0, n0)), _ml(80, (m0, -n0)), _ml(80, (_Fr5(vx + b1, a1), n0)), _ml(80, (m0, _Fr5(vy + b2, a2))),
+                   (m0 + 1, n0), (m0, n0 - 1), _ml(80, (-m0, -n0))]
             return de, lam(m0, n0), [lam(*w) for w in _c4m_khac((m0, n0), ung)], giai, True
         hoi, dap = random.choice([("m + n", m0 + n0), ("m - n", m0 - n0), ("mn", m0 * n0)])
         de += r"Biết $%s = %s$, tính $%s$." % (u, v, hoi)
         giai += r" Vậy $%s = %d$." % (hoi, dap)
-        ung = [dap + 1, dap - 1, -dap, m0 + n0 + 2]
+        ung = [dap + 1, dap - 1, _ml(80, -dap), m0 + n0 + 2]
     s = _b9_so(dap, dang)
     return de, s, [x for x in (_b9_so(w, dang) for w in _c4m_khac(_Fr5(dap), [_Fr5(w) for w in ung])) if x and x != s], \
         giai, False
@@ -9625,7 +9633,7 @@ def L10_C4_B10_TH052_MC_D_01(socau, dang=1):
     cau = ""
     for _ in range(socau):
         (a1, a2, b1, b2, x0, y0), mo, giai = _c4m_th052d()
-        ung = [(y0, x0, 8), (-x0, y0, 9), (x0, -y0, 9), (x0 + 1, y0, 9), (x0, y0 - 1, 9), (-x0, -y0, 9)]
+        ung = [(y0, x0, 8), (-x0, y0, 9), (x0, -y0, 9), (x0 + 1, y0, 5), (x0, y0 - 1, 5), (-x0, -y0, 9)]
         nhieu = [loi(mc, "$%s = %s$" % (c, _bt_ij(x, y, a, b))) for x, y, mc in ung
                  if (x, y) != (x0, y0) and (x * a1 + y * b1, x * a2 + y * b2) != (x0 * a1 + y0 * b1, x0 * a2 + y0 * b2)]
         nhieu = list(dict.fromkeys(nhieu))
@@ -9677,7 +9685,7 @@ def _c4m_th053b(dang):
                 r"$\cos\left(%s, %s\right) = \dfrac{%d}{\sqrt{%d}\cdot\sqrt{%d}} = %s$ nên góc giữa hai vectơ bằng "
                 r"$%d^{\circ}$." % (u, v, tich, n1, n2, cosin, goc))
         if dang == 1:
-            ung = {45: [135, 60, 30], 135: [45, 120, 150], 90: [0, 60, 120], 180: [0, 90, 135]}[goc]
+            ung = {45: [_ml(80, 135), _ml(89, 60), _ml(89, 30)], 135: [_ml(80, 45), _ml(89, 120), _ml(89, 150)], 90: [_ml(89, 0), _ml(89, 60), _ml(89, 120)], 180: [_ml(80, 0), _ml(89, 90), _ml(89, 135)]}[goc]
             return de, r"%d^{\circ}" % goc, [r"%d^{\circ}" % g for g in ung], giai
         return de, str(goc), [str(g) for g in dict.fromkeys((180 - goc, 60, 30, 120, 150, 0)) if g != goc], giai
     while True:                                     # vuông góc: tìm m
@@ -9765,7 +9773,7 @@ def _c4m_vd054c():
                                        -A[1], "B'" if cung_phia else "B", _toado(Q[0] - A[0], Q[1] - A[1]),
                                        ("- %d" % A[0]) if A[0] >= 0 else ("+ %d" % -A[0]), Q[1] - A[1], -A[1],
                                        Q[0] - A[0], m))
-        return dict(kieu="tong_do_dai", A=A, B=B, x=m, giai=giai, sai=[_Fr5(A[0] + B[0], 2), A[0], B[0]])
+        return dict(kieu="tong_do_dai", A=A, B=B, x=m, giai=giai, sai=[_ml(5, _Fr5(A[0] + B[0], 2)), _ml(5, A[0]), _ml(5, B[0])])
     while True:
         A = (random.randint(-5, 5), random.choice([1, 2, 3, 4, -1, -2, -3]))
         B = (A[0] + 2 * random.randint(-3, 3), random.choice([1, 2, 3, 4, 5, -1, -2]))
@@ -9778,7 +9786,7 @@ def _c4m_vd054c():
               r"giá trị nhỏ nhất là $2\cdot %s = %d$." % (_c4m_tex_vt_so(xi, 0), _b9_ps(abs(yi)), _b9_ps(abs(yi)),
                                                           abs(A[1] + B[1])))
     return dict(kieu="do_dai_tong", A=A, B=B, x=int(xi), gtnn=abs(A[1] + B[1]), giai=giai,
-                sai=[A[0], B[0], 0, xi + 1])
+                sai=[_ml(5, A[0]), _ml(5, B[0]), 0, xi + 1])
 
 
 def L10_C4_B10_VD054_MC_C_01(socau, dang=1):
@@ -9795,7 +9803,7 @@ def L10_C4_B10_VD054_MC_C_01(socau, dang=1):
         debai = (r"Trong mặt phẳng toạ độ $Oxy$, cho hai điểm $A%s$, $B%s$. Điểm $M$ thuộc trục $Ox$ sao cho $%s$ nhỏ "
                  r"nhất có toạ độ là" % (_toado(*d["A"]), _toado(*d["B"]), bt))
         dap = r"\left(%s;\ 0\right)" % _b9_ps(d["x"])
-        nhieu = [r"\left(%s;\ 0\right)" % _b9_ps(w) for w in _c4m_khac(_Fr5(d["x"]), [_Fr5(w) for w in d["sai"]] +
+        nhieu = [gan_ma.noi(w, r"\left(%s;\ 0\right)" % _b9_ps(w)) for w in _c4m_khac(_Fr5(d["x"]), [_Fr5(w) for w in d["sai"]] +
                  [_Fr5(d["x"] + 1), _Fr5(d["x"] - 1), _Fr5(-d["x"]) if d["x"] else _Fr5(2)])][:4]
         cau += _c4m_ans(debai, dap, nhieu, d["giai"], 0, 0, dang)
     return cau
@@ -9892,9 +9900,9 @@ def _c4m_vd060e(dang):
                 r"\cdot %s = %s$ (J)" % (F, d, cosg, exact[1]))
         if dang == 1:
             de += r"."
-            sai = [str(coef), exact[1].replace(r"\sqrt{2}", r"\sqrt{3}") if g == 45 else
-                   (exact[1].replace(r"\sqrt{3}", "") if g == 30 else r"%s\sqrt{3}" % _b9_ps(_Fr5(coef, 2))),
-                   _b9_ps(_Fr5(coef, 2)) if g != 60 else r"%s\sqrt{3}" % _b9_ps(_Fr5(coef, 2)),
+            sai = [_ml(6, str(coef)), _ml(89, exact[1].replace(r"\sqrt{2}", r"\sqrt{3}") if g == 45 else
+                   (exact[1].replace(r"\sqrt{3}", "") if g == 30 else r"%s\sqrt{3}" % _b9_ps(_Fr5(coef, 2)))),
+                   _ml(89, _b9_ps(_Fr5(coef, 2)) if g != 60 else r"%s\sqrt{3}" % _b9_ps(_Fr5(coef, 2))),
                    str(2 * coef)]
             return de, exact[1] + r"\text{ J}", [s + r"\text{ J}" for s in _c4m_khac(exact[1], sai)], giai + "."
         lt = "" if g in (0, 60) else r" (làm tròn kết quả đến hàng đơn vị)"
@@ -9922,7 +9930,7 @@ def _c4m_vd060e(dang):
           r"hai lực khi xe dịch chuyển được $%d$ m%s" % (F1, F2, d, " (đơn vị: J)." if dang != 1 else "."))
     giai = (r"$A_1 = %d\cdot %d\cdot\cos 0^{\circ} = %d$ (J); $A_2 = %d\cdot %d\cdot\cos 60^{\circ} = %d$ (J)." % (
         F1, d, F1 * d, F2, d, F2 * d // 2) + r"\\ Tổng công $A = A_1 + A_2 = %d$ (J)." % A_)
-    sai = [(F1 + F2) * d, F1 * d, F2 * d // 2 + F1 * d // 2, A_ + F2 * d // 2]
+    sai = [_ml(6, (F1 + F2) * d), _ml(7, F1 * d), F2 * d // 2 + F1 * d // 2, A_ + F2 * d // 2]
     if dang == 1:
         return de, str(A_) + r"\text{ J}", [str(w) + r"\text{ J}" for w in _c4m_khac(A_, sai)], giai
     return de, str(A_), [str(w) for w in _c4m_khac(A_, sai)], giai
@@ -9975,7 +9983,7 @@ def L10_C4_B11_VD060_MC_F_01(socau, dang=1):
             giai = (r"Ba vectơ cùng độ lớn, đôi một hợp góc $120^{\circ}$: dựng tam giác đều có tâm là A và ba đỉnh là ngọn ba "
                     r"vectơ thì A vừa là tâm vừa là trọng tâm, nên $\vec{\mu}_1 + \vec{\mu}_2 + \vec{\mu}_3 = \vec{0}$ "
                     r"(phân tử không phân cực). Độ lớn bằng $0$ D.")
-            cau += _c4m_ans(de, r"0\text{ D}", [r"%s\text{ D}" % _xx4(float(3 * mu), 2),
+            cau += _c4m_ans(de, r"0\text{ D}", [_ml(1, r"%s\text{ D}" % _xx4(float(3 * mu), 2)),
                                                           r"%s\text{ D}" % mt, r"%s\sqrt{3}\text{ D}" % mt], giai, 0, 0, dang)
             continue
         th = random.choice([60, 90, 120, 100, 110, 150] if dang != 1 else [60, 90, 120])
@@ -9990,7 +9998,7 @@ def L10_C4_B11_VD060_MC_F_01(socau, dang=1):
             de += r"Độ lớn của $\vec{\mu}$ bằng"
             dap = {60: r"%s\sqrt{3}" % mt, 90: r"%s\sqrt{2}" % mt, 120: mt}[th]
             giai += r" Suy ra $\left|\vec{\mu}\right| = %s$ (D)." % dap
-            sai = [_xx4(float(2 * mu), 2), r"%s\sqrt{2}" % mt, r"%s\sqrt{3}" % mt, mt,
+            sai = [_ml(1, _xx4(float(2 * mu), 2)), _ml(89, r"%s\sqrt{2}" % mt), _ml(89, r"%s\sqrt{3}" % mt), mt,
                    _xx4(float(mu) / 2, 2)]
             cau += _c4m_ans(de, dap + r"\text{ D}", [s + r"\text{ D}" for s in _c4m_khac(dap, sai)], giai, 0, 0,
                                       dang)
@@ -10162,9 +10170,9 @@ def L10_C4_B11_VD061_MC_C_01(socau, dang=1):
         lam = lambda tam, r: r"Đường tròn tâm %s, bán kính $%s$" % (tam, r)
         I_ = r"$I$ (trung điểm $AB$)"
         dap = lam(I_, str(R))
-        sai = [lam(I_, str(R * R)) if R > 1 else lam(I_, str(R + 1)),
+        sai = [_ml(5, lam(I_, str(R * R)) if R > 1 else lam(I_, str(R + 1))),
                lam(I_, _c4m_tex_can(abs(k))) if abs(k) != R * R else lam(I_, str(2 * R)),
-               lam("$A$", str(R)), r"Đường trung trực của đoạn thẳng $AB$", lam(I_, _b9_ps(_Fr5(R, 2)))]
+               _ml(4, lam("$A$", str(R))), _ml(4, r"Đường trung trực của đoạn thẳng $AB$"), lam(I_, _b9_ps(_Fr5(R, 2)))]
         debai = r"Cho đoạn thẳng $AB = %d$. Tập hợp các điểm $M$ thoả mãn $%s$ là" % (L, dk)
         cau += MC_SA_answer_text(debai, dap, _c4m_khac(dap, sai), giai, 0, 0, dang)
     return cau
@@ -10363,7 +10371,7 @@ def _cd10_c4_th040_sa():
     giai = (r"Ta có $\overrightarrow{AB}+\overrightarrow{AC}+\overrightarrow{AD}=(\overrightarrow{AB}+\overrightarrow{AD})+\overrightarrow{AC}=\overrightarrow{AC}+\overrightarrow{AC}=2\overrightarrow{AC}$.\\" "\n"
             r"Hình vuông cạnh $%s$ có $AC=%s\cdot\sqrt{2}=%d$.\\" "\n"
             r"Vậy $\left|\overrightarrow{AB}+\overrightarrow{AC}+\overrightarrow{AD}\right|=2AC=%d$." % (canh, canh, 2 * k, 4 * k))
-    return debai, str(4 * k), [str(2 * k), str(3 * k), str(8 * k), str(6 * k)], giai, {"k": k}
+    return debai, str(4 * k), [_ml(1, str(2 * k)), str(3 * k), str(8 * k), str(6 * k)], giai, {"k": k}
 
 
 def L10_C4_B8_TH040_SA_C_02(socau, dang=2):
@@ -10422,7 +10430,7 @@ def L10_C4_B9_TH048_MC_A_02(socau, dang=1):
                 r"Suy ra $|\vec{GA}+\vec{GC}|=|-\vec{GB}|=GB$." "\n"
                 r"Đường trung tuyến của tam giác đều cạnh $%s$ dài $m=\dfrac{%s\sqrt{3}}{2}=%s$." "\n"
                 r"Khoảng cách từ trọng tâm đến đỉnh là $GB=\dfrac{2}{3}m=%s$." % (canh, canh, _cd10_a3(c, 2), dap))
-        nhieu = [_cd10_a3(c, 6), _cd10_a3(c, 2), _cd10_a3(2 * c, 1), _cd10_a3(c, 1)]
+        nhieu = [_ml(3, _cd10_a3(c, 6)), _ml(3, _cd10_a3(c, 2)), _cd10_a3(2 * c, 1), _cd10_a3(c, 1)]
         cau += MC_SA_answer_text(debai, "$%s$" % dap, ["$%s$" % n for n in nhieu], giai, 0, 0, dang)
     return cau
 
@@ -10446,7 +10454,7 @@ def _cd10_c4_th052():
             r"Để ba điểm $A$, $B$, $M$ thẳng hàng thì $\dfrac{%d}{%d}=\dfrac{%s}{%d}$ $\Leftrightarrow y=%s$.\\" "\n"
             r"Vậy $%s$." % (dx, dy, -x1, sh, -x1, dx, sh, dy, _cd10_ph(yy), _cd10_pt("M", 0, yy)))
     x0 = _CdFr(x1) - _CdFr(y1 * dx, dy)
-    nhieu = [_cd10_pt("M", 0, _CdFr(y1) + _CdFr(x1 * dy, dx)), _cd10_pt("M", x0, 0), _cd10_pt("M", 0, _CdFr(y1 + y2, 2)),
+    nhieu = [_ml(80, _cd10_pt("M", 0, _CdFr(y1) + _CdFr(x1 * dy, dx))), _ml(5, _cd10_pt("M", x0, 0)), _cd10_pt("M", 0, _CdFr(y1 + y2, 2)),
              _cd10_pt("M", 0, yy + 1), _cd10_pt("M", 0, yy - 1)]
     return debai, _cd10_pt("M", 0, yy), nhieu, giai, {"A": (x1, y1), "B": (x2, y2), "y": yy}
 
@@ -10474,7 +10482,7 @@ def _cd10_c4_th058_tg():
             r"Tích vô hướng: $\vec{AC}\cdot\vec{IJ}=%s\cdot 0+%s\cdot %s=%s$."
             % (_cd10_ha(h), _cd10_ha(p), _cd10_ha(h), _cd10_ha(q), _cd10_ha(_CdFr(h, 2)), _cd10_ha(_CdFr(h, 2)), _cd10_ha(_CdFr(p + q, 2)),
                _cd10_ha(h), _cd10_ha(q), _cd10_ha(_CdFr(p + q, 2)), _cd10_ha(h), _cd10_ha(q), _cd10_ha(_CdFr(p + q, 2)), _cd10_a2(kq)))
-    nhieu = [_cd10_a2(kq - p), _cd10_a2(q * (p + q)), _cd10_a2(_CdFr(p * (p + q), 2)), _cd10_a2(_CdFr(h * q, 2)), _cd10_a2(kq + 1)]
+    nhieu = [_cd10_a2(kq - p), _ml(1, _cd10_a2(q * (p + q))), _ml(1, _cd10_a2(_CdFr(p * (p + q), 2))), _ml(1, _cd10_a2(_CdFr(h * q, 2))), _cd10_a2(kq + 1)]
     return debai, _cd10_a2(kq), nhieu, giai, {"p": p, "q": q, "h": h}
 
 
@@ -10593,7 +10601,7 @@ def L10_C4_B11_TH058_SA_A_03(socau, dang=2):
                 % (180 - goc, h1, ab, ac, 180 - goc, int(t1))
                 + r"$\overrightarrow{AM}$ cùng hướng $\overrightarrow{%s}$ nên $%s = %s\cdot %d = %d$.\\ " % (canh, h2, _Fr5(k * L).__str__(), L, int(t2))
                 + r"Vậy $%s = %d %s %d = %d$." % (ve, int(t1), "+" if t2 >= 0 else "-", abs(int(t2)), kq))
-        ung = [str(int(t1)), str(int(t2)), str(int(-t1 + t2)), str(-kq), str(int(tichAB_AC)), str(int(t2 - tichAB_AC) if False else kq + 2)]
+        ung = [_ml(5, str(int(t1))), _ml(5, str(int(t2))), _ml(80, str(int(-t1 + t2))), _ml(80, str(-kq)), _ml(5, str(int(tichAB_AC))), str(int(t2 - tichAB_AC) if False else kq + 2)]
         nhieu = _ba_nhieu4(str(kq), ung, buoc=lambda t: str(kq + 3 * t))
         cau += MC_SA_answer_const(debai, str(kq), nhieu, giai, 0, 0, dang)
     return cau
@@ -10629,7 +10637,7 @@ def L10_C4_B11_VD061_SA_E_01(socau, dang=2):
                 + r"$\overrightarrow{AM}\cdot\overrightarrow{BC}=\dfrac{1}{%d}\left(%d\overrightarrow{AB}+%d\overrightarrow{AC}\right)\left(\overrightarrow{AC}-\overrightarrow{AB}\right)"
                   r"=\dfrac{1}{%d}\left(-%d\cdot%d+%d\cdot%d+(%d-%d)\cdot(%d)\right)=%d$."
                 % (tong, l, k, tong, l, c * c, k, b * b, l, k, int(ab_ac), kq))
-        ung = [str(-kq), str(kq + 1), str(kq - 1), str(kq * tong), str(int(ab_ac))]
+        ung = [_ml(80, str(-kq)), str(kq + 1), str(kq - 1), _ml(6, str(kq * tong)), _ml(2, str(int(ab_ac)))]
         nhieu = _ba_nhieu4(str(kq), ung, buoc=lambda t: str(kq + 3 * t))
         cau += MC_SA_answer_const(debai, str(kq), nhieu, giai, 0, 0, dang)
     return cau
@@ -10649,7 +10657,7 @@ def _cd10_c4_th059():
             r"Khi đó $\left|3\overrightarrow{a}-\overrightarrow{b}\right|^2=9\left|\overrightarrow{a}\right|^2-6\overrightarrow{a}\overrightarrow{b}+\left|\overrightarrow{b}\right|^2=9\cdot %d-6\cdot\left(%s\right)+%d=%s$." "\n"
             r"Vậy $\left|3\overrightarrow{a}-\overrightarrow{b}\right|=%s$."
             % (r, p, q, _cd10_ph(d), p * p, _cd10_ph(d), q * q, _cd10_ph(v), _cd10_can(v)))
-    cand = [_cd10_ph(v), str(3 * p + q), str(abs(3 * p - q))]
+    cand = [_ml(6, _cd10_ph(v)), _ml(5, str(3 * p + q)), _ml(5, str(abs(3 * p - q)))]
     w = 9 * p * p + 6 * d + q * q
     if w > 0:
         cand.append(_cd10_can(w))
@@ -10783,8 +10791,8 @@ def _tfd_can(n):
     return "%d" % r if r * r == n else r"\sqrt{%d}" % n
 
 
-def _tfd_dong(phat, dung, ly):
-    return (r"{\True %s}" % phat if dung else r"{%s}" % phat, ("Đúng. " if dung else "Sai. ") + ly)
+def _tfd_dong(phat, dung, ly, ma=0):
+    return (r"{\True %s}" % phat if dung else loi_moi(ma, r"{%s}" % phat) if ma else r"{%s}" % phat, ("Đúng. " if dung else "Sai. ") + ly)
 
 
 def _tfd_ya():
@@ -10806,7 +10814,7 @@ def _tfd_ya():
             for kk in (-k, 2 * k, k / 2):
                 if kk != k:
                     ds.append(_tfd_dong("$%s=%s$" % (_tfd_vt(u), _tfd_hs(kk, _tfd_vt(w))), False,
-                                        ly + r" Hệ số đúng là $%s$." % _tfd_so(k)))
+                                        ly + r" Hệ số đúng là $%s$." % _tfd_so(k), 80 if kk == -k else 83))
     return ds
 
 
@@ -10840,7 +10848,7 @@ def _tfd_yb():
                             if (xx, yy) != (x, y) and xx != 0:
                                 T = (xx * U[0] + yy * V[0], xx * U[1] + yy * V[1])
                                 if T != S:
-                                    ds.append(_tfd_dong("$%s=%s$" % (_tfd_vt(w), ve(xx, yy)), False, ly))
+                                    ds.append(_tfd_dong("$%s=%s$" % (_tfd_vt(w), ve(xx, yy)), False, ly, 80 if (abs(xx), abs(yy)) == (abs(x), abs(y)) else 2))
     return ds
 
 
@@ -10865,7 +10873,7 @@ def _tfd_yc():
             ds.append(_tfd_dong(r"$%s\cdot%s=%sa^2$" % (_tfd_vt(u), _tfd_vt(w), _tfd_ka(t)), True, ly))
             for kk in (-t, 2 * t, t / 2):
                 if kk != t:
-                    ds.append(_tfd_dong(r"$%s\cdot%s=%sa^2$" % (_tfd_vt(u), _tfd_vt(w), _tfd_ka(kk)), False, ly))
+                    ds.append(_tfd_dong(r"$%s\cdot%s=%sa^2$" % (_tfd_vt(u), _tfd_vt(w), _tfd_ka(kk)), False, ly, 4 if kk == -t else 1))
     return ds
 
 
@@ -10913,7 +10921,7 @@ def _tfd_yd():
                     sai_ = {abs(h + c), abs(H[0] if truc == "y" else H[1]), kc + 1, kc * 2, abs(h)}
                     for s_ in sai_:
                         if s_ != kc and s_ > 0:
-                            ds.append(_tfd_dong(cau % (nhan, ten, _tfd_ka(s_)), False, ly))
+                            ds.append(_tfd_dong(cau % (nhan, ten, _tfd_ka(s_)), False, ly, 6 if s_ == abs(H[0] if truc == "y" else H[1]) else 0))
     return ds
 
 
@@ -10954,7 +10962,7 @@ def L10_C4_TF_E_01(socau, socot=1):
             sai = list({t: (t, l) for t, l in sai}.values())
             random.shuffle(dung)
             random.shuffle(sai)
-            kho.append([(y_dung(ma, t), l) for t, l in dung[:4]] + [(y_sai(ma, 0, t), l) for t, l in sai[:4]])
+            kho.append([(y_dung(ma, t), l) for t, l in dung[:4]] + [(y_sai(ma, getattr(t, "khoa", 0), t), l) for t, l in sai[:4]])
         cauTF += TF_baitoan_du(debai, kho, 0, 0, socot)
     return cauTF
 
@@ -11125,7 +11133,7 @@ def _tff_cung_phuong(P, diem, ngoai=()):
                      _tfd_vt(u), _tfd_hs(k, _tfd_vt(w))))
             ds.append(_tfd_dong("$%s=%s$" % (_tfd_vt(u), _tfd_hs(k, _tfd_vt(w))), True, ly))
             for kk in {-k, 1 / k, -1 / k} - {k}:
-                ds.append(_tfd_dong("$%s=%s$" % (_tfd_vt(u), _tfd_hs(kk, _tfd_vt(w))), False, ly))
+                ds.append(_tfd_dong("$%s=%s$" % (_tfd_vt(u), _tfd_hs(kk, _tfd_vt(w))), False, ly, 1 if kk == -k else 83))
     return ds
 
 
@@ -11135,13 +11143,13 @@ def _tff_trung_diem(P, bo):
     for I, X, Y, cac_S in bo:
         ly0 = r"$%s$ là trung điểm của $%s%s$ nên $%s+%s=\vec 0$." % (I, X, Y, _tfd_vt((I, X)), _tfd_vt((I, Y)))
         ds.append(_tfd_dong(r"$%s+%s=\vec 0$" % (_tfd_vt((I, X)), _tfd_vt((I, Y))), True, ly0))
-        ds.append(_tfd_dong(r"$%s=%s$" % (_tfd_vt((I, X)), _tfd_vt((I, Y))), False, ly0 + r" Hai vectơ này đối nhau, không bằng nhau."))
+        ds.append(_tfd_dong(r"$%s=%s$" % (_tfd_vt((I, X)), _tfd_vt((I, Y))), False, ly0 + r" Hai vectơ này đối nhau, không bằng nhau.", 3))
         for S in cac_S:
             ve = r"%s+%s" % (_tfd_vt((S, X)), _tfd_vt((S, Y)))
             ly = r"$%s$ là trung điểm của $%s%s$ nên $%s=2%s$." % (I, X, Y, ve, _tfd_vt((S, I)))
             ds.append(_tfd_dong("$%s=2%s$" % (ve, _tfd_vt((S, I))), True, ly))
             for sai in (_tfd_vt((S, I)), "2" + _tfd_vt((I, S))):
-                ds.append(_tfd_dong("$%s=%s$" % (ve, sai), False, ly))
+                ds.append(_tfd_dong("$%s=%s$" % (ve, sai), False, ly, 2 if sai[0] != "2" else 80))
     return ds
 
 
@@ -11174,7 +11182,7 @@ def _tff_tich(P, p, q):
             if n4 % 4 == 0:
                 sai.add(_can_rut_gon4(n4 // 4))
             for s in sorted(sai - {_tfd_so(t)}):
-                ds.append(_tfd_dong(cau % s, False, ly))
+                ds.append(_tfd_dong(cau % s, False, ly, 80 if s == _tfd_so(-t) else 1))
     return ds
 
 
@@ -11196,11 +11204,11 @@ def _tff_toa_do(P, p, q, ca):
                  _tfd_so(mm), goc, _tfd_vt(("M", X)), _tfd_vt(("M", Y)), X, Y, _tfd_so(cos)))
     ds = [_tfd_dong(r"$\cos%s=%s$" % (goc, _tfd_so(cos)), True, ly_cos + "."),
           _tfd_dong(r"Tam giác $%sM%s$ có góc $M$ là góc nhọn" % (X, Y), True, ly_cos + r" $>0$ nên góc $M$ nhọn."),
-          _tfd_dong(r"Tam giác $%sM%s$ có góc $M$ là góc tù" % (X, Y), False, ly_cos + r" $>0$ nên góc $M$ nhọn.")]
+          _tfd_dong(r"Tam giác $%sM%s$ có góc $M$ là góc tù" % (X, Y), False, ly_cos + r" $>0$ nên góc $M$ nhọn.", 2)]
     s2, t2 = _FrD(s) ** 2, _FrD(t) ** 2
     for c in {(s2 - t2 / 4) / (s2 + t2), (t2 - s2 / 4) / (t2 + s2 / 4), -cos}:       # nhầm độ dài MX; nhầm hai cạnh; sai dấu
         if c not in (cos, 0) and abs(c) < 1:
-            ds.append(_tfd_dong(r"$\cos%s=%s$" % (goc, _tfd_so(c)), False, ly_cos + "."))
+            ds.append(_tfd_dong(r"$\cos%s=%s$" % (goc, _tfd_so(c)), False, ly_cos + ".", 80 if c == -cos else 90))
     # N thuộc cạnh canh_n (chung đỉnh C với cạnh chứa M), AN vuông góc với đường thẳng nối M với đỉnh còn lại của cạnh ấy
     E = "D" if canh_n == "CD" else "B"
     d = t2 / (2 * s)                                       # EN = t^2/(2s)
@@ -11216,7 +11224,7 @@ def _tff_toa_do(P, p, q, ca):
         ds.append(_tfd_dong(cau % _tfd_so(dung), True, ly_n))
         for v in sai:
             if v != dung and 0 < v < s:
-                ds.append(_tfd_dong(cau % _tfd_so(v), False, ly_n))
+                ds.append(_tfd_dong(cau % _tfd_so(v), False, ly_n, 4 if v == (CN if dung == d else d) else 0))
     return ds
 
 
@@ -11321,7 +11329,7 @@ def L10_C4_TF_F_01(socau, socot=1):
             sai = list({t: (ma, t, l) for ma, t, l in y if r"\True" not in t}.values())
             random.shuffle(dung)
             random.shuffle(sai)
-            kho.append([(y_dung(ma, t), l) for ma, t, l in dung[:4]] + [(y_sai(ma, 0, t), l) for ma, t, l in sai[:4]])
+            kho.append([(y_dung(ma, t), l) for ma, t, l in dung[:4]] + [(y_sai(ma, getattr(t, "khoa", 0), t), l) for ma, t, l in sai[:4]])
         debai = (r"Cho hình chữ nhật $ABCD$ có tâm $O$, $AB=%d$, $AD=%d$. Gọi $M$ là trung điểm của cạnh $%s$. "
                  r"Xét tính đúng sai của các khẳng định sau:" % (p, q, ca[0]))
         cauTF += TF_baitoan_du(debai, kho, 0, 0, socot)
@@ -11443,3 +11451,13 @@ def L10_C4_B11_VD061_TL_B_02(socau, dong=1):
               (r"Tính độ dài lối đi $BN$ (làm tròn kết quả đến hàng đơn vị của mét).", r"%d" % round(math.sqrt(w2)), giai_b)]
         cau += TL_answer_text(debai, ds, 0, _tlb_hinh(c, b, goc, an), dong)
     return cau
+
+
+# ----- MÃ LỖI (cô Lan 29/12/2026): xem gan_ma.py, bảng data/ma_loi/L10_C4.json -----
+gan_ma.ap_dung(globals(), r"^L10_C4_.*_\d\d$")
+
+
+# ----- CLAUDE 29/12/2026 (co Lan): doi cau dan ngau nhien ngay trong ID, xem cach_hoi_chung.py -----
+from cach_hoi_chung import ap_dung_chung
+
+ap_dung_chung(globals(), r"^L10_C4_.*_\d\d$")

@@ -1,7 +1,62 @@
 [
  {
+  "tim": "\"Sai. \" + p[1]",
+  "thay": "\"False. \" + p[1]",
+  "so_lan": 1
+ },
+ {
+  "tim": "r\"Thay $x",
+  "thay": "r\"Substitute $x",
+  "so_lan": 2
+ },
+ {
+  "tim": "(\"Sai. \" + g)",
+  "thay": "(\"False. \" + g)",
+  "so_lan": 1
+ },
+ {
   "tim": "DAU_THAP_PHAN = \",\"",
   "thay": "DAU_THAP_PHAN = \".\"",
+  "so_lan": 1
+ },
+ {
+  "tim": "else \"trong\", S_",
+  "thay": "else \"between\", S_",
+  "so_lan": 2
+ },
+ {
+  "tim": "\"trong\" if a > 0 else \"outside\"",
+  "thay": "\"between\" if a > 0 else \"outside\"",
+  "so_lan": 1
+ },
+ {
+  "tim": "(\"opposite to\", \"trong\") if trong",
+  "thay": "(\"opposite to\", \"between\") if trong",
+  "so_lan": 1
+ },
+ {
+  "tim": "(\"sai\" if hoi_sai else \"true\")",
+  "thay": "(\"false\" if hoi_sai else \"true\")",
+  "so_lan": 1
+ },
+ {
+  "tim": "\"cao\") if lon",
+  "thay": "\"highest\") if lon",
+  "so_lan": 1
+ },
+ {
+  "tim": "(r\"{\\True $f\\left(%s\\right)$ %s}\"",
+  "thay": "(r\"{\\True $f\\left(%s\\right)$ is %s}\"",
+  "so_lan": 1
+ },
+ {
+  "tim": "(_ml(1, r\"{$f\\left(%s\\right)$ %s}\"",
+  "thay": "(_ml(1, r\"{$f\\left(%s\\right)$ is %s}\"",
+  "so_lan": 1
+ },
+ {
+  "tim": "\"Sai. %s\" % giai",
+  "thay": "\"False. %s\" % giai",
   "so_lan": 1
  }
 ]

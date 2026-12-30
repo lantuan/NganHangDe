@@ -2996,3 +2996,8 @@ def L11_C4_B14_VD071_SA_A_02(socau, dang=2):
         cau += MC_SA_answer_const(hoi, dap, _cd_nhieu_so(dap), giai, hinh or 0, 0, 2)
     return cau
 
+
+# ----- CLAUDE 29/12/2026 (co Lan): doi cau dan ngau nhien ngay trong ID, xem cach_hoi_chung.py -----
+from cach_hoi_chung import ap_dung_chung
+
+ap_dung_chung(globals(), r"^L11_C4_.*_\d\d$")

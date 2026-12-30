@@ -11419,3 +11419,165 @@ Cô Lan phát hiện trang Gửi dạng không còn đường vào Gem. Nguyên 
 - Trang Gửi dạng: Bước 1 chọn bài, loại câu, dán đề, bấm "Chép lời nhắn và mở Gemini" (hoặc tải lời nhắn thành tệp). Bước 2 dán cả câu trả lời vào ô 1, trang tự tách code xuống ô 2; có phiếu mẫu, code mẫu. Hàng chờ duyệt và cách duyệt giữ nguyên.
 - BỎ `GEM_URL`. Đổi "Gem" thành "Gemini" ở thông báo lỗi, trang Hướng dẫn, `docs/30_HUONG_DAN_SU_DUNG.md`; thêm bản dịch tiếng Anh.
 - Test: `tests/test_soan_dang_28_12.py`.
+
+## 29/12/2026 - Lớp 10 chương 6, Bài 15 Hàm số: thêm cách hỏi (20 hàm)
+
+Cô Lan bảo làm tiếp phần hàm số. Trước đó mỗi dạng của Bài 15 (trừ cước điện thoại VDC) chỉ có một hàm _01 nên đề hay lặp kiểu câu. CLAUDE LÀM trên máy Mac, cô duyệt lại.
+
+- BIẾN THỂ: NB086_MC_A_02 (công thức nào cho / không cho y là hàm số của x); NB087_MC_A_02 (tập xác định, chỉ một điều kiện), NB087_SA_A_02 (tìm đầu mút m của tập xác định); NB089_MC_A_02 (bốn hình vẽ, hình nào là / không là đồ thị hàm số); TH088_MC_A_02, SA_A_02 (hàm số cho bằng bảng); TH088_MC_A_03, SA_A_03 (hàm số cho bằng hai công thức); TH090_MC_A_02 (chọn khoảng đồng biến, nghịch biến), SA_A_02 (tính a + b); TH091_MC_A_02, SA_A_02 (đạt giá trị lớn nhất, nhỏ nhất tại x nào); VD092_MC_A_02, SA_A_02 (tiền taxi, VD); VD092_MC_B_04, SA_B_04 (tiền taxi, VDC, hỏi ngược).
+- DẠNG MỚI: NB087_MC_B, SA_B (tập giá trị đọc từ đồ thị); NB089_MC_B, SA_B (điểm thuộc đồ thị).
+- SỬA LỖI HÌNH `_hinh_gap_khuc` (bản Việt và bản Anh): ô lưới bước 1 cm trong khi đơn vị trục là 0,8 cm nên lưới lệch số nguyên, không đọc được toạ độ. Nay lưới đúng 1 đơn vị và có ghi số trên hai trục; áp dụng cho mọi câu đọc đồ thị của Bài 15.
+- Sửa lời giải TH090_MC_A_01: "giảm từ 1 lên -2" thành "giảm từ 1 đến -2".
+- Mapping: sửa cột "Dang" cho bao đủ biến thể; VD092 thêm "boi_canh" tien_taxi. Không đổi ID cũ, `math_type.py`, Curriculum.
+- Các phương án nhiễu mới CHƯA gắn mã lỗi. Bản Anh CHƯA dịch (chờ cô duyệt bản Việt).
+- Test đáp án độc lập: `tests/test_l10_c6_b15_29_12.py`.
+
+## 29/12/2026 (chiều) - Lớp 10 chương 6: Bài 16, 17, 18 (63 hàm), rà lại toàn bộ hàm cũ, dịch xong bản Anh
+
+Cô Lan DUYỆT Bài 15 và bảo làm tiếp các dạng, bài sau, kiểm tra thật chặt. CLAUDE LÀM trên máy Mac; 63 hàm mới chờ cô duyệt lại.
+
+- THEO DUYỆT CỦA CÔ: câu nhận ra hàm số từ BẢNG giá trị chuyển từ NB089_MC_A_01 sang NB086_MC_A_03; câu bốn hình vẽ nay là NB089_MC_A_01. Lưới vectơ chương 4 (`_c4_luoi`) sửa thành đúng 1 ô = 1 đơn vị, cả bản Anh.
+- BÀI 16 (28 hàm): biến thể _02, _03 cho NB096_A, TH093_A, TH094_A, TH095_A, TH097_A, VD098_A (cầu treo; cổng hỏi ngược). Dạng mới: NB096_B (giao điểm với trục tung), NB096_C (phát biểu đúng, sai về parabol), TH097_B (tìm b, c từ đồ thị), VD098_B (rào vườn, độ cao quả bóng), VD098_C (giá vé để doanh thu lớn nhất, VDC), VD098_TL_B.
+- BÀI 17 (24 hàm): biến thể cho NB099_A, TH100_A, TH101_A, TH102_A. Dạng mới: NB099_SA_A, NB099_B (biệt thức), NB099_C (phát biểu về định lí dấu), TH100_B (tham số m, LUYỆN TẬP THÊM ngoài YCCĐ), VD103_B (mảnh vườn), VD103_C (giá bán để có lãi, VDC), VD103_TL_B.
+- BÀI 18 (8 hàm): biến thể cho TH104_A, TH105_A; dạng mới TH105_MC_B (chọn hệ tương đương, chỉ có MC - ghi trong id_mc_sa_ngoai_le.json).
+- TỰ LUẬN HAI ĐƠN VỊ (3 hàm): TH094_TH105_TL_A, TH095_TH101_TL_A, TH101_TH104_TL_A.
+- LỖI CŨ ĐÃ SỬA: TF_F ý c ("Tổng các nghiệm của phương trình (1) bằng ...") có trường hợp chấm SAI một phát biểu ĐÚNG khi nghiệm ngoại lai bằng 0; hình parabol không ghi số nào trên trục; TH100_MC_A có phương án khoảng ngược (5; 3); TH101_MC_A in lệnh \le ngoài công thức; TH093_SA_A lời giải mất số hạng 0; "2 . -1" thiếu ngoặc; VD103 bỏ "vận tốc ban đầu" vì không dùng khi giải; "4; ...; 4" ở TH100_SA, TH102_SA.
+- MÃ LỖI: thêm mã cho 11 đơn vị của Bài 16, 17, 18 (096-105, 093-095) và gắn vào nhiễu của các hàm mới - cô duyệt lại.
+- Curriculum: thêm mục dang_luyen_tap_them cho TH091, TH100 (chỉ ghi chú, không đổi YCCĐ).
+- BẢN ANH: dịch xong cả chương 6 (138/138 hàm, gồm TF_A..TF_F); `scripts/kiem_tuong_duong.py L10_C6` lệch 0. Nếu cô sửa bản Việt thì chỉ dịch lại đoạn đổi.
+- Test độc lập (đọc đề rồi tự tính, xét cả bốn phương án): `test_l10_c6_b15_29_12.py`, `test_l10_c6_b15_cu_29_12.py`, `test_l10_c6_b16_b18_29_12.py`, `test_l10_c6_tf_29_12.py`. Chạy nhiều lần hơn: `CHV_LAN=1000 pytest ...`.
+
+## 29/12/2026 (tối) - Lớp 10: đa dạng lời văn chương 6, chương 7; mở rộng và sửa chương 7 (44 -> 124 hàm)
+
+Cô Lan yêu cầu ngân hàng đủ lớn, học sinh đọc vào không thấy là câu đã làm; được thay vài chữ nhưng không đổi nghĩa. CLAUDE LÀM trên máy Mac, chờ cô duyệt lại.
+
+- MỚI `data/python_bank/cach_hoi.py`: lớp đổi lời văn dùng chung. Mỗi tệp chương khai báo `CACH_HOI` (câu gốc và các cách nói cùng nghĩa) và `BOI_CANH`, rồi gọi `ap_dung(...)` ở cuối tệp. Không đổi ID, số liệu, đáp án; bản Việt và bản Anh rút giống nhau khi cùng hạt giống. Tắt khi cần: `cach_hoi.BAT = False`.
+- CHƯƠNG 6 (138 hàm) và CHƯƠNG 7 (124 hàm): mỗi câu hỏi và mỗi phát biểu Đúng/Sai có từ 3 cách nói; bài thực tế đổi được tên, bối cảnh.
+- CHƯƠNG 7, 80 hàm mới: vectơ pháp tuyến, chỉ phương, đường cao, trung tuyến, diện tích với hai trục (Bài 19); giao điểm, hai đường song song, côsin, đồng quy (Bài 20); đường tròn theo đường kính, điều kiện là đường tròn, vòng đu quay, vùng phủ sóng (Bài 21); elip, hypebol, parabol, chảo ăng-ten, tháp làm mát, đường hầm, tàu gần đảo - VDC (Bài 22); ba câu tự luận hai đơn vị.
+- ĐÚNG/SAI CHƯƠNG 7: viết lại TF_A, TF_B (trước đây mỗi ý chỉ có 1 phát biểu đúng, 1 phát biểu sai), thêm TF_C, TF_D, TF_E, TF_F; mỗi ý có ít nhất 3 đúng và 3 sai, xếp NB - TH - VD - VDC.
+- LỖI CŨ ĐÃ SỬA Ở CHƯƠNG 7: NB106_MC_B_01, TH107_MC_A_01, TH107_MC_B_01, TH108_MC_A_01 có lúc HAI phương án cùng đúng; VD114_MC_A_01 có lúc trùng phương án khi tâm là O; TH110_MC_A_01 làm tròn khoảng cách mà viết dấu bằng; "-3^2" thiếu ngoặc, "1x", "+ 0"; bài vệ tinh số liệu vô lí đổi thành máy bay mô hình.
+- LỖI TRÌNH BÀY ĐÃ SỬA Ở CHƯƠNG 6: "1x" trong dấu căn (TH104_MC_A, TH104_SA_A); "(x--2)", "(x-0)", "m^2-0" trong lời giải TF_C, TF_F.
+- Mapping chương 7: thêm 43 dòng (sau khi gộp ID, xem mục dưới), MC và SA cùng chữ là cùng dạng; tệp tồn đọng ID giảm. Không sửa `math_type.py`, Curriculum chương 7, ID cũ.
+- Bản Anh chương 6, chương 7 đủ hàm, `kiem_tuong_duong.py` lệch 0.
+- CHƯA LÀM: mã lỗi chương 7; đối chiếu với thư mục NganHangDe_CoDinh (chưa có quyền mở).
+- Test: `test_cach_hoi.py`, `test_l10_c7_29_12.py`, `test_l10_c7_tf_29_12.py` (đọc đề rồi tự tính lại, xét cả bốn phương án). Chạy nhiều lần hơn: `CHV_LAN=500 CH_LAN=60 pytest ...`.
+
+### Cô Lan DUYỆT chương 6, chương 7 (29/12/2026) - gộp ID các dạng na ná nhau ở chương 7
+
+- QUY TẮC (cô Lan): các dạng giống nhau, na ná nhau, cùng kiểm tra một đơn vị kiến thức phải để CHUNG MỘT ID; khác nhau thì là biến thể _01, _02, _03 và lấy ngẫu nhiên trong đó.
+- Gộp (MC và SA như nhau; số hàm vẫn là 124): NB106_D -> C_02 (vectơ pháp tuyến, chỉ phương), NB106_E -> D; TH110_B -> A_03 (khoảng cách); TH111_B -> A_03 (góc, côsin); TH112_B, C -> A_02, A_03 (lập phương trình đường tròn); NB119_C -> B_02 (tiêu điểm của ba đường conic).
+- VD123_MC_A thêm boi_canh "chao_ang_ten" để không ra cùng đề với VD123_B.
+
+## 29/12/2026 (đêm) - Câu Đúng/Sai chương 6, 7 nhiều phát biểu hơn; đổi câu dẫn ngẫu nhiên cho chương 1 đến 5 lớp 10
+
+Cô Lan: "có thể làm nhiều hơn 3 ý đúng sai càng tốt... random câu dẫn khác ngay trong ID, không phát sinh thêm dạng mới"; "rà soát lại cả những chương trước". CLAUDE LÀM trên máy Mac, chờ cô xem. KHÔNG thêm, không đổi ID nào.
+
+- ĐÚNG/SAI L10_C6_TF_A..F, L10_C7_TF_A..F: thêm phát biểu cho từng ý (trước 3 đến 5 kiểu mỗi loại, nay phần lớn từ 5 đến 9 kiểu đúng và 5 đến 9 kiểu sai; ít nhất là 4), vẫn theo thang NB - TH - VD - VDC. Mỗi câu dẫn có 6 đến 8 cách nói và có thể kèm một trong bốn lời yêu cầu ("Mỗi phát biểu sau đây đúng hay sai?"...). C7_TF_F đổi được bối cảnh trạm phát sóng, trạm ra-đa, trạm phát thanh. Có đủ bản Anh.
+- MỚI `data/python_bank/cach_hoi_chung.py`: đổi câu dẫn dùng chung cho L10_C1 đến L10_C5 (Việt và Anh), gọi `ap_dung_chung(...)` ở cuối tệp chương. Chỉ đổi lời hỏi thường gặp ("Cho...", "Tính...", "Khẳng định nào sau đây..."); không đụng công thức, số liệu, hình, phương án, lời giải và phần dẫn lịch sử. Tắt khi cần: `cach_hoi_chung.BAT = False`.
+- Số hàm chỉ có MỘT kiểu câu dẫn (chạy 20 đến 25 lần): C1 100 -> 6, C2 107 -> 9, C3 348 -> 33, C4 100 -> 14, C5 39 -> 15. Các hàm còn lại phần lớn là bài thực tế, lịch sử có lời dẫn riêng.
+- `tests/conftest.py` (mới): tắt lớp đổi câu dẫn khi chạy các test tính toán cũ. Test mới: `test_cach_hoi_chung.py`; `test_l10_c6_tf_29_12.py`, `test_l10_c7_tf_29_12.py` thêm phần xét đúng, sai của mọi phát biểu mới.
+
+
+## 29/12/2026 (khuya) - Toàn bộ ngân hàng có nhiều biến thể câu dẫn, chọn ngẫu nhiên ngay trong ID
+
+Cô Lan: "được. tôi duyệt. chuyển toàn bộ ngân hàng đề đang có về dạng nhiều biến thể câu dẫn như vậy". CLAUDE LÀM trên máy Mac, chờ cô xem. KHÔNG thêm, không đổi ID nào.
+
+- MỚI `data/python_bank/mau_cau.py`: bảng mẫu câu dẫn viết tay (Việt và Anh), mỗi dòng "câu gốc || cách khác || cách khác"; muốn thêm cách nói chỉ cần thêm vào dòng đó, giữ đủ các ô @1, ~1. `cach_hoi_chung.py` xét bảng này trước rồi tới các luật chung.
+- Gắn `ap_dung_chung(...)` cho L10_C8, L10_C9, L11_C1 đến L11_C9, L12_C2, L12_C6 và bản Anh L10_C8, L10_C9. L10_C6, L10_C7 vẫn dùng `cach_hoi.py` riêng.
+- Câu Đúng/Sai chưa có lời yêu cầu thì có thể kèm một lời ngẫu nhiên ("Mỗi phát biểu sau đây đúng hay sai?"...). Cách hỏi "... nào sau đây" chỉ dùng khi câu có phương án A, B, C, D.
+- Chạy 20 lần mỗi hàm: bản Việt không còn hàm nào chỉ có một kiểu câu dẫn; bản Anh còn 2 đến 4 hàm.
+- `scripts/kiem_tuong_duong.py` so Việt - Anh trên lời văn gốc. `test_cach_hoi_chung.py`: kiểm mọi chương đều có lớp này, mọi mẫu giữ đủ công thức, mọi hàm giữ nguyên số liệu, phương án, đáp án, lời giải.
+
+## 29/12/2026 (khuya) - L10_C8_B24_NB131, NB132, NB133: hỏi công thức, không hỏi "bài toán nào là..."
+
+Cô Lan: "không hỏi bài toán gì... đưa công thức, số cụ thể nhưng không tính ra, nó sẽ được coi là bài nhận biết". CLAUDE LÀM trên máy Mac, chờ cô xem. ID giữ nguyên.
+
+- Bỏ câu "Trong các bài toán đếm sau, bài toán nào là bài toán hoán vị (chỉnh hợp, tổ hợp)?". Mỗi ID nay random ba kiểu: công thức với n, k; khái niệm với số cụ thể; tình huống đếm với số cụ thể (5 tình huống mỗi ID). Phương án để nguyên 5!, A_5^3, C_5^3 hoặc phân số giai thừa, không tính ra.
+- Bốn phương án luôn khác giá trị nhau (đã loại trường hợp trùng như A_5^4 = 5!). Có đủ bản Anh; đổi mô tả `Dang` trong mapping và danh mục ID. Test mới: `tests/test_l10_c8_nhan_biet_29_12.py`.
+- Tiếp theo cùng đêm: L10_C8_B23_TH125, TH126 đổi cùng cách: tình huống có số cụ thể (hai hoặc ba nhóm, 7 tình huống mỗi ID), phương án là biểu thức chưa tính như 5 + 7, 5·7, (5 + 7)·3. Có bản Anh, có test tính lại.
+- Cô Lan (21:00): Claude được tự nghĩ thêm đề hay để ngân hàng phong phú, không bắt buộc lấy từ ngân hàng cố định, miễn đúng quy định của ngân hàng đề. Quy tắc lớp đổi câu dẫn đã ghi vào `10_PYTHON_GENERATOR.md`.
+
+## 29/12/2026 (đêm, tác vụ hẹn giờ) - L10_C8, L10_C9 nhiều tình huống hơn trong từng ID; rà soát sai sót toán học toàn bộ lớp 10
+
+Cô Lan: "làm tốt toàn bộ đề lớp 10... không được sai sót toán học, phải nằm trong chương trình học". CLAUDE LÀM trên máy Mac, chờ cô xem. KHÔNG thêm, đổi, xoá ID nào; không sửa `math_type.py`; chưa commit.
+
+**1. Thêm tình huống (random ngay trong ID; MC và SA cùng chữ cái là cùng kiểu bài)**
+- L10_C8: TH127, TH128 (MC_A, SA_A, MC_B, SA_B), TH129_MC_A (sơ đồ cây có hình), VD130 (MC_A, SA_A 13 kiểu chung; MC_B, SA_B, TL_A), VD138 (MC_A 11 kiểu, SA_A 15 kiểu, MC_B, SA_B, TL_A, TL_B), VD141 (MC_A, SA_A 5 kiểu chung; TL_A). TF_A có 4 bối cảnh; TF_A, TF_B mỗi ý ít nhất 4 phát biểu đúng, 4 phát biểu sai.
+- L10_C9: NB142 đến NB149, NB153; TH150, TH151, TH152, TH154 (MC, SA); VD155 (MC_A, MC_B, SA_A, TL_A). TF_A đến TF_E mỗi ý ít nhất 4 đúng, 4 sai.
+- Khung chung: `_cau8` (chương 8), `_xs9` (chương 9). Mapping (cột Dang) và danh mục ID lớp 10 đã đổi mô tả theo. Có đủ bản Anh.
+
+**2. Lỗi có sẵn đã sửa**
+- Sai toán, ảnh hưởng đáp án: `L10_C3` hàm `_tri` đưa dấu trừ ra trước một tổng mà thiếu ngoặc (-1 - √3 in thành -1 + √3), dùng ở nhiều hàm; NB029_MC_A_03 có thể có hai phương án cùng đúng; `L10_C1` NB005_MC_A_01 có phương án nhiễu tương đương với đáp án ("là số chẵn" và "không phải là số lẻ").
+- Sai trong lời giải: C1 VD014_TL_A_01 (phản ví dụ n = 15 "không chia hết cho 15"); C3 TH032_MC_A_02 (AB² tính ngược từ số đã làm tròn); C9 TH154_SA (nhầm A_6^2), C_60^2 in sai.
+- In hỏng: C3 TH032 SA_N_02, MC_N_02 in chữ None; C1 NB005_MC_B_01 in "{dapso}"; C1 TH019_TL_A_01 in "\n" và câu "vẽ bằng TikZ"; C1 TH003_MC_C_01 còn chữ m, k; C4 TH046_MC_B_01 phân số nhiều chữ số; C4 NB049_MC_A_03 "+ -j"; C8 "1 + 1x".
+- Làm tròn: không còn dấu "=" với số đã làm tròn (C1, C3 TH035, VD036, TF); C3 TH032_MC_A_02, VD036_MC_B_01 (cả phương án viết đủ hai chữ số thập phân) và các SA của C9 nói rõ làm tròn đến hàng nào; C5 TH071_MC_A_01 giữ đủ ba chữ số thập phân; C3 NB029_MC_B_01, C_01 rút gọn căn (√16 thành 4, √40 thành 2√10).
+- Kí hiệu: C3 bỏ arccos trong lời giải (học sinh lớp 10 bấm máy tìm góc). C1 thay câu "Hai góc đối đỉnh bằng nhau khi và chỉ khi chúng là hai góc đối đỉnh" (vô nghĩa). C4 VD054_TL_A_01 đáp số ý a ghi đủ hai vectơ.
+- Tự luận C8 (VD130, VD138, VD141), C9 (VD155): nay hàm viết sẵn đúng hai ý. Trước đó bước rút còn hai ý ghép lời giải của ý đã bỏ vào ý sau, làm lời giải có đoạn thừa hoặc nhắc biến cố E chưa cho trong đề.
+- Treo máy: C8 TH135, TH139_MC_A, TH139_MC_B, TH140_MC_A lặp mãi khi hết số để đổi.
+
+**3. Đã kiểm tra thế nào**
+- Test mới: `test_l10_c8_tinh_huong_29_12.py`, `test_l10_c9_tinh_huong_29_12.py` (đọc đề, tự liệt kê để tính lại), `test_l10_ra_soat_29_12.py` (mỗi lỗi ở mục 2 của C1, C3, C4, C5 một phép tính lại; quét chuỗi hỏng mọi hàm C1 đến C9). Mặc định 250 đề mỗi hàm; đã chạy `CHV_LAN=1000`.
+- Quét máy mọi hàm C1 đến C9: trùng phương án, "None", "1x", "+ -", đáp số trả lời ngắn quá 4 kí tự, mọi đẳng thức số trong lời giải.
+- Đọc bằng mắt mỗi hàm chưa có test riêng ở C1, C2, C4, C5 một đề; C3 đọc các hàm trắc nghiệm, tự luận, Đúng/Sai đại diện (biến thể _02, _03 và câu trả lời ngắn cùng kiểu chỉ quét máy).
+- Chạy toàn bộ test trước và sau: không có lỗi mới; các lỗi còn lại đều có sẵn từ trước phiên này.
+
+**4. Còn lại**
+- Bản Anh L10_C4 chưa dịch đủ từ trước (chỉ sửa song song những chỗ đã đổi).
+- C3 TH034, VD032, TF_T: lời giải thay số trung gian đã làm tròn nên bấm lại có thể lệch ở chữ số cuối; đáp số vẫn tính từ giá trị chính xác.
+- Một số hàm C3 đến C7 không sinh đủ khi xin 10 mã trong một lần gọi (web luôn gọi từng câu nên không ảnh hưởng).
+- Các hàm tự luận ba ý của chương 1 đến 7 (khoảng 30 hàm) vẫn rút còn hai ý theo cách cũ: đáp số đúng, nhưng lời giải ý sau có thể kèm bước của ý đã bỏ.
+- L11_C1 trở đi chưa làm thêm tình huống.
+
+## 29/12/2026 (đêm) - Mã lỗi cho L10_C8 và L10_C9
+
+Cô Lan: "khi đề ổn rồi thì làm mã lỗi cho tôi luôn". CLAUDE LÀM trên máy Mac, chờ cô duyệt bảng mã. ID, đề, đáp án, lời giải không đổi; chưa commit.
+
+- MỚI `data/ma_loi/L10_C8.json` (17 đơn vị, 143 mã), `data/ma_loi/L10_C9.json` (14 đơn vị, 87 mã): mỗi mã có loại, tên, mô tả, cách sửa. Mã đếm riêng từng đơn vị; dùng thêm .80 (nhầm dấu) và .98 (đọc đề chưa kĩ) có sẵn.
+- `L10_C8.py`, `L10_C9.py`: phương án nhiễu viết dạng (giá trị, mã); `_ma8`, `_ma9` gom mã theo giá trị. Một giá trị ứng với hai lỗi khác nhau thì KHÔNG gắn mã; nhiễu chỉ lệch 1, 2 đơn vị cũng không gắn: hệ thống ghi .00. Trả lời ngắn ưu tiên giữ các giá trị có mã.
+- Câu Đúng/Sai: ý nào cũng mang đơn vị kiến thức và mức (NB, TH, VD, VDC); ý sai có mã lỗi riêng.
+- Trả lời ngắn NB143_SA_A, TH150_SA_A: thay nhiễu lệch đơn vị bằng giá trị của lỗi thật (cộng thay vì nhân, quên thứ tự...). TH135_MC_A thêm nhiễu n^2.
+- Bản Anh mang cùng mã. Tên lỗi tiếng Anh chưa dịch (trang tiếng Anh hiện tên tiếng Việt, như chương 6).
+- Test mới `test_ma_loi_l10_c8_c9.py`: mã nào dùng cũng có trong bảng, bảng không có mã thừa, mã không in ra đề, đáp án đúng không mang mã, tính lại giá trị của nhiều mã từ số liệu trong đề. Các test nội dung toán của chương 8, 9 bỏ qua macro ẩn.
+- Còn lại: mã lỗi chương 1, 2, 3, 5, 7; gắn mã vào tệp lý thuyết chương 8, 9; mã trong hàm chương 4 (đã vô hiệu từ 12/12/2026).
+
+## 30/12/2026 - Bật mã lỗi trong câu hỏi: L10_C4, C5, C6, C7; thêm sáu lỗi chung
+
+Cô Lan: "bật mã lỗi, gắn vào ID python. và chú ý cả các lỗi chung ví dụ sai khi để mẫu là số 0 chẳng hạn". CLAUDE LÀM trên máy Mac, chờ cô duyệt bảng mã. ID, đề, đáp án, lời giải không đổi (so từng câu bản cũ và mới, bỏ macro ẩn thì trùng hoàn toàn, cả bản Anh); chưa commit.
+
+- ĐÍNH CHÍNH mục 29/12/2026 (đêm): mã trong L10_C4 KHÔNG tắt hẳn; phần lớn câu trắc nghiệm vẫn có mã, còn thiếu ở câu trả lời ngắn và một số hàm. Chỗ tắt hẳn là L11_C4 (chưa làm trong đợt này).
+- SỬA LỖI THẬT ở L10_C4: câu Đúng/Sai TF_A, TF_B, TF_C dùng số mã theo bảng CŨ mà không đổi sang bảng mới, nên báo sai tên lỗi cho học sinh (ví dụ .06 cũ là "sai điều kiện cùng phương", bảng mới là lỗi khác). Nay đổi qua `_ma_tf`. Bản Anh của L10_C4 cũng dùng số cũ: đã thêm lớp đổi mã như bản Việt.
+- MỚI `data/python_bank/gan_ma.py`: trong hàm chỉ cần bọc giá trị sai `_ml(NN, giá trị)`; khi dựng câu, phương án nào trùng giá trị đó thì tự mang mã. Không đổi cách sinh số liệu. Trùng hai lỗi khác nhau thì để trống (.00). Tắt: `gan_ma.BAT = False`.
+- MỚI `data/ma_loi/don_vi_y.json`: đơn vị kiến thức của từng ý trong 17 hàm Đúng/Sai chương 5, 6, 7 (trước đây chưa có).
+- Lỗi chung (`CHUNG_TOAN.json`, thêm .91 đến .96): .91 để mẫu bằng 0; .92 để biểu thức dưới căn âm; .93 không đối chiếu kết quả với điều kiện; .94 quên đổi chiều bất phương trình khi nhân, chia số âm; .95 đơn vị đo; .96 làm tròn. Có tên tiếng Anh. Đã gắn .91, .92, .94 vào tập xác định chương 6 (NB087, TF_C); .93, .95, .96 mới có trong bảng, chưa hàm nào dùng.
+- Bảng mã: C5 mới (24 đơn vị, 108 mã), C7 mới (19 đơn vị, 139 mã), C6 thêm 4 đơn vị còn thiếu (20 đơn vị, 110 mã), C4 thêm mã (25 đơn vị, 111 mã).
+- `cach_hoi.py`: phát biểu Đúng/Sai của C6, C7 đôi khi bị đổi nhầm thành câu lệnh ("Viết phương trình đường tròn (H). phương trình chính tắc của một parabol"); nay phát biểu chỉ dùng các cách viết trần thuật.
+- KHÔNG gắn mã: câu trả lời ngắn dạng ĐẾM số khẳng định đúng (chủ yếu C4), nhiễu chỉ lệch 1, 2 đơn vị; bản Anh C4, C5 vẫn thiếu một số hàm như trước.
+- Test: `tests/test_ma_loi_l10_gan_ma.py` (mã có trong bảng, đáp án đúng không mang mã, không in ra đề, bật hay tắt thì đề như nhau, tính lại giá trị của mã mẫu bằng 0, căn âm, khoảng cách quên chia, thống kê). Bốn test đọc nguyên văn đề tắt mã khi chạy. Toàn bộ test: không có lỗi mới so với trước phiên.
+
+## 30/12/2026 (tiếp) - Mã lỗi chương 2 lớp 10
+
+- L10_C2: gắn mã cho 97/110 hàm (MC, SA, Đúng/Sai) theo cùng cách `_ml(NN, giá trị)`; bảng mới `data/ma_loi/L10_C2.json` (7 đơn vị, 54 mã). Đề, đáp án, lời giải không đổi (so từng câu cũ, mới, cả bản Anh).
+- 13 hàm chưa có mã vì nhiễu chỉ là số lệch ngẫu nhiên: VD028_MC_A_01, SA_A_02, SA_B/D/F/H_02 và _03, SA_J_02, SA_K_01, SA_K_02.
+- Lỗi chung dùng thêm: .94 (đổi dấu hai vế mà quên đổi chiều bất phương trình) ở TF_A_03 ý c.
+- Test: thêm hai phép tính lại độc lập (giá trị F tại một điểm; diện tích, chiều bất phương trình); quét 200 hạt cho mọi hàm C2, C5, C6, C7 đạt.
+
+## 30/12/2026 (tiếp) - Bảng mã lỗi bản PDF để đọc
+
+- MỚI `docs/bang_ma_loi/Bang_ma_loi_Lop10.pdf` (chương 2, 4-9 và lỗi chung 80-96) và `Bang_ma_loi_Lop11.pdf` (chương 4): có mục lục, mã năng lực, tên lỗi, mô tả, cách sửa.
+- MỚI `scripts/bang_ma_loi_pdf.py`: dựng lại các tệp PDF từ `data/ma_loi/*.json` sau khi sửa bảng mã (`python3 scripts/bang_ma_loi_pdf.py`, cần pdflatex). Chương mới có bảng thì tự được thêm vào.
+- Sửa chữ trong `L10_C2.json` (bỏ `\textbf`, đổi dấu ngoặc kép kiểu LaTeX vì web hiện nguyên văn) và tên chương ghi nhầm ở phần `_meta` của C2, C5, C7. Mã không đổi.
+
+## 30/12/2026 (tiếp) - Trang chủ: lá cờ Việt/Anh che lời chào
+
+- Lỗi: nút cờ tự dò chỗ trống nhưng chỉ xét phần tử cách mép phải dưới 480px; lời chào có tên dài vượt ngưỡng nên bị cờ đè lên.
+- Sửa: `index.html` có sẵn ô `#chv-lang-cho` trong thanh đầu trang; `i18n_service.py` đưa nút cờ vào ô đó. Trang không có ô này giữ cách đặt cũ.
+- Lời chào chỉ hiện từ màn hình rộng 1024px, tên quá dài thì rút gọn bằng dấu ba chấm.
+
+## 30/12/2026 (tiếp) - Bảng mã lỗi trên web, mục Lớp
+
+Cô Lan: "bảng mã lỗi này để ở trên web luôn, chỗ LỚP, vì mã lỗi đi theo học sinh và lớp".
+
+- MỚI trang `GET /gv/lop/ma-loi` (thẻ "Bảng mã lỗi" trong mục Lớp): chọn chương, tìm theo mã hoặc tên lỗi; `?ma=<mã đầy đủ>` thì mở đúng chương và tô sáng mã đó. Chỉ giáo viên xem được.
+- Dữ liệu: `GET /gv/lop/ma-loi/data?chuong=`, `GET /gv/lop/ma-loi/mot?ma=`; `app/services/bang_ma_loi_service.py` đọc thẳng `data/ma_loi/*.json`, thêm chương mới thì trang tự có.
+- Mã lỗi ở ba trang Phân tích lớp, Năng lực từng chương, Phân tích học sinh bấm được: hiện hộp tên lỗi, học sinh đã làm gì, cách sửa (`app/static/js/ma_loi.js`). Tên lỗi có công thức được vẽ bằng MathJax.
+- `data/i18n/en_ui.json`: thêm 11 chữ của trang mới. Test: `tests/test_bang_ma_loi_tren_web.py`.

@@ -3,61 +3,99 @@
     "id": "L10_C6_B15_NB086_MC_A",
     "content": "Nhận biết được những mô hình thực tế (dạng bảng, biểu đồ, công thức) dẫn đến khái niệm hàm số.",
     "Loai": "Trắc nghiệm nhiều lựa chọn",
-    "Dang": "Nhận ra mô hình thực tế dẫn đến khái niệm hàm số"
+    "Dang": "Nhận ra mô hình thực tế, công thức hoặc bảng giá trị cho y là hàm số của x",
+    "ghi_chu": "_01 tinh huong thuc te, _02 cong thuc, _03 bang gia tri (chuyen tu NB089_MC_A_01, co Lan duyet 29/12/2026); CLAUDE THEM 29/12/2026 - co Lan DUYET 29/12/2026"
   },
   {
     "id": "L10_C6_B15_NB087_MC_A",
     "content": "Nhận biết được các khái niệm về hàm số, tập xác định, tập giá trị của hàm số.",
     "Loai": "Trắc nghiệm nhiều lựa chọn",
-    "Dang": "Tìm tập xác định của hàm số"
+    "Dang": "Tìm tập xác định của hàm số",
+    "ghi_chu": "_02 chi mot dieu kien (can bac hai hoac phan thuc); CLAUDE THEM 29/12/2026 - co Lan DUYET 29/12/2026"
   },
   {
     "id": "L10_C6_B15_NB087_SA_A",
     "content": "Nhận biết được các khái niệm về hàm số, tập xác định, tập giá trị của hàm số.",
     "Loai": "Trả lời ngắn",
-    "Dang": "Tìm tập xác định của hàm số"
+    "Dang": "Tìm tập xác định của hàm số",
+    "ghi_chu": "_02 tim dau mut m cua nua khoang; CLAUDE THEM 29/12/2026 - co Lan DUYET 29/12/2026"
+  },
+  {
+    "id": "L10_C6_B15_NB087_MC_B",
+    "content": "Nhận biết được các khái niệm về hàm số, tập xác định, tập giá trị của hàm số.",
+    "Loai": "Trắc nghiệm nhiều lựa chọn",
+    "Dang": "Tìm tập giá trị của hàm số từ đồ thị",
+    "ghi_chu": "doc doan [m; M]; CLAUDE THEM 29/12/2026 - co Lan DUYET 29/12/2026"
+  },
+  {
+    "id": "L10_C6_B15_NB087_SA_B",
+    "content": "Nhận biết được các khái niệm về hàm số, tập xác định, tập giá trị của hàm số.",
+    "Loai": "Trả lời ngắn",
+    "Dang": "Tìm tập giá trị của hàm số từ đồ thị",
+    "ghi_chu": "dem so nguyen thuoc tap gia tri; CLAUDE THEM 29/12/2026 - co Lan DUYET 29/12/2026"
   },
   {
     "id": "L10_C6_B15_NB089_MC_A",
     "content": "Nhận biết được đồ thị của hàm số.",
     "Loai": "Trắc nghiệm nhiều lựa chọn",
-    "Dang": "Nhận ra đồ thị của một hàm số"
+    "Dang": "Nhận ra hình vẽ nào là đồ thị của một hàm số",
+    "ghi_chu": "_01 bon hinh ve (thay cau bang gia tri da chuyen sang NB086); CLAUDE THEM 29/12/2026 - co Lan DUYET 29/12/2026"
+  },
+  {
+    "id": "L10_C6_B15_NB089_MC_B",
+    "content": "Nhận biết được đồ thị của hàm số.",
+    "Loai": "Trắc nghiệm nhiều lựa chọn",
+    "Dang": "Điểm thuộc đồ thị của hàm số cho bằng công thức",
+    "ghi_chu": "chon diem; CLAUDE THEM 29/12/2026 - co Lan DUYET 29/12/2026"
+  },
+  {
+    "id": "L10_C6_B15_NB089_SA_B",
+    "content": "Nhận biết được đồ thị của hàm số.",
+    "Loai": "Trả lời ngắn",
+    "Dang": "Điểm thuộc đồ thị của hàm số cho bằng công thức",
+    "ghi_chu": "tim tung do m; CLAUDE THEM 29/12/2026 - co Lan DUYET 29/12/2026"
   },
   {
     "id": "L10_C6_B15_TH088_MC_A",
     "content": "Mô tả được các cách cho hàm số bằng bảng, bằng biểu đồ, bằng công thức.",
     "Loai": "Trắc nghiệm nhiều lựa chọn",
-    "Dang": "Cách cho hàm số bằng bảng, bằng biểu đồ, bằng công thức"
+    "Dang": "Tính giá trị của hàm số cho bằng công thức, bằng bảng, bằng hai công thức trên hai khoảng",
+    "ghi_chu": "_01 cong thuc, _02 bang, _03 hai cong thuc tren hai khoang; CLAUDE THEM 29/12/2026 - co Lan DUYET 29/12/2026"
   },
   {
     "id": "L10_C6_B15_TH088_SA_A",
     "content": "Mô tả được các cách cho hàm số bằng bảng, bằng biểu đồ, bằng công thức.",
     "Loai": "Trả lời ngắn",
-    "Dang": "Cách cho hàm số bằng bảng, bằng biểu đồ, bằng công thức"
+    "Dang": "Tính giá trị của hàm số cho bằng công thức, bằng bảng, bằng hai công thức trên hai khoảng",
+    "ghi_chu": "_01 cong thuc, _02 bang, _03 hai cong thuc tren hai khoang; CLAUDE THEM 29/12/2026 - co Lan DUYET 29/12/2026"
   },
   {
     "id": "L10_C6_B15_TH090_MC_A",
     "content": "Giải thích được các tính chất của hàm số dựa vào đồ thị: khoảng đồng biến, khoảng nghịch biến.",
     "Loai": "Trắc nghiệm nhiều lựa chọn",
-    "Dang": "Đọc khoảng đồng biến, nghịch biến từ đồ thị"
+    "Dang": "Đọc khoảng đồng biến, nghịch biến từ đồ thị",
+    "ghi_chu": "_02 hoi thang khoang dong bien (nghich bien); CLAUDE THEM 29/12/2026 - co Lan DUYET 29/12/2026"
   },
   {
     "id": "L10_C6_B15_TH090_SA_A",
     "content": "Giải thích được các tính chất của hàm số dựa vào đồ thị: khoảng đồng biến, khoảng nghịch biến.",
     "Loai": "Trả lời ngắn",
-    "Dang": "Đọc khoảng đồng biến, nghịch biến từ đồ thị"
+    "Dang": "Đọc khoảng đồng biến, nghịch biến từ đồ thị",
+    "ghi_chu": "_02 khoang dai nhat (a; b), tinh a + b; CLAUDE THEM 29/12/2026 - co Lan DUYET 29/12/2026"
   },
   {
     "id": "L10_C6_B15_TH091_MC_A",
     "content": "Giải thích được các tính chất của hàm số dựa vào đồ thị: giá trị lớn nhất, giá trị nhỏ nhất của hàm số trên một khoảng.",
     "Loai": "Trắc nghiệm nhiều lựa chọn",
-    "Dang": "Đọc giá trị lớn nhất, nhỏ nhất từ đồ thị"
+    "Dang": "Đọc giá trị lớn nhất, nhỏ nhất từ đồ thị và vị trí đạt được",
+    "ghi_chu": "_01 hoi gia tri, _02 hoi x tai do dat duoc; CLAUDE THEM 29/12/2026 - co Lan DUYET 29/12/2026"
   },
   {
     "id": "L10_C6_B15_TH091_SA_A",
     "content": "Giải thích được các tính chất của hàm số dựa vào đồ thị: giá trị lớn nhất, giá trị nhỏ nhất của hàm số trên một khoảng.",
     "Loai": "Trả lời ngắn",
-    "Dang": "Đọc giá trị lớn nhất, nhỏ nhất từ đồ thị"
+    "Dang": "Đọc giá trị lớn nhất, nhỏ nhất từ đồ thị và vị trí đạt được",
+    "ghi_chu": "_01 hoi gia tri, _02 hoi x tai do dat duoc; CLAUDE THEM 29/12/2026 - co Lan DUYET 29/12/2026"
   },
   {
     "id": "L10_C6_B15_TH091_MC_B",
@@ -79,14 +117,18 @@
     "id": "L10_C6_B15_VD092_MC_A",
     "content": "Vận dụng được kiến thức của hàm số vào giải quyết bài toán thực tiễn.",
     "Loai": "Trắc nghiệm nhiều lựa chọn",
-    "Dang": "Hàm số bậc nhất trên từng khoảng: bài toán cước điện thoại",
-    "boi_canh": "cuoc_dien_thoai"
+    "Dang": "Hàm số bậc nhất trên từng khoảng: bài toán cước điện thoại, tiền taxi",
+    "boi_canh": [
+      "cuoc_dien_thoai",
+      "tien_taxi"
+    ],
+    "ghi_chu": "_02 tien taxi; CLAUDE THEM 29/12/2026 - co Lan DUYET 29/12/2026"
   },
   {
     "id": "L10_C6_B15_VD092_TL_A",
     "content": "Vận dụng được kiến thức của hàm số vào giải quyết bài toán thực tiễn.",
     "Loai": "Tự luận",
-    "Dang": "Hàm số bậc nhất trên từng khoảng: bài toán cước điện thoại",
+    "Dang": "Hàm số bậc nhất trên từng khoảng: bài toán cước điện thoại, tiền taxi",
     "ghi_chu": "01/10/2026 doi mo ta Dang cho trung MC_A (cung boi canh cuoc dien thoai)",
     "boi_canh": "cuoc_dien_thoai"
   },
@@ -94,33 +136,42 @@
     "id": "L10_C6_B15_VD092_SA_A",
     "content": "Vận dụng được kiến thức của hàm số vào giải quyết bài toán thực tiễn.",
     "Loai": "Trả lời ngắn",
-    "Dang": "Hàm số bậc nhất trên từng khoảng: bài toán cước điện thoại",
-    "ghi_chu": "CLAUDE THEM 28/09/2026 - co Lan kiem tra lai ID va mo ta; 01/10/2026 doi mo ta Dang cho trung MC_A (cung boi canh cuoc dien thoai); dap so doi sang nghin dong (<= 4 ki tu)",
-    "boi_canh": "cuoc_dien_thoai"
+    "Dang": "Hàm số bậc nhất trên từng khoảng: bài toán cước điện thoại, tiền taxi",
+    "ghi_chu": "CLAUDE THEM 28/09/2026 - co Lan kiem tra lai ID va mo ta; 01/10/2026 doi mo ta Dang cho trung MC_A (cung boi canh cuoc dien thoai); dap so doi sang nghin dong (<= 4 ki tu); _02 tien taxi; CLAUDE THEM 29/12/2026 - co Lan DUYET 29/12/2026",
+    "boi_canh": [
+      "cuoc_dien_thoai",
+      "tien_taxi"
+    ]
   },
   {
     "id": "L10_C6_B15_VD092_MC_B",
     "content": "Vận dụng được kiến thức của hàm số vào giải quyết bài toán thực tiễn.",
     "Loai": "Trắc nghiệm nhiều lựa chọn",
-    "Dang": "Hàm số bậc nhất trên từng khoảng: bài toán cước điện thoại",
+    "Dang": "Hàm số bậc nhất trên từng khoảng: bài toán cước điện thoại, tiền taxi",
     "muc_do_dang": "VDC",
-    "ghi_chu": "CLAUDE THEM 01/10/2026 - theo y co Lan (toi da 3 muc gia): _01 biet tien tim so phut, _02 so sanh hai goi, _03 gia bac thang 3 muc; cung mo ta Dang voi MC_A/SA_A/TL_A; co Lan duyet lai",
-    "boi_canh": "cuoc_dien_thoai"
+    "ghi_chu": "CLAUDE THEM 01/10/2026 - theo y co Lan (toi da 3 muc gia): _01 biet tien tim so phut, _02 so sanh hai goi, _03 gia bac thang 3 muc; cung mo ta Dang voi MC_A/SA_A/TL_A; co Lan duyet lai; _04 tien taxi; CLAUDE THEM 29/12/2026 - co Lan DUYET 29/12/2026",
+    "boi_canh": [
+      "cuoc_dien_thoai",
+      "tien_taxi"
+    ]
   },
   {
     "id": "L10_C6_B15_VD092_SA_B",
     "content": "Vận dụng được kiến thức của hàm số vào giải quyết bài toán thực tiễn.",
     "Loai": "Trả lời ngắn",
-    "Dang": "Hàm số bậc nhất trên từng khoảng: bài toán cước điện thoại",
+    "Dang": "Hàm số bậc nhất trên từng khoảng: bài toán cước điện thoại, tiền taxi",
     "muc_do_dang": "VDC",
-    "ghi_chu": "CLAUDE THEM 01/10/2026 - theo y co Lan (toi da 3 muc gia): _01 biet tien tim so phut, _02 so sanh hai goi, _03 gia bac thang 3 muc; cung mo ta Dang voi MC_A/SA_A/TL_A; co Lan duyet lai",
-    "boi_canh": "cuoc_dien_thoai"
+    "ghi_chu": "CLAUDE THEM 01/10/2026 - theo y co Lan (toi da 3 muc gia): _01 biet tien tim so phut, _02 so sanh hai goi, _03 gia bac thang 3 muc; cung mo ta Dang voi MC_A/SA_A/TL_A; co Lan duyet lai; _04 tien taxi; CLAUDE THEM 29/12/2026 - co Lan DUYET 29/12/2026",
+    "boi_canh": [
+      "cuoc_dien_thoai",
+      "tien_taxi"
+    ]
   },
   {
     "id": "L10_C6_B15_VD092_TL_B",
     "content": "Vận dụng được kiến thức của hàm số vào giải quyết bài toán thực tiễn.",
     "Loai": "Tự luận",
-    "Dang": "Hàm số bậc nhất trên từng khoảng: bài toán cước điện thoại",
+    "Dang": "Hàm số bậc nhất trên từng khoảng: bài toán cước điện thoại, tiền taxi",
     "ghi_chu": "CLAUDE THEM 01/10/2026 - a) (VD) viet ham tren mot khoang, b) (VDC) buoc dung ham tren tung khoang: _01 hai goi cuoc, _02 bac thang 3 muc; co Lan duyet lai",
     "boi_canh": "cuoc_dien_thoai"
   },
@@ -128,159 +179,442 @@
     "id": "L10_C6_B16_NB096_MC_A",
     "content": "Nhận biết được các tính chất cơ bản của Parabola như đỉnh, trục đối xứng.",
     "Loai": "Trắc nghiệm nhiều lựa chọn",
-    "Dang": "Toạ độ đỉnh và trục đối xứng của Parabola"
+    "Dang": "Toạ độ đỉnh và trục đối xứng của parabol",
+    "ghi_chu": "_02 hoi nguoc: parabol nao co truc doi xung x = k; CLAUDE THEM 29/12/2026 - co Lan DUYET 29/12/2026"
   },
   {
     "id": "L10_C6_B16_NB096_SA_A",
     "content": "Nhận biết được các tính chất cơ bản của Parabola như đỉnh, trục đối xứng.",
     "Loai": "Trả lời ngắn",
-    "Dang": "Toạ độ đỉnh và trục đối xứng của Parabola"
+    "Dang": "Toạ độ đỉnh và trục đối xứng của parabol",
+    "ghi_chu": "_02 tung do dinh; CLAUDE THEM 29/12/2026 - co Lan DUYET 29/12/2026"
+  },
+  {
+    "id": "L10_C6_B16_NB096_MC_B",
+    "content": "Nhận biết được các tính chất cơ bản của Parabola như đỉnh, trục đối xứng.",
+    "Loai": "Trắc nghiệm nhiều lựa chọn",
+    "Dang": "Giao điểm của parabol với trục tung",
+    "ghi_chu": "CLAUDE THEM 29/12/2026 - co Lan DUYET 29/12/2026"
+  },
+  {
+    "id": "L10_C6_B16_NB096_SA_B",
+    "content": "Nhận biết được các tính chất cơ bản của Parabola như đỉnh, trục đối xứng.",
+    "Loai": "Trả lời ngắn",
+    "Dang": "Giao điểm của parabol với trục tung",
+    "ghi_chu": "CLAUDE THEM 29/12/2026 - co Lan DUYET 29/12/2026"
+  },
+  {
+    "id": "L10_C6_B16_NB096_MC_C",
+    "content": "Nhận biết được các tính chất cơ bản của Parabola như đỉnh, trục đối xứng.",
+    "Loai": "Trắc nghiệm nhiều lựa chọn",
+    "Dang": "Nhận biết công thức đỉnh, trục đối xứng, bề lõm của parabol (phát biểu đúng, sai)",
+    "ghi_chu": "CLAUDE THEM 29/12/2026 - co Lan DUYET 29/12/2026"
+  },
+  {
+    "id": "L10_C6_B16_NB096_SA_C",
+    "content": "Nhận biết được các tính chất cơ bản của Parabola như đỉnh, trục đối xứng.",
+    "Loai": "Trả lời ngắn",
+    "Dang": "Nhận biết công thức đỉnh, trục đối xứng, bề lõm của parabol (phát biểu đúng, sai)",
+    "ghi_chu": "CLAUDE THEM 29/12/2026 - co Lan DUYET 29/12/2026"
   },
   {
     "id": "L10_C6_B16_TH093_MC_A",
     "content": "Thiết lập được bảng giá trị của hàm số bậc hai.",
     "Loai": "Trắc nghiệm nhiều lựa chọn",
-    "Dang": "Lập bảng giá trị của hàm số bậc hai"
+    "Dang": "Lập bảng giá trị của hàm số bậc hai",
+    "ghi_chu": "_02 dien o trong m trong bang; CLAUDE THEM 29/12/2026 - co Lan DUYET 29/12/2026"
   },
   {
     "id": "L10_C6_B16_TH093_SA_A",
     "content": "Thiết lập được bảng giá trị của hàm số bậc hai.",
     "Loai": "Trả lời ngắn",
-    "Dang": "Lập bảng giá trị của hàm số bậc hai"
+    "Dang": "Lập bảng giá trị của hàm số bậc hai",
+    "ghi_chu": "_02 dien o trong m trong bang; CLAUDE THEM 29/12/2026 - co Lan DUYET 29/12/2026"
   },
   {
     "id": "L10_C6_B16_TH094_MC_A",
     "content": "Lập được bảng biến thiên của hàm số bậc hai.",
     "Loai": "Trắc nghiệm nhiều lựa chọn",
-    "Dang": "Lập bảng biến thiên của hàm số bậc hai"
+    "Dang": "Lập bảng biến thiên của hàm số bậc hai; từ bảng biến thiên suy ra hàm số",
+    "ghi_chu": "_02 cho bang bien thien chon ham so; CLAUDE THEM 29/12/2026 - co Lan DUYET 29/12/2026"
   },
   {
     "id": "L10_C6_B16_TH094_SA_A",
     "content": "Lập được bảng biến thiên của hàm số bậc hai.",
     "Loai": "Trả lời ngắn",
-    "Dang": "Lập bảng biến thiên của hàm số bậc hai"
+    "Dang": "Lập bảng biến thiên của hàm số bậc hai; từ bảng biến thiên suy ra hàm số",
+    "ghi_chu": "_02 cho bang bien thien va a, tim b; CLAUDE THEM 29/12/2026 - co Lan DUYET 29/12/2026"
   },
   {
     "id": "L10_C6_B16_TH095_MC_A",
     "content": "Vẽ được đồ thị hàm số bậc hai.",
     "Loai": "Trắc nghiệm nhiều lựa chọn",
-    "Dang": "Chọn đồ thị đúng của hàm số bậc hai cho trước"
+    "Dang": "Chọn đồ thị đúng của hàm số bậc hai (cho hình chọn công thức, cho công thức chọn hình)",
+    "ghi_chu": "_02 cho cong thuc, chon mot trong bon hinh; CLAUDE THEM 29/12/2026 - co Lan DUYET 29/12/2026"
   },
   {
     "id": "L10_C6_B16_TH097_MC_A",
     "content": "Nhận biết được các tính chất của hàm số bậc hai từ đồ thị.",
     "Loai": "Trắc nghiệm nhiều lựa chọn",
-    "Dang": "Đọc tính chất của hàm số bậc hai từ đồ thị"
+    "Dang": "Đọc tính chất của hàm số bậc hai từ đồ thị",
+    "ghi_chu": "_02 khoang dong bien, nghich bien tu do thi; _03 dau cua a va c; CLAUDE THEM 29/12/2026 - co Lan DUYET 29/12/2026"
   },
   {
     "id": "L10_C6_B16_TH097_SA_A",
     "content": "Nhận biết được các tính chất của hàm số bậc hai từ đồ thị.",
     "Loai": "Trả lời ngắn",
-    "Dang": "Đọc tính chất của hàm số bậc hai từ đồ thị"
+    "Dang": "Đọc tính chất của hàm số bậc hai từ đồ thị",
+    "ghi_chu": "_02 dau mut m cua khoang don dieu tu do thi; CLAUDE THEM 29/12/2026 - co Lan DUYET 29/12/2026"
+  },
+  {
+    "id": "L10_C6_B16_TH097_MC_B",
+    "content": "Nhận biết được các tính chất của hàm số bậc hai từ đồ thị.",
+    "Loai": "Trắc nghiệm nhiều lựa chọn",
+    "Dang": "Tìm hệ số b, c của hàm số bậc hai từ đồ thị",
+    "ghi_chu": "CLAUDE THEM 29/12/2026 - co Lan DUYET 29/12/2026"
+  },
+  {
+    "id": "L10_C6_B16_TH097_SA_B",
+    "content": "Nhận biết được các tính chất của hàm số bậc hai từ đồ thị.",
+    "Loai": "Trả lời ngắn",
+    "Dang": "Tìm hệ số b, c của hàm số bậc hai từ đồ thị",
+    "ghi_chu": "CLAUDE THEM 29/12/2026 - co Lan DUYET 29/12/2026"
   },
   {
     "id": "L10_C6_B16_VD098_MC_A",
     "content": "Vận dụng được hàm số bậc hai và đồ thị vào giải quyết một số bài toán thực tiễn.",
     "Loai": "Trắc nghiệm nhiều lựa chọn",
-    "Dang": "Bài toán cổng, cầu dạng Parabola"
+    "Dang": "Bài toán cổng, cầu dạng parabol",
+    "ghi_chu": "_02 cau treo; _03 cong parabol hoi nguoc chieu cao; CLAUDE THEM 29/12/2026 - co Lan DUYET 29/12/2026",
+    "boi_canh": [
+      "cong_parabol",
+      "cau_treo"
+    ]
   },
   {
     "id": "L10_C6_B16_VD098_TL_A",
     "content": "Vận dụng được hàm số bậc hai và đồ thị vào giải quyết một số bài toán thực tiễn.",
     "Loai": "Tự luận",
-    "Dang": "Bài toán thực tiễn về hàm số bậc hai"
+    "Dang": "Bài toán thực tiễn về hàm số bậc hai",
+    "boi_canh": "cong_parabol"
   },
   {
     "id": "L10_C6_B16_VD098_SA_A",
     "content": "Vận dụng được hàm số bậc hai và đồ thị vào giải quyết một số bài toán thực tiễn.",
     "Loai": "Trả lời ngắn",
-    "Dang": "Bài toán cổng, cầu dạng Parabola",
-    "ghi_chu": "CLAUDE THEM 28/09/2026 - co Lan kiem tra lai ID va mo ta"
+    "Dang": "Bài toán cổng, cầu dạng parabol",
+    "ghi_chu": "CLAUDE THEM 28/09/2026 - co Lan kiem tra lai ID va mo ta; _02 cau treo; _03 cong parabol hoi nguoc chieu cao; CLAUDE THEM 29/12/2026 - co Lan DUYET 29/12/2026",
+    "boi_canh": [
+      "cong_parabol",
+      "cau_treo"
+    ]
+  },
+  {
+    "id": "L10_C6_B16_VD098_MC_B",
+    "content": "Vận dụng được hàm số bậc hai và đồ thị vào giải quyết một số bài toán thực tiễn.",
+    "Loai": "Trắc nghiệm nhiều lựa chọn",
+    "Dang": "Tìm giá trị lớn nhất bằng hàm số bậc hai: rào vườn sát tường, độ cao quả bóng",
+    "ghi_chu": "CLAUDE THEM 29/12/2026 - co Lan DUYET 29/12/2026",
+    "boi_canh": [
+      "rao_vuon",
+      "qua_bong"
+    ]
+  },
+  {
+    "id": "L10_C6_B16_VD098_SA_B",
+    "content": "Vận dụng được hàm số bậc hai và đồ thị vào giải quyết một số bài toán thực tiễn.",
+    "Loai": "Trả lời ngắn",
+    "Dang": "Tìm giá trị lớn nhất bằng hàm số bậc hai: rào vườn sát tường, độ cao quả bóng",
+    "ghi_chu": "CLAUDE THEM 29/12/2026 - co Lan DUYET 29/12/2026",
+    "boi_canh": [
+      "rao_vuon",
+      "qua_bong"
+    ]
+  },
+  {
+    "id": "L10_C6_B16_VD098_MC_C",
+    "content": "Vận dụng được hàm số bậc hai và đồ thị vào giải quyết một số bài toán thực tiễn.",
+    "Loai": "Trắc nghiệm nhiều lựa chọn",
+    "Dang": "Tự lập hàm số bậc hai: giá vé để doanh thu lớn nhất",
+    "muc_do_dang": "VDC",
+    "ghi_chu": "CLAUDE THEM 29/12/2026 - co Lan DUYET 29/12/2026",
+    "boi_canh": "doanh_thu_ve"
+  },
+  {
+    "id": "L10_C6_B16_VD098_SA_C",
+    "content": "Vận dụng được hàm số bậc hai và đồ thị vào giải quyết một số bài toán thực tiễn.",
+    "Loai": "Trả lời ngắn",
+    "Dang": "Tự lập hàm số bậc hai: giá vé để doanh thu lớn nhất",
+    "muc_do_dang": "VDC",
+    "ghi_chu": "CLAUDE THEM 29/12/2026 - co Lan DUYET 29/12/2026",
+    "boi_canh": "doanh_thu_ve"
+  },
+  {
+    "id": "L10_C6_B16_VD098_TL_B",
+    "content": "Vận dụng được hàm số bậc hai và đồ thị vào giải quyết một số bài toán thực tiễn.",
+    "Loai": "Tự luận",
+    "Dang": "Tự lập hàm số bậc hai: giá vé để doanh thu lớn nhất, rào vườn sát tường",
+    "ghi_chu": "a) (VD) lap ham so, b) (VDC) gia tri lon nhat: _01 gia ve, _02 rao vuon; CLAUDE THEM 29/12/2026 - co Lan DUYET 29/12/2026",
+    "boi_canh": [
+      "doanh_thu_ve",
+      "rao_vuon"
+    ]
   },
   {
     "id": "L10_C6_B17_NB099_MC_A",
     "content": "Nhận biết được tam thức bậc hai.",
     "Loai": "Trắc nghiệm nhiều lựa chọn",
-    "Dang": "Nhận ra tam thức bậc hai"
+    "Dang": "Nhận ra tam thức bậc hai, hệ số và điều kiện của hệ số a",
+    "ghi_chu": "_02 doc he so a, b, c; _03 dieu kien cua m; CLAUDE THEM 29/12/2026 - co Lan DUYET 29/12/2026"
+  },
+  {
+    "id": "L10_C6_B17_NB099_SA_A",
+    "content": "Nhận biết được tam thức bậc hai.",
+    "Loai": "Trả lời ngắn",
+    "Dang": "Nhận ra tam thức bậc hai, hệ số và điều kiện của hệ số a",
+    "ghi_chu": "CLAUDE THEM 29/12/2026 - co Lan DUYET 29/12/2026"
+  },
+  {
+    "id": "L10_C6_B17_NB099_MC_B",
+    "content": "Nhận biết được tam thức bậc hai.",
+    "Loai": "Trắc nghiệm nhiều lựa chọn",
+    "Dang": "Biệt thức của tam thức bậc hai",
+    "ghi_chu": "CLAUDE THEM 29/12/2026 - co Lan DUYET 29/12/2026"
+  },
+  {
+    "id": "L10_C6_B17_NB099_SA_B",
+    "content": "Nhận biết được tam thức bậc hai.",
+    "Loai": "Trả lời ngắn",
+    "Dang": "Biệt thức của tam thức bậc hai",
+    "ghi_chu": "CLAUDE THEM 29/12/2026 - co Lan DUYET 29/12/2026"
+  },
+  {
+    "id": "L10_C6_B17_NB099_MC_C",
+    "content": "Nhận biết được tam thức bậc hai.",
+    "Loai": "Trắc nghiệm nhiều lựa chọn",
+    "Dang": "Nhận biết định lí về dấu của tam thức bậc hai (phát biểu đúng, sai)",
+    "ghi_chu": "CLAUDE THEM 29/12/2026 - co Lan DUYET 29/12/2026"
+  },
+  {
+    "id": "L10_C6_B17_NB099_SA_C",
+    "content": "Nhận biết được tam thức bậc hai.",
+    "Loai": "Trả lời ngắn",
+    "Dang": "Nhận biết định lí về dấu của tam thức bậc hai (phát biểu đúng, sai)",
+    "ghi_chu": "CLAUDE THEM 29/12/2026 - co Lan DUYET 29/12/2026"
   },
   {
     "id": "L10_C6_B17_TH100_MC_A",
     "content": "Xét được dấu của tam thức bậc hai.",
     "Loai": "Trắc nghiệm nhiều lựa chọn",
-    "Dang": "Xét dấu của tam thức bậc hai"
+    "Dang": "Xét dấu của tam thức bậc hai",
+    "ghi_chu": "_02 tam thuc luon duong (luon am); _03 cho bang xet dau chon tam thuc; CLAUDE THEM 29/12/2026 - co Lan DUYET 29/12/2026"
   },
   {
     "id": "L10_C6_B17_TH100_SA_A",
     "content": "Xét được dấu của tam thức bậc hai.",
     "Loai": "Trả lời ngắn",
-    "Dang": "Xét dấu của tam thức bậc hai"
+    "Dang": "Xét dấu của tam thức bậc hai",
+    "ghi_chu": "_02 am (duong) tren (m; n), tinh n - m; CLAUDE THEM 29/12/2026 - co Lan DUYET 29/12/2026"
+  },
+  {
+    "id": "L10_C6_B17_TH100_MC_B",
+    "content": "Xét được dấu của tam thức bậc hai.",
+    "Loai": "Trắc nghiệm nhiều lựa chọn",
+    "Dang": "Tìm tham số m để tam thức bậc hai luôn dương - luyện tập thêm",
+    "ghi_chu": "LUYEN TAP THEM - tham so m, muc VD, cao hon YCCD TH100 (SGK co bai tap); CLAUDE THEM 29/12/2026 - co Lan DUYET 29/12/2026",
+    "ngoai_yccd": true
+  },
+  {
+    "id": "L10_C6_B17_TH100_SA_B",
+    "content": "Xét được dấu của tam thức bậc hai.",
+    "Loai": "Trả lời ngắn",
+    "Dang": "Tìm tham số m để tam thức bậc hai luôn dương - luyện tập thêm",
+    "ghi_chu": "LUYEN TAP THEM - tham so m, muc VD, cao hon YCCD TH100 (SGK co bai tap); CLAUDE THEM 29/12/2026 - co Lan DUYET 29/12/2026",
+    "ngoai_yccd": true
   },
   {
     "id": "L10_C6_B17_TH101_MC_A",
     "content": "Giải được bất phương trình bậc hai một ẩn.",
     "Loai": "Trắc nghiệm nhiều lựa chọn",
-    "Dang": "Giải bất phương trình bậc hai một ẩn"
+    "Dang": "Giải bất phương trình bậc hai một ẩn",
+    "ghi_chu": "_02 vo nghiem / tap nghiem R; _03 phai chuyen ve; CLAUDE THEM 29/12/2026 - co Lan DUYET 29/12/2026"
   },
   {
     "id": "L10_C6_B17_TH101_SA_A",
     "content": "Giải được bất phương trình bậc hai một ẩn.",
     "Loai": "Trả lời ngắn",
-    "Dang": "Giải bất phương trình bậc hai một ẩn"
+    "Dang": "Giải bất phương trình bậc hai một ẩn",
+    "ghi_chu": "_02 nghiem nguyen lon nhat, nho nhat; _03 phai chuyen ve; CLAUDE THEM 29/12/2026 - co Lan DUYET 29/12/2026"
   },
   {
     "id": "L10_C6_B17_TH102_MC_A",
     "content": "Giải thích được khoảng nghiệm của bất phương trình bậc hai một ẩn dựa vào đồ thị của hàm số bậc hai tương ứng.",
     "Loai": "Trắc nghiệm nhiều lựa chọn",
-    "Dang": "Đọc tập nghiệm của bất phương trình bậc hai từ đồ thị"
+    "Dang": "Đọc tập nghiệm của bất phương trình bậc hai từ đồ thị",
+    "ghi_chu": "_02 do thi co luoi, khong cho cong thuc; _03 parabol tiep xuc hoac khong cat Ox; CLAUDE THEM 29/12/2026 - co Lan DUYET 29/12/2026"
   },
   {
     "id": "L10_C6_B17_TH102_SA_A",
     "content": "Giải thích được khoảng nghiệm của bất phương trình bậc hai một ẩn dựa vào đồ thị của hàm số bậc hai tương ứng.",
     "Loai": "Trả lời ngắn",
-    "Dang": "Đọc tập nghiệm của bất phương trình bậc hai từ đồ thị"
+    "Dang": "Đọc tập nghiệm của bất phương trình bậc hai từ đồ thị",
+    "ghi_chu": "_02 do thi co luoi, khong cho cong thuc; CLAUDE THEM 29/12/2026 - co Lan DUYET 29/12/2026"
   },
   {
     "id": "L10_C6_B17_VD103_MC_A",
     "content": "Vận dụng được bất phương trình bậc hai một ẩn vào giải quyết bài toán thực tiễn.",
     "Loai": "Trắc nghiệm nhiều lựa chọn",
-    "Dang": "Bài toán thực tiễn dẫn đến bất phương trình bậc hai"
+    "Dang": "Bài toán thực tiễn dẫn đến bất phương trình bậc hai",
+    "boi_canh": "qua_bong"
   },
   {
     "id": "L10_C6_B17_VD103_TL_A",
     "content": "Vận dụng được bất phương trình bậc hai một ẩn vào giải quyết bài toán thực tiễn.",
     "Loai": "Tự luận",
-    "Dang": "Bài toán thực tiễn về chiều cao, khoảng cách"
+    "Dang": "Bài toán thực tiễn về chiều cao, khoảng cách",
+    "boi_canh": "qua_bong"
   },
   {
     "id": "L10_C6_B17_VD103_SA_A",
     "content": "Vận dụng được bất phương trình bậc hai một ẩn vào giải quyết bài toán thực tiễn.",
     "Loai": "Trả lời ngắn",
     "Dang": "Bài toán thực tiễn dẫn đến bất phương trình bậc hai",
-    "ghi_chu": "CLAUDE THEM 28/09/2026 - co Lan kiem tra lai ID va mo ta"
+    "ghi_chu": "CLAUDE THEM 28/09/2026 - co Lan kiem tra lai ID va mo ta",
+    "boi_canh": "qua_bong"
+  },
+  {
+    "id": "L10_C6_B17_VD103_MC_B",
+    "content": "Vận dụng được bất phương trình bậc hai một ẩn vào giải quyết bài toán thực tiễn.",
+    "Loai": "Trắc nghiệm nhiều lựa chọn",
+    "Dang": "Kích thước mảnh vườn biết chu vi và diện tích tối thiểu",
+    "ghi_chu": "CLAUDE THEM 29/12/2026 - co Lan DUYET 29/12/2026",
+    "boi_canh": "manh_vuon_chu_vi"
+  },
+  {
+    "id": "L10_C6_B17_VD103_SA_B",
+    "content": "Vận dụng được bất phương trình bậc hai một ẩn vào giải quyết bài toán thực tiễn.",
+    "Loai": "Trả lời ngắn",
+    "Dang": "Kích thước mảnh vườn biết chu vi và diện tích tối thiểu",
+    "ghi_chu": "CLAUDE THEM 29/12/2026 - co Lan DUYET 29/12/2026",
+    "boi_canh": "manh_vuon_chu_vi"
+  },
+  {
+    "id": "L10_C6_B17_VD103_MC_C",
+    "content": "Vận dụng được bất phương trình bậc hai một ẩn vào giải quyết bài toán thực tiễn.",
+    "Loai": "Trắc nghiệm nhiều lựa chọn",
+    "Dang": "Khoảng giá bán để lợi nhuận không thấp hơn mức cho trước",
+    "muc_do_dang": "VDC",
+    "ghi_chu": "CLAUDE THEM 29/12/2026 - co Lan DUYET 29/12/2026",
+    "boi_canh": "gia_ban_banh"
+  },
+  {
+    "id": "L10_C6_B17_VD103_SA_C",
+    "content": "Vận dụng được bất phương trình bậc hai một ẩn vào giải quyết bài toán thực tiễn.",
+    "Loai": "Trả lời ngắn",
+    "Dang": "Khoảng giá bán để lợi nhuận không thấp hơn mức cho trước",
+    "muc_do_dang": "VDC",
+    "ghi_chu": "CLAUDE THEM 29/12/2026 - co Lan DUYET 29/12/2026",
+    "boi_canh": "gia_ban_banh"
+  },
+  {
+    "id": "L10_C6_B17_VD103_TL_B",
+    "content": "Vận dụng được bất phương trình bậc hai một ẩn vào giải quyết bài toán thực tiễn.",
+    "Loai": "Tự luận",
+    "Dang": "Kích thước mảnh vườn biết chu vi và diện tích tối thiểu",
+    "ghi_chu": "a) (VD) lap cong thuc loi nhuan, b) (VDC) khoang gia ban; CLAUDE THEM 29/12/2026 - co Lan DUYET 29/12/2026",
+    "boi_canh": "manh_vuon_chu_vi"
   },
   {
     "id": "L10_C6_B18_TH104_MC_A",
     "content": "Giải được phương trình chứa căn thức có dạng $\\sqrt{ax^2+bx+c}=\\sqrt{dx^2+ex+f}$.",
     "Loai": "Trắc nghiệm nhiều lựa chọn",
-    "Dang": "Giải phương trình dạng hai căn thức bằng nhau"
+    "Dang": "Giải phương trình dạng hai căn thức bằng nhau",
+    "ghi_chu": "_02 hai ve deu la tam thuc bac hai; _03 so nghiem; CLAUDE THEM 29/12/2026 - co Lan DUYET 29/12/2026"
   },
   {
     "id": "L10_C6_B18_TH104_SA_A",
     "content": "Giải được phương trình chứa căn thức có dạng $\\sqrt{ax^2+bx+c}=\\sqrt{dx^2+ex+f}$.",
     "Loai": "Trả lời ngắn",
-    "Dang": "Giải phương trình dạng hai căn thức bằng nhau"
+    "Dang": "Giải phương trình dạng hai căn thức bằng nhau",
+    "ghi_chu": "_02 nghiem lon nhat; _03 so nghiem; CLAUDE THEM 29/12/2026 - co Lan DUYET 29/12/2026"
   },
   {
     "id": "L10_C6_B18_TH105_MC_A",
     "content": "Giải được phương trình chứa căn thức có dạng $\\sqrt{ax^2+bx+c}=dx+e$.",
     "Loai": "Trắc nghiệm nhiều lựa chọn",
-    "Dang": "Giải phương trình dạng căn thức bằng nhị thức bậc nhất"
+    "Dang": "Giải phương trình dạng căn thức bằng nhị thức bậc nhất",
+    "ghi_chu": "_02 phai chuyen ve; _03 so nghiem; CLAUDE THEM 29/12/2026 - co Lan DUYET 29/12/2026"
   },
   {
     "id": "L10_C6_B18_TH105_SA_A",
     "content": "Giải được phương trình chứa căn thức có dạng $\\sqrt{ax^2+bx+c}=dx+e$.",
     "Loai": "Trả lời ngắn",
-    "Dang": "Giải phương trình dạng căn thức bằng nhị thức bậc nhất"
+    "Dang": "Giải phương trình dạng căn thức bằng nhị thức bậc nhất",
+    "ghi_chu": "_02 phai chuyen ve; CLAUDE THEM 29/12/2026 - co Lan DUYET 29/12/2026"
+  },
+  {
+    "id": "L10_C6_B18_TH105_MC_B",
+    "content": "Giải được phương trình chứa căn thức có dạng $\\sqrt{ax^2+bx+c}=dx+e$.",
+    "Loai": "Trắc nghiệm nhiều lựa chọn",
+    "Dang": "Chọn hệ tương đương với phương trình căn thức bằng nhị thức bậc nhất",
+    "ghi_chu": "CLAUDE THEM 29/12/2026 - co Lan DUYET 29/12/2026"
+  },
+  {
+    "id": "L10_C6_TH094_TH105_TL_A",
+    "content": "Lập được bảng biến thiên của hàm số bậc hai. | Giải được phương trình chứa căn thức có dạng $\\sqrt{ax^2+bx+c}=dx+e$.",
+    "Loai": "Tự luận",
+    "Dang": "Lập bảng biến thiên, tìm giá trị lớn nhất (nhỏ nhất) của hàm số bậc hai (a); giải phương trình căn thức bằng nhị thức (b)",
+    "cac_y": [
+      {
+        "y": "a",
+        "curriculum_id": "L10_C6_B16_TH094",
+        "muc_do": "TH"
+      },
+      {
+        "y": "b",
+        "curriculum_id": "L10_C6_B18_TH105",
+        "muc_do": "TH"
+      }
+    ],
+    "ghi_chu": "tu luan hai y hai don vi kien thuc cung chuong; CLAUDE THEM 29/12/2026 - co Lan DUYET 29/12/2026"
+  },
+  {
+    "id": "L10_C6_TH095_TH101_TL_A",
+    "content": "Vẽ được đồ thị hàm số bậc hai. | Giải được bất phương trình bậc hai một ẩn.",
+    "Loai": "Tự luận",
+    "Dang": "Vẽ đồ thị hàm số bậc hai (a); giải bất phương trình bậc hai (b)",
+    "cac_y": [
+      {
+        "y": "a",
+        "curriculum_id": "L10_C6_B16_TH095",
+        "muc_do": "TH"
+      },
+      {
+        "y": "b",
+        "curriculum_id": "L10_C6_B17_TH101",
+        "muc_do": "TH"
+      }
+    ],
+    "ghi_chu": "tu luan hai y hai don vi kien thuc cung chuong; CLAUDE THEM 29/12/2026 - co Lan DUYET 29/12/2026"
+  },
+  {
+    "id": "L10_C6_TH101_TH104_TL_A",
+    "content": "Giải được bất phương trình bậc hai một ẩn. | Giải được phương trình chứa căn thức có dạng $\\sqrt{ax^2+bx+c}=\\sqrt{dx^2+ex+f}$.",
+    "Loai": "Tự luận",
+    "Dang": "Giải bất phương trình bậc hai (a); giải phương trình hai căn thức bằng nhau (b)",
+    "cac_y": [
+      {
+        "y": "a",
+        "curriculum_id": "L10_C6_B17_TH101",
+        "muc_do": "TH"
+      },
+      {
+        "y": "b",
+        "curriculum_id": "L10_C6_B18_TH104",
+        "muc_do": "TH"
+      }
+    ],
+    "ghi_chu": "tu luan hai y hai don vi kien thuc cung chuong; CLAUDE THEM 29/12/2026 - co Lan DUYET 29/12/2026"
   },
   {
     "id": "L10_C6_TF_A",

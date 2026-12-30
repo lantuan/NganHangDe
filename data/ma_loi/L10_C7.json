@@ -1,0 +1,1318 @@
+{
+ "_meta": {
+  "mo_ta": "Bảng mã lỗi L10_C7 (Phương pháp toạ độ trong mặt phẳng) theo ĐƠN VỊ KIẾN THỨC. Mã đầy đủ = <mã năng lực CÓ mức>.<NN>; NN đếm riêng từng đơn vị (01,02,...). Mã chung .80-.96 xem CHUNG_TOAN.json; 98 = đọc đề chưa kĩ, 99 = bỏ trống, 00 = sai chưa xác định, 97 = hiếm gặp/ngưng. CLAUDE THEM 29/12/2026 (cô Lan giao) - cô Lan duyệt lại.",
+  "loai": {
+   "KN": "khái niệm",
+   "CT": "công thức",
+   "TT": "quy trình giải",
+   "TD": "tính toán/biến đổi/dấu",
+   "DK": "điều kiện/trường hợp",
+   "DC": "đọc đề/mô hình hóa",
+   "TB": "trình bày/lập luận"
+  },
+  "ma_chung": {
+   "00": "Sai, chưa xác định nguyên nhân",
+   "99": "Bỏ trống, không làm",
+   "98": {
+    "ten": "Đọc đề chưa kĩ (nhầm yêu cầu của đề)",
+    "mo_ta": "Học sinh chọn một khẳng định ĐÚNG khi đề hỏi khẳng định SAI (hoặc không đúng). Lỗi đọc yêu cầu, không gắn với một đơn vị kiến thức cụ thể.",
+    "vi_du_sai": "Đề hỏi 'khẳng định nào SAI' nhưng chọn khẳng định đúng.",
+    "nang_luc": "Giao tiếp toán học - đọc hiểu thông tin toán học trong văn bản viết (Chương trình môn Toán 2018, cấp THPT)",
+    "pham_chat": "Trách nhiệm",
+    "cach_sua": "Gạch chân từ khoá của yêu cầu (đúng / sai / không / khác vectơ đã cho) trước khi chọn đáp án; đọc lại yêu cầu sau khi chọn.",
+    "ghi_chu": "Không tính là hổng kiến thức của đơn vị; chỉ gán khi chắc chắn (chọn khẳng định đúng trong câu hỏi 'sai')."
+   },
+   "97": {
+    "ten": "Lỗi đã phân loại nhưng hiếm gặp (đã ngưng theo dữ liệu)",
+    "mo_ta": "Mã lỗi này đã được phân dạng nhưng qua nhiều lần làm bài không học sinh nào mắc nên đã ngưng (quy tắc 30 lần, 03/12/2026). Khác .00: .00 là sai CHƯA phân loại nguyên nhân.",
+    "cach_sua": "Xem lại phần kiến thức của đơn vị theo đáp án đúng và lời giải của câu.",
+    "ghi_chu": "Chỉ gán tự động cho mã đã có đánh dấu ngung trong bảng mã lỗi; không dùng cho lỗi chưa phân loại (dùng .00)."
+   }
+  }
+ },
+ "L10_C7_B19_106": {
+  "trang_thai": "da_ma_hoa",
+  "ten_don_vi": "Đơn vị 106 (Bài 19): Mô tả được phương trình tổng quát và phương trình tham số của đường thẳng trong mặt phẳng toạ độ.",
+  "ma_nang_luc": [
+   "L10_C7_B19_NB106"
+  ],
+  "ma": {
+   "01": {
+    "loai": "KN",
+    "ten": "Nhầm vectơ pháp tuyến với vectơ chỉ phương",
+    "mo_ta": "Lấy hệ số của $x$, $y$ làm vectơ chỉ phương, hoặc lấy hệ số của $t$ làm vectơ pháp tuyến.",
+    "cach_sua": "$ax + by + c = 0$ có vectơ pháp tuyến $\\left(a; b\\right)$, vectơ chỉ phương $\\left(-b; a\\right)$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "02": {
+    "loai": "TD",
+    "ten": "Đổi chỗ hai toạ độ",
+    "mo_ta": "Viết $\\left(b; a\\right)$ thay cho $\\left(a; b\\right)$.",
+    "cach_sua": "Hệ số của $x$ là hoành độ, hệ số của $y$ là tung độ.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "03": {
+    "loai": "KN",
+    "ten": "Nhầm toạ độ điểm với toạ độ vectơ trong phương trình tham số",
+    "mo_ta": "Lấy số hạng tự do làm vectơ chỉ phương, hoặc lấy hệ số của $t$ làm toạ độ điểm.",
+    "cach_sua": "$x = x_0 + u_1t$, $y = y_0 + u_2t$: điểm là $\\left(x_0; y_0\\right)$, vectơ chỉ phương là $\\left(u_1; u_2\\right)$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "04": {
+    "loai": "KN",
+    "ten": "Nhận sai dạng phương trình đường thẳng",
+    "mo_ta": "Chọn phương trình chứa $x^2$, $xy$, $\\dfrac{1}{x}$; nhầm phương trình tổng quát với phương trình tham số.",
+    "cach_sua": "Phương trình tổng quát có dạng $ax + by + c = 0$ với $a$, $b$ không đồng thời bằng $0$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "05": {
+    "loai": "TT",
+    "ten": "Không thay toạ độ để kiểm tra điểm thuộc đường thẳng",
+    "mo_ta": "Kết luận theo cảm tính.",
+    "cach_sua": "Thay toạ độ điểm vào phương trình: hai vế bằng nhau thì điểm thuộc đường thẳng.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "07": {
+    "loai": "CT",
+    "ten": "Quên chia khi tính toạ độ trung điểm, trọng tâm",
+    "mo_ta": "Lấy tổng toạ độ các điểm.",
+    "cach_sua": "Trung điểm chia cho $2$, trọng tâm chia cho $3$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   }
+  }
+ },
+ "L10_C7_B19_107": {
+  "trang_thai": "da_ma_hoa",
+  "ten_don_vi": "Đơn vị 107 (Bài 19): Lập được phương trình đường thẳng trong mặt phẳng toạ độ khi biết các yếu tố xác định đường thẳng đó.",
+  "ma_nang_luc": [
+   "L10_C7_B19_TH107",
+   "L10_C7_B19_VD107"
+  ],
+  "ma": {
+   "01": {
+    "loai": "KN",
+    "ten": "Dùng vectơ chỉ phương làm vectơ pháp tuyến",
+    "mo_ta": "Lấy toạ độ của $\\overrightarrow{AB}$ hoặc $\\overrightarrow{u}$ làm hệ số $a$, $b$.",
+    "cach_sua": "Có $\\overrightarrow{u} = \\left(u_1; u_2\\right)$ thì $\\overrightarrow{n} = \\left(u_2; -u_1\\right)$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "02": {
+    "loai": "TD",
+    "ten": "Đổi chỗ toạ độ nhưng xử lí dấu sai",
+    "mo_ta": "Từ $\\left(u_1; u_2\\right)$ viết $\\left(u_2; u_1\\right)$, hoặc đổi dấu một toạ độ khi không cần.",
+    "cach_sua": "Đổi chỗ hai toạ độ rồi đổi dấu đúng một toạ độ.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "03": {
+    "loai": "TD",
+    "ten": "Đổi chỗ hai hệ số $a$, $b$",
+    "mo_ta": "Viết $bx + ay + c = 0$.",
+    "cach_sua": "Hoành độ của vectơ pháp tuyến đi với $x$, tung độ đi với $y$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "04": {
+    "loai": "TT",
+    "ten": "Thay toạ độ của điểm không thuộc đường thẳng",
+    "mo_ta": "Tính $c$ bằng điểm khác.",
+    "cach_sua": "Chỉ thay toạ độ của điểm mà đường thẳng đi qua.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "05": {
+    "loai": "KN",
+    "ten": "Nhầm đường cao, đường trung tuyến, đường trung trực",
+    "mo_ta": "Lập phương trình của đường này khi đề hỏi đường kia.",
+    "cach_sua": "Đường cao: qua đỉnh, vuông góc với cạnh đối. Trung tuyến: qua đỉnh và trung điểm. Trung trực: qua trung điểm, vuông góc.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "06": {
+    "loai": "CT",
+    "ten": "Quên hệ số $\\dfrac{1}{2}$ khi tính diện tích tam giác",
+    "mo_ta": "Lấy tích đáy và chiều cao, hoặc chia thêm một lần nữa.",
+    "cach_sua": "$S = \\dfrac{1}{2} \\cdot$ đáy $\\cdot$ chiều cao.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "07": {
+    "loai": "DC",
+    "ten": "Nhầm các hệ số với nhau",
+    "mo_ta": "Hỏi hệ số này lại trả lời hệ số khác.",
+    "cach_sua": "Viết phương trình hoàn chỉnh rồi đối chiếu với dạng đề cho.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "08": {
+    "loai": "CT",
+    "ten": "Đặt sai mẫu trong phương trình theo đoạn chắn",
+    "mo_ta": "Quy đồng sai nên đổi chỗ hai hệ số.",
+    "cach_sua": "Đường thẳng qua $\\left(p; 0\\right)$, $\\left(0; q\\right)$: $\\dfrac{x}{p} + \\dfrac{y}{q} = 1$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "09": {
+    "loai": "KN",
+    "ten": "Đổi chỗ điểm và vectơ chỉ phương trong phương trình tham số",
+    "mo_ta": "Viết toạ độ vectơ vào vị trí của điểm.",
+    "cach_sua": "$x = x_0 + u_1t$: số đứng riêng là toạ độ điểm, hệ số của $t$ là toạ độ vectơ.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "10": {
+    "loai": "CT",
+    "ten": "Cộng hai độ dài theo hai trục",
+    "mo_ta": "Lấy $\\left|x\\right| + \\left|y\\right|$ làm độ dài hoặc diện tích.",
+    "cach_sua": "Độ dài đoạn thẳng là $\\sqrt{x^2 + y^2}$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "11": {
+    "loai": "KN",
+    "ten": "Suy sai loại góc từ dấu của tích vô hướng",
+    "mo_ta": "Nhầm góc nhọn với góc tù.",
+    "cach_sua": "Tích vô hướng dương: góc nhọn; bằng $0$: góc vuông; âm: góc tù.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "12": {
+    "loai": "KN",
+    "ten": "Viết sai điều kiện hình bình hành",
+    "mo_ta": "Dùng $\\overrightarrow{AD} = \\overrightarrow{CB}$.",
+    "cach_sua": "$ABCD$ là hình bình hành khi $\\overrightarrow{AD} = \\overrightarrow{BC}$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   }
+  }
+ },
+ "L10_C7_B19_108": {
+  "trang_thai": "da_ma_hoa",
+  "ten_don_vi": "Đơn vị 108 (Bài 19): Giải thích được mối liên hệ giữa đồ thị hàm số bậc nhất và đường thẳng trong mặt phẳng toạ độ.",
+  "ma_nang_luc": [
+   "L10_C7_B19_TH108"
+  ],
+  "ma": {
+   "01": {
+    "loai": "TD",
+    "ten": "Quên đổi dấu khi chuyển về dạng $y = kx + m$",
+    "mo_ta": "Hệ số góc bị sai dấu.",
+    "cach_sua": "Từ $ax + by + c = 0$ với $b \\ne 0$: $k = -\\dfrac{a}{b}$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "02": {
+    "loai": "TD",
+    "ten": "Sai dấu tung độ gốc",
+    "mo_ta": "Chuyển vế số hạng tự do mà không đổi dấu.",
+    "cach_sua": "$m = -\\dfrac{c}{b}$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "03": {
+    "loai": "KN",
+    "ten": "Nhầm hệ số góc với hệ số khác",
+    "mo_ta": "Lấy tung độ gốc làm hệ số góc, hoặc đặt $k$ nhầm chỗ.",
+    "cach_sua": "Trong $y = kx + m$, $k$ đứng trước $x$ là hệ số góc.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "04": {
+    "loai": "TT",
+    "ten": "Chưa chia cho hệ số của $y$",
+    "mo_ta": "Lấy ngay hệ số của $x$ làm hệ số góc.",
+    "cach_sua": "Phải đưa về dạng $y = \\ldots$ trước khi đọc hệ số góc.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   }
+  }
+ },
+ "L10_C7_B20_109": {
+  "trang_thai": "da_ma_hoa",
+  "ten_don_vi": "Đơn vị 109 (Bài 20): Thiết lập được điều kiện để hai đường thẳng cắt nhau, song song, trùng nhau, vuông góc với nhau bằng phương pháp toạ độ.",
+  "ma_nang_luc": [
+   "L10_C7_B20_TH109",
+   "L10_C7_B20_VD109"
+  ],
+  "ma": {
+   "01": {
+    "loai": "KN",
+    "ten": "Nhầm điều kiện song song với vuông góc",
+    "mo_ta": "Hai vectơ pháp tuyến cùng phương mà kết luận vuông góc, hoặc ngược lại.",
+    "cach_sua": "Song song: hai vectơ pháp tuyến cùng phương. Vuông góc: tích vô hướng bằng $0$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "02": {
+    "loai": "DK",
+    "ten": "Không phân biệt song song, trùng nhau, cắt nhau",
+    "mo_ta": "Chỉ xét hai hệ số đầu, quên so với $c$.",
+    "cach_sua": "$\\dfrac{a_1}{a_2} = \\dfrac{b_1}{b_2} \\ne \\dfrac{c_1}{c_2}$: song song; cả ba tỉ số bằng nhau: trùng nhau.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "03": {
+    "loai": "TD",
+    "ten": "Đổi chỗ hệ số mà quên đổi dấu",
+    "mo_ta": "Cho rằng $\\left(b; a\\right)$ vuông góc (cùng phương) với $\\left(a; b\\right)$.",
+    "cach_sua": "Vectơ vuông góc với $\\left(a; b\\right)$ là $\\left(b; -a\\right)$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "04": {
+    "loai": "DC",
+    "ten": "Nhầm hoành độ với tung độ của giao điểm",
+    "mo_ta": "Đổi chỗ $x$ và $y$.",
+    "cach_sua": "Giải hệ được $x$, $y$ rồi viết $\\left(x; y\\right)$ đúng thứ tự.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "05": {
+    "loai": "TT",
+    "ten": "Dừng ở toạ độ giao điểm",
+    "mo_ta": "Chưa thay giao điểm vào phương trình chứa $m$.",
+    "cach_sua": "Tìm giao điểm của $d_1$, $d_2$ rồi thay vào $d_3$ để tìm $m$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "06": {
+    "loai": "TT",
+    "ten": "Lấy ngay hệ số làm giá trị tham số",
+    "mo_ta": "Chưa lập phương trình ẩn $m$.",
+    "cach_sua": "Viết điều kiện song song (vuông góc) thành phương trình ẩn $m$ rồi giải.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "07": {
+    "loai": "TT",
+    "ten": "Không thay toạ độ điểm khi tìm hệ số tự do",
+    "mo_ta": "Phương trình đúng phương nhưng không đi qua điểm đã cho.",
+    "cach_sua": "Thay toạ độ điểm vào $ax + by + m = 0$ để tìm $m$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "09": {
+    "loai": "TT",
+    "ten": "Không so sánh tỉ số các hệ số",
+    "mo_ta": "Kết luận sai vị trí tương đối giữa cắt nhau và song song (trùng nhau).",
+    "cach_sua": "Tính $a_1b_2 - a_2b_1$: khác $0$ thì cắt nhau.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   }
+  }
+ },
+ "L10_C7_B20_110": {
+  "trang_thai": "da_ma_hoa",
+  "ten_don_vi": "Đơn vị 110 (Bài 20): Tính được khoảng cách từ một điểm đến một đường thẳng bằng phương pháp toạ độ.",
+  "ma_nang_luc": [
+   "L10_C7_B20_TH110"
+  ],
+  "ma": {
+   "01": {
+    "loai": "CT",
+    "ten": "Quên chia cho $\\sqrt{a^2 + b^2}$",
+    "mo_ta": "Chỉ tính tử số.",
+    "cach_sua": "$d\\left(M, \\Delta\\right) = \\dfrac{\\left|ax_0 + by_0 + c\\right|}{\\sqrt{a^2 + b^2}}$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "02": {
+    "loai": "CT",
+    "ten": "Quên lấy căn ở mẫu",
+    "mo_ta": "Chia cho $a^2 + b^2$.",
+    "cach_sua": "Mẫu số là $\\sqrt{a^2 + b^2}$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "04": {
+    "loai": "DK",
+    "ten": "Quên dấu giá trị tuyệt đối",
+    "mo_ta": "Kết quả có thể âm.",
+    "cach_sua": "Khoảng cách luôn không âm nên tử số phải lấy giá trị tuyệt đối.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "05": {
+    "loai": "TD",
+    "ten": "Cộng hai hệ số tự do thay vì trừ",
+    "mo_ta": "Tính $\\left|c_1 + c_2\\right|$.",
+    "cach_sua": "Hai đường thẳng $ax + by + c_1 = 0$, $ax + by + c_2 = 0$ cách nhau $\\dfrac{\\left|c_1 - c_2\\right|}{\\sqrt{a^2 + b^2}}$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "07": {
+    "loai": "KN",
+    "ten": "Nhầm bán kính với đường kính",
+    "mo_ta": "Lấy hai lần khoảng cách làm bán kính.",
+    "cach_sua": "Đường thẳng tiếp xúc với đường tròn thì khoảng cách từ tâm bằng bán kính.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "08": {
+    "loai": "KN",
+    "ten": "Nhầm hình chiếu với hình đối xứng",
+    "mo_ta": "Lấy hình chiếu (hoặc đường đi qua điểm) thay cho hình đối xứng.",
+    "cach_sua": "Hình chiếu là trung điểm của đoạn nối điểm và điểm đối xứng.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "09": {
+    "loai": "DK",
+    "ten": "Bỏ sót một trường hợp của giá trị tuyệt đối",
+    "mo_ta": "Chỉ tìm được một nghiệm.",
+    "cach_sua": "$\\left|A\\right| = k$ với $k > 0$ có hai trường hợp $A = k$ và $A = -k$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   }
+  }
+ },
+ "L10_C7_B20_111": {
+  "trang_thai": "da_ma_hoa",
+  "ten_don_vi": "Đơn vị 111 (Bài 20): Tính được góc giữa hai đường thẳng bằng phương pháp toạ độ.",
+  "ma_nang_luc": [
+   "L10_C7_B20_TH111"
+  ],
+  "ma": {
+   "02": {
+    "loai": "KN",
+    "ten": "Nhầm côsin với sin",
+    "mo_ta": "Lấy $\\sqrt{1 - \\cos^2\\varphi}$ hoặc dùng nhầm toạ độ.",
+    "cach_sua": "$\\cos\\varphi = \\dfrac{\\left|a_1a_2 + b_1b_2\\right|}{\\sqrt{a_1^2 + b_1^2} \\cdot \\sqrt{a_2^2 + b_2^2}}$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "03": {
+    "loai": "CT",
+    "ten": "Lấy $1$ trừ côsin",
+    "mo_ta": "Nhớ sai liên hệ giữa sin và côsin.",
+    "cach_sua": "$\\sin^2\\varphi + \\cos^2\\varphi = 1$; đề hỏi côsin thì tính trực tiếp bằng công thức.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   }
+  }
+ },
+ "L10_C7_B21_112": {
+  "trang_thai": "da_ma_hoa",
+  "ten_don_vi": "Đơn vị 112 (Bài 21): Lập được phương trình đường tròn khi biết tâm và bán kính.",
+  "ma_nang_luc": [
+   "L10_C7_B21_TH112"
+  ],
+  "ma": {
+   "01": {
+    "loai": "TD",
+    "ten": "Sai dấu toạ độ tâm",
+    "mo_ta": "Viết $\\left(x + a\\right)^2 + \\left(y + b\\right)^2$ cho tâm $\\left(a; b\\right)$.",
+    "cach_sua": "Tâm $I\\left(a; b\\right)$ thì phương trình là $\\left(x - a\\right)^2 + \\left(y - b\\right)^2 = R^2$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "02": {
+    "loai": "CT",
+    "ten": "Không bình phương bán kính",
+    "mo_ta": "Vế phải ghi $R$.",
+    "cach_sua": "Vế phải là $R^2$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "03": {
+    "loai": "TD",
+    "ten": "Đổi chỗ hai toạ độ của tâm",
+    "mo_ta": "Viết $\\left(x - b\\right)^2 + \\left(y - a\\right)^2$.",
+    "cach_sua": "Hoành độ của tâm đi với $x$, tung độ đi với $y$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "04": {
+    "loai": "KN",
+    "ten": "Lấy đường kính thay cho bán kính",
+    "mo_ta": "Vế phải là bình phương của đường kính, hoặc chia thiếu.",
+    "cach_sua": "$R = \\dfrac{AB}{2}$ nên $R^2 = \\dfrac{AB^2}{4}$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "05": {
+    "loai": "CT",
+    "ten": "Tính sai khoảng cách từ tâm đến điểm",
+    "mo_ta": "Cộng hai giá trị tuyệt đối thay vì cộng bình phương.",
+    "cach_sua": "$R^2 = \\left(x_M - a\\right)^2 + \\left(y_M - b\\right)^2$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "06": {
+    "loai": "KN",
+    "ten": "Nhầm tâm với điểm thuộc đường tròn",
+    "mo_ta": "Dùng toạ độ điểm đi qua làm tâm.",
+    "cach_sua": "Đọc kĩ đề: điểm nào là tâm, điểm nào thuộc đường tròn.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "07": {
+    "loai": "CT",
+    "ten": "Quên chia $2$ khi tính toạ độ tâm",
+    "mo_ta": "Lấy tổng toạ độ hai đầu đường kính.",
+    "cach_sua": "Tâm là trung điểm của đường kính: chia tổng toạ độ cho $2$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "08": {
+    "loai": "TD",
+    "ten": "Nhân đôi thay vì bình phương",
+    "mo_ta": "Lấy $2R$ thay cho $R^2$.",
+    "cach_sua": "$R^2 = R \\cdot R$, khác $2R$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   }
+  }
+ },
+ "L10_C7_B21_113": {
+  "trang_thai": "da_ma_hoa",
+  "ten_don_vi": "Đơn vị 113 (Bài 21): Lập được phương trình đường tròn khi biết toạ độ ba điểm thuộc đường tròn.",
+  "ma_nang_luc": [
+   "L10_C7_B21_VD113"
+  ],
+  "ma": {
+   "01": {
+    "loai": "TD",
+    "ten": "Sai dấu toạ độ tâm",
+    "mo_ta": "Lấy $\\left(-a; -b\\right)$ làm tâm.",
+    "cach_sua": "Đối chiếu với $\\left(x - a\\right)^2 + \\left(y - b\\right)^2 = R^2$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "02": {
+    "loai": "CT",
+    "ten": "Quên chia $2$ khi tính toạ độ tâm",
+    "mo_ta": "Lấy tổng toạ độ hai đầu đường kính làm tâm.",
+    "cach_sua": "Tâm là trung điểm của đường kính.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "03": {
+    "loai": "KN",
+    "ten": "Lấy đường kính thay cho bán kính",
+    "mo_ta": "Dùng độ dài $AB$ làm $R$.",
+    "cach_sua": "Tam giác vuông: tâm là trung điểm cạnh huyền, $R$ bằng nửa cạnh huyền.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "04": {
+    "loai": "TD",
+    "ten": "Đổi chỗ hai toạ độ của tâm",
+    "mo_ta": "Viết nhầm thứ tự $a$, $b$.",
+    "cach_sua": "Hoành độ đi với $x$, tung độ đi với $y$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "05": {
+    "loai": "CT",
+    "ten": "Cộng hai cạnh thay cho định lí Pythagore",
+    "mo_ta": "Tính $R = \\left|p\\right| + \\left|q\\right|$.",
+    "cach_sua": "$R = \\sqrt{p^2 + q^2}$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "06": {
+    "loai": "TT",
+    "ten": "Quên khai căn",
+    "mo_ta": "Lấy $R^2$ làm bán kính.",
+    "cach_sua": "Sau khi có $R^2$ phải lấy căn bậc hai.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "08": {
+    "loai": "TT",
+    "ten": "Tính thiếu số hạng của kết quả",
+    "mo_ta": "Dừng ở $a + b$ hoặc $R$.",
+    "cach_sua": "Đọc lại biểu thức đề hỏi rồi thay đủ các giá trị.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   }
+  }
+ },
+ "L10_C7_B21_114": {
+  "trang_thai": "da_ma_hoa",
+  "ten_don_vi": "Đơn vị 114 (Bài 21): Lập được phương trình đường tròn khi biết các điều kiện không trực tiếp cho trước",
+  "ma_nang_luc": [
+   "L10_C7_B21_VD114"
+  ],
+  "ma": {
+   "01": {
+    "loai": "TD",
+    "ten": "Sai dấu toạ độ tâm",
+    "mo_ta": "Viết sai dấu trong $\\left(x - a\\right)^2 + \\left(y - b\\right)^2$, hoặc trừ $a$, $b$ khi tính tổng.",
+    "cach_sua": "Tâm $I\\left(a; b\\right)$ thì viết $x - a$, $y - b$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "02": {
+    "loai": "CT",
+    "ten": "Không bình phương bán kính",
+    "mo_ta": "Vế phải ghi $R$.",
+    "cach_sua": "Vế phải là $R^2$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "04": {
+    "loai": "TD",
+    "ten": "Đổi chỗ hai toạ độ của tâm",
+    "mo_ta": "Viết nhầm thứ tự $a$, $b$.",
+    "cach_sua": "Hoành độ đi với $x$, tung độ đi với $y$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "06": {
+    "loai": "KN",
+    "ten": "Nhầm tâm với điểm thuộc đường tròn",
+    "mo_ta": "Lấy điểm $A$ làm tâm.",
+    "cach_sua": "Tâm cách đều các điểm của đường tròn, phải tìm từ điều kiện $IA = IB$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "07": {
+    "loai": "CT",
+    "ten": "Tính thiếu khoảng cách từ tâm đến tiếp tuyến",
+    "mo_ta": "Chỉ lấy tử số hoặc chỉ lấy mẫu số.",
+    "cach_sua": "$R = \\dfrac{\\left|ua + vb + c\\right|}{\\sqrt{u^2 + v^2}}$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "08": {
+    "loai": "TT",
+    "ten": "Tính thiếu số hạng hoặc nhân đôi thay vì bình phương",
+    "mo_ta": "Kết quả chưa đủ theo đề hỏi.",
+    "cach_sua": "Đọc lại biểu thức đề hỏi; $R^2 = R \\cdot R$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "09": {
+    "loai": "TT",
+    "ten": "Lấy $R^2$ làm bán kính",
+    "mo_ta": "Bình phương thừa.",
+    "cach_sua": "Đề hỏi bán kính thì trả lời $R$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   }
+  }
+ },
+ "L10_C7_B21_115": {
+  "trang_thai": "da_ma_hoa",
+  "ten_don_vi": "Đơn vị 115 (Bài 21): Xác định được tâm và bán kính của đường tròn từ phương trình cho trước.",
+  "ma_nang_luc": [
+   "L10_C7_B21_TH115"
+  ],
+  "ma": {
+   "01": {
+    "loai": "TD",
+    "ten": "Sai dấu toạ độ tâm",
+    "mo_ta": "Đọc $\\left(x - a\\right)^2$ mà lấy $-a$; quên đổi dấu ở dạng khai triển.",
+    "cach_sua": "$x^2 + y^2 - 2ax - 2by + c = 0$ có tâm $I\\left(a; b\\right)$: lấy hệ số chia cho $-2$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "02": {
+    "loai": "TT",
+    "ten": "Quên khai căn",
+    "mo_ta": "Lấy $R^2$ làm bán kính hoặc lấy $OI^2$ làm khoảng cách.",
+    "cach_sua": "$R = \\sqrt{a^2 + b^2 - c}$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "03": {
+    "loai": "TT",
+    "ten": "Quên chia $2$ khi tìm tâm",
+    "mo_ta": "Lấy ngay hệ số của $x$, $y$ làm toạ độ tâm.",
+    "cach_sua": "Hệ số của $x$ là $-2a$ nên $a$ bằng hệ số chia cho $-2$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "04": {
+    "loai": "DK",
+    "ten": "Quên điều kiện $a^2 + b^2 - c > 0$",
+    "mo_ta": "Thấy hệ số của $x^2$, $y^2$ bằng nhau đã kết luận là đường tròn.",
+    "cach_sua": "Phải kiểm tra $a^2 + b^2 - c > 0$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "05": {
+    "loai": "KN",
+    "ten": "Không để ý hệ số của $x^2$ và $y^2$",
+    "mo_ta": "Nhận cả phương trình có hai hệ số khác nhau.",
+    "cach_sua": "Phương trình đường tròn có hệ số của $x^2$ và $y^2$ bằng nhau.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "06": {
+    "loai": "DK",
+    "ten": "Đếm thừa giá trị ở biên",
+    "mo_ta": "Lấy cả giá trị làm dấu bằng xảy ra.",
+    "cach_sua": "Điều kiện là bất đẳng thức ngặt nên phải bỏ giá trị ở biên.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "07": {
+    "loai": "KN",
+    "ten": "Nhầm bán kính với đường kính",
+    "mo_ta": "Lấy $R$ làm đường kính.",
+    "cach_sua": "Đường kính bằng $2R$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "08": {
+    "loai": "DC",
+    "ten": "Lấy toạ độ của tâm làm bán kính",
+    "mo_ta": "Trả lời $\\left|a\\right|$ hoặc $\\left|b\\right|$.",
+    "cach_sua": "Đề hỏi bán kính thì tính $\\sqrt{a^2 + b^2 - c}$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "09": {
+    "loai": "TT",
+    "ten": "Không tính đủ để kết luận",
+    "mo_ta": "Bỏ sót $R$ trong tổng, hoặc không thay toạ độ điểm vào phương trình.",
+    "cach_sua": "Thay toạ độ điểm vào phương trình; đọc lại biểu thức đề hỏi.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "10": {
+    "loai": "KN",
+    "ten": "Kết luận sai vị trí của điểm so với đường tròn",
+    "mo_ta": "Nhầm trong với ngoài.",
+    "cach_sua": "Điểm $M$ nằm trong khi $IM < R$, nằm ngoài khi $IM > R$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "11": {
+    "loai": "DC",
+    "ten": "Nhầm vai trò của hai trục",
+    "mo_ta": "Nhầm khoảng cách đến $Ox$ với khoảng cách đến $Oy$.",
+    "cach_sua": "$d\\left(I, Ox\\right) = \\left|y_I\\right|$, $d\\left(I, Oy\\right) = \\left|x_I\\right|$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "13": {
+    "loai": "TT",
+    "ten": "Quên cộng (trừ) bán kính",
+    "mo_ta": "Lấy ngay $IN$ hoặc $R$ làm khoảng cách lớn nhất, nhỏ nhất.",
+    "cach_sua": "$N$ nằm ngoài đường tròn: lớn nhất là $IN + R$, nhỏ nhất là $IN - R$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   }
+  }
+ },
+ "L10_C7_B21_116": {
+  "trang_thai": "da_ma_hoa",
+  "ten_don_vi": "Đơn vị 116 (Bài 21): Lập được phương trình tiếp tuyến của đường tròn khi biết toạ độ tiếp điểm.",
+  "ma_nang_luc": [
+   "L10_C7_B21_TH116"
+  ],
+  "ma": {
+   "01": {
+    "loai": "KN",
+    "ten": "Lấy $\\overrightarrow{IM}$ làm vectơ chỉ phương của tiếp tuyến",
+    "mo_ta": "Viết phương trình đường thẳng $IM$.",
+    "cach_sua": "Tiếp tuyến tại $M$ vuông góc với $IM$ nên $\\overrightarrow{IM}$ là vectơ pháp tuyến.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "02": {
+    "loai": "TT",
+    "ten": "Thay toạ độ của tâm thay vì tiếp điểm",
+    "mo_ta": "Đường thẳng đi qua tâm.",
+    "cach_sua": "Tiếp tuyến đi qua tiếp điểm $M$ nên thay toạ độ của $M$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "04": {
+    "loai": "TT",
+    "ten": "Không thay toạ độ tiếp điểm khi tìm hệ số tự do",
+    "mo_ta": "Lấy tổng hai hệ số.",
+    "cach_sua": "Thay toạ độ $M$ vào $px + qy + c = 0$ để tìm $c$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "05": {
+    "loai": "KN",
+    "ten": "Không so sánh khoảng cách từ tâm với bán kính",
+    "mo_ta": "Kết luận sai vị trí của điểm, đường thẳng với đường tròn.",
+    "cach_sua": "Tiếp xúc khi $d = R$, cắt khi $d < R$, không có điểm chung khi $d > R$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "06": {
+    "loai": "KN",
+    "ten": "Lấy bán kính thay cho đường kính",
+    "mo_ta": "Dây cung đi qua tâm mà tính bằng $R$.",
+    "cach_sua": "Dây cung đi qua tâm là đường kính, dài $2R$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "07": {
+    "loai": "CT",
+    "ten": "Dùng sai công thức trung điểm",
+    "mo_ta": "Lấy sai toạ độ đầu mút còn lại của đường kính.",
+    "cach_sua": "$I$ là trung điểm của $MN$ nên $x_N = 2x_I - x_M$, $y_N = 2y_I - y_M$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "03": {
+    "loai": "TD",
+    "ten": "Đổi chỗ hai hệ số của tiếp tuyến",
+    "mo_ta": "Viết nhầm thứ tự toạ độ của vectơ pháp tuyến.",
+    "cach_sua": "$\\overrightarrow{IM} = \\left(x_M - a; y_M - b\\right)$: hoành độ đi với $x$, tung độ đi với $y$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   }
+  }
+ },
+ "L10_C7_B21_117": {
+  "trang_thai": "da_ma_hoa",
+  "ten_don_vi": "Đơn vị 117 (Bài 21): Vận dụng được kiến thức về phương trình đường tròn để giải một số bài toán liên quan đến thực tiễn.",
+  "ma_nang_luc": [
+   "L10_C7_B21_VD117"
+  ],
+  "ma": {
+   "01": {
+    "loai": "DC",
+    "ten": "Xác định sai tâm của đường tròn trong bài toán thực tế",
+    "mo_ta": "Lấy điểm khác làm tâm, hoặc đặt tâm sai trục.",
+    "cach_sua": "Vẽ hệ trục, đánh dấu tâm rồi mới viết phương trình.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "02": {
+    "loai": "DC",
+    "ten": "Bỏ quên khoảng cách từ mặt đất đến điểm thấp nhất",
+    "mo_ta": "Lấy bán kính làm độ cao của tâm.",
+    "cach_sua": "Độ cao của tâm bằng bán kính cộng độ cao của điểm thấp nhất.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "03": {
+    "loai": "CT",
+    "ten": "Ghi sai vế phải của phương trình đường tròn",
+    "mo_ta": "Dùng $R$ hoặc số khác thay cho $R^2$.",
+    "cach_sua": "Vế phải là bình phương bán kính.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "04": {
+    "loai": "TT",
+    "ten": "Lấy nửa dây cung làm cả dây cung",
+    "mo_ta": "Quên nhân đôi.",
+    "cach_sua": "Dây cung dài $2\\sqrt{R^2 - d^2}$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "05": {
+    "loai": "KN",
+    "ten": "Lấy khoảng cách hoặc đường kính làm độ dài dây cung",
+    "mo_ta": "Không dùng tam giác vuông.",
+    "cach_sua": "Nửa dây cung bằng $\\sqrt{R^2 - d^2}$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "06": {
+    "loai": "KN",
+    "ten": "Không so sánh khoảng cách với bán kính",
+    "mo_ta": "Kết luận sai vị trí của đường thẳng, điểm với đường tròn.",
+    "cach_sua": "So sánh khoảng cách từ tâm với $R$ rồi mới kết luận.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "08": {
+    "loai": "DK",
+    "ten": "Lấy cả hai vị trí tiếp xúc",
+    "mo_ta": "Đếm thừa hai giá trị của $m$.",
+    "cach_sua": "Cắt tại hai điểm phân biệt thì $d < R$, không lấy dấu bằng.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "09": {
+    "loai": "KN",
+    "ten": "Nhầm vectơ pháp tuyến với vectơ chỉ phương",
+    "mo_ta": "Đọc sai vectơ từ phương trình tổng quát của con đường.",
+    "cach_sua": "$ax + by + c = 0$ có vectơ pháp tuyến $\\left(a; b\\right)$, vectơ chỉ phương $\\left(-b; a\\right)$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "10": {
+    "loai": "KN",
+    "ten": "Nhầm bán kính với đường kính",
+    "mo_ta": "Lấy bán kính làm đường kính.",
+    "cach_sua": "Đường kính bằng $2R$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "11": {
+    "loai": "CT",
+    "ten": "Quên hệ số $\\dfrac{1}{2}$ khi tính diện tích tam giác",
+    "mo_ta": "Lấy tích đáy và chiều cao.",
+    "cach_sua": "$S = \\dfrac{1}{2} \\cdot$ đáy $\\cdot$ chiều cao.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "12": {
+    "loai": "TT",
+    "ten": "Lấy nửa dây cung làm bán kính",
+    "mo_ta": "Bỏ qua khoảng cách từ tâm đến đường thẳng.",
+    "cach_sua": "$R = \\sqrt{d^2 + \\left(\\dfrac{l}{2}\\right)^2}$ với $l$ là độ dài dây cung.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "13": {
+    "loai": "KN",
+    "ten": "Cho rằng dây cung tỉ lệ thuận với bán kính",
+    "mo_ta": "Bán kính gấp đôi thì dây cung gấp đôi.",
+    "cach_sua": "Tính lại bằng $2\\sqrt{R^2 - d^2}$, không suy theo tỉ lệ.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "14": {
+    "loai": "TT",
+    "ten": "Tính thiếu số hạng của hệ số tự do",
+    "mo_ta": "Chỉ lấy $a^2 + b^2$ hoặc $R^2$.",
+    "cach_sua": "$c = a^2 + b^2 - R^2$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   }
+  }
+ },
+ "L10_C7_B22_118": {
+  "trang_thai": "da_ma_hoa",
+  "ten_don_vi": "Đơn vị 118 (Bài 22): Nhận biết được ba đường conic (elip, hypebol, parabol) bằng hình học.",
+  "ma_nang_luc": [
+   "L10_C7_B22_NB118"
+  ],
+  "ma": {
+   "01": {
+    "loai": "KN",
+    "ten": "Nhầm định nghĩa ba đường conic",
+    "mo_ta": "Không phân biệt tổng, hiệu khoảng cách và khoảng cách đến đường chuẩn.",
+    "cach_sua": "Elip: tổng không đổi. Hypebol: giá trị tuyệt đối của hiệu không đổi. Parabol: cách đều tiêu điểm và đường chuẩn.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "03": {
+    "loai": "CT",
+    "ten": "Quên nhân đôi",
+    "mo_ta": "Lấy $a$ thay cho $2a$ hoặc $c$ thay cho $2c$.",
+    "cach_sua": "Tổng (hiệu) khoảng cách đến hai tiêu điểm bằng $2a$, tiêu cự bằng $2c$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "04": {
+    "loai": "TT",
+    "ten": "Lấy ngay mẫu số",
+    "mo_ta": "Dùng $a^2$ thay cho $2a$.",
+    "cach_sua": "Khai căn mẫu số được $a$ rồi nhân $2$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "05": {
+    "loai": "KN",
+    "ten": "Nhầm $a$ với $b$",
+    "mo_ta": "Lấy $2b$ thay cho $2a$.",
+    "cach_sua": "Tổng (hiệu) khoảng cách đến hai tiêu điểm chỉ phụ thuộc vào $a$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "06": {
+    "loai": "CT",
+    "ten": "Quên cộng $\\dfrac{p}{2}$",
+    "mo_ta": "Lấy hoành độ làm khoảng cách đến tiêu điểm.",
+    "cach_sua": "Điểm $M$ thuộc parabol: $MF = x_M + \\dfrac{p}{2}$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "07": {
+    "loai": "CT",
+    "ten": "Nhầm $p$ với $2p$",
+    "mo_ta": "Lấy $2p$ làm khoảng cách từ tiêu điểm đến đường chuẩn.",
+    "cach_sua": "Khoảng cách đó bằng $p$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "08": {
+    "loai": "TT",
+    "ten": "Lấy một nửa độ dài dây cung",
+    "mo_ta": "Chỉ tính tung độ một đầu mút.",
+    "cach_sua": "Hai đầu mút đối xứng qua $Ox$ nên dây cung dài $2\\left|y\\right|$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "09": {
+    "loai": "DK",
+    "ten": "Không dùng điều kiện $\\left|x\\right| \\ge a$ của hypebol",
+    "mo_ta": "Cho rằng mọi đường thẳng đứng đều cắt hypebol, hoặc đều không cắt.",
+    "cach_sua": "Điểm thuộc hypebol có $\\left|x\\right| \\ge a$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   }
+  }
+ },
+ "L10_C7_B22_119": {
+  "trang_thai": "da_ma_hoa",
+  "ten_don_vi": "Đơn vị 119 (Bài 22): Nhận biết được phương trình chính tắc của ba đường conic trong mặt phẳng toạ độ.",
+  "ma_nang_luc": [
+   "L10_C7_B22_NB119"
+  ],
+  "ma": {
+   "01": {
+    "loai": "KN",
+    "ten": "Nhận sai dạng phương trình chính tắc",
+    "mo_ta": "Nhầm dấu cộng với dấu trừ, nhầm elip, hypebol, parabol.",
+    "cach_sua": "Elip: dấu cộng. Hypebol: dấu trừ. Parabol: $y^2 = 2px$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "02": {
+    "loai": "DK",
+    "ten": "Quên điều kiện $a > b > 0$ của elip",
+    "mo_ta": "Nhận cả phương trình có mẫu của $x^2$ nhỏ hơn mẫu của $y^2$.",
+    "cach_sua": "Phương trình chính tắc của elip phải có $a > b > 0$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "03": {
+    "loai": "DK",
+    "ten": "Không để ý vế phải",
+    "mo_ta": "Nhận cả phương trình có vế phải bằng $-1$.",
+    "cach_sua": "Vế phải của phương trình chính tắc là $1$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "04": {
+    "loai": "CT",
+    "ten": "Nhầm giữa $\\dfrac{p}{2}$, $p$ và $2p$",
+    "mo_ta": "Lấy $p$ hoặc $2p$ làm hoành độ tiêu điểm.",
+    "cach_sua": "$y^2 = 2px$: tiêu điểm $\\left(\\dfrac{p}{2}; 0\\right)$, đường chuẩn $x = -\\dfrac{p}{2}$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "05": {
+    "loai": "KN",
+    "ten": "Nhầm tiêu điểm với đỉnh",
+    "mo_ta": "Dùng $a$ thay cho $c$.",
+    "cach_sua": "Tiêu điểm ứng với $c$, đỉnh trên trục lớn (trục thực) ứng với $a$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "06": {
+    "loai": "CT",
+    "ten": "Nhầm công thức tính $c$",
+    "mo_ta": "Dùng $c^2 = a^2 + b^2$ cho elip hoặc $c^2 = a^2 - b^2$ cho hypebol.",
+    "cach_sua": "Elip: $c^2 = a^2 - b^2$. Hypebol: $c^2 = a^2 + b^2$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "07": {
+    "loai": "CT",
+    "ten": "Quên nhân đôi",
+    "mo_ta": "Lấy $c$ làm tiêu cự, $a$ làm độ dài trục lớn, $b$ làm độ dài trục nhỏ.",
+    "cach_sua": "Tiêu cự $2c$, trục lớn $2a$, trục nhỏ $2b$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "08": {
+    "loai": "TD",
+    "ten": "Sai dấu của tiêu điểm hoặc đường chuẩn",
+    "mo_ta": "Đường chuẩn viết $x = \\dfrac{p}{2}$.",
+    "cach_sua": "Tiêu điểm có hoành độ $\\dfrac{p}{2}$, đường chuẩn là $x = -\\dfrac{p}{2}$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "09": {
+    "loai": "KN",
+    "ten": "Đặt tiêu điểm, giao điểm sai trục",
+    "mo_ta": "Cho rằng tiêu điểm thuộc $Oy$, hoặc hypebol cắt $Oy$.",
+    "cach_sua": "Elip, hypebol dạng chính tắc có tiêu điểm thuộc $Ox$; hypebol không cắt $Oy$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "10": {
+    "loai": "KN",
+    "ten": "Nhầm $a$ với $b$",
+    "mo_ta": "Dùng nửa trục nhỏ thay cho đại lượng cần tìm.",
+    "cach_sua": "$a^2$ đứng dưới $x^2$, $b^2$ đứng dưới $y^2$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "11": {
+    "loai": "TT",
+    "ten": "Không thay toạ độ điểm vào phương trình",
+    "mo_ta": "Kết luận theo cảm tính.",
+    "cach_sua": "Thay toạ độ vào phương trình rồi so sánh hai vế.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   }
+  }
+ },
+ "L10_C7_B22_120": {
+  "trang_thai": "da_ma_hoa",
+  "ten_don_vi": "Đơn vị 120 (Bài 22): Lập được phương trình chính tắc của elip trong mặt phẳng toạ độ khi biết các yếu tố cơ bản.",
+  "ma_nang_luc": [
+   "L10_C7_B22_TH120"
+  ],
+  "ma": {
+   "01": {
+    "loai": "TD",
+    "ten": "Đổi chỗ $a^2$ và $b^2$",
+    "mo_ta": "Đặt sai mẫu số, hoặc lấy trục lớn thay trục nhỏ.",
+    "cach_sua": "$a$ là nửa trục lớn, $a^2$ đứng dưới $x^2$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "02": {
+    "loai": "KN",
+    "ten": "Nhầm elip với hypebol",
+    "mo_ta": "Viết dấu trừ giữa hai phân thức.",
+    "cach_sua": "Phương trình elip có dấu cộng.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "03": {
+    "loai": "CT",
+    "ten": "Không bình phương $a$, $b$",
+    "mo_ta": "Mẫu số ghi $a$, $b$.",
+    "cach_sua": "Mẫu số là $a^2$ và $b^2$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "04": {
+    "loai": "CT",
+    "ten": "Dùng $c^2$ thay cho $b^2$",
+    "mo_ta": "Quên bước tính $b^2$.",
+    "cach_sua": "$b^2 = a^2 - c^2$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "05": {
+    "loai": "CT",
+    "ten": "Tính $b^2 = a^2 + c^2$",
+    "mo_ta": "Nhầm với công thức của hypebol.",
+    "cach_sua": "Elip: $b^2 = a^2 - c^2$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "06": {
+    "loai": "CT",
+    "ten": "Quên nhân đôi",
+    "mo_ta": "Lấy nửa độ dài trục.",
+    "cach_sua": "Trục lớn $2a$, trục nhỏ $2b$, tiêu cự $2c$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "07": {
+    "loai": "CT",
+    "ten": "Cộng trừ trực tiếp các độ dài",
+    "mo_ta": "Không dùng bình phương.",
+    "cach_sua": "Liên hệ giữa ba độ dài là $a^2 = b^2 + c^2$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   }
+  }
+ },
+ "L10_C7_B22_121": {
+  "trang_thai": "da_ma_hoa",
+  "ten_don_vi": "Đơn vị 121 (Bài 22): Lập được phương trình chính tắc của hypebol trong mặt phẳng toạ độ khi biết các yếu tố cơ bản.",
+  "ma_nang_luc": [
+   "L10_C7_B22_TH121"
+  ],
+  "ma": {
+   "01": {
+    "loai": "KN",
+    "ten": "Nhầm hypebol với elip",
+    "mo_ta": "Viết dấu cộng giữa hai phân thức.",
+    "cach_sua": "Phương trình hypebol có dấu trừ.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "02": {
+    "loai": "TD",
+    "ten": "Đổi chỗ $a^2$ và $b^2$",
+    "mo_ta": "Đặt sai mẫu số.",
+    "cach_sua": "$a$ là nửa trục thực, $a^2$ đứng dưới $x^2$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "03": {
+    "loai": "CT",
+    "ten": "Không bình phương $a$, $b$",
+    "mo_ta": "Mẫu số ghi $a$, $b$.",
+    "cach_sua": "Mẫu số là $a^2$ và $b^2$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "04": {
+    "loai": "CT",
+    "ten": "Dùng $c^2$ làm mẫu số",
+    "mo_ta": "Quên bước tính $b^2$.",
+    "cach_sua": "$b^2 = c^2 - a^2$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "06": {
+    "loai": "CT",
+    "ten": "Quên nhân đôi",
+    "mo_ta": "Lấy nửa độ dài trục.",
+    "cach_sua": "Trục thực $2a$, trục ảo $2b$, tiêu cự $2c$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "07": {
+    "loai": "CT",
+    "ten": "Cộng trừ trực tiếp các độ dài",
+    "mo_ta": "Không dùng bình phương.",
+    "cach_sua": "Liên hệ giữa ba độ dài là $c^2 = a^2 + b^2$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   }
+  }
+ },
+ "L10_C7_B22_122": {
+  "trang_thai": "da_ma_hoa",
+  "ten_don_vi": "Đơn vị 122 (Bài 22): Lập được phương trình chính tắc của parabol trong mặt phẳng toạ độ khi biết các yếu tố cơ bản.",
+  "ma_nang_luc": [
+   "L10_C7_B22_TH122"
+  ],
+  "ma": {
+   "01": {
+    "loai": "CT",
+    "ten": "Nhầm giữa $p$, $2p$ và $4p$",
+    "mo_ta": "Viết $y^2 = px$ hoặc $y^2 = 4px$.",
+    "cach_sua": "Phương trình là $y^2 = 2px$; tiêu điểm cách đỉnh $\\dfrac{p}{2}$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "03": {
+    "loai": "KN",
+    "ten": "Nhầm trục đối xứng",
+    "mo_ta": "Viết $x^2 = 2py$.",
+    "cach_sua": "Tiêu điểm thuộc $Ox$ thì phương trình là $y^2 = 2px$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   }
+  }
+ },
+ "L10_C7_B22_123": {
+  "trang_thai": "da_ma_hoa",
+  "ten_don_vi": "Đơn vị 123 (Bài 22): Giải quyết được một số vấn đề thực tiễn gắn với ba đường conic.",
+  "ma_nang_luc": [
+   "L10_C7_B22_VD123"
+  ],
+  "ma": {
+   "01": {
+    "loai": "CT",
+    "ten": "Lấy $p$ thay cho $\\dfrac{p}{2}$",
+    "mo_ta": "Nhầm tham số tiêu với khoảng cách từ đỉnh đến tiêu điểm.",
+    "cach_sua": "Tiêu điểm cách đỉnh $\\dfrac{p}{2}$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "02": {
+    "loai": "CT",
+    "ten": "Lấy $2p$ thay cho $\\dfrac{p}{2}$",
+    "mo_ta": "Lấy ngay hệ số của $x$.",
+    "cach_sua": "Từ $y^2 = 2px$ tìm $p$ rồi chia cho $2$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "03": {
+    "loai": "DC",
+    "ten": "Lấy số liệu của hình thay cho kết quả",
+    "mo_ta": "Dùng nửa bề rộng của miệng chảo.",
+    "cach_sua": "Thay toạ độ mép chảo vào $y^2 = 2px$ để tìm $p$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "04": {
+    "loai": "TT",
+    "ten": "Lấy một nửa kết quả",
+    "mo_ta": "Chưa nhân đôi, hoặc chia đôi thừa.",
+    "cach_sua": "Đường kính, dây cung gồm hai nửa đối xứng.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "05": {
+    "loai": "DC",
+    "ten": "Lấy đường kính ở chỗ hẹp nhất",
+    "mo_ta": "Không thay độ cao vào phương trình.",
+    "cach_sua": "Thay $y$ vào phương trình hypebol để tìm $\\left|x\\right|$ rồi nhân $2$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "06": {
+    "loai": "KN",
+    "ten": "Nhầm các đại lượng $a$, $b$, $c$",
+    "mo_ta": "Dùng $a$ thay cho $c$.",
+    "cach_sua": "Đường tròn đi qua hai tiêu điểm có bán kính $c$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "07": {
+    "loai": "DC",
+    "ten": "Chép lại số liệu của đề",
+    "mo_ta": "Lấy chiều cao ở giữa hoặc khoảng cách đến tâm làm kết quả.",
+    "cach_sua": "Thay $x$ vào phương trình elip để tìm $y$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   }
+  }
+ },
+ "L10_C7_B22_124": {
+  "trang_thai": "da_ma_hoa",
+  "ten_don_vi": "Đơn vị 124 (Bài 22): Vận dụng được kiến thức về phương pháp toạ độ trong mặt phẳng để giải một số bài toán có nội dung thực tiễn.",
+  "ma_nang_luc": [
+   "L10_C7_B22_VD124"
+  ],
+  "ma": {
+   "01": {
+    "loai": "CT",
+    "ten": "Quên chia cho $\\sqrt{a^2 + b^2}$",
+    "mo_ta": "Chỉ tính tử số của công thức khoảng cách.",
+    "cach_sua": "$d = \\dfrac{\\left|ax_0 + by_0 + c\\right|}{\\sqrt{a^2 + b^2}}$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "04": {
+    "loai": "KN",
+    "ten": "Kết luận sai vị trí của điểm so với vùng tròn",
+    "mo_ta": "Không so sánh khoảng cách với bán kính.",
+    "cach_sua": "Trong vùng khi khoảng cách đến tâm nhỏ hơn bán kính.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "05": {
+    "loai": "KN",
+    "ten": "Nhầm song song với vuông góc",
+    "mo_ta": "Dùng sai vectơ pháp tuyến.",
+    "cach_sua": "Song song: cùng vectơ pháp tuyến. Vuông góc: lấy vectơ chỉ phương làm vectơ pháp tuyến.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "06": {
+    "loai": "TT",
+    "ten": "Quên khai căn khi tính khoảng cách",
+    "mo_ta": "Lấy $x^2 + y^2$ làm khoảng cách.",
+    "cach_sua": "$OI = \\sqrt{x^2 + y^2}$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "07": {
+    "loai": "CT",
+    "ten": "Dùng sai mẫu số của công thức khoảng cách",
+    "mo_ta": "Chia cho $a^2 + b^2$ hoặc chỉ lấy mẫu số.",
+    "cach_sua": "Mẫu số là $\\sqrt{a^2 + b^2}$, tử số là $\\left|ax_0 + by_0 + c\\right|$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   }
+  }
+ }
+}

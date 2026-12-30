@@ -30,7 +30,8 @@ def _bat(ten, seed):
         getattr(M, ten)(1, 1)
     finally:
         M.TF_baitoan_du = goc
-    return bat[0]
+    debai, ds = bat[0]                      # bỏ macro ẩn mã lỗi, đơn vị (docs/31)
+    return debai, [[(re.sub(r"\\khoaloi\{[^}]*\} ?", "", p), g) for p, g in y] for y in ds]
 
 
 @pytest.mark.parametrize("ten", TEN)

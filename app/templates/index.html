@@ -188,8 +188,10 @@
 <a class="hidden xl:inline font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="/huong-dan">Hướng dẫn</a>
 </nav>
 <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+{# Cho dat san cho nut co Viet/Anh (30/12/2026): i18n_service chuyen nut vao day, khong de len loi chao nua. #}
+<span id="chv-lang-cho" class="inline-flex items-center"></span>
 {% if da_dang_nhap %}
-<span class="hidden md:inline font-body-md text-body-md text-on-surface-variant">Xin chào, {{ user_display_name }}</span>
+<span class="hidden lg:inline-block max-w-[240px] truncate font-body-md text-body-md text-on-surface-variant" title="{{ user_display_name }}">Xin chào, {{ user_display_name }}</span>
 <button
     onclick="window.location.href='/chat'"
     class="px-3 sm:px-6 py-1.5 sm:py-2 whitespace-nowrap bg-primary text-on-primary rounded-lg font-label-md btn-shadow active:scale-95 duration-150">

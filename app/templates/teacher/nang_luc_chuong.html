@@ -77,6 +77,8 @@
   <div class="pt-khung"><h2 class="pt-tieude">3. Từng học sinh</h2><div class="pt-cuon" id="b3"></div></div>
 </div>
 
+{% include "student/mathjax.html" %}
+<script src="/static/js/ma_loi.js?v=20261230a"></script>
 <script>
 const DS_LOP = {{ danh_sach_lop | tojson }};
 const NHOM = {yeu: ["m-yeu", "Yếu"], can_cung_co: ["m-cung", "Cần củng cố"], vung: ["m-vung", "Vững"]};
@@ -118,7 +120,7 @@ async function tai() {
   document.getElementById("t2").textContent = "2. Đơn vị kiến thức - chương " + (d.chuong || "");
   document.getElementById("b2").innerHTML = '<table class="pt-bang"><tr><th>Đơn vị</th><th>Số HS có dữ liệu</th><th>Tỉ lệ đúng TB</th><th>Yếu</th><th>Cần củng cố</th><th>Vững</th><th>Mã lỗi hay gặp (số HS)</th></tr>' +
     (d.don_vi.map(x => "<tr><td>" + e(dvN(x.don_vi)) + '</td><td class="ct">' + x.so_hs + '</td><td class="ct">' + pc(x.ti_le_tb) + "</td>" + dem(x) +
-      "<td>" + (x.loi.map(m => e(dvN(m.ma)) + (m.ten ? " - " + e(m.ten) : "") + " (" + m.so_hs + ")").join("<br>") || "-") + "</td></tr>").join("") || '<tr><td colspan="7" class="m-trong">Chưa đủ dữ liệu</td></tr>') + "</table>";
+      "<td>" + (x.loi.map(m => MaLoi.the(m.ma, dvN(m.ma)) + (m.ten ? " - " + MaLoi.ten(m.ten) : "") + " (" + m.so_hs + ")").join("<br>") || "-") + "</td></tr>").join("") || '<tr><td colspan="7" class="m-trong">Chưa đủ dữ liệu</td></tr>') + "</table>";
   document.getElementById("b3").innerHTML = '<table class="pt-bang cot-ten"><tr><th>STT</th><th>Họ và tên</th><th>Lớp</th><th>Chẩn đoán</th><th>Tự luyện tập</th><th>Luyện gần nhất</th>' + d.cac_chuong.map(c => "<th>" + e(c) + "</th>").join("") + "</tr>" +
     d.hoc_sinh.map(h => '<tr><td class="ct">' + e(h.stt == null ? "" : h.stt) + '</td><td class="pt-ten">' + e(h.ho_ten) + '</td><td class="ct">' + e((h.khoi || "") + (h.lop || "")) + '</td><td class="ct">' + h.so_lan_chan_doan + '</td><td class="ct">' + h.so_lan_luyen_tap + '</td><td class="ct">' + e(h.luyen_gan_nhat || "-") + "</td>" +
       d.cac_chuong.map(c => { const o = h.theo_chuong[c]; return o && o.nhom !== "chua_du_du_lieu" ? oNhom(o.nhom, o.ti_le) : '<td class="m-trong">-</td>'; }).join("") + "</tr>").join("") + "</table>";

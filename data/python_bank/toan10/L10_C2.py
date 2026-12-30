@@ -24,6 +24,8 @@ from sympy import Symbol, latex
 from sympy.abc import x, y, z, a, b
 
 from math_type import *
+import gan_ma
+from gan_ma import ml as _ml  # mã lỗi của phương án nhiễu
 from sa_bon_ki_tu import sa_bon_ki_tu  # trả lời ngắn: đáp số tối đa 4 kí tự (cô Lan 28/10/2026)
 import DefChung as dc
 
@@ -104,7 +106,7 @@ def L10_C2_B3_NB022_MC_A_01(socau, dang=1):
         nhieu2 = f"{latex((f2x[0]*x + f2x[1]*y)**2)} {dau_nhieu[1]} {f2x[2]}"
         nhieu3 = f"{latex(f3x[0]*x**3 + f3x[1])} {dau_nhieu[2]} 0"
 
-        dsnhieu = [nhieu1, nhieu2, nhieu3]
+        dsnhieu = [_ml(1, nhieu1), _ml(2, nhieu2), _ml(1, nhieu3)]
 
         # Sinh đề bài
         debai = (
@@ -306,7 +308,7 @@ def L10_C2_B3_NB022_MC_A_02(socau, dang=1):
         nhieu2 = f"{latex((f2x[0] * x + f2x[1] * y) * (f2x[2] * x + f2x[3] * y))} {dau2} {c}"
         nhieu3 = f"{latex(f3x[0] * bien_ngau_nhien ** 3 + f3x[1])} {dau3} 0"
 
-        dsnhieu = [nhieu1, nhieu2, nhieu3]
+        dsnhieu = [_ml(1, nhieu1), _ml(2, nhieu2), _ml(1, nhieu3)]
 
         debai = "Bất phương trình nào sau đây là bất phương trình bậc nhất hai ẩn?"
 
@@ -451,7 +453,7 @@ def L10_C2_B3_TH024_MC_B_01(socau, dang=1):
         dapso = f"({diem_dung[0]}; {diem_dung[1]})"
 
         # Danh sách nhiễu
-        dsnhieu = [f"({p[0]}; {p[1]})" for p in diem if p != diem_dung]
+        dsnhieu = [_ml(4, f"({p[0]}; {p[1]})", True) for p in diem if p != diem_dung]
 
         # Lời giải
         giai = f"""
@@ -580,9 +582,9 @@ def _cau_mien_nghiem(a, b, c, dau, khung, nhan, duong_sai, diem_thu, dang):
     bt = latex(a * x + b * y)
     dung = _hinh_mien_nghiem(a, b, c, dau, khung, nhan)
     a2, b2, c2, nhan2 = duong_sai
-    nhieu = [_hinh_mien_nghiem(a, b, c, _dau_nguoc(dau), khung, nhan),
-             _hinh_mien_nghiem(a, b, c, _dau_doi_net(dau), khung, nhan),
-             _hinh_mien_nghiem(a2, b2, c2, dau, khung, nhan2)]
+    nhieu = [_ml(1, _hinh_mien_nghiem(a, b, c, _dau_nguoc(dau), khung, nhan)),
+             _ml(2, _hinh_mien_nghiem(a, b, c, _dau_doi_net(dau), khung, nhan)),
+             _ml(3, _hinh_mien_nghiem(a2, b2, c2, dau, khung, nhan2))]
     X, Y = diem_thu
     vt = a * X + b * Y
     ok = {">": vt > c, "<": vt < c, r"\ge": vt >= c, r"\le": vt <= c}[dau]
@@ -1142,7 +1144,7 @@ def L10_C2_B4_TH027_MC_A_01(socau, dang=1):
         nhieu2 = f"$\\heva{{& {latex(AB[0] * x + AB[1] * y)} {dau11} {c} \\\\& {latex(BC[0] * x + BC[1] * y)} {dau2} {d}}}$"
         nhieu3 = f"$\\heva{{& {latex(AB[0] * x + AB[1] * y)} {dau11} {c} \\\\& {latex(BC[0] * x + BC[1] * y)} {dau21} {d}}}$"
 
-        dsnhieu = [nhieu1, nhieu2, nhieu3]
+        dsnhieu = [_ml(1, nhieu1), _ml(1, nhieu2), _ml(1, nhieu3)]
 
         # Ghi chú miền nghiệm như câu hình-nửa-mặt-phẳng (cô Lan 12/10/2026): phần KHÔNG bị gạch là miền nghiệm;
         # có dấu bằng ở bất kì bất phương trình nào thì bờ vẽ nét liền thuộc miền nghiệm.
@@ -1302,7 +1304,7 @@ def L10_C2_B4_TH027_MC_C_01(socau, dang=1):
         debai = f"Miền nghiệm của hệ bất phương trình $\\heva{{& {fx} \\le x \\le {gx} \\\\ & {hx} \\le y \\le {kx} \\\\ & {latex(VT_MN)} {dau} {VP_MN} }}$ là"
 
         dapso = mien
-        dsnhieu = [Mien_list[0], Mien_list[1], Mien_list[2]]
+        dsnhieu = [_ml(3, Mien_list[0]), _ml(3, Mien_list[1]), _ml(3, Mien_list[2])]
 
         # PHAI dung MC_SA_answer_text: dap an la CHU tieng Viet.
         # MC_SA_answer_const boc moi phuong an trong $...$, nen
@@ -1837,7 +1839,7 @@ def L10_C2_B3_NB023_SA_B_01(socau, dang=2):
                 r"(Kiểm tra: $%d %s %d$ nên $M$ thuộc miền nghiệm của bất phương trình đã cho.)"
                 % (x0, y0, x0, y0, a, x0, b, y0, gia_tri, gia_tri, dau, c))
         dung = str(gia_tri)
-        ds = _ba_nhieu2(dung, [str(-gia_tri), str(a * x0 - b * y0), str(a * y0 + b * x0), str(gia_tri + c)],
+        ds = _ba_nhieu2(dung, [_ml(1, str(-gia_tri)), _ml(1, str(a * x0 - b * y0)), _ml(2, str(a * y0 + b * x0)), _ml(3, str(gia_tri + c))],
                         buoc=lambda k: str(gia_tri + 2 * k + 1))
         cauTN += MC_SA_answer_text(debai, dung, ds, giai, 0, 0, dang)
     return cauTN
@@ -1880,9 +1882,9 @@ def L10_C2_B3_NB025_MC_A_01(socau, dang=1):
                 r"Dấu phải là $\le$ (không vượt quá) chứ không phải $\ge$; và hệ số đi "
                 r"kèm $x$ phải là $%d$, đi kèm $y$ phải là $%d$."
                 % (ten, p, q, c, p, q, c, p, q))
-        ds = _ba_nhieu2(dung, [r"$%dx + %dy \ge %d$" % (p, q, c),
-                               r"$%dx + %dy \le %d$" % (q, p, c),
-                               r"$%dx + %dy < %d$" % (p, q, c - 1)],
+        ds = _ba_nhieu2(dung, [_ml(1, r"$%dx + %dy \ge %d$" % (p, q, c)),
+                               _ml(2, r"$%dx + %dy \le %d$" % (q, p, c)),
+                               _ml(3, r"$%dx + %dy < %d$" % (p, q, c - 1))],
                         buoc=lambda k: r"$%dx + %dy \le %d$" % (p, q, c + k))
         cauTN += MC_SA_answer_text(debai, dung, ds, giai, 0, 0, dang)
     return cauTN
@@ -1947,9 +1949,9 @@ def L10_C2_B4_NB026_MC_A_01(socau, dang=1):
                 r"$\bullet$ Hệ có ẩn thứ ba $z$: loại, vì khi đó không còn là hai ẩn.\\ "
                 r"Chỉ hệ gồm hai bất phương trình mà $x$, $y$ đều bậc nhất mới thoả mãn.")
         ds = _ba_nhieu2(dung,
-                        [he(r"%dx^{2} + %dy \le %d" % (a1, b1, c1), r"%dx - %dy > %d" % (a2, b2, c2)),
-                         he(r"%dxy + %dy \le %d" % (a1, b1, c1), r"%dx - %dy > %d" % (a2, b2, c2)),
-                         he(r"%dx + %dy - z \le %d" % (a1, b1, c1), r"%dx - %dy > %d" % (a2, b2, c2))],
+                        [_ml(1, he(r"%dx^{2} + %dy \le %d" % (a1, b1, c1), r"%dx - %dy > %d" % (a2, b2, c2))),
+                         _ml(2, he(r"%dxy + %dy \le %d" % (a1, b1, c1), r"%dx - %dy > %d" % (a2, b2, c2))),
+                         _ml(3, he(r"%dx + %dy - z \le %d" % (a1, b1, c1), r"%dx - %dy > %d" % (a2, b2, c2)))],
                         buoc=lambda k: he(r"%dx^{%d} + %dy \le %d" % (a1, k + 1, b1, c1),
                                           r"%dx - %dy > %d" % (a2, b2, c2)))
         debai = r"Hệ nào sau đây là hệ bất phương trình bậc nhất hai ẩn?"
@@ -2011,9 +2013,9 @@ def L10_C2_B4_NB026_MC_A_02(socau, dang=1):
         sai, ly_do = _bpt_khong_bac_nhat(kieu, a, b, c, d[0])
         dung = _he2(sai, _bpt_bac_nhat(1, -b, c + 1, d[1]))
         ba_he = [
-            _he2(_bpt_bac_nhat(a, b, c, d[1]), _bpt_bac_nhat(b, -a, 1, d[2])),
-            _he2(_bpt_bac_nhat(1, 0, 0, r"\ge"), _bpt_bac_nhat(0, 1, 0, r"\ge")),
-            _he2(_bpt_bac_nhat(0, b, c, d[3]), _bpt_bac_nhat(a, 1, c + a, d[0])),
+            _ml(98, _he2(_bpt_bac_nhat(a, b, c, d[1]), _bpt_bac_nhat(b, -a, 1, d[2]))),
+            _ml(98, _he2(_bpt_bac_nhat(1, 0, 0, r"\ge"), _bpt_bac_nhat(0, 1, 0, r"\ge"))),
+            _ml(98, _he2(_bpt_bac_nhat(0, b, c, d[3]), _bpt_bac_nhat(a, 1, c + a, d[0]))),
         ]
         nhieu = _ba_nhieu2(dung, ba_he)
         debai = (r"Hệ nào sau đây \textbf{không} phải là hệ bất phương trình bậc "
@@ -2059,7 +2061,7 @@ def L10_C2_B4_NB026_MC_A_03(socau, dang=1):
         ly_do = []
         for k, ks in enumerate(loai_sai):
             t, ld = _bpt_khong_bac_nhat(ks, a, b, c, d[(k + 2) % 4])
-            ba_he.append("$%s$" % t)
+            ba_he.append(_ml({"x2":1,"xy":2,"z":3,"phan_so":4,"can":4}[ks], "$%s$" % t))
             ly_do.append(r"$%s$ %s" % (t, ld))
         nhieu = _ba_nhieu2(dung, ba_he)
         debai = (r"Ghép bất phương trình $%s$ với bất phương trình nào dưới đây "
@@ -2143,8 +2145,8 @@ def L10_C2_B4_VD028_SA_A_01(socau, dang=2):
                 r"Vậy giá trị lớn nhất của $F$ bằng $%d$."
                 % (m, u, v, n, p, q, bang, lon))
         dung = str(lon)
-        ds = _ba_nhieu2(dung, [str(min(p * X + q * Y for X, Y in dinh)),
-                               str(p * m + q * n), str(lon + p)],
+        ds = _ba_nhieu2(dung, [_ml(1, str(min(p * X + q * Y for X, Y in dinh))),
+                               _ml(3, str(p * m + q * n)), str(lon + p)],
                         buoc=lambda k: str(lon + 2 * k + 1))
         cauTN += MC_SA_answer_text(debai, dung, ds, giai, 0, 0, dang)
     return cauTN
@@ -2253,7 +2255,7 @@ def L10_C2_B4_VD028_MC_A_02(socau, dang=1):
         gtri = [p * X + q * Y for X, Y in dinh]
         dinh_lon = dinh[gtri.index(max(gtri))]
         dung = r"$\left(%d; %d\right)$" % dinh_lon
-        nhieu = [r"$\left(%d; %d\right)$" % d for d in dinh if d != dinh_lon]
+        nhieu = [_ml(2, r"$\left(%d; %d\right)$" % d, True) for d in dinh if d != dinh_lon]
         debai = (r"Biểu thức $F\left(x; y\right) = %s$, với $\left(x; y\right)$ thuộc miền "
                  r"nghiệm của hệ $\heva{& x \ge 0 \\ & y \ge 0 \\ & %s \\ & %s}$, đạt giá trị "
                  r"lớn nhất tại điểm nào sau đây?"
@@ -2292,7 +2294,7 @@ def L10_C2_B4_VD028_MC_A_03(socau, dang=1):
         gtri = [p * X + q * Y for X, Y in dinh]
         dung = "$%d$" % t
         khac = [g for g in dict.fromkeys(gtri) if g != t]
-        nhieu = _ba_nhieu2(dung, ["$%d$" % g for g in khac] + ["$%d$" % (-t)],
+        nhieu = _ba_nhieu2(dung, [_ml(2, "$%d$" % g, True) for g in khac] + [_ml(4, "$%d$" % (-t))],
                            buoc=lambda k: "$%d$" % (t + k + 1))
         debai = (r"Miền đa giác tô đậm trong hình vẽ (kể cả biên) là miền nghiệm của một "
                  r"hệ bất phương trình bậc nhất hai ẩn. Giá trị %s của biểu thức "
@@ -2375,7 +2377,7 @@ def L10_C2_B4_VD028_SA_A_03(socau, dang=2):
                 r"Vì hệ số của $x$, $y$ trong $F$ đều dương nên $F$ càng lớn khi đi ra xa; "
                 r"giá trị nhỏ nhất đạt tại một đỉnh:\\ " + _bang_F(dinh, p, q) + "." +
                 "\\\\\n" + r"Vậy giá trị nhỏ nhất của $F$ là $%d$." % t)
-        nhieu = _ba_nhieu2(str(t), [str(x) for x in g if x != t] + [str(t + 1)],
+        nhieu = _ba_nhieu2(str(t), [_ml(2, str(x), True) for x in g if x != t] + [str(t + 1)],
                            buoc=lambda k: str(t + k + 1))
         cau += MC_SA_answer_text(debai, str(t), nhieu, giai, 0, 0, dang)
     return cau
@@ -2601,8 +2603,10 @@ def _tfa_ps(num, den=1):
     return "%d" % num if den == 1 else r"\dfrac{%d}{%d}" % (num, den)
 
 
-def _tfa_m(noi_dung, dung, ly):
+def _tfa_m(noi_dung, dung, ly, ma=0):
     r"""Một phát biểu của ý TF: (nội dung có \True nếu đúng, lời giải có Đúng./Sai.)."""
+    if not dung:
+        _ml(ma, noi_dung)
     return ((r"{\True " if dung else "{") + noi_dung + "}", ("Đúng. " if dung else "Sai. ") + ly)
 
 
@@ -2677,22 +2681,22 @@ def _tfa_y_d(t):
 
     dung, sai = [], []
 
-    def them(pred, truth, ly):
-        (dung if truth else sai).append((tien_to + pred, ly))
+    def them(pred, truth, ly, ma=0):
+        (dung if truth else sai).append((_ml(0 if truth else ma, tien_to + pred), ly))
 
     # miền nghiệm nằm ở góc phần tư nào
     them(r"có miền nghiệm nằm trong góc phần tư thứ %s" % goc, True, giai)
     for g2 in _rd.sample([x for x in ("I", "II", "III", "IV") if x != goc], 2):
-        them(r"có miền nghiệm nằm trong góc phần tư thứ %s" % g2, False, giai)
+        them(r"có miền nghiệm nằm trong góc phần tư thứ %s" % g2, False, giai, 1)
     # bị chặn hay không, hình dạng
-    them(r"có miền nghiệm là một miền tam giác", co_O, giai)
-    them(r"có miền nghiệm là một miền tứ giác", False, giai)
-    them(r"có miền nghiệm là một miền bị chặn", co_O, giai)
-    them(r"có miền nghiệm là một miền không bị chặn", not co_O, giai)
+    them(r"có miền nghiệm là một miền tam giác", co_O, giai, 3)
+    them(r"có miền nghiệm là một miền tứ giác", False, giai, 3)
+    them(r"có miền nghiệm là một miền bị chặn", co_O, giai, 7)
+    them(r"có miền nghiệm là một miền không bị chặn", not co_O, giai, 7)
     # số nghiệm
     them(r"có vô số nghiệm $\left(x; y\right)$", True, giai)
-    them(r"vô nghiệm", False, giai)
-    them(r"có đúng một nghiệm", False, giai)
+    them(r"vô nghiệm", False, giai, 8)
+    them(r"có đúng một nghiệm", False, giai, 8)
     if co_O:
         # diện tích, số nghiệm nguyên
         them(r"có miền nghiệm với diện tích bằng $%s$ (đơn vị diện tích)" % S_tex, True, giai)
@@ -2700,7 +2704,7 @@ def _tfa_y_d(t):
         for num, den in ((m * n, 1), (m * n, 4), (m + n, 2), (m + n, 1)):
             if num * 2 != m * n * den and (num, den) not in da:        # khác m*n/2
                 da.add((num, den))
-                them(r"có miền nghiệm với diện tích bằng $%s$ (đơn vị diện tích)" % _tfa_ps(num, den), False, giai)
+                them(r"có miền nghiệm với diện tích bằng $%s$ (đơn vị diện tích)" % _tfa_ps(num, den), False, giai, 9 if den == 1 and num == m * n else 6)
         them(r"có đúng $%d$ nghiệm nguyên $\left(x; y\right)$" % dem, True, giai)
         sai_dem = []
         for d_ in (s, 1, -1, 2):
@@ -2708,11 +2712,11 @@ def _tfa_y_d(t):
             if v >= 1 and v != dem and v not in sai_dem:
                 sai_dem.append(v)
         for v in sai_dem[:2]:
-            them(r"có đúng $%d$ nghiệm nguyên $\left(x; y\right)$" % v, False, giai)
+            them(r"có đúng $%d$ nghiệm nguyên $\left(x; y\right)$" % v, False, giai, 10)
     else:
         them(r"có vô số nghiệm nguyên $\left(x; y\right)$", True, giai)
-        them(r"có đúng $%d$ nghiệm nguyên $\left(x; y\right)$" % dem, False, giai)
-        them(r"không có nghiệm nguyên nào", False, giai)
+        them(r"có đúng $%d$ nghiệm nguyên $\left(x; y\right)$" % dem, False, giai, 8)
+        them(r"không có nghiệm nguyên nào", False, giai, 8)
     # một số cặp số: nghiệm của hệ hay không (đúng / sai tính trực tiếp)
     luoi = [(X, Y) for X in range(-8, 9) for Y in range(-8, 9)]
     nghiem = [P for P in luoi if _tfa_thuoc_he(t, *P)]
@@ -2722,8 +2726,8 @@ def _tfa_y_d(t):
     for X, Y in dict.fromkeys(diem):
         ok = _tfa_thuoc_he(t, X, Y)
         gd = giai_diem(X, Y)
-        them(r"nhận cặp số $\left(%d; %d\right)$ làm một nghiệm" % (X, Y), ok, gd)
-        them(r"không nhận cặp số $\left(%d; %d\right)$ làm nghiệm" % (X, Y), not ok, gd)
+        them(r"nhận cặp số $\left(%d; %d\right)$ làm một nghiệm" % (X, Y), ok, gd, 4)
+        them(r"không nhận cặp số $\left(%d; %d\right)$ làm nghiệm" % (X, Y), not ok, gd, 4)
     return _tfa_ds(dung, sai)
 
 
@@ -2749,11 +2753,11 @@ def L10_C2_TF_A_01(socau, socot=1):
         ten = r"``Bất phương trình $%s$ %s bất phương trình bậc nhất hai ẩn''"
         y1 = [(r"{\True Bất phương trình đã cho là bất phương trình bậc nhất hai ẩn}",
                r"Đúng. " + ly_do),
-              (r"{Bất phương trình đã cho không phải là bất phương trình bậc nhất hai ẩn}",
+              (_ml(6, r"{Bất phương trình đã cho không phải là bất phương trình bậc nhất hai ẩn}"),
                r"Sai. " + ly_do),
               (r"{\True " + ten % (bpt, "là") + r" là mệnh đề đúng}", r"Đúng. " + ly_do),
-              (r"{" + ten % (bpt, "là") + r" là mệnh đề sai}", r"Sai. " + ly_do),
-              (r"{" + ten % (bpt, "không phải là") + r" là mệnh đề đúng}", r"Sai. " + ly_do),
+              (_ml(6, r"{" + ten % (bpt, "là") + r" là mệnh đề sai}"), r"Sai. " + ly_do),
+              (_ml(6, r"{" + ten % (bpt, "không phải là") + r" là mệnh đề đúng}"), r"Sai. " + ly_do),
               (r"{\True " + ten % (bpt, "không phải là") + r" là mệnh đề sai}", r"Đúng. " + ly_do)]
 
         # b) TH - thay so kiem tra: mot cap bat ki va hai giao diem cua d voi hai truc
@@ -2766,10 +2770,10 @@ def L10_C2_TF_A_01(socau, socot=1):
                     % (_tfa_so(a), _tfa_so(x0), _tfa_so(b), _tfa_so(y0), ve, ve, ks, c,
                        "đúng" if dung_b else "sai", "là" if dung_b else "không phải là"))
             cap = r"\left(%d; %d\right)" % (x0, y0)
-            y2 += [_tfa_m(r"Cặp số $%s$ là một nghiệm của bất phương trình" % cap, dung_b, thay),
-                   _tfa_m(r"Cặp số $%s$ không phải là nghiệm của bất phương trình" % cap, not dung_b, thay),
-                   _tfa_m(r"Điểm $%s$ thuộc miền nghiệm của bất phương trình" % cap, dung_b, thay),
-                   _tfa_m(r"Điểm $%s$ không thuộc miền nghiệm của bất phương trình" % cap, not dung_b, thay)]
+            y2 += [_tfa_m(r"Cặp số $%s$ là một nghiệm của bất phương trình" % cap, dung_b, thay, 2 if ve == c else 4),
+                   _tfa_m(r"Cặp số $%s$ không phải là nghiệm của bất phương trình" % cap, not dung_b, thay, 2 if ve == c else 4),
+                   _tfa_m(r"Điểm $%s$ thuộc miền nghiệm của bất phương trình" % cap, dung_b, thay, 2 if ve == c else 4),
+                   _tfa_m(r"Điểm $%s$ không thuộc miền nghiệm của bất phương trình" % cap, not dung_b, thay, 2 if ve == c else 4)]
 
         # c) VD - hinh dung nua mat phang nghiem
         # Su that: co_O (chua O hay khong), ngat (khong ke bo d hay co ke bo d)
@@ -2796,14 +2800,14 @@ def L10_C2_TF_A_01(socau, socot=1):
         sai2 = _rd.choice([(not dung_O, dung_bo), (dung_O, not dung_bo),
                            (not dung_O, not dung_bo)])
         y3 = [(r"{\True " + mo_ta1(dung_O, dung_bo) + "}", "Đúng. " + thu_O),
-              (r"{" + mo_ta1(*sai) + "}", "Sai. " + thu_O),
+              (_ml(2-(sai[0]!=dung_O), r"{" + mo_ta1(*sai) + "}"), "Sai. " + thu_O),
               (r"{\True " + mo_ta2(dung_O, dung_bo) + "}", "Đúng. " + thu_O),
-              (r"{" + mo_ta2(*sai2) + "}", "Sai. " + thu_O)]
+              (_ml(2-(sai2[0]!=dung_O), r"{" + mo_ta2(*sai2) + "}"), "Sai. " + thu_O)]
 
-        y3 += [_tfa_m(r"Miền nghiệm của bất phương trình chứa gốc toạ độ $O$", co_O, thu_O),
-               _tfa_m(r"Miền nghiệm của bất phương trình không chứa gốc toạ độ $O$", not co_O, thu_O),
-               _tfa_m(r"Các điểm nằm trên đường thẳng $%s$ thuộc miền nghiệm của bất phương trình" % duong, not ngat, thu_O),
-               _tfa_m(r"Các điểm nằm trên đường thẳng $%s$ không thuộc miền nghiệm của bất phương trình" % duong, ngat, thu_O)]
+        y3 += [_tfa_m(r"Miền nghiệm của bất phương trình chứa gốc toạ độ $O$", co_O, thu_O, 1),
+               _tfa_m(r"Miền nghiệm của bất phương trình không chứa gốc toạ độ $O$", not co_O, thu_O, 1),
+               _tfa_m(r"Các điểm nằm trên đường thẳng $%s$ thuộc miền nghiệm của bất phương trình" % duong, not ngat, thu_O, 2),
+               _tfa_m(r"Các điểm nằm trên đường thẳng $%s$ không thuộc miền nghiệm của bất phương trình" % duong, ngat, thu_O, 2)]
 
         # d) VDC - HE bat phuong trinh gom bat phuong trinh da cho va x ⋈ 0, y ⋈ 0 (xem _tfa_y_d)
         y4 = _tfa_y_d(t)
@@ -2853,11 +2857,11 @@ def L10_C2_TF_B_01(socau, socot=1):
              (r"Hệ đã cho gồm $4$ bất phương trình", ly_a),
              (r"Mỗi bất phương trình của hệ đều là bất phương trình bậc nhất hai ẩn", ly_a),
              (r"Bất phương trình $%s$ có hệ số của $y$ bằng $%d$" % (t1, b1), ly_a)],
-            [(r"Hệ đã cho không phải là hệ bất phương trình bậc nhất hai ẩn", ly_a),
-             (r"Hệ đã cho gồm $3$ bất phương trình", ly_a),
-             (r"Hệ đã cho gồm $5$ bất phương trình", ly_a),
-             (r"Trong hệ có một bất phương trình không phải là bất phương trình bậc nhất hai ẩn", ly_a),
-             (r"Bất phương trình $%s$ có hệ số của $x$ bằng $%d$" % (t2, a2 + 1), ly_a)])
+            [(_ml(5, r"Hệ đã cho không phải là hệ bất phương trình bậc nhất hai ẩn"), ly_a),
+             (_ml(6, r"Hệ đã cho gồm $3$ bất phương trình"), ly_a),
+             (_ml(6, r"Hệ đã cho gồm $5$ bất phương trình"), ly_a),
+             (_ml(5, r"Trong hệ có một bất phương trình không phải là bất phương trình bậc nhất hai ẩn"), ly_a),
+             (_ml(7, r"Bất phương trình $%s$ có hệ số của $x$ bằng $%d$" % (t2, a2 + 1)), ly_a)])
 
         # b) TH - thay toa do mot so diem vao he (dung / sai tinh truc tiep)
         luoi = [(X, Y) for X in range(-3, 15) for Y in range(-3, 15)]
@@ -2881,8 +2885,8 @@ def L10_C2_TF_B_01(socau, socot=1):
         for X, Y in dict.fromkeys(diem):
             ok = _tfb_thuoc(bpt1, bpt2, X, Y)
             gd = giai_diem(X, Y)
-            (dung_b if ok else sai_b).append((r"Điểm $\left(%d; %d\right)$ thuộc miền nghiệm của hệ" % (X, Y), gd))
-            (sai_b if ok else dung_b).append((r"Điểm $\left(%d; %d\right)$ không thuộc miền nghiệm của hệ" % (X, Y), gd))
+            (dung_b if ok else sai_b).append((_ml(4, r"Điểm $\left(%d; %d\right)$ thuộc miền nghiệm của hệ" % (X, Y)), gd))
+            (sai_b if ok else dung_b).append((_ml(4, r"Điểm $\left(%d; %d\right)$ không thuộc miền nghiệm của hệ" % (X, Y)), gd))
         y2 = _tfa_ds(dung_b, sai_b)
 
         # c) VD - giai he de biet hinh dang, dinh, dien tich cua mien nghiem
@@ -2902,11 +2906,11 @@ def L10_C2_TF_B_01(socau, socot=1):
              (r"Miền nghiệm của hệ có đúng $4$ đỉnh", ly_c),
              (r"Điểm $\left(%d; %d\right)$ là một đỉnh của miền nghiệm" % (u, v), ly_c),
              (r"Miền nghiệm có diện tích bằng $%s$ (đơn vị diện tích)" % S_tex, ly_c)],
-            [(r"Miền nghiệm của hệ là một miền tam giác", ly_c),
-             (r"Miền nghiệm của hệ là một miền không bị chặn", ly_c),
-             (r"Miền nghiệm của hệ có đúng $3$ đỉnh", ly_c),
-             (r"Điểm $\left(%d; %d\right)$ là một đỉnh của miền nghiệm" % (m, n), ly_c)]
-            + [(r"Miền nghiệm có diện tích bằng $%s$ (đơn vị diện tích)" % s, ly_c) for s in sai_dt[:2]])
+            [(_ml(3, r"Miền nghiệm của hệ là một miền tam giác"), ly_c),
+             (_ml(7, r"Miền nghiệm của hệ là một miền không bị chặn"), ly_c),
+             (_ml(3, r"Miền nghiệm của hệ có đúng $3$ đỉnh"), ly_c),
+             (_ml(5, r"Điểm $\left(%d; %d\right)$ là một đỉnh của miền nghiệm" % (m, n)), ly_c)]
+            + [(_ml(6, r"Miền nghiệm có diện tích bằng $%s$ (đơn vị diện tích)" % s, True), ly_c) for s in sai_dt[:2]])
 
         # d) VDC - gia tri lon nhat / nho nhat cua F tren mien nghiem
         ly_d = (r"Biểu thức bậc nhất $F$ đạt giá trị lớn nhất và nhỏ nhất tại các đỉnh của miền "
@@ -2924,11 +2928,11 @@ def L10_C2_TF_B_01(socau, socot=1):
              (r"Tại đỉnh $\left(%d; %d\right)$, biểu thức $F$ nhận giá trị $%d$"
               % (u, v, p * u + q * v), ly_d)],
             [(r"Giá trị lớn nhất của $F$ trên miền nghiệm bằng $%d$" % (lon + p + q), ly_d),
-             (r"Giá trị lớn nhất của $F$ trên miền nghiệm bằng $%d$" % thu_hai, ly_d),
-             (r"$F$ đạt giá trị lớn nhất tại điểm $\left(%d; %d\right)$" % khac[0], ly_d),
-             (r"$F$ đạt giá trị lớn nhất tại điểm $\left(%d; %d\right)$" % khac[1], ly_d),
-             (r"Giá trị nhỏ nhất của $F$ trên miền nghiệm bằng $%d$" % nho_sai, ly_d),
-             (r"$F$ không có giá trị lớn nhất trên miền nghiệm", ly_d)])
+             (_ml(2, r"Giá trị lớn nhất của $F$ trên miền nghiệm bằng $%d$" % thu_hai), ly_d),
+             (_ml(2, r"$F$ đạt giá trị lớn nhất tại điểm $\left(%d; %d\right)$" % khac[0]), ly_d),
+             (_ml(2, r"$F$ đạt giá trị lớn nhất tại điểm $\left(%d; %d\right)$" % khac[1]), ly_d),
+             (_ml(1, r"Giá trị nhỏ nhất của $F$ trên miền nghiệm bằng $%d$" % nho_sai), ly_d),
+             (_ml(20, r"$F$ không có giá trị lớn nhất trên miền nghiệm"), ly_d)])
 
         cauTF += TF_baitoan_du(debai, [y1, y2, y3, y4], 0, 0, socot)
     return cauTF
@@ -2978,11 +2982,11 @@ def L10_C2_B3_NB022_MC_A_03(socau, dang=1):
                  (r"$%s + \dfrac{1}{y} %s %d$" % (_bn_tex(a, 0), d, c), r"có $\dfrac{1}{y}$, không phải đa thức bậc nhất"),
                  (r"$x^3 %s %s %s %d$" % ("+" if b > 0 else "-", _bn_tex(0, abs(b)), d, c), r"có $x^3$")]
         k = random.randint(2, 5)
-        la = [(r"$%s %s %d$" % (_bn_tex(a, b), d, c), "dạng $ax + by %s c$" % d),
-              (r"$%s %s 0$" % (_bn_tex(a, 0, c), d), r"khuyết $y$ (hệ số của $y$ bằng $0$) nhưng vẫn là bậc nhất hai ẩn"),
-              (r"$%dx - %d(y - x + %d) %s 0$" % (abs(a) + 1, k, abs(c) + 1, d),
+        la = [(_ml(98, r"$%s %s %d$" % (_bn_tex(a, b), d, c)), "dạng $ax + by %s c$" % d),
+              (_ml(4, r"$%s %s 0$" % (_bn_tex(a, 0, c), d)), r"khuyết $y$ (hệ số của $y$ bằng $0$) nhưng vẫn là bậc nhất hai ẩn"),
+              (_ml(5, r"$%dx - %d(y - x + %d) %s 0$" % (abs(a) + 1, k, abs(c) + 1, d)),
                r"khai triển được $%s %s 0$" % (_bn_tex(abs(a) + 1 + k, -k, -k * (abs(c) + 1)), d)),
-              (r"$%s %s %s$" % (_bn_tex(a, 0), d, _bn_tex(0, b, c)), r"chuyển vế được $%s %s 0$" % (_bn_tex(a, -b, -c), d))]
+              (_ml(5, r"$%s %s %s$" % (_bn_tex(a, 0), d, _bn_tex(0, b, c))), r"chuyển vế được $%s %s 0$" % (_bn_tex(a, -b, -c), d))]
         sai = random.choice(khong)
         dung3 = random.sample(la, 3)
         debai = r"Trong các bất phương trình sau, bất phương trình nào \textbf{không phải} là bất phương trình bậc nhất hai ẩn?"
@@ -3031,7 +3035,7 @@ def L10_C2_B3_TH024_MC_B_02(socau, dang=1):
         giai = (r"Thay $x = %d$, $y = %d$ vào vế trái của từng bất phương trình:\\ " % (x0, y0)
                 + r"\\ ".join(thay(m) for m in [chon] + khac)
                 + r".\\ Vậy chọn %s." % chon[0])
-        cauTN += MC_SA_answer_text(debai, chon[0], [m[0] for m in khac], giai, 0, 0, dang)
+        cauTN += MC_SA_answer_text(debai, chon[0], [_ml(4, m[0], True) for m in khac], giai, 0, 0, dang)
     return cauTN
 
 
@@ -3049,7 +3053,7 @@ def _thuc_te_bpt():
         dau, P, Q, C = r"\ge", p // g, q // g, c // g
         giai = (r"Lượng protein là $%dx + %dy$ (g). ``Tối thiểu $%d$ g'' nghĩa là $%dx + %dy \ge %d$, chia hai vế cho "
                 r"$%d$ được $%dx + %dy \ge %d$." % (p, q, c, p, q, c, g, P, Q, C))
-        sai = [(P, Q, ">", C), (P, Q, r"\le", C), (Q, P, r"\ge", C)]
+        sai = [_ml(3, (P, Q, ">", C)), _ml(1, (P, Q, r"\le", C)), _ml(2, (Q, P, r"\ge", C))]
     elif kieu == 1:
         p, q = random.choice([(1190, 1390), (1100, 1500), (1200, 1400), (990, 1290)])
         T = random.choice([100, 150, 200])
@@ -3060,7 +3064,7 @@ def _thuc_te_bpt():
         dau, P, Q, C = "<", p // g, q // g, 1000 * T // g
         giai = (r"Số tiền là $%dx + %dy$ (đồng). ``Ít hơn $%d$ nghìn đồng'' nghĩa là $%dx + %dy < %d$, chia hai vế cho "
                 r"$%d$ được $%dx + %dy < %d$." % (p, q, T, p, q, 1000 * T, g, P, Q, C))
-        sai = [(P, Q, r"\le", C), (Q, P, "<", C), (P, Q, "<", T)]
+        sai = [_ml(3, (P, Q, r"\le", C)), _ml(2, (Q, P, "<", C)), _ml(4, (P, Q, "<", T))]
     elif kieu == 2:
         p, q = random.choice([(15, 10), (20, 15), (25, 20), (30, 20), (18, 12)])
         c = random.choice([600, 900, 1200])
@@ -3071,7 +3075,7 @@ def _thuc_te_bpt():
         dau, P, Q, C = r"\ge", p // g, q // g, c // g
         giai = (r"Số tiền kiếm được là $%dx + %dy$ (nghìn đồng). ``Ít nhất $%d$'' nghĩa là $%dx + %dy \ge %d$, chia hai "
                 r"vế cho $%d$ được $%dx + %dy \ge %d$." % (p, q, c, p, q, c, g, P, Q, C))
-        sai = [(P, Q, ">", C), (P, Q, r"\le", C), (Q, P, r"\ge", C)]
+        sai = [_ml(3, (P, Q, ">", C)), _ml(1, (P, Q, r"\le", C)), _ml(2, (Q, P, r"\ge", C))]
     else:
         F1, F2 = random.choice([(900, 1200), (800, 1000), (1000, 1500)])
         p, q = random.choice([(10, 15), (8, 12), (12, 18)])
@@ -3086,9 +3090,9 @@ def _thuc_te_bpt():
         giai = (r"Tổng số tiền (nghìn đồng) là $5\cdot %d + %dx + 2\cdot %d + %dy$. ``Không quá $%d$ triệu'' nghĩa là "
                 r"$%d + %dx + %dy \le %d$, tức là $%dx + %dy \le %d$; chia hai vế cho $%d$ được $%dx + %dy \le %d$."
                 % (F1, p, F2, q, T // 1000, 5 * F1 + 2 * F2, p, q, T, p, q, con, g, P, Q, C))
-        sai = [(P, Q, r"\ge", C), (P, Q, r"\le", T // g), (Q, P, r"\le", C)]
+        sai = [_ml(1, (P, Q, r"\ge", C)), _ml(4, (P, Q, r"\le", T // g)), _ml(2, (Q, P, r"\le", C))]
     dap = r"$%dx + %dy %s %d$" % (P, Q, dau, C)
-    nhieu = [r"$%dx + %dy %s %d$" % s for s in sai]
+    nhieu = [gan_ma.noi(s, r"$%dx + %dy %s %d$" % s) for s in sai]
     return de, dap, nhieu, giai
 
 
@@ -3135,10 +3139,10 @@ def L10_C2_TF_A_03(socau, socot=1):
               % ("chứa" if co_O else "không chứa", "kể cả" if ke else "không kể", "thuộc" if ke else "không thuộc"))
         y1 = []
         for ten_d, dung_d in ((r"O\left(0; 0\right)", co_O), (r"A\left(%d; 0\right)" % p, ke), (r"B\left(0; %d\right)" % q, ke)):
-            y1 += [_tfa_m(r"Điểm $%s$ thuộc miền nghiệm của bất phương trình" % ten_d, dung_d, ga),
-                   _tfa_m(r"Điểm $%s$ không thuộc miền nghiệm của bất phương trình" % ten_d, not dung_d, ga)]
-        y1 += [_tfa_m(r"Bất phương trình đã cho là bất phương trình ngặt", not ke, ga),
-               _tfa_m(r"Bất phương trình đã cho là bất phương trình không ngặt", ke, ga)]
+            y1 += [_tfa_m(r"Điểm $%s$ thuộc miền nghiệm của bất phương trình" % ten_d, dung_d, ga, 1 if ten_d[0] == "O" else 2),
+                   _tfa_m(r"Điểm $%s$ không thuộc miền nghiệm của bất phương trình" % ten_d, not dung_d, ga, 1 if ten_d[0] == "O" else 2)]
+        y1 += [_tfa_m(r"Bất phương trình đã cho là bất phương trình ngặt", not ke, ga, 2),
+               _tfa_m(r"Bất phương trình đã cho là bất phương trình không ngặt", ke, ga, 2)]
 
         # b) TH - phuong trinh duong thang d
         gb = (r"$d$ đi qua $A\left(%d; 0\right)$, $B\left(0; %d\right)$ nên $d\colon \dfrac{x}{%d} + \dfrac{y}{%d} = 1$, "
@@ -3151,10 +3155,10 @@ def L10_C2_TF_A_03(socau, socot=1):
         for al, be, ga_ in dict.fromkeys([(a, b, c), (-a, -b, -c), (2 * a, 2 * b, 2 * c), (3 * a, 3 * b, 3 * c),
                                           (a, b, -c), (a, -b, c), (b, a, c), (-a, b, c), (a, b, c + 1)]):
             y2.append(_tfa_m(r"Đường thẳng $d$ có phương trình $%s = %d$" % (_tfa_bieu_thuc(al, be), ga_),
-                             cung_duong(al, be, ga_), gb))
+                             cung_duong(al, be, ga_), gb, 3))
         y2.append(_tfa_m(r"Đường thẳng $d$ có phương trình $\dfrac{x}{%d} + \dfrac{y}{%d} = 1$" % (p, q), True, gb))
         for X, Y in ((p, 0), (0, q), (-p, 0), (0, -q), (p, q)):
-            y2.append(_tfa_m(r"Đường thẳng $d$ đi qua điểm $\left(%d; %d\right)$" % (X, Y), a * X + b * Y == c, gb))
+            y2.append(_tfa_m(r"Đường thẳng $d$ đi qua điểm $\left(%d; %d\right)$" % (X, Y), a * X + b * Y == c, gb, 3))
 
         # c) VD - bat phuong trinh da cho
         gc = (r"Tại $O$ vế trái $%s$ bằng $0$; $0 %s %d$ là mệnh đề %s mà miền nghiệm %s $O$, và %s bờ $d$, "
@@ -3175,7 +3179,8 @@ def L10_C2_TF_A_03(socau, socot=1):
                 (a, b, c, ky), (-a, -b, -c, _TFA_DAO[ky]), (2 * a, 2 * b, 2 * c, ky), (-2 * a, -2 * b, -2 * c, _TFA_DAO[ky]),
                 (a, b, c, doi_huong), (a, b, c, doi_ngat), (-a, -b, -c, ky), (a, b, -c, ky), (b, a, c, ky)]):
             y3.append(_tfa_m(r"Bất phương trình đã cho tương đương với bất phương trình $%s %s %d$"
-                             % (_tfa_bieu_thuc(al, be), _TFA_LATEX[kp], ga_), tuong_duong(al, be, ga_, kp), gc))
+                             % (_tfa_bieu_thuc(al, be), _TFA_LATEX[kp], ga_), tuong_duong(al, be, ga_, kp), gc,
+                             3 if not cung_duong(al, be, ga_) else 94 if kp == ky else 1 if kp == doi_huong else 2))
 
         # d) VDC - HE bat phuong trinh gom bat phuong trinh da cho va x ⋈ 0, y ⋈ 0
         y4 = _tfa_y_d(t)
@@ -3233,21 +3238,21 @@ def L10_C2_TF_A_04(socau, socot=1):
         ten = r"``Bất phương trình $%s$ %s bất phương trình bậc nhất hai ẩn''"
         y1 = [(r"{\True Bất phương trình đã cho là bất phương trình bậc nhất hai ẩn}",
                r"Đúng. " + ly_do),
-              (r"{Bất phương trình đã cho không phải là bất phương trình bậc nhất hai ẩn}",
+              (_ml(6, r"{Bất phương trình đã cho không phải là bất phương trình bậc nhất hai ẩn}"),
                r"Sai. " + ly_do),
               (r"{\True " + ten % (bpt, "là") + r" là mệnh đề đúng}", r"Đúng. " + ly_do),
-              (r"{" + ten % (bpt, "là") + r" là mệnh đề sai}", r"Sai. " + ly_do),
-              (r"{" + ten % (bpt, "không phải là") + r" là mệnh đề đúng}", r"Sai. " + ly_do),
+              (_ml(6, r"{" + ten % (bpt, "là") + r" là mệnh đề sai}"), r"Sai. " + ly_do),
+              (_ml(6, r"{" + ten % (bpt, "không phải là") + r" là mệnh đề đúng}"), r"Sai. " + ly_do),
               (r"{\True " + ten % (bpt, "không phải là") + r" là mệnh đề sai}", r"Đúng. " + ly_do)]
 
         # b) TH - cac diem co thuoc mien nghiem khong (moi diem 4 cach noi)
         y2 = []
         for k in range(4):
             dung_b, cap, gb = thuoc[k], tex_d[k], thay(k)
-            y2 += [_tfa_m(r"Điểm $%s$ thuộc miền nghiệm của bất phương trình" % cap, dung_b, gb),
-                   _tfa_m(r"Điểm $%s$ không thuộc miền nghiệm của bất phương trình" % cap, not dung_b, gb),
-                   _tfa_m(r"Toạ độ của điểm $%s$ là một nghiệm của bất phương trình" % TEN[k], dung_b, gb),
-                   _tfa_m(r"Toạ độ của điểm $%s$ không phải là nghiệm của bất phương trình" % TEN[k], not dung_b, gb)]
+            y2 += [_tfa_m(r"Điểm $%s$ thuộc miền nghiệm của bất phương trình" % cap, dung_b, gb, 4),
+                   _tfa_m(r"Điểm $%s$ không thuộc miền nghiệm của bất phương trình" % cap, not dung_b, gb, 4),
+                   _tfa_m(r"Toạ độ của điểm $%s$ là một nghiệm của bất phương trình" % TEN[k], dung_b, gb, 4),
+                   _tfa_m(r"Toạ độ của điểm $%s$ không phải là nghiệm của bất phương trình" % TEN[k], not dung_b, gb, 4)]
 
         # c) VD - dem so diem thuoc / khong thuoc mien nghiem trong bon diem
         def cau_c(so, thuoc_mn):
@@ -3288,7 +3293,7 @@ def L10_C2_TF_A_04(socau, socot=1):
                 r"miền nghiệm của bất phương trình", n_in == n_ngoai),
                (r"Trong các điểm đã cho, số điểm thuộc miền nghiệm ít hơn số điểm không thuộc "
                 r"miền nghiệm của bất phương trình", n_in < n_ngoai)]
-        y3 = _tfa_ds([(x, gc) for x, ok in tc if ok], [(x, gc) for x, ok in tc if not ok])
+        y3 = _tfa_ds([(x, gc) for x, ok in tc if ok], [(_ml(4, x, True), gc) for x, ok in tc if not ok])
 
         # d) VDC - HE bat phuong trinh gom bat phuong trinh da cho va x ⋈ 0, y ⋈ 0 (xem _tfa_y_d)
         y4 = _tfa_y_d(t)
@@ -3447,10 +3452,10 @@ def _pc_mc_bpt(socau, dang, k):
         a, b, c, ten, dv = _pc_rang_buoc(t)[k]
         dung = r"$%s \le %s$" % (_pc_lhs(a, b), _so_vn(c))
         khac = _pc_rang_buoc(t)[(k + 1) % 3][2]
-        cands = [r"$%s \ge %s$" % (_pc_lhs(a, b), _so_vn(c)),
-                 r"$%s \le %s$" % (_pc_lhs(b, a), _so_vn(c)),
-                 r"$%s < %s$" % (_pc_lhs(a, b), _so_vn(c)),
-                 r"$%s \le %s$" % (_pc_lhs(a, b), _so_vn(khac))]
+        cands = [_ml(1, r"$%s \ge %s$" % (_pc_lhs(a, b), _so_vn(c))),
+                 _ml(2, r"$%s \le %s$" % (_pc_lhs(b, a), _so_vn(c))),
+                 _ml(3, r"$%s < %s$" % (_pc_lhs(a, b), _so_vn(c))),
+                 _ml(4, r"$%s \le %s$" % (_pc_lhs(a, b), _so_vn(khac)))]
         ds = _ba_nhieu2(dung, cands, buoc=lambda j: r"$%s \le %s$" % (_pc_lhs(a, b), _so_vn(c + j)))
         debai = (_pc_de(t, [k], False) + r" Bất phương trình nào sau đây biểu thị điều kiện về lượng %s mà một đội được "
                  r"sử dụng?" % ten)
@@ -3492,7 +3497,7 @@ def L10_C2_B4_VD028_MC_B_01(socau, dang=1):
         sai2 = list(dung_dong); sai2[0] = (t["ah"], t["bh"], t["H"], r"\ge")      # đổi dấu hương liệu
         sai3 = list(dung_dong); sai3[1] = (1, 1, t["N"], r"\ge")                  # đổi dấu của nước
         sai4 = list(dung_dong); sai4[0] = (t["bh"], t["ah"], t["H"], r"\le")      # hoán đổi hệ số hương liệu
-        ds = _ba_nhieu2(he(dung_dong), [he(sai1), he(sai2), he(sai3), he(sai4)])
+        ds = _ba_nhieu2(he(dung_dong), [_ml(6, he(sai1)), _ml(5, he(sai2)), _ml(5, he(sai3)), _ml(6, he(sai4))])
         debai = _pc_de(t, None, False) + r" Hệ bất phương trình nào sau đây mô tả đúng các điều kiện của bài toán?"
         cauTN += MC_SA_answer_text(debai, he(dung_dong), ds, _pc_giai_he(t), 0, 0, dang)
     return cauTN
@@ -3524,7 +3529,7 @@ def L10_C2_B4_VD028_MC_B_02(socau, dang=1):
         gi += r"Vậy chọn cặp $\left(%d; %d\right)$." % dung_pt
         debai = (_pc_de(t, None, False) + r" Cặp số $\left(x; y\right)$ nào sau đây biểu diễn một phương án pha chế "
                  r"thoả mãn mọi điều kiện của đội?")
-        cauTN += MC_SA_answer_text(debai, fmt(dung_pt), [fmt(P) for P in chon], gi, 0, 0, dang)
+        cauTN += MC_SA_answer_text(debai, fmt(dung_pt), [_ml(8, fmt(P), True) for P in chon], gi, 0, 0, dang)
     return cauTN
 
 
@@ -3537,8 +3542,8 @@ def L10_C2_B4_VD028_MC_B_03(socau, dang=1):
         X, Y = _rd.choice(luoi)
         p, q = t["p"], t["q"]
         v = p * X + q * Y
-        ds = _ba_nhieu2("$%d$" % v, ["$%d$" % (p * Y + q * X), "$%d$" % (v + p), "$%d$" % (v - q),
-                                     "$%d$" % (p + q)], buoc=lambda k: "$%d$" % (v + 10 * k))
+        ds = _ba_nhieu2("$%d$" % v, [_ml(9, "$%d$" % (p * Y + q * X)), "$%d$" % (v + p), "$%d$" % (v - q),
+                                     _ml(19, "$%d$" % (p + q))], buoc=lambda k: "$%d$" % (v + 10 * k))
         debai = (_pc_de(t, [], True) + r" Một đội pha chế $%d$ lít nước A và $%d$ lít nước B. "
                  r"Số điểm thưởng đội đó nhận được là" % (X, Y))
         giai = (r"Điểm thưởng là $%d\cdot %d + %d\cdot %d = %d$ (mỗi lít nước A được $%d$ điểm, mỗi lít nước B "
@@ -3563,7 +3568,7 @@ def _pc_mc_toi_uu(socau, dang, hoi):
         else:
             dap, khac = t["dl"][1], [d[1] for d in dinh]
             cau = r"Để nhận được số điểm thưởng cao nhất, đội chơi cần pha chế bao nhiêu lít nước B?"
-        ds = _ba_nhieu2("$%d$" % dap, ["$%d$" % g for g in dict.fromkeys(khac) if g != dap],
+        ds = _ba_nhieu2("$%d$" % dap, [_ml(2, "$%d$" % g, True) for g in dict.fromkeys(khac) if g != dap],
                         buoc=lambda k: "$%d$" % (dap + k))
         cauTN += MC_SA_answer_text(_pc_de(t) + " " + cau, "$%d$" % dap, ds, _pc_giai_toi_uu(t), 0, 0, dang)
     return cauTN
@@ -3610,7 +3615,7 @@ def _pc_sa(socau, dang, hoi):
                     _tfa_ps((Fraction(c) / Fraction(he_so)).numerator, (Fraction(c) / Fraction(he_so)).denominator)))
             giai = (r"Chỉ pha nước %s nên số lít nước %s bằng $0$. Khi đó mỗi điều kiện cho một giới hạn:\\ " % (
                 ten, "B" if i == 0 else "A") + r"\\ ".join(gh) +
-                r".\\ Số lít lớn nhất thoả mãn cả ba giới hạn là giá trị nhỏ nhất, bằng $%d$." % dap)
+                r".\\ Số lít lớn nhất thoả mãn mọi giới hạn là giá trị nhỏ nhất, bằng $%d$." % dap)
         elif hoi == "diem":
             dap, khac = t["lon"], [g for g in t["F"] if g != t["lon"]]
             hoi_cau = r"Số điểm thưởng cao nhất mà một đội có thể nhận được là bao nhiêu?"
@@ -3623,7 +3628,7 @@ def _pc_sa(socau, dang, hoi):
             dap, khac = t["dl"][1], [d[1] for d in dinh]
             hoi_cau = r"Để nhận được số điểm thưởng cao nhất, đội chơi cần pha chế bao nhiêu lít nước B?"
             giai = _pc_giai_toi_uu(t)
-        ds = _ba_nhieu2(str(dap), [str(v) for v in dict.fromkeys(khac) if v != dap and v > 0],
+        ds = _ba_nhieu2(str(dap), [_ml((2 if hoi in ("diem", "A", "B") else 16 if hoi == "dinh" else 0), str(v), True) for v in dict.fromkeys(khac) if v != dap and v > 0],
                         buoc=lambda k: str(dap + k + 2))
         cau += MC_SA_answer_text(_pc_de(t, None, hoi in ("diem", "A", "B")) + " " + hoi_cau, str(dap), ds, giai, 0, 0, dang)
     return cau
@@ -3702,11 +3707,11 @@ def L10_C2_TF_C_01(socau, socot=1):
         dung_a = [(r"Điều kiện về lượng %s được biểu thị bởi bất phương trình $%s \le %s$"
                    % (ten, _pc_lhs(a, b), _so_vn(c)), ly_a) for a, b, c, ten, dv in rb]
         dung_a.append((r"Hai điều kiện $x \ge 0$, $y \ge 0$ xuất hiện vì số lít nước pha chế không âm", ly_a))
-        sai_a = [(r"Điều kiện về lượng %s được biểu thị bởi bất phương trình $%s \ge %s$"
-                  % (ten, _pc_lhs(a, b), _so_vn(c)), ly_a) for a, b, c, ten, dv in rb]
-        sai_a.append((r"Điều kiện về lượng nước được biểu thị bởi bất phương trình $x + y < %d$" % N, ly_a))
-        sai_a.append((r"Điều kiện về lượng đường được biểu thị bởi bất phương trình $%s \le %s$"
-                      % (_pc_lhs(t["bd"], t["ad"]), _so_vn(t["D"])), ly_a))
+        sai_a = [(_ml(1, r"Điều kiện về lượng %s được biểu thị bởi bất phương trình $%s \ge %s$"
+                  % (ten, _pc_lhs(a, b), _so_vn(c)), True), ly_a) for a, b, c, ten, dv in rb]
+        sai_a.append((_ml(3, r"Điều kiện về lượng nước được biểu thị bởi bất phương trình $x + y < %d$" % N), ly_a))
+        sai_a.append((_ml(2, r"Điều kiện về lượng đường được biểu thị bởi bất phương trình $%s \le %s$"
+                      % (_pc_lhs(t["bd"], t["ad"]), _so_vn(t["D"]))), ly_a))
         y1 = _tfa_ds(dung_a, sai_a)
 
         # b) TH - phương án có thoả mãn mọi điều kiện không (tính trực tiếp)
@@ -3719,10 +3724,10 @@ def L10_C2_TF_C_01(socau, socot=1):
             ok = not _pc_thoa(t, X, Y)
             gd = _pc_giai_diem(t, X, Y)
             (dung_b if ok else sai_b).append(
-                (r"Phương án pha chế $%d$ lít nước A và $%d$ lít nước B thoả mãn mọi điều kiện của bài toán" % (X, Y), gd))
+                (_ml(8, r"Phương án pha chế $%d$ lít nước A và $%d$ lít nước B thoả mãn mọi điều kiện của bài toán" % (X, Y)), gd))
             (sai_b if ok else dung_b).append(
-                (r"Phương án pha chế $%d$ lít nước A và $%d$ lít nước B không thoả mãn mọi điều kiện của bài toán"
-                 % (X, Y), gd))
+                (_ml(8, r"Phương án pha chế $%d$ lít nước A và $%d$ lít nước B không thoả mãn mọi điều kiện của bài toán"
+                 % (X, Y)), gd))
         y2 = _tfa_ds(dung_b, sai_b)
 
         # c) VD - miền nghiệm
@@ -3735,11 +3740,11 @@ def L10_C2_TF_C_01(socau, socot=1):
              (r"Điểm $\left(%d; %d\right)$ là một đỉnh của miền nghiệm" % (u, N - u), ly_c),
              (r"Điểm $\left(%d; %d\right)$ là một đỉnh của miền nghiệm" % (u2, N - u2), ly_c),
              (r"Điểm $\left(%d; 0\right)$ là một đỉnh của miền nghiệm" % m, ly_c)],
-            [(r"Miền nghiệm của hệ là một miền đa giác lồi có $4$ đỉnh", ly_c),
-             (r"Miền nghiệm của hệ là một miền đa giác lồi có $6$ đỉnh", ly_c),
-             (r"Miền nghiệm của hệ là một miền không bị chặn", ly_c),
-             (r"Điểm $\left(%d; %d\right)$ là một đỉnh của miền nghiệm" % (m, n), ly_c),
-             (r"Điểm $\left(%d; 0\right)$ là một đỉnh của miền nghiệm" % N, ly_c)])
+            [(_ml(3, r"Miền nghiệm của hệ là một miền đa giác lồi có $4$ đỉnh"), ly_c),
+             (_ml(3, r"Miền nghiệm của hệ là một miền đa giác lồi có $6$ đỉnh"), ly_c),
+             (_ml(7, r"Miền nghiệm của hệ là một miền không bị chặn"), ly_c),
+             (_ml(5, r"Điểm $\left(%d; %d\right)$ là một đỉnh của miền nghiệm" % (m, n)), ly_c),
+             (_ml(5, r"Điểm $\left(%d; 0\right)$ là một đỉnh của miền nghiệm" % N), ly_c)])
 
         # d) VDC - điểm thưởng lớn nhất
         ly_d = _pc_giai_toi_uu(t)
@@ -3752,9 +3757,9 @@ def L10_C2_TF_C_01(socau, socot=1):
              (r"Khi nhận được số điểm thưởng cao nhất, tổng lượng nước đã dùng là $%d$ lít" % N, ly_d),
              (r"Pha chế $%d$ lít nước A và không pha nước B thì nhận được $%d$ điểm thưởng" % (m, p * m), ly_d),
              (r"Pha chế $%d$ lít nước B và không pha nước A thì nhận được $%d$ điểm thưởng" % (n, q * n), ly_d)],
-            [(r"Số điểm thưởng cao nhất mà một đội có thể nhận được bằng $%d$" % g, ly_d) for g in sai_gt[:3]]
-            + [(r"Pha chế $%d$ lít nước A và không pha nước B thì nhận được số điểm thưởng cao nhất" % m, ly_d),
-               (r"Pha chế $%d$ lít nước B và không pha nước A thì nhận được số điểm thưởng cao nhất" % n, ly_d)])
+            [(_ml((2 if g == hai else 3 if g == p * m + q * n else 0), r"Số điểm thưởng cao nhất mà một đội có thể nhận được bằng $%d$" % g, True), ly_d) for g in sai_gt[:3]]
+            + [(_ml(18, r"Pha chế $%d$ lít nước A và không pha nước B thì nhận được số điểm thưởng cao nhất" % m), ly_d),
+               (_ml(18, r"Pha chế $%d$ lít nước B và không pha nước A thì nhận được số điểm thưởng cao nhất" % n), ly_d)])
 
         cauTF += TF_baitoan_du(debai, [y1, y2, y3, y4], 0, 0, socot)
     return cauTF
@@ -4141,10 +4146,10 @@ def _kb_mc_bpt(KB, socau, dang, k):
         dao = r"\ge" if r["dau"] == r"\le" else r"\le"
         ngat = "<" if r["dau"] == r"\le" else ">"
         khac = t["rb"][(k + 1) % len(t["rb"])]["c"]
-        cands = [r"$%s %s %s$" % (lhs, dao, _so_vn(r["c"])),
-                 r"$%s %s %s$" % (_pc_lhs(r["b"], r["a"]), r["dau"], _so_vn(r["c"])),
-                 r"$%s %s %s$" % (lhs, ngat, _so_vn(r["c"])),
-                 r"$%s %s %s$" % (lhs, r["dau"], _so_vn(khac))]
+        cands = [_ml(1, r"$%s %s %s$" % (lhs, dao, _so_vn(r["c"]))),
+                 _ml(2, r"$%s %s %s$" % (_pc_lhs(r["b"], r["a"]), r["dau"], _so_vn(r["c"]))),
+                 _ml(3, r"$%s %s %s$" % (lhs, ngat, _so_vn(r["c"]))),
+                 _ml(4, r"$%s %s %s$" % (lhs, r["dau"], _so_vn(khac)))]
         ds = _ba_nhieu2(dung, cands, buoc=lambda j: r"$%s %s %s$" % (lhs, r["dau"], _so_vn(r["c"] + j)))
         debai = _de_dung(t, [k], False) + r" Bất phương trình nào sau đây biểu thị điều kiện về %s?" % r["dk"]
         giai = (r"%s là $%s$ (%s) và phải %s $%s$ (%s) nên dấu là $%s$ (có xét dấu bằng).\\ Vậy $%s %s %s$; lưu ý "
@@ -4167,9 +4172,9 @@ def _kb_mc_vd(KB, socau, dang, kieu):
             he = lambda ds: "$%s$" % _kb_he_tex(ds)
             cands = []
             for i, (a, b, c, d) in enumerate(dung_dong):
-                s = list(dung_dong); s[i] = (a, b, c, r"\ge" if d == r"\le" else r"\le"); cands.append(he(s))
+                s = list(dung_dong); s[i] = (a, b, c, r"\ge" if d == r"\le" else r"\le"); cands.append(_ml(5, he(s)))
             for i, (a, b, c, d) in enumerate(dung_dong):
-                s = list(dung_dong); s[i] = (b, a, c, d); cands.append(he(s))
+                s = list(dung_dong); s[i] = (b, a, c, d); cands.append(_ml(6 if a != b else 0, he(s)))
             s = list(dung_dong); s[0] = (dung_dong[0][0], dung_dong[0][1], dung_dong[0][2], "<" if dung_dong[0][3] == r"\le" else ">")
             cands.append(he(s))
             ds = _ba_nhieu2(he(dung_dong), cands)
@@ -4203,7 +4208,7 @@ def _kb_mc_vd(KB, socau, dang, kieu):
             gi += r"\\ Vậy chọn cặp $\left(%d; %d\right)$." % dung_pt
             debai = (_de_dung(t, None, False) + r" Cặp số $\left(x; y\right)$ nào sau đây biểu diễn một phương án thoả mãn mọi điều "
                      r"kiện của bài toán?")
-            cauTN += MC_SA_answer_text(debai, fmt(dung_pt), [fmt(P) for P in chon], gi, 0, 0, dang)
+            cauTN += MC_SA_answer_text(debai, fmt(dung_pt), [_ml(8, fmt(P), True) for P in chon], gi, 0, 0, dang)
             dem += 1
         else:                                                                   # "gt": F tại một phương án khả thi
             if not tot:
@@ -4211,8 +4216,8 @@ def _kb_mc_vd(KB, socau, dang, kieu):
             X, Y = _rd.choice([P for P in tot if P[0] <= K - 3 and P[1] <= K - 3] or tot)
             v = t["cx"] * X + t["cy"] * Y
             st = _kb_buoc(t)
-            ds = _ba_nhieu2(_kb_so_hien(t, v), [_kb_so_hien(t, t["cx"] * Y + t["cy"] * X), _kb_so_hien(t, v + st),
-                                                 _kb_so_hien(t, v - st), _kb_so_hien(t, t["cx"] + t["cy"])],
+            ds = _ba_nhieu2(_kb_so_hien(t, v), [_ml(9, _kb_so_hien(t, t["cx"] * Y + t["cy"] * X)), _kb_so_hien(t, v + st),
+                                                 _kb_so_hien(t, v - st), _ml(19, _kb_so_hien(t, t["cx"] + t["cy"]))],
                             buoc=lambda k: _kb_so_hien(t, v + 2 * st * k))
             debai = (_de_dung(t, [], True) + r" Một phương án %s. "
                      % (t["pa_xy"] % (X, Y)) + _hoa(r"%s của phương án đó là" % t["F_ten"]))
@@ -4242,7 +4247,7 @@ def _kb_toi_uu(KB, socau, dang, hoi, sa):
             khac = [d[i] for d in dinh] + [dap + 1, dap + 2, dap + 3]
             hien = (lambda v: str(v)) if sa else (lambda v: "$%d$" % v)
             cau_hoi = t["q_x"] if hoi == "x" else t["q_y"]
-        ds = _ba_nhieu2(hien(dap), [hien(v) for v in dict.fromkeys(khac) if v != dap and v > 0],
+        ds = _ba_nhieu2(hien(dap), [_ml((2 if (v in F if hoi == "gt" else v in [d[i] for d in dinh]) else 0), hien(v), True) for v in dict.fromkeys(khac) if v != dap and v > 0],
                         buoc=lambda k: hien(dap + k + 3))
         cau += MC_SA_answer_text(t["de"] + " " + cau_hoi, hien(dap), ds, _kb_giai_toi_uu(t), 0, 0, dang)
     return cau
@@ -4256,7 +4261,7 @@ def _kb_sa_vd(KB, socau, dang, hoi):
         t = KB()
         if hoi == "dinh":
             dap = len(t["dinh"])
-            khac = [dap - 1, dap + 1, dap + 2]
+            khac = [_ml(16, dap - 1), _ml(16, dap + 1), _ml(16, dap + 2)]
             cau_hoi = (r"Miền nghiệm của hệ bất phương trình mô tả các điều kiện của bài toán có bao nhiêu đỉnh?")
             giai = _kb_giai_he(t) + "\\\\\n" + _kb_giai_dinh(t)
         else:
@@ -4275,9 +4280,9 @@ def _kb_sa_vd(KB, socau, dang, hoi):
                              _tfa_ps(fr.numerator, fr.denominator)))
             giai = (r"Khi %s bằng $0$ thì mỗi điều kiện cho một giới hạn của $%s$:\\ " % (kho, bien) +
                     r"\\ ".join(gh) + r".\\ " +
-                    (r"Giá trị thoả mãn cả ba giới hạn phải bé hơn hoặc bằng giới hạn nhỏ nhất, nên lớn nhất là $%d$."
+                    (r"Giá trị thoả mãn mọi giới hạn phải bé hơn hoặc bằng giới hạn nhỏ nhất, nên lớn nhất là $%d$."
                      if t["kind"] == "max" else
-                     r"Giá trị thoả mãn cả ba giới hạn phải lớn hơn hoặc bằng giới hạn lớn nhất, nên nhỏ nhất là $%d$.")
+                     r"Giá trị thoả mãn mọi giới hạn phải lớn hơn hoặc bằng giới hạn lớn nhất, nên nhỏ nhất là $%d$.")
                     % dap)
         ds = _ba_nhieu2(str(dap), [str(v) for v in khac if v != dap and v > 0], buoc=lambda k: str(dap + k + 2))
         cau += MC_SA_answer_text(_de_dung(t, None, False) + " " + cau_hoi, str(dap), ds, giai, 0, 0, dang)
@@ -4313,12 +4318,12 @@ def _kb_tf(KB, socau, socot):
         dung_a = [(r"Điều kiện về %s được biểu thị bởi bất phương trình $%s %s %s$"
                    % (r["dk"], _kb_lhs(r), r["dau"], _so_vn(r["c"])), ly_a) for r in rb]
         dung_a.append((r"Hai điều kiện $x \ge 0$, $y \ge 0$ xuất hiện vì số lượng không âm", ly_a))
-        sai_a = [(r"Điều kiện về %s được biểu thị bởi bất phương trình $%s %s %s$"
-                  % (r["dk"], _kb_lhs(r), r"\ge" if r["dau"] == r"\le" else r"\le", _so_vn(r["c"])), ly_a) for r in rb]
-        sai_a.append((r"Điều kiện về %s được biểu thị bởi bất phương trình $%s %s %s$"
-                      % (rb[0]["dk"], _kb_lhs(rb[0]), "<" if rb[0]["dau"] == r"\le" else ">", _so_vn(rb[0]["c"])), ly_a))
-        sai_a.append((r"Điều kiện về %s được biểu thị bởi bất phương trình $%s %s %s$"
-                      % (rb[0]["dk"], _pc_lhs(rb[0]["b"], rb[0]["a"]), rb[0]["dau"], _so_vn(rb[0]["c"])), ly_a))
+        sai_a = [(_ml(1, r"Điều kiện về %s được biểu thị bởi bất phương trình $%s %s %s$"
+                  % (r["dk"], _kb_lhs(r), r"\ge" if r["dau"] == r"\le" else r"\le", _so_vn(r["c"])), True), ly_a) for r in rb]
+        sai_a.append((_ml(3, r"Điều kiện về %s được biểu thị bởi bất phương trình $%s %s %s$"
+                      % (rb[0]["dk"], _kb_lhs(rb[0]), "<" if rb[0]["dau"] == r"\le" else ">", _so_vn(rb[0]["c"]))), ly_a))
+        sai_a.append((_ml(2, r"Điều kiện về %s được biểu thị bởi bất phương trình $%s %s %s$"
+                      % (rb[0]["dk"], _pc_lhs(rb[0]["b"], rb[0]["a"]), rb[0]["dau"], _so_vn(rb[0]["c"]))), ly_a))
         y1 = _tfa_ds(dung_a, sai_a)
 
         # b) TH - phương án có thoả mãn mọi điều kiện không (tính trực tiếp)
@@ -4332,8 +4337,8 @@ def _kb_tf(KB, socau, socot):
         for X, Y in dict.fromkeys(diem):
             ok = not _kb_thoa(t, X, Y)
             gd = _kb_giai_diem(t, X, Y)
-            (dung_b if ok else sai_b).append((r"Phương án %s thoả mãn mọi điều kiện của bài toán" % (t["pa_xy"] % (X, Y)), gd))
-            (sai_b if ok else dung_b).append((r"Phương án %s không thoả mãn mọi điều kiện của bài toán" % (t["pa_xy"] % (X, Y)), gd))
+            (dung_b if ok else sai_b).append((_ml(8, r"Phương án %s thoả mãn mọi điều kiện của bài toán" % (t["pa_xy"] % (X, Y))), gd))
+            (sai_b if ok else dung_b).append((_ml(8, r"Phương án %s không thoả mãn mọi điều kiện của bài toán" % (t["pa_xy"] % (X, Y))), gd))
         y2 = _tfa_ds(dung_b, sai_b)
 
         # c) VD - miền nghiệm: số đỉnh, bị chặn hay không, các đỉnh
@@ -4346,10 +4351,10 @@ def _kb_tf(KB, socau, socot):
         dung_c = [(r"Miền nghiệm của hệ có đúng $%d$ đỉnh" % k, ly_c),
                   (r"Miền nghiệm của hệ là một miền %s" % ("bị chặn" if t["bi_chan"] else "không bị chặn"), ly_c)]
         dung_c += [(r"Điểm $\left(%d; %d\right)$ là một đỉnh của miền nghiệm" % P, ly_c) for P in thuc]
-        sai_c = [(r"Miền nghiệm của hệ có đúng $%d$ đỉnh" % (k - 1), ly_c),
-                 (r"Miền nghiệm của hệ có đúng $%d$ đỉnh" % (k + 1), ly_c),
-                 (r"Miền nghiệm của hệ là một miền %s" % ("không bị chặn" if t["bi_chan"] else "bị chặn"), ly_c)]
-        sai_c += [(r"Điểm $\left(%d; %d\right)$ là một đỉnh của miền nghiệm" % P, ly_c) for P in gia]
+        sai_c = [(_ml(3, r"Miền nghiệm của hệ có đúng $%d$ đỉnh" % (k - 1)), ly_c),
+                 (_ml(3, r"Miền nghiệm của hệ có đúng $%d$ đỉnh" % (k + 1)), ly_c),
+                 (_ml(7, r"Miền nghiệm của hệ là một miền %s" % ("không bị chặn" if t["bi_chan"] else "bị chặn")), ly_c)]
+        sai_c += [(_ml(5, r"Điểm $\left(%d; %d\right)$ là một đỉnh của miền nghiệm" % P, True), ly_c) for P in gia]
         y3 = _tfa_ds(dung_c, sai_c)
 
         # d) VDC - giá trị tối ưu và phương án tối ưu
@@ -4367,8 +4372,8 @@ def _kb_tf(KB, socau, socot):
                   (r"Nếu chỉ %s thì %s là %s" % (t["pa_y"] % yb, t["F_ten"], _kb_so_hien(t, t["cy"] * yb)), ly_d)]
         V = _rd.choice(khac_dinh)
         dung_d.append((r"Nếu %s thì %s là %s" % (t["pa_xy"] % V, t["F_ten"], _kb_so_hien(t, t["cx"] * V[0] + t["cy"] * V[1])), ly_d))
-        sai_d = [(_hoa(r"%s bằng %s" % (t["F_cuc"], _kb_so_hien(t, g))), ly_d) for g in sai_gt[:2]]
-        sai_d += [(_hoa(r"%s đạt được khi %s" % (t["F_cuc"], t["pa_xy"] % W)), ly_d) for W in khac_dinh[:2]]
+        sai_d = [(_ml((2 if g in t["F"] else 0), _hoa(r"%s bằng %s" % (t["F_cuc"], _kb_so_hien(t, g))), True), ly_d) for g in sai_gt[:2]]
+        sai_d += [(_ml(2, _hoa(r"%s đạt được khi %s" % (t["F_cuc"], t["pa_xy"] % W)), True), ly_d) for W in khac_dinh[:2]]
         sai_d.append((r"Nếu chỉ %s thì %s là %s" % (t["pa_x"] % xa, t["F_ten"], _kb_so_hien(t, t["cx"] * xa + st)), ly_d))
         y4 = _tfa_ds(dung_d, sai_d)
 
@@ -4755,18 +4760,18 @@ def _dt_mc_vd(socau, dang, hoi):
         S = d["S"]
         if hoi == "dt":
             dap = str(S)
-            cands = [str(2 * S), str(S + 1), str(S - 1), str(S + 2)]
+            cands = [_ml(10, str(2 * S)), str(S + 1), str(S - 1), str(S + 2)]
             cauhoi = r" Diện tích của miền nghiệm đó bằng bao nhiêu (đơn vị diện tích)?"
             bd = lambda k: str(S + k + 2)
         elif hoi == "dinh":
             A = d["A"]
             dap = "$%s$" % _dt_diem(A)
-            cands = ["$%s$" % _dt_diem(P) for P in [(A[1], A[0]), (-A[0], A[1]), (A[0], -A[1]), d["B"], (A[0] + 1, A[1])]]
+            cands = ["$%s$" % _dt_diem(P) for P in [_ml(11, (A[1], A[0])), _ml(12, (-A[0], A[1])), _ml(12, (A[0], -A[1])), _ml(17, tuple(d["B"])), (A[0] + 1, A[1])]]
             cauhoi = (r" Đỉnh của tam giác đó không nằm trên đường thẳng $%s = %s$ có toạ độ là" % (d["par"], _so_vn(d["k"])))
             bd = lambda k: "$%s$" % _dt_diem((A[0] + k, A[1] - k))
         else:                                                         # "canh": độ dài cạnh trên đường thẳng song song
             dap = str(d["base"])
-            cands = [str(d["base"] + 1), str(d["base"] - 1), str(2 * d["base"]), str(d["h"])]
+            cands = [str(d["base"] + 1), str(d["base"] - 1), str(2 * d["base"]), _ml(13, str(d["h"]))]
             cauhoi = r" Độ dài cạnh của tam giác đó nằm trên đường thẳng $%s = %s$ bằng" % (d["par"], _so_vn(d["k"]))
             bd = lambda k: str(d["base"] + k + 1)
         ds = _ba_nhieu2(dap, [c for c in cands if c != dap and not c.startswith("0") and "-" not in c or c.startswith("$")],
@@ -4789,7 +4794,7 @@ def _dt_sa_vd(socau, dang, hoi):
         if hoi != "dt":
             giai += (r"\\ Tổng cần tìm: $(%d + %d) + (%d + %d) + (%d + %d) = %d$."
                      % (d["A"][0], d["A"][1], d["B"][0], d["B"][1], d["C"][0], d["C"][1], dap))
-        ds = _ba_nhieu2(str(dap), [str(dap + 1), str(dap - 1), str(2 * dap)], buoc=lambda k: str(dap + k + 2))
+        ds = _ba_nhieu2(str(dap), [str(dap + 1), str(dap - 1), _ml(10 if hoi == "dt" else 0, str(2 * dap))], buoc=lambda k: str(dap + k + 2))
         cau += MC_SA_answer_text(_dt_de_vd(d) + cauhoi, str(dap), ds, giai, 0, 0, dang)
     return cau
 
@@ -4801,13 +4806,13 @@ def _dt_mc_vdc(socau, dang, hoi):
         md, ms, h = d["m_dung"], d["m_sai"], d["h"]
         if hoi == "m":
             dap = "$m = %d$" % md
-            cands = ["$m = %d$" % v for v in (ms, d["a_par"] + 2 * h * (1 if md > d["a_par"] else -1), md + 1, md - 1)]
+            cands = [_ml((15 if v == ms else 0), "$m = %d$" % v, True) for v in (ms, d["a_par"] + 2 * h * (1 if md > d["a_par"] else -1), md + 1, md - 1)]
             cauhoi = r" Giá trị của $m$ là"
             bd = lambda k: "$m = %d$" % (md + k + 1)
         else:                                                         # "tap": tập các giá trị m
             dap = r"$m \in \left\{%d\right\}$" % md
             both = sorted((md, ms))
-            cands = [r"$m \in \left\{%d; %d\right\}$" % tuple(both), r"$m \in \left\{%d\right\}$" % ms, r"$m \in \varnothing$"]
+            cands = [_ml(14, r"$m \in \left\{%d; %d\right\}$" % tuple(both)), _ml(15, r"$m \in \left\{%d\right\}$" % ms), r"$m \in \varnothing$"]
             cauhoi = r" Tập hợp tất cả các giá trị của $m$ thoả mãn là"
             bd = lambda k: r"$m \in \left\{%d\right\}$" % (md + k + 1)
         ds = _ba_nhieu2(dap, cands, buoc=bd)
@@ -4988,7 +4993,7 @@ def L10_C2_B3_TH024_SA_B_01(socau, dang=2):
         la_nghiem = ", ".join(r"$\left(%d; %d\right)$" % p for p in diem if thoa[dau](a * p[0] + b * p[1], c))
         giai = (r"Thay lần lượt từng cặp số vào vế trái của bất phương trình:\\ " + r"\\ ".join(dong)
                 + r".\\ Các cặp số là nghiệm: %s. Vậy có $%d$ cặp số là nghiệm." % (la_nghiem, k))
-        nhieu = [str(j) for j in range(0, 6) if j != k]
+        nhieu = [_ml(4, str(j), True) for j in range(0, 6) if j != k]
         cauTN += MC_SA_answer_const(debai, str(k), nhieu, giai, 0, 0, dang)
     return cauTN
 
@@ -5038,7 +5043,7 @@ def L10_C2_B4_TH027_SA_C_01(socau, dang=2):
                 + r".\\ Có $%d$ đỉnh của hình chữ nhật thoả mãn (%s). Đường thẳng $%s = %d$ cắt hai cạnh của hình chữ nhật "
                   r"tại hai điểm khác đỉnh nên miền nghiệm là đa giác gồm $%d$ đỉnh đó và hai giao điểm, "
                   r"tức là có $%d$ đỉnh và $%d$ cạnh." % (len(trong), ", ".join(trong), _bt((a, "x"), (b, "y")), c, n, n, n))
-        nhieu = [str(j) for j in (3, 4, 5, 6, 7) if j != n]
+        nhieu = [_ml(3, str(j), True) for j in (3, 4, 5, 6, 7) if j != n]
         cauTN += MC_SA_answer_const(debai, str(n), nhieu, giai, 0, 0, dang)
     return cauTN
 
@@ -5165,7 +5170,7 @@ def L10_C2_B3_NB024_MC_B_01(socau, dang=1):
                  r"trình bậc nhất hai ẩn. Điểm nào sau đây thuộc miền nghiệm đó?")
         diem = [dung] + sai
         giai = _c2d_loi_giai_hinh(a, b, c, dau, cau_d, diem) + r"\\ Vậy chọn $%s$." % _c2d_diem(dung)
-        cauTN += MC_SA_answer_text(debai, "$%s$" % _c2d_diem(dung), ["$%s$" % _c2d_diem(p) for p in sai],
+        cauTN += MC_SA_answer_text(debai, "$%s$" % _c2d_diem(dung), [_ml((2 if p in tren else 1), "$%s$" % _c2d_diem(p), True) for p in sai],
                                    giai, hinh, 0, dang)
         da += 1
     return cauTN
@@ -5204,7 +5209,7 @@ def L10_C2_B3_NB024_SA_B_01(socau, dang=2):
         co = [t for p, t in zip(diem, ten) if _C2D_THOA[dau](a * p[0] + b * p[1], c)]
         giai = (_c2d_loi_giai_hinh(a, b, c, dau, cau_d, diem, ten)
                 + r"\\ Các điểm thuộc miền nghiệm: $%s$. Vậy có $%d$ điểm." % (", ".join(co), len(co)))
-        cauTN += MC_SA_answer_const(debai, str(len(co)), [str(j) for j in range(0, 6) if j != len(co)],
+        cauTN += MC_SA_answer_const(debai, str(len(co)), [_ml(4, str(j), True) for j in range(0, 6) if j != len(co)],
                                     giai, hinh, 0, dang)
         da += 1
     return cauTN
@@ -5300,7 +5305,7 @@ def L10_C2_B4_VD027_MC_B_01(socau, dang=1):
         dung = _rd.choice(thuoc)
         debai = r"Điểm nào sau đây thuộc miền nghiệm của hệ bất phương trình %s?" % _c2d_he_tex(he)
         giai = _c2d_loi_giai_he(he, [dung] + sai) + r"\\ Vậy chọn $%s$." % _c2d_diem(dung)
-        cauTN += MC_SA_answer_text(debai, "$%s$" % _c2d_diem(dung), ["$%s$" % _c2d_diem(p) for p in sai], giai, 0, 0, dang)
+        cauTN += MC_SA_answer_text(debai, "$%s$" % _c2d_diem(dung), [_ml(4, "$%s$" % _c2d_diem(p), True) for p in sai], giai, 0, 0, dang)
         da += 1
     return cauTN
 
@@ -5332,7 +5337,7 @@ def L10_C2_B4_VD027_SA_B_01(socau, dang=2):
         co = [t for p, t in zip(diem, ten) if all(_c2d_thoa_he(he, p))]
         giai = (_c2d_loi_giai_he(he, diem, ten)
                 + r"\\ Các điểm thuộc miền nghiệm: $%s$. Vậy có $%d$ điểm." % (", ".join(co), k))
-        cauTN += MC_SA_answer_const(debai, str(k), [str(j) for j in range(0, 6) if j != k], giai, 0, 0, dang)
+        cauTN += MC_SA_answer_const(debai, str(k), [_ml(4, str(j), True) for j in range(0, 6) if j != k], giai, 0, 0, dang)
         da += 1
     return cauTN
 
@@ -5415,7 +5420,7 @@ def L10_C2_B4_TH027_MC_B_01(socau, dang=1):
         debai = (r"Phần không bị gạch trong hình bên (kể cả bờ nếu bờ vẽ nét liền) là miền nghiệm của một hệ bất phương "
                  r"trình bậc nhất hai ẩn. Điểm nào sau đây thuộc miền nghiệm đó?")
         giai = _c2d_loi_giai_he_hinh(he, cau_d, [dung] + sai) + r"\\ Vậy chọn $%s$." % _c2d_diem(dung)
-        cauTN += MC_SA_answer_text(debai, "$%s$" % _c2d_diem(dung), ["$%s$" % _c2d_diem(p) for p in sai],
+        cauTN += MC_SA_answer_text(debai, "$%s$" % _c2d_diem(dung), [_ml(4, "$%s$" % _c2d_diem(p), True) for p in sai],
                                    giai, hinh, 0, dang)
         da += 1
     return cauTN
@@ -5454,7 +5459,7 @@ def L10_C2_B4_TH027_SA_B_01(socau, dang=2):
         co = [t for p, t in zip(diem, ten) if all(_c2d_thoa_he(he, p))]
         giai = (_c2d_loi_giai_he_hinh(he, cau_d, diem, ten)
                 + r"\\ Các điểm thuộc miền nghiệm: $%s$. Vậy có $%d$ điểm." % (", ".join(co), k))
-        cauTN += MC_SA_answer_const(debai, str(k), [str(j) for j in range(0, 6) if j != k], giai, hinh, 0, dang)
+        cauTN += MC_SA_answer_const(debai, str(k), [_ml(4, str(j), True) for j in range(0, 6) if j != k], giai, hinh, 0, dang)
         da += 1
     return cauTN
 
@@ -5566,7 +5571,7 @@ def _vd025_sinh(boi_canh=None):
                 % (a, b, _vd025_so(M), N, N, a, b, N, _vd025_so(M), d, _vd025_so(M), _vd025_so(b * N), _vd025_so(M - b * N),
                    _vd025_so(M - b * N), d, n, n))
         sai = M // a
-    nhieu = [v for v in (n + 1, n - 1, sai, n + 2, n - 2) if v > 0 and v != n]
+    nhieu = [_ml((5 if v == sai and v != n + 1 else 6 if v == n + 1 and v != sai else 0), v, True) for v in (n + 1, n - 1, sai, n + 2, n - 2) if v > 0 and v != n]
     return bc, debai, n, nhieu, giai
 
 
@@ -5804,7 +5809,7 @@ def _c2g_cau(dang):
     debai = (r"Cho hệ bất phương trình $%s$ có miền nghiệm là phần không bị gạch bỏ trong hình (mỗi ô vuông có cạnh $1$ "
              r"đơn vị). Hỏi hệ có bao nhiêu nghiệm nguyên $\left(x; y\right)$?" % tex_he)
     nhieu = []
-    for w in [bay, trong, n + 1, n - 1, n + 2, n - 2, n + 3]:
+    for w in [_ml(2, bay if bay != n else 0), _ml(2, trong if trong != n else 0), n + 1, n - 1, n + 2, n - 2, n + 3]:
         if w > 0 and w != n and w not in nhieu:
             nhieu.append(w)
     return debai, n, nhieu[:4], _c2g_giai(he, "$%s$" % tex_he), _c2g_hinh(he)
@@ -5834,3 +5839,13 @@ def L10_C2_B4_TH027_MC_D_01(socau, dang=1):
         debai, n, nhieu, giai, hinh = _c2g_cau(dang)
         cau += MC_SA_answer_text(debai, "$%d$" % n, ["$%d$" % w for w in nhieu], giai, hinh, 0, dang)
     return cau
+
+
+# ----- MÃ LỖI (cô Lan 29/12/2026): xem gan_ma.py, bảng data/ma_loi/L10_C2.json -----
+gan_ma.ap_dung(globals(), r"^L10_C2_.*_\d\d$")
+
+
+# ----- CLAUDE 29/12/2026 (co Lan): doi cau dan ngau nhien ngay trong ID, xem cach_hoi_chung.py -----
+from cach_hoi_chung import ap_dung_chung
+
+ap_dung_chung(globals(), r"^L10_C2_.*_\d\d$")

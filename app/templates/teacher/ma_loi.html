@@ -1,0 +1,81 @@
+{% extends "teacher/_base_gv.html" %}
+{% block title %}Bảng mã lỗi{% endblock %}
+{% block content %}
+{# Lớp -> Bảng mã lỗi (30/12/2026). Dữ liệu: GET /gv/lop/ma-loi/data (bang_ma_loi_service, đọc data/ma_loi). ?ma=... mở đúng mã. #}
+<style>
+  :root { --k-bg: rgba(255, 255, 255, .97); --k-bd: #cfd6e4; --k-tx: #1f2937; --k-td: #243a73; --k-th: #e8edf7; --k-thx: #1f2a44; --k-line: #b6bfd0;
+          --k-nbd: #8a97b8; --k-ntx: #243a73; --k-nbg: #fff; --k-noi: #fef3c7; }
+  html:not([data-theme="sang-trong"]) { --k-bg: rgba(8, 12, 30, .90); --k-bd: rgba(148, 163, 255, .28); --k-tx: #e6e9f8; --k-td: #e8d9a8; --k-th: #25305a; --k-thx: #e8ecff; --k-line: rgba(148, 163, 255, .34);
+          --k-nbd: rgba(217, 184, 114, .6); --k-ntx: #efdcab; --k-nbg: rgba(8, 12, 30, .6); --k-noi: rgba(217, 184, 114, .28); }
+  .pt-khung { background: var(--k-bg); border: 1px solid var(--k-bd); border-radius: 12px; padding: 16px; margin-bottom: 20px; color: var(--k-tx); }
+  .pt-khung select, .pt-khung input { background: #fff; color: #111; border: 1px solid #b9b9c4; border-radius: 6px; padding: 5px 8px; max-width: 100%; }
+  .pt-hang { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .pt-hang label { font-weight: 600; }
+  .pt-cuon { overflow-x: auto; }
+  .pt-bang { width: 100%; border-collapse: collapse; font-size: 15px; color: var(--k-tx); }
+  .pt-bang th { text-align: left; white-space: nowrap; }
+  .pt-bang th, .pt-bang td { border: 1px solid var(--k-line); padding: 8px 10px; vertical-align: top; line-height: 1.6; }
+  html body.gv-vu-tru > main table.pt-bang th { background: var(--k-th) !important; color: var(--k-thx) !important; }
+  html body.gv-vu-tru > main table.pt-bang { background: transparent !important; }
+  .pt-bang td:first-child { font-weight: 700; text-align: center; width: 56px; }
+  .pt-bang td:nth-child(2) { width: 130px; }
+  .pt-bang td:nth-child(3), .pt-bang td:nth-child(4) { min-width: 240px; width: 42%; }
+  tr.noi td { background: var(--k-noi); }
+  h2.pt-tieude { font-size: 1.05rem; font-weight: 700; color: var(--k-td); margin: 0 0 4px; }
+  .pt-nho { opacity: .75; font-size: 13px; margin-bottom: 8px; }
+</style>
+
+<h1 class="font-headline-lg text-headline-lg mb-stack-sm">Bảng mã lỗi</h1>
+
+<div class="pt-khung">
+  <div class="pt-hang">
+    <label for="chuong">Chương</label>
+    <select id="chuong">{% for c in cac_chuong %}<option value="{{ c.chuong }}"{{ " selected" if c.chuong == chuong }}>{{ c.chuong }}{{ " - " ~ c.ten if c.ten }}</option>{% endfor %}</select>
+    <label for="tim">Tìm</label>
+    <input id="tim" type="search" placeholder="Mã hoặc tên lỗi" autocomplete="off">
+  </div>
+  <p class="pt-nho" style="margin:10px 0 0">Mã đầy đủ gồm mã năng lực và hai chữ số cuối là số thứ tự lỗi. Hai chữ số cuối từ 80 trở lên, hoặc 00, là lỗi chung: xem bảng cuối trang.</p>
+</div>
+<div id="tb" class="pt-khung">Đang tải...</div>
+<div id="kq"></div>
+
+{% include "student/mathjax.html" %}
+<script src="/static/js/ma_loi.js?v=20261230a"></script>
+<script>
+const MA_MO = {{ ma | tojson }};
+const cE = document.getElementById("chuong"), tE = document.getElementById("tim"), KQ = document.getElementById("kq"), TB = document.getElementById("tb");
+function e(s) { const d = document.createElement("div"); d.textContent = s == null ? "" : String(s); return d.innerHTML; }
+function bang(id, tieuDe, phu, ds) {
+  return '<div class="pt-khung khoi" data-dv="' + e(id) + '"><h2 class="pt-tieude">' + MaLoi.ten(tieuDe) + "</h2>" + (phu ? '<div class="pt-nho">' + e(phu) + "</div>" : "") +
+    '<div class="pt-cuon"><table class="pt-bang"><thead><tr><th>Mã</th><th>Loại</th><th>Lỗi của học sinh</th><th>Cách sửa</th></tr></thead><tbody>' +
+    ds.map(m => '<tr data-nn="' + e(m.nn) + '" data-tim="' + e((id + "." + m.nn + " " + m.ten + " " + m.mo_ta + " " + m.ten_loai).toLowerCase()).replace(/"/g, "&quot;") + '"><td>' + e(m.nn) + "</td><td>" + e(m.ten_loai || "-") +
+      "</td><td><b>" + MaLoi.ten(m.ten) + "</b><br>" + MaLoi.ten(m.mo_ta) + "</td><td>" + MaLoi.ten(m.cach_sua) + "</td></tr>").join("") + "</tbody></table></div></div>";
+}
+function loc() {
+  const q = tE.value.trim().toLowerCase().replace(/_(nb|th|vdc|vd)(?=\d)/g, "_");
+  let co = 0;
+  document.querySelectorAll(".khoi").forEach(k => {
+    let n = 0;
+    k.querySelectorAll("tr[data-nn]").forEach(r => { const hien = !q || r.dataset.tim.indexOf(q) >= 0; r.style.display = hien ? "" : "none"; n += hien; });
+    k.style.display = n ? "" : "none"; co += n;
+  });
+  TB.style.display = co ? "none" : "block"; TB.textContent = "Không có mã lỗi nào khớp.";
+}
+async function tai(ma) {
+  TB.style.display = "block"; TB.textContent = "Đang tải...";
+  let d;
+  try { d = await (await fetch("/gv/lop/ma-loi/data?chuong=" + encodeURIComponent(cE.value))).json(); }
+  catch (x) { TB.textContent = "Không tải được dữ liệu."; return; }
+  KQ.innerHTML = d.don_vi.map(x => bang(x.don_vi, x.ten, x.don_vi, x.ma)).join("") + bang("chung", "Lỗi chung cho mọi chương", "", d.chung);
+  loc();
+  const m = String(ma || "").match(/^(.+)\.(\d{2})$/);
+  if (!m) return;
+  const dv = m[1].replace(/_(NB|TH|VDC|VD)(?=\d)/, "_");
+  const r = document.querySelector('.khoi[data-dv="' + dv + '"] tr[data-nn="' + m[2] + '"]') || document.querySelector('.khoi[data-dv="chung"] tr[data-nn="' + m[2] + '"]');
+  if (r) { r.classList.add("noi"); setTimeout(() => r.scrollIntoView({block: "center"}), 400); }
+}
+cE.addEventListener("change", () => { history.replaceState(null, "", "/gv/lop/ma-loi?chuong=" + cE.value); tai(); });
+tE.addEventListener("input", loc);
+window.addEventListener("load", () => tai(MA_MO));
+</script>
+{% endblock %}

@@ -5,10 +5,6 @@
   "so_lan": 2
  },
  {
-  "tim": "{md_goc}'' is ``{dapso}''.'",
-  "thay": "{md_goc}\\'\\' is ``{dapso}\\'\\'.'"
- },
- {
   "tim": "of the statement: ``{md_goc}''.\"",
   "thay": "of the statement: ``{md_goc}''?\""
  },

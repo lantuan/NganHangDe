@@ -31,20 +31,94 @@
   }
  },
  "L10_C6_B15_086": {
-  "trang_thai": "chua_ma_hoa",
+  "trang_thai": "da_ma_hoa",
   "ten_don_vi": "Đơn vị 086 (Bài 15): Nhận biết được những mô hình thực tế (dạng bảng, biểu đồ, công thức) dẫn đến khái niệm hàm số.",
   "ma_nang_luc": [
    "L10_C6_B15_NB086"
   ],
-  "ma": {}
+  "ma": {
+   "01": {
+    "loai": "KN",
+    "ten": "Nhận sai khái niệm hàm số",
+    "mo_ta": "Coi quy tắc cho một giá trị $x$ ứng với nhiều giá trị $y$ là hàm số.",
+    "cach_sua": "$y$ là hàm số của $x$ khi ứng với mỗi $x$ thuộc tập xác định có đúng một giá trị $y$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   }
+  }
  },
  "L10_C6_B15_087": {
-  "trang_thai": "chua_ma_hoa",
+  "trang_thai": "da_ma_hoa",
   "ten_don_vi": "Đơn vị 087 (Bài 15): Nhận biết được các khái niệm về hàm số, tập xác định, tập giá trị của hàm số.",
   "ma_nang_luc": [
    "L10_C6_B15_NB087"
   ],
-  "ma": {}
+  "ma": {
+   "01": {
+    "loai": "DK",
+    "ten": "Lấy hoặc bỏ nhầm đầu mút của tập xác định",
+    "mo_ta": "Bỏ giá trị làm biểu thức dưới căn bằng $0$.",
+    "cach_sua": "$\\sqrt{A}$ xác định khi $A \\ge 0$: lấy cả giá trị làm $A = 0$ (trừ khi căn nằm ở mẫu).",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "02": {
+    "loai": "KN",
+    "ten": "Nhầm tập giá trị với tập xác định",
+    "mo_ta": "Đọc khoảng trên trục $Ox$ thay cho trục $Oy$.",
+    "cach_sua": "Tập xác định đọc trên trục hoành, tập giá trị đọc trên trục tung.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "03": {
+    "loai": "DK",
+    "ten": "Loại nhầm giá trị khỏi tập xác định",
+    "mo_ta": "Loại cả giá trị mà tại đó hàm số vẫn xác định.",
+    "cach_sua": "Chỉ loại các giá trị làm mẫu bằng $0$ hoặc làm biểu thức dưới căn âm. Đa thức xác định với mọi số thực.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "04": {
+    "loai": "KN",
+    "ten": "Chỉ nhìn hai đầu của đồ thị",
+    "mo_ta": "Lấy tung độ hai điểm đầu, cuối làm tập giá trị.",
+    "cach_sua": "Tập giá trị tính từ điểm thấp nhất đến điểm cao nhất của đồ thị.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "05": {
+    "loai": "TD",
+    "ten": "Đếm sai số nguyên trong một đoạn",
+    "mo_ta": "Lấy $b - a$.",
+    "cach_sua": "Đoạn $\\left[a; b\\right]$ với $a$, $b$ nguyên có $b - a + 1$ số nguyên.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "06": {
+    "loai": "TT",
+    "ten": "Kết hợp sai hai điều kiện",
+    "mo_ta": "Tính đúng từng điều kiện nhưng lấy giao sai.",
+    "cach_sua": "Biểu diễn hai điều kiện trên trục số rồi lấy phần chung.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "07": {
+    "loai": "KN",
+    "ten": "Nhầm điều kiện của căn với điều kiện của phân thức",
+    "mo_ta": "Căn bậc hai mà lấy khác $0$, phân thức mà lấy không âm.",
+    "cach_sua": "Căn bậc hai: biểu thức dưới căn không âm. Phân thức: mẫu khác $0$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "09": {
+    "loai": "DK",
+    "ten": "Dùng sai dấu của $\\Delta$ khi mẫu là tam thức bậc hai",
+    "mo_ta": "Nhầm số nghiệm của mẫu theo giá trị của $m$.",
+    "cach_sua": "Mẫu luôn khác $0$ khi $\\Delta < 0$; $\\Delta = 0$ loại một giá trị; $\\Delta > 0$ loại hai giá trị.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   }
+  }
  },
  "L10_C6_B15_088": {
   "trang_thai": "da_ma_hoa",
@@ -84,16 +158,65 @@
     "cach_sua": "Tính $x_0^2 \\ge 0$ trước rồi mới nhân dấu của hệ số $a$.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
+   },
+   "05": {
+    "loai": "KN",
+    "ten": "Lấy giá trị của $x$ thay cho $f(x)$",
+    "mo_ta": "Đọc nhầm hàng của bảng.",
+    "cach_sua": "$f(a)$ là giá trị ở hàng $y$ ứng với $x = a$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "06": {
+    "loai": "DK",
+    "ten": "Dùng công thức của khoảng khác",
+    "mo_ta": "Không kiểm tra $x_0$ thuộc khoảng nào.",
+    "cach_sua": "Xét $x_0$ thuộc khoảng nào trước rồi thay vào công thức của khoảng đó.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "07": {
+    "loai": "KN",
+    "ten": "Cộng kết quả của cả hai công thức",
+    "mo_ta": "Thay $x_0$ vào cả hai công thức.",
+    "cach_sua": "Mỗi giá trị $x$ chỉ dùng một công thức.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
    }
   }
  },
  "L10_C6_B15_089": {
-  "trang_thai": "chua_ma_hoa",
+  "trang_thai": "da_ma_hoa",
   "ten_don_vi": "Đơn vị 089 (Bài 15): Nhận biết được đồ thị của hàm số.",
   "ma_nang_luc": [
    "L10_C6_B15_NB089"
   ],
-  "ma": {}
+  "ma": {
+   "01": {
+    "loai": "TD",
+    "ten": "Đổi chỗ hoành độ và tung độ",
+    "mo_ta": "Đọc điểm $\\left(y; x\\right)$, hoặc lấy $x_0$ làm tung độ.",
+    "cach_sua": "Điểm thuộc đồ thị có dạng $\\left(x; f(x)\\right)$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "02": {
+    "loai": "TT",
+    "ten": "Không thay toạ độ vào công thức hàm số",
+    "mo_ta": "Chọn điểm theo cảm tính.",
+    "cach_sua": "Thay hoành độ vào công thức, so kết quả với tung độ.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "03": {
+    "loai": "KN",
+    "ten": "Không nhận ra đường không phải đồ thị hàm số",
+    "mo_ta": "Bỏ qua việc một $x$ ứng với nhiều $y$.",
+    "cach_sua": "Mọi đường thẳng song song với $Oy$ cắt đồ thị hàm số tại nhiều nhất một điểm.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   }
+  }
  },
  "L10_C6_B15_090": {
   "trang_thai": "da_ma_hoa",
@@ -125,6 +248,30 @@
     "cach_sua": "Chỉ cộng các khoảng đúng loại mà đề hỏi.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
+   },
+   "04": {
+    "loai": "KN",
+    "ten": "Lấy khoảng chứa cả phần đồng biến lẫn nghịch biến",
+    "mo_ta": "Chỉ nhìn một phần của khoảng.",
+    "cach_sua": "Đồ thị phải đi lên (hoặc đi xuống) trên cả khoảng.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "05": {
+    "loai": "KN",
+    "ten": "Lấy tung độ thay cho hoành độ",
+    "mo_ta": "Đọc khoảng trên trục $Oy$.",
+    "cach_sua": "Khoảng đồng biến, nghịch biến đọc trên trục hoành.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "06": {
+    "loai": "DC",
+    "ten": "Trả lời nhầm đại lượng",
+    "mo_ta": "Lấy độ dài khoảng thay cho đại lượng đề hỏi.",
+    "cach_sua": "Gạch chân đại lượng đề hỏi trước khi tính.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
    }
   }
  },
@@ -150,16 +297,89 @@
     "cach_sua": "Giá trị của hàm số là tung độ $y$, không phải hoành độ $x$.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
+   },
+   "03": {
+    "loai": "DC",
+    "ten": "Lấy giá trị của hàm số thay vì hoành độ",
+    "mo_ta": "Đề hỏi đạt tại $x$ bằng bao nhiêu nhưng trả lời tung độ.",
+    "cach_sua": "Đạt tại $x = x_0$ là hoành độ, giá trị lớn nhất (nhỏ nhất) là tung độ.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
    }
   }
  },
  "L10_C6_B15_092": {
-  "trang_thai": "chua_ma_hoa",
+  "trang_thai": "da_ma_hoa",
   "ten_don_vi": "Đơn vị 092 (Bài 15): Vận dụng được kiến thức của hàm số vào giải quyết bài toán thực tiễn.",
   "ma_nang_luc": [
    "L10_C6_B15_VD092"
   ],
-  "ma": {}
+  "ma": {
+   "01": {
+    "loai": "DC",
+    "ten": "Không trừ phần đã có trong gói",
+    "mo_ta": "Tính tiền phần vượt cho tất cả số phút.",
+    "cach_sua": "Chỉ phần vượt mức miễn phí mới tính thêm tiền.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "02": {
+    "loai": "TT",
+    "ten": "Quên phần vượt mức",
+    "mo_ta": "Chỉ tính số tiền cố định hoặc bỏ qua cước phần vượt.",
+    "cach_sua": "Tổng tiền gồm phần cố định và phần vượt.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "03": {
+    "loai": "TT",
+    "ten": "Quên phần cố định",
+    "mo_ta": "Chỉ tính tiền phần vượt.",
+    "cach_sua": "Cộng thêm số tiền cố định của gói.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "04": {
+    "loai": "TT",
+    "ten": "Quên cộng phần miễn phí",
+    "mo_ta": "Dừng ở số phút (số km) vượt mức.",
+    "cach_sua": "Tổng bằng phần miễn phí (phần đầu) cộng phần vượt.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "05": {
+    "loai": "TT",
+    "ten": "Quên trừ phần cố định trước khi chia",
+    "mo_ta": "Lấy cả số tiền chia cho đơn giá.",
+    "cach_sua": "Trừ số tiền cố định rồi mới chia cho đơn giá phần vượt.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "06": {
+    "loai": "DK",
+    "ten": "Áp dụng một đơn giá cho toàn bộ",
+    "mo_ta": "Không chia theo từng mức.",
+    "cach_sua": "Tính riêng từng mức với đơn giá của mức đó rồi cộng lại.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "07": {
+    "loai": "DK",
+    "ten": "Bỏ sót một mức giá",
+    "mo_ta": "Tính thiếu mức giữa hoặc mức cuối.",
+    "cach_sua": "Liệt kê đủ các mức, ghi số đơn vị thuộc mỗi mức.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "08": {
+    "loai": "TD",
+    "ten": "Tính lặp phần đầu",
+    "mo_ta": "Tính tiền phần đầu hai lần.",
+    "cach_sua": "Mức sau chỉ tính số đơn vị vượt mức trước.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   }
+  }
  },
  "L10_C6_B16_093": {
   "trang_thai": "da_ma_hoa",
@@ -181,6 +401,14 @@
     "ten": "Bỏ dấu âm của giá trị y",
     "mo_ta": "Cộng giá trị tuyệt đối thay vì giá trị thật của $y$.",
     "cach_sua": "Giữ nguyên dấu từng giá trị $y$ trong bảng khi cộng.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "03": {
+    "loai": "TD",
+    "ten": "Bình phương số âm ra số âm",
+    "mo_ta": "Tính $a\\cdot(-m)^2$ thành $-am^2$ khi thay $x$ âm.",
+    "cach_sua": "Viết $x$ âm trong ngoặc: $(-3)^2 = 9$.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    }
@@ -208,16 +436,57 @@
     "cach_sua": "Hàm số đổi chiều biến thiên tại hoành độ đỉnh $x_I$, còn $y_I$ là giá trị cực trị.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
+   },
+   "03": {
+    "loai": "KN",
+    "ten": "Nhầm chiều biến thiên theo dấu của $a$",
+    "mo_ta": "Lấy $a$ trái dấu so với bảng biến thiên.",
+    "cach_sua": "Có giá trị nhỏ nhất thì $a > 0$, có giá trị lớn nhất thì $a < 0$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "04": {
+    "loai": "KN",
+    "ten": "Cho rằng hàm số bậc hai đơn điệu trên $\\mathbb{R}$",
+    "mo_ta": "Nhầm với hàm số bậc nhất.",
+    "cach_sua": "Hàm số bậc hai đổi chiều biến thiên tại đỉnh.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
    }
   }
  },
  "L10_C6_B16_095": {
-  "trang_thai": "chua_ma_hoa",
+  "trang_thai": "da_ma_hoa",
   "ten_don_vi": "Đơn vị 095 (Bài 16): Vẽ được đồ thị hàm số bậc hai.",
   "ma_nang_luc": [
    "L10_C6_B16_TH095"
   ],
-  "ma": {}
+  "ma": {
+   "01": {
+    "loai": "KN",
+    "ten": "Nhầm hướng bề lõm",
+    "mo_ta": "Chọn hình có bề lõm ngược với dấu của $a$.",
+    "cach_sua": "$a > 0$: bề lõm quay lên trên; $a < 0$: quay xuống dưới.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "02": {
+    "loai": "CT",
+    "ten": "Nhầm dấu hoành độ đỉnh",
+    "mo_ta": "Chọn hình có đỉnh ở hoành độ $\\dfrac{b}{2a}$.",
+    "cach_sua": "$x_I = -\\dfrac{b}{2a}$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "03": {
+    "loai": "TD",
+    "ten": "Nhầm dấu tung độ đỉnh",
+    "mo_ta": "Chọn hình có tung độ đỉnh trái dấu.",
+    "cach_sua": "Tính lại $y_I = f(x_I)$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   }
+  }
  },
  "L10_C6_B16_096": {
   "trang_thai": "da_ma_hoa",
@@ -239,6 +508,54 @@
     "ten": "Lấy tung độ đỉnh thay cho hoành độ",
     "mo_ta": "Trả lời $y_I$ khi đề hỏi hoành độ đỉnh (trục đối xứng).",
     "cach_sua": "Đỉnh $I(x_I; y_I)$: trục đối xứng là $x = x_I$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "03": {
+    "loai": "KN",
+    "ten": "Lấy hoành độ đỉnh thay cho tung độ",
+    "mo_ta": "Trả lời $x_I$ khi đề hỏi tung độ đỉnh.",
+    "cach_sua": "Tính tiếp $y_I = f(x_I)$ sau khi có $x_I$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "04": {
+    "loai": "CT",
+    "ten": "Quên chia cho 2 trong công thức trục đối xứng",
+    "mo_ta": "Dùng $-\\dfrac{b}{a}$ thay cho $-\\dfrac{b}{2a}$.",
+    "cach_sua": "Trục đối xứng là $x = -\\dfrac{b}{2a}$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "05": {
+    "loai": "KN",
+    "ten": "Nhầm giao điểm của parabol với trục tung",
+    "mo_ta": "Lấy hệ số $a$ hoặc $b$, hoặc viết ngược toạ độ.",
+    "cach_sua": "Trên trục tung $x = 0$ nên giao điểm là $(0; c)$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "06": {
+    "loai": "KN",
+    "ten": "Nhớ sai tính chất của parabol",
+    "mo_ta": "Nhớ sai công thức đỉnh, trục đối xứng hoặc hướng bề lõm.",
+    "cach_sua": "Ôn lại: đỉnh $I\\left(-\\dfrac{b}{2a}; -\\dfrac{\\Delta}{4a}\\right)$, trục $x = -\\dfrac{b}{2a}$; $a > 0$ bề lõm quay lên, $a < 0$ quay xuống.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "07": {
+    "loai": "TD",
+    "ten": "Nhầm dấu tung độ đỉnh",
+    "mo_ta": "Tính sai dấu của $f\\left(-\\dfrac{b}{2a}\\right)$.",
+    "cach_sua": "Thay hoành độ đỉnh vào hàm số, chú ý dấu.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "08": {
+    "loai": "KN",
+    "ten": "Đọc sai hệ số của hàm số",
+    "mo_ta": "Nhầm $a$, $b$, $c$.",
+    "cach_sua": "Viết hàm số theo thứ tự $ax^2 + bx + c$ rồi đọc hệ số kèm dấu.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    }
@@ -274,24 +591,226 @@
     "cach_sua": "Giao điểm với $Ox$ là nghiệm của $f(x)=0$, còn đỉnh có hoành độ $-\\dfrac{b}{2a}$.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
+   },
+   "04": {
+    "loai": "KN",
+    "ten": "Nhầm chiều đồng biến, nghịch biến khi đọc đồ thị",
+    "mo_ta": "Đồ thị đi lên lại kết luận nghịch biến (hoặc ngược lại).",
+    "cach_sua": "Đọc từ trái sang phải: đi lên là đồng biến, đi xuống là nghịch biến.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "05": {
+    "loai": "KN",
+    "ten": "Nhầm dấu hệ số $a$ khi nhìn bề lõm",
+    "mo_ta": "Bề lõm quay lên lại lấy $a < 0$ (hoặc ngược lại).",
+    "cach_sua": "Bề lõm quay lên thì $a > 0$, quay xuống thì $a < 0$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "06": {
+    "loai": "KN",
+    "ten": "Nhầm dấu hệ số $c$",
+    "mo_ta": "Không dùng giao điểm với trục tung.",
+    "cach_sua": "$c$ là tung độ giao điểm của đồ thị với trục tung.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "07": {
+    "loai": "CT",
+    "ten": "Nhầm dấu khi tính $b$ từ hoành độ đỉnh",
+    "mo_ta": "Dùng $b = 2a x_I$.",
+    "cach_sua": "$x_I = -\\dfrac{b}{2a}$ nên $b = -2a x_I$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "08": {
+    "loai": "KN",
+    "ten": "Lấy toạ độ đỉnh thay cho hệ số",
+    "mo_ta": "Lấy $x_I$, $y_I$ làm $b$, $c$.",
+    "cach_sua": "$c$ đọc ở giao điểm với trục tung, $b$ tính từ $x_I$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "09": {
+    "loai": "KN",
+    "ten": "Không dùng tính đối xứng của parabol",
+    "mo_ta": "So sánh sai hai giá trị của hàm số.",
+    "cach_sua": "Hai điểm cách đều trục đối xứng có cùng tung độ; $a > 0$ thì điểm càng xa trục đối xứng càng cao.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "10": {
+    "loai": "DK",
+    "ten": "Nhầm số điểm chung khi đường thẳng đi qua đỉnh",
+    "mo_ta": "Cho rằng đường thẳng $y = y_I$ cắt parabol tại hai điểm hoặc không cắt.",
+    "cach_sua": "Đường thẳng $y = y_I$ có đúng một điểm chung với parabol.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "11": {
+    "loai": "KN",
+    "ten": "Xác định sai số giao điểm của parabol với đường thẳng",
+    "mo_ta": "Không xét dấu của $\\Delta$ hoặc vị trí của đỉnh.",
+    "cach_sua": "So sánh $m$ với tung độ đỉnh và để ý dấu của $a$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "12": {
+    "loai": "TD",
+    "ten": "Tính sai khoảng cách giữa hai giao điểm",
+    "mo_ta": "Lấy một nửa hoặc cộng hai hoành độ.",
+    "cach_sua": "$AB = \\left|x_1 - x_2\\right|$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "13": {
+    "loai": "CT",
+    "ten": "Quên hệ số $\\dfrac{1}{2}$ khi tính diện tích tam giác",
+    "mo_ta": "Lấy tích đáy và chiều cao.",
+    "cach_sua": "$S = \\dfrac{1}{2} \\cdot$ đáy $\\cdot$ chiều cao.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "14": {
+    "loai": "TT",
+    "ten": "Không thay toạ độ điểm vào hàm số",
+    "mo_ta": "Kết luận theo cảm tính.",
+    "cach_sua": "Thay hoành độ vào công thức rồi so với tung độ.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "15": {
+    "loai": "DK",
+    "ten": "Lấy giá trị tại đỉnh dù đỉnh không thuộc đoạn",
+    "mo_ta": "Không kiểm tra hoành độ đỉnh có thuộc đoạn đã cho không.",
+    "cach_sua": "Đỉnh không thuộc đoạn thì so sánh giá trị tại hai đầu mút.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
    }
   }
  },
  "L10_C6_B16_098": {
-  "trang_thai": "chua_ma_hoa",
+  "trang_thai": "da_ma_hoa",
   "ten_don_vi": "Đơn vị 098 (Bài 16): Vận dụng được hàm số bậc hai và đồ thị vào giải quyết một số bài toán thực tiễn.",
   "ma_nang_luc": [
    "L10_C6_B16_VD098"
   ],
-  "ma": {}
+  "ma": {
+   "01": {
+    "loai": "DC",
+    "ten": "Quên cộng độ cao ban đầu (độ cao điểm thấp nhất)",
+    "mo_ta": "Bỏ sót số hạng tự do của hàm số.",
+    "cach_sua": "Kiểm tra lại giá trị của hàm số tại điểm gốc đã chọn.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "02": {
+    "loai": "DC",
+    "ten": "Coi chiều cao tỉ lệ thuận với khoảng cách",
+    "mo_ta": "Dùng quan hệ bậc nhất thay cho hàm số bậc hai.",
+    "cach_sua": "Đề cho dạng parabol nên phải lập $y = ax^2 + bx + c$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "03": {
+    "loai": "KN",
+    "ten": "Nhầm vị trí đạt giá trị lớn nhất với giá trị lớn nhất",
+    "mo_ta": "Trả lời $x_I$ (hoặc số liệu khác của đề) thay cho $y_I$.",
+    "cach_sua": "Đọc lại câu hỏi: hỏi giá trị nào thì tính giá trị đó.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "04": {
+    "loai": "DC",
+    "ten": "Lập sai hàm số từ đề bài",
+    "mo_ta": "Tính sai số cạnh phải rào hoặc sai biểu thức của cạnh.",
+    "cach_sua": "Vẽ hình, đặt ẩn, viết từng cạnh theo $x$ rồi mới lập hàm số.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "05": {
+    "loai": "DC",
+    "ten": "Lấy số lần thay đổi làm giá phải tìm",
+    "mo_ta": "Trả lời $x$ (số lần giảm giá) thay cho giá.",
+    "cach_sua": "Thay $x$ vào biểu thức của giá.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "06": {
+    "loai": "DC",
+    "ten": "Lấy ngay số liệu của đề hoặc tính sai mốc độ cao",
+    "mo_ta": "Dùng chiều cao lớn nhất, hoặc lấy hiệu với chiều cao lớn nhất.",
+    "cach_sua": "Lập phương trình parabol rồi thay hoành độ của vị trí cần tính.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   }
+  }
  },
  "L10_C6_B17_099": {
-  "trang_thai": "chua_ma_hoa",
+  "trang_thai": "da_ma_hoa",
   "ten_don_vi": "Đơn vị 099 (Bài 17): Nhận biết được tam thức bậc hai.",
   "ma_nang_luc": [
    "L10_C6_B17_NB099"
   ],
-  "ma": {}
+  "ma": {
+   "01": {
+    "loai": "KN",
+    "ten": "Đọc sai thứ tự các hệ số",
+    "mo_ta": "Lấy hệ số theo thứ tự viết trong đề.",
+    "cach_sua": "Sắp theo luỹ thừa giảm dần của $x$ rồi mới đọc $a$, $b$, $c$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "02": {
+    "loai": "TD",
+    "ten": "Sai dấu",
+    "mo_ta": "Bỏ dấu trừ của hệ số hoặc đổi dấu khi chuyển vế.",
+    "cach_sua": "Dấu đứng trước số hạng thuộc về hệ số.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "03": {
+    "loai": "CT",
+    "ten": "Nhớ sai công thức biệt thức",
+    "mo_ta": "Dùng $b^2 + 4ac$, $b^2 - ac$, ...",
+    "cach_sua": "$\\Delta = b^2 - 4ac$, thay số âm trong ngoặc.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "04": {
+    "loai": "KN",
+    "ten": "Nhớ sai định lí về dấu của tam thức bậc hai",
+    "mo_ta": "Nhầm trường hợp $\\Delta < 0$, $\\Delta = 0$, $\\Delta > 0$.",
+    "cach_sua": "Trong trái, ngoài cùng; $\\Delta < 0$ thì luôn cùng dấu với $a$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "06": {
+    "loai": "DK",
+    "ten": "Sai điều kiện $a \\ne 0$",
+    "mo_ta": "Lấy $a = 0$ hoặc $a > 0$ làm điều kiện.",
+    "cach_sua": "Tam thức bậc hai chỉ cần $a \\ne 0$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "07": {
+    "loai": "KN",
+    "ten": "Không nhận ra tam thức bậc hai",
+    "mo_ta": "Nhầm với nhị thức bậc nhất, đa thức bậc ba, phân thức hoặc hằng số.",
+    "cach_sua": "Tam thức bậc hai có dạng $ax^2 + bx + c$ với $a \\ne 0$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "08": {
+    "loai": "KN",
+    "ten": "Nhầm số nghiệm theo dấu của $\\Delta$",
+    "mo_ta": "$\\Delta > 0$ mà kết luận nghiệm kép hoặc vô nghiệm.",
+    "cach_sua": "$\\Delta > 0$: hai nghiệm; $\\Delta = 0$: nghiệm kép; $\\Delta < 0$: vô nghiệm.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   }
+  }
  },
  "L10_C6_B17_100": {
   "trang_thai": "da_ma_hoa",
@@ -315,16 +834,89 @@
     "cach_sua": "Dấu $<$ hoặc $>$ không lấy nghiệm của tam thức; chỉ dấu $\\le$, $\\ge$ mới lấy.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
+   },
+   "03": {
+    "loai": "KN",
+    "ten": "Nhầm dấu trong và ngoài khoảng hai nghiệm",
+    "mo_ta": "Lấy phần ngoài thay cho phần trong (hoặc ngược lại).",
+    "cach_sua": "Trong trái, ngoài cùng (so với dấu của $a$).",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "04": {
+    "loai": "KN",
+    "ten": "Không xét hoặc nhầm dấu của hệ số $a$",
+    "mo_ta": "Kết luận dấu mà không so với dấu của $a$.",
+    "cach_sua": "Xét dấu của $a$ trước khi kết luận.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "05": {
+    "loai": "DK",
+    "ten": "Xét thiếu biệt thức $\\Delta$",
+    "mo_ta": "Bỏ qua trường hợp $\\Delta = 0$ hoặc $\\Delta > 0$.",
+    "cach_sua": "Luôn dương: $a > 0$ và $\\Delta < 0$; luôn âm: $a < 0$ và $\\Delta < 0$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "06": {
+    "loai": "TD",
+    "ten": "Xác định sai nghiệm của tam thức",
+    "mo_ta": "Tính sai nghiệm, hoặc cho rằng tam thức vô nghiệm.",
+    "cach_sua": "Tính $\\Delta$, giải nghiệm rồi thử lại bằng cách thay vào tam thức.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
    }
   }
  },
  "L10_C6_B17_101": {
-  "trang_thai": "chua_ma_hoa",
+  "trang_thai": "da_ma_hoa",
   "ten_don_vi": "Đơn vị 101 (Bài 17): Giải được bất phương trình bậc hai một ẩn.",
   "ma_nang_luc": [
    "L10_C6_B17_TH101"
   ],
-  "ma": {}
+  "ma": {
+   "01": {
+    "loai": "KN",
+    "ten": "Lấy nhầm phần trong, phần ngoài khoảng hai nghiệm",
+    "mo_ta": "Chọn tập nghiệm ở phía còn lại.",
+    "cach_sua": "Lập bảng xét dấu rồi mới chọn khoảng.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "02": {
+    "loai": "DK",
+    "ten": "Lấy (bỏ) nhầm hai đầu mút",
+    "mo_ta": "Dấu ngặt lại lấy nghiệm của tam thức, dấu có bằng lại bỏ.",
+    "cach_sua": "Dấu $\\le$, $\\ge$ thì lấy đầu mút; dấu $<$, $>$ thì bỏ.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "03": {
+    "loai": "KN",
+    "ten": "Kết luận sai khi $\\Delta \\le 0$ hoặc không xét $\\Delta$",
+    "mo_ta": "Nhầm vô nghiệm với nghiệm đúng với mọi $x$.",
+    "cach_sua": "$\\Delta < 0$: tam thức luôn cùng dấu với $a$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "05": {
+    "loai": "TD",
+    "ten": "Đếm sai số nghiệm nguyên",
+    "mo_ta": "Lấy $x_2 - x_1$ làm số nghiệm nguyên.",
+    "cach_sua": "Liệt kê các số nguyên trong tập nghiệm.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "06": {
+    "loai": "DK",
+    "ten": "Sai điều kiện của tham số",
+    "mo_ta": "Dùng sai dấu của $\\Delta$ hoặc lấy nhầm giá trị ở biên.",
+    "cach_sua": "$x^2 + \\ldots > 0$ với mọi $x$ khi $a > 0$ và $\\Delta < 0$; dấu $\\ge$ thì $\\Delta \\le 0$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   }
+  }
  },
  "L10_C6_B17_102": {
   "trang_thai": "da_ma_hoa",
@@ -348,31 +940,154 @@
     "cach_sua": "Bất phương trình ngặt: đồ thị chỉ ở một phía, KHÔNG lấy giao điểm với trục hoành.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
+   },
+   "03": {
+    "loai": "KN",
+    "ten": "Nhầm phần phía trên và phía dưới trục hoành",
+    "mo_ta": "$f(x) > 0$ lại lấy phần đồ thị phía dưới.",
+    "cach_sua": "$f(x) > 0$: phần phía trên $Ox$; $f(x) < 0$: phần phía dưới $Ox$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "04": {
+    "loai": "KN",
+    "ten": "Kết luận sai khi parabol tiếp xúc hoặc không cắt trục hoành",
+    "mo_ta": "Nhầm giữa $\\mathbb{R}$, $\\varnothing$, một nghiệm và mọi $x$ trừ một điểm.",
+    "cach_sua": "Xem điểm tiếp xúc có thoả mãn dấu của bất phương trình không.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
    }
   }
  },
  "L10_C6_B17_103": {
-  "trang_thai": "chua_ma_hoa",
+  "trang_thai": "da_ma_hoa",
   "ten_don_vi": "Đơn vị 103 (Bài 17): Vận dụng được bất phương trình bậc hai một ẩn vào giải quyết bài toán thực tiễn.",
   "ma_nang_luc": [
    "L10_C6_B17_VD103"
   ],
-  "ma": {}
+  "ma": {
+   "01": {
+    "loai": "DC",
+    "ten": "Lấy cận này thay cho cận kia",
+    "mo_ta": "Trả lời cận lớn khi hỏi cận nhỏ (hoặc bỏ một cận).",
+    "cach_sua": "Đọc lại câu hỏi: nhỏ nhất hay lớn nhất.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "03": {
+    "loai": "DC",
+    "ten": "Lấy tiền lãi thay cho giá bán",
+    "mo_ta": "Trả lời phần chênh so với giá vốn.",
+    "cach_sua": "$x$ là giá bán, không phải tiền lãi.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "04": {
+    "loai": "KN",
+    "ten": "Lấy phần ngoài khoảng hai nghiệm",
+    "mo_ta": "Chọn hai phía ngoài thay cho đoạn giữa hai nghiệm.",
+    "cach_sua": "$a < 0$ thì tam thức không âm ở giữa hai nghiệm.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "05": {
+    "loai": "DK",
+    "ten": "Bỏ dấu bằng ở hai đầu mút",
+    "mo_ta": "\"Không nhỏ hơn\" lại hiểu là \"lớn hơn\".",
+    "cach_sua": "\"Không nhỏ hơn\", \"không thấp hơn\" là $\\ge$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   }
+  }
  },
  "L10_C6_B18_104": {
-  "trang_thai": "chua_ma_hoa",
+  "trang_thai": "da_ma_hoa",
   "ten_don_vi": "Đơn vị 104 (Bài 18): Giải được phương trình chứa căn thức có dạng $\\sqrt{ax^2+bx+c}=\\sqrt{dx^2+ex+f}$.",
   "ma_nang_luc": [
    "L10_C6_B18_TH104"
   ],
-  "ma": {}
+  "ma": {
+   "01": {
+    "loai": "TT",
+    "ten": "Không thử lại nên lấy cả nghiệm ngoại lai",
+    "mo_ta": "Giữ cả hai nghiệm của phương trình sau khi bình phương.",
+    "cach_sua": "Thay từng nghiệm vào biểu thức dưới dấu căn.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "02": {
+    "loai": "TT",
+    "ten": "Loại nhầm nghiệm",
+    "mo_ta": "Loại nghiệm thoả mãn hoặc giữ nghiệm phải loại.",
+    "cach_sua": "Tính giá trị biểu thức dưới dấu căn: không âm thì nhận.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "03": {
+    "loai": "TD",
+    "ten": "Sai dấu của nghiệm",
+    "mo_ta": "Lấy các số đối của nghiệm.",
+    "cach_sua": "Kiểm tra lại bằng cách thay nghiệm vào phương trình bậc hai.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   }
+  }
  },
  "L10_C6_B18_105": {
-  "trang_thai": "chua_ma_hoa",
+  "trang_thai": "da_ma_hoa",
   "ten_don_vi": "Đơn vị 105 (Bài 18): Giải được phương trình chứa căn thức có dạng $\\sqrt{ax^2+bx+c}=dx+e$.",
   "ma_nang_luc": [
    "L10_C6_B18_TH105"
   ],
-  "ma": {}
+  "ma": {
+   "01": {
+    "loai": "TT",
+    "ten": "Không thử lại nên lấy cả nghiệm ngoại lai",
+    "mo_ta": "Giữ cả hai nghiệm của phương trình sau khi bình phương.",
+    "cach_sua": "Thay từng nghiệm vào vế phải, vế phải âm thì loại.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "02": {
+    "loai": "TT",
+    "ten": "Loại nhầm nghiệm",
+    "mo_ta": "Loại nghiệm thoả mãn hoặc giữ nghiệm phải loại.",
+    "cach_sua": "Vế phải không âm thì nhận.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "03": {
+    "loai": "TD",
+    "ten": "Sai dấu của nghiệm",
+    "mo_ta": "Lấy các số đối của nghiệm.",
+    "cach_sua": "Kiểm tra lại bằng cách thay nghiệm vào phương trình.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "04": {
+    "loai": "DK",
+    "ten": "Quên hoặc sai điều kiện vế phải không âm",
+    "mo_ta": "Dùng điều kiện của biểu thức dưới dấu căn thay cho điều kiện của vế phải.",
+    "cach_sua": "$\\sqrt{f(x)} = g(x)$ cần $g(x) \\ge 0$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "05": {
+    "loai": "TD",
+    "ten": "Quên bình phương vế phải",
+    "mo_ta": "Viết $f(x) = g(x)$.",
+    "cach_sua": "Bình phương cả hai vế: $f(x) = [g(x)]^2$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "06": {
+    "loai": "DK",
+    "ten": "Sai điều kiện của tham số để phương trình có nghiệm",
+    "mo_ta": "Bỏ qua điều kiện vế phải không âm.",
+    "cach_sua": "Đưa về phương trình hệ quả rồi xét nghiệm thoả mãn điều kiện vế phải không âm.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   }
+  }
  }
 }

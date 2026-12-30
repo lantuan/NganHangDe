@@ -87,6 +87,7 @@
 
 {% include "student/mathjax.html" %}
 <script src="/static/js/bieu_do_gv.js?v=20261215a"></script>
+<script src="/static/js/ma_loi.js?v=20261230a"></script>
 <script>
 const DS_LOP = {{ danh_sach_lop | tojson }};
 const NHOM = {yeu: ["m-yeu", "Yếu"], can_cung_co: ["m-cung", "Cần củng cố"], vung: ["m-vung", "Vững"], chua_du_du_lieu: ["m-trong", "Chưa đủ dữ liệu"]};
@@ -96,7 +97,7 @@ function pc(x) { return x == null ? "-" : Math.round(x * 100) + "%"; }
 function dvN(d) { return String(d || "").replace(/^L\d+_C\d+_/, ""); }
 function maN(m) { return String(m || "").replace(/^L\d+_C\d+_/, ""); }
 function mauDem(n) { return n >= 3 ? "m-yeu" : n === 2 ? "m-cung" : "m-nhe"; }
-function loi(l) { return (l || []).map(x => e(maN(x.ma)) + (x.ten ? " - " + e(x.ten) : "") + (x.so ? " (" + x.so + ")" : "")).join("<br>") || "-"; }
+function loi(l) { return (l || []).map(x => MaLoi.the(x.ma, maN(x.ma)) + (x.ten ? " - " + MaLoi.ten(x.ten) : "") + (x.so ? " (" + x.so + ")" : "")).join("<br>") || "-"; }
 
 const kE = document.getElementById("khoi"), lE = document.getElementById("lop"), hE = document.getElementById("hs");
 kE.addEventListener("change", function () {
@@ -179,7 +180,7 @@ async function xemLan(id) {
   o.innerHTML = h; o.scrollIntoView({behavior: "smooth", block: "start"});
   if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([o]);
 }
-function theLoi(ma, ten) { return ma ? '<span class="the-loi">' + e(maN(ma)) + "</span>" + e(ten || "") : ""; }
+function theLoi(ma, ten) { return ma ? '<span class="the-loi">' + MaLoi.the(ma, maN(ma)) + "</span>" + MaLoi.ten(ten || "") : ""; }
 function veCau(c) {
   const kq = c.dung === true ? "dung" : c.dung === false ? "sai" : "";
   let h = '<div class="cau ' + kq + '"><div class="cau-dau"><b>Câu ' + e(c.so_thu_tu) + "</b><span>" + e(c.loai || "") + "</span><span>" + e(dvN(c.don_vi)) + "</span><b>" +
@@ -252,7 +253,7 @@ function b3(d) {
       const n = NHOM[x.nhom] || NHOM.chua_du_du_lieu;
       h += "<tr><td class='" + n[0] + "'><b>" + e(dvN(x.don_vi)) + "</b></td>" + x.o.map(v => v ? "<td class='ct " + mauDem(v) + "'>" + v + "</td>" : "<td class='m-trong'>-</td>").join("") + "</tr>";
     });
-    h += "</table></div><p class='hs-ghi' style='margin-top:6px'>" + m.cot.filter(c => m.ten[c]).map(c => "<b>" + e(maN(c)) + "</b>: " + e(m.ten[c])).join(" &nbsp;·&nbsp; ") + "</p>";
+    h += "</table></div><p class='hs-ghi' style='margin-top:6px'>" + m.cot.filter(c => m.ten[c]).map(c => MaLoi.the(c, maN(c)) + ": " + MaLoi.ten(m.ten[c])).join(" &nbsp;·&nbsp; ") + "</p>";
   }
   h += '<h2 class="hs-td">Định hướng ôn (' + d.so_cau_on + ' câu, cùng cách chọn với nút &ldquo;Củng cố&rdquo; của học sinh)</h2>';
   if (!d.dinh_huong.length) h += '<p class="hs-ghi">Chưa có đơn vị nào cần ôn trong chương này.</p>';

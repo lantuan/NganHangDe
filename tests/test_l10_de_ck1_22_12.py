@@ -172,3 +172,15 @@ def test_th076_b():
             else:
                 pa = re.findall(r"\{((?:\\True )?(?:Trung vị|Số trung bình), bằng \$\d+\$)\}", t)
                 assert len(set(pa)) == 4 and [p for p in pa if r"\True" in p] == [r"\True Trung vị, bằng $%d$" % me], pa
+
+
+# 30/12/2026: test này đọc nguyên văn đề nên tắt macro ẩn mã lỗi (gan_ma.py); mã kiểm ở test_ma_loi_l10_gan_ma.py
+import gan_ma as _gan_ma  # noqa: E402
+import pytest as _pytest  # noqa: E402
+
+
+@_pytest.fixture(autouse=True)
+def _tat_ma():
+    _gan_ma.BAT = False
+    yield
+    _gan_ma.BAT = True

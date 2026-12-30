@@ -29,6 +29,8 @@ import math
 import random
 
 from math_type import *
+import gan_ma
+from gan_ma import ml as _ml  # mã lỗi của phương án nhiễu
 from sa_bon_ki_tu import sa_bon_ki_tu  # trả lời ngắn: đáp số tối đa 4 kí tự (cô Lan 28/10/2026)
 
 DAU_THAP_PHAN = "."
@@ -157,7 +159,7 @@ def L10_C5_B12_NB062_MC_A_01(socau, dang=1):
     cauTN = ""
     for i in gt:
         dung = "%s." % GAN_DUNG[i]
-        nhieu = ["%s." % t for t in DUNG_HAN]
+        nhieu = [_ml(1, "%s." % t, True) for t in DUNG_HAN]
         debai = (r"Which of the following data is an \textbf{approximate number}?")
         giai = ("An approximate number comes from \\textbf{measuring, calculating or estimating}, so it does not give the true value exactly.\\\\\nAn exact number is a counted number or one fixed by convention, with no error.\\\\\n``%s'' comes from measuring/estimating, so it is an approximate number; the number of students, the number of days in a week, the number of edges of a cube and the number of minutes in an hour are all exact numbers." % GAN_DUNG[i])
         cauTN += _MC_khong_cham(debai, dung, nhieu, giai, 0, 0, dang)
@@ -182,7 +184,7 @@ def L10_C5_B12_NB063_MC_A_01(socau, dang=1):
         sai_so = abs(a - gd)
         dung = r"$%s$" % _xx5(sai_so)
         nhieu = [r"$%s$" % x for x in _ba_nhieu5(
-            _xx5(sai_so), [_xx5(a - gd), _xx5(a + gd), _xx5(sai_so / a),
+            _xx5(sai_so), [_ml(1, _xx5(a - gd)), _ml(2, _xx5(a + gd)), _ml(3, _xx5(sai_so / a)),
                            _xx5(sai_so * 2)],
             buoc=lambda t: _xx5(sai_so + t / 10.0))]
         debai = (r"Given an exact number $\overline{a} = %s$ and its approximation $a = %s$. What is the absolute error $\Delta_a$?"
@@ -201,10 +203,10 @@ def L10_C5_B12_NB064_MC_A_01(socau, dang=1):
     """
     a = r"a"
     dung = (r"$\Delta_a \le d$, that is, $a - d \le \overline{a} \le a + d$")
-    nhieu = [r"$\Delta_a \ge d$, that is, $\overline{a} \ge a + d$",
-             r"$\Delta_a = d$, that is, $\overline{a} = a + d$",
-             r"$\delta_a \le d$, that is, the relative error does not exceed $d$",
-             r"$\Delta_a \le d$, that is, $\overline{a} \le a - d$"]
+    nhieu = [_ml(1, r"$\Delta_a \ge d$, that is, $\overline{a} \ge a + d$"),
+             _ml(2, r"$\Delta_a = d$, that is, $\overline{a} = a + d$"),
+             _ml(3, r"$\delta_a \le d$, that is, the relative error does not exceed $d$"),
+             _ml(4, r"$\Delta_a \le d$, that is, $\overline{a} \le a - d$")]
 
     cauTN = ""
     for _ in range(socau):
@@ -224,9 +226,9 @@ def L10_C5_B12_NB064_MC_A_02(socau, dang=1):
     CLAUDE THEM 22/12/2026 - theo mau co Lan gui; co Lan duyet lai.
     """
     dung = r"$\overline{a} \in [a - d ; a + d]$"
-    nhieu = [r"$\overline{a} \in (a - d ; a + d)$",
-             r"$\overline{a} \in [a ; a + d]$",
-             r"$a \in (\overline{a} - d ; \overline{a} + d)$"]
+    nhieu = [_ml(4, r"$\overline{a} \in (a - d ; a + d)$"),
+             _ml(4, r"$\overline{a} \in [a ; a + d]$"),
+             _ml(4, r"$a \in (\overline{a} - d ; \overline{a} + d)$")]
 
     cauTN = ""
     for _ in range(socau):
@@ -249,10 +251,10 @@ def L10_C5_B12_NB065_MC_A_01(socau, dang=1):
     CLAUDE THEM 28/09/2026 - co Lan kiem tra lai ID va mo ta.
     """
     dung = r"$\delta_a = \dfrac{\Delta_a}{\left|a\right|}$"
-    nhieu = [r"$\delta_a = \dfrac{\left|a\right|}{\Delta_a}$",
-             r"$\delta_a = \Delta_a \cdot \left|a\right|$",
-             r"$\delta_a = \Delta_a - \left|a\right|$",
-             r"$\delta_a = \dfrac{\Delta_a}{\left|\overline{a} - a\right|}$"]
+    nhieu = [_ml(1, r"$\delta_a = \dfrac{\left|a\right|}{\Delta_a}$"),
+             _ml(2, r"$\delta_a = \Delta_a \cdot \left|a\right|$"),
+             _ml(2, r"$\delta_a = \Delta_a - \left|a\right|$"),
+             _ml(3, r"$\delta_a = \dfrac{\Delta_a}{\left|\overline{a} - a\right|}$")]
 
     cauTN = ""
     for _ in range(socau):
@@ -293,13 +295,13 @@ def L10_C5_B12_TH066_MC_A_01(socau, dang=1):
     for a, d in gt:
         dung = (r"$%s \le \overline{a} \le %s$"
                 % (_xx5(a - d, 3), _xx5(a + d, 3)))
-        nhieu = [r"$%s \le \overline{a} \le %s$"
-                 % (_xx5(a, 3), _xx5(a + d, 3)),
-                 r"$%s \le \overline{a} \le %s$"
-                 % (_xx5(a - 2 * d, 3), _xx5(a + 2 * d, 3)),
-                 r"$%s \le \overline{a} \le %s$"
-                 % (_xx5(a - d / 2, 3), _xx5(a + d / 2, 3)),
-                 r"$\overline{a} = %s$" % _xx5(a, 3)]
+        nhieu = [_ml(1, r"$%s \le \overline{a} \le %s$"
+                 % (_xx5(a, 3), _xx5(a + d, 3))),
+                 _ml(2, r"$%s \le \overline{a} \le %s$"
+                 % (_xx5(a - 2 * d, 3), _xx5(a + 2 * d, 3))),
+                 _ml(2, r"$%s \le \overline{a} \le %s$"
+                 % (_xx5(a - d / 2, 3), _xx5(a + d / 2, 3))),
+                 _ml(3, r"$\overline{a} = %s$" % _xx5(a, 3))]
         debai = (r"A measurement gives $\overline{a} = %s \pm %s$. In which interval does the true value $\overline{a}$ lie?"
                  % (_xx5(a, 3), _xx5(d, 3)))
         giai = ("Writing $\\overline{a} = a \\pm d$ means the absolute error does not exceed $d$: $\\left|\\overline{a} - a\\right| \\le d$.\\\\\nRemoving the absolute value: $a - d \\le \\overline{a} \\le a + d$.\\\\\nSubstituting: $%s - %s \\le \\overline{a} \\le %s + %s$, that is, $%s \\le \\overline{a} \\le %s$."
@@ -331,7 +333,7 @@ def L10_C5_B12_TH066_SA_A_01(socau):
                  % (_xx5(a), _xx5(d)))
         giai = ("$\\overline{a} = a \\pm d$ means $a - d \\le \\overline{a} \\le a + d$.\\\\\nThe largest value is $a + d = %s + %s = %s$."
                 % (_xx5(a), _xx5(d), _xx5(kq)))
-        nhieu = _ba_nhieu5(_xx5(kq), [_xx5(a - d), _xx5(a), _xx5(a + 2 * d),
+        nhieu = _ba_nhieu5(_xx5(kq), [_ml(5, _xx5(a - d)), _ml(3, _xx5(a)), _ml(2, _xx5(a + 2 * d)),
                                       _xx5(a * d)],
                            buoc=lambda t: _xx5(kq + t))
         cau += MC_SA_answer_text(debai, _xx5(kq), nhieu, giai, 0, 0, 2)
@@ -364,10 +366,10 @@ def L10_C5_B12_TH067_MC_A_01(socau, dang=1):
             viet = ("%.*f" % (abs(n) + 1, gia_tri)).rstrip("0")
         viet_tex = viet.replace(".", DAU_THAP_PHAN)
         dung = r"$%s \times 10^{%d}$" % (_xx5(alpha), n)
-        nhieu = [r"$%s \times 10^{%d}$" % (_xx5(alpha), -n),
-                 r"$%s \times 10^{%d}$" % (_xx5(alpha * 10), n - 1 + 2),
-                 r"$%s \times 10^{%d}$" % (_xx5(alpha / 10), n),
-                 r"$%s \times 10^{%d}$" % (_xx5(alpha), n + 1)]
+        nhieu = [_ml(1, r"$%s \times 10^{%d}$" % (_xx5(alpha), -n)),
+                 _ml(2, r"$%s \times 10^{%d}$" % (_xx5(alpha * 10), n - 1 + 2)),
+                 _ml(2, r"$%s \times 10^{%d}$" % (_xx5(alpha / 10), n)),
+                 _ml(3, r"$%s \times 10^{%d}$" % (_xx5(alpha), n + 1))]
         debai = (r"Write the number $%s$ in standard form $\alpha \times 10^{n}$ with $1 \le \alpha < 10$."
                  % viet_tex)
         giai = ("The standard form of a number is $\\alpha \\times 10^{n}$ with $1 \\le \\alpha < 10$ and $n$ an integer.\\\\\nMove the decimal point to just after the first digit other than $0$ to get $\\alpha = %s$; the number of places moved gives $n = %d$."
@@ -398,8 +400,8 @@ def L10_C5_B12_TH068_MC_A_01(socau, dang=1):
         pt = 100.0 * d / a
         dung = r"$%s\%%$" % _xx5(pt)
         nhieu = [r"$%s\%%$" % x for x in _ba_nhieu5(
-            _xx5(pt), [_xx5(100.0 * a / d), _xx5(pt * 10), _xx5(pt / 10),
-                       _xx5(d)],
+            _xx5(pt), [_ml(1, _xx5(100.0 * a / d)), _ml(2, _xx5(pt * 10)), _ml(2, _xx5(pt / 10)),
+                       _ml(3, _xx5(d))],
             buoc=lambda t: _xx5(pt + t / 100.0))]
         debai = (r"Given an approximation $a = %s$ with accuracy $d = %s$. What is the largest possible percentage of the relative error $\delta_a$?" % (_xx5(a), _xx5(d)))
         giai = (r"$\delta_a = \dfrac{\Delta_a}{\left|a\right|} \le "
@@ -436,8 +438,8 @@ def L10_C5_B12_TH068_SA_A_01(socau):
                 % (_xx5(d), _xx5(a), _xx5(d / a, 5)) +
                 "\\\\\nConvert to a percentage: $%s \\times 100 = %s\\%%$."
                 % (_xx5(d / a, 5), _xx5(pt)))
-        nhieu = _ba_nhieu5(_xx5(pt), [_xx5(d / a, 5), _xx5(pt * 10),
-                                      _xx5(pt / 10), _xx5(a / d)],
+        nhieu = _ba_nhieu5(_xx5(pt), [_ml(2, _xx5(d / a, 5)), _ml(2, _xx5(pt * 10)),
+                                      _ml(2, _xx5(pt / 10)), _ml(1, _xx5(a / d))],
                            buoc=lambda t: _xx5(pt + t / 4.0))
         cau += MC_SA_answer_text(debai, _xx5(pt), nhieu, giai, 0, 0, 2)
     return cau
@@ -462,9 +464,9 @@ def L10_C5_B12_TH069_MC_A_01(socau, dang=1):
         kq = round(a, k)
         dung = r"$%s$" % _xx5(kq, k)
         nhieu = [r"$%s$" % x for x in _ba_nhieu5(
-            _xx5(kq, k), [_xx5(round(a, k + 1), k + 1),
-                          _xx5(round(a, max(k - 1, 0)), max(k - 1, 0)),
-                          _xx5(a, 4), _xx5(round(a, k + 2), k + 2)],
+            _xx5(kq, k), [_ml(1, _xx5(round(a, k + 1), k + 1)),
+                          _ml(2, _xx5(round(a, max(k - 1, 0)), max(k - 1, 0))),
+                          _ml(3, _xx5(a, 4)), _ml(1, _xx5(round(a, k + 2), k + 2))],
             buoc=lambda t: _xx5(kq + t / 10.0 ** k, k))]
         ten_hang = {0: "ones place", 1: "tenths place",
                     2: "hundredths place", 3: "thousandths place"}[k]
@@ -499,9 +501,9 @@ def L10_C5_B12_TH069_SA_A_01(socau):
                 % (_xx5(d, 4), k) +
                 "\\\\\nHence the rounded value of $a$ is $%s$." % _xx5(kq, k))
         nhieu = _ba_nhieu5(_xx5(kq, k),
-                           [_xx5(round(a, k + 1), k + 1),
-                            _xx5(round(a, max(k - 1, 0)), max(k - 1, 0)),
-                            _xx5(a, 4)],
+                           [_ml(1, _xx5(round(a, k + 1), k + 1)),
+                            _ml(2, _xx5(round(a, max(k - 1, 0)), max(k - 1, 0))),
+                            _ml(3, _xx5(a, 4))],
                            buoc=lambda t: _xx5(kq + t / 10.0 ** k, k))
         cau += MC_SA_answer_text(debai, _xx5(kq, k), nhieu, giai, 0, 0, 2)
     return cau
@@ -529,17 +531,19 @@ def L10_C5_B12_TH071_MC_A_01(socau, dang=1):
         mau, tinh, _ds = BIEU_THUC[i]
         gia_tri = tinh(n)
         kq = round(gia_tri, 3)
-        dung = r"$%s$" % _xx5(kq, 3)
+        # Yêu cầu "hàng phần nghìn" nên mọi phương án viết đủ ba chữ số thập phân ($2,080$, không phải $2,08$).
+        ba_so = lambda x: ("%.3f" % x).replace(".", DAU_THAP_PHAN)
+        # Cắt ở chữ số thập phân thứ sáu (không làm tròn) vì sau đó là dấu ba chấm.
+        sau_so = ("%.9f" % gia_tri)[:-3].replace(".", DAU_THAP_PHAN)
+        dung = r"$%s$" % ba_so(kq)
         nhieu = [r"$%s$" % x for x in _ba_nhieu5(
-            _xx5(kq, 3), [_xx5(round(gia_tri, 2), 2),
-                          _xx5(round(gia_tri + 0.001, 3), 3),
-                          _xx5(round(gia_tri - 0.001, 3), 3),
-                          _xx5(round(gia_tri * 10, 3), 3)],
-            buoc=lambda t: _xx5(round(gia_tri + t / 100.0, 3), 3))]
+            ba_so(kq), [_ml(1, ("%.2f" % gia_tri).replace(".", DAU_THAP_PHAN)),
+                        _ml(2, ba_so(kq + 0.001)), _ml(2, ba_so(kq - 0.001)), _ml(3, ba_so(kq * 10))],
+            buoc=lambda t: ba_so(kq + t / 100.0))]
         debai = (r"Using a handheld calculator, compute $%s$ and round the result to the \textbf{nearest thousandth}." % (mau % n))
         giai = (r"The calculator gives $%s \approx %s\ldots$"
-                % (mau % n, _xx5(gia_tri, 6)) +
-                "\\\\\nRound to the nearest thousandth (three decimal places): look at the ten-thousandths digit to decide whether to round up or down.\\\\\nResult: $%s \\approx %s$." % (mau % n, _xx5(kq, 3)))
+                % (mau % n, sau_so) +
+                "\\\\\nRound to the nearest thousandth (three decimal places): look at the ten-thousandths digit to decide whether to round up or down.\\\\\nResult: $%s \\approx %s$." % (mau % n, ba_so(kq)))
         cauTN += MC_SA_answer_text(debai, dung, nhieu, giai, 0, 0, dang)
     return cauTN
 
@@ -578,7 +582,7 @@ def L10_C5_B12_NB070_MC_A_01(socau, dang=1):
         X = binh_thuong[:vi_tri] + [la] + binh_thuong[vi_tri:]
         dung = r"$%s$" % _xx5(la)
         nhieu = [r"$%s$" % x for x in _ba_nhieu5(
-            _xx5(la), [_xx5(v) for v in binh_thuong],
+            _xx5(la), [_ml(1, _xx5(v), True) for v in binh_thuong],
             buoc=lambda t: _xx5(lo + t))]
         debai = ("The table below shows %s:" % mo_ta +
                  "\\\\\n" + r"\begin{center}" + _bang(X) + r"\end{center}" +
@@ -624,8 +628,8 @@ def L10_C5_B13_TH072_MC_A_01(socau, dang=1):
         tb = _so_trung_binh(X)
         dung = r"$%s$" % _xx5(tb)
         nhieu = [r"$%s$" % x for x in _ba_nhieu5(
-            _xx5(tb), [_xx5(_trung_vi(X)), _xx5(sum(X)),
-                       _xx5(max(X) - min(X)), _xx5(tb + 1)],
+            _xx5(tb), [_ml(2, _xx5(_trung_vi(X))), _ml(1, _xx5(sum(X))),
+                       _ml(4, _xx5(max(X) - min(X))), _xx5(tb + 1)],
             buoc=lambda t: _xx5(tb + t / 2.0))]
         debai = ("Consider the following data set:\\\\\n" + r"\begin{center}" + _bang(X) + r"\end{center}" +
                  "\n" + "What is the mean of the data set above?")
@@ -658,8 +662,8 @@ def L10_C5_B13_TH072_SA_A_01(socau):
                  "\n" + "Compute the mean of the data set.")
         giai = (r"$\overline{x} = \dfrac{%s}{%d} = %s$."
                 % (_xx5(sum(X)), len(X), _xx5(tb)))
-        nhieu = _ba_nhieu5(_xx5(tb), [_xx5(_trung_vi(X)), _xx5(sum(X)),
-                                      _xx5(max(X) - min(X))],
+        nhieu = _ba_nhieu5(_xx5(tb), [_ml(2, _xx5(_trung_vi(X))), _ml(1, _xx5(sum(X))),
+                                      _ml(4, _xx5(max(X) - min(X)))],
                            buoc=lambda t: _xx5(tb + t / 2.0))
         cau += MC_SA_answer_text(debai, _xx5(tb), nhieu, giai, 0, 0, 2)
     return cau
@@ -688,8 +692,8 @@ def L10_C5_B13_TH073_MC_A_01(socau, dang=1):
         tv = _trung_vi(sorted(Y))
         dung = r"$%s$" % _xx5(tv)
         nhieu = [r"$%s$" % x for x in _ba_nhieu5(
-            _xx5(tv), [_xx5(_so_trung_binh(Y)), _xx5(Y[len(Y) // 2]),
-                       _xx5(max(Y)), _xx5(min(Y))],
+            _xx5(tv), [_ml(1, _xx5(_so_trung_binh(Y))), _ml(2, _xx5(Y[len(Y) // 2])),
+                       _ml(3, _xx5(max(Y))), _ml(3, _xx5(min(Y)))],
             buoc=lambda t: _xx5(tv + t))]
         debai = ("Consider the following data set:\\\\\n" + r"\begin{center}" + _bang(Y) + r"\end{center}" +
                  "\n" + "What is the median of the data set above?")
@@ -732,8 +736,8 @@ def L10_C5_B13_TH073_SA_A_01(socau):
         giai = ("Arrange in nondecreasing order:\\\\\n" + _bang(Z) +
                 "\\\\\nThe data set has $%d$ values, so the median is $M_e = %s$."
                 % (len(Z), _xx5(tv)))
-        nhieu = _ba_nhieu5(_xx5(tv), [_xx5(_so_trung_binh(Z)), _xx5(max(Z)),
-                                      _xx5(min(Z))],
+        nhieu = _ba_nhieu5(_xx5(tv), [_ml(1, _xx5(_so_trung_binh(Z))), _ml(3, _xx5(max(Z))),
+                                      _ml(3, _xx5(min(Z)))],
                            buoc=lambda t: _xx5(tv + t))
         cau += MC_SA_answer_text(debai, _xx5(tv), nhieu, giai, 0, 0, 2)
     return cau
@@ -759,12 +763,12 @@ def L10_C5_B13_TH074_MC_A_01(socau, dang=1):
         q1, q2, q3 = _tu_phan_vi(Z)
         dung = (r"$Q_1 = %s$, $Q_2 = %s$, $Q_3 = %s$"
                 % (_xx5(q1), _xx5(q2), _xx5(q3)))
-        nhieu = [r"$Q_1 = %s$, $Q_2 = %s$, $Q_3 = %s$"
-                 % (_xx5(q3), _xx5(q2), _xx5(q1)),
-                 r"$Q_1 = %s$, $Q_2 = %s$, $Q_3 = %s$"
-                 % (_xx5(min(Z)), _xx5(q2), _xx5(max(Z))),
-                 r"$Q_1 = %s$, $Q_2 = %s$, $Q_3 = %s$"
-                 % (_xx5(q1), _xx5(_so_trung_binh(Z)), _xx5(q3)),
+        nhieu = [_ml(1, r"$Q_1 = %s$, $Q_2 = %s$, $Q_3 = %s$"
+                 % (_xx5(q3), _xx5(q2), _xx5(q1))),
+                 _ml(2, r"$Q_1 = %s$, $Q_2 = %s$, $Q_3 = %s$"
+                 % (_xx5(min(Z)), _xx5(q2), _xx5(max(Z)))),
+                 _ml(3, r"$Q_1 = %s$, $Q_2 = %s$, $Q_3 = %s$"
+                 % (_xx5(q1), _xx5(_so_trung_binh(Z)), _xx5(q3))),
                  r"$Q_1 = %s$, $Q_2 = %s$, $Q_3 = %s$"
                  % (_xx5(q1 + 1), _xx5(q2), _xx5(q3 + 1))]
         n = len(Z)
@@ -814,8 +818,8 @@ def L10_C5_B13_TH074_SA_A_01(socau):
                 % (thu, nua, len(Z),
                    ", and the middle value belongs to neither half" if len(Z) % 2 else "") +
                 "\\\\\nHence $Q_{%d} = %s$." % (thu, _xx5(kq)))
-        nhieu = _ba_nhieu5(_xx5(kq), [_xx5(q2), _xx5(q3 if thu == 1 else q1),
-                                      _xx5(_so_trung_binh(Z))],
+        nhieu = _ba_nhieu5(_xx5(kq), [_ml(4, _xx5(q2)), _ml(1, _xx5(q3 if thu == 1 else q1)),
+                                      _ml(3, _xx5(_so_trung_binh(Z)))],
                            buoc=lambda t: _xx5(kq + t))
         cau += MC_SA_answer_text(debai, _xx5(kq), nhieu, giai, 0, 0, 2)
     return cau
@@ -842,8 +846,8 @@ def L10_C5_B13_TH075_MC_A_01(socau, dang=1):
         dem = Z.count(mot)
         dung = r"$%s$" % _xx5(mot)
         nhieu = [r"$%s$" % x for x in _ba_nhieu5(
-            _xx5(mot), [_xx5(dem), _xx5(_trung_vi(Z)), _xx5(max(Z)),
-                        _xx5(min(Z))],
+            _xx5(mot), [_ml(1, _xx5(dem)), _ml(2, _xx5(_trung_vi(Z))), _ml(3, _xx5(max(Z))),
+                        _ml(3, _xx5(min(Z)))],
             buoc=lambda t: _xx5(mot + t))]
         debai = ("Consider the following data set:\\\\\n" + r"\begin{center}" + _bang(Z) + r"\end{center}" +
                  "\n" + "What is the mode of the data set above?")
@@ -876,8 +880,8 @@ def L10_C5_B13_TH075_SA_A_01(socau):
         debai = ("Consider the following data set:\\\\\n" + r"\begin{center}" + _bang(Z) + r"\end{center}" +
                  "\n" + "Find the mode of the data set.")
         giai = ("The value $%s$ appears $%d$ times, more than any other value. Hence $M_o = %s$." % (_xx5(mot), dem, _xx5(mot)))
-        nhieu = _ba_nhieu5(_xx5(mot), [_xx5(dem), _xx5(_trung_vi(Z)),
-                                       _xx5(max(Z))],
+        nhieu = _ba_nhieu5(_xx5(mot), [_ml(1, _xx5(dem)), _ml(2, _xx5(_trung_vi(Z))),
+                                       _ml(3, _xx5(max(Z)))],
                            buoc=lambda t: _xx5(mot + t))
         cau += MC_SA_answer_text(debai, _xx5(mot), nhieu, giai, 0, 0, 2)
     return cau
@@ -923,7 +927,7 @@ def L10_C5_B13_TH076_MC_A_01(socau, dang=1):
     for i in gt:
         mo_ta, dap, ly_do = TINH_HUONG[i]
         dung = dap
-        nhieu = [t for t in LUA_CHON if t != dap]
+        nhieu = [_ml(1, t, True) for t in LUA_CHON if t != dap]
         debai = (r"%s. Which of the following measures \textbf{best represents} the data set in this situation?" % mo_ta)
         giai = (ly_do +
                 "\\\\\nThe range measures \\textbf{spread}, not central tendency, so it is not used to represent the data set.")
@@ -953,9 +957,9 @@ def L10_C5_B13_VD077_MC_A_01(socau, dang=1):
         tv = _trung_vi(Z)
         # 22/12/2026: bon phuong an dai nhu nhau de khong lo dap an
         dung = r"The median, because it is not affected by a very large value"
-        nhieu = [r"The mean, because it uses every value in the data set",
-                 r"The mode, because it is the value that appears most often",
-                 r"The range, because it shows how widely the data are spread"]
+        nhieu = [_ml(1, r"The mean, because it uses every value in the data set"),
+                 _ml(2, r"The mode, because it is the value that appears most often"),
+                 _ml(3, r"The range, because it shows how widely the data are spread")]
         debai = ("The amounts (in millions of VND) that $9$ households in a neighborhood contributed to a charity fund were recorded:\\\\\n" + r"\begin{center}" + _bang(Z) + r"\end{center}" +
                  "\n" +
                  "Which measure should be used to represent the contribution level of this neighborhood, and why?")
@@ -1163,15 +1167,15 @@ def L10_C5_B14_NB085_MC_A_01(socau, dang=1):
     # hoac hieu SAI y nghia cua no. Moi cau sai kem ly do de loi giai giai
     # thich dung ba phuong an nhieu xuat hien trong cau.
     SAI = [
-        ("In manufacturing, the larger the standard deviation of product weight, the more stable the production line",
+        (_ml(1, "In manufacturing, the larger the standard deviation of product weight, the more stable the production line"),
          "a large standard deviation means product weights differ a lot, so the production line is less stable"),
-        ("In Biology, to find out which plant variety has more uniform heights, it suffices to compare the mean heights of the two varieties",
+        (_ml(2, "In Biology, to find out which plant variety has more uniform heights, it suffices to compare the mean heights of the two varieties"),
          "the mean only gives the overall level; to compare uniformity one must use a measure of spread such as the variance or standard deviation"),
-        ("In Geography, the range of the monthly temperatures in a year gives the average annual temperature of a locality",
+        (_ml(3, "In Geography, the range of the monthly temperatures in a year gives the average annual temperature of a locality"),
          r"the range $R = x_{\max} - x_{\min}$ only measures the difference between the hottest and the coldest month, not the average level"),
-        ("When comparing two shooters with the same mean score, the one with the larger variance of scores shoots more consistently",
+        (_ml(1, "When comparing two shooters with the same mean score, the one with the larger variance of scores shoots more consistently"),
          "a large variance means the scores are widely spread, so that shooter is less consistent"),
-        ("When surveying incomes in a neighborhood where a few households have very high incomes, the mean always reflects the typical income better than the median",
+        (_ml(4, "When surveying incomes in a neighborhood where a few households have very high incomes, the mean always reflects the typical income better than the median"),
          "the mean is pulled up by outliers; in this case the median reflects the typical level better"),
     ]
     gt = []
@@ -1200,19 +1204,19 @@ def L10_C5_B14_NB085_MC_A_01(socau, dang=1):
 
 # CLAUDE THEM 29/09/2026 - kho cau cho cac bien the 02, 03 cua NB085.
 _UD_DUNG = [
-    ("In Geography, the mean is used to describe the average annual rainfall of a region",
+    (_ml(98, "In Geography, the mean is used to describe the average annual rainfall of a region"),
      "rainfall differs from year to year, and the mean gives the overall level"),
-    ("In Biology, the standard deviation is used to compare how uniform the heights of two plant varieties are",
+    (_ml(98, "In Biology, the standard deviation is used to compare how uniform the heights of two plant varieties are"),
      "the standard deviation measures the spread of the data"),
-    ("In manufacturing, the standard deviation of product weight is monitored to assess how stable the production line is",
+    (_ml(98, "In manufacturing, the standard deviation of product weight is monitored to assess how stable the production line is"),
      "the less the weights differ, the more stable the production line is"),
-    ("In Physics, a quantity is measured many times and the average is taken to reduce the measurement error",
+    (_ml(98, "In Physics, a quantity is measured many times and the average is taken to reduce the measurement error"),
      "the deviations above and below the true value cancel each other out"),
-    ("In healthcare, the number of cases is recorded week by week to detect signs of an outbreak in time",
+    (_ml(98, "In healthcare, the number of cases is recorded week by week to detect signs of an outbreak in time"),
      "data over time show an abnormal upward trend"),
-    ("A store records the number of shirts sold in each size and uses the mode to decide which size to restock",
+    (_ml(98, "A store records the number of shirts sold in each size and uses the mode to decide which size to restock"),
      "the mode is the size that sells the most"),
-    ("To compare the academic results of two classes, both the mean score and the standard deviation of the scores are used",
+    (_ml(98, "To compare the academic results of two classes, both the mean score and the standard deviation of the scores are used"),
      "the mean gives the overall level and the standard deviation gives the uniformity"),
 ]
 _UD_SAI = [
@@ -1272,12 +1276,12 @@ _TH_CO_THONG_KE = [
 ]
 _TH_KHONG_THONG_KE = [
     # Viet dai tuong duong phuong an dung de hoc sinh khong doan theo do dai
-    "A farmer computes the area of a rectangular garden $20$ m long and $12$ m wide to know how much fertilizer to buy",
-    "A driver computes the distance a car travels in $2$ hours at a constant speed of $50$ km/h",
-    "In Math class, a student solves the equation $2x - 6 = 0$ to find the missing length of a piece of rope",
-    "An engineer computes the remaining angle of a triangular frame when the other two angles are known",
-    "A worker computes the circumference of a circular tank lid of radius $3$ dm in order to cut a rubber gasket that fits exactly",
-    "In Chemistry class, a student computes the molar mass of a water molecule from the molar masses of hydrogen and oxygen",
+    _ml(6, "A farmer computes the area of a rectangular garden $20$ m long and $12$ m wide to know how much fertilizer to buy"),
+    _ml(6, "A driver computes the distance a car travels in $2$ hours at a constant speed of $50$ km/h"),
+    _ml(6, "In Math class, a student solves the equation $2x - 6 = 0$ to find the missing length of a piece of rope"),
+    _ml(6, "An engineer computes the remaining angle of a triangular frame when the other two angles are known"),
+    _ml(6, "A worker computes the circumference of a circular tank lid of radius $3$ dm in order to cut a rubber gasket that fits exactly"),
+    _ml(6, "In Chemistry class, a student computes the molar mass of a water molecule from the molar masses of hydrogen and oxygen"),
 ]
 
 
@@ -1326,8 +1330,8 @@ def L10_C5_B14_TH079_MC_A_01(socau, dang=1):
         R = max(Z) - min(Z)
         dung = r"$%s$" % _xx5(R)
         nhieu = [r"$%s$" % x for x in _ba_nhieu5(
-            _xx5(R), [_xx5(max(Z) + min(Z)), _xx5(max(Z)), _xx5(min(Z)),
-                      _xx5(_so_trung_binh(Z))],
+            _xx5(R), [_ml(1, _xx5(max(Z) + min(Z))), _ml(2, _xx5(max(Z))), _ml(2, _xx5(min(Z))),
+                      _ml(3, _xx5(_so_trung_binh(Z)))],
             buoc=lambda t: _xx5(R + t))]
         debai = ("Consider the following data set:\\\\\n" + r"\begin{center}" + _bang(Z) + r"\end{center}" +
                  "\n" + "What is the range of the data set?")
@@ -1357,8 +1361,8 @@ def L10_C5_B14_TH079_SA_A_01(socau):
                  "\n" + "Compute the range of the data set.")
         giai = (r"$R = x_{\max} - x_{\min} = %s - %s = %s$."
                 % (_xx5(max(Z)), _xx5(min(Z)), _xx5(R)))
-        nhieu = _ba_nhieu5(_xx5(R), [_xx5(max(Z) + min(Z)), _xx5(max(Z)),
-                                     _xx5(min(Z))],
+        nhieu = _ba_nhieu5(_xx5(R), [_ml(1, _xx5(max(Z) + min(Z))), _ml(2, _xx5(max(Z))),
+                                     _ml(2, _xx5(min(Z)))],
                            buoc=lambda t: _xx5(R + t))
         cau += MC_SA_answer_text(debai, _xx5(R), nhieu, giai, 0, 0, 2)
     return cau
@@ -1385,8 +1389,8 @@ def L10_C5_B14_TH080_MC_A_01(socau, dang=1):
         delta = q3 - q1
         dung = r"$%s$" % _xx5(delta)
         nhieu = [r"$%s$" % x for x in _ba_nhieu5(
-            _xx5(delta), [_xx5(q3 + q1), _xx5(max(Z) - min(Z)), _xx5(q2),
-                          _xx5(q3)],
+            _xx5(delta), [_ml(1, _xx5(q3 + q1)), _ml(2, _xx5(max(Z) - min(Z))), _ml(3, _xx5(q2)),
+                          _ml(3, _xx5(q3))],
             buoc=lambda t: _xx5(delta + t))]
         debai = ("Given a data set arranged in nondecreasing order:\\\\\n" + r"\begin{center}" + _bang(Z) + r"\end{center}" +
                  "\n" + "What is the interquartile range of the data set?")
@@ -1424,8 +1428,8 @@ def L10_C5_B14_TH080_SA_A_01(socau):
                 "\\\\\n"
                 r"$\Delta_Q = Q_3 - Q_1 = %s - %s = %s$."
                 % (_xx5(q3), _xx5(q1), _xx5(delta)))
-        nhieu = _ba_nhieu5(_xx5(delta), [_xx5(q3 + q1), _xx5(max(Z) - min(Z)),
-                                         _xx5(q2)],
+        nhieu = _ba_nhieu5(_xx5(delta), [_ml(1, _xx5(q3 + q1)), _ml(2, _xx5(max(Z) - min(Z))),
+                                         _ml(3, _xx5(q2))],
                            buoc=lambda t: _xx5(delta + t))
         cau += MC_SA_answer_text(debai, _xx5(delta), nhieu, giai, 0, 0, 2)
     return cau
@@ -1461,8 +1465,8 @@ def L10_C5_B14_TH081_MC_A_01(socau, dang=1):
         tong_bp = ps * n
         dung = r"$%s$" % _xx5(ps)
         nhieu = [r"$%s$" % x for x in _ba_nhieu5(
-            _xx5(ps), [_xx5(tong_bp / (n - 1)), _xx5(tong_bp),
-                       _xx5(math.sqrt(ps)), _xx5(tb)],
+            _xx5(ps), [_ml(1, _xx5(tong_bp / (n - 1))), _ml(2, _xx5(tong_bp)),
+                       _ml(3, _xx5(math.sqrt(ps))), _ml(4, _xx5(tb))],
             buoc=lambda t: _xx5(ps + t / 2.0))]
         debai = ("Consider the following data set:\\\\\n" + r"\begin{center}" + _bang(Z) + r"\end{center}" +
                  "\n" + "What is the variance of the data set?")
@@ -1502,8 +1506,8 @@ def L10_C5_B14_TH081_SA_A_01(socau):
                 "\\\\\n"
                 r"$s^2 = \dfrac{1}{%d}\left[%s\right] = %s$."
                 % (n, _bang_tinh_phuong_sai(Z), _xx5(ps)))
-        nhieu = _ba_nhieu5(_xx5(ps), [_xx5(ps * n / (n - 1)), _xx5(ps * n),
-                                      _xx5(math.sqrt(ps))],
+        nhieu = _ba_nhieu5(_xx5(ps), [_ml(1, _xx5(ps * n / (n - 1))), _ml(2, _xx5(ps * n)),
+                                      _ml(3, _xx5(math.sqrt(ps)))],
                            buoc=lambda t: _xx5(ps + t / 2.0))
         cau += MC_SA_answer_text(debai, _xx5(ps), nhieu, giai, 0, 0, 2)
     return cau
@@ -1533,7 +1537,7 @@ def L10_C5_B14_TH082_MC_A_01(socau, dang=1):
         s = math.sqrt(ps)
         dung = r"$%s$" % _xx5(s)
         nhieu = [r"$%s$" % x for x in _ba_nhieu5(
-            _xx5(s), [_xx5(ps), _xx5(s * s * n), _xx5(_so_trung_binh(Z)),
+            _xx5(s), [_ml(1, _xx5(ps)), _ml(2, _xx5(s * s * n)), _ml(3, _xx5(_so_trung_binh(Z))),
                       _xx5(s * 2)],
             buoc=lambda t: _xx5(s + t / 2.0))]
         debai = ("Consider the following data set:\\\\\n" + r"\begin{center}" + _bang(Z) + r"\end{center}" +
@@ -1571,8 +1575,8 @@ def L10_C5_B14_TH082_SA_A_01(socau):
                 % (n, _bang_tinh_phuong_sai(Z), _xx5(ps)) +
                 "\\\\\n"
                 r"$s = \sqrt{%s} = %s$." % (_xx5(ps), _xx5(s)))
-        nhieu = _ba_nhieu5(_xx5(s), [_xx5(ps), _xx5(ps * n),
-                                     _xx5(_so_trung_binh(Z))],
+        nhieu = _ba_nhieu5(_xx5(s), [_ml(1, _xx5(ps)), _ml(2, _xx5(ps * n)),
+                                     _ml(3, _xx5(_so_trung_binh(Z)))],
                            buoc=lambda t: _xx5(s + t / 2.0))
         cau += MC_SA_answer_text(debai, _xx5(s), nhieu, giai, 0, 0, 2)
     return cau
@@ -1592,10 +1596,10 @@ def L10_C5_B14_TH083_MC_A_01(socau, dang=1):
          "both are computed from a sum of squares, so they cannot be negative"),
     ]
     SAI = [
-        "The larger the standard deviation, the more uniform the data set",
-        "The range is always less than the interquartile range",
-        "The variance has the same unit of measurement as the original data",
-        "Two data sets with the same mean must have the same standard deviation",
+        _ml(1, "The larger the standard deviation, the more uniform the data set"),
+        _ml(9, "The range is always less than the interquartile range"),
+        _ml(10, "The variance has the same unit of measurement as the original data"),
+        _ml(7, "Two data sets with the same mean must have the same standard deviation"),
     ]
     gt = []
     while len(gt) < socau:
@@ -1667,7 +1671,7 @@ def L10_C5_B14_VD083_MC_A_01(socau, dang=1):
         vi_nho = "Student %s shoots more consistently, because of the smaller standard deviation"
         vi_lon = "Student %s shoots more consistently, because of the larger standard deviation"
         dung = vi_nho % on_dinh
-        nhieu = [vi_lon % kia, vi_nho % kia, vi_lon % on_dinh]
+        nhieu = [_ml(1, vi_lon % kia), _ml(2, vi_nho % kia), _ml(3, vi_lon % on_dinh)]
         debai = ("The shooting scores over $%d$ rounds of two shooters, An and Binh, were recorded:" % len(A) +
                  "\\\\\n" + r"An: \quad " + _bang(A) +
                  "\\\\\n" + r"Binh: \quad " + _bang(B) +
@@ -1871,11 +1875,11 @@ def _tf5_a(d, g):
         vt_dung, vt_sai = vt2 % (giua, giua + 1), [vt1 % giua, vt1 % (giua + 1)]
     dung = [(mot % d["mot"], g_mot), (vt_dung, g_vt), (ct % (co_ts, n), g_ct),
             (tu % r"The second quartile", g_tu)]
-    sai = [(mot % max(d["ms"]), g_mot),
-           (mot % (d["xs"][-1] if d["xs"][-1] != d["mot"] else d["xs"][0]), g_mot),
-           (random.choice(vt_sai), g_vt),
-           (ct % (khong_ts, k), g_ct), (ct % (co_ts, k), g_ct),
-           (tu % random.choice([r"The first quartile", r"The third quartile"]), g_tu)]
+    sai = [(_ml(1, mot % max(d["ms"])), g_mot),
+           (_ml(3, mot % (d["xs"][-1] if d["xs"][-1] != d["mot"] else d["xs"][0])), g_mot),
+           (_ml(2, random.choice(vt_sai)), g_vt),
+           (_ml(3, ct % (khong_ts, k)), g_ct), (_ml(5, ct % (co_ts, k)), g_ct),
+           (_ml(5, tu % random.choice([r"The first quartile", r"The third quartile"])), g_tu)]
     return _tf5_y(dung, sai)
 
 
@@ -1889,8 +1893,8 @@ def _tf5_b(d, g):
     g_tpv = r"arranging the data in non-decreasing order $x_1; x_2; \ldots; x_{%d}$, we have " % d["n"] + g["dq"] + "."
     g_hon = g["R"] + "; " + g["dq"] + r". Hence their difference is $%s$." % _xx5(R - dq)
     dung = [(bt % _xx5(R), g_bt), (tpv % _xx5(dq), g_tpv), (hon % _xx5(R - dq), g_hon)]
-    sai = [(bt % _xx5(v), g_bt) for v in sorted({max(d["ms"]) - min(d["ms"]), d["xs"][-1]}) if v != R]
-    sai += [(tpv % _xx5(v), g_tpv) for v in sorted({d["q2"], d["q3"], d["q2"] - d["q1"]}) if v > 0 and v != dq]
+    sai = [(_ml(5 if v != d["xs"][-1] else 2, bt % _xx5(v), True), g_bt) for v in sorted({max(d["ms"]) - min(d["ms"]), d["xs"][-1]}) if v != R]
+    sai += [(_ml(3 if v in (d["q2"], d["q3"]) else 4, tpv % _xx5(v), True), g_tpv) for v in sorted({d["q2"], d["q3"], d["q2"] - d["q1"]}) if v > 0 and v != dq]
     sai += [(hon % _xx5(R - dq + 1), g_hon)]
     return _tf5_y(dung, sai)
 
@@ -1911,8 +1915,8 @@ def _tf5_c13(d, g):
     g_dem = g["tb"] + r". Adding the frequencies of the values greater than $%s$ gives $%d$ data values." % (_xx5(tb), c)
     dung = [(ss % (lon if tb > tv else nho), g_ss), (lech % _xx5(abs(tb - tv)), g_lech), (dem % c, g_dem)]
     sai = [(ss % (nho if tb > tv else lon), g_ss), (ss % bang, g_ss),
-           (dem % (n - c), g_dem), (dem % c0, g_dem)]
-    sai += [(lech % _xx5(v), g_lech) for v in sorted({abs(kt - tv), abs(kt - tb)}) if v > 1e-9]
+           (_ml(6, dem % (n - c)), g_dem), (_ml(3, dem % c0), g_dem)]
+    sai += [(_ml(3, lech % _xx5(v), True), g_lech) for v in sorted({abs(kt - tv), abs(kt - tb)}) if v > 1e-9]
     return _tf5_y(dung, sai)
 
 
@@ -1938,8 +1942,8 @@ def _tf5_c14(d, g):
     g_dem = (g["tb"] + "; " + g["ps"] + r"; $s \approx %s$. Adding the frequencies of the values between $%s$ and $%s$ gives $%d$ data values."
              % (_xx5(s), _xx5(tb - s), _xx5(tb + s), c))
     dung = [(tps % _xx5(ps), g_ps), (tdl % _xx5(s), g_dl), (tnl % (co if nl else khong), g_nl), (tdem % c, g_dem)]
-    sai = [(tps % _xx5(s), g_ps), (tps % _xx5(ps0), g_ps), (tdl % _xx5(ps), g_dl), (tdl % _xx5(math.sqrt(ps0)), g_dl),
-           (tnl % (khong if nl else co), g_nl), (tdem % (n - c), g_dem), (tdem % c0, g_dem)]
+    sai = [(_ml(3, tps % _xx5(s)), g_ps), (_ml(5, tps % _xx5(ps0)), g_ps), (_ml(1, tdl % _xx5(ps)), g_dl), (_ml(5, tdl % _xx5(math.sqrt(ps0))), g_dl),
+           (_ml(1, tnl % (khong if nl else co)), g_nl), (tdem % (n - c), g_dem), (_ml(5, tdem % c0), g_dem)]
     return _tf5_y(dung, sai)
 
 
@@ -1967,10 +1971,10 @@ def _tf5_d(d, g):
         for ten, v in tam:
             gi = g_doi % (chu, c, ten, chu, c, _xx5(v), _xx5(v + dau * c))
             dung.append((mo + doi % (ten, c), gi))
-            sai.append((mo + y_nguyen % ten, gi))
+            sai.append((_ml(4, mo + y_nguyen % ten), gi))
         for ten, _ in tan + [(ten_ps, ps)]:
             dung.append((mo + y_nguyen % ten, g_yen % ten))
-            sai.append((mo + doi % (ten, c), g_yen % ten))
+            sai.append((_ml(3, mo + doi % (ten, c)), g_yen % ten))
     elif kieu in ("nhan", "chia"):
         k = random.choice([2, 3, 4, 5]) if kieu == "nhan" else random.choice([2, 5])
         nhan = kieu == "nhan"
@@ -1983,7 +1987,7 @@ def _tf5_d(d, g):
                       if nhan else
                       r"each $x_i - \overline{x}$ is divided by $%d$, so the variance is divided by $%d^2$; hence %s is divided by $%d$."
                       ) % (k, k, ten, k)
-                sai.append((mo + lan % (ten, k * k), gi))
+                sai.append((_ml(12, mo + lan % (ten, k * k)), gi))
             else:
                 sau = v * k if nhan else v / float(k)
                 gi = (r"%s is multiplied by $%d$, from $%s$ to $%s$, that is, it increases by $%s$ units." if nhan else
@@ -1991,15 +1995,15 @@ def _tf5_d(d, g):
                       ) % (ten, k, _xx5(v), _xx5(sau), _xx5(abs(sau - v)))
                 dung.append((mo + dv % (ten, _xx5(abs(sau - v))), gi))
                 if abs(abs(sau - v) - k) > 1e-9:
-                    sai.append((mo + dv % (ten, k), gi))
+                    sai.append((_ml(8, mo + dv % (ten, k)), gi))
             dung.append((mo + lan % (ten, k), gi))
-            sai.append((mo + y_nguyen % ten, gi))
+            sai.append((_ml(7, mo + y_nguyen % ten), gi))
         gi = (r"each $x_i - \overline{x}$ is multiplied by $%d$, so its square is multiplied by $%d^2 = %d$; hence the variance is multiplied by $%d$."
               if nhan else
               r"each $x_i - \overline{x}$ is divided by $%d$, so its square is divided by $%d^2 = %d$; hence the variance is divided by $%d$."
               ) % (k, k, k * k, k * k)
         dung += [(mo + lan % (ten_ps, k * k), gi)]
-        sai += [(mo + lan % (ten_ps, k), gi)]
+        sai += [(_ml(4, mo + lan % (ten_ps, k)), gi)]
     else:
         k, c = random.choice([2, 3]), random.randint(1, 5)
         mo = r"If every value of the data set is multiplied by $%d$ and then increased by $%d$, then " % (k, c)
@@ -2007,17 +2011,17 @@ def _tf5_d(d, g):
             gi = r"%s is also multiplied by $%d$ and then increased by $%d$: $%d \cdot %s + %d = %s$." % (
                 ten, k, c, k, _xx5(v), c, _xx5(k * v + c))
             dung.append((mo + moi % (ten, _xx5(k * v + c)), gi))
-            sai.append((mo + moi % (ten, _xx5(k * (v + c))), gi))
-            sai.append((mo + moi % (ten, _xx5(k * v)), gi))
+            sai.append((_ml(5, mo + moi % (ten, _xx5(k * (v + c)))), gi))
+            sai.append((_ml(5, mo + moi % (ten, _xx5(k * v))), gi))
         for ten, v in tan[:2]:
             gi = r"the addition does not change %s; only the multiplication makes it $%d$ times as large: $%d \cdot %s = %s$." % (
                 ten, k, k, _xx5(v), _xx5(k * v))
             dung.append((mo + moi % (ten, _xx5(k * v)), gi))
-            sai.append((mo + moi % (ten, _xx5(k * v + c)), gi))
+            sai.append((_ml(3, mo + moi % (ten, _xx5(k * v + c))), gi))
         gi = r"the addition does not change the variance; multiplying by $%d$ makes the variance $%d^2$ times as large: $%d \cdot %s = %s$." % (
             k, k, k * k, _xx5(ps), _xx5(k * k * ps))
         dung.append((mo + moi % (ten_ps, _xx5(k * k * ps)), gi))
-        sai += [(mo + moi % (ten_ps, _xx5(k * k * ps + c)), gi), (mo + moi % (ten_ps, _xx5(k * ps)), gi)]
+        sai += [(_ml(3, mo + moi % (ten_ps, _xx5(k * k * ps + c))), gi), (_ml(4, mo + moi % (ten_ps, _xx5(k * ps))), gi)]
     return _tf5_y(dung, sai)
 
 
@@ -2129,9 +2133,9 @@ def _c5_so_lieu_tho(socau, dang, boi_canh, dai_luong):
                      r"The interquartile range is $\Delta_Q = Q_3 - Q_1 = %s - %s = %s$." % (_xx5(q["q3"]), _xx5(q["q1"]), _xx5(q["dq"])))
         kq = _xx5(q[hoi])
         if hoi == "dq":
-            uv = [abs(tho["dq"]), q["q2"] - q["q1"], q["q3"] - q["q2"], float(Z[-1] - Z[0])]
+            uv = [_ml(9, abs(tho["dq"])), _ml(10, q["q2"] - q["q1"]), _ml(10, q["q3"] - q["q2"]), _ml(11, float(Z[-1] - Z[0]))]
         else:
-            uv = [tho[hoi]] + [q[k] for k in ("q1", "q2", "q3") if k != hoi]
+            uv = [_ml(9, tho[hoi])] + [_ml(10, q[k], True) for k in ("q1", "q2", "q3") if k != hoi]
         nhieu = _ba_nhieu5(kq, [_xx5(v) for v in uv if v > 0], buoc=lambda t: _xx5(q[hoi] + t))
         if dang == 1:
             kq, nhieu = "$%s$" % kq, ["$%s$" % x for x in nhieu]
@@ -2193,7 +2197,7 @@ def L10_C5_B13_VD077_SA_A_01(socau):
         giai = ("The data set has a far larger value $%s$, which pulls the mean up to $%s$ - higher than what most households contributed."
                 % (_xx5(max(Z)), _xx5(tb)) +
                 "\\\\\nThe measure that is not distorted by the unusual value is the \\textbf{median}.\\\\\nThe data set has $9$ values (odd), so the median is the value in position $5$: $M_e = %s$." % _xx5(tv))
-        nhieu = _ba_nhieu5(_xx5(tv), [_xx5(tb), _xx5(max(Z)), _xx5(min(Z))],
+        nhieu = _ba_nhieu5(_xx5(tv), [_ml(1, _xx5(tb)), _ml(3, _xx5(max(Z))), _ml(3, _xx5(min(Z)))],
                            buoc=lambda t: _xx5(tv + t))
         cau += MC_SA_answer_text(debai, _xx5(tv), nhieu, giai, 0, 0, 2)
     return cau
@@ -2341,7 +2345,7 @@ def L10_C5_B14_TH080_MC_B_01(socau, dang=1):
         tren, duoi = q3 + 1.5 * d, q1 - 1.5 * d
         dung = r"$%s$" % _xx5(la)
         khac = [x for x in (bay, max(Z), min(Z), Z[len(Z) // 2]) if x != la]
-        nhieu = [r"$%s$" % t for t in _ba_nhieu5(_xx5(la), [_xx5(x) for x in khac],
+        nhieu = [r"$%s$" % t for t in _ba_nhieu5(_xx5(la), [_ml(5, _xx5(x), True) for x in khac],
                                                  buoc=lambda t: _xx5(Z[t % len(Z)]))]
         tron = list(Z)
         random.shuffle(tron)
@@ -2394,7 +2398,7 @@ def L10_C5_B14_VD083_SA_A_01(socau):
         giai = ("The two students have equal means, so we must compare the spread.\\\\\n$s_{\\text{An}} = %s$; $s_{\\text{Binh}} = %s$."
                 % (_xx5(sa), _xx5(sb)) +
                 "\\\\\nThe smaller the standard deviation, the more consistent, so student %s is more consistent, with standard deviation $%s$." % (ten, _xx5(nho)))
-        nhieu = _ba_nhieu5(_xx5(nho), [_xx5(max(sa, sb)), _xx5(nho * nho),
+        nhieu = _ba_nhieu5(_xx5(nho), [_ml(2, _xx5(max(sa, sb))), _ml(4, _xx5(nho * nho)),
                                        _xx5(_so_trung_binh(A))],
                            buoc=lambda t: _xx5(nho + t / 2.0))
         cau += MC_SA_answer_text(debai, _xx5(nho), nhieu, giai, 0, 0, 2)
@@ -2575,13 +2579,13 @@ def _cd10_chon(n, k):
 
 _CD10_NB063 = [
     (r"The formula for the absolute error $\Delta_a$ of the approximation $a$ of the exact number $\bar{a}$ is", r"\Delta_a=|a-\bar{a}|",
-     [r"\Delta_a=a-\bar{a}", r"\Delta_a=\bar{a}-a", r"\Delta_a=a+\bar{a}", r"\Delta_a=\dfrac{|a-\bar{a}|}{|a|}"],
+     [_ml(1, r"\Delta_a=a-\bar{a}"), _ml(1, r"\Delta_a=\bar{a}-a"), _ml(2, r"\Delta_a=a+\bar{a}"), _ml(3, r"\Delta_a=\dfrac{|a-\bar{a}|}{|a|}")],
      r"By definition, the absolute error of the approximation $a$ is $\Delta_a=|a-\bar{a}|$; it shows how far the approximation is from the exact number."),
     (r"The relative error $\delta_a$ of the approximation $a$ (with absolute error $\Delta_a$) is computed by the formula", r"\delta_a=\dfrac{\Delta_a}{|a|}",
-     [r"\delta_a=\dfrac{|a|}{\Delta_a}", r"\delta_a=\Delta_a\cdot|a|", r"\delta_a=\Delta_a-|a|", r"\delta_a=\dfrac{\Delta_a}{|a|+1}"],
+     [_ml(4, r"\delta_a=\dfrac{|a|}{\Delta_a}"), _ml(4, r"\delta_a=\Delta_a\cdot|a|"), _ml(4, r"\delta_a=\Delta_a-|a|"), _ml(4, r"\delta_a=\dfrac{\Delta_a}{|a|+1}")],
      r"By definition, the relative error of the approximation $a$ is the ratio of the absolute error to $|a|$: $\delta_a=\dfrac{\Delta_a}{|a|}$."),
     (r"Saying that the approximation $a$ of the exact number $\bar{a}$ has precision $d$ means that", r"\Delta_a\le d",
-     [r"\Delta_a\ge d", r"\Delta_a=d", r"\delta_a\le d", r"\Delta_a>2d"],
+     [_ml(5, r"\Delta_a\ge d"), _ml(5, r"\Delta_a=d"), _ml(5, r"\delta_a\le d"), _ml(5, r"\Delta_a>2d")],
      r"If the absolute error satisfies $\Delta_a=|a-\bar{a}|\le d$, then $a-d\le\bar{a}\le a+d$; we say that $a$ is an approximation of $\bar{a}$ with precision $d$ and write $\bar{a}=a\pm d$."),
 ]
 
@@ -2601,8 +2605,8 @@ def _cd10_c5_th069_lam_tron():
     p, ten = random.choice([(10, "ten"), (100, "hundred")])
     ni = int(n)
     ans = int((n / p).quantize(_CdDec(1), rounding=_CdHU)) * p
-    sai = {int(n // p) * p, (int(n // p) + 1) * p, int(n.quantize(_CdDec(1), rounding=_CdHU)),
-           int((n / (p * 10)).quantize(_CdDec(1), rounding=_CdHU)) * p * 10, ni}
+    sai = {_ml(4, int(n // p) * p), _ml(4, (int(n // p) + 1) * p), _ml(1, int(n.quantize(_CdDec(1), rounding=_CdHU))),
+           _ml(2, int((n / (p * 10)).quantize(_CdDec(1), rounding=_CdHU)) * p * 10), _ml(1, ni)}
     nhieu = [str(x) for x in sorted(sai) if x != ans] + [str(ans + p), str(ans - p), str(ans + 2 * p)]
     chu = (ni // p) % 10
     ben_phai = (ni // (p // 10)) % 10
@@ -2672,7 +2676,7 @@ def _cd10_c5_th072():
             r"\[\dfrac{1}{%d+%d+%d}\cdot\left(%d\cdot %d+%d\cdot %d+%d\cdot %d\right)=%s\ \text{kg}.\]"
             % (bo[0], bo[1], bo[2], bo[0], m[0], bo[1], m[1], bo[2], m[2], _cd10_dec(M, 2)))
     kg = lambda f: "%s$ kg" % _cd10_dec(f, 2)
-    cand = [_CdFr(sum(m), 3), M + 1, M - 1, M + 2, _CdFr(max(m)), _CdFr(sum(m)) - M]
+    cand = [_ml(3, _CdFr(sum(m), 3)), M + 1, M - 1, M + 2, _CdFr(max(m)), _CdFr(sum(m)) - M]
     nhieu = [_cd10_dec(c, 1) for c in cand if c != M and c > 0]
     return debai, _cd10_dec(M, 2), nhieu, giai, {"bo": bo, "m": m, "M": M}
 
@@ -2712,7 +2716,7 @@ def _cd10_c5_th081():
             r"Hence the variance of the data set is" "\n"
             r"\[s^2=\dfrac{1}{N}\left(n_1x_1^2+\cdots+n_9x_9^2\right)-\overline{x}^2=\dfrac{%d}{40}-\left(\dfrac{%d}{40}\right)^2\approx %s\approx %d.\]"
             % (S1, S2, S1, _cd10_dec(var, 2), ans))
-    nhieu = [str(v) for v in (sd, 40, ans + 3, ans * 2, round(S1 / 40), ans + 6, ans - 3) if v != ans and v > 0]
+    nhieu = [str(v) for v in (_ml(3, sd), 40, ans + 3, ans * 2, _ml(4, round(S1 / 40)), ans + 6, ans - 3) if v != ans and v > 0]
     return debai, str(ans), nhieu, giai, {"xs": xs, "fr": fr, "var": var}
 
 
@@ -2760,7 +2764,7 @@ def _cd10_c5_th074():
     tot = ten[0] if q[0][2] < q[1][2] else ten[1]
     giai += ("The smaller the interquartile range, the more even the data, so %s performs more evenly.\\\\\nDifference: $%s-%s=%s$."
              % (tot, dd(max(q[0][2], q[1][2])), dd(min(q[0][2], q[1][2])), dd(diff)))
-    cand = [q[0][2], q[1][2], q[0][2] + q[1][2], diff * 2, diff + _CdFr(1, 20), diff / 2]
+    cand = [_ml(10, q[0][2]), _ml(10, q[1][2]), _ml(80, q[0][2] + q[1][2]), diff * 2, diff + _CdFr(1, 20), diff / 2]
     nhieu = [t for t in (_cd10_sa4(c) for c in cand) if t and t != dap] + ["0.1", "0.2", "0.3", "0.25"]
     return debai, dap, nhieu, giai, {"q": q, "diff": diff}
 
@@ -2884,8 +2888,18 @@ def L10_C5_B12_TH071_SA_A_01(socau):
                 r"To round to the nearest hundredth (two decimal places), look at the thousandths digit to decide whether to round up or down."
                 "\\\\\n"
                 r"Result: $%s \approx %s$." % (mau % n, _xx5(kq, 2)))
-        nhieu = _ba_nhieu5(_xx5(kq, 2), [_xx5(round(gia_tri, 1), 1), _xx5(round(gia_tri + 0.01, 2), 2),
-                                         _xx5(round(gia_tri - 0.01, 2), 2)],
+        nhieu = _ba_nhieu5(_xx5(kq, 2), [_ml(1, _xx5(round(gia_tri, 1), 1)), _ml(2, _xx5(round(gia_tri + 0.01, 2), 2)),
+                                         _ml(2, _xx5(round(gia_tri - 0.01, 2), 2))],
                            buoc=lambda t: _xx5(round(gia_tri + t / 10.0, 2), 2))
         cau += MC_SA_answer_text(debai, _xx5(kq, 2), nhieu, giai, 0, 0, 2)
     return cau
+
+
+# ----- MÃ LỖI (cô Lan 29/12/2026): xem gan_ma.py, bảng data/ma_loi/L10_C5.json -----
+gan_ma.ap_dung(globals(), r"^L10_C5_.*_\d\d$")
+
+
+# ----- CLAUDE 29/12/2026 (co Lan): doi cau dan ngau nhien ngay trong ID, xem cach_hoi_chung.py -----
+from cach_hoi_chung import ap_dung_chung
+
+ap_dung_chung(globals(), r"^L10_C5_.*_\d\d$")

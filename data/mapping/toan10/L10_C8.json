@@ -3,13 +3,13 @@
     "id": "L10_C8_B23_TH125_MC_A",
     "content": "Giải thích được quy tắc cộng thông qua các ví dụ thực tiễn.",
     "Loai": "Trắc nghiệm nhiều lựa chọn",
-    "Dang": "Giải thích quy tắc cộng qua ví dụ thực tiễn"
+    "Dang": "Chọn biểu thức đếm theo quy tắc cộng qua ví dụ thực tiễn"
   },
   {
     "id": "L10_C8_B23_TH126_MC_A",
     "content": "Giải thích được quy tắc nhân thông qua các ví dụ thực tiễn.",
     "Loai": "Trắc nghiệm nhiều lựa chọn",
-    "Dang": "Giải thích quy tắc nhân qua ví dụ thực tiễn"
+    "Dang": "Chọn biểu thức đếm theo quy tắc nhân qua ví dụ thực tiễn"
   },
   {
     "id": "L10_C8_B23_TH127_MC_A",
@@ -21,7 +21,7 @@
     "id": "L10_C8_B23_TH127_SA_A",
     "content": "Sử dụng được quy tắc cộng để giải bài toán đếm.",
     "Loai": "Trả lời ngắn",
-    "Dang": "Số cách chọn theo quy tắc cộng"
+    "Dang": "Số cách chọn hai phần tử cùng loại theo quy tắc cộng"
   },
   {
     "id": "L10_C8_B23_TH128_MC_A",
@@ -33,14 +33,14 @@
     "id": "L10_C8_B23_TH128_MC_B",
     "content": "Sử dụng được quy tắc nhân để giải bài toán đếm.",
     "Loai": "Trắc nghiệm nhiều lựa chọn",
-    "Dang": "Đếm số tự nhiên có n chữ số bằng quy tắc nhân",
+    "Dang": "Đếm số tự nhiên có n chữ số thoả mãn điều kiện về chữ số bằng quy tắc nhân",
     "ghi_chu": "CLAUDE THEM 29/09/2026 - dang rut tu tep D12.py (SGK cu) cua co Lan, co Lan duyet lai noi dung yeu cau can dat"
   },
   {
     "id": "L10_C8_B23_TH128_SA_A",
     "content": "Sử dụng được quy tắc nhân để giải bài toán đếm.",
     "Loai": "Trả lời ngắn",
-    "Dang": "Số cách chọn theo quy tắc nhân"
+    "Dang": "Số cách chọn theo quy tắc nhân, các công đoạn có số cách như nhau"
   },
   {
     "id": "L10_C8_B23_TH128_SA_B",
@@ -53,7 +53,7 @@
     "id": "L10_C8_B23_TH129_MC_A",
     "content": "Sử dụng được sơ đồ hình cây trong các bài toán đếm đơn giản.",
     "Loai": "Trắc nghiệm nhiều lựa chọn",
-    "Dang": "Dùng sơ đồ hình cây đếm số kết quả"
+    "Dang": "Dùng sơ đồ hình cây đếm số kết quả (ba tầng, dừng sớm, đọc sơ đồ cho sẵn)"
   },
   {
     "id": "L10_C8_B23_VD130_MC_A",
@@ -65,7 +65,7 @@
     "id": "L10_C8_B23_VD130_MC_B",
     "content": "Vận dụng được quy tắc cộng và quy tắc nhân trong một số tình huống thực tiễn.",
     "Loai": "Trắc nghiệm nhiều lựa chọn",
-    "Dang": "Đếm số tự nhiên có chữ số khác nhau và chia hết cho 5",
+    "Dang": "Đếm số có ba chữ số khác nhau thoả mãn điều kiện về chữ số tận cùng (chia hết cho 5, chẵn, lẻ)",
     "ghi_chu": "CLAUDE THEM 29/09/2026 - dang rut tu tep D12.py (SGK cu) cua co Lan, co Lan duyet lai noi dung yeu cau can dat"
   },
   {
@@ -79,7 +79,7 @@
     "id": "L10_C8_B23_VD130_SA_B",
     "content": "Vận dụng được quy tắc cộng và quy tắc nhân trong một số tình huống thực tiễn.",
     "Loai": "Trả lời ngắn",
-    "Dang": "Đếm số tự nhiên có ràng buộc về vị trí chữ số",
+    "Dang": "Đếm số tự nhiên có ràng buộc về quan hệ giữa các chữ số",
     "ghi_chu": "CLAUDE THEM 29/09/2026 - dang rut tu tep D12.py (SGK cu) cua co Lan, co Lan duyet lai noi dung yeu cau can dat"
   },
   {
@@ -92,19 +92,19 @@
     "id": "L10_C8_B24_NB131_MC_A",
     "content": "Nhận biết được khái niệm hoán vị.",
     "Loai": "Trắc nghiệm nhiều lựa chọn",
-    "Dang": "Nhận ra bài toán hoán vị"
+    "Dang": "Nhận biết công thức, biểu thức tính số hoán vị"
   },
   {
     "id": "L10_C8_B24_NB132_MC_A",
     "content": "Nhận biết được khái niệm chỉnh hợp.",
     "Loai": "Trắc nghiệm nhiều lựa chọn",
-    "Dang": "Nhận ra bài toán chỉnh hợp"
+    "Dang": "Nhận biết công thức, biểu thức tính số chỉnh hợp"
   },
   {
     "id": "L10_C8_B24_NB133_MC_A",
     "content": "Nhận biết được khái niệm tổ hợp.",
     "Loai": "Trắc nghiệm nhiều lựa chọn",
-    "Dang": "Nhận ra bài toán tổ hợp"
+    "Dang": "Nhận biết công thức, biểu thức tính số tổ hợp"
   },
   {
     "id": "L10_C8_B24_TH134_MC_A",
@@ -153,7 +153,7 @@
     "id": "L10_C8_B24_VD138_MC_B",
     "content": "Vận dụng được kiến thức về hoán vị, chỉnh hợp, tổ hợp vào giải các bài toán đếm trong các tình huống thực tiễn.",
     "Loai": "Trắc nghiệm nhiều lựa chọn",
-    "Dang": "Số đường chéo của đa giác lồi",
+    "Dang": "Số đường chéo của đa giác lồi và bài toán cùng cách đếm",
     "ghi_chu": "CLAUDE THEM 29/09/2026 - dang rut tu tep D12.py (SGK cu) cua co Lan, co Lan duyet lai noi dung yeu cau can dat"
   },
   {
@@ -167,14 +167,14 @@
     "id": "L10_C8_B24_VD138_SA_B",
     "content": "Vận dụng được kiến thức về hoán vị, chỉnh hợp, tổ hợp vào giải các bài toán đếm trong các tình huống thực tiễn.",
     "Loai": "Trả lời ngắn",
-    "Dang": "Đếm tam giác từ tập điểm có điểm thẳng hàng",
+    "Dang": "Đếm tam giác, hình bình hành, hình chữ nhật từ điểm và đường thẳng cho trước",
     "ghi_chu": "CLAUDE THEM 29/09/2026 - dang rut tu tep D12.py (SGK cu) cua co Lan, co Lan duyet lai noi dung yeu cau can dat"
   },
   {
     "id": "L10_C8_B24_VD138_TL_A",
     "content": "Vận dụng được kiến thức về hoán vị, chỉnh hợp, tổ hợp vào giải các bài toán đếm trong các tình huống thực tiễn.",
     "Loai": "Tự luận",
-    "Dang": "Bài toán đếm có điều kiện ràng buộc"
+    "Dang": "Bài toán xếp thứ tự có điều kiện ràng buộc"
   },
   {
     "id": "L10_C8_B24_VD138_TL_B",
@@ -218,13 +218,13 @@
     "id": "L10_C8_B25_VD141_MC_A",
     "content": "Tìm được hệ số của x^k trong khai triển nhị thức Newton (a + b)^n.",
     "Loai": "Trắc nghiệm nhiều lựa chọn",
-    "Dang": "Tìm hệ số của một số hạng trong khai triển"
+    "Dang": "Tìm hệ số, tổng các hệ số trong khai triển nhị thức Newton"
   },
   {
     "id": "L10_C8_B25_VD141_SA_A",
     "content": "Tìm được hệ số của x^k trong khai triển nhị thức Newton (a + b)^n.",
     "Loai": "Trả lời ngắn",
-    "Dang": "Hệ số của số hạng chứa x mũ k"
+    "Dang": "Tìm hệ số, tổng các hệ số trong khai triển nhị thức Newton"
   },
   {
     "id": "L10_C8_B25_VD141_TL_A",

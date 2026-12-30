@@ -24,6 +24,8 @@ from sympy import Symbol, latex
 from sympy.abc import x, y, z, a, b
 
 from math_type import *
+import gan_ma
+from gan_ma import ml as _ml  # mã lỗi của phương án nhiễu
 from sa_bon_ki_tu import sa_bon_ki_tu  # trả lời ngắn: đáp số tối đa 4 kí tự (cô Lan 28/10/2026)
 import DefChung as dc
 
@@ -104,7 +106,7 @@ def L10_C2_B3_NB022_MC_A_01(socau, dang=1):
         nhieu2 = f"{latex((f2x[0]*x + f2x[1]*y)**2)} {dau_nhieu[1]} {f2x[2]}"
         nhieu3 = f"{latex(f3x[0]*x**3 + f3x[1])} {dau_nhieu[2]} 0"
 
-        dsnhieu = [nhieu1, nhieu2, nhieu3]
+        dsnhieu = [_ml(1, nhieu1), _ml(2, nhieu2), _ml(1, nhieu3)]
 
         # Sinh đề bài
         debai = (
@@ -306,7 +308,7 @@ def L10_C2_B3_NB022_MC_A_02(socau, dang=1):
         nhieu2 = f"{latex((f2x[0] * x + f2x[1] * y) * (f2x[2] * x + f2x[3] * y))} {dau2} {c}"
         nhieu3 = f"{latex(f3x[0] * bien_ngau_nhien ** 3 + f3x[1])} {dau3} 0"
 
-        dsnhieu = [nhieu1, nhieu2, nhieu3]
+        dsnhieu = [_ml(1, nhieu1), _ml(2, nhieu2), _ml(1, nhieu3)]
 
         debai = "Which of the following inequalities is a linear inequality in two variables?"
 
@@ -451,7 +453,7 @@ def L10_C2_B3_TH024_MC_B_01(socau, dang=1):
         dapso = f"({diem_dung[0]}; {diem_dung[1]})"
 
         # Danh sách nhiễu
-        dsnhieu = [f"({p[0]}; {p[1]})" for p in diem if p != diem_dung]
+        dsnhieu = [_ml(4, f"({p[0]}; {p[1]})", True) for p in diem if p != diem_dung]
 
         # Lời giải
         giai = f"""
@@ -580,9 +582,9 @@ def _cau_mien_nghiem(a, b, c, dau, khung, nhan, duong_sai, diem_thu, dang):
     bt = latex(a * x + b * y)
     dung = _hinh_mien_nghiem(a, b, c, dau, khung, nhan)
     a2, b2, c2, nhan2 = duong_sai
-    nhieu = [_hinh_mien_nghiem(a, b, c, _dau_nguoc(dau), khung, nhan),
-             _hinh_mien_nghiem(a, b, c, _dau_doi_net(dau), khung, nhan),
-             _hinh_mien_nghiem(a2, b2, c2, dau, khung, nhan2)]
+    nhieu = [_ml(1, _hinh_mien_nghiem(a, b, c, _dau_nguoc(dau), khung, nhan)),
+             _ml(2, _hinh_mien_nghiem(a, b, c, _dau_doi_net(dau), khung, nhan)),
+             _ml(3, _hinh_mien_nghiem(a2, b2, c2, dau, khung, nhan2))]
     X, Y = diem_thu
     vt = a * X + b * Y
     ok = {">": vt > c, "<": vt < c, r"\ge": vt >= c, r"\le": vt <= c}[dau]
@@ -1142,7 +1144,7 @@ def L10_C2_B4_TH027_MC_A_01(socau, dang=1):
         nhieu2 = f"$\\heva{{& {latex(AB[0] * x + AB[1] * y)} {dau11} {c} \\\\& {latex(BC[0] * x + BC[1] * y)} {dau2} {d}}}$"
         nhieu3 = f"$\\heva{{& {latex(AB[0] * x + AB[1] * y)} {dau11} {c} \\\\& {latex(BC[0] * x + BC[1] * y)} {dau21} {d}}}$"
 
-        dsnhieu = [nhieu1, nhieu2, nhieu3]
+        dsnhieu = [_ml(1, nhieu1), _ml(1, nhieu2), _ml(1, nhieu3)]
 
         # Ghi chú miền nghiệm như câu hình-nửa-mặt-phẳng (cô Lan 12/10/2026): phần KHÔNG bị gạch là miền nghiệm;
         # có dấu bằng ở bất kì bất phương trình nào thì bờ vẽ nét liền thuộc miền nghiệm.
@@ -1302,7 +1304,7 @@ def L10_C2_B4_TH027_MC_C_01(socau, dang=1):
         debai = f"The solution region of the system of inequalities $\\heva{{& {fx} \\le x \\le {gx} \\\\ & {hx} \\le y \\le {kx} \\\\ & {latex(VT_MN)} {dau} {VP_MN} }}$ is"
 
         dapso = mien
-        dsnhieu = [Mien_list[0], Mien_list[1], Mien_list[2]]
+        dsnhieu = [_ml(3, Mien_list[0]), _ml(3, Mien_list[1]), _ml(3, Mien_list[2])]
 
         # PHAI dung MC_SA_answer_text: dap an la CHU tieng Viet.
         # MC_SA_answer_const boc moi phuong an trong $...$, nen
@@ -1837,7 +1839,7 @@ def L10_C2_B3_NB023_SA_B_01(socau, dang=2):
                 r"(Check: $%d %s %d$, so $M$ belongs to the solution region of the given inequality.)"
                 % (x0, y0, x0, y0, a, x0, b, y0, gia_tri, gia_tri, dau, c))
         dung = str(gia_tri)
-        ds = _ba_nhieu2(dung, [str(-gia_tri), str(a * x0 - b * y0), str(a * y0 + b * x0), str(gia_tri + c)],
+        ds = _ba_nhieu2(dung, [_ml(1, str(-gia_tri)), _ml(1, str(a * x0 - b * y0)), _ml(2, str(a * y0 + b * x0)), _ml(3, str(gia_tri + c))],
                         buoc=lambda k: str(gia_tri + 2 * k + 1))
         cauTN += MC_SA_answer_text(debai, dung, ds, giai, 0, 0, dang)
     return cauTN
@@ -1880,9 +1882,9 @@ def L10_C2_B3_NB025_MC_A_01(socau, dang=1):
                 r"The sign must be $\le$ (not exceeding), not $\ge$; and the coefficient "
                 r"of $x$ must be $%d$, and the coefficient of $y$ must be $%d$."
                 % (ten, p, q, c, p, q, c, p, q))
-        ds = _ba_nhieu2(dung, [r"$%dx + %dy \ge %d$" % (p, q, c),
-                               r"$%dx + %dy \le %d$" % (q, p, c),
-                               r"$%dx + %dy < %d$" % (p, q, c - 1)],
+        ds = _ba_nhieu2(dung, [_ml(1, r"$%dx + %dy \ge %d$" % (p, q, c)),
+                               _ml(2, r"$%dx + %dy \le %d$" % (q, p, c)),
+                               _ml(3, r"$%dx + %dy < %d$" % (p, q, c - 1))],
                         buoc=lambda k: r"$%dx + %dy \le %d$" % (p, q, c + k))
         cauTN += MC_SA_answer_text(debai, dung, ds, giai, 0, 0, dang)
     return cauTN
@@ -1947,9 +1949,9 @@ def L10_C2_B4_NB026_MC_A_01(socau, dang=1):
                 r"$\bullet$ A system with a third variable $z$: rejected, since then it no longer has two variables.\\ "
                 r"Only the system of two inequalities in which $x$ and $y$ both have degree one qualifies.")
         ds = _ba_nhieu2(dung,
-                        [he(r"%dx^{2} + %dy \le %d" % (a1, b1, c1), r"%dx - %dy > %d" % (a2, b2, c2)),
-                         he(r"%dxy + %dy \le %d" % (a1, b1, c1), r"%dx - %dy > %d" % (a2, b2, c2)),
-                         he(r"%dx + %dy - z \le %d" % (a1, b1, c1), r"%dx - %dy > %d" % (a2, b2, c2))],
+                        [_ml(1, he(r"%dx^{2} + %dy \le %d" % (a1, b1, c1), r"%dx - %dy > %d" % (a2, b2, c2))),
+                         _ml(2, he(r"%dxy + %dy \le %d" % (a1, b1, c1), r"%dx - %dy > %d" % (a2, b2, c2))),
+                         _ml(3, he(r"%dx + %dy - z \le %d" % (a1, b1, c1), r"%dx - %dy > %d" % (a2, b2, c2)))],
                         buoc=lambda k: he(r"%dx^{%d} + %dy \le %d" % (a1, k + 1, b1, c1),
                                           r"%dx - %dy > %d" % (a2, b2, c2)))
         debai = r"Which of the following systems is a system of linear inequalities in two variables?"
@@ -2011,9 +2013,9 @@ def L10_C2_B4_NB026_MC_A_02(socau, dang=1):
         sai, ly_do = _bpt_khong_bac_nhat(kieu, a, b, c, d[0])
         dung = _he2(sai, _bpt_bac_nhat(1, -b, c + 1, d[1]))
         ba_he = [
-            _he2(_bpt_bac_nhat(a, b, c, d[1]), _bpt_bac_nhat(b, -a, 1, d[2])),
-            _he2(_bpt_bac_nhat(1, 0, 0, r"\ge"), _bpt_bac_nhat(0, 1, 0, r"\ge")),
-            _he2(_bpt_bac_nhat(0, b, c, d[3]), _bpt_bac_nhat(a, 1, c + a, d[0])),
+            _ml(98, _he2(_bpt_bac_nhat(a, b, c, d[1]), _bpt_bac_nhat(b, -a, 1, d[2]))),
+            _ml(98, _he2(_bpt_bac_nhat(1, 0, 0, r"\ge"), _bpt_bac_nhat(0, 1, 0, r"\ge"))),
+            _ml(98, _he2(_bpt_bac_nhat(0, b, c, d[3]), _bpt_bac_nhat(a, 1, c + a, d[0]))),
         ]
         nhieu = _ba_nhieu2(dung, ba_he)
         debai = (r"Which of the following systems is \textbf{not} a system of linear "
@@ -2059,7 +2061,7 @@ def L10_C2_B4_NB026_MC_A_03(socau, dang=1):
         ly_do = []
         for k, ks in enumerate(loai_sai):
             t, ld = _bpt_khong_bac_nhat(ks, a, b, c, d[(k + 2) % 4])
-            ba_he.append("$%s$" % t)
+            ba_he.append(_ml({"x2":1,"xy":2,"z":3,"phan_so":4,"can":4}[ks], "$%s$" % t))
             ly_do.append(r"$%s$ %s" % (t, ld))
         nhieu = _ba_nhieu2(dung, ba_he)
         debai = (r"Which inequality, when paired with the inequality $%s$, gives a system of linear inequalities in two variables $x$, $y$?"
@@ -2140,8 +2142,8 @@ def L10_C2_B4_VD028_SA_A_01(socau, dang=2):
                 r"Therefore the maximum value of $F$ equals $%d$."
                 % (m, u, v, n, p, q, bang, lon))
         dung = str(lon)
-        ds = _ba_nhieu2(dung, [str(min(p * X + q * Y for X, Y in dinh)),
-                               str(p * m + q * n), str(lon + p)],
+        ds = _ba_nhieu2(dung, [_ml(1, str(min(p * X + q * Y for X, Y in dinh))),
+                               _ml(3, str(p * m + q * n)), str(lon + p)],
                         buoc=lambda k: str(lon + 2 * k + 1))
         cauTN += MC_SA_answer_text(debai, dung, ds, giai, 0, 0, dang)
     return cauTN
@@ -2250,7 +2252,7 @@ def L10_C2_B4_VD028_MC_A_02(socau, dang=1):
         gtri = [p * X + q * Y for X, Y in dinh]
         dinh_lon = dinh[gtri.index(max(gtri))]
         dung = r"$\left(%d; %d\right)$" % dinh_lon
-        nhieu = [r"$\left(%d; %d\right)$" % d for d in dinh if d != dinh_lon]
+        nhieu = [_ml(2, r"$\left(%d; %d\right)$" % d, True) for d in dinh if d != dinh_lon]
         debai = (r"The expression $F\left(x; y\right) = %s$, where $\left(x; y\right)$ lies in the solution "
                  r"region of the system $\heva{& x \ge 0 \\ & y \ge 0 \\ & %s \\ & %s}$, attains its "
                  r"maximum value at which of the following points?"
@@ -2289,7 +2291,7 @@ def L10_C2_B4_VD028_MC_A_03(socau, dang=1):
         gtri = [p * X + q * Y for X, Y in dinh]
         dung = "$%d$" % t
         khac = [g for g in dict.fromkeys(gtri) if g != t]
-        nhieu = _ba_nhieu2(dung, ["$%d$" % g for g in khac] + ["$%d$" % (-t)],
+        nhieu = _ba_nhieu2(dung, [_ml(2, "$%d$" % g, True) for g in khac] + [_ml(4, "$%d$" % (-t))],
                            buoc=lambda k: "$%d$" % (t + k + 1))
         debai = (r"The shaded polygonal region in the figure (boundary included) is the solution region of a "
                  r"system of linear inequalities in two variables. The %s value of the expression "
@@ -2372,7 +2374,7 @@ def L10_C2_B4_VD028_SA_A_03(socau, dang=2):
                 r"Since the coefficients of $x$ and $y$ in $F$ are both positive, $F$ gets larger as we move farther out; "
                 r"the minimum value is attained at a vertex:\\ " + _bang_F(dinh, p, q) + "." +
                 "\\\\\n" + r"Therefore the minimum value of $F$ is $%d$." % t)
-        nhieu = _ba_nhieu2(str(t), [str(x) for x in g if x != t] + [str(t + 1)],
+        nhieu = _ba_nhieu2(str(t), [_ml(2, str(x), True) for x in g if x != t] + [str(t + 1)],
                            buoc=lambda k: str(t + k + 1))
         cau += MC_SA_answer_text(debai, str(t), nhieu, giai, 0, 0, dang)
     return cau
@@ -2590,8 +2592,10 @@ def _tfa_ps(num, den=1):
     return "%d" % num if den == 1 else r"\dfrac{%d}{%d}" % (num, den)
 
 
-def _tfa_m(noi_dung, dung, ly):
+def _tfa_m(noi_dung, dung, ly, ma=0):
     r"""Một phát biểu của ý TF: (nội dung có \True nếu đúng, lời giải có Đúng./Sai.)."""
+    if not dung:
+        _ml(ma, noi_dung)
     return ((r"{\True " if dung else "{") + noi_dung + "}", ("True. " if dung else "False. ") + ly)
 
 
@@ -2666,22 +2670,22 @@ def _tfa_y_d(t):
 
     dung, sai = [], []
 
-    def them(pred, truth, ly):
-        (dung if truth else sai).append((tien_to + pred, ly))
+    def them(pred, truth, ly, ma=0):
+        (dung if truth else sai).append((_ml(0 if truth else ma, tien_to + pred), ly))
 
     # miền nghiệm nằm ở góc phần tư nào
     them(r"has its solution region in quadrant %s" % goc, True, giai)
     for g2 in _rd.sample([x for x in ("I", "II", "III", "IV") if x != goc], 2):
-        them(r"has its solution region in quadrant %s" % g2, False, giai)
+        them(r"has its solution region in quadrant %s" % g2, False, giai, 1)
     # bị chặn hay không, hình dạng
-    them(r"has a triangular solution region", co_O, giai)
-    them(r"has a quadrilateral solution region", False, giai)
-    them(r"has a bounded solution region", co_O, giai)
-    them(r"has an unbounded solution region", not co_O, giai)
+    them(r"has a triangular solution region", co_O, giai, 3)
+    them(r"has a quadrilateral solution region", False, giai, 3)
+    them(r"has a bounded solution region", co_O, giai, 7)
+    them(r"has an unbounded solution region", not co_O, giai, 7)
     # số nghiệm
     them(r"has infinitely many solutions $\left(x; y\right)$", True, giai)
-    them(r"has no solution", False, giai)
-    them(r"has exactly one solution", False, giai)
+    them(r"has no solution", False, giai, 8)
+    them(r"has exactly one solution", False, giai, 8)
     if co_O:
         # diện tích, số nghiệm nguyên
         them(r"has a solution region with area $%s$ (square units)" % S_tex, True, giai)
@@ -2689,7 +2693,7 @@ def _tfa_y_d(t):
         for num, den in ((m * n, 1), (m * n, 4), (m + n, 2), (m + n, 1)):
             if num * 2 != m * n * den and (num, den) not in da:        # khác m*n/2
                 da.add((num, den))
-                them(r"has a solution region with area $%s$ (square units)" % _tfa_ps(num, den), False, giai)
+                them(r"has a solution region with area $%s$ (square units)" % _tfa_ps(num, den), False, giai, 9 if den == 1 and num == m * n else 6)
         them(r"has exactly $%d$ integer solution(s) $\left(x; y\right)$" % dem, True, giai)
         sai_dem = []
         for d_ in (s, 1, -1, 2):
@@ -2697,11 +2701,11 @@ def _tfa_y_d(t):
             if v >= 1 and v != dem and v not in sai_dem:
                 sai_dem.append(v)
         for v in sai_dem[:2]:
-            them(r"has exactly $%d$ integer solution(s) $\left(x; y\right)$" % v, False, giai)
+            them(r"has exactly $%d$ integer solution(s) $\left(x; y\right)$" % v, False, giai, 10)
     else:
         them(r"has infinitely many integer solutions $\left(x; y\right)$", True, giai)
-        them(r"has exactly $%d$ integer solution(s) $\left(x; y\right)$" % dem, False, giai)
-        them(r"has no integer solution", False, giai)
+        them(r"has exactly $%d$ integer solution(s) $\left(x; y\right)$" % dem, False, giai, 8)
+        them(r"has no integer solution", False, giai, 8)
     # một số cặp số: nghiệm của hệ hay không (đúng / sai tính trực tiếp)
     luoi = [(X, Y) for X in range(-8, 9) for Y in range(-8, 9)]
     nghiem = [P for P in luoi if _tfa_thuoc_he(t, *P)]
@@ -2711,8 +2715,8 @@ def _tfa_y_d(t):
     for X, Y in dict.fromkeys(diem):
         ok = _tfa_thuoc_he(t, X, Y)
         gd = giai_diem(X, Y)
-        them(r"admits the pair $\left(%d; %d\right)$ as a solution" % (X, Y), ok, gd)
-        them(r"does not admit the pair $\left(%d; %d\right)$ as a solution" % (X, Y), not ok, gd)
+        them(r"admits the pair $\left(%d; %d\right)$ as a solution" % (X, Y), ok, gd, 4)
+        them(r"does not admit the pair $\left(%d; %d\right)$ as a solution" % (X, Y), not ok, gd, 4)
     return _tfa_ds(dung, sai)
 
 
@@ -2738,11 +2742,11 @@ def L10_C2_TF_A_01(socau, socot=1):
         ten = r"``The inequality $%s$ %s a linear inequality with two variables''"
         y1 = [(r"{\True The given inequality is a linear inequality in two variables}",
                r"True. " + ly_do),
-              (r"{The given inequality is not a linear inequality in two variables}",
+              (_ml(6, r"{The given inequality is not a linear inequality in two variables}"),
                r"False. " + ly_do),
               (r"{\True " + ten % (bpt, "is") + r" is a true proposition}", r"True. " + ly_do),
-              (r"{" + ten % (bpt, "is") + r" is a false proposition}", r"False. " + ly_do),
-              (r"{" + ten % (bpt, "is not") + r" is a true proposition}", r"False. " + ly_do),
+              (_ml(6, r"{" + ten % (bpt, "is") + r" is a false proposition}"), r"False. " + ly_do),
+              (_ml(6, r"{" + ten % (bpt, "is not") + r" is a true proposition}"), r"False. " + ly_do),
               (r"{\True " + ten % (bpt, "is not") + r" is a false proposition}", r"True. " + ly_do)]
 
         # b) TH - thay so kiem tra: mot cap bat ki va hai giao diem cua d voi hai truc
@@ -2755,10 +2759,10 @@ def L10_C2_TF_A_01(socau, socot=1):
                     % (_tfa_so(a), _tfa_so(x0), _tfa_so(b), _tfa_so(y0), ve, ve, ks, c,
                        "true" if dung_b else "false", "is" if dung_b else "is not"))
             cap = r"\left(%d; %d\right)" % (x0, y0)
-            y2 += [_tfa_m(r"The pair $%s$ is a solution of the inequality" % cap, dung_b, thay),
-                   _tfa_m(r"The pair $%s$ is not a solution of the inequality" % cap, not dung_b, thay),
-                   _tfa_m(r"The point $%s$ belongs to the solution region of the inequality" % cap, dung_b, thay),
-                   _tfa_m(r"The point $%s$ does not belong to the solution region of the inequality" % cap, not dung_b, thay)]
+            y2 += [_tfa_m(r"The pair $%s$ is a solution of the inequality" % cap, dung_b, thay, 2 if ve == c else 4),
+                   _tfa_m(r"The pair $%s$ is not a solution of the inequality" % cap, not dung_b, thay, 2 if ve == c else 4),
+                   _tfa_m(r"The point $%s$ belongs to the solution region of the inequality" % cap, dung_b, thay, 2 if ve == c else 4),
+                   _tfa_m(r"The point $%s$ does not belong to the solution region of the inequality" % cap, not dung_b, thay, 2 if ve == c else 4)]
 
         # c) VD - hinh dung nua mat phang nghiem
         # Su that: co_O (chua O hay khong), ngat (khong ke bo d hay co ke bo d)
@@ -2785,14 +2789,14 @@ def L10_C2_TF_A_01(socau, socot=1):
         sai2 = _rd.choice([(not dung_O, dung_bo), (dung_O, not dung_bo),
                            (not dung_O, not dung_bo)])
         y3 = [(r"{\True " + mo_ta1(dung_O, dung_bo) + "}", "True. " + thu_O),
-              (r"{" + mo_ta1(*sai) + "}", "False. " + thu_O),
+              (_ml(2-(sai[0]!=dung_O), r"{" + mo_ta1(*sai) + "}"), "False. " + thu_O),
               (r"{\True " + mo_ta2(dung_O, dung_bo) + "}", "True. " + thu_O),
-              (r"{" + mo_ta2(*sai2) + "}", "False. " + thu_O)]
+              (_ml(2-(sai2[0]!=dung_O), r"{" + mo_ta2(*sai2) + "}"), "False. " + thu_O)]
 
-        y3 += [_tfa_m(r"The solution region of the inequality contains the origin $O$", co_O, thu_O),
-               _tfa_m(r"The solution region of the inequality does not contain the origin $O$", not co_O, thu_O),
-               _tfa_m(r"The points on the line $%s$ belong to the solution region of the inequality" % duong, not ngat, thu_O),
-               _tfa_m(r"The points on the line $%s$ do not belong to the solution region of the inequality" % duong, ngat, thu_O)]
+        y3 += [_tfa_m(r"The solution region of the inequality contains the origin $O$", co_O, thu_O, 1),
+               _tfa_m(r"The solution region of the inequality does not contain the origin $O$", not co_O, thu_O, 1),
+               _tfa_m(r"The points on the line $%s$ belong to the solution region of the inequality" % duong, not ngat, thu_O, 2),
+               _tfa_m(r"The points on the line $%s$ do not belong to the solution region of the inequality" % duong, ngat, thu_O, 2)]
 
         # d) VDC - HE bat phuong trinh gom bat phuong trinh da cho va x ⋈ 0, y ⋈ 0 (xem _tfa_y_d)
         y4 = _tfa_y_d(t)
@@ -2842,11 +2846,11 @@ def L10_C2_TF_B_01(socau, socot=1):
              (r"The given system consists of $4$ inequalities", ly_a),
              (r"Every inequality of the system is a linear inequality in two variables", ly_a),
              (r"The inequality $%s$ has coefficient of $y$ equal to $%d$" % (t1, b1), ly_a)],
-            [(r"The given system is not a system of linear inequalities in two variables", ly_a),
-             (r"The given system consists of $3$ inequalities", ly_a),
-             (r"The given system consists of $5$ inequalities", ly_a),
-             (r"The system contains an inequality that is not a linear inequality in two variables", ly_a),
-             (r"The inequality $%s$ has coefficient of $x$ equal to $%d$" % (t2, a2 + 1), ly_a)])
+            [(_ml(5, r"The given system is not a system of linear inequalities in two variables"), ly_a),
+             (_ml(6, r"The given system consists of $3$ inequalities"), ly_a),
+             (_ml(6, r"The given system consists of $5$ inequalities"), ly_a),
+             (_ml(5, r"The system contains an inequality that is not a linear inequality in two variables"), ly_a),
+             (_ml(7, r"The inequality $%s$ has coefficient of $x$ equal to $%d$" % (t2, a2 + 1)), ly_a)])
 
         # b) TH - thay toa do mot so diem vao he (dung / sai tinh truc tiep)
         luoi = [(X, Y) for X in range(-3, 15) for Y in range(-3, 15)]
@@ -2870,8 +2874,8 @@ def L10_C2_TF_B_01(socau, socot=1):
         for X, Y in dict.fromkeys(diem):
             ok = _tfb_thuoc(bpt1, bpt2, X, Y)
             gd = giai_diem(X, Y)
-            (dung_b if ok else sai_b).append((r"The point $\left(%d; %d\right)$ belongs to the solution region of the system" % (X, Y), gd))
-            (sai_b if ok else dung_b).append((r"The point $\left(%d; %d\right)$ does not belong to the solution region of the system" % (X, Y), gd))
+            (dung_b if ok else sai_b).append((_ml(4, r"The point $\left(%d; %d\right)$ belongs to the solution region of the system" % (X, Y)), gd))
+            (sai_b if ok else dung_b).append((_ml(4, r"The point $\left(%d; %d\right)$ does not belong to the solution region of the system" % (X, Y)), gd))
         y2 = _tfa_ds(dung_b, sai_b)
 
         # c) VD - giai he de biet hinh dang, dinh, dien tich cua mien nghiem
@@ -2891,11 +2895,11 @@ def L10_C2_TF_B_01(socau, socot=1):
              (r"The solution region of the system has exactly $4$ vertices", ly_c),
              (r"The point $\left(%d; %d\right)$ is a vertex of the solution region" % (u, v), ly_c),
              (r"The solution region has area $%s$ (square units)" % S_tex, ly_c)],
-            [(r"The solution region of the system is a triangular region", ly_c),
-             (r"The solution region of the system is an unbounded region", ly_c),
-             (r"The solution region of the system has exactly $3$ vertices", ly_c),
-             (r"The point $\left(%d; %d\right)$ is a vertex of the solution region" % (m, n), ly_c)]
-            + [(r"The solution region has area $%s$ (square units)" % s, ly_c) for s in sai_dt[:2]])
+            [(_ml(3, r"The solution region of the system is a triangular region"), ly_c),
+             (_ml(7, r"The solution region of the system is an unbounded region"), ly_c),
+             (_ml(3, r"The solution region of the system has exactly $3$ vertices"), ly_c),
+             (_ml(5, r"The point $\left(%d; %d\right)$ is a vertex of the solution region" % (m, n)), ly_c)]
+            + [(_ml(6, r"The solution region has area $%s$ (square units)" % s, True), ly_c) for s in sai_dt[:2]])
 
         # d) VDC - gia tri lon nhat / nho nhat cua F tren mien nghiem
         ly_d = (r"A linear expression $F$ attains its maximum and minimum at vertices of the solution "
@@ -2913,11 +2917,11 @@ def L10_C2_TF_B_01(socau, socot=1):
              (r"At the vertex $\left(%d; %d\right)$, the expression $F$ takes the value $%d$"
               % (u, v, p * u + q * v), ly_d)],
             [(r"The maximum value of $F$ on the solution region equals $%d$" % (lon + p + q), ly_d),
-             (r"The maximum value of $F$ on the solution region equals $%d$" % thu_hai, ly_d),
-             (r"$F$ attains its maximum at the point $\left(%d; %d\right)$" % khac[0], ly_d),
-             (r"$F$ attains its maximum at the point $\left(%d; %d\right)$" % khac[1], ly_d),
-             (r"The minimum value of $F$ on the solution region equals $%d$" % nho_sai, ly_d),
-             (r"$F$ has no maximum value on the solution region", ly_d)])
+             (_ml(2, r"The maximum value of $F$ on the solution region equals $%d$" % thu_hai), ly_d),
+             (_ml(2, r"$F$ attains its maximum at the point $\left(%d; %d\right)$" % khac[0]), ly_d),
+             (_ml(2, r"$F$ attains its maximum at the point $\left(%d; %d\right)$" % khac[1]), ly_d),
+             (_ml(1, r"The minimum value of $F$ on the solution region equals $%d$" % nho_sai), ly_d),
+             (_ml(20, r"$F$ has no maximum value on the solution region"), ly_d)])
 
         cauTF += TF_baitoan_du(debai, [y1, y2, y3, y4], 0, 0, socot)
     return cauTF
@@ -2967,11 +2971,11 @@ def L10_C2_B3_NB022_MC_A_03(socau, dang=1):
                  (r"$%s + \dfrac{1}{y} %s %d$" % (_bn_tex(a, 0), d, c), r"it has $\dfrac{1}{y}$, so it is not a polynomial of degree one"),
                  (r"$x^3 %s %s %s %d$" % ("+" if b > 0 else "-", _bn_tex(0, abs(b)), d, c), r"it has $x^3$")]
         k = random.randint(2, 5)
-        la = [(r"$%s %s %d$" % (_bn_tex(a, b), d, c), "it has the form $ax + by %s c$" % d),
-              (r"$%s %s 0$" % (_bn_tex(a, 0, c), d), r"it is missing $y$, that is, the coefficient of $y$ is $0$, but it is still linear in two variables"),
-              (r"$%dx - %d(y - x + %d) %s 0$" % (abs(a) + 1, k, abs(c) + 1, d),
+        la = [(_ml(98, r"$%s %s %d$" % (_bn_tex(a, b), d, c)), "it has the form $ax + by %s c$" % d),
+              (_ml(4, r"$%s %s 0$" % (_bn_tex(a, 0, c), d)), r"it is missing $y$, that is, the coefficient of $y$ is $0$, but it is still linear in two variables"),
+              (_ml(5, r"$%dx - %d(y - x + %d) %s 0$" % (abs(a) + 1, k, abs(c) + 1, d)),
                r"it expands to $%s %s 0$" % (_bn_tex(abs(a) + 1 + k, -k, -k * (abs(c) + 1)), d)),
-              (r"$%s %s %s$" % (_bn_tex(a, 0), d, _bn_tex(0, b, c)), r"it rearranges to $%s %s 0$" % (_bn_tex(a, -b, -c), d))]
+              (_ml(5, r"$%s %s %s$" % (_bn_tex(a, 0), d, _bn_tex(0, b, c))), r"it rearranges to $%s %s 0$" % (_bn_tex(a, -b, -c), d))]
         sai = random.choice(khong)
         dung3 = random.sample(la, 3)
         debai = r"Which of the following inequalities is \textbf{not} a linear inequality in two variables?"
@@ -3020,7 +3024,7 @@ def L10_C2_B3_TH024_MC_B_02(socau, dang=1):
         giai = (r"Substitute $x = %d$, $y = %d$ into the left side of each inequality:\\ " % (x0, y0)
                 + r"\\ ".join(thay(m) for m in [chon] + khac)
                 + r".\\ Therefore, the answer is %s." % chon[0])
-        cauTN += MC_SA_answer_text(debai, chon[0], [m[0] for m in khac], giai, 0, 0, dang)
+        cauTN += MC_SA_answer_text(debai, chon[0], [_ml(4, m[0], True) for m in khac], giai, 0, 0, dang)
     return cauTN
 
 
@@ -3038,7 +3042,7 @@ def _thuc_te_bpt():
         dau, P, Q, C = r"\ge", p // g, q // g, c // g
         giai = (r"The amount of protein is $%dx + %dy$ (g). ``At least $%d$ g'' means $%dx + %dy \ge %d$; dividing both sides by "
                 r"$%d$ gives $%dx + %dy \ge %d$." % (p, q, c, p, q, c, g, P, Q, C))
-        sai = [(P, Q, ">", C), (P, Q, r"\le", C), (Q, P, r"\ge", C)]
+        sai = [_ml(3, (P, Q, ">", C)), _ml(1, (P, Q, r"\le", C)), _ml(2, (Q, P, r"\ge", C))]
     elif kieu == 1:
         p, q = random.choice([(1190, 1390), (1100, 1500), (1200, 1400), (990, 1290)])
         T = random.choice([100, 150, 200])
@@ -3049,7 +3053,7 @@ def _thuc_te_bpt():
         dau, P, Q, C = "<", p // g, q // g, 1000 * T // g
         giai = (r"The amount is $%dx + %dy$ (VND). ``Less than $%d$ thousand VND'' means $%dx + %dy < %d$; dividing both sides by "
                 r"$%d$ gives $%dx + %dy < %d$." % (p, q, T, p, q, 1000 * T, g, P, Q, C))
-        sai = [(P, Q, r"\le", C), (Q, P, "<", C), (P, Q, "<", T)]
+        sai = [_ml(3, (P, Q, r"\le", C)), _ml(2, (Q, P, "<", C)), _ml(4, (P, Q, "<", T))]
     elif kieu == 2:
         p, q = random.choice([(15, 10), (20, 15), (25, 20), (30, 20), (18, 12)])
         c = random.choice([600, 900, 1200])
@@ -3060,7 +3064,7 @@ def _thuc_te_bpt():
         dau, P, Q, C = r"\ge", p // g, q // g, c // g
         giai = (r"The amount earned is $%dx + %dy$ (thousand VND). ``At least $%d$'' means $%dx + %dy \ge %d$; dividing both "
                 r"sides by $%d$ gives $%dx + %dy \ge %d$." % (p, q, c, p, q, c, g, P, Q, C))
-        sai = [(P, Q, ">", C), (P, Q, r"\le", C), (Q, P, r"\ge", C)]
+        sai = [_ml(3, (P, Q, ">", C)), _ml(1, (P, Q, r"\le", C)), _ml(2, (Q, P, r"\ge", C))]
     else:
         F1, F2 = random.choice([(900, 1200), (800, 1000), (1000, 1500)])
         p, q = random.choice([(10, 15), (8, 12), (12, 18)])
@@ -3075,9 +3079,9 @@ def _thuc_te_bpt():
         giai = (r"The total cost (thousand VND) is $5\cdot %d + %dx + 2\cdot %d + %dy$. ``At most $%d$ million'' means "
                 r"$%d + %dx + %dy \le %d$, that is, $%dx + %dy \le %d$; dividing both sides by $%d$ gives $%dx + %dy \le %d$."
                 % (F1, p, F2, q, T // 1000, 5 * F1 + 2 * F2, p, q, T, p, q, con, g, P, Q, C))
-        sai = [(P, Q, r"\ge", C), (P, Q, r"\le", T // g), (Q, P, r"\le", C)]
+        sai = [_ml(1, (P, Q, r"\ge", C)), _ml(4, (P, Q, r"\le", T // g)), _ml(2, (Q, P, r"\le", C))]
     dap = r"$%dx + %dy %s %d$" % (P, Q, dau, C)
-    nhieu = [r"$%dx + %dy %s %d$" % s for s in sai]
+    nhieu = [gan_ma.noi(s, r"$%dx + %dy %s %d$" % s) for s in sai]
     return de, dap, nhieu, giai
 
 
@@ -3124,10 +3128,10 @@ def L10_C2_TF_A_03(socau, socot=1):
               % ("contains" if co_O else "does not contain", "including" if ke else "not including", "belongs to" if ke else "does not belong to"))
         y1 = []
         for ten_d, dung_d in ((r"O\left(0; 0\right)", co_O), (r"A\left(%d; 0\right)" % p, ke), (r"B\left(0; %d\right)" % q, ke)):
-            y1 += [_tfa_m(r"The point $%s$ belongs to the solution region of the inequality" % ten_d, dung_d, ga),
-                   _tfa_m(r"The point $%s$ does not belong to the solution region of the inequality" % ten_d, not dung_d, ga)]
-        y1 += [_tfa_m(r"The given inequality is strict", not ke, ga),
-               _tfa_m(r"The given inequality is non-strict", ke, ga)]
+            y1 += [_tfa_m(r"The point $%s$ belongs to the solution region of the inequality" % ten_d, dung_d, ga, 1 if ten_d[0] == "O" else 2),
+                   _tfa_m(r"The point $%s$ does not belong to the solution region of the inequality" % ten_d, not dung_d, ga, 1 if ten_d[0] == "O" else 2)]
+        y1 += [_tfa_m(r"The given inequality is strict", not ke, ga, 2),
+               _tfa_m(r"The given inequality is non-strict", ke, ga, 2)]
 
         # b) TH - phuong trinh duong thang d
         gb = (r"$d$ passes through $A\left(%d; 0\right)$, $B\left(0; %d\right)$, so $d\colon \dfrac{x}{%d} + \dfrac{y}{%d} = 1$, "
@@ -3140,10 +3144,10 @@ def L10_C2_TF_A_03(socau, socot=1):
         for al, be, ga_ in dict.fromkeys([(a, b, c), (-a, -b, -c), (2 * a, 2 * b, 2 * c), (3 * a, 3 * b, 3 * c),
                                           (a, b, -c), (a, -b, c), (b, a, c), (-a, b, c), (a, b, c + 1)]):
             y2.append(_tfa_m(r"The line $d$ has equation $%s = %d$" % (_tfa_bieu_thuc(al, be), ga_),
-                             cung_duong(al, be, ga_), gb))
+                             cung_duong(al, be, ga_), gb, 3))
         y2.append(_tfa_m(r"The line $d$ has equation $\dfrac{x}{%d} + \dfrac{y}{%d} = 1$" % (p, q), True, gb))
         for X, Y in ((p, 0), (0, q), (-p, 0), (0, -q), (p, q)):
-            y2.append(_tfa_m(r"The line $d$ passes through the point $\left(%d; %d\right)$" % (X, Y), a * X + b * Y == c, gb))
+            y2.append(_tfa_m(r"The line $d$ passes through the point $\left(%d; %d\right)$" % (X, Y), a * X + b * Y == c, gb, 3))
 
         # c) VD - bat phuong trinh da cho
         gc = (r"At $O$ the left side $%s$ equals $0$; $0 %s %d$ is a %s proposition, and the solution region %s $O$ (%s the boundary $d$), "
@@ -3164,7 +3168,8 @@ def L10_C2_TF_A_03(socau, socot=1):
                 (a, b, c, ky), (-a, -b, -c, _TFA_DAO[ky]), (2 * a, 2 * b, 2 * c, ky), (-2 * a, -2 * b, -2 * c, _TFA_DAO[ky]),
                 (a, b, c, doi_huong), (a, b, c, doi_ngat), (-a, -b, -c, ky), (a, b, -c, ky), (b, a, c, ky)]):
             y3.append(_tfa_m(r"The given inequality is equivalent to the inequality $%s %s %d$"
-                             % (_tfa_bieu_thuc(al, be), _TFA_LATEX[kp], ga_), tuong_duong(al, be, ga_, kp), gc))
+                             % (_tfa_bieu_thuc(al, be), _TFA_LATEX[kp], ga_), tuong_duong(al, be, ga_, kp), gc,
+                             3 if not cung_duong(al, be, ga_) else 94 if kp == ky else 1 if kp == doi_huong else 2))
 
         # d) VDC - HE bat phuong trinh gom bat phuong trinh da cho va x ⋈ 0, y ⋈ 0
         y4 = _tfa_y_d(t)
@@ -3223,21 +3228,21 @@ def L10_C2_TF_A_04(socau, socot=1):
         ten = r"``The inequality $%s$ %s a linear inequality with two variables''"
         y1 = [(r"{\True The given inequality is a linear inequality in two variables}",
                r"True. " + ly_do),
-              (r"{The given inequality is not a linear inequality in two variables}",
+              (_ml(6, r"{The given inequality is not a linear inequality in two variables}"),
                r"False. " + ly_do),
               (r"{\True " + ten % (bpt, "is") + r" is a true proposition}", r"True. " + ly_do),
-              (r"{" + ten % (bpt, "is") + r" is a false proposition}", r"False. " + ly_do),
-              (r"{" + ten % (bpt, "is not") + r" is a true proposition}", r"False. " + ly_do),
+              (_ml(6, r"{" + ten % (bpt, "is") + r" is a false proposition}"), r"False. " + ly_do),
+              (_ml(6, r"{" + ten % (bpt, "is not") + r" is a true proposition}"), r"False. " + ly_do),
               (r"{\True " + ten % (bpt, "is not") + r" is a false proposition}", r"True. " + ly_do)]
 
         # b) TH - cac diem co thuoc mien nghiem khong (moi diem 4 cach noi)
         y2 = []
         for k in range(4):
             dung_b, cap, gb = thuoc[k], tex_d[k], thay(k)
-            y2 += [_tfa_m(r"The point $%s$ belongs to the solution region of the inequality" % cap, dung_b, gb),
-                   _tfa_m(r"The point $%s$ does not belong to the solution region of the inequality" % cap, not dung_b, gb),
-                   _tfa_m(r"The coordinates of point $%s$ are a solution of the inequality" % TEN[k], dung_b, gb),
-                   _tfa_m(r"The coordinates of point $%s$ are not a solution of the inequality" % TEN[k], not dung_b, gb)]
+            y2 += [_tfa_m(r"The point $%s$ belongs to the solution region of the inequality" % cap, dung_b, gb, 4),
+                   _tfa_m(r"The point $%s$ does not belong to the solution region of the inequality" % cap, not dung_b, gb, 4),
+                   _tfa_m(r"The coordinates of point $%s$ are a solution of the inequality" % TEN[k], dung_b, gb, 4),
+                   _tfa_m(r"The coordinates of point $%s$ are not a solution of the inequality" % TEN[k], not dung_b, gb, 4)]
 
         # c) VD - dem so diem thuoc / khong thuoc mien nghiem trong bon diem
         def cau_c(so, thuoc_mn):
@@ -3279,7 +3284,7 @@ def L10_C2_TF_A_04(socau, socot=1):
                 r"the solution region of the inequality", n_in == n_ngoai),
                (r"Among the given points, the number of points belonging to the solution region is less than the number of points not belonging to "
                 r"the solution region of the inequality", n_in < n_ngoai)]
-        y3 = _tfa_ds([(x, gc) for x, ok in tc if ok], [(x, gc) for x, ok in tc if not ok])
+        y3 = _tfa_ds([(x, gc) for x, ok in tc if ok], [(_ml(4, x, True), gc) for x, ok in tc if not ok])
 
         # d) VDC - HE bat phuong trinh gom bat phuong trinh da cho va x ⋈ 0, y ⋈ 0 (xem _tfa_y_d)
         y4 = _tfa_y_d(t)
@@ -3438,10 +3443,10 @@ def _pc_mc_bpt(socau, dang, k):
         a, b, c, ten, dv = _pc_rang_buoc(t)[k]
         dung = r"$%s \le %s$" % (_pc_lhs(a, b), _so_vn(c))
         khac = _pc_rang_buoc(t)[(k + 1) % 3][2]
-        cands = [r"$%s \ge %s$" % (_pc_lhs(a, b), _so_vn(c)),
-                 r"$%s \le %s$" % (_pc_lhs(b, a), _so_vn(c)),
-                 r"$%s < %s$" % (_pc_lhs(a, b), _so_vn(c)),
-                 r"$%s \le %s$" % (_pc_lhs(a, b), _so_vn(khac))]
+        cands = [_ml(1, r"$%s \ge %s$" % (_pc_lhs(a, b), _so_vn(c))),
+                 _ml(2, r"$%s \le %s$" % (_pc_lhs(b, a), _so_vn(c))),
+                 _ml(3, r"$%s < %s$" % (_pc_lhs(a, b), _so_vn(c))),
+                 _ml(4, r"$%s \le %s$" % (_pc_lhs(a, b), _so_vn(khac)))]
         ds = _ba_nhieu2(dung, cands, buoc=lambda j: r"$%s \le %s$" % (_pc_lhs(a, b), _so_vn(c + j)))
         debai = (_pc_de(t, [k], False) + r" Which of the following inequalities expresses the condition on the amount of %s that a team may use?" % ten)
         giai = (r"Preparing $x$ liters of drink A and $y$ liters of drink B requires $%s$ (%s) of %s, and each team may use \textbf{at most} "
@@ -3482,7 +3487,7 @@ def L10_C2_B4_VD028_MC_B_01(socau, dang=1):
         sai2 = list(dung_dong); sai2[0] = (t["ah"], t["bh"], t["H"], r"\ge")      # đổi dấu hương liệu
         sai3 = list(dung_dong); sai3[1] = (1, 1, t["N"], r"\ge")                  # đổi dấu của nước
         sai4 = list(dung_dong); sai4[0] = (t["bh"], t["ah"], t["H"], r"\le")      # hoán đổi hệ số hương liệu
-        ds = _ba_nhieu2(he(dung_dong), [he(sai1), he(sai2), he(sai3), he(sai4)])
+        ds = _ba_nhieu2(he(dung_dong), [_ml(6, he(sai1)), _ml(5, he(sai2)), _ml(5, he(sai3)), _ml(6, he(sai4))])
         debai = _pc_de(t, None, False) + r" Which of the following systems of inequalities correctly describes the conditions of the problem?"
         cauTN += MC_SA_answer_text(debai, he(dung_dong), ds, _pc_giai_he(t), 0, 0, dang)
     return cauTN
@@ -3514,7 +3519,7 @@ def L10_C2_B4_VD028_MC_B_02(socau, dang=1):
         gi += r"Hence choose the pair $\left(%d; %d\right)$." % dung_pt
         debai = (_pc_de(t, None, False) + r" Which of the following pairs $\left(x; y\right)$ represents a preparation plan "
                  r"that satisfies all of the conditions of the team?")
-        cauTN += MC_SA_answer_text(debai, fmt(dung_pt), [fmt(P) for P in chon], gi, 0, 0, dang)
+        cauTN += MC_SA_answer_text(debai, fmt(dung_pt), [_ml(8, fmt(P), True) for P in chon], gi, 0, 0, dang)
     return cauTN
 
 
@@ -3527,8 +3532,8 @@ def L10_C2_B4_VD028_MC_B_03(socau, dang=1):
         X, Y = _rd.choice(luoi)
         p, q = t["p"], t["q"]
         v = p * X + q * Y
-        ds = _ba_nhieu2("$%d$" % v, ["$%d$" % (p * Y + q * X), "$%d$" % (v + p), "$%d$" % (v - q),
-                                     "$%d$" % (p + q)], buoc=lambda k: "$%d$" % (v + 10 * k))
+        ds = _ba_nhieu2("$%d$" % v, [_ml(9, "$%d$" % (p * Y + q * X)), "$%d$" % (v + p), "$%d$" % (v - q),
+                                     _ml(19, "$%d$" % (p + q))], buoc=lambda k: "$%d$" % (v + 10 * k))
         debai = (_pc_de(t, [], True) + " A team prepares $%d$ liters of drink A and $%d$ liters of drink B. The bonus score that team receives is" % (X, Y))
         giai = (r"The bonus score is $%d\cdot %d + %d\cdot %d = %d$ (each liter of drink A earns $%d$ points and each liter of drink B "
                 r"earns $%d$ points)." % (p, X, q, Y, v, p, q))
@@ -3552,7 +3557,7 @@ def _pc_mc_toi_uu(socau, dang, hoi):
         else:
             dap, khac = t["dl"][1], [d[1] for d in dinh]
             cau = r"To receive the maximum bonus score, how many liters of drink B must the team prepare?"
-        ds = _ba_nhieu2("$%d$" % dap, ["$%d$" % g for g in dict.fromkeys(khac) if g != dap],
+        ds = _ba_nhieu2("$%d$" % dap, [_ml(2, "$%d$" % g, True) for g in dict.fromkeys(khac) if g != dap],
                         buoc=lambda k: "$%d$" % (dap + k))
         cauTN += MC_SA_answer_text(_pc_de(t) + " " + cau, "$%d$" % dap, ds, _pc_giai_toi_uu(t), 0, 0, dang)
     return cauTN
@@ -3599,7 +3604,7 @@ def _pc_sa(socau, dang, hoi):
                     _tfa_ps((Fraction(c) / Fraction(he_so)).numerator, (Fraction(c) / Fraction(he_so)).denominator)))
             giai = (r"Only drink %s is prepared, so the number of liters of drink %s is $0$. Then each condition gives a bound:\\ " % (
                 ten, "B" if i == 0 else "A") + r"\\ ".join(gh) +
-                r".\\ The largest number of liters satisfying all three bounds is the smallest one, which equals $%d$." % dap)
+                r".\\ The largest number of liters satisfying all the bounds is the smallest one, which equals $%d$." % dap)
         elif hoi == "diem":
             dap, khac = t["lon"], [g for g in t["F"] if g != t["lon"]]
             hoi_cau = r"What is the maximum bonus score a team can receive?"
@@ -3612,7 +3617,7 @@ def _pc_sa(socau, dang, hoi):
             dap, khac = t["dl"][1], [d[1] for d in dinh]
             hoi_cau = r"To receive the maximum bonus score, how many liters of drink B must the team prepare?"
             giai = _pc_giai_toi_uu(t)
-        ds = _ba_nhieu2(str(dap), [str(v) for v in dict.fromkeys(khac) if v != dap and v > 0],
+        ds = _ba_nhieu2(str(dap), [_ml((2 if hoi in ("diem", "A", "B") else 16 if hoi == "dinh" else 0), str(v), True) for v in dict.fromkeys(khac) if v != dap and v > 0],
                         buoc=lambda k: str(dap + k + 2))
         cau += MC_SA_answer_text(_pc_de(t, None, hoi in ("diem", "A", "B")) + " " + hoi_cau, str(dap), ds, giai, 0, 0, dang)
     return cau
@@ -3691,11 +3696,11 @@ def L10_C2_TF_C_01(socau, socot=1):
         dung_a = [(r"The condition on the amount of %s is expressed by the inequality $%s \le %s$"
                    % (ten, _pc_lhs(a, b), _so_vn(c)), ly_a) for a, b, c, ten, dv in rb]
         dung_a.append((r"The two conditions $x \ge 0$, $y \ge 0$ arise because the numbers of liters prepared are non-negative", ly_a))
-        sai_a = [(r"The condition on the amount of %s is expressed by the inequality $%s \ge %s$"
-                  % (ten, _pc_lhs(a, b), _so_vn(c)), ly_a) for a, b, c, ten, dv in rb]
-        sai_a.append((r"The condition on the amount of water is expressed by the inequality $x + y < %d$" % N, ly_a))
-        sai_a.append((r"The condition on the amount of sugar is expressed by the inequality $%s \le %s$"
-                      % (_pc_lhs(t["bd"], t["ad"]), _so_vn(t["D"])), ly_a))
+        sai_a = [(_ml(1, r"The condition on the amount of %s is expressed by the inequality $%s \ge %s$"
+                  % (ten, _pc_lhs(a, b), _so_vn(c)), True), ly_a) for a, b, c, ten, dv in rb]
+        sai_a.append((_ml(3, r"The condition on the amount of water is expressed by the inequality $x + y < %d$" % N), ly_a))
+        sai_a.append((_ml(2, r"The condition on the amount of sugar is expressed by the inequality $%s \le %s$"
+                      % (_pc_lhs(t["bd"], t["ad"]), _so_vn(t["D"]))), ly_a))
         y1 = _tfa_ds(dung_a, sai_a)
 
         # b) TH - phương án có thoả mãn mọi điều kiện không (tính trực tiếp)
@@ -3708,10 +3713,10 @@ def L10_C2_TF_C_01(socau, socot=1):
             ok = not _pc_thoa(t, X, Y)
             gd = _pc_giai_diem(t, X, Y)
             (dung_b if ok else sai_b).append(
-                (r"The plan of preparing $%d$ liters of drink A and $%d$ liters of drink B satisfies all conditions of the problem" % (X, Y), gd))
+                (_ml(8, r"The plan of preparing $%d$ liters of drink A and $%d$ liters of drink B satisfies all conditions of the problem" % (X, Y)), gd))
             (sai_b if ok else dung_b).append(
-                (r"The plan of preparing $%d$ liters of drink A and $%d$ liters of drink B does not satisfy all conditions of the problem"
-                 % (X, Y), gd))
+                (_ml(8, r"The plan of preparing $%d$ liters of drink A and $%d$ liters of drink B does not satisfy all conditions of the problem"
+                 % (X, Y)), gd))
         y2 = _tfa_ds(dung_b, sai_b)
 
         # c) VD - miền nghiệm
@@ -3724,11 +3729,11 @@ def L10_C2_TF_C_01(socau, socot=1):
              (r"The point $\left(%d; %d\right)$ is a vertex of the solution region" % (u, N - u), ly_c),
              (r"The point $\left(%d; %d\right)$ is a vertex of the solution region" % (u2, N - u2), ly_c),
              (r"The point $\left(%d; 0\right)$ is a vertex of the solution region" % m, ly_c)],
-            [(r"The solution region of the system is a convex polygonal region with $4$ vertices", ly_c),
-             (r"The solution region of the system is a convex polygonal region with $6$ vertices", ly_c),
-             (r"The solution region of the system is an unbounded region", ly_c),
-             (r"The point $\left(%d; %d\right)$ is a vertex of the solution region" % (m, n), ly_c),
-             (r"The point $\left(%d; 0\right)$ is a vertex of the solution region" % N, ly_c)])
+            [(_ml(3, r"The solution region of the system is a convex polygonal region with $4$ vertices"), ly_c),
+             (_ml(3, r"The solution region of the system is a convex polygonal region with $6$ vertices"), ly_c),
+             (_ml(7, r"The solution region of the system is an unbounded region"), ly_c),
+             (_ml(5, r"The point $\left(%d; %d\right)$ is a vertex of the solution region" % (m, n)), ly_c),
+             (_ml(5, r"The point $\left(%d; 0\right)$ is a vertex of the solution region" % N), ly_c)])
 
         # d) VDC - điểm thưởng lớn nhất
         ly_d = _pc_giai_toi_uu(t)
@@ -3741,9 +3746,9 @@ def L10_C2_TF_C_01(socau, socot=1):
              (r"When the maximum bonus score is received, the total amount of water used is $%d$ liters" % N, ly_d),
              (r"Preparing $%d$ liters of drink A and no drink B earns $%d$ bonus points" % (m, p * m), ly_d),
              (r"Preparing $%d$ liters of drink B and no drink A earns $%d$ bonus points" % (n, q * n), ly_d)],
-            [(r"The maximum bonus score a team can receive equals $%d$" % g, ly_d) for g in sai_gt[:3]]
-            + [(r"Preparing $%d$ liters of drink A and no drink B earns the maximum bonus score" % m, ly_d),
-               (r"Preparing $%d$ liters of drink B and no drink A earns the maximum bonus score" % n, ly_d)])
+            [(_ml((2 if g == hai else 3 if g == p * m + q * n else 0), r"The maximum bonus score a team can receive equals $%d$" % g, True), ly_d) for g in sai_gt[:3]]
+            + [(_ml(18, r"Preparing $%d$ liters of drink A and no drink B earns the maximum bonus score" % m), ly_d),
+               (_ml(18, r"Preparing $%d$ liters of drink B and no drink A earns the maximum bonus score" % n), ly_d)])
 
         cauTF += TF_baitoan_du(debai, [y1, y2, y3, y4], 0, 0, socot)
     return cauTF
@@ -4116,10 +4121,10 @@ def _kb_mc_bpt(KB, socau, dang, k):
         dao = r"\ge" if r["dau"] == r"\le" else r"\le"
         ngat = "<" if r["dau"] == r"\le" else ">"
         khac = t["rb"][(k + 1) % len(t["rb"])]["c"]
-        cands = [r"$%s %s %s$" % (lhs, dao, _so_vn(r["c"])),
-                 r"$%s %s %s$" % (_pc_lhs(r["b"], r["a"]), r["dau"], _so_vn(r["c"])),
-                 r"$%s %s %s$" % (lhs, ngat, _so_vn(r["c"])),
-                 r"$%s %s %s$" % (lhs, r["dau"], _so_vn(khac))]
+        cands = [_ml(1, r"$%s %s %s$" % (lhs, dao, _so_vn(r["c"]))),
+                 _ml(2, r"$%s %s %s$" % (_pc_lhs(r["b"], r["a"]), r["dau"], _so_vn(r["c"]))),
+                 _ml(3, r"$%s %s %s$" % (lhs, ngat, _so_vn(r["c"]))),
+                 _ml(4, r"$%s %s %s$" % (lhs, r["dau"], _so_vn(khac)))]
         ds = _ba_nhieu2(dung, cands, buoc=lambda j: r"$%s %s %s$" % (lhs, r["dau"], _so_vn(r["c"] + j)))
         debai = _de_dung(t, [k], False) + r" Which of the following inequalities expresses the condition on %s?" % r["dk"]
         giai = (r"%s is $%s$ (%s) and must be %s $%s$ (%s), so the sign is $%s$ (equality included).\\ Hence $%s %s %s$; note that the "
@@ -4142,9 +4147,9 @@ def _kb_mc_vd(KB, socau, dang, kieu):
             he = lambda ds: "$%s$" % _kb_he_tex(ds)
             cands = []
             for i, (a, b, c, d) in enumerate(dung_dong):
-                s = list(dung_dong); s[i] = (a, b, c, r"\ge" if d == r"\le" else r"\le"); cands.append(he(s))
+                s = list(dung_dong); s[i] = (a, b, c, r"\ge" if d == r"\le" else r"\le"); cands.append(_ml(5, he(s)))
             for i, (a, b, c, d) in enumerate(dung_dong):
-                s = list(dung_dong); s[i] = (b, a, c, d); cands.append(he(s))
+                s = list(dung_dong); s[i] = (b, a, c, d); cands.append(_ml(6 if a != b else 0, he(s)))
             s = list(dung_dong); s[0] = (dung_dong[0][0], dung_dong[0][1], dung_dong[0][2], "<" if dung_dong[0][3] == r"\le" else ">")
             cands.append(he(s))
             ds = _ba_nhieu2(he(dung_dong), cands)
@@ -4177,7 +4182,7 @@ def _kb_mc_vd(KB, socau, dang, kieu):
                 r"Pair $\left(%d; %d\right)$: %s" % (X, Y, _kb_giai_diem(t, X, Y)) for X, Y in [dung_pt] + chon)
             gi += r"\\ Hence choose the pair $\left(%d; %d\right)$." % dung_pt
             debai = (_de_dung(t, None, False) + r" Which of the following pairs $\left(x; y\right)$ represents a plan that satisfies all of the conditions of the problem?")
-            cauTN += MC_SA_answer_text(debai, fmt(dung_pt), [fmt(P) for P in chon], gi, 0, 0, dang)
+            cauTN += MC_SA_answer_text(debai, fmt(dung_pt), [_ml(8, fmt(P), True) for P in chon], gi, 0, 0, dang)
             dem += 1
         else:                                                                   # "gt": F tại một phương án khả thi
             if not tot:
@@ -4185,8 +4190,8 @@ def _kb_mc_vd(KB, socau, dang, kieu):
             X, Y = _rd.choice([P for P in tot if P[0] <= K - 3 and P[1] <= K - 3] or tot)
             v = t["cx"] * X + t["cy"] * Y
             st = _kb_buoc(t)
-            ds = _ba_nhieu2(_kb_so_hien(t, v), [_kb_so_hien(t, t["cx"] * Y + t["cy"] * X), _kb_so_hien(t, v + st),
-                                                 _kb_so_hien(t, v - st), _kb_so_hien(t, t["cx"] + t["cy"])],
+            ds = _ba_nhieu2(_kb_so_hien(t, v), [_ml(9, _kb_so_hien(t, t["cx"] * Y + t["cy"] * X)), _kb_so_hien(t, v + st),
+                                                 _kb_so_hien(t, v - st), _ml(19, _kb_so_hien(t, t["cx"] + t["cy"]))],
                             buoc=lambda k: _kb_so_hien(t, v + 2 * st * k))
             debai = (_de_dung(t, [], True) + " A plan to %s is given. "
                      % (t["pa_xy"] % (X, Y)) + _hoa(r"the %s of that plan is" % t["F_ten"]))
@@ -4216,7 +4221,7 @@ def _kb_toi_uu(KB, socau, dang, hoi, sa):
             khac = [d[i] for d in dinh] + [dap + 1, dap + 2, dap + 3]
             hien = (lambda v: str(v)) if sa else (lambda v: "$%d$" % v)
             cau_hoi = t["q_x"] if hoi == "x" else t["q_y"]
-        ds = _ba_nhieu2(hien(dap), [hien(v) for v in dict.fromkeys(khac) if v != dap and v > 0],
+        ds = _ba_nhieu2(hien(dap), [_ml((2 if (v in F if hoi == "gt" else v in [d[i] for d in dinh]) else 0), hien(v), True) for v in dict.fromkeys(khac) if v != dap and v > 0],
                         buoc=lambda k: hien(dap + k + 3))
         cau += MC_SA_answer_text(t["de"] + " " + cau_hoi, hien(dap), ds, _kb_giai_toi_uu(t), 0, 0, dang)
     return cau
@@ -4230,7 +4235,7 @@ def _kb_sa_vd(KB, socau, dang, hoi):
         t = KB()
         if hoi == "dinh":
             dap = len(t["dinh"])
-            khac = [dap - 1, dap + 1, dap + 2]
+            khac = [_ml(16, dap - 1), _ml(16, dap + 1), _ml(16, dap + 2)]
             cau_hoi = (r"How many vertices does the solution region of the system of inequalities describing the conditions of the problem have?")
             giai = _kb_giai_he(t) + "\\\\\n" + _kb_giai_dinh(t)
         else:
@@ -4249,9 +4254,9 @@ def _kb_sa_vd(KB, socau, dang, hoi):
                              _tfa_ps(fr.numerator, fr.denominator)))
             giai = (r"When %s equals $0$, each condition gives a bound on $%s$:\\ " % (kho, bien) +
                     r"\\ ".join(gh) + r".\\ " +
-                    (r"A value satisfying all three bounds must be at most the smallest bound, so the greatest is $%d$."
+                    (r"A value satisfying all the bounds must be at most the smallest bound, so the greatest is $%d$."
                      if t["kind"] == "max" else
-                     r"A value satisfying all three bounds must be at least the largest bound, so the smallest is $%d$.")
+                     r"A value satisfying all the bounds must be at least the largest bound, so the smallest is $%d$.")
                     % dap)
         ds = _ba_nhieu2(str(dap), [str(v) for v in khac if v != dap and v > 0], buoc=lambda k: str(dap + k + 2))
         cau += MC_SA_answer_text(_de_dung(t, None, False) + " " + cau_hoi, str(dap), ds, giai, 0, 0, dang)
@@ -4287,12 +4292,12 @@ def _kb_tf(KB, socau, socot):
         dung_a = [(r"The condition on %s is expressed by the inequality $%s %s %s$"
                    % (r["dk"], _kb_lhs(r), r["dau"], _so_vn(r["c"])), ly_a) for r in rb]
         dung_a.append((r"The two conditions $x \ge 0$, $y \ge 0$ arise because the quantities are non-negative", ly_a))
-        sai_a = [(r"The condition on %s is expressed by the inequality $%s %s %s$"
-                  % (r["dk"], _kb_lhs(r), r"\ge" if r["dau"] == r"\le" else r"\le", _so_vn(r["c"])), ly_a) for r in rb]
-        sai_a.append((r"The condition on %s is expressed by the inequality $%s %s %s$"
-                      % (rb[0]["dk"], _kb_lhs(rb[0]), "<" if rb[0]["dau"] == r"\le" else ">", _so_vn(rb[0]["c"])), ly_a))
-        sai_a.append((r"The condition on %s is expressed by the inequality $%s %s %s$"
-                      % (rb[0]["dk"], _pc_lhs(rb[0]["b"], rb[0]["a"]), rb[0]["dau"], _so_vn(rb[0]["c"])), ly_a))
+        sai_a = [(_ml(1, r"The condition on %s is expressed by the inequality $%s %s %s$"
+                  % (r["dk"], _kb_lhs(r), r"\ge" if r["dau"] == r"\le" else r"\le", _so_vn(r["c"])), True), ly_a) for r in rb]
+        sai_a.append((_ml(3, r"The condition on %s is expressed by the inequality $%s %s %s$"
+                      % (rb[0]["dk"], _kb_lhs(rb[0]), "<" if rb[0]["dau"] == r"\le" else ">", _so_vn(rb[0]["c"]))), ly_a))
+        sai_a.append((_ml(2, r"The condition on %s is expressed by the inequality $%s %s %s$"
+                      % (rb[0]["dk"], _pc_lhs(rb[0]["b"], rb[0]["a"]), rb[0]["dau"], _so_vn(rb[0]["c"]))), ly_a))
         y1 = _tfa_ds(dung_a, sai_a)
 
         # b) TH - phương án có thoả mãn mọi điều kiện không (tính trực tiếp)
@@ -4306,8 +4311,8 @@ def _kb_tf(KB, socau, socot):
         for X, Y in dict.fromkeys(diem):
             ok = not _kb_thoa(t, X, Y)
             gd = _kb_giai_diem(t, X, Y)
-            (dung_b if ok else sai_b).append((r"The plan to %s satisfies all of the conditions of the problem" % (t["pa_xy"] % (X, Y)), gd))
-            (sai_b if ok else dung_b).append((r"The plan to %s does not satisfy all of the conditions of the problem" % (t["pa_xy"] % (X, Y)), gd))
+            (dung_b if ok else sai_b).append((_ml(8, r"The plan to %s satisfies all of the conditions of the problem" % (t["pa_xy"] % (X, Y))), gd))
+            (sai_b if ok else dung_b).append((_ml(8, r"The plan to %s does not satisfy all of the conditions of the problem" % (t["pa_xy"] % (X, Y))), gd))
         y2 = _tfa_ds(dung_b, sai_b)
 
         # c) VD - miền nghiệm: số đỉnh, bị chặn hay không, các đỉnh
@@ -4320,10 +4325,10 @@ def _kb_tf(KB, socau, socot):
         dung_c = [(r"The solution region of the system has exactly $%d$ vertices" % k, ly_c),
                   (r"The solution region of the system is a region that is %s" % (r"bounded" if t["bi_chan"] else r"unbounded"), ly_c)]
         dung_c += [(r"The point $\left(%d; %d\right)$ is a vertex of the solution region" % P, ly_c) for P in thuc]
-        sai_c = [(r"The solution region of the system has exactly $%d$ vertices" % (k - 1), ly_c),
-                 (r"The solution region of the system has exactly $%d$ vertices" % (k + 1), ly_c),
-                 (r"The solution region of the system is a region that is %s" % (r"unbounded" if t["bi_chan"] else r"bounded"), ly_c)]
-        sai_c += [(r"The point $\left(%d; %d\right)$ is a vertex of the solution region" % P, ly_c) for P in gia]
+        sai_c = [(_ml(3, r"The solution region of the system has exactly $%d$ vertices" % (k - 1)), ly_c),
+                 (_ml(3, r"The solution region of the system has exactly $%d$ vertices" % (k + 1)), ly_c),
+                 (_ml(7, r"The solution region of the system is a region that is %s" % (r"unbounded" if t["bi_chan"] else r"bounded")), ly_c)]
+        sai_c += [(_ml(5, r"The point $\left(%d; %d\right)$ is a vertex of the solution region" % P, True), ly_c) for P in gia]
         y3 = _tfa_ds(dung_c, sai_c)
 
         # d) VDC - giá trị tối ưu và phương án tối ưu
@@ -4341,8 +4346,8 @@ def _kb_tf(KB, socau, socot):
                   (r"If the plan is only to %s, the %s is %s" % (t["pa_y"] % yb, t["F_ten"], _kb_so_hien(t, t["cy"] * yb)), ly_d)]
         V = _rd.choice(khac_dinh)
         dung_d.append((r"If the plan is to %s, the %s is %s" % (t["pa_xy"] % V, t["F_ten"], _kb_so_hien(t, t["cx"] * V[0] + t["cy"] * V[1])), ly_d))
-        sai_d = [(_hoa(r"the %s equals %s" % (t["F_cuc"], _kb_so_hien(t, g))), ly_d) for g in sai_gt[:2]]
-        sai_d += [(_hoa(r"the %s is attained when the plan is to %s" % (t["F_cuc"], t["pa_xy"] % W)), ly_d) for W in khac_dinh[:2]]
+        sai_d = [(_ml((2 if g in t["F"] else 0), _hoa(r"the %s equals %s" % (t["F_cuc"], _kb_so_hien(t, g))), True), ly_d) for g in sai_gt[:2]]
+        sai_d += [(_ml(2, _hoa(r"the %s is attained when the plan is to %s" % (t["F_cuc"], t["pa_xy"] % W)), True), ly_d) for W in khac_dinh[:2]]
         sai_d.append((r"If the plan is only to %s, the %s is %s" % (t["pa_x"] % xa, t["F_ten"], _kb_so_hien(t, t["cx"] * xa + st)), ly_d))
         y4 = _tfa_ds(dung_d, sai_d)
 
@@ -4729,18 +4734,18 @@ def _dt_mc_vd(socau, dang, hoi):
         S = d["S"]
         if hoi == "dt":
             dap = str(S)
-            cands = [str(2 * S), str(S + 1), str(S - 1), str(S + 2)]
+            cands = [_ml(10, str(2 * S)), str(S + 1), str(S - 1), str(S + 2)]
             cauhoi = r" What is the area of that solution region (in square units)?"
             bd = lambda k: str(S + k + 2)
         elif hoi == "dinh":
             A = d["A"]
             dap = "$%s$" % _dt_diem(A)
-            cands = ["$%s$" % _dt_diem(P) for P in [(A[1], A[0]), (-A[0], A[1]), (A[0], -A[1]), d["B"], (A[0] + 1, A[1])]]
+            cands = ["$%s$" % _dt_diem(P) for P in [_ml(11, (A[1], A[0])), _ml(12, (-A[0], A[1])), _ml(12, (A[0], -A[1])), _ml(17, tuple(d["B"])), (A[0] + 1, A[1])]]
             cauhoi = (r" The vertex of that triangle that does not lie on the line $%s = %s$ has coordinates" % (d["par"], _so_vn(d["k"])))
             bd = lambda k: "$%s$" % _dt_diem((A[0] + k, A[1] - k))
         else:                                                         # "canh": độ dài cạnh trên đường thẳng song song
             dap = str(d["base"])
-            cands = [str(d["base"] + 1), str(d["base"] - 1), str(2 * d["base"]), str(d["h"])]
+            cands = [str(d["base"] + 1), str(d["base"] - 1), str(2 * d["base"]), _ml(13, str(d["h"]))]
             cauhoi = r" The length of the side of that triangle lying on the line $%s = %s$ is" % (d["par"], _so_vn(d["k"]))
             bd = lambda k: str(d["base"] + k + 1)
         ds = _ba_nhieu2(dap, [c for c in cands if c != dap and not c.startswith("0") and "-" not in c or c.startswith("$")],
@@ -4763,7 +4768,7 @@ def _dt_sa_vd(socau, dang, hoi):
         if hoi != "dt":
             giai += (r"\\ The required sum is $(%d + %d) + (%d + %d) + (%d + %d) = %d$."
                      % (d["A"][0], d["A"][1], d["B"][0], d["B"][1], d["C"][0], d["C"][1], dap))
-        ds = _ba_nhieu2(str(dap), [str(dap + 1), str(dap - 1), str(2 * dap)], buoc=lambda k: str(dap + k + 2))
+        ds = _ba_nhieu2(str(dap), [str(dap + 1), str(dap - 1), _ml(10 if hoi == "dt" else 0, str(2 * dap))], buoc=lambda k: str(dap + k + 2))
         cau += MC_SA_answer_text(_dt_de_vd(d) + cauhoi, str(dap), ds, giai, 0, 0, dang)
     return cau
 
@@ -4775,13 +4780,13 @@ def _dt_mc_vdc(socau, dang, hoi):
         md, ms, h = d["m_dung"], d["m_sai"], d["h"]
         if hoi == "m":
             dap = "$m = %d$" % md
-            cands = ["$m = %d$" % v for v in (ms, d["a_par"] + 2 * h * (1 if md > d["a_par"] else -1), md + 1, md - 1)]
+            cands = [_ml((15 if v == ms else 0), "$m = %d$" % v, True) for v in (ms, d["a_par"] + 2 * h * (1 if md > d["a_par"] else -1), md + 1, md - 1)]
             cauhoi = r" The value of $m$ is"
             bd = lambda k: "$m = %d$" % (md + k + 1)
         else:                                                         # "tap": tập các giá trị m
             dap = r"$m \in \left\{%d\right\}$" % md
             both = sorted((md, ms))
-            cands = [r"$m \in \left\{%d; %d\right\}$" % tuple(both), r"$m \in \left\{%d\right\}$" % ms, r"$m \in \varnothing$"]
+            cands = [_ml(14, r"$m \in \left\{%d; %d\right\}$" % tuple(both)), _ml(15, r"$m \in \left\{%d\right\}$" % ms), r"$m \in \varnothing$"]
             cauhoi = r" The set of all values of $m$ that satisfy the condition is"
             bd = lambda k: r"$m \in \left\{%d\right\}$" % (md + k + 1)
         ds = _ba_nhieu2(dap, cands, buoc=bd)
@@ -4962,7 +4967,7 @@ def L10_C2_B3_TH024_SA_B_01(socau, dang=2):
         la_nghiem = ", ".join(r"$\left(%d; %d\right)$" % p for p in diem if thoa[dau](a * p[0] + b * p[1], c))
         giai = (r"Substitute each pair of numbers into the left side of the inequality:\\ " + r"\\ ".join(dong)
                 + r".\\ The pairs that are solutions: %s. Hence the number of pairs that are solutions is $%d$." % (la_nghiem, k))
-        nhieu = [str(j) for j in range(0, 6) if j != k]
+        nhieu = [_ml(4, str(j), True) for j in range(0, 6) if j != k]
         cauTN += MC_SA_answer_const(debai, str(k), nhieu, giai, 0, 0, dang)
     return cauTN
 
@@ -5012,7 +5017,7 @@ def L10_C2_B4_TH027_SA_C_01(socau, dang=2):
                 + r".\\ The number of vertices of the rectangle that satisfy it is $%d$ (%s). The line $%s = %d$ meets two sides of the rectangle "
                   r"at two points that are not vertices, so the solution region is the polygon formed by those $%d$ vertices and the two intersection points, "
                   r"i.e. it has $%d$ vertices and $%d$ sides." % (len(trong), ", ".join(trong), _bt((a, "x"), (b, "y")), c, n, n, n))
-        nhieu = [str(j) for j in (3, 4, 5, 6, 7) if j != n]
+        nhieu = [_ml(3, str(j), True) for j in (3, 4, 5, 6, 7) if j != n]
         cauTN += MC_SA_answer_const(debai, str(n), nhieu, giai, 0, 0, dang)
     return cauTN
 
@@ -5139,7 +5144,7 @@ def L10_C2_B3_NB024_MC_B_01(socau, dang=1):
                  r"inequality in two variables. Which of the following points lies in that solution region?")
         diem = [dung] + sai
         giai = _c2d_loi_giai_hinh(a, b, c, dau, cau_d, diem) + r"\\ Therefore, the answer is $%s$." % _c2d_diem(dung)
-        cauTN += MC_SA_answer_text(debai, "$%s$" % _c2d_diem(dung), ["$%s$" % _c2d_diem(p) for p in sai],
+        cauTN += MC_SA_answer_text(debai, "$%s$" % _c2d_diem(dung), [_ml((2 if p in tren else 1), "$%s$" % _c2d_diem(p), True) for p in sai],
                                    giai, hinh, 0, dang)
         da += 1
     return cauTN
@@ -5178,7 +5183,7 @@ def L10_C2_B3_NB024_SA_B_01(socau, dang=2):
         co = [t for p, t in zip(diem, ten) if _C2D_THOA[dau](a * p[0] + b * p[1], c)]
         giai = (_c2d_loi_giai_hinh(a, b, c, dau, cau_d, diem, ten)
                 + r"\\ The points in the solution region: $%s$. Therefore, there are $%d$ points." % (", ".join(co), len(co)))
-        cauTN += MC_SA_answer_const(debai, str(len(co)), [str(j) for j in range(0, 6) if j != len(co)],
+        cauTN += MC_SA_answer_const(debai, str(len(co)), [_ml(4, str(j), True) for j in range(0, 6) if j != len(co)],
                                     giai, hinh, 0, dang)
         da += 1
     return cauTN
@@ -5274,7 +5279,7 @@ def L10_C2_B4_VD027_MC_B_01(socau, dang=1):
         dung = _rd.choice(thuoc)
         debai = r"Which of the following points lies in the solution region of the system of inequalities %s?" % _c2d_he_tex(he)
         giai = _c2d_loi_giai_he(he, [dung] + sai) + r"\\ Therefore, the answer is $%s$." % _c2d_diem(dung)
-        cauTN += MC_SA_answer_text(debai, "$%s$" % _c2d_diem(dung), ["$%s$" % _c2d_diem(p) for p in sai], giai, 0, 0, dang)
+        cauTN += MC_SA_answer_text(debai, "$%s$" % _c2d_diem(dung), [_ml(4, "$%s$" % _c2d_diem(p), True) for p in sai], giai, 0, 0, dang)
         da += 1
     return cauTN
 
@@ -5306,7 +5311,7 @@ def L10_C2_B4_VD027_SA_B_01(socau, dang=2):
         co = [t for p, t in zip(diem, ten) if all(_c2d_thoa_he(he, p))]
         giai = (_c2d_loi_giai_he(he, diem, ten)
                 + r"\\ The points in the solution region: $%s$. Therefore, there are $%d$ points." % (", ".join(co), k))
-        cauTN += MC_SA_answer_const(debai, str(k), [str(j) for j in range(0, 6) if j != k], giai, 0, 0, dang)
+        cauTN += MC_SA_answer_const(debai, str(k), [_ml(4, str(j), True) for j in range(0, 6) if j != k], giai, 0, 0, dang)
         da += 1
     return cauTN
 
@@ -5389,7 +5394,7 @@ def L10_C2_B4_TH027_MC_B_01(socau, dang=1):
         debai = (r"The unshaded part in the figure (including a boundary if it is drawn as a solid line) is the solution region of a system of linear "
                  r"inequalities in two variables. Which of the following points lies in that solution region?")
         giai = _c2d_loi_giai_he_hinh(he, cau_d, [dung] + sai) + r"\\ Therefore, the answer is $%s$." % _c2d_diem(dung)
-        cauTN += MC_SA_answer_text(debai, "$%s$" % _c2d_diem(dung), ["$%s$" % _c2d_diem(p) for p in sai],
+        cauTN += MC_SA_answer_text(debai, "$%s$" % _c2d_diem(dung), [_ml(4, "$%s$" % _c2d_diem(p), True) for p in sai],
                                    giai, hinh, 0, dang)
         da += 1
     return cauTN
@@ -5428,7 +5433,7 @@ def L10_C2_B4_TH027_SA_B_01(socau, dang=2):
         co = [t for p, t in zip(diem, ten) if all(_c2d_thoa_he(he, p))]
         giai = (_c2d_loi_giai_he_hinh(he, cau_d, diem, ten)
                 + r"\\ The points in the solution region: $%s$. Therefore, there are $%d$ points." % (", ".join(co), k))
-        cauTN += MC_SA_answer_const(debai, str(k), [str(j) for j in range(0, 6) if j != k], giai, hinh, 0, dang)
+        cauTN += MC_SA_answer_const(debai, str(k), [_ml(4, str(j), True) for j in range(0, 6) if j != k], giai, hinh, 0, dang)
         da += 1
     return cauTN
 
@@ -5540,7 +5545,7 @@ def _vd025_sinh(boi_canh=None):
                 % (a, b, _vd025_so(M), N, N, a, b, N, _vd025_so(M), d, _vd025_so(M), _vd025_so(b * N), _vd025_so(M - b * N),
                    _vd025_so(M - b * N), d, n, n))
         sai = M // a
-    nhieu = [v for v in (n + 1, n - 1, sai, n + 2, n - 2) if v > 0 and v != n]
+    nhieu = [_ml((5 if v == sai and v != n + 1 else 6 if v == n + 1 and v != sai else 0), v, True) for v in (n + 1, n - 1, sai, n + 2, n - 2) if v > 0 and v != n]
     return bc, debai, n, nhieu, giai
 
 
@@ -5774,7 +5779,7 @@ def _c2g_cau(dang):
     trong = sum(1 for X, Y in D if all(a * X + b * Y != c for a, b, c, d in he))
     debai = (r"Given the system of inequalities $%s$ whose solution set is the region that is not shaded in the figure (each grid square has side length $1$ unit). How many integer solutions $\left(x; y\right)$ does the system have?" % tex_he)
     nhieu = []
-    for w in [bay, trong, n + 1, n - 1, n + 2, n - 2, n + 3]:
+    for w in [_ml(2, bay if bay != n else 0), _ml(2, trong if trong != n else 0), n + 1, n - 1, n + 2, n - 2, n + 3]:
         if w > 0 and w != n and w not in nhieu:
             nhieu.append(w)
     return debai, n, nhieu[:4], _c2g_giai(he, "$%s$" % tex_he), _c2g_hinh(he)
@@ -5804,3 +5809,13 @@ def L10_C2_B4_TH027_MC_D_01(socau, dang=1):
         debai, n, nhieu, giai, hinh = _c2g_cau(dang)
         cau += MC_SA_answer_text(debai, "$%d$" % n, ["$%d$" % w for w in nhieu], giai, hinh, 0, dang)
     return cau
+
+
+# ----- MÃ LỖI (cô Lan 29/12/2026): xem gan_ma.py, bảng data/ma_loi/L10_C2.json -----
+gan_ma.ap_dung(globals(), r"^L10_C2_.*_\d\d$")
+
+
+# ----- CLAUDE 29/12/2026 (co Lan): doi cau dan ngau nhien ngay trong ID, xem cach_hoi_chung.py -----
+from cach_hoi_chung import ap_dung_chung
+
+ap_dung_chung(globals(), r"^L10_C2_.*_\d\d$")

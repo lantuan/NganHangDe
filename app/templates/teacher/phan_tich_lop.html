@@ -86,6 +86,7 @@
 
 {% include "student/mathjax.html" %}
 <script src="/static/js/bieu_do_gv.js?v=20261215a"></script>
+<script src="/static/js/ma_loi.js?v=20261230a"></script>
 <script>
 const DS_LOP = {{ danh_sach_lop | tojson }};
 const NHOM = {yeu: ["m-yeu", "Yếu"], can_cung_co: ["m-cung", "Cần củng cố"], vung: ["m-vung", "Vững"], trong: ["m-trong", "-"]};
@@ -96,7 +97,7 @@ function dvN(d) { return String(d || "").replace(/^L\d+_C\d+_/, ""); }
 function maN(m) { return String(m || "").replace(/^L\d+_C\d+_/, ""); }
 function nhomTi(t) { return t == null ? "trong" : (t < 0.5 ? "yeu" : t < 0.75 ? "can_cung_co" : "vung"); }
 function mauDem(n) { return n >= 3 ? "m-yeu" : n === 2 ? "m-cung" : "m-nhe"; }
-function loi(l) { return (l || []).map(x => e(maN(x.ma)) + (x.ten ? " - " + e(x.ten) : "") + " (" + x.so + ")").join("<br>") || "-"; }
+function loi(l) { return (l || []).map(x => MaLoi.the(x.ma, maN(x.ma)) + (x.ten ? " - " + MaLoi.ten(x.ten) : "") + " (" + x.so + ")").join("<br>") || "-"; }
 
 const kE = document.getElementById("khoi"), lE = document.getElementById("lop"), bE = document.getElementById("bg");
 kE.addEventListener("change", function () {
@@ -222,7 +223,7 @@ function buoc3(d) {
   let h = '<h2 class="pt-tieude">Bước 3. Mã lỗi</h2>' + luuYBoTrong(d) + '<div id="bd3a"></div>';
   if (!m.cot.length) { document.getElementById("b3").innerHTML = h + '<p class="pt-ghi">Chưa có lỗi nào được mã hoá trong bài làm này (câu sai chưa gắn mã lỗi).</p>'; return; }
   h += '<h3 class="pt-tieude" style="font-size:1rem">Ma trận học sinh × mã lỗi (số lần mắc)</h3><p class="pt-ghi">Chỉ hiện ' + m.cot.length + ' mã lỗi gặp nhiều nhất. Ô trống: chưa mắc.</p><div class="pt-cuon"><table class="pt-bang cot-ten"><tr><th>Họ tên</th>' +
-    m.cot.map(c => "<th class='ct' title='" + e(c) + "'>" + e(maN(c)) + "</th>").join("") + "</tr>";
+    m.cot.map(c => "<th class='ct' title='" + e(c) + "'>" + MaLoi.the(c, maN(c)) + "</th>").join("") + "</tr>";
   m.hang.forEach(x => {
     h += "<tr><td class='pt-ten'><b>" + linkHs(x.student_id, x.ho_ten) + "</b></td>";
     x.o.forEach(n => { h += n ? "<td class='ct " + mauDem(n) + "'>" + n + "</td>" : "<td class='m-trong'>-</td>"; });
@@ -230,8 +231,8 @@ function buoc3(d) {
   });
   h += '</table></div><h3 class="pt-tieude" style="font-size:1rem">Lỗi phổ biến của cả lớp</h3><div class="pt-cuon"><table class="pt-bang"><tr><th>Mã lỗi</th><th>Tên lỗi</th><th>Đơn vị</th><th>Số lần</th><th>Số HS mắc</th><th>Cách sửa</th></tr>';
   d.loi_chung.slice(0, 20).forEach(x => {
-    h += "<tr><td><b>" + e(maN(x.ma)) + "</b></td><td>" + e(x.ten || "-") + "</td><td>" + e(dvN(x.don_vi)) + "</td><td class='ct'>" + x.so + "</td><td class='ct'>" + x.so_hs + "/" + d.so_hs +
-      " (" + pc(x.ti_le_hs) + ")</td><td>" + e(x.cach_sua || "-") + "</td></tr>";
+    h += "<tr><td>" + MaLoi.the(x.ma, maN(x.ma)) + "</td><td>" + MaLoi.ten(x.ten || "-") + "</td><td>" + e(dvN(x.don_vi)) + "</td><td class='ct'>" + x.so + "</td><td class='ct'>" + x.so_hs + "/" + d.so_hs +
+      " (" + pc(x.ti_le_hs) + ")</td><td>" + MaLoi.ten(x.cach_sua || "-") + "</td></tr>";
   });
   document.getElementById("b3").innerHTML = h + "</table></div>";
   BD.thanh(document.getElementById("bd3a"), {tieu_de: "Mã lỗi nhiều học sinh mắc nhất", ghi: "Độ dài thanh: số học sinh mắc lỗi đó trên tổng số học sinh đã làm.", max: d.so_hs,
@@ -266,7 +267,7 @@ function buoc4(d) {
   const m = d.dv_loi;
   if (m.cot.length) {
     h += '<h3 class="pt-tieude" style="font-size:1rem">Ma trận đơn vị × mã lỗi (số lần cả lớp mắc)</h3><div class="pt-cuon"><table class="pt-bang"><tr><th>Đơn vị</th>' +
-      m.cot.map(c => "<th class='ct' title='" + e(c) + "'>" + e(maN(c)) + "</th>").join("") + "</tr>";
+      m.cot.map(c => "<th class='ct' title='" + e(c) + "'>" + MaLoi.the(c, maN(c)) + "</th>").join("") + "</tr>";
     m.hang.forEach(x => {
       h += "<tr><td class='" + NHOM[x.nhom][0] + "'><b>" + e(dvN(x.don_vi)) + "</b></td>";
       x.o.forEach(n => { h += n ? "<td class='ct " + mauDem(n >= 6 ? 3 : n >= 3 ? 2 : 1) + "'>" + n + "</td>" : "<td class='m-trong'>-</td>"; });

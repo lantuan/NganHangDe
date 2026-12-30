@@ -89,5 +89,53 @@
   "cach_sua": "Dùng định lí cosin cho đúng góc đối. $CG = \\dfrac23$ trung tuyến; tam giác đều cạnh $a$ có trung tuyến $\\dfrac{a\\sqrt3}{2}$.",
   "loai_chung": true,
   "bai_bo_tro": []
+ },
+ "91": {
+  "loai": "DK",
+  "ten": "Để mẫu số bằng 0 (quên điều kiện mẫu khác 0)",
+  "mo_ta": "Tìm tập xác định, giải phương trình hoặc tìm tham số mà không loại giá trị làm mẫu bằng $0$; hoặc loại nhầm giá trị khác.",
+  "cach_sua": "Biểu thức $\\dfrac{A}{B}$ chỉ có nghĩa khi $B \\ne 0$. Viết điều kiện mẫu khác $0$ trước, giải xong thì loại giá trị vi phạm.",
+  "loai_chung": true,
+  "bai_bo_tro": []
+ },
+ "92": {
+  "loai": "DK",
+  "ten": "Để biểu thức dưới dấu căn âm (quên điều kiện dưới căn không âm)",
+  "mo_ta": "Lấy căn bậc hai của số âm, hoặc viết sai chiều của điều kiện.",
+  "cach_sua": "$\\sqrt{A}$ có nghĩa khi $A \\ge 0$; nếu căn nằm ở mẫu $\\dfrac{1}{\\sqrt{A}}$ thì cần $A > 0$.",
+  "loai_chung": true,
+  "bai_bo_tro": []
+ },
+ "93": {
+  "loai": "DK",
+  "ten": "Không đối chiếu kết quả với điều kiện",
+  "mo_ta": "Nhận cả nghiệm không thoả mãn điều kiện của phương trình, của tham số hoặc của bài toán thực tế.",
+  "cach_sua": "Giải xong phải thay lại vào điều kiện (mẫu khác $0$, dưới căn không âm, độ dài dương, số người nguyên dương) rồi mới kết luận.",
+  "loai_chung": true,
+  "bai_bo_tro": []
+ },
+ "94": {
+  "loai": "TT",
+  "ten": "Quên đổi chiều bất phương trình khi nhân, chia với số âm",
+  "mo_ta": "Nhân hoặc chia hai vế với số âm nhưng giữ nguyên chiều.",
+  "cach_sua": "Nhân (chia) hai vế với số âm thì phải đổi chiều: $-2x > 6 \\Leftrightarrow x < -3$.",
+  "loai_chung": true,
+  "bai_bo_tro": []
+ },
+ "95": {
+  "loai": "TD",
+  "ten": "Quên đổi đơn vị hoặc đổi đơn vị sai",
+  "mo_ta": "Tính với hai đại lượng khác đơn vị (phút với giờ, cm với m).",
+  "cach_sua": "Đưa mọi số liệu về cùng một đơn vị trước khi tính; đọc lại đơn vị đề hỏi.",
+  "loai_chung": true,
+  "bai_bo_tro": []
+ },
+ "96": {
+  "loai": "TD",
+  "ten": "Làm tròn sai hoặc làm tròn quá sớm",
+  "mo_ta": "Làm tròn sai chữ số cuối, sai hàng, hoặc làm tròn ở bước trung gian.",
+  "cach_sua": "Giữ số đúng trong máy tính đến bước cuối, làm tròn một lần theo hàng đề yêu cầu.",
+  "loai_chung": true,
+  "bai_bo_tro": []
  }
 }

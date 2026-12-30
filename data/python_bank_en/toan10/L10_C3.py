@@ -1256,6 +1256,20 @@ def L10_C3_B6_VD036_TL_B_01(socau, dong=1):
 
 # ---- Toa do M tren nua duong tron don vi -> gia tri luong giac ----
 # (ten cu cua co: K10_3_3_1_1_H)
+def _rut_can_chuoi(t):
+    """Rút gọn mọi căn bậc hai của số nguyên trong chuỗi: sqrt(16) -> 4, sqrt(12) -> 2sqrt(3)."""
+    def doi(m):
+        n, k = int(m.group(1)), 1
+        for d in range(int(math.isqrt(n)), 1, -1):
+            if n % (d * d) == 0:
+                n, k = n // (d * d), d
+                break
+        if n == 1:
+            return str(k)
+        return ("" if k == 1 else str(k)) + r"\sqrt{%d}" % n
+    return re.sub(r"\\sqrt\{(\d+)\}", doi, t)
+
+
 def L10_C3_B5_NB029_MC_B_01(socau, dang=1):
     gt = []
     dem = len(gt)
@@ -1372,16 +1386,11 @@ def L10_C3_B5_NB029_MC_B_01(socau, dang=1):
                 \\item $x_M = {x_coord}$
                 \\item $y_M = {y_coord}$
             \\end{{itemize}}
-            The required value is ${gtlg} \\widehat{{ xOM }}$.
-            \\begin{{itemize}}
-                \\item If we need $\\cos \\widehat{{ xOM }}$, we take $x_M = {dapso_cos}$.
-                \\item If we need $\\sin \\widehat{{ xOM }}$, we take $y_M = {dapso_sin}$.
-            \\end{{itemize}}
-            Therefore, ${gtlg} \\widehat{{ xOM }} = {dapso}$.
+            Hence ${gtlg} \\widehat{{ xOM }} = {dapso}$.
         """
 
         cauTN += MC_SA_answer_const(debai, dapso, dsnhieu, giai, 0, 0, dang)
-    return cauTN
+    return _rut_can_chuoi(cauTN)
 
 
 
@@ -1517,7 +1526,7 @@ def L10_C3_B5_NB029_MC_C_01(socau, dang=1):
         """
 
         cauTN += MC_SA_answer_const(debai, dapso, dsnhieu, giai, 0, 0, dang)
-    return cauTN
+    return _rut_can_chuoi(cauTN)
 
 
 
@@ -1577,34 +1586,34 @@ def L10_C3_B6_TH032_MC_A_02(socau, dang=1):
     for v in gt:
         a, b, C, c, c_sai1, c_sai2, c_sai3 = v
 
+        vn = lambda x, k=2: ("%.{}f".format(k) % x).replace('.', '{,}')
         # Định dạng đề bài
         debai = f"""
-        Given triangle $ABC$ with $\\widehat{{ C }} = {C} ^\\circ$ and sides $AC = {a}$, $BC = {b}$. Find the length of side $AB$.
+        Given triangle $ABC$ with $\\widehat{{ C }} = {C} ^\\circ$ and sides $AC = {a}$, $BC = {b}$. Find the length of side $AB$ (round the result to the nearest hundredth).
         """
 
         # Định dạng đáp án và các nhiễu (dạng chuỗi đầy đủ)
-        dapso = f"AB \\approx {c}"
-        nhieu1 = f"AB \\approx {c_sai1}"
-        nhieu2 = f"AB \\approx {c_sai2}"
-        nhieu3 = f"AB \\approx {c_sai3}"
+        dapso = f"AB \\approx {vn(c)}"
+        nhieu1 = f"AB \\approx {vn(c_sai1)}"
+        nhieu2 = f"AB \\approx {vn(c_sai2)}"
+        nhieu3 = f"AB \\approx {vn(c_sai3)}"
 
         # Chuẩn bị dsnhieu cho hàm gọi
         dsnhieu = [nhieu1, nhieu2, nhieu3]
 
         # Lời giải
-        cos_C_giai = round(math.cos(C * math.pi / 180), 4)
-        c_square_giai = round(c ** 2, 2)
+        cos_C_giai = vn(math.cos(C * math.pi / 180), 4)
+        c_square_giai = vn(a * a + b * b - 2 * a * b * math.cos(C * math.pi / 180))
 
         giai = f"""
-        Apply the law of cosines to triangle $ABC$ to find the length of side $AB$ (that is, side $c$) with angle $\\widehat{{ C }}$ and the two sides $AC=b={a}$, $BC=a={b}$.
+        Apply the law of cosines to triangle $ABC$ to find the length of side $AB$ (that is, side $c$), given angle $\\widehat{{ C }}$ and the two sides $AC=b={a}$, $BC=a={b}$.
         Formula: $c^2 = a^2 + b^2 - 2ab \\cos C$.
         With $a={b}$, $b={a}$, $C = {C}^\\circ$, we have:
         \\[AB^2 = {b}^2 + {a}^2 - 2 \\cdot {b} \\cdot {a} \\cdot \\cos({C}^\\circ)\\]
         \\[AB^2 = {b ** 2 + a ** 2} - {2 * a * b} \\cdot \\cos({C}^\\circ)\\]
-        Using $\\cos({C}^\\circ) \\approx {cos_C_giai}$, we obtain:
+        Using a handheld calculator ($\\cos {C}^\\circ \\approx {cos_C_giai}$), we get:
         \\[AB^2 \\approx {c_square_giai}\\]
-        \\[AB = \\sqrt{{AB^2}} \\approx {c}\\]
-        Therefore the length of side $AB$ is approximately ${c}$.
+        Hence $AB \\approx {vn(c)}$.
         """
 
         # Chuyển đáp số và nhiễu thành giá trị số đơn thuần (String) để hàm MC_SA_answer_const xử lý.
@@ -1649,10 +1658,10 @@ def L10_C3_B6_VD036_MC_B_01(socau, dang=1):
         c_sai3_val = round(b * math.sin(C_rad) + b, 2)
 
         # Chuyển sang chuỗi và thay thế dấu thập phân
-        c = str(c_val).replace('.', DAU_THAP_PHAN)
-        c_sai1 = str(c_sai1_val).replace('.', DAU_THAP_PHAN)
-        c_sai2 = str(c_sai2_val).replace('.', DAU_THAP_PHAN)
-        c_sai3 = str(c_sai3_val).replace('.', DAU_THAP_PHAN)
+        c = ('%.2f' % c_val).replace('.', DAU_THAP_PHAN)
+        c_sai1 = ('%.2f' % c_sai1_val).replace('.', DAU_THAP_PHAN)
+        c_sai2 = ('%.2f' % c_sai2_val).replace('.', DAU_THAP_PHAN)
+        c_sai3 = ('%.2f' % c_sai3_val).replace('.', DAU_THAP_PHAN)
 
         v = [b, A, C, B, c, c_sai1, c_sai2, c_sai3]
 
@@ -1701,7 +1710,7 @@ def L10_C3_B6_VD036_MC_B_01(socau, dang=1):
 
         # 5. Định dạng đề bài
         debai = f"""
-        To measure the distance from $A$ to $B$ across a swamp, a point $C$ is chosen as shown in the figure. The distance from $A$ to $C$ is measured to be ${b}$ m. It is also known that points $B$ and $C$ are seen from point $A$ at an angle of $ {A} ^\\circ$, and points $A$ and $B$ are seen from point $C$ at an angle of $ {C} ^\\circ$. Find the distance from $A$ to $B$.
+        To measure the distance from $A$ to $B$ across a swamp, a point $C$ is chosen as shown in the figure. The distance from $A$ to $C$ is measured to be ${b}$ m. It is also known that points $B$ and $C$ are seen from point $A$ at an angle of $ {A} ^\\circ$, and points $A$ and $B$ are seen from point $C$ at an angle of $ {C} ^\\circ$. Find the distance from $A$ to $B$ (round the result to the nearest hundredth).
         """
 
         # 6. Định dạng đáp án và nhiễu (chỉ là giá trị số xấp xỉ)
@@ -1723,9 +1732,7 @@ def L10_C3_B6_VD036_MC_B_01(socau, dang=1):
         Substituting the known values ($AC=b={b}$, $\\widehat{{B}}={B}^\\circ$, $\\widehat{{C}}={C}^\\circ$):
         \\[AB = \\dfrac{{AC \\cdot \\sin C}}{{\\sin B}} = \\dfrac{{{b} \\cdot \\sin({C}^\\circ)}}{{\\sin({B}^\\circ)}}\\]
 
-        \\textbf{{Step 3: Calculation}}
-        \\[AB \\approx \\dfrac{{{b} \\cdot {round(math.sin(C_rad), 4)}}}{{{round(math.sin(B_rad), 4)}}} \\approx {c} \\mathrm{{~m}}\\]
-        Therefore the distance from $A$ to $B$ is approximately ${c}$ m.
+        Using a handheld calculator (degree mode) and rounding to the nearest hundredth: the distance from $A$ to $B$ is approximately ${c}$ m.
         """
 
         # Sử dụng MC_SA_answer_const với tham số dothi_de
@@ -1790,11 +1797,12 @@ def L10_C3_B6_VD036_MC_C_01(socau, dang=1):
 
         # ---- Format giá trị ----
         def f(x):
-            return str(round(x, 2)).replace('.', DAU_THAP_PHAN)
+            return ("%.2f" % x).rstrip('0').rstrip('.').replace('.', DAU_THAP_PHAN)
 
         a, b, c = f(a_val), f(b_val), f(c_val)
         b_square = f(b_square_val)
         cos_B_str = f(cos_B)
+        bang_a, bang_c = ["=" if abs(x - round(x, 2)) < 1e-9 else r"\approx" for x in (a_val, c_val)]
         t1_h_str, t2_h_str = f(t1_h), f(t2_h)
 
         z_sai1 = f(math.sqrt(a_val ** 2 + c_val ** 2))
@@ -1815,8 +1823,8 @@ def L10_C3_B6_VD036_MC_C_01(socau, dang=1):
 
         \\textbf{{Step 1. Compute the side lengths}}
         \\begin{{itemize}}
-        \\item $AB = c = {vt1} \\cdot {t1_h_str} = {c} \\mathrm{{~(km)}}$
-        \\item $BC = a = {vt2} \\cdot {t2_h_str} = {a} \\mathrm{{~(km)}}$
+        \\item $AB = c = {vt1} \\cdot \\dfrac{{{t1}}}{{60}} {bang_c} {c} \\mathrm{{~(km)}}$
+        \\item $BC = a = {vt2} \\cdot \\dfrac{{{t2}}}{{60}} {bang_a} {a} \\mathrm{{~(km)}}$
         \\end{{itemize}}
 
         \\textbf{{Step 2. Determine angle $\\widehat{{ABC}}$}}
@@ -1827,7 +1835,7 @@ def L10_C3_B6_VD036_MC_C_01(socau, dang=1):
         \\textbf{{Step 3. Apply the law of cosines}}
         \\[AC^2 = AB^2 + BC^2 - 2AB \\cdot BC \\cdot \\cos(\\widehat{{ABC}})\\]
         Substituting the numbers:
-        \\[AC^2 = {c}^2 + {a}^2 - 2 \\cdot {c} \\cdot {a} \\cdot \\cos({Goc_B_deg}^\\circ)\\]
+        \\[AC^2 \\approx {c}^2 + {a}^2 - 2 \\cdot {c} \\cdot {a} \\cdot \\cos({Goc_B_deg}^\\circ)\\]
         With $\\cos({Goc_B_deg}^\\circ) \\approx {cos_B_str}$, we get:
         \\[AC^2 \\approx {b_square}\\]
         \\[AC = \\sqrt{{AC^2}} \\approx {b} \\mathrm{{~(km)}}\\]
@@ -2801,7 +2809,7 @@ def L10_C3_B6_TH035_SA_A_01(socau, dang=2):
                 r"\left(%s\right) = %d$, so $BC = %d$.\\ "
                 r"By the law of cosines again:\\ "
                 r"$\cos B = \dfrac{BC^{2} + AB^{2} - AC^{2}}{2\cdot BC\cdot AB} "
-                r"= \dfrac{%d + %d - %d}{2\cdot %d\cdot %d} = %s$.\\ "
+                r"= \dfrac{%d + %d - %d}{2\cdot %d\cdot %d} \approx %s$.\\ "
                 r"Hence $\widehat{B} \approx %s^{\circ}$."
                 % (b, c, b, c, _L(Rational(1, 2) if A == 60 else Rational(-1, 2)), a2, a,
                    a * a, c * c, b * b, a, c, _xx(cos_B, 4), _xx(gocB, 1)))
@@ -2849,6 +2857,9 @@ def L10_C3_TF_D_01(socau, socot=1):
         doi, ke, huyen = random.choice(BO_BA_THAP_PHAN)
         x0, y0 = -ke / huyen, doi / huyen          # lay diem o goc phan tu thu hai
         tan0 = y0 / x0
+        # tang, côtang có thể là số thập phân vô hạn (-7/24, -4/3): viết phân số, không viết dấu "=" với số làm tròn
+        vt = lambda tu, mau: _xx(tu / mau) if abs(round(tu / mau, 2) - tu / mau) < 1e-9 else _tri(Rational(tu, mau))
+        TAN, TAN_D, COT, COT_D = vt(-doi, ke), vt(doi, ke), vt(-ke, doi), vt(ke, doi)
 
         debai = (r"In the coordinate plane $Oxy$, the point $M\left(x_{0}; y_{0}\right)$ lies on the unit "
                  r"semicircle, with $x_{0} = %s$ and $y_{0} = %s$. "
@@ -2867,13 +2878,13 @@ def L10_C3_TF_D_01(socau, socot=1):
                r"False. That is the x-coordinate, i.e., the cosine. The sine equals $%s$." % _xx(y0))]
 
         # c) VD - phai lap ti so tu hai toa do
-        y3 = [(r"{\True $\tan\widehat{xOM} = %s$}" % _xx(tan0),
+        y3 = [(r"{\True $\tan\widehat{xOM} = %s$}" % TAN,
                r"$\tan\widehat{xOM} = \dfrac{\sin\widehat{xOM}}{\cos\widehat{xOM}} "
                r"= \dfrac{y_{0}}{x_{0}} = \dfrac{%s}{%s} = %s$."
-               % (_xx(y0), _xx(x0), _xx(tan0))),
-              (r"{$\tan\widehat{xOM} = %s$}" % _xx(-tan0),
+               % (_xx(y0), _xx(x0), TAN)),
+              (r"{$\tan\widehat{xOM} = %s$}" % TAN_D,
                r"False, because of the sign. Since $x_{0} < 0$ and $y_{0} > 0$, $\tan\widehat{xOM}$ is \textbf{negative}, "
-               r"equal to $%s$." % _xx(tan0))]
+               r"equal to $%s$." % TAN)]
 
         # d) VDC - diem doi xung, phai suy ra quan he hai goc bu nhau
         y4 = [(r"{\True Let $N$ be the reflection of $M$ across the $Oy$-axis. "
@@ -2899,12 +2910,11 @@ def L10_C3_TF_D_01(socau, socot=1):
         _tf_them(y2, [(r"$\cos\widehat{xOM} = %s$" % _xx(x0), ly2), (r"$\sin^{2}\widehat{xOM} = %s$" % _xx(y0 * y0, 4), ly2)],
                  [(r"$\cos\widehat{xOM} = %s$" % _xx(-x0), "Sign error. " + ly2), (r"$\sin\widehat{xOM} = %s$" % _xx(-y0), "Sign error. " + ly2),
                   (r"$\cos\widehat{xOM} = %s$" % _xx(y0), "Confused the x-coordinate with the y-coordinate. " + ly2)])
-        cot0 = x0 / y0
-        ly3 = (r"$\tan\widehat{xOM} = \dfrac{y_{0}}{x_{0}} \approx %s$, $\cot\widehat{xOM} = \dfrac{x_{0}}{y_{0}} \approx %s$."
-               % (_xx(tan0, 4), _xx(cot0, 4)))
-        _tf_them(y3, [(r"$\cot\widehat{xOM} = %s$" % _xx(cot0), ly3), (r"$\tan\widehat{xOM} < 0$", ly3)],
-                 [(r"$\cot\widehat{xOM} = %s$" % _xx(tan0), "Confused $\\cot$ with $\\tan$. " + ly3), (r"$\cot\widehat{xOM} = %s$" % _xx(-cot0), "Sign error. " + ly3),
-                  (r"$\tan\widehat{xOM} = %s$" % _xx(cot0), "Numerator and denominator swapped. " + ly3), (r"$\tan\widehat{xOM} > 0$", ly3)])
+        ly3 = (r"$\tan\widehat{xOM} = \dfrac{y_{0}}{x_{0}} = %s$, $\cot\widehat{xOM} = \dfrac{x_{0}}{y_{0}} = %s$."
+               % (TAN, COT))
+        _tf_them(y3, [(r"$\cot\widehat{xOM} = %s$" % COT, ly3), (r"$\tan\widehat{xOM} < 0$", ly3)],
+                 [(r"$\cot\widehat{xOM} = %s$" % TAN, "Confused $\\cot$ with $\\tan$. " + ly3), (r"$\cot\widehat{xOM} = %s$" % COT_D, "Sign error. " + ly3),
+                  (r"$\tan\widehat{xOM} = %s$" % COT, "Numerator and denominator swapped. " + ly3), (r"$\tan\widehat{xOM} > 0$", ly3)])
         ly4 = (r"Since $N$ is the reflection of $M$ across $Oy$, we have $N\left(-x_{0}; y_{0}\right)$: $\sin\widehat{xON} = \sin\widehat{xOM}$, "
                r"$\cos\widehat{xON} = -x_{0} = %s$, $\tan\widehat{xON} = -\tan\widehat{xOM}$; the angles $\widehat{xOM}$ and $\widehat{xON}$ are supplementary." % _xx(-x0))
         nd = r"Let $N$ be the reflection of $M$ across the $Oy$-axis. Then %s"
@@ -5032,7 +5042,9 @@ def _tri(v):
     if v == 0:
         return "0"
     if float(v) < 0:
-        return "-" + _gon(-v)
+        t = _gon(-v)
+        # -v là tổng hai số hạng, không phải phân số (vd 1 + \\sqrt{3}): đặt dấu trừ ra trước mà thiếu ngoặc là SAI giá trị
+        return "-" + t if t.startswith(r"\dfrac") or not re.search(r"[+-]", t) else re.sub(r"^- ", "-", _L(expand(v)))
     return _gon(v)
 
 
@@ -5072,8 +5084,14 @@ def L10_C3_B5_NB029_MC_A_03(socau, dang=1):
         if w1 is not None and w2 is not None:
             ung.append(simplify(w1 + dau * w2))
         dung = _tri(tong)
-        nhieu = _ba_nhieu(dung, [_tri(x) for x in ung],
-                          buoc=lambda t: _tri(tong + t))
+        # so theo GIÁ TRỊ: cùng một số có thể viết hai cách (\sqrt{3} - 1 và -1 + \sqrt{3}) thì chỉ giữ một
+        khac, da = [], [float(tong)]
+        for x in ung:
+            if min(abs(float(x) - v) for v in da) > 1e-9:
+                khac.append(x)
+                da.append(float(x))
+        nhieu = _ba_nhieu(dung, [_tri(x) for x in khac],
+                          buoc=lambda t: _tri(tong + t + 1))
         debai = r"The value of $%s$ is" % bt
         giai = (r"Using the table of trigonometric values of special angles (or a calculator):"
                 r" $\%s %s = %s$, $\%s %s = %s$." % (h1, _goc(d1), _L(v1), h2, _goc(d2), _L(v2))
@@ -7724,6 +7742,19 @@ def _tf_so(mau, v, n, ly, sai, dv="", bdt=None, tu=("greater than", "less than")
     return dung, sai_ds
 
 
+def _ta_co(v, vf):
+    """Câu "Ta có <giá trị> ≈ <số thập phân>": bỏ khi giá trị là số nguyên, dùng dấu bằng khi đúng bằng."""
+    tp = _x1(vf, 3)
+    if abs(vf - round(vf)) < 1e-9:
+        return ""
+    if abs(vf * 1000 - round(vf * 1000)) < 1e-7:
+        while tp.endswith("0"):
+            tp = tp[:-1]
+        return r" We have $%s = %s$." % (_L(v), tp)
+    return r" We have $%s \approx %s$." % (_L(v), tp)
+
+
+
 def _tf_ct(mau, v, ly, sai, them=()):
     r"""Phát biểu đúng / sai cho MỘT giá trị chính xác v (sympy).
     mau : chuỗi có một %s cho giá trị LaTeX, ví dụ r"$\cos\alpha = %s$".
@@ -7751,13 +7782,13 @@ def _tf_ct(mau, v, ly, sai, them=()):
         mau_xx = mau.replace("equals $%s$", "is approximately $%s$")
     hang = " (rounded to the nearest hundredth)"
     if mau_xx and not v.is_Integer and _so_thap_phan_gon(v) is None and _xa_bien(vf, 2) and _x1(vf, 2).rstrip("0").rstrip(".") != _L(v):
-        dung.append((mau_xx % _x1(vf, 2) + hang, ly + r" We have $%s \approx %s$." % (_L(v), _x1(vf, 3))))
+        dung.append((mau_xx % _x1(vf, 2) + hang, ly + _ta_co(v, vf)))
         for w, ghi in sai_ok:
             if w.is_real and _x1(float(w), 2) != _x1(vf, 2):
                 sai_ds.append((mau_xx % _x1(float(w), 2) + hang, (ghi.rstrip(".") + ". " if ghi else "") + ly))
     bd = _tf_mau_bdt(mau)
     if bd and abs(vf) > 1e-9:
-        d_, s_ = _tf_bdt(bd[0], vf, ly + r" We have $%s \approx %s$." % (_L(v), _x1(vf, 3)), tu=bd[1])
+        d_, s_ = _tf_bdt(bd[0], vf, ly + _ta_co(v, vf), tu=bd[1])
         dung += d_
         sai_ds += s_
     return dung, sai_ds
@@ -8965,7 +8996,7 @@ def L10_C3_B5_TH030_SA_N_02(socau, dang=2):
         giai = (r"$S_{\triangle AOM} = \dfrac{1}{2}\cdot OA\cdot y_M = \dfrac{1}{2}y_M$, so "
                 r"$y_M = 2\cdot %s = %s$, that is, $\sin\widehat{xOM} = %s$."
                 % (_so_thap_phan_gon(S), _so_thap_phan_gon(sn), _so_thap_phan_gon(sn)) + "\\\\\n" +
-                r"$\cos^{2}\widehat{xOM} = 1 - \sin^{2}\widehat{xOM} = %s$." % _so_thap_phan_gon(cs ** 2)
+                r"$\cos^{2}\widehat{xOM} = 1 - \sin^{2}\widehat{xOM} = %s$." % _so_thap_phan_gon(cs ** 2, 7)
                 + "\\\\\n" +
                 r"$M$ lies on the %s side of the y-axis, so $x_M %s 0$. Hence $\cos\widehat{xOM} = %s$."
                 % (phia, "<" if dau < 0 else ">", dap))
@@ -13043,9 +13074,9 @@ def _ts_bom():
              r"$%d$ m. For simplicity, we ignore the horizontal sections of the pipe and treat the pipe as running straight along the slope from the foot $A$ up to "
              r"the peak $C$ of a mountain $%d$ m high above the foot ($BC = %d$ m, $B$ is the projection of $C$ onto the horizontal plane "
              r"through $A$), and the mountain slope is inclined at an angle of $%s$ to the horizontal plane (see figure)." % (h, H, H, _goc(al)))
-    ga = (r"Each pumping station can raise the gasoline by at most $%d$ m, so $\dfrac{%d}{%d} \approx %s$ stations are needed; since the number of stations is an integer, "
+    ga = (r"Each pumping station can raise the gasoline by at most $%d$ m, so $\dfrac{%d}{%d} %s %s$ stations are needed; since the number of stations is an integer, "
           r"at least $%d$ pumping stations are needed (with $%d$ stations the gasoline can be raised at most $%d$ m, which is less than $%d$ m)."
-          % (h, H, h, _xx(H / h, 2), n, n - 1, (n - 1) * h, H))
+          % (h, H, h, "=" if abs(round(H / h, 2) - H / h) < 1e-9 else r"\approx", _xx(H / h, 2), n, n - 1, (n - 1) * h, H))
     gb = (r"In triangle $ABC$ with a right angle at $B$: $\sin\widehat{BAC} = \dfrac{BC}{AC}$, so "
           r"$AC = \dfrac{BC}{\sin %s} = \dfrac{%d}{\sin %s} \approx %d$ m. This is the \textbf{minimum} length, because in reality the pipe also "
           r"has horizontal sections in the staircase shape." % (_goc(al), H, _goc(al), _lt(AC)))
@@ -14854,7 +14885,7 @@ def _ms_q(c, ten):
         X = ten[4]
         g = _ms_goc_t(t, X)
         v = cs[X]
-        ly = (r"From $\cos %s = %s$ we get $\widehat{%s} = \arccos\left(%s\right) \approx %s^{\circ}$ (using a handheld calculator in degree mode)." % (X, _L(v), X, _L(v), _x1(g, 2)))
+        ly = (r"From $\cos %s = %s$ we get $\widehat{%s} \approx %s^{\circ}$ (using a handheld calculator in degree mode)." % (X, _L(v), X, _x1(g, 2)))
         sai = [(180 - g, "Confusing with the supplementary angle"), (math.degrees(math.asin(float(sn[X]))) if cs[X] < 0 else 90 - g, "Mistakenly using $\\sin$ instead of $\\cos$"), (g / 2, "Dividing by an extra 2")]
         q.update(v=g, ly=ly, sai=[(w, l) for w, l in sai if 0 < w < 180], xap=True, goc=True, n=1)
         return q
@@ -18145,3 +18176,9 @@ def L10_C3_B6_VD036_SA_B_02(socau, dang=2):
         ung = [_xx(d * _sin_d(A if toi_a else B) / _sin_d(C), 1), _xx(d * _sin_d(goc_doi), 1), _xx(d * _sin_d(C) / _sin_d(goc_doi), 1), _xx(kq + 1, 1)]
         cau += MC_SA_answer_const(debai, dap, ung, giai, _hinh_dao_giua_ho(A, B), 0, dang)
     return cau
+
+
+# ----- CLAUDE 29/12/2026 (co Lan): doi cau dan ngau nhien ngay trong ID, xem cach_hoi_chung.py -----
+from cach_hoi_chung import ap_dung_chung
+
+ap_dung_chung(globals(), r"^L10_C3_.*_\d\d$")

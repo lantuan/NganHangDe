@@ -1275,3 +1275,9 @@ def L11_C9_B33_VD148_SA_A_01(socau):
                            buoc=lambda t: str(g0 + t))
         cau += MC_SA_answer_const(debai, str(g0), nhieu, giai, 0, 0, 2)
     return cau
+
+
+# ----- CLAUDE 29/12/2026 (co Lan): doi cau dan ngau nhien ngay trong ID, xem cach_hoi_chung.py -----
+from cach_hoi_chung import ap_dung_chung
+
+ap_dung_chung(globals(), r"^L11_C9_.*_\d\d$")

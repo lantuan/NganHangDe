@@ -3,7 +3,7 @@
     "id": "L10_C9_B26_NB142_MC_A",
     "content": "Nhận biết được một số khái niệm về xác suất: phép thử ngẫu nhiên.",
     "Loai": "Trắc nghiệm nhiều lựa chọn",
-    "Dang": "Nhận ra phép thử ngẫu nhiên"
+    "Dang": "Nhận ra hoạt động là, hoặc không phải là, phép thử ngẫu nhiên"
   },
   {
     "id": "L10_C9_B26_NB143_MC_A",
@@ -45,19 +45,19 @@
     "id": "L10_C9_B26_NB148_MC_A",
     "content": "Nhận biết được nguyên lí xác suất bé.",
     "Loai": "Trắc nghiệm nhiều lựa chọn",
-    "Dang": "Nguyên lí xác suất bé"
+    "Dang": "Nguyên lí xác suất bé và áp dụng vào tình huống"
   },
   {
     "id": "L10_C9_B26_NB149_MC_A",
     "content": "Nhận biết được định nghĩa cổ điển của xác suất.",
     "Loai": "Trắc nghiệm nhiều lựa chọn",
-    "Dang": "Định nghĩa cổ điển của xác suất"
+    "Dang": "Định nghĩa cổ điển của xác suất: công thức, biểu thức, điều kiện áp dụng"
   },
   {
     "id": "L10_C9_B26_TH150_MC_A",
     "content": "Mô tả được không gian mẫu, tập hợp mô tả biến cố trong các thí nghiệm đơn giản.",
     "Loai": "Trắc nghiệm nhiều lựa chọn",
-    "Dang": "Mô tả không gian mẫu và biến cố khi tung đồng xu, xúc xắc"
+    "Dang": "Mô tả không gian mẫu và biến cố trong thí nghiệm đơn giản"
   },
   {
     "id": "L10_C9_B26_TH150_SA_A",
@@ -81,7 +81,7 @@
     "id": "L10_C9_B27_TH151_SA_A",
     "content": "Tính được xác suất của biến cố trong các thí nghiệm đơn giản bằng định nghĩa cổ điển.",
     "Loai": "Trả lời ngắn",
-    "Dang": "Xác suất của biến cố"
+    "Dang": "Tính xác suất của biến cố bằng định nghĩa cổ điển"
   },
   {
     "id": "L10_C9_B27_TH152_MC_A",
@@ -93,7 +93,7 @@
     "id": "L10_C9_B27_TH152_SA_A",
     "content": "Tính được xác suất của biến cố đối.",
     "Loai": "Trả lời ngắn",
-    "Dang": "Xác suất của biến cố đối"
+    "Dang": "Tính xác suất của biến cố đối"
   },
   {
     "id": "L10_C9_B27_TH154_MC_A",
@@ -105,7 +105,7 @@
     "id": "L10_C9_B27_TH154_SA_A",
     "content": "Tính được xác suất trong một số thí nghiệm lặp bằng cách sử dụng sơ đồ hình cây.",
     "Loai": "Trả lời ngắn",
-    "Dang": "Xác suất trong thí nghiệm lặp"
+    "Dang": "Dùng sơ đồ hình cây tính xác suất thí nghiệm lặp"
   },
   {
     "id": "L10_C9_B27_VD155_MC_A",

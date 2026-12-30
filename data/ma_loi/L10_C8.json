@@ -1,0 +1,1330 @@
+{
+ "_meta": {
+  "mo_ta": "Bảng mã lỗi L10_C8 (Đại số tổ hợp) theo ĐƠN VỊ KIẾN THỨC. Mã đầy đủ = <mã năng lực CÓ mức>.<NN>; NN đếm riêng từng đơn vị (01,02,...). Mã chung .80-.96 xem CHUNG_TOAN.json; 98 = đọc đề chưa kĩ, 99 = bỏ trống, 00 = sai chưa xác định, 97 = hiếm gặp/ngưng. CLAUDE THEM 29/12/2026 (cô Lan giao) - cô Lan duyệt lại.",
+  "loai": {
+   "KN": "khái niệm",
+   "CT": "công thức",
+   "TT": "quy trình giải",
+   "TD": "tính toán/biến đổi/dấu",
+   "DK": "điều kiện/trường hợp",
+   "DC": "đọc đề/mô hình hóa",
+   "TB": "trình bày/lập luận"
+  },
+  "ma_chung": {
+   "00": "Sai, chưa xác định nguyên nhân",
+   "99": "Bỏ trống, không làm",
+   "98": {
+    "ten": "Đọc đề chưa kĩ (nhầm yêu cầu của đề)",
+    "mo_ta": "Học sinh chọn một khẳng định ĐÚNG khi đề hỏi khẳng định SAI (hoặc không đúng). Lỗi đọc yêu cầu, không gắn với một đơn vị kiến thức cụ thể.",
+    "vi_du_sai": "Đề hỏi 'khẳng định nào SAI' nhưng chọn khẳng định đúng.",
+    "nang_luc": "Giao tiếp toán học - đọc hiểu thông tin toán học trong văn bản viết (Chương trình môn Toán 2018, cấp THPT)",
+    "pham_chat": "Trách nhiệm",
+    "cach_sua": "Gạch chân từ khoá của yêu cầu (đúng / sai / không / khác vectơ đã cho) trước khi chọn đáp án; đọc lại yêu cầu sau khi chọn.",
+    "ghi_chu": "Không tính là hổng kiến thức của đơn vị; chỉ gán khi chắc chắn (chọn khẳng định đúng trong câu hỏi 'sai')."
+   },
+   "97": {
+    "ten": "Lỗi đã phân loại nhưng hiếm gặp (đã ngưng theo dữ liệu)",
+    "mo_ta": "Mã lỗi này đã được phân dạng nhưng qua nhiều lần làm bài không học sinh nào mắc nên đã ngưng (quy tắc 30 lần, 03/12/2026). Khác .00: .00 là sai CHƯA phân loại nguyên nhân.",
+    "cach_sua": "Xem lại phần kiến thức của đơn vị theo đáp án đúng và lời giải của câu.",
+    "ghi_chu": "Chỉ gán tự động cho mã đã có đánh dấu ngung trong bảng mã lỗi; không dùng cho lỗi chưa phân loại (dùng .00)."
+   }
+  }
+ },
+ "L10_C8_B23_125": {
+  "trang_thai": "da_ma_hoa",
+  "ten_don_vi": "Đơn vị 125 (Bài 23): Giải thích được quy tắc cộng thông qua các ví dụ thực tiễn.",
+  "ma_nang_luc": [
+   "L10_C8_B23_TH125"
+  ],
+  "ma": {
+   "01": {
+    "loai": "KN",
+    "ten": "Dùng quy tắc nhân khi phải dùng quy tắc cộng",
+    "mo_ta": "Các phương án loại trừ nhau, chọn một phương án là xong việc nhưng lại nhân số cách.",
+    "cach_sua": "Chọn “phương án này HOẶC phương án kia”, xong một là xong việc thì cộng: $m + n$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "02": {
+    "loai": "TT",
+    "ten": "Phối hợp cộng và nhân không đúng cấu trúc",
+    "mo_ta": "Bài chỉ có một loại quy tắc nhưng viết biểu thức vừa cộng vừa nhân.",
+    "cach_sua": "Liệt kê các phương án. Nếu tất cả đều loại trừ nhau thì chỉ cộng: $a + b + c$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "03": {
+    "loai": "KN",
+    "ten": "Dùng luỹ thừa hoặc giai thừa thay cho quy tắc đếm",
+    "mo_ta": "Viết $a^b$ hoặc $a! + b!$ khi bài chỉ chọn một phần tử.",
+    "cach_sua": "Đếm số cách của từng phương án trước, rồi mới chọn phép cộng hay phép nhân.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   }
+  }
+ },
+ "L10_C8_B23_126": {
+  "trang_thai": "da_ma_hoa",
+  "ten_don_vi": "Đơn vị 126 (Bài 23): Giải thích được quy tắc nhân thông qua các ví dụ thực tiễn.",
+  "ma_nang_luc": [
+   "L10_C8_B23_TH126"
+  ],
+  "ma": {
+   "01": {
+    "loai": "KN",
+    "ten": "Dùng quy tắc cộng khi phải dùng quy tắc nhân",
+    "mo_ta": "Phải làm đủ các công đoạn mới xong việc nhưng lại cộng số cách.",
+    "cach_sua": "Phải làm “bước này RỒI bước kia” thì nhân: $m\\cdot n$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "02": {
+    "loai": "TT",
+    "ten": "Phối hợp cộng và nhân không đúng cấu trúc",
+    "mo_ta": "Bài gồm các công đoạn liên tiếp nhưng viết biểu thức vừa cộng vừa nhân.",
+    "cach_sua": "Ghi số cách của từng công đoạn rồi nhân tất cả: $a\\cdot b\\cdot c$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "03": {
+    "loai": "KN",
+    "ten": "Dùng luỹ thừa hoặc giai thừa thay cho quy tắc đếm",
+    "mo_ta": "Viết $a^b$ hoặc $a!\\cdot b!$ khi mỗi công đoạn chỉ chọn một phần tử.",
+    "cach_sua": "Mỗi công đoạn chọn một trong $a$ phần tử thì có $a$ cách, không phải $a!$ cách.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   }
+  }
+ },
+ "L10_C8_B23_127": {
+  "trang_thai": "da_ma_hoa",
+  "ten_don_vi": "Đơn vị 127 (Bài 23): Sử dụng được quy tắc cộng để giải bài toán đếm.",
+  "ma_nang_luc": [
+   "L10_C8_B23_TH127"
+  ],
+  "ma": {
+   "01": {
+    "loai": "KN",
+    "ten": "Nhân số cách của các phương án thay vì cộng",
+    "mo_ta": "Các phương án không có phần chung nhưng lấy tích.",
+    "cach_sua": "Mỗi cách chọn chỉ thuộc một phương án nên cộng số cách của các phương án.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "02": {
+    "loai": "TT",
+    "ten": "Bỏ sót một phương án",
+    "mo_ta": "Chỉ cộng số cách của một số phương án.",
+    "cach_sua": "Liệt kê đủ các phương án trước khi cộng, đánh dấu từng loại đã đếm.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "03": {
+    "loai": "TD",
+    "ten": "Lấy hiệu thay cho tổng",
+    "mo_ta": "Trừ số cách của hai phương án.",
+    "cach_sua": "Số cách tăng khi có thêm phương án, nên kết quả không thể nhỏ hơn số cách của từng phương án.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "04": {
+    "loai": "TD",
+    "ten": "Cộng thêm khi phải trừ (bài hỏi ngược)",
+    "mo_ta": "Biết tổng số cách và một phương án nhưng lại cộng hai số đó.",
+    "cach_sua": "Gọi số cần tìm là $x$, lập $a + x = $ tổng, rồi $x = $ tổng $- a$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "05": {
+    "loai": "DC",
+    "ten": "Lấy số đã cho làm đáp số",
+    "mo_ta": "Trả lời bằng số cách của phương án đã biết.",
+    "cach_sua": "Đọc lại câu hỏi: đề hỏi loại nào, số liệu đã cho là của loại nào.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "06": {
+    "loai": "DC",
+    "ten": "Đếm cặp khác loại khi đề hỏi cùng loại",
+    "mo_ta": "Lấy $a\\cdot b$, là số cách chọn mỗi loại một phần tử.",
+    "cach_sua": "“Cùng loại” gồm hai trường hợp: cùng loại thứ nhất hoặc cùng loại thứ hai, tức là $C_a^2 + C_b^2$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "07": {
+    "loai": "DK",
+    "ten": "Bỏ qua điều kiện cùng loại",
+    "mo_ta": "Chọn hai phần tử tuỳ ý trong tất cả: $C_{a+b}^2$.",
+    "cach_sua": "Gạch chân điều kiện của đề, kiểm tra từng trường hợp có thoả điều kiện không.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   }
+  }
+ },
+ "L10_C8_B23_128": {
+  "trang_thai": "da_ma_hoa",
+  "ten_don_vi": "Đơn vị 128 (Bài 23): Sử dụng được quy tắc nhân để giải bài toán đếm.",
+  "ma_nang_luc": [
+   "L10_C8_B23_TH128"
+  ],
+  "ma": {
+   "01": {
+    "loai": "KN",
+    "ten": "Cộng số cách của các công đoạn thay vì nhân",
+    "mo_ta": "Phải làm đủ các công đoạn nhưng lấy tổng.",
+    "cach_sua": "Làm lần lượt đủ các công đoạn thì nhân số cách.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "02": {
+    "loai": "TT",
+    "ten": "Nhân hai công đoạn rồi cộng công đoạn thứ ba",
+    "mo_ta": "Viết $a\\cdot b + c$ hoặc $a + b\\cdot c$.",
+    "cach_sua": "Công đoạn nào cũng phải làm nên nhân tất cả: $a\\cdot b\\cdot c$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "03": {
+    "loai": "TD",
+    "ten": "Trừ thay vì chia (bài hỏi ngược)",
+    "mo_ta": "Biết tích và một thừa số nhưng lấy hiệu.",
+    "cach_sua": "Từ $a\\cdot x = T$ suy ra $x = T : a$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "04": {
+    "loai": "DC",
+    "ten": "Lấy số đã cho làm đáp số",
+    "mo_ta": "Trả lời bằng số cách của công đoạn đã biết.",
+    "cach_sua": "Đọc lại câu hỏi: đề hỏi công đoạn nào.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "05": {
+    "loai": "CT",
+    "ten": "Đảo cơ số và số mũ",
+    "mo_ta": "Viết $d^k$ thay cho $k^d$.",
+    "cach_sua": "Có $d$ công đoạn, mỗi công đoạn $k$ cách: $k\\cdot k\\cdots k = k^d$ ($d$ thừa số).",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "06": {
+    "loai": "CT",
+    "ten": "Lấy số cách nhân với số công đoạn",
+    "mo_ta": "Viết $k\\cdot d$ thay cho $k^d$.",
+    "cach_sua": "Nhân các số cách với nhau, không nhân số cách với số công đoạn.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "07": {
+    "loai": "DK",
+    "ten": "Không cho lặp lại dù đề cho phép",
+    "mo_ta": "Giảm dần số cách ở mỗi công đoạn.",
+    "cach_sua": "Được phép lặp lại thì công đoạn nào cũng còn đủ $k$ cách.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "08": {
+    "loai": "DK",
+    "ten": "Quên chữ số đầu tiên phải khác $0$",
+    "mo_ta": "Cho chữ số đầu tiên nhận cả giá trị $0$.",
+    "cach_sua": "Số tự nhiên có nhiều chữ số không bắt đầu bằng $0$; xét chữ số đầu trước.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "09": {
+    "loai": "TT",
+    "ten": "Đếm thừa một chữ số ở giữa",
+    "mo_ta": "Nhân thừa một thừa số.",
+    "cach_sua": "Vẽ các ô trống ứng với từng chữ số và ghi số cách vào từng ô.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "10": {
+    "loai": "TT",
+    "ten": "Đếm thiếu một chữ số ở giữa",
+    "mo_ta": "Nhân thiếu một thừa số.",
+    "cach_sua": "Vẽ các ô trống ứng với từng chữ số và ghi số cách vào từng ô.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "11": {
+    "loai": "DK",
+    "ten": "Cho lặp lại khi đề yêu cầu khác nhau",
+    "mo_ta": "Viết $m^k$ dù các chữ số phải đôi một khác nhau.",
+    "cach_sua": "Khác nhau thì mỗi vị trí sau bớt đi một cách.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "12": {
+    "loai": "CT",
+    "ten": "Sắp thứ tự tất cả các chữ số đã cho",
+    "mo_ta": "Viết $m!$ dù số cần lập chỉ có $k$ chữ số.",
+    "cach_sua": "Chỉ chọn cho đúng $k$ vị trí.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   }
+  }
+ },
+ "L10_C8_B23_129": {
+  "trang_thai": "da_ma_hoa",
+  "ten_don_vi": "Đơn vị 129 (Bài 23): Sử dụng được sơ đồ hình cây trong các bài toán đếm đơn giản.",
+  "ma_nang_luc": [
+   "L10_C8_B23_TH129"
+  ],
+  "ma": {
+   "01": {
+    "loai": "KN",
+    "ten": "Cộng số nhánh của các tầng thay vì nhân",
+    "mo_ta": "Lấy tổng số cách của các tầng.",
+    "cach_sua": "Mỗi nhánh ở tầng trước toả ra đủ số nhánh của tầng sau nên nhân.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "02": {
+    "loai": "TT",
+    "ten": "Nhân ở một tầng, cộng ở tầng khác",
+    "mo_ta": "Viết $a\\cdot b + c$ hoặc $a + b\\cdot c$.",
+    "cach_sua": "Vẽ một nhánh đầy đủ từ gốc đến ngọn, tầng nào cũng nhân.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "03": {
+    "loai": "TT",
+    "ten": "Chỉ đếm số nhánh toả ra từ một nhánh",
+    "mo_ta": "Lấy số nhánh của riêng tầng cần xét, quên các nhánh ở tầng trước.",
+    "cach_sua": "Nhân với số nhánh đã có ở tầng ngay trước.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "04": {
+    "loai": "DC",
+    "ten": "Đếm nhầm tầng của sơ đồ",
+    "mo_ta": "Trả lời số nhánh của tầng khác với tầng đề hỏi.",
+    "cach_sua": "Đánh số các tầng trên sơ đồ rồi đếm đúng tầng được hỏi.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "05": {
+    "loai": "DK",
+    "ten": "Quên các nhánh dừng sớm",
+    "mo_ta": "Coi mọi nhánh đều kéo dài đến tầng cuối.",
+    "cach_sua": "Nhánh nào gặp điều kiện dừng thì không toả ra tiếp.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "06": {
+    "loai": "TT",
+    "ten": "Bỏ sót nhánh của sơ đồ",
+    "mo_ta": "Đếm thiếu một hoặc nhiều kết quả.",
+    "cach_sua": "Vẽ đủ sơ đồ, đi lần lượt từng nhánh từ trên xuống dưới.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "07": {
+    "loai": "KN",
+    "ten": "Đếm cả các điểm trung gian",
+    "mo_ta": "Cộng thêm số điểm ở tầng giữa.",
+    "cach_sua": "Mỗi cách đi ứng với một nhánh cuối, chỉ đếm các ngọn.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "08": {
+    "loai": "DK",
+    "ten": "Coi các nhánh toả ra đều nhau",
+    "mo_ta": "Nhân số điểm trung gian với số nhánh lớn nhất.",
+    "cach_sua": "Đọc số nhánh ở từng điểm trên hình rồi cộng.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "09": {
+    "loai": "KN",
+    "ten": "Nhân số nhánh của các điểm cùng tầng",
+    "mo_ta": "Lấy tích số nhánh toả ra từ các điểm trung gian.",
+    "cach_sua": "Đi qua điểm này HOẶC điểm kia nên cộng số nhánh.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   }
+  }
+ },
+ "L10_C8_B23_130": {
+  "trang_thai": "da_ma_hoa",
+  "ten_don_vi": "Đơn vị 130 (Bài 23): Vận dụng được quy tắc cộng và quy tắc nhân trong một số tình huống thực tiễn.",
+  "ma_nang_luc": [
+   "L10_C8_B23_VD130"
+  ],
+  "ma": {
+   "01": {
+    "loai": "KN",
+    "ten": "Chỉ dùng quy tắc cộng",
+    "mo_ta": "Cộng tất cả các số liệu.",
+    "cach_sua": "Tách bài thành các bước: phải làm đủ thì nhân, chọn một trong các hướng thì cộng.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "02": {
+    "loai": "KN",
+    "ten": "Chỉ dùng quy tắc nhân",
+    "mo_ta": "Nhân tất cả các số liệu.",
+    "cach_sua": "Hai phương án loại trừ nhau phải cộng trước khi nhân.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "03": {
+    "loai": "TT",
+    "ten": "Phối hợp cộng và nhân sai thứ tự",
+    "mo_ta": "Thiếu ngoặc hoặc ghép nhầm: $m\\cdot p + n$ thay cho $(m + n)\\cdot p$.",
+    "cach_sua": "Viết từng công đoạn ra một dòng, tính số cách của công đoạn rồi mới phối hợp.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "04": {
+    "loai": "DK",
+    "ten": "Bỏ qua điều kiện của đề",
+    "mo_ta": "Đếm tất cả các cách, kể cả cách không thoả điều kiện.",
+    "cach_sua": "Gạch chân điều kiện, thử một cách cụ thể xem có thoả không.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "05": {
+    "loai": "KN",
+    "ten": "Đếm lặp do kể thứ tự",
+    "mo_ta": "Mỗi cặp được đếm hai lần.",
+    "cach_sua": "Chọn cùng lúc thì không kể thứ tự.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "06": {
+    "loai": "DK",
+    "ten": "Quên loại các trường hợp không thoả mãn",
+    "mo_ta": "Lấy tổng số khả năng làm đáp số.",
+    "cach_sua": "Số cách cần tìm bằng tất cả trừ đi số cách không thoả mãn.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "07": {
+    "loai": "CT",
+    "ten": "Nhân số lần với số cách thay vì luỹ thừa",
+    "mo_ta": "Viết $2n$ thay cho $2^n$, $5k$ thay cho $k^2 + k^3$.",
+    "cach_sua": "Mỗi lần có $k$ cách, làm $n$ lần thì có $k^n$ cách.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "08": {
+    "loai": "DK",
+    "ten": "Không bớt lựa chọn đã dùng",
+    "mo_ta": "Lượt sau vẫn tính đủ số cách như lượt đầu.",
+    "cach_sua": "Không dùng lại thì lượt sau bớt đi một cách.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "09": {
+    "loai": "TT",
+    "ten": "Bỏ sót trường hợp",
+    "mo_ta": "Chỉ đếm một phần các trường hợp thoả mãn.",
+    "cach_sua": "Liệt kê các trường hợp trước khi đếm, trường hợp nào cũng phải có số cách.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "10": {
+    "loai": "TT",
+    "ten": "Dừng ở số cách của phần bù",
+    "mo_ta": "Lấy số cách không thoả mãn làm đáp số.",
+    "cach_sua": "Nhớ bước cuối: lấy tất cả trừ đi phần không thoả mãn.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "11": {
+    "loai": "DK",
+    "ten": "Hiểu “kề nhau khác nhau” thành “đôi một khác nhau”",
+    "mo_ta": "Giảm dần số cách ở mọi vị trí.",
+    "cach_sua": "Chỉ cần khác vị trí ngay trước nên mỗi vị trí sau có $k - 1$ cách.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "12": {
+    "loai": "DK",
+    "ten": "Áp điều kiện cho cả vị trí đầu tiên",
+    "mo_ta": "Cho vị trí đầu cũng chỉ có $k - 1$ cách.",
+    "cach_sua": "Vị trí đầu chưa có vị trí nào đứng trước nên có đủ $k$ cách.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "13": {
+    "loai": "DK",
+    "ten": "Quên chữ số đầu tiên phải khác $0$",
+    "mo_ta": "Đếm cả các dãy bắt đầu bằng $0$.",
+    "cach_sua": "Xét chữ số đầu tiên trước, loại chữ số $0$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "14": {
+    "loai": "DK",
+    "ten": "Không tách riêng trường hợp tận cùng là $0$",
+    "mo_ta": "Coi chữ số tận cùng $0$ và khác $0$ có số cách như nhau.",
+    "cach_sua": "Tận cùng $0$ thì chữ số đầu không bị ràng buộc thêm; tách hai trường hợp rồi cộng.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "15": {
+    "loai": "DK",
+    "ten": "Cho lặp lại khi đề yêu cầu khác nhau",
+    "mo_ta": "Không bớt các chữ số đã dùng.",
+    "cach_sua": "Khác nhau thì mỗi vị trí sau bớt đi một cách.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "16": {
+    "loai": "DK",
+    "ten": "Xét sai quan hệ lớn hơn, nhỏ hơn giữa hai chữ số",
+    "mo_ta": "Đếm nhầm sang quan hệ ngược lại, hoặc xét sai chữ số $0$.",
+    "cach_sua": "Với mỗi chữ số hàng chục, viết ra các chữ số hàng đơn vị thoả mãn rồi cộng.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   }
+  }
+ },
+ "L10_C8_B24_131": {
+  "trang_thai": "da_ma_hoa",
+  "ten_don_vi": "Đơn vị 131 (Bài 24): Nhận biết được khái niệm hoán vị.",
+  "ma_nang_luc": [
+   "L10_C8_B24_NB131"
+  ],
+  "ma": {
+   "01": {
+    "loai": "CT",
+    "ten": "Nhầm số phần tử của hoán vị",
+    "mo_ta": "Viết $(n-1)!$ thay cho $n!$.",
+    "cach_sua": "$P_n = n! = n(n-1)\\cdots 2\\cdot 1$: có $n$ thừa số.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "02": {
+    "loai": "KN",
+    "ten": "Dùng luỹ thừa thay cho giai thừa",
+    "mo_ta": "Viết $n^n$ hoặc $n^2$, coi các phần tử được lặp lại.",
+    "cach_sua": "Phần tử đã xếp thì không xếp lại nên số cách giảm dần: $n(n-1)\\cdots 1$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "03": {
+    "loai": "KN",
+    "ten": "Nhầm số hoán vị với số tập con",
+    "mo_ta": "Viết $2^n$.",
+    "cach_sua": "$2^n$ là số tập con; hoán vị là sắp thứ tự tất cả $n$ phần tử.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "04": {
+    "loai": "KN",
+    "ten": "Nhầm hoán vị với chỉnh hợp, tổ hợp",
+    "mo_ta": "Chỉ lấy một số phần tử thay vì tất cả.",
+    "cach_sua": "Hoán vị dùng TẤT CẢ $n$ phần tử.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "05": {
+    "loai": "TT",
+    "ten": "Chỉ sắp thứ tự trong từng nhóm",
+    "mo_ta": "Viết $a! + b!$ hoặc $a!\\cdot b!$ khi xếp chung tất cả.",
+    "cach_sua": "Các phần tử xếp chung một hàng thì đếm trên tổng số $a + b$ phần tử.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   }
+  }
+ },
+ "L10_C8_B24_132": {
+  "trang_thai": "da_ma_hoa",
+  "ten_don_vi": "Đơn vị 132 (Bài 24): Nhận biết được khái niệm chỉnh hợp.",
+  "ma_nang_luc": [
+   "L10_C8_B24_NB132"
+  ],
+  "ma": {
+   "01": {
+    "loai": "KN",
+    "ten": "Nhầm chỉnh hợp với tổ hợp",
+    "mo_ta": "Có kể thứ tự nhưng dùng $C_n^k$.",
+    "cach_sua": "Đổi thứ tự mà ra cách khác thì dùng chỉnh hợp $A_n^k$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "02": {
+    "loai": "KN",
+    "ten": "Nhầm chỉnh hợp với hoán vị",
+    "mo_ta": "Viết $n!$ hoặc $k!$.",
+    "cach_sua": "Hoán vị sắp tất cả; chỉnh hợp chọn $k$ phần tử rồi sắp thứ tự.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "03": {
+    "loai": "KN",
+    "ten": "Dùng luỹ thừa thay cho chỉnh hợp",
+    "mo_ta": "Viết $n^k$ hoặc $k^n$, coi các phần tử được lặp lại.",
+    "cach_sua": "Các phần tử khác nhau thì số cách giảm dần: $n(n-1)\\cdots(n-k+1)$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "04": {
+    "loai": "CT",
+    "ten": "Nhớ sai mẫu số của công thức",
+    "mo_ta": "Viết $\\dfrac{n!}{k!}$ thay cho $\\dfrac{n!}{(n-k)!}$.",
+    "cach_sua": "Thử với số nhỏ: $A_4^1 = \\dfrac{4!}{3!} = 4$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "05": {
+    "loai": "CT",
+    "ten": "Chỉ viết phần mẫu, thiếu tử số $n!$",
+    "mo_ta": "Viết $(n-k)!$ hoặc $k!(n-k)!$.",
+    "cach_sua": "$A_n^k = \\dfrac{n!}{(n-k)!}$: tử số luôn là $n!$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   }
+  }
+ },
+ "L10_C8_B24_133": {
+  "trang_thai": "da_ma_hoa",
+  "ten_don_vi": "Đơn vị 133 (Bài 24): Nhận biết được khái niệm tổ hợp.",
+  "ma_nang_luc": [
+   "L10_C8_B24_NB133"
+  ],
+  "ma": {
+   "01": {
+    "loai": "KN",
+    "ten": "Nhầm tổ hợp với chỉnh hợp",
+    "mo_ta": "Không kể thứ tự nhưng dùng $A_n^k$.",
+    "cach_sua": "Đổi thứ tự mà vẫn là cách cũ thì dùng tổ hợp $C_n^k$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "02": {
+    "loai": "KN",
+    "ten": "Nhầm tổ hợp với hoán vị",
+    "mo_ta": "Viết $n!$ hoặc $k!$.",
+    "cach_sua": "Hoán vị sắp thứ tự tất cả; tổ hợp chỉ chọn ra $k$ phần tử.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "03": {
+    "loai": "KN",
+    "ten": "Dùng luỹ thừa thay cho tổ hợp",
+    "mo_ta": "Viết $n^k$ hoặc $k^n$.",
+    "cach_sua": "Chọn cùng lúc $k$ phần tử khác nhau thì dùng $C_n^k$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "04": {
+    "loai": "CT",
+    "ten": "Nhớ thiếu một thừa số ở mẫu",
+    "mo_ta": "Viết $\\dfrac{n!}{k!}$.",
+    "cach_sua": "$C_n^k = \\dfrac{n!}{k!(n-k)!}$: mẫu có hai giai thừa, $k + (n-k) = n$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "05": {
+    "loai": "CT",
+    "ten": "Viết sai tử số của công thức",
+    "mo_ta": "Viết $k!(n-k)!$ hoặc $\\dfrac{(n-k)!}{k!}$.",
+    "cach_sua": "$C_n^k = \\dfrac{n!}{k!(n-k)!}$: tử số luôn là $n!$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   }
+  }
+ },
+ "L10_C8_B24_134": {
+  "trang_thai": "da_ma_hoa",
+  "ten_don_vi": "Đơn vị 134 (Bài 24): Tính được số các hoán vị, chỉnh hợp, tổ hợp bằng công thức.",
+  "ma_nang_luc": [
+   "L10_C8_B24_TH134"
+  ],
+  "ma": {
+   "01": {
+    "loai": "CT",
+    "ten": "Dùng công thức chỉnh hợp để tính tổ hợp",
+    "mo_ta": "Quên chia cho $k!$.",
+    "cach_sua": "$C_n^k = \\dfrac{A_n^k}{k!}$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "02": {
+    "loai": "CT",
+    "ten": "Dùng công thức tổ hợp để tính chỉnh hợp",
+    "mo_ta": "Chia thừa cho $k!$.",
+    "cach_sua": "$A_n^k = \\dfrac{n!}{(n-k)!}$, mẫu không có $k!$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "03": {
+    "loai": "KN",
+    "ten": "Nhầm kí hiệu hoán vị với chỉnh hợp, tổ hợp",
+    "mo_ta": "Tính $P$ khi đề hỏi $A$, $C$ hoặc ngược lại.",
+    "cach_sua": "$P_n = n!$; $A_n^k$ có kể thứ tự; $C_n^k$ không kể thứ tự.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "04": {
+    "loai": "CT",
+    "ten": "Nhầm $k$ với $n - k$",
+    "mo_ta": "Tính $A_n^{n-k}$ thay cho $A_n^k$.",
+    "cach_sua": "$A_n^k$ là tích của $k$ thừa số giảm dần, bắt đầu từ $n$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "05": {
+    "loai": "TD",
+    "ten": "Tính giai thừa của số khác",
+    "mo_ta": "Thay sai số vào $n!$.",
+    "cach_sua": "Viết đủ tích $n(n-1)\\cdots 2\\cdot 1$ rồi tính.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "06": {
+    "loai": "TD",
+    "ten": "Nhân hai số hạng thay vì cộng",
+    "mo_ta": "Biểu thức là tổng nhưng lấy tích.",
+    "cach_sua": "Đọc lại dấu phép tính nối hai số hạng.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "07": {
+    "loai": "TT",
+    "ten": "Chỉ tính một số hạng của biểu thức",
+    "mo_ta": "Quên cộng số hạng còn lại.",
+    "cach_sua": "Tính riêng từng số hạng, ghi kết quả rồi cộng.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "08": {
+    "loai": "DC",
+    "ten": "Tính $C_n^k$ với $k$ đã cho ở giả thiết",
+    "mo_ta": "Dùng lại chỉ số trong giả thiết thay cho chỉ số đề hỏi.",
+    "cach_sua": "Giả thiết chỉ dùng để tìm $n$; sau đó thay $k$ của câu hỏi.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "09": {
+    "loai": "TD",
+    "ten": "Tìm sai $n$ từ $C_n^a = C_n^b$",
+    "mo_ta": "Lấy $n$ lệch một đơn vị.",
+    "cach_sua": "$a \\ne b$ thì $n = a + b$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "10": {
+    "loai": "CT",
+    "ten": "Tính tổ hợp bằng tích $n\\cdot k$",
+    "mo_ta": "Lấy $n$ nhân $k$.",
+    "cach_sua": "$C_n^k = \\dfrac{n!}{k!(n-k)!}$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   }
+  }
+ },
+ "L10_C8_B24_135": {
+  "trang_thai": "da_ma_hoa",
+  "ten_don_vi": "Đơn vị 135 (Bài 24): Tính được số các hoán vị bằng máy tính cầm tay.",
+  "ma_nang_luc": [
+   "L10_C8_B24_TH135"
+  ],
+  "ma": {
+   "01": {
+    "loai": "TD",
+    "ten": "Bấm giai thừa của số nhỏ hơn một đơn vị",
+    "mo_ta": "Tính $(n-1)!$.",
+    "cach_sua": "Nhập đúng $n$ rồi bấm phím $x!$; $P_n = n!$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "02": {
+    "loai": "KN",
+    "ten": "Bấm bình phương thay cho giai thừa",
+    "mo_ta": "Tính $n^2$.",
+    "cach_sua": "Dùng phím $x!$, không dùng phím $x^2$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   }
+  }
+ },
+ "L10_C8_B24_136": {
+  "trang_thai": "da_ma_hoa",
+  "ten_don_vi": "Đơn vị 136 (Bài 24): Tính được số các chỉnh hợp bằng máy tính cầm tay.",
+  "ma_nang_luc": [
+   "L10_C8_B24_TH136"
+  ],
+  "ma": {
+   "01": {
+    "loai": "KN",
+    "ten": "Bấm nhầm phím $nCr$ khi tính chỉnh hợp",
+    "mo_ta": "Ra kết quả của $C_n^k$.",
+    "cach_sua": "Chỉnh hợp dùng phím $nPr$ (P là permutation).",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "02": {
+    "loai": "KN",
+    "ten": "Bấm phím $x!$ khi tính chỉnh hợp",
+    "mo_ta": "Ra kết quả của $n!$.",
+    "cach_sua": "Nhập $n$, bấm $nPr$, rồi nhập $k$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   }
+  }
+ },
+ "L10_C8_B24_137": {
+  "trang_thai": "da_ma_hoa",
+  "ten_don_vi": "Đơn vị 137 (Bài 24): Tính được số các tổ hợp bằng máy tính cầm tay.",
+  "ma_nang_luc": [
+   "L10_C8_B24_TH137"
+  ],
+  "ma": {
+   "01": {
+    "loai": "KN",
+    "ten": "Bấm nhầm phím $nPr$ khi tính tổ hợp",
+    "mo_ta": "Ra kết quả của $A_n^k$.",
+    "cach_sua": "Tổ hợp dùng phím $nCr$ (C là combination).",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "02": {
+    "loai": "KN",
+    "ten": "Bấm phím $x!$ khi tính tổ hợp",
+    "mo_ta": "Ra kết quả của $n!$.",
+    "cach_sua": "Nhập $n$, bấm $nCr$, rồi nhập $k$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   }
+  }
+ },
+ "L10_C8_B24_138": {
+  "trang_thai": "da_ma_hoa",
+  "ten_don_vi": "Đơn vị 138 (Bài 24): Vận dụng được kiến thức về hoán vị, chỉnh hợp, tổ hợp vào giải các bài toán đếm trong các tình huống thực tiễn.",
+  "ma_nang_luc": [
+   "L10_C8_B24_VD138"
+  ],
+  "ma": {
+   "01": {
+    "loai": "KN",
+    "ten": "Dùng tổ hợp khi có kể thứ tự",
+    "mo_ta": "Các vai trò khác nhau nhưng dùng $C_n^k$.",
+    "cach_sua": "Hỏi: đổi chỗ hai phần tử có ra cách khác không? Có thì dùng $A_n^k$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "02": {
+    "loai": "KN",
+    "ten": "Dùng chỉnh hợp khi không kể thứ tự",
+    "mo_ta": "Các phần tử có vai trò như nhau nhưng dùng $A_n^k$.",
+    "cach_sua": "Hỏi: đổi chỗ hai phần tử có ra cách khác không? Không thì dùng $C_n^k$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "03": {
+    "loai": "DK",
+    "ten": "Cho lặp lại phần tử đã chọn",
+    "mo_ta": "Dùng luỹ thừa $n^k$, $n^2$, $2^n$.",
+    "cach_sua": "Mỗi phần tử chỉ được chọn một lần nên số cách giảm dần.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "04": {
+    "loai": "CT",
+    "ten": "Lấy số phần tử nhân với số cần chọn",
+    "mo_ta": "Viết $n\\cdot k$.",
+    "cach_sua": "Chọn $k$ trong $n$ phần tử là $C_n^k$ hoặc $A_n^k$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "05": {
+    "loai": "TT",
+    "ten": "Quên sắp thứ tự trong khối",
+    "mo_ta": "Buộc thành một khối nhưng không hoán vị các phần tử trong khối.",
+    "cach_sua": "Số cách bằng (số cách xếp các khối) nhân (số cách xếp trong khối).",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "06": {
+    "loai": "CT",
+    "ten": "Nhầm số phần tử của hoán vị",
+    "mo_ta": "Tính $(n-1)!$ thay cho $n!$.",
+    "cach_sua": "Đếm lại số phần tử được sắp thứ tự.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "07": {
+    "loai": "KN",
+    "ten": "Cộng thay vì nhân khi chọn ở hai nhóm",
+    "mo_ta": "Phải chọn ở cả hai nhóm nhưng lấy tổng.",
+    "cach_sua": "Chọn nhóm này RỒI chọn nhóm kia thì nhân.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "08": {
+    "loai": "DK",
+    "ten": "Bỏ qua điều kiện, chọn tuỳ ý",
+    "mo_ta": "Lấy tổng số cách chọn làm đáp số.",
+    "cach_sua": "Gạch chân điều kiện, trừ đi các cách không thoả mãn.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "09": {
+    "loai": "TT",
+    "ten": "Chọn trước một phần tử rồi chọn tuỳ ý nên đếm lặp",
+    "mo_ta": "“Ít nhất một”: chọn một phần tử rồi chọn các phần tử còn lại bất kì.",
+    "cach_sua": "Dùng phần bù: tất cả trừ đi trường hợp không có phần tử nào.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "10": {
+    "loai": "DK",
+    "ten": "Hiểu “ít nhất một” là “đúng một”",
+    "mo_ta": "Chỉ đếm trường hợp có đúng một phần tử.",
+    "cach_sua": "“Ít nhất một” gồm một, hai, ... phần tử.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "11": {
+    "loai": "TT",
+    "ten": "Lấy số cách phải loại làm đáp số",
+    "mo_ta": "Dừng ở số cách của trường hợp không thoả mãn.",
+    "cach_sua": "Nhớ bước cuối: tất cả trừ đi phần không thoả mãn.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "12": {
+    "loai": "DK",
+    "ten": "Loại thiếu một trường hợp",
+    "mo_ta": "“Có cả hai loại” nhưng chỉ loại trường hợp toàn một loại.",
+    "cach_sua": "Loại cả hai: toàn loại thứ nhất và toàn loại thứ hai.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "13": {
+    "loai": "DK",
+    "ten": "Quên trừ số cạnh khi đếm đường chéo",
+    "mo_ta": "Lấy $C_n^2$ là số đoạn nối hai đỉnh.",
+    "cach_sua": "Số đường chéo là $C_n^2 - n$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "14": {
+    "loai": "CT",
+    "ten": "Quên chia đôi",
+    "mo_ta": "Lấy $n(n-3)$.",
+    "cach_sua": "Mỗi đường chéo nối hai đỉnh nên được đếm hai lần: $\\dfrac{n(n-3)}{2}$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "15": {
+    "loai": "DC",
+    "ten": "Trả lời số đường chéo xuất phát từ một đỉnh",
+    "mo_ta": "Lấy $n - 3$ thay cho $n$.",
+    "cach_sua": "Đọc lại câu hỏi: đề hỏi số cạnh (số đỉnh) của đa giác.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "16": {
+    "loai": "DK",
+    "ten": "Quên loại các bộ ba điểm thẳng hàng",
+    "mo_ta": "Lấy tất cả các cách chọn ba điểm.",
+    "cach_sua": "Ba điểm thẳng hàng không tạo thành tam giác, phải trừ đi.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "17": {
+    "loai": "TT",
+    "ten": "Bỏ sót các tam giác có hai đỉnh trên cùng một đường",
+    "mo_ta": "Chỉ đếm một loại tam giác.",
+    "cach_sua": "Chia trường hợp theo số đỉnh nằm trên mỗi đường.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "18": {
+    "loai": "TT",
+    "ten": "Chỉ đếm các hình nhỏ nhất",
+    "mo_ta": "Đếm số ô, bỏ qua hình ghép từ nhiều ô.",
+    "cach_sua": "Mỗi hình ứng với cách chọn hai đường ngang và hai đường dọc.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "19": {
+    "loai": "KN",
+    "ten": "Chọn mỗi họ một đường thẳng",
+    "mo_ta": "Lấy tích số đường của hai họ.",
+    "cach_sua": "Hình bình hành có hai cặp cạnh song song nên mỗi họ phải chọn hai đường.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "20": {
+    "loai": "DC",
+    "ten": "Nhầm số đường kẻ với số hàng, số cột",
+    "mo_ta": "Chọn hai trong $p$ thay vì hai trong $p + 1$ đường.",
+    "cach_sua": "$p$ hàng ô vuông có $p + 1$ đường kẻ ngang.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "21": {
+    "loai": "TT",
+    "ten": "Quên phân vai trò sau khi chọn",
+    "mo_ta": "Chọn đủ người nhưng không nhân số cách phân vai trò.",
+    "cach_sua": "Chọn xong còn phải phân hai vai trò: nhân thêm $2$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "22": {
+    "loai": "KN",
+    "ten": "Nhân số cách của hai trường hợp loại trừ nhau",
+    "mo_ta": "Cùng loại thứ nhất hoặc cùng loại thứ hai nhưng lấy tích.",
+    "cach_sua": "Hai trường hợp không xảy ra cùng lúc nên cộng.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "23": {
+    "loai": "DC",
+    "ten": "Đếm cặp khác loại khi đề hỏi cùng loại",
+    "mo_ta": "Lấy $a\\cdot b$.",
+    "cach_sua": "Cùng loại: $C_a^2 + C_b^2$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "24": {
+    "loai": "DK",
+    "ten": "Quên coi khối là một phần tử",
+    "mo_ta": "Xếp các phần tử còn lại và xếp trong khối nhưng không xếp vị trí của khối.",
+    "cach_sua": "Có $a$ phần tử và $1$ khối thì xếp $a + 1$ đối tượng.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   }
+  }
+ },
+ "L10_C8_B25_139": {
+  "trang_thai": "da_ma_hoa",
+  "ten_don_vi": "Đơn vị 139 (Bài 25): Khai triển được nhị thức Newton (a + b)^n với số mũ n = 4.",
+  "ma_nang_luc": [
+   "L10_C8_B25_TH139"
+  ],
+  "ma": {
+   "01": {
+    "loai": "CT",
+    "ten": "Quên nâng hệ số lên luỹ thừa",
+    "mo_ta": "Nhân hệ số một lần thay vì $a^k$.",
+    "cach_sua": "Số hạng thứ $k + 1$ là $C_n^k x^{n-k}a^k$: $a$ có số mũ $k$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "02": {
+    "loai": "CT",
+    "ten": "Quên hệ số tổ hợp $C_n^k$",
+    "mo_ta": "Chỉ lấy các luỹ thừa.",
+    "cach_sua": "Hệ số bằng $C_n^k$ nhân luỹ thừa của hai số hạng.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "03": {
+    "loai": "TD",
+    "ten": "Sai dấu của luỹ thừa số âm",
+    "mo_ta": "Đảo dấu các số hạng.",
+    "cach_sua": "Viết số âm trong ngoặc: $(-a)^k$ dương khi $k$ chẵn, âm khi $k$ lẻ.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "04": {
+    "loai": "CT",
+    "ten": "Đổi chỗ hai số mũ",
+    "mo_ta": "Viết $a^k b^{n-k}$ thay cho $a^{n-k}b^k$.",
+    "cach_sua": "Số hạng chứa $x^k$ thì phần chứa $x$ có số mũ $k$, phần còn lại $n - k$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "05": {
+    "loai": "CT",
+    "ten": "Quên luỹ thừa của số hạng còn lại",
+    "mo_ta": "Chỉ nhân hệ số tổ hợp với một phần, thiếu $a^{n-k}$ hoặc $b^k$.",
+    "cach_sua": "Viết đủ ba thừa số $C_n^k\\cdot a^{n-k}\\cdot b^k$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "06": {
+    "loai": "KN",
+    "ten": "Nhầm số số hạng với số mũ",
+    "mo_ta": "Cho rằng khai triển mũ $n$ có $n$ số hạng.",
+    "cach_sua": "$k$ chạy từ $0$ đến $n$ nên có $n + 1$ số hạng, số mũ lớn nhất là $n$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "07": {
+    "loai": "CT",
+    "ten": "Viết sai số mũ ứng với $C_n^k$",
+    "mo_ta": "Đúng hệ số tổ hợp nhưng sai số mũ của $a$, $b$.",
+    "cach_sua": "Trong $C_n^k a^{n-k}b^k$, số mũ của $b$ bằng $k$, tổng hai số mũ bằng $n$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "08": {
+    "loai": "DC",
+    "ten": "Xác định sai vị trí số hạng đứng giữa",
+    "mo_ta": "Lấy số hạng đứng trước hoặc sau.",
+    "cach_sua": "Đánh số các số hạng từ $1$ đến $n + 1$ rồi tìm số hạng ở giữa.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "09": {
+    "loai": "DK",
+    "ten": "Bỏ sót một trong hai số hạng đứng giữa",
+    "mo_ta": "Khai triển có số số hạng chẵn nhưng chỉ nêu một số hạng.",
+    "cach_sua": "$n = 5$ có $6$ số hạng nên có hai số hạng ở giữa.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "10": {
+    "loai": "KN",
+    "ten": "Dùng chỉnh hợp thay cho tổ hợp",
+    "mo_ta": "Viết $A_n^k$ trong số hạng tổng quát.",
+    "cach_sua": "Hệ số trong nhị thức Newton là $C_n^k$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "11": {
+    "loai": "CT",
+    "ten": "Nhân với số mũ thay vì luỹ thừa",
+    "mo_ta": "Viết $n\\cdot c$ thay cho $c^n$.",
+    "cach_sua": "$c^n = c\\cdot c\\cdots c$ ($n$ thừa số).",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "12": {
+    "loai": "TD",
+    "ten": "So sánh sai hai hệ số",
+    "mo_ta": "Tính hoặc xét dấu sai nên so sánh ngược.",
+    "cach_sua": "Tính cụ thể từng hệ số, chú ý số âm nhỏ hơn số dương.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "13": {
+    "loai": "DC",
+    "ten": "Cộng tất cả các hệ số thay vì hai hệ số đề hỏi",
+    "mo_ta": "Lấy tổng tất cả các hệ số.",
+    "cach_sua": "Gạch chân đúng các hệ số được hỏi.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "14": {
+    "loai": "TD",
+    "ten": "Không xét dấu của luỹ thừa số âm",
+    "mo_ta": "Đếm sai số hệ số âm.",
+    "cach_sua": "$(-d)^k$ âm khi $k$ lẻ, nên các hệ số đan dấu.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   }
+  }
+ },
+ "L10_C8_B25_140": {
+  "trang_thai": "da_ma_hoa",
+  "ten_don_vi": "Đơn vị 140 (Bài 25): Khai triển được nhị thức Newton (a + b)^n với số mũ n = 5.",
+  "ma_nang_luc": [
+   "L10_C8_B25_TH140"
+  ],
+  "ma": {
+   "01": {
+    "loai": "CT",
+    "ten": "Quên nâng hệ số lên luỹ thừa",
+    "mo_ta": "Nhân hệ số một lần thay vì $a^k$.",
+    "cach_sua": "Số hạng thứ $k + 1$ là $C_n^k x^{n-k}a^k$: $a$ có số mũ $k$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "02": {
+    "loai": "CT",
+    "ten": "Quên hệ số tổ hợp $C_n^k$",
+    "mo_ta": "Chỉ lấy các luỹ thừa.",
+    "cach_sua": "Hệ số bằng $C_n^k$ nhân luỹ thừa của hai số hạng.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "03": {
+    "loai": "TD",
+    "ten": "Sai dấu của luỹ thừa số âm",
+    "mo_ta": "Đảo dấu các số hạng.",
+    "cach_sua": "Viết số âm trong ngoặc: $(-a)^k$ dương khi $k$ chẵn, âm khi $k$ lẻ.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "04": {
+    "loai": "CT",
+    "ten": "Đổi chỗ hai số mũ",
+    "mo_ta": "Viết $a^k b^{n-k}$ thay cho $a^{n-k}b^k$.",
+    "cach_sua": "Số hạng chứa $x^k$ thì phần chứa $x$ có số mũ $k$, phần còn lại $n - k$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "05": {
+    "loai": "CT",
+    "ten": "Quên luỹ thừa của số hạng còn lại",
+    "mo_ta": "Chỉ nhân hệ số tổ hợp với một phần, thiếu $a^{n-k}$ hoặc $b^k$.",
+    "cach_sua": "Viết đủ ba thừa số $C_n^k\\cdot a^{n-k}\\cdot b^k$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "06": {
+    "loai": "KN",
+    "ten": "Nhầm số số hạng với số mũ",
+    "mo_ta": "Cho rằng khai triển mũ $n$ có $n$ số hạng.",
+    "cach_sua": "$k$ chạy từ $0$ đến $n$ nên có $n + 1$ số hạng, số mũ lớn nhất là $n$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "10": {
+    "loai": "KN",
+    "ten": "Dùng chỉnh hợp thay cho tổ hợp",
+    "mo_ta": "Viết $A_n^k$ trong số hạng tổng quát.",
+    "cach_sua": "Hệ số trong nhị thức Newton là $C_n^k$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "11": {
+    "loai": "CT",
+    "ten": "Nhân với số mũ thay vì luỹ thừa",
+    "mo_ta": "Viết $n\\cdot c$ thay cho $c^n$.",
+    "cach_sua": "$c^n = c\\cdot c\\cdots c$ ($n$ thừa số).",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "12": {
+    "loai": "TD",
+    "ten": "So sánh sai hai hệ số",
+    "mo_ta": "Tính hoặc xét dấu sai nên so sánh ngược.",
+    "cach_sua": "Tính cụ thể từng hệ số, chú ý số âm nhỏ hơn số dương.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "13": {
+    "loai": "DC",
+    "ten": "Cộng tất cả các hệ số thay vì hai hệ số đề hỏi",
+    "mo_ta": "Lấy tổng tất cả các hệ số.",
+    "cach_sua": "Gạch chân đúng các hệ số được hỏi.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "14": {
+    "loai": "TD",
+    "ten": "Không xét dấu của luỹ thừa số âm",
+    "mo_ta": "Đếm sai số hệ số âm.",
+    "cach_sua": "$(-d)^k$ âm khi $k$ lẻ, nên các hệ số đan dấu.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   }
+  }
+ },
+ "L10_C8_B25_141": {
+  "trang_thai": "da_ma_hoa",
+  "ten_don_vi": "Đơn vị 141 (Bài 25): Tìm được hệ số của x^k trong khai triển nhị thức Newton (a + b)^n.",
+  "ma_nang_luc": [
+   "L10_C8_B25_VD141"
+  ],
+  "ma": {
+   "01": {
+    "loai": "CT",
+    "ten": "Quên hệ số tổ hợp $C_n^k$",
+    "mo_ta": "Chỉ lấy tích các luỹ thừa.",
+    "cach_sua": "Hệ số bằng $C_n^k$ nhân luỹ thừa của hai hệ số.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "02": {
+    "loai": "TT",
+    "ten": "Chỉ tính hệ số của một nhị thức",
+    "mo_ta": "Biểu thức có hai khai triển nhưng chỉ lấy một.",
+    "cach_sua": "Tính hệ số trong từng khai triển rồi cộng hoặc trừ.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "03": {
+    "loai": "DC",
+    "ten": "Lấy tổng tất cả các hệ số khi đề chỉ hỏi bậc chẵn hoặc bậc lẻ",
+    "mo_ta": "Trả lời bằng $P(1)$.",
+    "cach_sua": "Bậc chẵn: $\\dfrac{P(1) + P(-1)}{2}$; bậc lẻ: $\\dfrac{P(1) - P(-1)}{2}$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "04": {
+    "loai": "TT",
+    "ten": "Bỏ sót một tích khi nhân thêm đa thức",
+    "mo_ta": "Chỉ nhân một số hạng của đa thức bậc nhất.",
+    "cach_sua": "$x^k$ có được từ hai tích: hằng số nhân $x^k$, và $x$ nhân $x^{k-1}$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "05": {
+    "loai": "TT",
+    "ten": "Ghép sai bậc khi nhân thêm đa thức",
+    "mo_ta": "Đổi chỗ hai hệ số cần nhân.",
+    "cach_sua": "$x$ nhân với số hạng bậc $k - 1$; hằng số nhân với số hạng bậc $k$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "06": {
+    "loai": "TT",
+    "ten": "Dừng ở $a^k$, chưa tìm $a$",
+    "mo_ta": "Lấy $a^k$ làm đáp số.",
+    "cach_sua": "Từ $a^k = m$ phải lấy căn bậc $k$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "07": {
+    "loai": "CT",
+    "ten": "Chỉ lấy hệ số tổ hợp",
+    "mo_ta": "Bỏ qua luỹ thừa của các hệ số trong nhị thức.",
+    "cach_sua": "Viết đủ $C_n^k\\cdot a^{n-k}\\cdot b^k$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "08": {
+    "loai": "CT",
+    "ten": "Đổi chỗ hai số mũ",
+    "mo_ta": "Viết số mũ của số hạng này cho số hạng kia.",
+    "cach_sua": "$(x^2)^j = x^{2j}$: tìm $j$ trước, số hạng kia có số mũ $n - j$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "09": {
+    "loai": "TT",
+    "ten": "Thay $x = -1$ khi tính tổng các hệ số",
+    "mo_ta": "Tính $P(-1)$.",
+    "cach_sua": "Tổng tất cả các hệ số là $P(1)$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "10": {
+    "loai": "CT",
+    "ten": "Lấy $2^n$ làm tổng các hệ số",
+    "mo_ta": "Chỉ cộng các $C_n^k$.",
+    "cach_sua": "$2^n$ là tổng các $C_n^k$; tổng các hệ số của $P(x)$ là $P(1)$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "11": {
+    "loai": "CT",
+    "ten": "Coi $(c + d)^n = c^n + d^n$",
+    "mo_ta": "Luỹ thừa từng số hạng rồi cộng.",
+    "cach_sua": "Tính trong ngoặc trước, sau đó mới luỹ thừa.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "12": {
+    "loai": "CT",
+    "ten": "Nhân với $n$ thay vì luỹ thừa",
+    "mo_ta": "Tính $(c + d)\\cdot n$.",
+    "cach_sua": "$(c + d)^n$ là tích của $n$ thừa số bằng nhau.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   },
+   "13": {
+    "loai": "DC",
+    "ten": "Nhầm các hệ số bậc chẵn với bậc lẻ",
+    "mo_ta": "Tính tổng của nhóm còn lại.",
+    "cach_sua": "Bậc chẵn (kể cả hệ số tự do): $\\dfrac{P(1) + P(-1)}{2}$; bậc lẻ: $\\dfrac{P(1) - P(-1)}{2}$.",
+    "bai_bo_tro": [],
+    "ngoai_yccd": false
+   }
+  }
+ }
+}

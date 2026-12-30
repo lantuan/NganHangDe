@@ -1,3 +1,5 @@
+%% BAN CHUAN DUY NHAT cua co Lan (30/12/2026): ex_test 3.3.4 + bt + khoa loi + sua ngat dong + lenh cu.
+%% Khong sua rieng tung ban sao: sua ban goc trong TronDe/latex roi chay DongBo_ExTest.
 \ProvidesPackage{ex_test_en}[2026/7/18 for Ex_test version 3.3.4, Tran Anh Tuan and Duong Phuoc Sang]
 \RequirePackage{iftex}
 \ifPDFTeX\RequirePackage[utf8]{vietnam}\fi
@@ -251,7 +253,7 @@
 					\labelex\gdef\labelex{}%
 					\gdef\extest@loigiai@tcb{0}%
 					\ifInTcolorbox\ifdefined\endbox\ifx\endbox\empty\else\endgroup\endbox\gdef\endbox{}\begingroup\def\@currenvir{loigiai}\gdef\extest@loigiai@tcb{1}\fi\fi\fi%
-					\par\noindent%
+					\par\EXgiuloigiai\noindent%
 					\parbox[c]{\linewidth-0.5em}{\vspace{0.0em}\bfseries\loigiaiEX}\hfill%
 					\setlength{\paroutindent}{\expandafter\parindent}%
 					\setbox0=\vbox\bgroup%
@@ -436,7 +438,7 @@
 					\labelex\gdef\labelex{}%
 					\gdef\extest@loigiai@tcb{0}%
 					\ifInTcolorbox\ifdefined\endbox\ifx\endbox\empty\else\endgroup\endbox\gdef\endbox{}\begingroup\def\@currenvir{loigiai}\gdef\extest@loigiai@tcb{1}\fi\fi\fi%
-					\par\noindent%
+					\par\EXgiuloigiai\noindent%
 					\parbox[c]{\linewidth-0.5em}{\vspace{0.3em}\bfseries\loigiaiEX}\vspace{0.2em}\hfill%
 					\IfInteger{#1}{\dotlineEXb[#1]{#2}[#4]}{\dotlineEXb{#2}[#4]}%
 					\setbox0=\vbox\bgroup%
@@ -571,7 +573,7 @@
 		\labelex\gdef\labelex{}%
 			\gdef\extest@loigiai@tcb{0}%
 			\ifInTcolorbox\ifdefined\endbox\ifx\endbox\empty\else\endgroup\endbox\gdef\endbox{}\begingroup\def\@currenvir{loigiai}\gdef\extest@loigiai@tcb{1}\fi\fi\fi%
-			\par\noindent%
+			\par\EXgiuloigiai\noindent%
 			\parbox[c]{\linewidth-0.5em}{\vspace{0.3em}\bfseries\loigiaiEX}\vspace{0.2em}\hfill%
 	 \else\setbox0=\vbox\bgroup\fi}
 	{\if@extest@showloigiai
@@ -1945,7 +1947,11 @@
 \theorembodyfont{\rm}
 \newtheorem{ex}{\nameex}
 % Tu luan dung moi truong bt (hien chu "Bài"/"Problem" thay vi "Câu"/"Question") - co Lan 13/10/2026
-\newtheorem{bt}{\namebt}
+\AtBeginDocument{\@ifundefined{bt}{\newtheorem{bt}{\namebt}% nhuong neu tai lieu da tu khai bao bt
+	\let\EXnewtheorem\newtheorem
+	\def\newtheorem{\@ifstar{\EXnewtheorem*}{\EXnewtheorembt}}%
+	\def\EXnewtheorembt#1{\def\EXtam{#1}\def\EXtamb{bt}\ifx\EXtam\EXtamb\expandafter\renewtheorem\else\expandafter\EXnewtheorem\fi{#1}}%
+	}{}}
 \newtheorem{chc}{}[ex]
 \newcounter{env}
 \newtheorem{printex}{\nameprintex}
@@ -3474,5 +3480,52 @@ Khi mọi thứ đã OK, hãy thay khai báo gói ex\_test  bằng gói ex\_test
 \providecommand{\khoaloi}[1]{}
 \providecommand{\khoaloiSA}[2]{}
 \makeatother
+
+%%===== SUA NGAT DONG (co Lan, 30/12/2026) =====
+\makeatletter
+% 1) "Loi giai." khong nam mot minh o cuoi trang: can con it nhat 5 dong, neu khong thi sang trang moi
+\newcommand{\EXgiuloigiai}{\ifvmode\begingroup\dimen@=5\baselineskip
+	\vskip\z@\@plus\dimen@\penalty-100\vskip\z@\@plus-\dimen@
+	\vskip\dimen@\penalty9999\vskip-\dimen@\vskip\z@skip\endgroup\fi}
+% 2) Cau mo dau bang \immini: chu "Cau n." nam cung dong voi noi dung
+\NewCommandCopy\EXimminigoc\immini
+\newif\ifEXnhandau
+\newcommand{\EXkiemtranhan}{\EXnhandaufalse
+	\if@inlabel\edef\EXtam{\noexpand\in@{,\@currenvir,}{,ex,bt,vd,vdex,printex,}}\EXtam
+	\ifin@\ifx\labelthmfull\@empty\else\EXnhandautrue\fi\fi\fi}
+\renewcommand{\immini}[3][]{%
+	\EXkiemtranhan
+	\ifthenelse{\equal{#1}{thm}}{\EXnhandaufalse}{}%
+	\ifEXnhandau
+		\setbox\z@\vbox{\leavevmode}% bo nhan dang cho, in lai nhan trong khung chu
+		\EXimminigoc[#1]{\leavevmode\labelthmfull\ignorespaces#2}{#3}%
+	\else\EXimminigoc[#1]{#2}{#3}\fi
+}
+% 3) Diem tung y cua cau tu luan: dau cham dan sang le phai, khong tach khoi dong loi giai
+\providecommand{\chamdiem}[1]{\unskip\vadjust{\penalty10000}\nobreak\hfil\penalty5000\ \hbox{}\nobreak\dotfill\nobreak\ \mbox{\textit{(#1\ điểm)}}}
+\providecommand{\chamdiemcuoi}[1]{\chamdiem{#1}{\parfillskip=0pt\par}}
+\makeatother
+%%===== HET PHAN SUA NGAT DONG =====
+
+%%===== LENH CU VAN DUNG DUOC (tep .tex doi 2018-2024) =====
+\makeatletter
+% Giau o "KQ:" cua cau tra loi ngan (de phat cho hoc sinh). Dap an van in o loi giai va bang dap an.
+\providecommand{\hideshortans}{\def\kindSA{00}\def\kindSAapply{00}}
+\providecommand{\hideSA}{\hideshortans}
+\@ifundefined{onlysolution}{\newenvironment{onlysolution}
+	{\def\EXtam{onlysolution}\ifx\@currenvir\EXtam\def\@currenvir{loigiai}\fi\extest@orig@loigiai}
+	{\endloigiai}}{}
+\ifdefined\IMleftright\else
+	\newcommand{\IMleftright}[2]{\@ifnextchar\bgroup{\EXimbaso{#2}}{\EXimminigoc{#1}{#2}}}
+	\newcommand{\EXimbaso}[2]{\EXimminigoc{#1}{#2}}
+\fi
+\providecommand{\SAOPTN}[1]{\setkeys{optn}{#1}}
+\providecommand{\exithideansEX}[1]{}
+\providecommand{\exitshowansEX}[1]{}
+\providecommand{\fiximmini}[2][]{}
+\providecommand{\circX}[2][]{\circEX{#2}}
+\providecommand{\GiamKhoangTrangThua}{}
+\makeatother
+%%===== HET PHAN LENH CU =====
 \endinput
 %End of file `ex_test.sty'.

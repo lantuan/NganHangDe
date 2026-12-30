@@ -869,10 +869,14 @@ def L10_C1_B1_NB005_MC_A_01(socau, dang=1):
 
         tc = random.choice([c1_dung, c2_dung])
 
-        dsnhieu = [f'${k}$ is {c1_sai}', f'${k}$ is {c2_sai}']
-        thuoc_tinh_dung_con_lai = c2_dung if tc == c1_dung else c1_dung
-        dsnhieu.append(f'${k}$ is not {thuoc_tinh_dung_con_lai}')
-
+        # "k là số chẵn" tương đương với "k không phải là số lẻ" (tương tự số nguyên tố,
+        # hợp số khi k > 1), nên không được dùng làm phương án nhiễu cho chính tính chất đó.
+        if tc == c1_dung:
+            tc_sai, khac_dung, khac_sai = c1_sai, c2_dung, c2_sai
+        else:
+            tc_sai, khac_dung, khac_sai = c2_sai, c1_dung, c1_sai
+        dsnhieu = [f'${k}$ is {khac_dung}', f'${k}$ is {khac_sai}',
+                   f'${k}$ is not {khac_dung}', f'${k}$ is not {tc_sai}']
         dsnhieu = random.sample(dsnhieu, 3)
 
         da_dung_k.add(k)
@@ -1014,7 +1018,10 @@ def L10_C1_B1_NB005_MC_B_01(socau, dang=1):
         )
 
         giai = (
-            f'The negation of the statement "$P$" is the statement "Not $P$". Hence the negation of the statement ``{md_goc}\'\' is ``{dapso}\'\'.'
+            f'The negation of the statement "$P$" is the statement '
+            f'"Not $P$". '
+            f'Hence the negation of the statement '
+            f"``{md_goc}'' is ``{dapso}''."
         )
 
         if [debai, dapso, dsnhieu] not in gt:
@@ -1639,7 +1646,7 @@ def L10_C1_B1_NB007_MC_A_02(socau, dang=1):
         r'A number is a perfect square if and only if its square root is an integer',
         r'A quadrilateral is a rectangle if and only if it has four right angles',
         r'A trapezoid is an isosceles trapezoid if and only if its two legs are equal',
-        r'Two vertical angles are equal if and only if they are vertical angles',
+        r'Two lines are parallel if and only if they are coplanar and have no point in common',
         r'A number is divisible by $9$ if and only if the sum of its digits is divisible by $9$',
         r'A triangle is isosceles if and only if it has two equal sides',
         r'An integer is even if and only if it leaves no remainder when divided by $2$',
@@ -1821,7 +1828,7 @@ def L10_C1_B1_NB007_MC_C_02(socau, dang=1):
         r'A number is a perfect square if and only if its square root is an integer.',
         r'A quadrilateral is a rectangle if and only if it has four right angles.',
         r'A trapezoid is an isosceles trapezoid if and only if its two legs are equal.',
-        r'Two vertical angles are equal if and only if they are vertical angles.',
+        r'Two lines are parallel if and only if they are coplanar and have no point in common.',
         r'A number is divisible by $9$ if and only if the sum of its digits is divisible by $9$.',
         r'A triangle is isosceles if and only if it has two equal sides.',
         r'An integer is even if and only if it leaves no remainder when divided by $2$.',
@@ -7519,8 +7526,9 @@ def L10_C1_B1_VD014_TL_A_01(socau, dong=1):
         pq_dung = (sP % sQ == 0)
         qp_dung = (sQ % sP == 0)
         # phan vi du khi menh de sai: so chia het cho so nho ma khong chia het cho so lon
-        vd_pq = sQ if not pq_dung else None
-        vd_qp = sP if not qp_dung else None
+        # (vd lay n = 5: chia het cho 5 nhung khong chia het cho 15)
+        vd_pq = sP if not pq_dung else None
+        vd_qp = sQ if not qp_dung else None
 
         debai = (r"Let $n$ be a natural number and consider the two statements\\ $P$: ``$n$ is divisible by $%d$'' \quad and \quad $Q$: ``$n$ is divisible by $%d$''."
                  % (sP, sQ))
@@ -7784,8 +7792,8 @@ def _md_so(loai=None):
         tu, mau, dung = random.choice([(22, 7, True), (10, 3, True), (16, 5, True), (157, 50, False),
                                        (31, 10, False), (25, 8, False)])
         return dict(p=r"$\pi < \dfrac{%d}{%d}$" % (tu, mau), phu=r"$\pi \ge \dfrac{%d}{%d}$" % (tu, mau),
-                    dung=dung, ly_do=r"$\pi \approx 3{,}1416$ while $\dfrac{%d}{%d} = %s$"
-                    % (tu, mau, ("%.4f" % (tu / mau)).replace(".", "{,}")))
+                    dung=dung, ly_do=r"$\pi \approx 3{,}1416$ while $\dfrac{%d}{%d} %s %s$"
+                    % (tu, mau, "=" if 10000 * tu % mau == 0 else r"\approx", ("%.4f" % (tu / mau)).rstrip("0").replace(".", "{,}")))
     k = random.choice([i for i in range(2, 120) if i % 2 or i == 2])
     nt = _la_nguyen_to(k)
     uoc = next((d for d in range(2, k) if k % d == 0), None)
@@ -9461,7 +9469,7 @@ def L10_C1_B2_TH019_TL_A_01(socau, dong=1):
         \\end{{tikzpicture}}"""
 
         hoi_a = f"Draw a Venn diagram representing the sets above."
-        giai_a = f"The Venn diagram drawn with TikZ is as follows: \\n {tikz_venn}"
+        giai_a = f"The Venn diagram of the three sets is shown below (the number in each region is the number of students in that region): {tikz_venn}"
 
         hoi_b = f"Compute the total number of students who like exactly one sport."
         dap_b = m + n + p
@@ -11662,7 +11670,7 @@ def _th003_c_kho(m, k):
     r"""Hai kho khẳng định về $a = \sqrt{m} + k$, $b = \sqrt{m} - k$: (đúng, sai), mỗi phần tử (khẳng định, lí do).
     Dùng chung cho TH003_MC_C và TH003_SA_C."""
     S2, P_, H = 2 * (m + k * k), m - k * k, 2 * k
-    dung_ds = [(r"$a^{2} + b^{2} = %d$" % S2, r"$a^{2} + b^{2} = \left(m + 2k\sqrt{m} + k^{2}\right) + \left(m - 2k\sqrt{m} + k^{2}\right)$"),
+    dung_ds = [(r"$a^{2} + b^{2} = %d$" % S2, r"$a^{2} + b^{2} = 2\left(%d + %d\right) = %d$" % (m, k * k, S2)),
                (r"$ab = %d$" % P_, r"$ab = \left(\sqrt{%d}\right)^{2} - %d^{2}$" % (m, k)),
                (r"$a - b = %d$" % H, r"$a - b = 2\cdot %d$" % k),
                (r"$\left(a + b\right)^{2} = %d$" % (4 * m), r"$a + b = 2\sqrt{%d}$" % m),
@@ -15598,3 +15606,9 @@ def L10_C1_B2_NB017_SA_I_01(socau, dang=2):
         nhieu = [str(x) for x in range(0, 5) if x != dap]
         cau += MC_SA_answer_const(debai, str(dap), nhieu, giai, 0, 0, dang)
     return cau
+
+
+# ----- CLAUDE 29/12/2026 (co Lan): doi cau dan ngau nhien ngay trong ID, xem cach_hoi_chung.py -----
+from cach_hoi_chung import ap_dung_chung
+
+ap_dung_chung(globals(), r"^L10_C1_.*_\d\d$")
