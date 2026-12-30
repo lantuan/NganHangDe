@@ -11597,3 +11597,16 @@ Cô Lan: "phần giải thích nhìn dài và rối, chỉ để dòng đầu ti
 
 - `teacher/ra_de.html`: mỗi lựa chọn chỉ còn dòng đầu và nút "?"; rê chuột vào dòng thì hiện giải thích, chia thành gạch đầu dòng ngắn. Điện thoại chạm nút "?". Tên ô nhập và cách ra đề không đổi.
 - MỚI `static/js/giai_thich.js` dùng chung: bọc `data-gt`, nút `.gt-nut`, nội dung ẩn `.gt-noi`. Chữ mới đã có bản tiếng Anh trong `en_ui.json`.
+
+## 31/12/2026 - Thu gọn phần giải thích ở trang Đưa đề lên và Đề đã tạo
+
+- `nap_de_excel.html`, `de_da_tao.html` (kể cả hộp Giao cho lớp): chỉ để dòng đầu, giải thích hiện cạnh con chuột (`static/js/giai_thich.js`), giống trang Ra đề. "Cách đánh dấu đáp án đúng" gập lại, bấm để mở. Tên ô nhập và cách lưu không đổi.
+- Dịch thêm chữ giao diện của hai trang này và trang Bài giao.
+
+## 31/12/2026 (tiếp) - Trang Ra đề rộng hết khung
+
+Cô Lan: "để cho bảng rộng sẵn ra luôn, nhìn đỡ trống bên phải".
+
+- `teacher/ra_de.html`: biểu mẫu luôn rộng hết khung, tích hay không tích ma trận theo bài. Lớp, Số mã đề, Loại bài, Chương xếp hai cột.
+- Bảng ma trận theo bài thu ô lại để thấy đủ cột Tổng và Tỉ lệ % điểm trên màn hình của cô, không phải kéo ngang; bỏ nút tăng giảm trong ô, gõ số trực tiếp.
+- Sửa lời giải thích cách tính % điểm khi đề thiếu dạng cho khớp cách trang đang tính (chia đều 10 điểm, câu Đúng/Sai tính bằng 4 câu).

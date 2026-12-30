@@ -5,7 +5,7 @@
   "use strict";
   var st = document.createElement("style");
   st.textContent =
-    ".gt-o{position:fixed;z-index:130;max-width:min(380px,calc(100vw - 24px));padding:10px 14px;border-radius:12px;background:#fff;color:#1f2937;border:1px solid #d9b872;" +
+    ".gt-o{position:fixed;z-index:99999;max-width:min(380px,calc(100vw - 24px));padding:10px 14px;border-radius:12px;background:#fff;color:#1f2937;border:1px solid #d9b872;" +
     "box-shadow:0 10px 30px rgba(0,0,0,.22);font-size:14px;line-height:1.55;pointer-events:none;display:none}" +
     'html:not([data-theme="sang-trong"]) .gt-o{background:#141a33;color:#e6e9f8;border-color:rgba(217,184,114,.6)}' +
     ".gt-o ul{list-style:disc;padding-left:18px;margin:0}.gt-o li+li{margin-top:4px}" +

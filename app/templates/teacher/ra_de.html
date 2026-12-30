@@ -11,7 +11,7 @@
 {% endif %}
 
 <form method="post" action="/gv/ra-de" id="form-ra-de"
-      class="max-w-2xl bg-surface-container-lowest border border-outline-variant rounded-xl soft-shadow p-stack-lg space-y-stack-md">
+      class="w-full bg-surface-container-lowest border border-outline-variant rounded-xl soft-shadow p-stack-lg space-y-stack-md">
 
 <div>
 <label class="block font-medium mb-unit" for="tieu_de">Tiêu đề đề thi</label>
@@ -19,7 +19,7 @@
        id="tieu_de" name="tieu_de" type="text" value="ĐỀ KIỂM TRA MÔN TOÁN"/>
 </div>
 
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-stack-md">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-stack-md">
 <div>
 <label class="block font-medium mb-unit" for="lop">Lớp</label>
 <select class="w-full px-stack-md py-3 bg-surface border border-outline-variant rounded-2xl" id="lop" name="lop">
@@ -32,7 +32,6 @@
 <div data-gt class="mb-unit"><label class="font-medium" for="socau_ma_de">Số mã đề</label><button type="button" class="gt-nut" aria-label="Giải thích">?</button><div class="gt-noi" hidden>Đặt lớn hơn 1 để nhận nhiều đề cùng cấu trúc, cùng đơn vị kiến thức, chỉ khác số liệu.</div></div>
 <input class="w-full px-stack-md py-3 bg-surface border border-outline-variant rounded-2xl"
        id="socau_ma_de" name="socau_ma_de" type="number" min="1" max="8" value="1"/>
-</div>
 </div>
 
 <div>
@@ -49,6 +48,7 @@
 <select class="w-full px-stack-md py-3 bg-surface border border-outline-variant rounded-2xl" id="pham_vi_chuong" name="pham_vi_chuong">
 <option value="">Đang tải danh sách chương…</option>
 </select>
+</div>
 </div>
 
 <!-- Pham vi cau hoi theo YCCD (co Lan 15/10/2026) -->
@@ -112,27 +112,27 @@
 </div>
 <style>
 /* Ma tran theo bai (co Lan 14/10/2026): hang chuong dam, hang bai dam nhat xen ke */
-/* bat ma tran theo bai: form tran het chieu ngang trang de bang khong bi nho */
-#form-ra-de.mtb-rong { max-width: none !important; }
-#khung-ma-tran-bai table { border-collapse: separate; border-spacing: 0; font-size: 0.9rem; }
-#khung-ma-tran-bai th, #khung-ma-tran-bai td { border: 1px solid rgba(100, 116, 139, 0.35); padding: 4px 6px; }
+#khung-ma-tran-bai table { border-collapse: separate; border-spacing: 0; font-size: 0.82rem; line-height: 1.35; }
+#khung-ma-tran-bai th, #khung-ma-tran-bai td { border: 1px solid rgba(100, 116, 139, 0.35); padding: 4px 2px; }
 #khung-ma-tran-bai thead th { background: rgba(27, 42, 73, 0.12); }
 #khung-ma-tran-bai tr.mtb-chuong td { background: rgba(27, 42, 73, 0.14); font-weight: 600; }
 #khung-ma-tran-bai tr.mtb-bai.le td { background: rgba(100, 116, 139, 0.16); }
 #khung-ma-tran-bai tr.mtb-bai.chan td { background: rgba(100, 116, 139, 0.04); }
 #khung-ma-tran-bai tr.mtb-bai:hover td { background: rgba(27, 42, 73, 0.10); }
 #khung-ma-tran-bai tr.mtb-tong td { background: rgba(22, 163, 74, 0.16); font-weight: 700; }
-#khung-ma-tran-bai td.mtb-so { min-width: 2.2rem; }
+#khung-ma-tran-bai td.mtb-so { min-width: 1.6rem; }
 /* cot Tong va Ti le % cung mau xanh voi hang Tong so cau */
 #khung-ma-tran-bai tr td.mtb-xanh, #khung-ma-tran-bai thead th.mtb-xanh { background: rgba(22, 163, 74, 0.16) !important; font-weight: 700; }
-#khung-ma-tran-bai td.mtb-tl { text-align: left; min-width: 11rem; }
-#khung-ma-tran-bai input { width: 3.2rem; padding: 2px 4px; text-align: center; border: 1px solid rgba(100, 116, 139, 0.6); border-radius: 8px; background: #fff; color: #111; }
+#khung-ma-tran-bai td.mtb-tl { text-align: left; min-width: 7rem; padding-left: 6px; }
+/* bo nut tang giam trong o de ca bang vua mot man hinh, khong phai keo ngang */
+#khung-ma-tran-bai input::-webkit-outer-spin-button, #khung-ma-tran-bai input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+#khung-ma-tran-bai input { -moz-appearance: textfield; appearance: textfield; width: 2.1rem; padding: 2px 1px; font-size: 0.85rem; text-align: center; border: 1px solid rgba(100, 116, 139, 0.6); border-radius: 8px; background: #fff; color: #111; }
 #khung-ma-tran-bai input:disabled { background: rgba(100, 116, 139, 0.2); }
 #khung-ma-tran-bai .nho { display: block; font-size: 0.7rem; font-weight: 400; opacity: 0.75; }
 </style>
 <div id="khung-ma-tran-bai" class="mt-stack-md" style="display:none">
 <div class="overflow-x-auto">
-<table class="text-center" id="mtb-bang" style="min-width: 64rem; width: 100%">
+<table class="text-center" id="mtb-bang" style="min-width: 50rem; width: 100%">
 <thead>
 <tr>
 <th class="mtb-tl" rowspan="2">Chương / Bài</th>
@@ -156,8 +156,8 @@
 <div data-gt class="text-sm text-on-surface-variant mt-unit"><span>Cách đọc bảng</span><button type="button" class="gt-nut" aria-label="Giải thích">?</button><div class="gt-noi" hidden><ul>
 <li>Số nhỏ bên dưới mỗi ô là số hàm sinh câu (dạng x biến thể) trong ngân hàng Python; ô gạch ngang là chưa có hàm.</li>
 <li>Đặt nhiều hơn số hàm vẫn tạo được đề, dạng sẽ lặp lại với số liệu khác.</li>
-<li>Tỉ lệ % điểm của mỗi chương tính theo thang 10 điểm: trắc nghiệm 3, Đúng/Sai 2, trả lời ngắn 2, tự luận 3; điểm mỗi phần chia đều cho các câu cùng phần.</li>
-<li>Phần nào đề không có thì điểm tối đa của đề giảm đúng phần đó.</li>
+<li>Tỉ lệ % điểm của mỗi chương tính theo thang 10 điểm: trắc nghiệm 3, Đúng/Sai 2, trả lời ngắn 2, tự luận 3; điểm mỗi phần chia đều cho các câu cùng phần (khi đề đủ bốn dạng).</li>
+<li>Đề thiếu dạng nào thì 10 điểm chia đều cho các câu, mỗi câu Đúng/Sai tính bằng 4 câu.</li>
 </ul></div></div>
 <p id="mtb-vdc" class="text-sm text-on-surface-variant mt-unit"></p>
 <p id="mtb-lap" class="text-sm mt-unit" style="color:#b45309"></p>
@@ -195,7 +195,7 @@ Mỗi mã đề mất khoảng 30–60 giây. Đừng bấm lại nhiều lần.
 
 </form>
 
-<script src="/static/js/giai_thich.js?v=20261230a"></script>
+<script src="/static/js/giai_thich.js?v=20261231a"></script>
 <script>
 const oChuong = document.getElementById('o-chuong');
 const selectChuong = document.getElementById('pham_vi_chuong');
@@ -205,6 +205,7 @@ const selectKiThi = document.getElementById('ki_thi');
 // Chuong chi can khi kiem tra thuong xuyen (he so 1).
 function capNhatHienThiChuong() {
     oChuong.style.display = (selectKiThi.value === 'thuong_xuyen') ? '' : 'none';
+    selectKiThi.parentElement.style.gridColumn = oChuong.style.display === 'none' ? '1 / -1' : '';   // an o Chuong: o Loai bai chiem ca hang
 }
 
 async function napDanhSachChuong() {
