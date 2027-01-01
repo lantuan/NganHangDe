@@ -9,6 +9,61 @@ KHÔNG viết số trực tiếp trong mẫu, KHÔNG thêm hay bớt công thứ
 """
 
 VIET = r"""
+# ----- 01/01/2027, cô Lan: hàm nào cũng phải có nhiều câu dẫn - các hàm trước đó mới có 1, 2 kiểu -----
+Cho số gần đúng @1 có sai số tuyệt đối @2. Công thức nào sau đây là công thức tính \textbf{sai số tương đối} @3? || Số gần đúng @1 có sai số tuyệt đối là @2. \textbf{Sai số tương đối} @3 của số gần đúng đó được tính theo công thức nào sau đây? || Gọi @2 là sai số tuyệt đối của số gần đúng @1. Công thức nào dưới đây dùng để tính \textbf{sai số tương đối} @3? || Biết sai số tuyệt đối của số gần đúng @1 là @2. Khi đó, \textbf{sai số tương đối} @3 bằng biểu thức nào sau đây? || Khi biết số gần đúng @1 và sai số tuyệt đối @2 của nó, ta tính \textbf{sai số tương đối} @3 bằng công thức nào sau đây? || Trong các công thức sau, công thức nào cho biết \textbf{sai số tương đối} @3 của số gần đúng @1 có sai số tuyệt đối @2?
+Với giá trị nào của @1 thì mệnh đề chứa biến @2 là mệnh đề ~1? || Mệnh đề chứa biến @2 là mệnh đề ~1 khi @1 nhận giá trị nào? || Mệnh đề chứa biến @2 trở thành mệnh đề ~1 với giá trị nào của @1? || Để mệnh đề chứa biến @2 là mệnh đề ~1 thì @1 nhận giá trị nào?
+Với giá trị nào của @1 (@2) thì mệnh đề chứa biến @3 là mệnh đề ~1? || Mệnh đề chứa biến @3 là mệnh đề ~1 với giá trị nào của @1 (@2)? || Để mệnh đề chứa biến @3 là mệnh đề ~1 thì @1 (@2) nhận giá trị nào?
+Tập hợp @1 bằng tập hợp nào dưới đây? || Tập hợp nào dưới đây bằng tập hợp @1? || Cho tập hợp @1. Tập hợp đó bằng tập hợp nào dưới đây? || Viết tập hợp @1 theo cách khác, ta được tập hợp nào dưới đây?
+Tập hợp @1 có bao nhiêu phần tử? || Hỏi tập hợp @1 có bao nhiêu phần tử? || Số phần tử của tập hợp @1 là bao nhiêu? || Tìm số phần tử của tập hợp @1.
+Tập @1 có bao nhiêu phần tử? || Hỏi tập @1 có bao nhiêu phần tử? || Số phần tử của tập @1 là bao nhiêu? || Tìm số phần tử của tập @1.
+Tập hợp @1 có bao nhiêu số nguyên? || Hỏi tập hợp @1 chứa bao nhiêu số nguyên? || Có bao nhiêu số nguyên thuộc tập hợp @1? || Tìm số các số nguyên thuộc tập hợp @1.
+Tập hợp @1 có nhiều phần tử nhất thoả mãn @2 và @3 là || Biết @2 và @3. Tập hợp @1 có nhiều phần tử nhất là || Trong các tập hợp @1 thoả mãn @2 và @3, tập hợp có nhiều phần tử nhất là
+Tập hợp @1 có nhiều phần tử nhất thoả mãn @2 và @3 có bao nhiêu phần tử? || Tập hợp @1 thoả mãn @2 và @3 có nhiều nhất bao nhiêu phần tử? || Hỏi tập hợp @1 thoả mãn @2 và @3 có tối đa bao nhiêu phần tử?
+Cặp số @1 \textbf{không} là nghiệm của bất phương trình nào sau đây? || Bất phương trình nào sau đây \textbf{không} nhận cặp số @1 làm nghiệm? || Trong các bất phương trình sau, cặp số @1 \textbf{không} là nghiệm của bất phương trình nào?
+Trong các cặp số ~1, có bao nhiêu cặp số là nghiệm của bất phương trình đã cho? || Có bao nhiêu cặp số trong các cặp số ~1 là nghiệm của bất phương trình đã cho? || Hỏi trong các cặp số ~1, có mấy cặp số là nghiệm của bất phương trình đã cho?
+Trong các cặp số @1, @2, @3, @4, @5, có bao nhiêu cặp số là nghiệm của bất phương trình đã cho? || Có bao nhiêu cặp số trong các cặp số @1, @2, @3, @4, @5 là nghiệm của bất phương trình đã cho? || Bất phương trình đã cho nhận bao nhiêu cặp số trong các cặp số @1, @2, @3, @4, @5 làm nghiệm?
+Hỏi hệ có bao nhiêu nghiệm nguyên @1? || Hệ có tất cả bao nhiêu nghiệm nguyên @1? || Số nghiệm nguyên @1 của hệ là bao nhiêu? || Có bao nhiêu cặp số nguyên @1 là nghiệm của hệ?
+có bao nhiêu điểm thuộc miền nghiệm của hệ? || có mấy điểm thuộc miền nghiệm của hệ? || có bao nhiêu điểm nằm trong miền nghiệm của hệ?
+Giá trị nhỏ nhất của biểu thức @1 trên miền đó bằng || Trên miền đó, biểu thức @1 có giá trị nhỏ nhất bằng || Trên miền đó, giá trị nhỏ nhất của biểu thức @1 là
+Cặp số @1 nào sau đây biểu diễn một phương án ~1? || Trong các cặp số @1 sau, cặp số nào biểu diễn một phương án ~1? || Phương án ~1 được biểu diễn bởi cặp số @1 nào sau đây? || Cặp số @1 nào dưới đây ứng với một phương án ~1?
+Số điểm thưởng cao nhất mà một đội có thể nhận được là || Một đội có thể nhận được số điểm thưởng cao nhất là || Khi đó, số điểm thưởng lớn nhất mà một đội có thể nhận được là
+Để nhận được số điểm thưởng cao nhất, đội chơi cần pha chế bao nhiêu lít ~1? || Đội chơi cần pha chế bao nhiêu lít ~1 để nhận được số điểm thưởng cao nhất? || Muốn có số điểm thưởng cao nhất thì đội chơi phải pha chế bao nhiêu lít ~1?
+Miền nghiệm của hệ bất phương trình mô tả các điều kiện của bài toán là một đa giác có bao nhiêu đỉnh? || Hệ bất phương trình mô tả các điều kiện của bài toán có miền nghiệm là một đa giác. Đa giác đó có bao nhiêu đỉnh? || Biểu diễn các điều kiện của bài toán bằng một hệ bất phương trình thì miền nghiệm là đa giác có bao nhiêu đỉnh?
+Miền nghiệm của hệ bất phương trình mô tả các điều kiện của bài toán có bao nhiêu đỉnh? || Hệ bất phương trình mô tả các điều kiện của bài toán có miền nghiệm với bao nhiêu đỉnh? || Hỏi miền nghiệm của hệ bất phương trình mô tả các điều kiện của bài toán có mấy đỉnh?
+Nếu một đội chỉ pha chế ~1 (~2) thì đội đó pha chế được tối đa bao nhiêu lít ~1? || Một đội chỉ pha chế ~1 (~2) thì pha chế được nhiều nhất bao nhiêu lít ~1? || Giả sử một đội chỉ pha chế ~1 (~2). Đội đó pha chế được tối đa bao nhiêu lít ~1?
+Nếu chỉ mua thức ăn ~1 (~2) thì cần mua tối thiểu bao nhiêu bao ~1 để hỗn hợp thoả mãn cả ba yêu cầu? || Giả sử hợp tác xã chỉ mua thức ăn ~1 (~2). Cần mua ít nhất bao nhiêu bao ~1 để hỗn hợp thoả mãn cả ba yêu cầu? || Để hỗn hợp thoả mãn cả ba yêu cầu mà chỉ mua thức ăn ~1 (~2) thì phải mua ít nhất bao nhiêu bao ~1?
+Nếu phân xưởng chỉ sản xuất sản phẩm ~1 (~2) thì mỗi ngày sản xuất được tối đa bao nhiêu tấn sản phẩm ~1? || Giả sử phân xưởng chỉ sản xuất sản phẩm ~1 (~2). Mỗi ngày phân xưởng sản xuất được nhiều nhất bao nhiêu tấn sản phẩm ~1? || Mỗi ngày phân xưởng làm được tối đa bao nhiêu tấn sản phẩm ~1 nếu chỉ sản xuất sản phẩm ~1 (~2)?
+Nếu người đó chỉ uống ~1 (~2) thì mỗi ngày cần uống tối thiểu bao nhiêu cốc ~1 để đủ cả ba yêu cầu? || Giả sử người đó chỉ uống ~1 (~2). Mỗi ngày người đó cần uống ít nhất bao nhiêu cốc ~1 để đủ cả ba yêu cầu? || Để đủ cả ba yêu cầu mà chỉ uống ~1 (~2) thì mỗi ngày người đó phải uống ít nhất bao nhiêu cốc ~1?
+Cho góc @1 với @2 và @3. || Góc @1 thoả mãn @2 và @3. || Biết góc @1 thoả mãn @2 và @3. || Xét góc @1 thoả mãn @2 và @3.
+Cho góc @1 @2 thoả mãn @3. || Góc @1 @2 thoả mãn @3. || Biết góc @1 @2 thoả mãn @3. || Xét góc @1 @2 sao cho @3.
+Rút gọn biểu thức @1 ta được || Biểu thức @1 rút gọn được kết quả là || Khi rút gọn biểu thức @1, ta được
+Cho góc @1 với @2. || Góc @1 thoả mãn @2. || Biết góc @1 thoả mãn @2. || Xét góc @1 thoả mãn @2.
+Độ dài đường chéo @1 bằng || Đường chéo @1 có độ dài bằng || Khi đó, đường chéo @1 dài
+Số đo góc @1 bằng bao nhiêu độ? || Góc @1 có số đo bằng bao nhiêu độ? || Hỏi góc @1 bằng bao nhiêu độ? || Tính số đo góc @1 theo đơn vị độ.
+Chu vi của tam giác @1 bằng || Tam giác @1 có chu vi bằng || Khi đó, chu vi tam giác @1 là
+Góc giữa hai vectơ @1 và @2 bằng bao nhiêu độ? || Hai vectơ @1 và @2 tạo với nhau một góc bao nhiêu độ? || Số đo góc giữa hai vectơ @1 và @2 là bao nhiêu độ? || Tính số đo (đơn vị: độ) của góc giữa hai vectơ @1 và @2.
+Tính tích vô hướng @1. || Tích vô hướng @1 bằng bao nhiêu? || Tìm giá trị của tích vô hướng @1. || Hãy tính tích vô hướng @1.
+Độ lớn của @1 bằng || Vectơ @1 có độ lớn bằng || Khi đó, độ lớn của @1 là
+Hãy phân tích @1 theo hai vectơ @2 và @3. || Phân tích vectơ @1 theo hai vectơ @2 và @3. || Biểu diễn vectơ @1 theo hai vectơ @2 và @3. || Biểu thị @1 qua hai vectơ @2 và @3, ta được kết quả nào sau đây?
+Nếu @1 thì giá trị của @2 bằng bao nhiêu? || Biết @1. Giá trị của @2 bằng bao nhiêu? || Cho biết @1. Tìm giá trị của @2. || Tìm số thực @2 sao cho @1.
+Để giữ khẩu pháo không lao xuống, mỗi sợi dây còn lại phải chịu lực căng bao nhiêu niutơn (~1)? || Mỗi sợi dây còn lại phải chịu lực căng bao nhiêu niutơn (~1) để giữ khẩu pháo không lao xuống? || Muốn khẩu pháo không lao xuống thì mỗi sợi dây còn lại phải chịu lực căng bằng bao nhiêu niutơn (~1)?
+Đi đường mới thì số người tối thiểu cần để kéo khẩu pháo ít hơn đường cũ bao nhiêu người? || So với đường cũ, đi đường mới thì số người tối thiểu cần để kéo khẩu pháo giảm bao nhiêu người? || Số người tối thiểu cần để kéo khẩu pháo khi đi đường mới ít hơn khi đi đường cũ bao nhiêu người?
+Cho hai điểm phân biệt @1, @2. Điều kiện cần và đủ để điểm @3 là trung điểm của đoạn thẳng @4 là || Với hai điểm phân biệt @1, @2, điểm @3 là trung điểm của đoạn thẳng @4 khi và chỉ khi || Cho hai điểm phân biệt @1, @2. Điểm @3 là trung điểm của đoạn thẳng @4 khi và chỉ khi || Xét hai điểm phân biệt @1, @2. Điều kiện cần và đủ để @3 là trung điểm của đoạn thẳng @4 là
+Điều kiện cần và đủ để điểm @1 là trọng tâm của tam giác @2 là || Điểm @1 là trọng tâm của tam giác @2 khi và chỉ khi || Để @1 là trọng tâm của tam giác @2, điều kiện cần và đủ là
+Với điểm @1 thay đổi, tìm giá trị nhỏ nhất của @2. || Điểm @1 thay đổi. Tìm giá trị nhỏ nhất của @2. || Cho điểm @1 thay đổi trong mặt phẳng, tìm giá trị nhỏ nhất của @2.
+Cho số đúng @1 và số gần đúng của nó là @2. || Số đúng @1 có số gần đúng là @2. || Biết @2 là số gần đúng của số đúng @1. || Lấy @2 làm số gần đúng của số đúng @1.
+Sai số tuyệt đối @1 bằng bao nhiêu? || Tính sai số tuyệt đối @1. || Sai số tuyệt đối @1 là bao nhiêu? || Tìm sai số tuyệt đối @1 của số gần đúng đó.
+Trong các số gần đúng của @1 sau đây, số nào có sai số tuyệt đối bằng @2? || Số gần đúng nào sau đây của @1 có sai số tuyệt đối bằng @2? || Sai số tuyệt đối bằng @2 ứng với số gần đúng nào sau đây của @1?
+Cho số gần đúng @1 với độ chính xác @2. || Số gần đúng @1 có độ chính xác @2. || Biết số gần đúng @1 có độ chính xác @2. || Xét số gần đúng @1 với độ chính xác @2.
+Sai số tương đối @1 không vượt quá bao nhiêu phần trăm? || Hỏi sai số tương đối @1 không vượt quá bao nhiêu phần trăm? || Sai số tương đối @1 lớn nhất là bao nhiêu phần trăm?
+Hãy quy tròn số @1. || Quy tròn số @1. || Viết số quy tròn của số @1. || Tìm số quy tròn của @1.
+Độ lệch chuẩn của mẫu số liệu bằng bao nhiêu? || Tính độ lệch chuẩn của mẫu số liệu. || Mẫu số liệu có độ lệch chuẩn bằng bao nhiêu? || Tìm độ lệch chuẩn của mẫu số liệu đó.
+Cho góc lượng giác @1 có số đo @2. || Góc lượng giác @1 có số đo @2. || Biết góc lượng giác @1 có số đo @2. || Xét góc lượng giác @1 có số đo @2.
+Cho @1 và @2. Tính @3. || Biết @1 và @2. Tính @3. || Biết rằng @1 và @2. Hãy tính @3. || Tính @3, biết @1 và @2.
+Cho @1. Mặt phẳng @2 chứa @3 và cắt @4 theo giao tuyến @5. || Biết @1. Mặt phẳng @2 chứa @3 và cắt @4 theo giao tuyến @5. || Giả sử @1 và mặt phẳng @2 chứa @3, cắt @4 theo giao tuyến @5.
+Trong các hàm số sau, hàm số nào là hàm số mũ? || Hàm số nào sau đây là hàm số mũ? || Trong các hàm số dưới đây, đâu là hàm số mũ? || Hàm số mũ là hàm số nào trong các hàm số sau?
+Cho @1 và @2. Khi đó || Biết @1 và @2. Khi đó || Nếu @1 và @2 thì || Giả sử @1 và @2. Khi đó
+Cho @1 và @2 nằm trong @3, vuông góc với giao tuyến của hai mặt phẳng. Khi đó || Biết @1 và @2 nằm trong @3, vuông góc với giao tuyến của hai mặt phẳng. Khi đó || Giả sử @1, đường thẳng @2 nằm trong @3 và vuông góc với giao tuyến của hai mặt phẳng. Khi đó
 # ----- tổ hợp, đếm -----
 Một lớp có @1 học sinh nam và @2 học sinh nữ. || Một lớp học gồm @1 học sinh nam và @2 học sinh nữ. || Lớp học nọ có @1 bạn nam và @2 bạn nữ. || Trong một lớp có @1 học sinh nam và @2 học sinh nữ.
 Giáo viên cần chọn @1 học sinh của lớp đi dự đại hội đoàn trường. || Cần chọn @1 học sinh của lớp tham dự đại hội đoàn trường. || Giáo viên chủ nhiệm muốn cử @1 học sinh của lớp đi dự đại hội đoàn trường.
@@ -251,6 +306,59 @@ Với @1. || Cho @1. || Xét @1.
 """
 
 ANH = r"""
+# ----- 01/01/2027 -----
+Given an approximation @1 with absolute error @2. Which of the following is the formula for the \textbf{relative error} @3? || The approximation @1 has absolute error @2. Which formula below gives the \textbf{relative error} @3? || Let @2 be the absolute error of the approximation @1. Which of the following formulas is used to find the \textbf{relative error} @3? || Suppose the absolute error of the approximation @1 is @2. The \textbf{relative error} @3 is given by which of the following? || Given the approximation @1 and its absolute error @2, which of the following gives the \textbf{relative error} @3?
+For which value of @1 is the predicate @2 a ~1? || For what value of @1 is the predicate @2 a ~1? || The predicate @2 is a ~1 for which value of @1? || Which value of @1 makes the predicate @2 a ~1?
+For which value of @1 (@2) is the predicate @3 a ~1? || For what value of @1 (@2) is the predicate @3 a ~1? || The predicate @3 is a ~1 for which value of @1 (@2)?
+Which of the following is the negation of the statement: || Which of the following is the correct negation of the statement: || Choose the negation of the statement:
+How many elements does the set @1 have? || The set @1 has how many elements? || What is the number of elements of the set @1? || Find the number of elements of the set @1.
+How many integers does the set @1 contain? || The set @1 contains how many integers? || How many integers belong to the set @1? || Find the number of integers in the set @1.
+How many elements does the largest set @1 satisfying @2 and @3 have? || The largest set @1 satisfying @2 and @3 has how many elements? || What is the number of elements of the largest set @1 satisfying @2 and @3?
+How many integers @1 are there such that || How many integers @1 satisfy the condition that || Find the number of integers @1 such that
+find the measure of angle @1 (in degrees). || determine the measure of angle @1 (in degrees). || what is the measure of angle @1 (in degrees)?
+How many of the following statements are ~1? || Of the following statements, how many are ~1? || Among the following statements, how many are ~1? || How many of the statements below are ~1?
+How many integer values of the parameter @1 in the closed interval @2 make || What is the number of integer values of the parameter @1 in the closed interval @2 that make || In the closed interval @2, how many integer values of the parameter @1 make
+The figure shows the solution region of which of the following systems of inequalities || The figure represents the solution region of which of the following systems of inequalities || Which of the following systems of inequalities has the solution region shown in the figure
+which of the following statements is ~1? || which statement below is ~1? || which one of the following statements is ~1?
+By how many kilometers is the new road shorter than the old road || How many kilometers shorter is the new road than the old road || The new road is shorter than the old road by how many kilometers
+After how many hours will the two ships be @1 nautical miles apart || How many hours later will the two ships be @1 nautical miles apart || How long, in hours, does it take until the two ships are @1 nautical miles apart
+Estimate the area of || Find the approximate area of || Calculate the approximate area of
+Find the area of the expanded search zone || Calculate the area of the expanded search zone || Determine the area of the expanded search zone || Work out the area of the expanded search zone
+the coordinate pair of the vector @1 is || the vector @1 has coordinates || the coordinates of the vector @1 are
+Find the outlier of the data set above. || Identify the outlier of the data set above. || Which value is the outlier of the data set above? || Determine the outlier of the data set above.
+Choose the true statement. || Which statement below is true? || Select the true statement.
+Which of the following pairs of sets are equal? || Which pair of sets below are equal? || In which of the following pairs are the two sets equal?
+How many of the sets are empty? || How many empty sets are there among them? || Among these sets, how many are empty?
+How many of the equalities are true? || How many true equalities are there among them? || Among these equalities, how many are true?
+The shaded region in the diagram represents which of the following sets? || Which of the following sets is represented by the shaded region in the diagram? || Which set below does the shaded region in the diagram represent?
+Which figure below shows || Which of the figures below shows || Which one of the figures below shows
+The ordered pair @1 is \textbf{not} a solution of which of the following inequalities? || Which of the following inequalities does \textbf{not} have the ordered pair @1 as a solution? || For which inequality below is the ordered pair @1 \textbf{not} a solution?
+Which inequality, when paired with || Which inequality below, when paired with || Which of the following inequalities, when paired with
+The solution region of the system of inequalities @1 is || The system of inequalities @1 has as its solution region || Given the system of inequalities @1. Its solution region is
+How many integer solutions @1 does the system have? || The system has how many integer solutions @1? || What is the number of integer solutions @1 of the system?
+How many vertices does this polygon have? || This polygon has how many vertices? || What is the number of vertices of this polygon?
+how many lie in the solution region of the system? || how many belong to the solution region of the system? || how many are in the solution region of the system?
+The minimum value of the expression @1 on that region equals || On that region, the minimum value of the expression @1 is || On that region, the expression @1 has minimum value
+attains its maximum value at which of the following points? || reaches its maximum value at which of the following points? || has its maximum value at which point below?
+Find the maximum value of the expression @1 on || Determine the maximum value of the expression @1 on || What is the maximum value of the expression @1 on
+What type of triangle is triangle @1? || Triangle @1 is what type of triangle? || Which type of triangle is triangle @1?
+Express @1 in terms of the two vectors @2 and @3. || Write @1 in terms of the two vectors @2 and @3. || Represent @1 in terms of the two vectors @2 and @3.
+The angle between the vectors @1 and @2 equals || The vectors @1 and @2 form an angle of || The measure of the angle between the vectors @1 and @2 is
+The magnitude of @1 equals || The vector @1 has magnitude || Then the magnitude of @1 is
+the measure of angle @1 is || angle @1 measures || angle @1 has measure
+Prove that @1. || Show that @1. || Verify that @1.
+Write the number @1 in standard form @2 with @3. || Express the number @1 in standard form @2 with @3. || Rewrite the number @1 in standard form @2 with @3.
+Using a handheld calculator, compute @1 and round || Use a handheld calculator to compute @1 and round || With a handheld calculator, compute @1 and round
+Which measure should be used || Which statistical measure should be used || Which measure is suitable
+Who shoots more \textbf{consistently}, and why? || Which of the two shoots more \textbf{consistently}, and why? || Which shooter is more \textbf{consistent}, and why?
+How many terms does the expansion of @1 have in total? || The expansion of @1 has how many terms in total? || What is the total number of terms in the expansion of @1?
+Find the coefficient of @1 in the expansion of @2. || What is the coefficient of @1 in the expansion of @2? || Determine the coefficient of @1 in the expansion of @2. || In the expansion of @2, find the coefficient of @1.
+To keep the gun from sliding down, what tension, in newtons, must each remaining rope bear (~1)? || What tension, in newtons, must each remaining rope bear to keep the gun from sliding down (~1)? || How many newtons of tension must each remaining rope bear so that the gun does not slide down (~1)?
+On the new road, how many fewer people are needed (at minimum) to haul the gun than on the old road? || Compared with the old road, how many fewer people are needed (at minimum) to haul the gun on the new road? || By how many people is the minimum number needed to haul the gun reduced on the new road compared with the old road?
+Read the three quartiles @1, @2, @3 from the plot. || From the plot, read the three quartiles @1, @2, @3. || Use the plot to read off the three quartiles @1, @2, @3.
+the expression @1 always takes the value || the expression @1 always equals || the value of the expression @1 is always
+Use the symbol @1 or @2 to write each of the following statements || Write each of the following statements using the symbol @1 or @2 || Rewrite each of the following statements with the symbol @1 or @2
+Which number is closest to || Which of the numbers below is closest to || Which one of these numbers is closest to
 Among the points ~1, how many lie in that solution region? || How many of the points ~1 lie in that solution region? || Find how many of the points ~1 lie in that solution region.
 Using a scientific calculator, the value of @1 (~1) is || Computed with a scientific calculator, the value of @1 (~1) is || The value of @1 obtained with a scientific calculator (~1) is
 Approximately how many kilometers is the ship from its starting position? || About how many kilometers is the ship from its starting position? || What is the approximate distance, in kilometers, from the ship to its starting position?

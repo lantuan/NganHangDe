@@ -48,7 +48,7 @@ def chu(s):
 
 def bang(ma):
     dong = [r"%s&%s&\textbf{%s}. %s&%s\\" % (n, m["loai"], chu(m["ten"]), chu(m["mo_ta"]), chu(m["cach_sua"]))
-            for n, m in sorted(ma.items())]
+            for n, m in sorted(ma.items()) if not m.get("gop_vao") and not m.get("ngung")]
     return DAU_BANG + "\n" + "\n".join(dong) + "\n" + r"\end{longtable}"
 
 
@@ -60,8 +60,10 @@ def soan(lop):
          r"DK là điều kiện, trường hợp; DC là đọc đề.\par "
          r"Mã dùng chung: 97 là lỗi hiếm gặp; 98 là đọc đề chưa kĩ; 99 là bỏ trống; 00 là sai nhưng chưa xác định được lỗi.",
          r"\tableofcontents\clearpage",
-         r"\section*{Lỗi chung cho mọi chương (80--96)}\addcontentsline{toc}{section}{Lỗi chung cho mọi chương (80--96)}",
-         bang({k: v for k, v in chung.items() if k.isdigit() and 80 <= int(k) <= 96})]
+         r"\section*{Lỗi chung (80--96)}\addcontentsline{toc}{section}{Lỗi chung (80--96)}",
+         bang({k: {**v, "gop_vao": None, "ten": v["ten"] + (" (chỉ ở chương " + ", ".join(TEN_CHUONG[c] for c in v["chi_chuong"]) + ")" if v.get("chi_chuong") else "")}
+               for k, v in chung.items() if k.isdigit() and 80 <= int(k) <= 96
+               and (not v.get("gop_vao") or any(c.startswith("L%s_" % lop) for c in v.get("chi_chuong") or []))})]
     tep = sorted(NGUON.glob("L%s_C*.json" % lop), key=lambda p: int(p.stem.split("_C")[1]))
     for p in tep:
         ten = "Chương %s. %s" % (p.stem.split("_C")[1], TEN_CHUONG.get(p.stem, ""))

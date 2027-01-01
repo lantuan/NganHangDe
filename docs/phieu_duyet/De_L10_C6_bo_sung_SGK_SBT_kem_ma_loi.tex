@@ -1,0 +1,970 @@
+\documentclass[12pt,a4paper,oneside]{book}
+\usepackage{amsmath, amssymb, fancyhdr, wasysym}
+\usepackage{tkz-euclide,tikz-3dplot, tikz,tkz-tab}
+\usepackage[many]{tcolorbox}
+\usepackage{pgf}
+\usetikzlibrary{shapes.geometric,arrows,snakes,calc,intersections,angles}
+\usepackage[tikz]{bclogo}
+\usepackage{pgfplots}
+\usepgfplotslibrary{fillbetween}
+\usetikzlibrary{patterns}
+\pgfplotsset{compat=1.9}
+\usepackage[top=1cm, bottom=1.5cm, left=1cm, right=1cm]{geometry}
+\usepackage[hidelinks,unicode]{hyperref}
+% Dau phay thap phan kieu Viet Nam: $0,7$ in ra "0,7" chu khong
+% phai "0, 7". Goi icomma thuoc bo 'was' cua TeX Live.
+% Boc trong IfFileExists de neu may nao thieu goi thi van dich duoc.
+\IfFileExists{icomma.sty}{\usepackage{icomma}}{}
+\usepackage{esvect}
+\def\vec{\vv}
+\def\overrightarrow{\vv}
+
+\usepackage{esvect,pgfplots,mathrsfs,tkz-euclide}
+
+%Lenh cua goi mathrsfs
+\DeclareSymbolFont{rsfs}{U}{rsfs}{m}{n}
+\DeclareSymbolFontAlphabet{\mathscr}{rsfs}
+%Lenh cung
+\DeclareSymbolFont{largesymbols}{OMX}{yhex}{m}{n}
+\DeclareMathAccent{\wideparen}{\mathord}{largesymbols}{"F3}
+%Lenh song song
+\DeclareSymbolFont{symbolsC}{U}{txsyc}{m}{n}
+\DeclareMathSymbol{\varparallel}{\mathrel}{symbolsC}{9}
+\DeclareMathSymbol{\parallel}{\mathrel}{symbolsC}{9}
+%He hoac, he va
+\newcommand{\hoac}[1]{
+\left[\begin{aligned}#1\end{aligned}\right.}
+\newcommand{\heva}[1]{
+\left\{\begin{aligned}#1\end{aligned}\right.}
+%Gian dong
+\renewcommand{\baselinestretch}{1.4}
+%Goi ex_test - option truyen dong theo yeu cau (dethi | loigiai)
+\usepackage[loigiai]{ex_test}
+
+% Cau TU LUAN khong duoc co o dien dap an.
+% ex_test dinh nghia \SA[n]{dapan} = \shortans[n]{dapan}, tuc la ve ra
+% day o vuong "KQ: []{}[][]" - thu do chi danh cho cau TRA LOI NGAN.
+% Nhung TL_answer_const / TL_answer_text trong data/python_bank/math_type.py
+% lai gan \SA[4]{...} vao sau moi y cua cau tu luan, nen cau tu luan cung
+% moc ra cai o ay (co Lan bao 29/09/2026). Hoc sinh lam tu luan tren giay,
+% khong dien vao o; hon nua dap an tu luan hay la chu ("Dung", "Sai", mot
+% tap hop) ma o vuong thi chi vua may chu so - nhin rat sai.
+% KHONG sua math_type.py (quy tac cua co Lan). Chi can o DAY bao LaTeX
+% nuot lenh \SA di la xong, ca de lan ban co loi giai:
+%   - \shortans van nguyen ven -> PHAN III (tra loi ngan) van co o nhu cu.
+%   - Chuoi "\SA[4]{...}" van con trong tep .tex nen web va bo cham bai
+%     (app/services/answer_parser_service.py) van doc duoc dap an.
+% Dap an tu luan van hien day du trong phan \loigiai.
+\renewcommand{\SA}[2][]{}
+
+% Cac y cua cau TU LUAN phai la a), b), c)... (co Lan chot 29/09/2026).
+% TL_answer_const / TL_answer_text (math_type.py - KHONG sua) viet
+% \begin{listEX}[dong]; trong ex_test.sty so 1 o day lai nghia la "danh so
+% 1, 2, 3" (dong=1 -> "1", "2") con so khac la so COT voi nhan a). Hai y
+% nghia chong nhau nen tu luan 1 cot bi danh so 1, 2. Dinh nghia lai: doi
+% so dau = so cot, nhan luon la a), b) in dam. listEX chi co math_type
+% dung (cau tu luan + loi giai cua no) nen khong anh huong cau khac.
+\RenewDocumentEnvironment{listEX}{ O{1} O{} }{\GiamKhoangTrangThua\begin{taskEX}[counter-format=tsk[a]), label-bold](#1)}{\end{taskEX}}
+
+\newcommand{\hetde}{\centerline{\rule[0.5ex]{2cm}{1pt} HẾT \rule[0.5ex]{2cm}{1pt}}}
+
+%Tieu de - ban rut gon cho web tu dong sinh de
+%#1: tong so trang | #2: tieu de rieng | #3: lop
+\newcommand{\tieude}[3]{
+\noindent
+%Trai
+\begin{minipage}[b]{8.5cm}
+\centerline{\textbf{\fontsize{11}{0}\selectfont TRƯỜNG THPT CHUYÊN HÙNG VƯƠNG}}
+\centerline{(\textit{Đề thi có #1\ trang})}
+\end{minipage}\hspace{1.5cm}
+%Phai
+\begin{minipage}[b]{9cm}
+\centerline{\textbf{\fontsize{11}{0}\selectfont #2}}
+\centerline{\textbf{\fontsize{11}{0}\selectfont NĂM HỌC __NAM_HOC__}}
+\centerline{\textbf{\fontsize{11}{0}\selectfont MÔN TOÁN, LỚP #3}}
+\end{minipage}\\
+\vspace{0.4cm}
+}
+
+%Lenh dung cho trac nghiem cham tay
+\newcommand*\circletext[1]{\tikz[baseline=(char.base)]{
+\node[shape=circle,draw,inner sep=0.5pt] (char) {\fontsize{10}{0}\selectfont\textcolor{gray!40}#1};}}
+\newcommand*\fillcircletext[1]{\tikz[baseline=(char.base)]{
+\node[shape=circle,draw,fill=black,inner sep=0.6pt] (char) {\fontsize{10}{0}\selectfont#1};}}
+%chan trang - #1: tong trang, #2: chuoi ma de da ghep san (rong neu hoc sinh)
+\newcommand{\chantrang}[2]{\rfoot{Trang \thepage/#1#2}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+
+% SUA 2026-09-15: phan tieu de / ho ten - ma de / chan trang / het de
+% da chuyen HET sang Python (exam_assembler_service.py) de mot tep .tex
+% chua duoc NHIEU MA DE, moi ma de mot khoi day du va tu sang trang.
+% O day chi con cho dat noi dung.
+\rfoot{Trang \thepage}
+\begin{document}
+
+\begin{center}\textbf{\Large LỚP 10, CHƯƠNG 6: CÁC DẠNG BỔ SUNG THEO SGK, SBT}\\ Đề kèm đáp án, lời giải và mã lỗi (bản dành cho giáo viên)\end{center}
+\noindent Số màu đỏ sau phương án là mã lỗi: học sinh chọn phương án đó thì hệ thống ghi nhận lỗi này. Mã đầy đủ gồm mã đơn vị và hai số cuối. Phương án không có số là nhiễu chưa gắn được với một lỗi cụ thể.\par
+\section*{Bài 15. Hàm số}
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C6\_B15\_NB087\_MC\_A\_03}\ Tìm tập xác định của hàm số}\par\begin{ex}%
+Tìm tập xác định $D$ của hàm số $y = \dfrac{3}{\sqrt{-x - 6}}$.
+\choice{$D = \mathbb{R} \setminus \left\{-6\right\}$\ {\color{red}\scriptsize\bfseries [07]}}
+{\True $D = \left(-\infty;\ -6\right)$}
+{$D = \left(-\infty;\ -6\right]$\ {\color{red}\scriptsize\bfseries [91]}}
+{$D = \left(-6;\ +\infty\right)$\ {\color{red}\scriptsize\bfseries [94]}}
+
+
+\loigiai{
+Căn thức nằm ở mẫu nên biểu thức dưới căn phải dương: $-x - 6 > 0 \Leftrightarrow x < -6$.\\
+Vậy $D = \left(-\infty;\ -6\right)$.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C6\_B15\_087}): \textbf{07} Nhầm điều kiện của căn với điều kiện của phân thức; \textbf{91} Để mẫu số bằng 0 (quên điều kiện mẫu khác 0); \textbf{94} Quên đổi chiều bất phương trình khi nhân, chia với số âm.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C6\_B15\_NB087\_SA\_A\_03}\ Tìm tập xác định của hàm số}\par\begin{ex}%
+Biết tập xác định của hàm số $y = \dfrac{x - 1}{x^2 - 4x + 3}$ là $\mathbb{R} \setminus \left\{m;\ n\right\}$ với $m < n$. Giá trị của $n - m$ bằng bao nhiêu?
+
+\shortans{ $2$}
+
+
+\loigiai{
+Hàm số xác định khi $x^2 - 4x + 3 \ne 0 \Leftrightarrow x \ne 1$ và $x \ne 3$.\\
+Không rút gọn phân thức trước khi tìm tập xác định, vì như thế sẽ bỏ sót điều kiện $x \ne 1$.\\
+Vậy $n - m = 3 - 1 = 2$.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C6\_B15\_087}): trả lời $4$: \textbf{80} Nhầm dấu khi tính toán; trả lời $3$: \textbf{13} Loại thiếu nghiệm của mẫu.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C6\_B15\_NB087\_MC\_C\_01}\ Tập xác định, tập giá trị của hàm số cho bằng bảng}\par\begin{ex}%
+Bảng sau cho biết các giá trị tương ứng của hai đại lượng $x$ và $y$, trong đó $y$ là hàm số của $x$.\begin{center}\begin{tabular}{|c|c|c|c|c|c|c|}\hline $x$ & $-6$ & $-4$ & $-2$ & $1$ & $6$ & $8$ \\\hline $y$ & $9$ & $4$ & $-1$ & $-1$ & $10$ & $10$ \\\hline\end{tabular}\end{center}Hàm số đã cho có tập giá trị là
+\choice{$\left[-1;\ 10\right]$\ {\color{red}\scriptsize\bfseries [10]}}
+{$\left\{-6;\ -4;\ -2;\ 1;\ 6;\ 8\right\}$\ {\color{red}\scriptsize\bfseries [02]}}
+{\True $\left\{-1;\ 4;\ 9;\ 10\right\}$}
+{$\left\{-1;\ 10\right\}$\ {\color{red}\scriptsize\bfseries [11]}}
+
+
+\loigiai{
+Tập xác định gồm các giá trị của $x$ trong bảng: $\left\{-6;\ -4;\ -2;\ 1;\ 6;\ 8\right\}$.\\
+Tập giá trị gồm các giá trị của $y$ trong bảng, mỗi giá trị chỉ ghi một lần: $\left\{-1;\ 4;\ 9;\ 10\right\}$.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C6\_B15\_087}): \textbf{02} Nhầm tập giá trị với tập xác định; \textbf{10} Viết khoảng, đoạn thay cho tập hợp rời rạc; \textbf{11} Bỏ sót giá trị khi liệt kê tập hợp.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C6\_B15\_NB087\_SA\_C\_01}\ Tập xác định, tập giá trị của hàm số cho bằng bảng}\par\begin{ex}%
+Hàm số $y = f(x)$ được cho bởi bảng giá trị sau.\begin{center}\begin{tabular}{|c|c|c|c|c|c|c|}\hline $x$ & $-5$ & $0$ & $1$ & $2$ & $5$ & $7$ \\\hline $y$ & $4$ & $-4$ & $4$ & $-2$ & $8$ & $-4$ \\\hline\end{tabular}\end{center}Tập giá trị của hàm số có bao nhiêu phần tử?
+
+\shortans{ $4$}
+
+
+\loigiai{
+Tập xác định gồm các giá trị của $x$ trong bảng: $\left\{-5;\ 0;\ 1;\ 2;\ 5;\ 7\right\}$.\\
+Tập giá trị gồm các giá trị của $y$ trong bảng, mỗi giá trị chỉ ghi một lần: $\left\{-4;\ -2;\ 4;\ 8\right\}$.\\
+Vậy tập giá trị có $4$ phần tử.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C6\_B15\_087}): trả lời $13$: \textbf{10} Viết khoảng, đoạn thay cho tập hợp rời rạc; trả lời $6$: \textbf{12} Đếm lặp giá trị trùng nhau.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C6\_B15\_NB087\_MC\_D\_01}\ Tập giá trị của hàm số cho bằng công thức y = ax + b trên một đoạn, y = \ensuremath{ax^2} + k}\par\begin{ex}%
+Xét hàm số $y = x + 2$ với $x \in \left[2;\ 5\right]$. Tìm tập giá trị của hàm số đó.
+\choice{$\left(4;\ 7\right)$\ {\color{red}\scriptsize\bfseries [01]}}
+{\True $\left[4;\ 7\right]$}
+{$\mathbb{R}$\ {\color{red}\scriptsize\bfseries [15]}}
+{$\left[2;\ 5\right]$\ {\color{red}\scriptsize\bfseries [02]}}
+
+
+\loigiai{
+Khi $x = 2$ thì $y = 4$; khi $x = 5$ thì $y = 7$.\\
+Đồ thị là một đoạn thẳng nên $y$ nhận mọi giá trị từ $4$ đến $7$: tập giá trị là $\left[4;\ 7\right]$.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C6\_B15\_087}): \textbf{01} Lấy hoặc bỏ nhầm đầu mút của tập xác định; \textbf{02} Nhầm tập giá trị với tập xác định; \textbf{15} Cho rằng tập giá trị luôn là $\mathbb{R}$.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C6\_B15\_NB087\_SA\_D\_01}\ Tập giá trị của hàm số cho bằng công thức y = ax + b trên một đoạn, y = \ensuremath{ax^2} + k}\par\begin{ex}%
+Xét hàm số $y = 2x + 3$ với $x \in \left[2;\ 7\right]$. Trong tập giá trị của hàm số có tất cả bao nhiêu số nguyên?
+
+\shortans{ $11$}
+
+
+\loigiai{
+Khi $x = 2$ thì $y = 7$; khi $x = 7$ thì $y = 17$.\\
+Đồ thị là một đoạn thẳng nên $y$ nhận mọi giá trị từ $7$ đến $17$: tập giá trị là $\left[7;\ 17\right]$.\\
+Trong đoạn này có $17 - 7 + 1 = 11$ số nguyên.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C6\_B15\_087}): trả lời $6$: \textbf{02} Nhầm tập giá trị với tập xác định; trả lời $10$: \textbf{05} Đếm sai số nguyên trong một đoạn.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C6\_B15\_TH088\_MC\_A\_04}\ Tính giá trị của hàm số cho bằng công thức, bằng bảng, bằng biểu đồ, bằng hai công thức trên hai khoảng}\par\begin{ex}%
+\immini{
+Hàm số $y = f(x)$ được cho bằng biểu đồ cột như hình vẽ, cột ghi số $x$ có chiều cao bằng $f(x)$. Khi đó $f\left(3\right) - f\left(5\right)$ bằng}
+{\begin{tikzpicture}[>=stealth,x=0.75cm,y=0.45cm]
+\draw[help lines,line width=0.2pt] (0,1) -- (6,1);\node[left] at (0,1) {\scriptsize $1$};
+\draw[help lines,line width=0.2pt] (0,2) -- (6,2);\node[left] at (0,2) {\scriptsize $2$};
+\draw[help lines,line width=0.2pt] (0,3) -- (6,3);\node[left] at (0,3) {\scriptsize $3$};
+\draw[help lines,line width=0.2pt] (0,4) -- (6,4);\node[left] at (0,4) {\scriptsize $4$};
+\draw[help lines,line width=0.2pt] (0,5) -- (6,5);\node[left] at (0,5) {\scriptsize $5$};
+\draw[help lines,line width=0.2pt] (0,6) -- (6,6);\node[left] at (0,6) {\scriptsize $6$};
+\draw[help lines,line width=0.2pt] (0,7) -- (6,7);\node[left] at (0,7) {\scriptsize $7$};
+\draw[help lines,line width=0.2pt] (0,8) -- (6,8);\node[left] at (0,8) {\scriptsize $8$};
+\draw[help lines,line width=0.2pt] (0,9) -- (6,9);\node[left] at (0,9) {\scriptsize $9$};
+\draw[fill=gray!40] (0.7,0) rectangle (1.3,2);\node[below] at (1,0) {\scriptsize $1$};
+\draw[fill=gray!40] (1.7,0) rectangle (2.3,5);\node[below] at (2,0) {\scriptsize $2$};
+\draw[fill=gray!40] (2.7,0) rectangle (3.3,8);\node[below] at (3,0) {\scriptsize $3$};
+\draw[fill=gray!40] (3.7,0) rectangle (4.3,3);\node[below] at (4,0) {\scriptsize $4$};
+\draw[fill=gray!40] (4.7,0) rectangle (5.3,4);\node[below] at (5,0) {\scriptsize $5$};
+\draw[->] (0,0) -- (6.2,0) node[right]{\footnotesize $x$};
+\draw[->] (0,0) -- (0,9.8) node[left]{\footnotesize $y$};
+\end{tikzpicture}}
+\choice{$1$\ {\color{red}\scriptsize\bfseries [11]}}
+{$2$\ {\color{red}\scriptsize\bfseries [05]}}
+{$12$}
+{\True $4$}
+
+
+\loigiai{
+Đọc chiều cao các cột: $f\left(3\right) = 8$, $f\left(5\right) = 4$.\\
+Vậy $f\left(3\right) - f\left(5\right) = 8 - 4 = 4$.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C6\_B15\_088}): \textbf{05} Lấy giá trị của $x$ thay cho $f(x)$; \textbf{11} Đọc nhầm cột bên cạnh của biểu đồ.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C6\_B15\_TH088\_SA\_A\_04}\ Tính giá trị của hàm số cho bằng công thức, bằng bảng, bằng biểu đồ, bằng hai công thức trên hai khoảng}\par\begin{ex}%
+\immini{
+Hàm số $y = f(x)$ được cho bằng biểu đồ cột như hình vẽ, cột ghi số $x$ có chiều cao bằng $f(x)$. Giá trị của $f\left(2\right) + f\left(1\right)$ bằng bao nhiêu?}
+{\begin{tikzpicture}[>=stealth,x=0.75cm,y=0.45cm]
+\draw[help lines,line width=0.2pt] (0,1) -- (6,1);\node[left] at (0,1) {\scriptsize $1$};
+\draw[help lines,line width=0.2pt] (0,2) -- (6,2);\node[left] at (0,2) {\scriptsize $2$};
+\draw[help lines,line width=0.2pt] (0,3) -- (6,3);\node[left] at (0,3) {\scriptsize $3$};
+\draw[help lines,line width=0.2pt] (0,4) -- (6,4);\node[left] at (0,4) {\scriptsize $4$};
+\draw[help lines,line width=0.2pt] (0,5) -- (6,5);\node[left] at (0,5) {\scriptsize $5$};
+\draw[help lines,line width=0.2pt] (0,6) -- (6,6);\node[left] at (0,6) {\scriptsize $6$};
+\draw[help lines,line width=0.2pt] (0,7) -- (6,7);\node[left] at (0,7) {\scriptsize $7$};
+\draw[help lines,line width=0.2pt] (0,8) -- (6,8);\node[left] at (0,8) {\scriptsize $8$};
+\draw[help lines,line width=0.2pt] (0,9) -- (6,9);\node[left] at (0,9) {\scriptsize $9$};
+\draw[fill=gray!40] (0.7,0) rectangle (1.3,2);\node[below] at (1,0) {\scriptsize $1$};
+\draw[fill=gray!40] (1.7,0) rectangle (2.3,4);\node[below] at (2,0) {\scriptsize $2$};
+\draw[fill=gray!40] (2.7,0) rectangle (3.3,5);\node[below] at (3,0) {\scriptsize $3$};
+\draw[fill=gray!40] (3.7,0) rectangle (4.3,7);\node[below] at (4,0) {\scriptsize $4$};
+\draw[fill=gray!40] (4.7,0) rectangle (5.3,8);\node[below] at (5,0) {\scriptsize $5$};
+\draw[->] (0,0) -- (6.2,0) node[right]{\footnotesize $x$};
+\draw[->] (0,0) -- (0,9.8) node[left]{\footnotesize $y$};
+\end{tikzpicture}}
+
+\shortans{ $6$}
+
+
+\loigiai{
+Đọc chiều cao các cột: $f\left(2\right) = 4$, $f\left(1\right) = 2$.\\
+Vậy $f\left(2\right) + f\left(1\right) = 4 + 2 = 6$.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C6\_B15\_088}): trả lời $7$: \textbf{11} Đọc nhầm cột bên cạnh của biểu đồ; trả lời $3$: \textbf{05} Lấy giá trị của $x$ thay cho $f(x)$.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C6\_B15\_TH088\_MC\_B\_01}\ Biết giá trị của hàm số, tìm x}\par\begin{ex}%
+Có một hàm số với công thức $f(x) = 2x + 3$. Giá trị của $x$ để $f(x) = 7$ là
+\choice{\True $2$}
+{$4$\ {\color{red}\scriptsize\bfseries [82]}}
+{$-2$\ {\color{red}\scriptsize\bfseries [80]}}
+{$17$\ {\color{red}\scriptsize\bfseries [08]}}
+
+
+\loigiai{
+$f(x) = 7 \Leftrightarrow 2x + 3 = 7 \Leftrightarrow 2x = 4 \Leftrightarrow x = 2$.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C6\_B15\_088}): \textbf{08} Thay giá trị của hàm số vào chỗ của $x$; \textbf{80} Nhầm dấu khi tính toán; \textbf{82} Sai biến đổi đại số (giải hệ, tam thức bậc hai, rút gọn).}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C6\_B15\_TH088\_SA\_B\_01}\ Biết giá trị của hàm số, tìm x}\par\begin{ex}%
+Cho hàm số có công thức $f(x) = -2x - 3$. Tìm $x$ để $f(x) = 7$.
+
+\shortans{ $-5$}
+
+
+
+\loigiai{
+$f(x) = 7 \Leftrightarrow -2x - 3 = 7 \Leftrightarrow -2x = 10 \Leftrightarrow x = -5$.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C6\_B15\_088}): trả lời $10$: \textbf{82} Sai biến đổi đại số (giải hệ, tam thức bậc hai, rút gọn); trả lời $5$: \textbf{80} Nhầm dấu khi tính toán; trả lời $-17$: \textbf{08} Thay giá trị của hàm số vào chỗ của $x$.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C6\_B15\_TH090\_MC\_B\_01}\ Tính đồng biến, nghịch biến của hàm số y = ax + b, y = \ensuremath{ax^2} cho bằng công thức}\par\begin{ex}%
+Hàm số $y = -3x^2$ nghịch biến trên khoảng nào sau đây?
+\choice{$\left(-\infty;\ +\infty\right)$\ {\color{red}\scriptsize\bfseries [08]}}
+{$\left(-2;\ 2\right)$\ {\color{red}\scriptsize\bfseries [04]}}
+{\True $\left(0;\ +\infty\right)$}
+{$\left(-\infty;\ 0\right)$\ {\color{red}\scriptsize\bfseries [07]}}
+
+
+\loigiai{
+Đồ thị hàm số $y = -3x^2$ là parabol đỉnh $O$, bề lõm quay xuống dưới nên hàm số đồng biến trên $\left(-\infty;\ 0\right)$ và nghịch biến trên $\left(0;\ +\infty\right)$.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C6\_B15\_090}): \textbf{04} Lấy khoảng chứa cả phần đồng biến lẫn nghịch biến; \textbf{07} Nhầm tính đồng biến, nghịch biến theo dấu của $a$; \textbf{08} Cho rằng hàm số bậc hai đơn điệu trên $\mathbb{R}$.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C6\_B15\_TH090\_SA\_B\_01}\ Tính đồng biến, nghịch biến của hàm số y = ax + b, y = \ensuremath{ax^2} cho bằng công thức}\par\begin{ex}%
+Có một hàm số với công thức $y = -7x + 6$. Khi $x$ tăng thêm $6$ đơn vị thì $y$ giảm bao nhiêu đơn vị?
+
+\shortans{ $42$}
+
+
+\loigiai{
+$\left[-7\left(x + 6\right) + 6\right] - \left(-7x + 6\right) = -7\cdot 6 = -42$.\\
+Vậy $y$ giảm $42$ đơn vị.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C6\_B15\_090}): trả lời $48$: \textbf{10} Cộng thêm hệ số tự do vào mức thay đổi; trả lời $7$: \textbf{09} Chỉ lấy hệ số $a$, quên nhân với độ tăng của $x$.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C6\_B15\_VD092\_MC\_A\_03}\ Hàm số bậc nhất trên từng khoảng: bài toán cước điện thoại, tiền taxi, tiền thuê theo ngày, tiền điện, tiền nước}\par\begin{ex}%
+Giá thuê một phòng khách sạn là $600$ nghìn đồng một ngày cho $2$ ngày đầu tiên và $450$ nghìn đồng cho mỗi ngày tiếp theo. Số tiền phải trả khi thuê phòng trong $7$ ngày là
+\choice{$3150$ nghìn đồng\ {\color{red}\scriptsize\bfseries [06]}}
+{$4350$ nghìn đồng\ {\color{red}\scriptsize\bfseries [08]}}
+{\True $3450$ nghìn đồng}
+{$2250$ nghìn đồng\ {\color{red}\scriptsize\bfseries [07]}}
+
+
+\loigiai{
+Gọi $x$ là số ngày thuê, $T(x)$ (nghìn đồng) là số tiền phải trả. Ta có $T(x) = \begin{cases} 600x & \text{nếu } 0 < x \le 2 \\ 1200 + 450\left(x - 2\right) & \text{nếu } x > 2 \end{cases}$.\\
+Vì $7 > 2$ nên $T\left(7\right) = 1200 + 450\cdot\left(7 - 2\right) = 3450$ (nghìn đồng).
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C6\_B15\_092}): \textbf{06} Áp dụng một đơn giá cho toàn bộ; \textbf{07} Bỏ sót một mức giá; \textbf{08} Tính lặp phần đầu.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C6\_B15\_VD092\_SA\_A\_03}\ Hàm số bậc nhất trên từng khoảng: bài toán cước điện thoại, tiền taxi, tiền thuê theo ngày, tiền điện, tiền nước}\par\begin{ex}%
+Khi thuê một phòng khách sạn, khách trả $500$ nghìn đồng một ngày trong $2$ ngày đầu và trả $350$ nghìn đồng cho mỗi ngày sau đó. Tính số tiền phải trả khi thuê phòng trong $7$ ngày (đơn vị: nghìn đồng).
+
+\shortans{ $2750$}
+
+
+
+\loigiai{
+Gọi $x$ là số ngày thuê, $T(x)$ (nghìn đồng) là số tiền phải trả. Ta có $T(x) = \begin{cases} 500x & \text{nếu } 0 < x \le 2 \\ 1000 + 350\left(x - 2\right) & \text{nếu } x > 2 \end{cases}$.\\
+Vì $7 > 2$ nên $T\left(7\right) = 1000 + 350\cdot\left(7 - 2\right) = 2750$ (nghìn đồng).
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C6\_B15\_092}): trả lời $2450$: \textbf{06} Áp dụng một đơn giá cho toàn bộ; trả lời $1750$: \textbf{07} Bỏ sót một mức giá; trả lời $3450$: \textbf{08} Tính lặp phần đầu.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C6\_B15\_VD092\_MC\_B\_05}\ Hàm số bậc nhất trên từng khoảng: bài toán cước điện thoại, tiền taxi, tiền thuê theo ngày, tiền điện, tiền nước}\par\begin{ex}%
+Khi thuê một chiếc ô tô tự lái, khách trả $700$ nghìn đồng một ngày trong $3$ ngày đầu và trả $550$ nghìn đồng cho mỗi ngày sau đó. Một người có $6600$ nghìn đồng để thuê xe. Người đó thuê được nhiều nhất bao nhiêu ngày liên tiếp?
+\choice{$12$ ngày\ {\color{red}\scriptsize\bfseries [09]}}
+{$9$ ngày\ {\color{red}\scriptsize\bfseries [06]}}
+{\True $11$ ngày}
+{$8$ ngày\ {\color{red}\scriptsize\bfseries [04]}}
+
+
+\loigiai{
+Gọi $x$ là số ngày thuê, $T(x)$ (nghìn đồng) là số tiền phải trả. Ta có $T(x) = \begin{cases} 700x & \text{nếu } 0 < x \le 3 \\ 2100 + 550\left(x - 3\right) & \text{nếu } x > 3 \end{cases}$.\\
+Vì $6600 > 2100$ nên thuê được hơn $3$ ngày: $2100 + 550\left(x - 3\right) \le 6600 \Leftrightarrow x - 3 \le \dfrac{4500}{550}$.\\
+Số nguyên lớn nhất thoả mãn là $x - 3 = 8$, tức là $x = 11$.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C6\_B15\_092}): \textbf{04} Quên cộng phần miễn phí; \textbf{06} Áp dụng một đơn giá cho toàn bộ; \textbf{09} Làm tròn lên khi số tiền không đủ.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C6\_B15\_VD092\_SA\_B\_05}\ Hàm số bậc nhất trên từng khoảng: bài toán cước điện thoại, tiền taxi, tiền thuê theo ngày, tiền điện, tiền nước}\par\begin{ex}%
+Khi thuê một phòng khách sạn, khách trả $600$ nghìn đồng một ngày trong $3$ ngày đầu và trả $400$ nghìn đồng cho mỗi ngày sau đó. Một người có $3900$ nghìn đồng để thuê phòng. Người đó thuê được nhiều nhất bao nhiêu ngày liên tiếp?
+
+\shortans{ $8$}
+
+
+
+\loigiai{
+Gọi $x$ là số ngày thuê, $T(x)$ (nghìn đồng) là số tiền phải trả. Ta có $T(x) = \begin{cases} 600x & \text{nếu } 0 < x \le 3 \\ 1800 + 400\left(x - 3\right) & \text{nếu } x > 3 \end{cases}$.\\
+Vì $3900 > 1800$ nên thuê được hơn $3$ ngày: $1800 + 400\left(x - 3\right) \le 3900 \Leftrightarrow x - 3 \le \dfrac{2100}{400}$.\\
+Số nguyên lớn nhất thoả mãn là $x - 3 = 5$, tức là $x = 8$.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C6\_B15\_092}): trả lời $5$: \textbf{04} Quên cộng phần miễn phí; trả lời $6$: \textbf{06} Áp dụng một đơn giá cho toàn bộ; trả lời $9$: \textbf{09} Làm tròn lên khi số tiền không đủ.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C6\_B15\_VD092\_MC\_B\_06}\ Hàm số bậc nhất trên từng khoảng: bài toán cước điện thoại, tiền taxi, tiền thuê theo ngày, tiền điện, tiền nước}\par\begin{ex}%
+Giả sử tiền nước sinh hoạt mỗi tháng được tính theo ba bậc: $10$ m$^3$ đầu tiên giá $8\,000$ đồng/m$^3$; từ trên $10$ m$^3$ đến $20$ m$^3$ giá $10\,000$ đồng/m$^3$; phần trên $20$ m$^3$ giá $13\,000$ đồng/m$^3$. Tháng này gia đình bạn Trang dùng $24$ m$^3$. Số tiền gia đình Trang phải trả là
+\choice{\True $232$ nghìn đồng}
+{$132$ nghìn đồng\ {\color{red}\scriptsize\bfseries [07]}}
+{$332$ nghìn đồng\ {\color{red}\scriptsize\bfseries [08]}}
+{$312$ nghìn đồng\ {\color{red}\scriptsize\bfseries [06]}}
+
+
+\loigiai{
+Tính theo đơn vị nghìn đồng. Bậc một: $10\cdot 8 = 80$. Bậc hai: $10\cdot 10 = 100$. Bậc ba: $\left(24 - 20\right)\cdot 13 = 52$.\\
+Số tiền phải trả: $80 + 100 + 52 = 232$ (nghìn đồng).
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C6\_B15\_092}): \textbf{06} Áp dụng một đơn giá cho toàn bộ; \textbf{07} Bỏ sót một mức giá; \textbf{08} Tính lặp phần đầu.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C6\_B15\_VD092\_SA\_B\_06}\ Hàm số bậc nhất trên từng khoảng: bài toán cước điện thoại, tiền taxi, tiền thuê theo ngày, tiền điện, tiền nước}\par\begin{ex}%
+Giả sử tiền nước sinh hoạt mỗi tháng được tính theo ba bậc: $10$ m$^3$ đầu tiên giá $7\,000$ đồng/m$^3$; từ trên $10$ m$^3$ đến $20$ m$^3$ giá $8\,000$ đồng/m$^3$; phần trên $20$ m$^3$ giá $11\,000$ đồng/m$^3$. Tháng này gia đình bạn Mai dùng $26$ m$^3$. Tính số tiền gia đình Mai phải trả (đơn vị: nghìn đồng).
+
+\shortans{ $216$}
+
+
+
+\loigiai{
+Tính theo đơn vị nghìn đồng. Bậc một: $10\cdot 7 = 70$. Bậc hai: $10\cdot 8 = 80$. Bậc ba: $\left(26 - 20\right)\cdot 11 = 66$.\\
+Số tiền phải trả: $70 + 80 + 66 = 216$ (nghìn đồng).
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C6\_B15\_092}): trả lời $296$: \textbf{08} Tính lặp phần đầu; trả lời $246$: \textbf{07} Bỏ sót một mức giá; trả lời $286$: \textbf{06} Áp dụng một đơn giá cho toàn bộ.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C6\_B15\_VD092\_MC\_C\_01}\ Hai xe đuổi kịp nhau: lập hai hàm số bậc nhất theo thời gian}\par\begin{ex}%
+Lúc $6$ giờ, một xe tải rời trường và đi với tốc độ không đổi $40$ km/h. Lúc $7$ giờ, một ô tô con đi cùng đường, cùng chiều với tốc độ không đổi $60$ km/h, xuất phát từ trường. Vị trí hai xe gặp nhau cách trường bao nhiêu ki-lô-mét?
+\choice{$180$ km\ {\color{red}\scriptsize\bfseries [11]}}
+{$40$ km\ {\color{red}\scriptsize\bfseries [10]}}
+{\True $120$ km}
+{$3$ km\ {\color{red}\scriptsize\bfseries [12]}}
+
+
+\loigiai{
+Gọi $t$ (giờ) là thời gian tính từ lúc $6$ giờ. Khoảng cách từ trường đến xe đi trước là $y_1 = 40t$, đến xe đi sau là $y_2 = 60\left(t - 1\right)$ (km, với $t \ge 1$).\\
+Hai xe gặp nhau khi $40t = 60\left(t - 1\right) \Leftrightarrow t = 3$.\\
+Khi đó hai xe cách trường $40\cdot 3 = 120$ (km).
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C6\_B15\_092}): \textbf{10} Lấy quãng đường tại lúc xe sau bắt đầu chạy; \textbf{11} Quên xe sau xuất phát muộn hơn; \textbf{12} Trả lời thời gian thay cho quãng đường.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C6\_B15\_VD092\_SA\_C\_01}\ Hai xe đuổi kịp nhau: lập hai hàm số bậc nhất theo thời gian}\par\begin{ex}%
+Lúc $6$ giờ, một đoàn xe đạp rời trường và đi với tốc độ không đổi $12$ km/h. Lúc $7$ giờ, một xe máy đi cùng đường, cùng chiều với tốc độ không đổi $36$ km/h, xuất phát từ trường. Vị trí hai xe gặp nhau cách trường bao nhiêu ki-lô-mét?
+
+\shortans{ $18$}
+
+
+
+\loigiai{
+Gọi $t$ (giờ) là thời gian tính từ lúc $6$ giờ. Khoảng cách từ trường đến xe đi trước là $y_1 = 12t$, đến xe đi sau là $y_2 = 36\left(t - 1\right)$ (km, với $t \ge 1$).\\
+Hai xe gặp nhau khi $12t = 36\left(t - 1\right) \Leftrightarrow t = 1,5$.\\
+Khi đó hai xe cách trường $12\cdot 1,5 = 18$ (km).
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C6\_B15\_092}): trả lời $54$: \textbf{11} Quên xe sau xuất phát muộn hơn; trả lời $12$: \textbf{10} Lấy quãng đường tại lúc xe sau bắt đầu chạy; trả lời $1,5$: \textbf{12} Trả lời thời gian thay cho quãng đường.}\par
+\clearpage\section*{Bài 16. Hàm số bậc hai}
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C6\_B16\_TH094\_MC\_B\_01}\ Tập giá trị của hàm số bậc hai cho bằng công thức}\par\begin{ex}%
+Tập giá trị của hàm số $y = 2x^2 + 8x + 7$ là
+\choice{$\left[31;\ +\infty\right)$\ {\color{red}\scriptsize\bfseries [01]}}
+{$\left[1;\ +\infty\right)$\ {\color{red}\scriptsize\bfseries [80]}}
+{\True $\left[-1;\ +\infty\right)$}
+{$\left[-2;\ +\infty\right)$\ {\color{red}\scriptsize\bfseries [02]}}
+
+
+\loigiai{
+$x_I = -\dfrac{b}{2a} = -\dfrac{8}{2\cdot 2} = -2$, $y_I = 2\cdot \left(-2\right)^2 + 8\cdot \left(-2\right) + 7 = -1$.\\
+Vì $a = 2 > 0$ nên $-1$ là giá trị nhỏ nhất của hàm số. Tập giá trị là $\left[-1;\ +\infty\right)$.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C6\_B16\_094}): \textbf{01} Nhầm dấu hoành độ đỉnh; \textbf{02} Lấy tung độ đỉnh thay cho hoành độ; \textbf{80} Nhầm dấu khi tính toán.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C6\_B16\_TH094\_SA\_B\_01}\ Tập giá trị của hàm số bậc hai cho bằng công thức}\par\begin{ex}%
+Hàm số $y = -2x^2 - 4x - 10$ có tập giá trị là $\left(-\infty;\ m\right]$. Hỏi $m$ bằng bao nhiêu?
+
+\shortans{ $-8$}
+
+
+
+\loigiai{
+$x_I = -\dfrac{b}{2a} = -\dfrac{-4}{2\cdot \left(-2\right)} = -1$, $y_I = -2\cdot \left(-1\right)^2 - 4\cdot \left(-1\right) - 10 = -8$.\\
+Vì $a = -2 < 0$ nên $-8$ là giá trị lớn nhất của hàm số. Tập giá trị là $\left(-\infty;\ -8\right]$.\\
+Vậy $m = -8$.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C6\_B16\_094}): trả lời $-16$: \textbf{01} Nhầm dấu hoành độ đỉnh; trả lời $-1$: \textbf{02} Lấy tung độ đỉnh thay cho hoành độ; trả lời $8$: \textbf{80} Nhầm dấu khi tính toán.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C6\_B16\_TH097\_MC\_A\_04}\ Đọc tính chất của hàm số bậc hai từ đồ thị}\par\begin{ex}%
+Đồ thị của hàm số bậc hai $y = ax^2 + bx + c$ nằm hoàn toàn phía dưới trục hoành. Gọi $\Delta = b^2 - 4ac$. Khẳng định nào sau đây đúng?
+\choice{$a > 0$ và $\Delta < 0$\ {\color{red}\scriptsize\bfseries [05]}}
+{$a < 0$ và $\Delta > 0$\ {\color{red}\scriptsize\bfseries [16]}}
+{\True $a < 0$ và $\Delta < 0$}
+{$a > 0$ và $\Delta > 0$}
+
+
+\loigiai{
+Từ vị trí của parabol, bề lõm quay xuống dưới nên $a < 0$.\\
+Số điểm chung với trục hoành là $0$ nên $\Delta < 0$.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C6\_B16\_097}): \textbf{05} Nhầm dấu hệ số $a$ khi nhìn bề lõm; \textbf{16} Nhầm dấu của $\Delta$ khi nhìn số giao điểm với trục hoành.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C6\_B16\_TH097\_MC\_C\_01}\ Xác định parabol biết điểm đi qua, trục đối xứng hoặc đỉnh - luyện tập thêm\ \textbf{(ngoài YCCĐ)}}\par\begin{ex}%
+Parabol $y = ax^2 + bx - 1$ đi qua hai điểm $A\left(-3;\ -1\right)$ và $B\left(3;\ -37\right)$. Parabol đó có phương trình là
+\choice{\True $y = -2x^2 - 6x - 1$}
+{$y = -2x^2 + 6x - 1$\ {\color{red}\scriptsize\bfseries [82]}}
+{$y = -6x^2 - 2x - 1$\ {\color{red}\scriptsize\bfseries [17]}}
+{$y = 2x^2 - 6x - 1$\ {\color{red}\scriptsize\bfseries [82]}}
+
+
+\loigiai{
+Thay toạ độ của $A$, $B$ vào phương trình parabol, thu gọn được $\begin{cases} 9a - 3b = 0 \\ 9a + 3b = -36 \end{cases}$, suy ra $a = -2$, $b = -6$.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C6\_B16\_097}): \textbf{17} Đổi chỗ hai hệ số $a$, $b$; \textbf{82} Sai biến đổi đại số (giải hệ, tam thức bậc hai, rút gọn).}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C6\_B16\_TH097\_SA\_C\_01}\ Xác định parabol biết điểm đi qua, trục đối xứng hoặc đỉnh - luyện tập thêm\ \textbf{(ngoài YCCĐ)}}\par\begin{ex}%
+Parabol $y = ax^2 + bx + 3$ đi qua hai điểm $A\left(-3;\ 21\right)$ và $B\left(2;\ 1\right)$. Tính $a - b$.
+
+\shortans{ $4$}
+
+
+
+\loigiai{
+Thay toạ độ của $A$, $B$ vào phương trình parabol, thu gọn được $\begin{cases} 9a - 3b = 18 \\ 4a + 2b = -2 \end{cases}$, suy ra $a = 1$, $b = -3$.\\
+Vậy $a - b = 1 - \left(-3\right) = 4$.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C6\_B16\_097}): trả lời $-4$: \textbf{17} Đổi chỗ hai hệ số $a$, $b$; trả lời $2$: \textbf{82} Sai biến đổi đại số (giải hệ, tam thức bậc hai, rút gọn); trả lời $-2$: \textbf{82} Sai biến đổi đại số (giải hệ, tam thức bậc hai, rút gọn).}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C6\_B16\_TH097\_MC\_C\_02}\ Xác định parabol biết điểm đi qua, trục đối xứng hoặc đỉnh - luyện tập thêm\ \textbf{(ngoài YCCĐ)}}\par\begin{ex}%
+Parabol $y = ax^2 + bx - 6$ đi qua điểm $A\left(-2;\ -14\right)$ và có trục đối xứng là đường thẳng $x = -3$. Khi đó phương trình của parabol là
+\choice{$y = 6x^2 + x - 6$\ {\color{red}\scriptsize\bfseries [17]}}
+{$y = x^2 - 6x - 6$\ {\color{red}\scriptsize\bfseries [07]}}
+{$y = -x^2 - 6x - 6$\ {\color{red}\scriptsize\bfseries [82]}}
+{\True $y = x^2 + 6x - 6$}
+
+
+\loigiai{
+Trục đối xứng $x = -\dfrac{b}{2a} = -3$ nên $b = 6a$. Parabol đi qua $A$ nên $4a - 2b = -8$.\\
+Thay $b = 6a$ được $-8a = -8$, suy ra $a = 1$, $b = 6$.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C6\_B16\_097}): \textbf{07} Nhầm dấu khi tính $b$ từ hoành độ đỉnh; \textbf{17} Đổi chỗ hai hệ số $a$, $b$; \textbf{82} Sai biến đổi đại số (giải hệ, tam thức bậc hai, rút gọn).}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C6\_B16\_TH097\_SA\_C\_02}\ Xác định parabol biết điểm đi qua, trục đối xứng hoặc đỉnh - luyện tập thêm\ \textbf{(ngoài YCCĐ)}}\par\begin{ex}%
+Parabol $y = ax^2 + bx + 4$ đi qua điểm $A\left(1;\ 10\right)$ và có trục đối xứng là đường thẳng $x = -1$. Tính $a - b$.
+
+\shortans{ $-2$}
+
+
+\loigiai{
+Trục đối xứng $x = -\dfrac{b}{2a} = -1$ nên $b = 2a$. Parabol đi qua $A$ nên $a + b = 6$.\\
+Thay $b = 2a$ được $3a = 6$, suy ra $a = 2$, $b = 4$.\\
+Vậy $a - b = 2 - 4 = -2$.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C6\_B16\_097}): trả lời $6$: \textbf{07} Nhầm dấu khi tính $b$ từ hoành độ đỉnh; trả lời $2$: \textbf{17} Đổi chỗ hai hệ số $a$, $b$.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C6\_B16\_TH097\_MC\_C\_03}\ Xác định parabol biết điểm đi qua, trục đối xứng hoặc đỉnh - luyện tập thêm\ \textbf{(ngoài YCCĐ)}}\par\begin{ex}%
+Parabol $y = ax^2 + bx + c$ có đỉnh $I\left(2;\ 3\right)$ và đi qua điểm $A\left(1;\ 2\right)$. Phương trình của parabol là
+\choice{$y = -x^2 + 4x + 3$\ {\color{red}\scriptsize\bfseries [08]}}
+{\True $y = -x^2 + 4x - 1$}
+{$y = x^2 + 4x + 7$\ {\color{red}\scriptsize\bfseries [05]}}
+{$y = -x^2 - 4x - 1$\ {\color{red}\scriptsize\bfseries [07]}}
+
+
+\loigiai{
+Parabol có đỉnh $I\left(2;\ 3\right)$ nên có dạng $y = a\left(x - 2\right)^2 + 3$.\\
+Parabol đi qua $A$ nên $a + 3 = 2$, suy ra $a = -1$.\\
+Khai triển được $y = -x^2 + 4x - 1$, tức là $a = -1$, $b = 4$, $c = -1$.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C6\_B16\_097}): \textbf{05} Nhầm dấu hệ số $a$ khi nhìn bề lõm; \textbf{07} Nhầm dấu khi tính $b$ từ hoành độ đỉnh; \textbf{08} Lấy toạ độ đỉnh thay cho hệ số.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C6\_B16\_TH097\_SA\_C\_03}\ Xác định parabol biết điểm đi qua, trục đối xứng hoặc đỉnh - luyện tập thêm\ \textbf{(ngoài YCCĐ)}}\par\begin{ex}%
+Parabol $y = ax^2 + bx + c$ có đỉnh $I\left(1;\ -5\right)$ và đi qua điểm $A\left(0;\ -6\right)$. Giá trị của $a - b$ bằng bao nhiêu?
+
+\shortans{ $-3$}
+
+
+\loigiai{
+Parabol có đỉnh $I\left(1;\ -5\right)$ nên có dạng $y = a\left(x - 1\right)^2 - 5$.\\
+Parabol đi qua $A$ nên $a - 5 = -6$, suy ra $a = -1$.\\
+Khai triển được $y = -x^2 + 2x - 6$, tức là $a = -1$, $b = 2$, $c = -6$.\\
+Vậy $a - b = -1 - 2 = -3$.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C6\_B16\_097}): trả lời $-1$: \textbf{05} Nhầm dấu hệ số $a$ khi nhìn bề lõm; trả lời $1$: \textbf{07} Nhầm dấu khi tính $b$ từ hoành độ đỉnh.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C6\_B16\_VD098\_MC\_B\_03}\ Tìm giá trị lớn nhất bằng hàm số bậc hai: rào vườn, độ cao quả bóng}\par\begin{ex}%
+Bác Minh dùng hết $36$ m lưới để rào kín bốn phía một sân chơi hình chữ nhật. Sân chơi có diện tích lớn nhất bằng
+\choice{$324$ m$^2$\ {\color{red}\scriptsize\bfseries [04]}}
+{$162$ m$^2$\ {\color{red}\scriptsize\bfseries [04]}}
+{\True $81$ m$^2$}
+{$9$ m$^2$\ {\color{red}\scriptsize\bfseries [03]}}
+
+
+\loigiai{
+Gọi $x$ (m) là độ dài một cạnh $\left(0 < x < 18\right)$. Nửa chu vi bằng $18$ m nên cạnh còn lại dài $18 - x$ (m).\\
+Diện tích: $S = x\left(18 - x\right) = -x^2 + 18x$.\\
+$S$ lớn nhất khi $x = -\dfrac{b}{2a} = 9$, khi đó $S = 9\cdot 9 = 81$ (m$^2$).
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C6\_B16\_098}): \textbf{03} Nhầm vị trí đạt giá trị lớn nhất với giá trị lớn nhất; \textbf{04} Lập sai hàm số từ đề bài.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C6\_B16\_VD098\_SA\_B\_03}\ Tìm giá trị lớn nhất bằng hàm số bậc hai: rào vườn, độ cao quả bóng}\par\begin{ex}%
+Bác Khoa dùng hết $72$ m lưới để rào kín bốn phía một sân chơi hình chữ nhật và rào thêm một hàng lưới ở giữa, song song với một cạnh, để chia sân chơi thành hai phần. Sân chơi có diện tích lớn nhất bằng bao nhiêu mét vuông?
+
+\shortans{ $216$}
+
+
+
+\loigiai{
+Gọi $x$ (m) là độ dài hàng lưới ở giữa. Có ba hàng lưới dài $x$ nên cạnh còn lại dài $\dfrac{72 - 3x}{2}$ (m).\\
+Diện tích: $S = x\cdot\dfrac{72 - 3x}{2} = -\dfrac{3}{2}x^2 + 36x$ $\left(0 < x < 24\right)$.\\
+$S$ lớn nhất khi $x = -\dfrac{b}{2a} = 12$, khi đó cạnh còn lại dài $18$ m và $S = 216$ (m$^2$).
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C6\_B16\_098}): trả lời $648$: \textbf{04} Lập sai hàm số từ đề bài; trả lời $324$: \textbf{04} Lập sai hàm số từ đề bài; trả lời $12$: \textbf{03} Nhầm vị trí đạt giá trị lớn nhất với giá trị lớn nhất.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C6\_B16\_VD098\_MC\_C\_02}\ Tự lập hàm số bậc hai: giá vé, giá bán để doanh thu lớn nhất}\par\begin{ex}%
+Một cửa hàng bán một loại bình nước. Nếu giá bán mỗi sản phẩm là $x$ nghìn đồng thì mỗi tháng bán được $450 - 5x$ sản phẩm $\left(0 < x < 90\right)$. Để doanh thu mỗi tháng lớn nhất, giá bán mỗi sản phẩm cần đặt là
+\choice{$225$ nghìn đồng\ {\color{red}\scriptsize\bfseries [11]}}
+{$90$ nghìn đồng\ {\color{red}\scriptsize\bfseries [10]}}
+{$450$ nghìn đồng\ {\color{red}\scriptsize\bfseries [06]}}
+{\True $45$ nghìn đồng}
+
+
+\loigiai{
+Doanh thu mỗi tháng: $R = x\left(450 - 5x\right) = -5x^2 + 450x$ (nghìn đồng).\\
+Vì $-5 < 0$ nên $R$ lớn nhất khi $x = -\dfrac{450}{2\cdot\left(-5\right)} = 45$.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C6\_B16\_098}): \textbf{06} Lấy ngay số liệu của đề hoặc tính sai mốc độ cao; \textbf{10} Lấy giá làm doanh thu bằng $0$; \textbf{11} Trả lời số lượng bán thay cho giá bán.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C6\_B16\_VD098\_SA\_C\_02}\ Tự lập hàm số bậc hai: giá vé, giá bán để doanh thu lớn nhất}\par\begin{ex}%
+Một cửa hàng bán một mẫu sổ tay. Nếu giá bán mỗi sản phẩm là $x$ nghìn đồng thì mỗi tháng bán được $456 - 4x$ sản phẩm $\left(0 < x < 114\right)$. Tính giá bán mỗi sản phẩm để doanh thu mỗi tháng lớn nhất (đơn vị: nghìn đồng).
+
+\shortans{ $57$}
+
+
+
+\loigiai{
+Doanh thu mỗi tháng: $R = x\left(456 - 4x\right) = -4x^2 + 456x$ (nghìn đồng).\\
+Vì $-4 < 0$ nên $R$ lớn nhất khi $x = -\dfrac{456}{2\cdot\left(-4\right)} = 57$.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C6\_B16\_098}): trả lời $228$: \textbf{11} Trả lời số lượng bán thay cho giá bán; trả lời $114$: \textbf{10} Lấy giá làm doanh thu bằng $0$; trả lời $456$: \textbf{06} Lấy ngay số liệu của đề hoặc tính sai mốc độ cao.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C6\_B16\_VD098\_MC\_D\_01}\ Thời điểm chạm đất, tầm xa của vật được ném (công thức cho sẵn)}\par\begin{ex}%
+Từ ban công cách mặt đất $4$ m, một quả bóng được tung lên. Giả sử sau $t$ giây, độ cao của bóng so với mặt đất là $h = -5t^2 + 19t + 4$ (mét). Hỏi sau khi được tung bao nhiêu giây thì bóng chạm đất?
+\choice{$3,8$ giây\ {\color{red}\scriptsize\bfseries [08]}}
+{$0,2$ giây\ {\color{red}\scriptsize\bfseries [80]}}
+{\True $4$ giây}
+{$1,9$ giây\ {\color{red}\scriptsize\bfseries [07]}}
+
+
+\loigiai{
+Bóng chạm đất khi $h = 0$: $-5t^2 + 19t + 4 = 0 \Leftrightarrow t = 4$ hoặc $t = -0,2$.\\
+Vì $t > 0$ nên bóng chạm đất sau $4$ giây.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C6\_B16\_098}): \textbf{07} Lấy vị trí của điểm cao nhất thay cho điểm chạm đất; \textbf{08} Bỏ qua độ cao ban đầu khi tìm điểm chạm đất; \textbf{80} Nhầm dấu khi tính toán.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C6\_B16\_VD098\_SA\_D\_01}\ Thời điểm chạm đất, tầm xa của vật được ném (công thức cho sẵn)}\par\begin{ex}%
+Từ ban công cách mặt đất $3$ m, một quả bóng được tung lên. Giả sử sau $t$ giây, độ cao của bóng so với mặt đất là $h = -5t^2 + 14t + 3$ (mét). Kể từ lúc tung, sau bao nhiêu giây thì bóng chạm đất?
+
+\shortans{ $3$}
+
+
+
+\loigiai{
+Bóng chạm đất khi $h = 0$: $-5t^2 + 14t + 3 = 0 \Leftrightarrow t = 3$ hoặc $t = -0,2$.\\
+Vì $t > 0$ nên bóng chạm đất sau $3$ giây.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C6\_B16\_098}): trả lời $0,2$: \textbf{80} Nhầm dấu khi tính toán; trả lời $1,4$: \textbf{07} Lấy vị trí của điểm cao nhất thay cho điểm chạm đất; trả lời $2,8$: \textbf{08} Bỏ qua độ cao ban đầu khi tìm điểm chạm đất.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C6\_B16\_VD098\_MC\_D\_02}\ Thời điểm chạm đất, tầm xa của vật được ném (công thức cho sẵn)}\par\begin{ex}%
+Một chiếc cầu lông được ném lên từ độ cao $2,8$ m. Giả sử khi cách vị trí ném $x$ mét theo phương ngang, độ cao của nó so với mặt đất là $y = -0,1x^2 + 1,2x + 2,8$ (mét). Điểm chạm đất cách vị trí ném bao nhiêu mét theo phương ngang?
+\choice{\True $14$ m}
+{$2$ m\ {\color{red}\scriptsize\bfseries [80]}}
+{$12$ m\ {\color{red}\scriptsize\bfseries [08]}}
+{$6$ m\ {\color{red}\scriptsize\bfseries [07]}}
+
+
+\loigiai{
+Tại điểm chạm đất $y = 0$: $-0,1x^2 + 1,2x + 2,8 = 0 \Leftrightarrow x = 14$ hoặc $x = -2$.\\
+Vì $x > 0$ nên khoảng cách cần tìm là $14$ m.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C6\_B16\_098}): \textbf{07} Lấy vị trí của điểm cao nhất thay cho điểm chạm đất; \textbf{08} Bỏ qua độ cao ban đầu khi tìm điểm chạm đất; \textbf{80} Nhầm dấu khi tính toán.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C6\_B16\_VD098\_SA\_D\_02}\ Thời điểm chạm đất, tầm xa của vật được ném (công thức cho sẵn)}\par\begin{ex}%
+Một quả bóng rổ được ném lên từ độ cao $1,6$ m. Giả sử khi cách vị trí ném $x$ mét theo phương ngang, độ cao của nó so với mặt đất là $y = -0,04x^2 + 0,72x + 1,6$ (mét). Điểm chạm đất cách vị trí ném bao nhiêu mét theo phương ngang?
+
+\shortans{ $20$}
+
+
+
+\loigiai{
+Tại điểm chạm đất $y = 0$: $-0,04x^2 + 0,72x + 1,6 = 0 \Leftrightarrow x = 20$ hoặc $x = -2$.\\
+Vì $x > 0$ nên khoảng cách cần tìm là $20$ m.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C6\_B16\_098}): trả lời $18$: \textbf{08} Bỏ qua độ cao ban đầu khi tìm điểm chạm đất; trả lời $9$: \textbf{07} Lấy vị trí của điểm cao nhất thay cho điểm chạm đất; trả lời $2$: \textbf{80} Nhầm dấu khi tính toán.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C6\_B16\_VD098\_MC\_E\_01}\ Lập hàm số bậc hai từ số liệu thực tế rồi dự đoán}\par\begin{ex}%
+Giả sử số lượt mượn sách của một thư viện mỗi năm được mô tả bởi hàm số bậc hai $y = at^2 + bt + c$, trong đó $t$ là số năm tính từ năm $2019$ và $y$ tính bằng trăm lượt. Năm $2019$ có $y = 4,8$, năm $2020$ có $y = 5,1$ và điểm $\left(0;\ 4,8\right)$ là đỉnh của đồ thị. Theo mô hình này, năm $2024$ có $y$ bằng bao nhiêu?
+\choice{\True $12,3$}
+{$6,3$\ {\color{red}\scriptsize\bfseries [09]}}
+{$7,5$\ {\color{red}\scriptsize\bfseries [01]}}
+{$6,6$}
+
+
+\loigiai{
+Đỉnh $\left(0;\ 4,8\right)$ nên $b = 0$, $c = 4,8$. Khi $t = 1$: $a + 4,8 = 5,1$, suy ra $a = 0,3$.\\
+Vậy $y = 0,3t^2 + 4,8$. Năm $2024$ ứng với $t = 5$: $y = 0,3\cdot 5^2 + 4,8 = 12,3$.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C6\_B16\_098}): \textbf{01} Quên cộng độ cao ban đầu (độ cao điểm thấp nhất); \textbf{09} Coi đại lượng tăng đều như hàm số bậc nhất.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C6\_B16\_VD098\_SA\_E\_01}\ Lập hàm số bậc hai từ số liệu thực tế rồi dự đoán}\par\begin{ex}%
+Giả sử số sản phẩm bán được của một xưởng gốm mỗi năm được mô tả bởi hàm số bậc hai $y = at^2 + bt + c$, trong đó $t$ là số năm tính từ năm $2020$ và $y$ tính bằng trăm sản phẩm. Năm $2020$ có $y = 5,4$, năm $2021$ có $y = 5,9$ và điểm $\left(0;\ 5,4\right)$ là đỉnh của đồ thị. Theo mô hình này, năm $2026$ có $y$ bằng bao nhiêu?
+
+\shortans{ $23,4$}
+
+
+\loigiai{
+Đỉnh $\left(0;\ 5,4\right)$ nên $b = 0$, $c = 5,4$. Khi $t = 1$: $a + 5,4 = 5,9$, suy ra $a = 0,5$.\\
+Vậy $y = 0,5t^2 + 5,4$. Năm $2026$ ứng với $t = 6$: $y = 0,5\cdot 6^2 + 5,4 = 23,4$.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C6\_B16\_098}): trả lời $8,4$: \textbf{09} Coi đại lượng tăng đều như hàm số bậc nhất; trả lời $18$: \textbf{01} Quên cộng độ cao ban đầu (độ cao điểm thấp nhất).}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C6\_B16\_VD098\_MC\_E\_02}\ Lập hàm số bậc hai từ số liệu thực tế rồi dự đoán}\par\begin{ex}%
+Giả sử số sản phẩm bán được của một xưởng gốm mỗi năm được mô tả bởi hàm số bậc hai $y = at^2 + bt + c$, trong đó $t$ là số năm tính từ năm $2016$ và $y$ tính bằng trăm sản phẩm. Các năm $2016$, $2017$, $2018$ lần lượt có $y = 3,3$, $y = 4,8$, $y = 7,3$. Theo mô hình này, năm $2021$ có $y$ bằng bao nhiêu?
+\choice{\True $20,8$}
+{$11,3$}
+{$10,8$\ {\color{red}\scriptsize\bfseries [09]}}
+{$17,5$\ {\color{red}\scriptsize\bfseries [01]}}
+
+
+\loigiai{
+Khi $t = 0$: $c = 3,3$. Khi $t = 1$ và $t = 2$: $\begin{cases} a + b = 1,5 \\ 4a + 2b = 4 \end{cases}$, suy ra $a = 0,5$, $b = 1$.\\
+Vậy $y = 0,5t^2 + t + 3,3$. Năm $2021$ ứng với $t = 5$: $y = 0,5\cdot 5^2 + 1\cdot 5 + 3,3 = 20,8$.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C6\_B16\_098}): \textbf{01} Quên cộng độ cao ban đầu (độ cao điểm thấp nhất); \textbf{09} Coi đại lượng tăng đều như hàm số bậc nhất.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C6\_B16\_VD098\_SA\_E\_02}\ Lập hàm số bậc hai từ số liệu thực tế rồi dự đoán}\par\begin{ex}%
+Giả sử số khách của một khu du lịch mỗi năm được mô tả bởi hàm số bậc hai $y = at^2 + bt + c$, trong đó $t$ là số năm tính từ năm $2021$ và $y$ tính bằng nghìn khách. Các năm $2021$, $2022$, $2023$ lần lượt có $y = 4,8$, $y = 5,7$, $y = 7,6$. Theo mô hình này, năm $2027$ có $y$ bằng bao nhiêu?
+
+\shortans{ $25,2$}
+
+
+\loigiai{
+Khi $t = 0$: $c = 4,8$. Khi $t = 1$ và $t = 2$: $\begin{cases} a + b = 0,9 \\ 4a + 2b = 2,8 \end{cases}$, suy ra $a = 0,5$, $b = 0,4$.\\
+Vậy $y = 0,5t^2 + 0,4t + 4,8$. Năm $2027$ ứng với $t = 6$: $y = 0,5\cdot 6^2 + 0,4\cdot 6 + 4,8 = 25,2$.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C6\_B16\_098}): trả lời $10,2$: \textbf{09} Coi đại lượng tăng đều như hàm số bậc nhất; trả lời $20,4$: \textbf{01} Quên cộng độ cao ban đầu (độ cao điểm thấp nhất).}\par
+\clearpage\section*{Bài 17. Dấu của tam thức bậc hai}
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C6\_B17\_TH100\_MC\_B\_02}\ Tìm tham số m để tam thức bậc hai luôn dương - luyện tập thêm\ \textbf{(ngoài YCCĐ)}}\par\begin{ex}%
+Cho tam thức bậc hai $f(x) = x^2 + \left(m + 3\right)x + 2m + 6$, với $m$ là tham số. Tất cả các giá trị của $m$ để $f(x) > 0$ với mọi $x \in \mathbb{R}$ là
+\choice{$m < -3$ hoặc $m > 5$\ {\color{red}\scriptsize\bfseries [03]}}
+{\True $-3 < m < 5$}
+{$-3 \le m \le 5$\ {\color{red}\scriptsize\bfseries [05]}}
+{$m > -3$\ {\color{red}\scriptsize\bfseries [05]}}
+
+
+\loigiai{
+Vì $a = 1 > 0$ nên $f(x) > 0$ với mọi $x \in \mathbb{R}$ khi và chỉ khi $\Delta < 0$.\\
+$\Delta = \left(m + 3\right)^2 - 4\left(2m + 6\right) = m^2 - 2m - 15$.\\
+$m^2 - 2m - 15 < 0 \Leftrightarrow -3 < m < 5$.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C6\_B17\_100}): \textbf{03} Nhầm dấu trong và ngoài khoảng hai nghiệm; \textbf{05} Xét thiếu biệt thức $\Delta$.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C6\_B17\_TH100\_SA\_B\_02}\ Tìm tham số m để tam thức bậc hai luôn dương - luyện tập thêm\ \textbf{(ngoài YCCĐ)}}\par\begin{ex}%
+Cho tam thức bậc hai $f(x) = x^2 + \left(m + 8\right)x + 3m + 19$, với $m$ là tham số. Có tất cả bao nhiêu số nguyên $m$ để bất phương trình $f(x) < 0$ vô nghiệm?
+
+\shortans{ $9$}
+
+
+\loigiai{
+$f(x) < 0$ vô nghiệm khi và chỉ khi $f(x) \ge 0$ với mọi $x \in \mathbb{R}$. Vì $a = 1 > 0$ nên điều kiện là $\Delta \le 0$.\\
+$\Delta = \left(m + 8\right)^2 - 4\left(3m + 19\right) = m^2 + 4m - 12$.\\
+$m^2 + 4m - 12 \le 0 \Leftrightarrow -6 \le m \le 2$.\\
+Có $9$ số nguyên $m$ thoả mãn.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C6\_B17\_100}): trả lời $8$: \textbf{01} Đếm thừa một số nguyên (lấy $x_2 - x_1$); trả lời $7$: \textbf{05} Xét thiếu biệt thức $\Delta$.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C6\_B17\_TH100\_MC\_C\_01}\ Tìm tham số m để phương trình bậc hai có nghiệm, có hai nghiệm phân biệt, trái dấu - luyện tập thêm\ \textbf{(ngoài YCCĐ)}}\par\begin{ex}%
+Cho phương trình $x^2 - 2\left(m + 3\right)x + 1 = 0$, với $m$ là tham số. Các giá trị của $m$ để phương trình có hai nghiệm phân biệt là
+\choice{$m > -2$\ {\color{red}\scriptsize\bfseries [09]}}
+{\True $m < -4$ hoặc $m > -2$}
+{$-4 < m < -2$\ {\color{red}\scriptsize\bfseries [03]}}
+{$m \le -4$ hoặc $m \ge -2$\ {\color{red}\scriptsize\bfseries [08]}}
+
+
+\loigiai{
+Phương trình có hai nghiệm phân biệt khi và chỉ khi $\Delta' > 0$.\\
+$\Delta' = \left(m + 3\right)^2 - 1 > 0 \Leftrightarrow m < -4$ hoặc $m > -2$.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C6\_B17\_100}): \textbf{03} Nhầm dấu trong và ngoài khoảng hai nghiệm; \textbf{08} Lấy (bỏ) nhầm dấu bằng trong điều kiện của $m$; \textbf{09} Bỏ sót một phần của tập giá trị $m$.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C6\_B17\_TH100\_SA\_C\_01}\ Tìm tham số m để phương trình bậc hai có nghiệm, có hai nghiệm phân biệt, trái dấu - luyện tập thêm\ \textbf{(ngoài YCCĐ)}}\par\begin{ex}%
+Cho phương trình $x^2 - 2\left(m + 3\right)x + 9 = 0$, với $m$ là tham số. Có bao nhiêu số nguyên $m$ thuộc đoạn $\left[-10;\ 10\right]$ để phương trình có hai nghiệm phân biệt?
+
+\shortans{ $14$}
+
+
+
+\loigiai{
+Phương trình có hai nghiệm phân biệt khi và chỉ khi $\Delta' > 0$.\\
+$\Delta' = \left(m + 3\right)^2 - 9 > 0 \Leftrightarrow m < -6$ hoặc $m > 0$.\\
+Đoạn $\left[-10;\ 10\right]$ có $21$ số nguyên, trong đó $7$ số không thoả mãn, nên có $14$ số $m$.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C6\_B17\_100}): trả lời $7$: \textbf{03} Nhầm dấu trong và ngoài khoảng hai nghiệm; trả lời $16$: \textbf{08} Lấy (bỏ) nhầm dấu bằng trong điều kiện của $m$; trả lời $10$: \textbf{09} Bỏ sót một phần của tập giá trị $m$.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C6\_B17\_TH100\_MC\_C\_02}\ Tìm tham số m để phương trình bậc hai có nghiệm, có hai nghiệm phân biệt, trái dấu - luyện tập thêm\ \textbf{(ngoài YCCĐ)}}\par\begin{ex}%
+Cho phương trình $x^2 - 2\left(m - 2\right)x + m^2 - 8m + 12 = 0$, với $m$ là tham số. Các giá trị của $m$ để phương trình có hai nghiệm trái dấu là
+\choice{$-6 < m < -2$\ {\color{red}\scriptsize\bfseries [80]}}
+{$m < 2$ hoặc $m > 6$\ {\color{red}\scriptsize\bfseries [07]}}
+{\True $2 < m < 6$}
+{$2 \le m \le 6$\ {\color{red}\scriptsize\bfseries [08]}}
+
+
+\loigiai{
+Phương trình bậc hai có hai nghiệm trái dấu khi và chỉ khi $ac < 0$.\\
+$1\cdot\left(m^2 - 8m + 12\right) < 0 \Leftrightarrow 2 < m < 6$.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C6\_B17\_100}): \textbf{07} Nhầm điều kiện có hai nghiệm trái dấu; \textbf{08} Lấy (bỏ) nhầm dấu bằng trong điều kiện của $m$; \textbf{80} Nhầm dấu khi tính toán.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C6\_B17\_TH100\_SA\_C\_02}\ Tìm tham số m để phương trình bậc hai có nghiệm, có hai nghiệm phân biệt, trái dấu - luyện tập thêm\ \textbf{(ngoài YCCĐ)}}\par\begin{ex}%
+Cho phương trình $x^2 - 2\left(m + 1\right)x + m^2 - 8m + 7 = 0$, với $m$ là tham số. Có tất cả bao nhiêu số nguyên $m$ để phương trình có hai nghiệm trái dấu?
+
+\shortans{ $5$}
+
+
+\loigiai{
+Phương trình bậc hai có hai nghiệm trái dấu khi và chỉ khi $ac < 0$.\\
+$1\cdot\left(m^2 - 8m + 7\right) < 0 \Leftrightarrow 1 < m < 7$.\\
+Có $5$ số nguyên $m$ thoả mãn.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C6\_B17\_100}): trả lời $6$: \textbf{01} Đếm thừa một số nguyên (lấy $x_2 - x_1$); trả lời $7$: \textbf{08} Lấy (bỏ) nhầm dấu bằng trong điều kiện của $m$.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C6\_B17\_TH101\_MC\_A\_04}\ Giải bất phương trình bậc hai một ẩn}\par\begin{ex}%
+Tập nghiệm $S$ của bất phương trình $x^2 + 2x - 1 \ge 0$ là
+\choice{$S = \left[-1 - \sqrt{2};\ -1 + \sqrt{2}\right]$\ {\color{red}\scriptsize\bfseries [01]}}
+{$S = \left(-\infty;\ -1 - \sqrt{2}\right) \cup \left(-1 + \sqrt{2};\ +\infty\right)$\ {\color{red}\scriptsize\bfseries [02]}}
+{$S = \left(-\infty;\ 1 - \sqrt{2}\right] \cup \left[1 + \sqrt{2};\ +\infty\right)$\ {\color{red}\scriptsize\bfseries [80]}}
+{\True $S = \left(-\infty;\ -1 - \sqrt{2}\right] \cup \left[-1 + \sqrt{2};\ +\infty\right)$}
+
+
+\loigiai{
+Tam thức $x^2 + 2x - 1$ có $\Delta' = 2 > 0$, hai nghiệm $x_1 = -1 - \sqrt{2}$, $x_2 = -1 + \sqrt{2}$ và $a = 1 > 0$.\\
+Lập bảng xét dấu, ta được $S = \left(-\infty;\ -1 - \sqrt{2}\right] \cup \left[-1 + \sqrt{2};\ +\infty\right)$.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C6\_B17\_101}): \textbf{01} Lấy nhầm phần trong, phần ngoài khoảng hai nghiệm; \textbf{02} Lấy (bỏ) nhầm hai đầu mút; \textbf{80} Nhầm dấu khi tính toán.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C6\_B17\_TH101\_MC\_B\_01}\ Tập xác định của hàm số chứa căn bậc hai của một tam thức bậc hai}\par\begin{ex}%
+Tìm tập xác định $D$ của hàm số $y = \sqrt{-x^2 + 4x + 12}$.
+\choice{$D = \mathbb{R}$\ {\color{red}\scriptsize\bfseries [92]}}
+{$D = \left(-\infty;\ -2\right] \cup \left[6;\ +\infty\right)$\ {\color{red}\scriptsize\bfseries [01]}}
+{$D = \left(-2;\ 6\right)$\ {\color{red}\scriptsize\bfseries [02]}}
+{\True $D = \left[-2;\ 6\right]$}
+
+
+\loigiai{
+Hàm số xác định khi $-x^2 + 4x + 12 \ge 0$. Tam thức có hai nghiệm $x = -2$, $x = 6$ và $a = -1 < 0$.\\
+Vậy tập xác định là $D = \left[-2;\ 6\right]$.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C6\_B17\_101}): \textbf{01} Lấy nhầm phần trong, phần ngoài khoảng hai nghiệm; \textbf{02} Lấy (bỏ) nhầm hai đầu mút; \textbf{92} Để biểu thức dưới dấu căn âm (quên điều kiện dưới căn không âm).}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C6\_B17\_TH101\_SA\_B\_01}\ Tập xác định của hàm số chứa căn bậc hai của một tam thức bậc hai}\par\begin{ex}%
+Có bao nhiêu số nguyên thuộc tập xác định của hàm số $y = \sqrt{-2x^2 + 10x}$?
+
+\shortans{ $6$}
+
+
+\loigiai{
+Hàm số xác định khi $-2x^2 + 10x \ge 0$. Tam thức có hai nghiệm $x = 0$, $x = 5$ và $a = -2 < 0$.\\
+Vậy tập xác định là $D = \left[0;\ 5\right]$.\\
+Trong đó có $6$ số nguyên.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C6\_B17\_101}): trả lời $5$: \textbf{05} Đếm sai số nghiệm nguyên; trả lời $4$: \textbf{02} Lấy (bỏ) nhầm hai đầu mút.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C6\_B17\_VD103\_MC\_D\_01}\ Bất phương trình bậc hai từ bài toán diện tích có điểm di chuyển trên đoạn thẳng}\par\begin{ex}%
+\immini{
+Cho đoạn thẳng $AB = 10$ cm và điểm $M$ di chuyển trên đoạn $AB$. Đặt $AM = x$ (cm). Dựng hai hình vuông có cạnh lần lượt là $AM$ và $MB$ như hình vẽ. Biết tổng diện tích hai hình vuông không vượt quá $52$ cm$^2$. Khi đó tất cả các giá trị của $x$ là}
+{\begin{tikzpicture}[scale=0.5]\draw[thick] (0,0) rectangle (2,2) (2,0) rectangle (5,3);\node[below] at (0,0) {$A$};\node[below] at (2,0) {$M$};\node[below] at (5,0) {$B$};\end{tikzpicture}}
+\choice{\True $4 \le x \le 6$}
+{$0 \le x \le 6$\ {\color{red}\scriptsize\bfseries [07]}}
+{$0 \le x \le 4$ hoặc $6 \le x \le 10$\ {\color{red}\scriptsize\bfseries [04]}}
+{$4 < x < 6$\ {\color{red}\scriptsize\bfseries [05]}}
+
+
+\loigiai{
+Tổng diện tích hai hình vuông là $x^2 + \left(10 - x\right)^2$ với $0 \le x \le 10$.\\
+$x^2 + \left(10 - x\right)^2 \le 52 \Leftrightarrow 2x^2 - 20x + 48 \le 0 \Leftrightarrow 4 \le x \le 6$.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C6\_B17\_103}): \textbf{04} Lấy phần ngoài khoảng hai nghiệm; \textbf{05} Bỏ dấu bằng ở hai đầu mút; \textbf{07} Thiếu một cận của khoảng nghiệm.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C6\_B17\_VD103\_SA\_D\_01}\ Bất phương trình bậc hai từ bài toán diện tích có điểm di chuyển trên đoạn thẳng}\par\begin{ex}%
+\immini{
+Cho đoạn thẳng $AB = 7$ cm và điểm $M$ di chuyển trên đoạn $AB$. Đặt $AM = x$ (cm). Dựng hai hình vuông có cạnh lần lượt là $AM$ và $MB$ như hình vẽ. Biết tổng diện tích hai hình vuông không vượt quá $29$ cm$^2$. Tìm giá trị lớn nhất của $x$.}
+{\begin{tikzpicture}[scale=0.5]\draw[thick] (0,0) rectangle (2,2) (2,0) rectangle (5,3);\node[below] at (0,0) {$A$};\node[below] at (2,0) {$M$};\node[below] at (5,0) {$B$};\end{tikzpicture}}
+
+\shortans{ $5$}
+
+\loigiai{
+Tổng diện tích hai hình vuông là $x^2 + \left(7 - x\right)^2$ với $0 \le x \le 7$.\\
+$x^2 + \left(7 - x\right)^2 \le 29 \Leftrightarrow 2x^2 - 14x + 20 \le 0 \Leftrightarrow 2 \le x \le 5$.\\
+Vậy giá trị lớn nhất của $x$ là $5$.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C6\_B17\_103}): trả lời $2$: \textbf{01} Lấy cận này thay cho cận kia.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C6\_B17\_VD103\_MC\_E\_01}\ Vật bay theo đường parabol: khoảng cách ngang để độ cao vượt mức cho trước}\par\begin{ex}%
+Một quả bóng được đá lên từ mặt đất. Giả sử tại điểm cách vị trí xuất phát $x$ mét theo phương ngang, độ cao so với mặt đất là $y = -0,05x^2 + 1,6x$ (mét). Độ cao lớn hơn $7,8$ m khi và chỉ khi
+\choice{\True $6 < x < 26$}
+{$x > 6$\ {\color{red}\scriptsize\bfseries [07]}}
+{$0 < x < 32$\ {\color{red}\scriptsize\bfseries [06]}}
+{$0 < x < 6$ hoặc $26 < x < 32$\ {\color{red}\scriptsize\bfseries [04]}}
+
+
+\loigiai{
+$y > 7,8 \Leftrightarrow -0,05x^2 + 1,6x > 7,8 \Leftrightarrow x^2 - 32x + 156 < 0 \Leftrightarrow 6 < x < 26$.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C6\_B17\_103}): \textbf{04} Lấy phần ngoài khoảng hai nghiệm; \textbf{06} Lấy cả phần từ lúc xuất phát đến lúc chạm đất; \textbf{07} Thiếu một cận của khoảng nghiệm.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C6\_B17\_VD103\_SA\_E\_01}\ Vật bay theo đường parabol: khoảng cách ngang để độ cao vượt mức cho trước}\par\begin{ex}%
+Một tia nước được phun lên từ mặt đất. Giả sử tại điểm cách vị trí xuất phát $x$ mét theo phương ngang, độ cao so với mặt đất là $y = -0,1x^2 + 1,6x$ (mét). Theo phương ngang, phần quỹ đạo cao hơn $2,8$ m dài bao nhiêu mét?
+
+\shortans{ $12$}
+
+
+
+\loigiai{
+$y > 2,8 \Leftrightarrow -0,1x^2 + 1,6x > 2,8 \Leftrightarrow x^2 - 16x + 28 < 0 \Leftrightarrow 2 < x < 14$.\\
+Khoảng cách theo phương ngang là $14 - 2 = 12$ (m).
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C6\_B17\_103}): trả lời $16$: \textbf{06} Lấy cả phần từ lúc xuất phát đến lúc chạm đất; trả lời $14$: \textbf{01} Lấy cận này thay cho cận kia; trả lời $2$: \textbf{01} Lấy cận này thay cho cận kia.}\par
+\clearpage\section*{Bài 18. Phương trình quy về phương trình bậc hai}
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C6\_B18\_TH105\_MC\_A\_04}\ Giải phương trình dạng căn thức bằng nhị thức bậc nhất}\par\begin{ex}%
+Tìm tập nghiệm $S$ của phương trình $\sqrt{4x^2 - 22x + 25} = x - 2$.
+\choice{$S = \varnothing$\ {\color{red}\scriptsize\bfseries [02]}}
+{\True $S = \left\{3 + \sqrt{2}\right\}$}
+{$S = \left\{3 - \sqrt{2}\right\}$\ {\color{red}\scriptsize\bfseries [02]}}
+{$S = \left\{3 - \sqrt{2};\ 3 + \sqrt{2}\right\}$\ {\color{red}\scriptsize\bfseries [01]}}
+
+
+\loigiai{
+Bình phương hai vế: $4x^2 - 22x + 25 = \left(x - 2\right)^2 \Leftrightarrow x^2 - 6x + 7 = 0 \Leftrightarrow x = 3 - \sqrt{2}$ hoặc $x = 3 + \sqrt{2}$.\\
+Vế phải phải không âm. Với $x = 3 - \sqrt{2}$ thì $x - 2 < 0$ (loại); với $x = 3 + \sqrt{2}$ thì $x - 2 > 0$ (nhận).\\
+Vậy $S = \left\{3 + \sqrt{2}\right\}$.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C6\_B18\_105}): \textbf{01} Không thử lại nên lấy cả nghiệm ngoại lai; \textbf{02} Loại nhầm nghiệm.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C6\_B18\_TH105\_MC\_C\_01}\ Bài toán thực tế, hình học dẫn đến phương trình căn thức bằng nhị thức bậc nhất - luyện tập thêm\ \textbf{(ngoài YCCĐ)}}\par\begin{ex}%
+Một trạm quan sát ở vị trí $A$ trên hồ cách bờ hồ thẳng $8$ km, $B$ là điểm trên bờ gần $A$ nhất. Vị trí $C$ trên bờ cách $B$ $20$ km. Cùng một lúc, bác Tâm chèo thuyền thẳng từ $A$ đến điểm $M$ trên đoạn $BC$ với tốc độ $5$ km/h, anh Hải đạp xe từ $C$ dọc bờ đến $M$ với tốc độ $7$ km/h, và hai người đến $M$ cùng lúc. Điểm $M$ cách $B$ bao nhiêu ki-lô-mét?
+\choice{\True $6$ km}
+{$10$ km\ {\color{red}\scriptsize\bfseries [07]}}
+{$8,4$ km\ {\color{red}\scriptsize\bfseries [08]}}
+{$14$ km\ {\color{red}\scriptsize\bfseries [07]}}
+
+
+\loigiai{
+Đặt $BM = x$ (km), $0 \le x \le 20$. Tam giác $ABM$ vuông tại $B$ nên $AM = \sqrt{x^2 + 64}$ và $CM = 20 - x$.\\
+Hai người đi hết thời gian như nhau: $\dfrac{\sqrt{x^2 + 64}}{5} = \dfrac{20 - x}{7}$.\\
+Bình phương hai vế, thu gọn: $3x^2 + 125x - 858 = 0 \Leftrightarrow x = 6$ (nhận) hoặc $x = -\dfrac{143}{3}$ (loại).\\
+Vậy $M$ cách $B$ $6$ km.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C6\_B18\_105}): \textbf{07} Trả lời nhầm đoạn thẳng; \textbf{08} Lập sai phương trình, coi hai đoạn thẳng bằng nhau.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C6\_B18\_TH105\_SA\_C\_01}\ Bài toán thực tế, hình học dẫn đến phương trình căn thức bằng nhị thức bậc nhất - luyện tập thêm\ \textbf{(ngoài YCCĐ)}}\par\begin{ex}%
+Một trạm quan sát ở vị trí $A$ trên hồ cách bờ hồ thẳng $4$ km, $B$ là điểm trên bờ gần $A$ nhất. Vị trí $C$ trên bờ cách $B$ $23$ km. Cùng một lúc, bác Tâm chèo thuyền thẳng từ $A$ đến điểm $M$ trên đoạn $BC$ với tốc độ $2$ km/h, anh Hải đạp xe từ $C$ dọc bờ đến $M$ với tốc độ $8$ km/h, và hai người đến $M$ cùng lúc. Điểm $M$ cách $B$ bao nhiêu ki-lô-mét?
+
+\shortans{ $3$}
+
+
+
+\loigiai{
+Đặt $BM = x$ (km), $0 \le x \le 23$. Tam giác $ABM$ vuông tại $B$ nên $AM = \sqrt{x^2 + 16}$ và $CM = 23 - x$.\\
+Hai người đi hết thời gian như nhau: $\dfrac{\sqrt{x^2 + 16}}{2} = \dfrac{23 - x}{8}$.\\
+Bình phương hai vế, thu gọn: $15x^2 + 46x - 273 = 0 \Leftrightarrow x = 3$ (nhận) hoặc $x = -\dfrac{91}{15}$ (loại).\\
+Vậy $M$ cách $B$ $3$ km.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C6\_B18\_105}): trả lời $20$: \textbf{07} Trả lời nhầm đoạn thẳng; trả lời $5$: \textbf{07} Trả lời nhầm đoạn thẳng; trả lời $11,2$: \textbf{08} Lập sai phương trình, coi hai đoạn thẳng bằng nhau.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C6\_B18\_TH105\_MC\_C\_02}\ Bài toán thực tế, hình học dẫn đến phương trình căn thức bằng nhị thức bậc nhất - luyện tập thêm\ \textbf{(ngoài YCCĐ)}}\par\begin{ex}%
+\immini{
+Cho hình chữ nhật $ABCD$ có $AB = 6$ cm, $AD = 13$ cm. Điểm $M$ nằm trên cạnh $AD$ sao cho $BM = 2 MD$. Độ dài đoạn $AM$ là}
+{\begin{tikzpicture}[scale=0.8]\draw[thick] (0,0) -- (0,2) -- (4,2) -- (4,0) -- cycle;\draw[thick] (0,2) -- (2.6,0);\node[below] at (0,0) {$A$};\node[above] at (0,2) {$B$};\node[above] at (4,2) {$C$};\node[below] at (4,0) {$D$};\node[below] at (2.6,0) {$M$};\end{tikzpicture}}
+\choice{$10$ cm\ {\color{red}\scriptsize\bfseries [07]}}
+{$5,1$ cm\ {\color{red}\scriptsize\bfseries [08]}}
+{\True $8$ cm}
+{$5$ cm\ {\color{red}\scriptsize\bfseries [07]}}
+
+
+\loigiai{
+Đặt $AM = x$ (cm), $0 \le x \le 13$. Tam giác $ABM$ vuông tại $A$ nên $BM = \sqrt{x^2 + 36}$; $MD = 13 - x$.\\
+Ta có $\sqrt{x^2 + 36} = 2\left(13 - x\right)$.\\
+Bình phương hai vế, thu gọn: $3x^2 - 104x + 640 = 0 \Leftrightarrow x = 8$ (nhận) hoặc $x = \dfrac{80}{3}$ (loại).\\
+Vậy $AM = 8$ cm.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C6\_B18\_105}): \textbf{07} Trả lời nhầm đoạn thẳng; \textbf{08} Lập sai phương trình, coi hai đoạn thẳng bằng nhau.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C6\_B18\_TH105\_SA\_C\_02}\ Bài toán thực tế, hình học dẫn đến phương trình căn thức bằng nhị thức bậc nhất - luyện tập thêm\ \textbf{(ngoài YCCĐ)}}\par\begin{ex}%
+\immini{
+Cho hình chữ nhật $ABCD$ có $AB = 12$ cm, $AD = 12$ cm. Điểm $M$ nằm trên cạnh $AD$ sao cho $BM = 5 MD$. Tính độ dài đoạn $AM$ (đơn vị: xăng-ti-mét).}
+{\begin{tikzpicture}[scale=0.8]\draw[thick] (0,0) -- (0,2) -- (4,2) -- (4,0) -- cycle;\draw[thick] (0,2) -- (2.6,0);\node[below] at (0,0) {$A$};\node[above] at (0,2) {$B$};\node[above] at (4,2) {$C$};\node[below] at (4,0) {$D$};\node[below] at (2.6,0) {$M$};\end{tikzpicture}}
+
+\shortans{ $9$}
+
+
+
+\loigiai{
+Đặt $AM = x$ (cm), $0 \le x \le 12$. Tam giác $ABM$ vuông tại $A$ nên $BM = \sqrt{x^2 + 144}$; $MD = 12 - x$.\\
+Ta có $\sqrt{x^2 + 144} = 5\left(12 - x\right)$.\\
+Bình phương hai vế, thu gọn: $x^2 - 25x + 144 = 0 \Leftrightarrow x = 9$ (nhận) hoặc $x = 16$ (loại).\\
+Vậy $AM = 9$ cm.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C6\_B18\_105}): trả lời $0$: \textbf{08} Lập sai phương trình, coi hai đoạn thẳng bằng nhau; trả lời $3$: \textbf{07} Trả lời nhầm đoạn thẳng; trả lời $15$: \textbf{07} Trả lời nhầm đoạn thẳng.}\par
+
+\end{document}

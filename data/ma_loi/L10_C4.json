@@ -48,17 +48,17 @@
    },
    "02": {
     "loai": "KN",
-    "ten": "Chưa nắm khái niệm cùng phương (bỏ vectơ ngược hướng, bỏ đường thẳng song song hoặc trùng)",
-    "mo_ta": "Không xét hết các vectơ có giá song song hoặc trùng nhau, nên chọn thiếu hoặc thừa vectơ cùng phương.",
-    "cach_sua": "Mỗi cặp điểm phân biệt cho 2 vectơ. Cùng phương gồm cả cùng hướng và ngược hướng, nằm trên các đường thẳng song song hoặc trùng nhau.",
+    "ten": "Chưa nắm khái niệm cùng phương, cùng hướng",
+    "mo_ta": "Gồm các lỗi: chưa nắm khái niệm cùng phương (bỏ vectơ ngược hướng, bỏ đường thẳng song song hoặc trùng); nhầm cùng hướng với cùng phương.",
+    "cach_sua": "Mỗi cặp điểm phân biệt cho 2 vectơ. Cùng phương gồm cả cùng hướng và ngược hướng, nằm trên các đường thẳng song song hoặc trùng nhau. Cùng phương = giá song song hoặc trùng nhau, gồm cả cùng hướng và ngược hướng. Cùng hướng chỉ là một trường hợp của cùng phương.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
    "03": {
     "loai": "KN",
-    "ten": "Nhầm độ dài vectơ với vectơ",
-    "mo_ta": "Viết hoặc hiểu $|\\overrightarrow{AB}|$ như một vectơ, hoặc cho rằng độ dài vectơ có thể âm.",
-    "cach_sua": "$|\\overrightarrow{AB}| = AB$ (độ dài đoạn $AB$) là một số không âm; $\\overrightarrow{AB}$ (có mũi tên) là vectơ có hướng.",
+    "ten": "Nhớ sai định nghĩa vectơ, giá, độ dài của vectơ",
+    "mo_ta": "Gồm các lỗi: nhầm độ dài vectơ với vectơ; nhớ sai định nghĩa vectơ, giá, vectơ-không.",
+    "cach_sua": "$|\\overrightarrow{AB}| = AB$ (độ dài đoạn $AB$) là một số không âm; $\\overrightarrow{AB}$ (có mũi tên) là vectơ có hướng. Vectơ là đoạn thẳng có hướng; giá là đường thẳng đi qua điểm đầu và điểm cuối; độ dài là khoảng cách giữa hai điểm ấy.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
@@ -68,7 +68,8 @@
     "mo_ta": "Cho rằng hai vectơ cùng phương thì cùng hướng, hoặc bỏ trường hợp ngược hướng.",
     "cach_sua": "Cùng phương = giá song song hoặc trùng nhau, gồm cả cùng hướng và ngược hướng. Cùng hướng chỉ là một trường hợp của cùng phương.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "02"
    },
    "05": {
     "loai": "TT",
@@ -84,7 +85,8 @@
     "mo_ta": "Coi vectơ là đoạn thẳng thường, nhầm giá với đoạn thẳng hoặc độ dài.",
     "cach_sua": "Vectơ là đoạn thẳng có hướng; giá là đường thẳng đi qua điểm đầu và điểm cuối; độ dài là khoảng cách giữa hai điểm ấy.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "03"
    }
   }
  },
@@ -182,8 +184,8 @@
    },
    "03": {
     "loai": "TT",
-    "ten": "Cộng độ dài thay cho cộng vectơ",
-    "mo_ta": "Viết $|\\vec{a} + \\vec{b}| = |\\vec{a}| + |\\vec{b}|$ cho hai vectơ bất kì.",
+    "ten": "Cộng độ dài thay cho cộng vectơ, không dời về vectơ nối tiếp",
+    "mo_ta": "Gồm các lỗi: cộng độ dài thay cho cộng vectơ; cộng hai vectơ không nối tiếp mà không dời về nối tiếp.",
     "cach_sua": "$|\\vec{a} + \\vec{b}| = |\\vec{a}| + |\\vec{b}|$ chỉ khi $\\vec{a}, \\vec{b}$ cùng hướng. Hai vectơ vuông góc: $|\\vec{a} + \\vec{b}| = \\sqrt{|\\vec{a}|^2 + |\\vec{b}|^2}$. Trường hợp chung dùng định lí cosin hoặc tích vô hướng.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
@@ -194,7 +196,8 @@
     "mo_ta": "Cộng trực tiếp hai vectơ chung điểm đầu hoặc chung điểm cuối bằng quy tắc ba điểm.",
     "cach_sua": "Dời vectơ thứ hai để có điểm đầu trùng điểm cuối vectơ thứ nhất (hoặc dùng quy tắc hình bình hành cho hai vectơ chung gốc).",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "03"
    },
    "05": {
     "loai": "KN",
@@ -206,9 +209,9 @@
    },
    "06": {
     "loai": "TT",
-    "ten": "Nhầm sin với cos khi phân tích trọng lực trên mặt dốc",
-    "mo_ta": "Dùng $P\\cos\\alpha$ hoặc $P\\tan\\alpha$ cho thành phần song song với mặt dốc.",
-    "cach_sua": "Trên mặt dốc nghiêng góc $\\alpha$: thành phần song song là $P\\sin\\alpha$, thành phần vuông góc là $P\\cos\\alpha$.",
+    "ten": "Phân tích sai lực trên mặt phẳng nghiêng",
+    "mo_ta": "Gồm các lỗi: nhầm sin với cos khi phân tích trọng lực trên mặt dốc; bỏ qua góc nghiêng của mặt dốc; bỏ qua góc giữa dây kéo và mặt dốc.",
+    "cach_sua": "Trên mặt dốc nghiêng góc $\\alpha$: thành phần song song là $P\\sin\\alpha$, thành phần vuông góc là $P\\cos\\alpha$. Kéo vật trên mặt dốc chỉ cần cân bằng thành phần song song với mặt dốc. Chỉ thành phần của lực kéo song song với mặt dốc mới có tác dụng kéo vật lên.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
@@ -218,7 +221,8 @@
     "mo_ta": "Chưa trừ số người đã có, hoặc chỉ tính một trong hai trường hợp.",
     "cach_sua": "Đọc lại câu hỏi: hỏi số bổ sung hay tổng số, hỏi phần chênh lệch hay từng giá trị.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "84"
    },
    "08": {
     "loai": "DC",
@@ -226,7 +230,8 @@
     "mo_ta": "Lấy cả trọng lực làm lực kéo.",
     "cach_sua": "Kéo vật trên mặt dốc chỉ cần cân bằng thành phần song song với mặt dốc.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "06"
    },
    "09": {
     "loai": "DC",
@@ -234,7 +239,8 @@
     "mo_ta": "Coi mọi lực kéo cùng phương với mặt dốc.",
     "cach_sua": "Chỉ thành phần của lực kéo song song với mặt dốc mới có tác dụng kéo vật lên.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "06"
    }
   }
  },
@@ -248,8 +254,8 @@
   "ma": {
    "01": {
     "loai": "CT",
-    "ten": "Sai quy tắc hiệu / vectơ đối khi biến đổi",
-    "mo_ta": "Biến đổi sai hiệu hai vectơ (đổi thành tổng, hoặc ra vectơ không liên quan).",
+    "ten": "Sai quy tắc hiệu, vectơ đối",
+    "mo_ta": "Gồm các lỗi: sai quy tắc hiệu / vectơ đối khi biến đổi; nhầm vectơ đối; sai thứ tự điểm trong quy tắc hiệu; đổi dấu sai khi bỏ ngoặc trong biểu thức vectơ.",
     "cach_sua": "$\\vec{a} - \\vec{b} = \\vec{a} + (-\\vec{b})$; $\\overrightarrow{OA} - \\overrightarrow{OB} = \\overrightarrow{BA}$; $\\overrightarrow{AO} - \\overrightarrow{DO} = \\overrightarrow{AO} + \\overrightarrow{OD} = \\overrightarrow{AD}$.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
@@ -260,7 +266,8 @@
     "mo_ta": "Cho rằng $-\\overrightarrow{AB} = \\overrightarrow{AB}$, hoặc vectơ đối của $\\overrightarrow{AB}$ cùng hướng với $\\overrightarrow{AB}$.",
     "cach_sua": "Vectơ đối của $\\overrightarrow{AB}$ là $\\overrightarrow{BA}$ (cùng độ dài, ngược hướng); $-\\vec{a} = (-1)\\cdot \\vec{a}$.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "03": {
     "loai": "CT",
@@ -268,7 +275,8 @@
     "mo_ta": "Viết $\\overrightarrow{OA} - \\overrightarrow{OB} = \\overrightarrow{AB}$ (đúng là $\\overrightarrow{BA}$).",
     "cach_sua": "$\\overrightarrow{OA} - \\overrightarrow{OB} = \\overrightarrow{BA}$: hiệu hai vectơ chung gốc là vectơ nối từ điểm cuối của vectơ trừ đến điểm cuối của vectơ bị trừ.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "04": {
     "loai": "TD",
@@ -276,7 +284,8 @@
     "mo_ta": "Viết $\\vec{a} - (\\vec{b} + \\vec{c}) = \\vec{a} - \\vec{b} + \\vec{c}$.",
     "cach_sua": "$\\vec{a} - (\\vec{b} + \\vec{c}) = \\vec{a} - \\vec{b} - \\vec{c}$. Bỏ ngoặc có dấu trừ phải đổi dấu mọi số hạng trong ngoặc.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    }
   }
  },
@@ -290,9 +299,9 @@
   "ma": {
    "01": {
     "loai": "KN",
-    "ten": "Cho rằng phép trừ vectơ có tính giao hoán",
-    "mo_ta": "Viết $\\vec{a} - \\vec{b} = \\vec{b} - \\vec{a}$.",
-    "cach_sua": "$\\vec{a} - \\vec{b}$ và $\\vec{b} - \\vec{a}$ là hai vectơ đối nhau. Chỉ phép cộng có tính giao hoán: $\\vec{a} + \\vec{b} = \\vec{b} + \\vec{a}$.",
+    "ten": "Sai tính chất của phép cộng vectơ",
+    "mo_ta": "Gồm các lỗi: cho rằng phép trừ vectơ có tính giao hoán; viết kết quả $\\vec{a} + (-\\vec{a})$ là số 0; không dùng tính chất giao hoán, kết hợp để nhóm các vectơ nối tiếp; nhầm tên các tính chất của phép cộng vectơ.",
+    "cach_sua": "$\\vec{a} - \\vec{b}$ và $\\vec{b} - \\vec{a}$ là hai vectơ đối nhau. Chỉ phép cộng có tính giao hoán: $\\vec{a} + \\vec{b} = \\vec{b} + \\vec{a}$. $\\vec{a} + (-\\vec{a}) = \\vec{0}$ là vectơ-không (có mũi tên), không phải số 0. Giao hoán: đổi chỗ hai số hạng. Kết hợp: đổi cách nhóm. Cộng với vectơ-không: kết quả không đổi.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
@@ -302,7 +311,8 @@
     "mo_ta": "Nhầm kết quả của $\\vec{a} + (-\\vec{a})$ với số 0 hoặc với $|\\vec{a}|$.",
     "cach_sua": "$\\vec{a} + (-\\vec{a}) = \\vec{0}$ là vectơ-không (có mũi tên), không phải số 0.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "03": {
     "loai": "TT",
@@ -310,7 +320,8 @@
     "mo_ta": "Cộng các vectơ theo thứ tự đề bài nên không rút gọn được (ví dụ $\\overrightarrow{AB} + \\overrightarrow{CD} + \\overrightarrow{BC} + \\overrightarrow{DA}$).",
     "cach_sua": "Sắp xếp lại để các vectơ nối tiếp: $\\overrightarrow{AB} + \\overrightarrow{BC} + \\overrightarrow{CD} + \\overrightarrow{DA} = \\overrightarrow{AA} = \\vec{0}$.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "04": {
     "loai": "KN",
@@ -318,7 +329,8 @@
     "mo_ta": "Nhầm tính chất giao hoán, kết hợp, cộng với vectơ-không.",
     "cach_sua": "Giao hoán: đổi chỗ hai số hạng. Kết hợp: đổi cách nhóm. Cộng với vectơ-không: kết quả không đổi.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    }
   }
  },
@@ -340,9 +352,9 @@
    },
    "02": {
     "loai": "KN",
-    "ten": "Sai độ dài của tích $k\\cdot \\vec{a}$",
-    "mo_ta": "Viết $|k\\cdot \\vec{a}| = k\\cdot|\\vec{a}|$ khi $k<0$ (độ dài âm).",
-    "cach_sua": "$|k\\cdot \\vec{a}| = |k|\\cdot|\\vec{a}|$.",
+    "ten": "Sai độ dài của vectơ $k\\vec{a}$",
+    "mo_ta": "Gồm các lỗi: sai độ dài của tích $k\\cdot \\vec{a}$; cộng, trừ trực tiếp độ dài các vectơ.",
+    "cach_sua": "$|k\\cdot \\vec{a}| = |k|\\cdot|\\vec{a}|$. Dựng vectơ tổng; khi $\\vec{u} \\perp \\vec{v}$ thì dùng định lí Pythagore.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
@@ -360,7 +372,8 @@
     "mo_ta": "Tính $\\left|h\\vec{u} + k\\vec{v}\\right|$ bằng tổng hai độ dài.",
     "cach_sua": "Dựng vectơ tổng; khi $\\vec{u} \\perp \\vec{v}$ thì dùng định lí Pythagore.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "02"
    },
    "05": {
     "loai": "TT",
@@ -368,7 +381,8 @@
     "mo_ta": "Lấy tổng bình phương làm độ dài.",
     "cach_sua": "Tính bình phương độ dài xong phải lấy căn bậc hai.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "80"
    }
   }
  },
@@ -382,9 +396,9 @@
   "ma": {
    "01": {
     "loai": "CT",
-    "ten": "Phân phối sai $k(\\vec{a}+\\vec{b})$",
-    "mo_ta": "Viết $k(\\vec{a}+\\vec{b}) = k\\vec{a} + \\vec{b}$ (không nhân vectơ thứ hai).",
-    "cach_sua": "$k(\\vec{a}+\\vec{b}) = k\\vec{a} + k\\vec{b}$.",
+    "ten": "Sai khi biến đổi các phép toán vectơ",
+    "mo_ta": "Gồm các lỗi: phân phối sai $k(\\vec{a}+\\vec{b})$; sai tính chất $(k+l)\\vec{a}$ và $k(l\\vec{a})$; nhầm $(-1)\\vec{a}$.",
+    "cach_sua": "$k(\\vec{a}+\\vec{b}) = k\\vec{a} + k\\vec{b}$. $(k+l)\\vec{a} = k\\vec{a} + l\\vec{a}$; $k(l\\vec{a}) = (kl)\\vec{a}$. $(-1)\\vec{a} = -\\vec{a}$ (vectơ đối của $\\vec{a}$).",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
@@ -394,7 +408,8 @@
     "mo_ta": "Viết $(k+l)\\vec{a} = k\\vec{a} + l$ hoặc $k(l\\vec{a}) = (k+l)\\vec{a}$.",
     "cach_sua": "$(k+l)\\vec{a} = k\\vec{a} + l\\vec{a}$; $k(l\\vec{a}) = (kl)\\vec{a}$.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "03": {
     "loai": "KN",
@@ -402,7 +417,8 @@
     "mo_ta": "Cho rằng $(-1)\\vec{a} = \\vec{a}$ hoặc $= |\\vec{a}|$.",
     "cach_sua": "$(-1)\\vec{a} = -\\vec{a}$ (vectơ đối của $\\vec{a}$).",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    }
   }
  },
@@ -416,9 +432,9 @@
   "ma": {
    "01": {
     "loai": "CT",
-    "ten": "Sai điều kiện cùng phương / thẳng hàng",
-    "mo_ta": "Lập sai tỉ lệ toạ độ hoặc hệ số.",
-    "cach_sua": "$\\vec{a}, \\vec{b}$ cùng phương ($\\vec{b} \\neq \\vec{0}$) $\\Leftrightarrow \\vec{a} = k\\vec{b} \\Leftrightarrow \\dfrac{x_1}{x_2} = \\dfrac{y_1}{y_2}$. $A, B, N$ thẳng hàng $\\Leftrightarrow \\overrightarrow{AN}$ cùng phương $\\overrightarrow{AB}$.",
+    "ten": "Sai điều kiện hai vectơ cùng phương, ba điểm thẳng hàng",
+    "mo_ta": "Gồm các lỗi: sai điều kiện cùng phương / thẳng hàng; quên điều kiện $\\vec{b} \\neq \\vec{0}$ khi viết $\\vec{a} = k\\vec{b}$; cho rằng cùng phương thì $k>0$.",
+    "cach_sua": "$\\vec{a}, \\vec{b}$ cùng phương ($\\vec{b} \\neq \\vec{0}$) $\\Leftrightarrow \\vec{a} = k\\vec{b} \\Leftrightarrow \\dfrac{x_1}{x_2} = \\dfrac{y_1}{y_2}$. $A, B, N$ thẳng hàng $\\Leftrightarrow \\overrightarrow{AN}$ cùng phương $\\overrightarrow{AB}$. $k>0$: cùng hướng; $k<0$: ngược hướng; cả hai đều là cùng phương.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
@@ -436,7 +452,8 @@
     "mo_ta": "Dùng $\\vec{a} = k\\vec{b}$ với $\\vec{b} = \\vec{0}$ để kết luận cùng phương.",
     "cach_sua": "$\\vec{a}$ và $\\vec{b}$ ($\\vec{b} \\neq \\vec{0}$) cùng phương $\\Leftrightarrow$ tồn tại số $k$ duy nhất sao cho $\\vec{a} = k\\vec{b}$.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "04": {
     "loai": "KN",
@@ -444,7 +461,8 @@
     "mo_ta": "Bỏ trường hợp $k<0$ (ngược hướng) khi biểu diễn $\\vec{a} = k\\vec{b}$.",
     "cach_sua": "$k>0$: cùng hướng; $k<0$: ngược hướng; cả hai đều là cùng phương.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    }
   }
  },
@@ -457,9 +475,9 @@
   "ma": {
    "01": {
     "loai": "KN",
-    "ten": "Chọn hai vectơ không chung điểm để xét ba điểm thẳng hàng",
-    "mo_ta": "Xét $\\overrightarrow{AB}$ và $\\overrightarrow{CD}$ cùng phương rồi kết luận $A, B, C$ thẳng hàng.",
-    "cach_sua": "$A, B, C$ thẳng hàng $\\Leftrightarrow \\overrightarrow{AB}$ và $\\overrightarrow{AC}$ cùng phương (hai vectơ phải chung một điểm).",
+    "ten": "Sai điều kiện ba điểm thẳng hàng",
+    "mo_ta": "Gồm các lỗi: chọn hai vectơ không chung điểm để xét ba điểm thẳng hàng; so sánh hệ số sai khi tìm tham số để ba điểm thẳng hàng; nhầm vị trí điểm theo giá trị của k.",
+    "cach_sua": "$A, B, C$ thẳng hàng $\\Leftrightarrow \\overrightarrow{AB}$ và $\\overrightarrow{AC}$ cùng phương (hai vectơ phải chung một điểm). Viết $\\overrightarrow{AB} = k\\overrightarrow{AC}$, phân tích hai vế theo cùng cơ sở, cho hệ số tương ứng bằng nhau (cả hai đẳng thức).",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
@@ -469,7 +487,8 @@
     "mo_ta": "Phân tích $\\overrightarrow{AB}, \\overrightarrow{AC}$ theo cơ sở nhưng lập tỉ lệ hệ số ngược hoặc thiếu một đẳng thức.",
     "cach_sua": "Viết $\\overrightarrow{AB} = k\\overrightarrow{AC}$, phân tích hai vế theo cùng cơ sở, cho hệ số tương ứng bằng nhau (cả hai đẳng thức).",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "03": {
     "loai": "DK",
@@ -477,7 +496,8 @@
     "mo_ta": "Cho rằng $M$ nằm giữa $A$ và $B$ khi $\\overrightarrow{AM} = k\\overrightarrow{AB}$ với $k$ bất kì.",
     "cach_sua": "$M$ thuộc đoạn $AB \\Leftrightarrow \\overrightarrow{AM} = k\\overrightarrow{AB}$ với $0 \\le k \\le 1$; $k>1$ hoặc $k<0$ thì $M$ nằm ngoài đoạn.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    }
   }
  },
@@ -492,7 +512,7 @@
    "01": {
     "loai": "CT",
     "ten": "Sai hệ thức trung điểm",
-    "mo_ta": "Không nhớ hoặc không áp dụng được hệ thức trung điểm.",
+    "mo_ta": "Gồm các lỗi: sai hệ thức trung điểm; viết $\\overrightarrow{IA} = \\overrightarrow{IB}$ thay cho $\\overrightarrow{IA} + \\overrightarrow{IB} = \\vec{0}$.",
     "cach_sua": "$I$ là trung điểm $AB \\Leftrightarrow \\overrightarrow{IA} + \\overrightarrow{IB} = \\vec{0}$; với $M$ bất kì: $\\overrightarrow{MA} + \\overrightarrow{MB} = 2\\overrightarrow{MI}$.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
@@ -511,7 +531,8 @@
     "mo_ta": "Dùng đẳng thức vectơ $\\overrightarrow{IA} = \\overrightarrow{IB}$ (hai vectơ này đối nhau).",
     "cach_sua": "$I$ là trung điểm $AB \\Leftrightarrow \\overrightarrow{IA} = -\\overrightarrow{IB} \\Leftrightarrow \\overrightarrow{IA} + \\overrightarrow{IB} = \\vec{0}$.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    }
   }
  },
@@ -525,8 +546,8 @@
   "ma": {
    "01": {
     "loai": "CT",
-    "ten": "Sai hệ số trong hệ thức trọng tâm / tổng nhiều vectơ",
-    "mo_ta": "Nhầm hệ số 3 (tam giác) với 4 (tứ giác) hoặc 2 (trung điểm).",
+    "ten": "Sai hệ thức trọng tâm",
+    "mo_ta": "Gồm các lỗi: sai hệ số trong hệ thức trọng tâm / tổng nhiều vectơ; sai tỉ lệ trên trung tuyến.",
     "cach_sua": "$G$ trọng tâm $ABC$: $\\overrightarrow{GA} + \\overrightarrow{GB} + \\overrightarrow{GC} = \\vec{0}$, $\\overrightarrow{OA} + \\overrightarrow{OB} + \\overrightarrow{OC} = 3\\overrightarrow{OG}$. Tứ giác có $G$ là trung điểm hai đường trung bình: $\\overrightarrow{OA} + \\overrightarrow{OB} + \\overrightarrow{OC} + \\overrightarrow{OD} = 4\\overrightarrow{OG}$.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
@@ -545,7 +566,8 @@
     "mo_ta": "Viết $AG = \\dfrac13 AM$ hoặc $GM = 2GA$ (theo độ dài).",
     "cach_sua": "$G$ là trọng tâm, $M$ là trung điểm $BC$: $AG = \\dfrac23 AM$, $GM = \\dfrac12 GA$ (theo độ dài); theo vectơ: $\\overrightarrow{GA} = -2\\overrightarrow{GM}$.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    }
   }
  },
@@ -558,9 +580,9 @@
   "ma": {
    "01": {
     "loai": "KN",
-    "ten": "Nhầm thứ tự thành phần toạ độ (x; y)",
-    "mo_ta": "Đổi chỗ hoành độ và tung độ khi đọc $\\vec{a} = x\\vec{i} + y\\vec{j}$.",
-    "cach_sua": "$\\vec{a} = x\\vec{i} + y\\vec{j} \\Rightarrow \\vec{a} = (x; y)$: hoành độ (hệ số của $\\vec{i}$) trước, tung độ (hệ số của $\\vec{j}$) sau.",
+    "ten": "Đọc sai toạ độ của vectơ",
+    "mo_ta": "Gồm các lỗi: nhầm thứ tự thành phần toạ độ (x; y); nhầm toạ độ của i và j; nhầm điều kiện hai vectơ bằng nhau theo toạ độ.",
+    "cach_sua": "$\\vec{a} = x\\vec{i} + y\\vec{j} \\Rightarrow \\vec{a} = (x; y)$: hoành độ (hệ số của $\\vec{i}$) trước, tung độ (hệ số của $\\vec{j}$) sau. $\\vec{i} = (1; 0)$, $\\vec{j} = (0; 1)$. $\\vec{a} = \\vec{b} \\Leftrightarrow x_1 = x_2$ và $y_1 = y_2$ (cả hai thành phần tương ứng).",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
@@ -570,7 +592,8 @@
     "mo_ta": "Viết $\\vec{i} = (0; 1)$, $\\vec{j} = (1; 0)$.",
     "cach_sua": "$\\vec{i} = (1; 0)$, $\\vec{j} = (0; 1)$.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "03": {
     "loai": "KN",
@@ -578,7 +601,8 @@
     "mo_ta": "Chỉ so sánh một thành phần, hoặc so sánh sai thứ tự.",
     "cach_sua": "$\\vec{a} = \\vec{b} \\Leftrightarrow x_1 = x_2$ và $y_1 = y_2$ (cả hai thành phần tương ứng).",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    }
   }
  },
@@ -591,9 +615,9 @@
   "ma": {
    "01": {
     "loai": "CT",
-    "ten": "Sai toạ độ vectơ $\\overrightarrow{AB}$",
-    "mo_ta": "Lấy $(x_A - x_B; y_A - y_B)$ hoặc cộng toạ độ hai điểm.",
-    "cach_sua": "$\\overrightarrow{AB} = (x_B - x_A; y_B - y_A)$: toạ độ điểm cuối trừ toạ độ điểm đầu.",
+    "ten": "Sai toạ độ của vectơ $\\overrightarrow{AB}$, của điểm",
+    "mo_ta": "Gồm các lỗi: sai toạ độ vectơ $\\overrightarrow{AB}$; nhầm toạ độ điểm với toạ độ vectơ; đổi chỗ hoành độ và tung độ.",
+    "cach_sua": "$\\overrightarrow{AB} = (x_B - x_A; y_B - y_A)$: toạ độ điểm cuối trừ toạ độ điểm đầu. Toạ độ điểm $M$ là toạ độ của vectơ $\\overrightarrow{OM}$; toạ độ $\\overrightarrow{AB}$ phải tính bằng hiệu. Hoành độ viết trước, tung độ viết sau.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
@@ -619,7 +643,8 @@
     "mo_ta": "Viết toạ độ vectơ $\\overrightarrow{AB}$ bằng toạ độ điểm $B$, hoặc ngược lại.",
     "cach_sua": "Toạ độ điểm $M$ là toạ độ của vectơ $\\overrightarrow{OM}$; toạ độ $\\overrightarrow{AB}$ phải tính bằng hiệu.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "05": {
     "loai": "TD",
@@ -627,7 +652,8 @@
     "mo_ta": "Viết hoặc đọc sai thứ tự toạ độ.",
     "cach_sua": "Hoành độ viết trước, tung độ viết sau.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "06": {
     "loai": "KN",
@@ -648,9 +674,9 @@
   "ma": {
    "01": {
     "loai": "CT",
-    "ten": "Sai công thức độ dài vectơ",
-    "mo_ta": "Quên căn bậc hai, hoặc viết $|\\vec{a}| = |x| + |y|$.",
-    "cach_sua": "$|\\vec{a}| = \\sqrt{x^2 + y^2}$ với $\\vec{a} = (x; y)$.",
+    "ten": "Sai công thức độ dài vectơ, khoảng cách giữa hai điểm",
+    "mo_ta": "Gồm các lỗi: sai công thức độ dài vectơ; sai công thức khoảng cách giữa hai điểm.",
+    "cach_sua": "$|\\vec{a}| = \\sqrt{x^2 + y^2}$ với $\\vec{a} = (x; y)$. $AB = \\sqrt{(x_B - x_A)^2 + (y_B - y_A)^2}$.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
@@ -660,7 +686,8 @@
     "mo_ta": "Không bình phương hiệu toạ độ, hoặc dùng toạ độ của $A$ và $B$ thay cho toạ độ vectơ $\\overrightarrow{AB}$.",
     "cach_sua": "$AB = \\sqrt{(x_B - x_A)^2 + (y_B - y_A)^2}$.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    }
   }
  },
@@ -673,9 +700,9 @@
   "ma": {
    "01": {
     "loai": "CT",
-    "ten": "Sai toạ độ của tổng, hiệu hai vectơ",
-    "mo_ta": "Cộng chéo thành phần khác tên hoặc đổi dấu một thành phần.",
-    "cach_sua": "$\\vec{a} \\pm \\vec{b} = (x_1 \\pm x_2; y_1 \\pm y_2)$: cộng, trừ các thành phần cùng tên.",
+    "ten": "Sai toạ độ của tổng, hiệu, tích với một số",
+    "mo_ta": "Gồm các lỗi: sai toạ độ của tổng, hiệu hai vectơ; đổi chỗ hai thành phần toạ độ hoặc hai hệ số; viết sai dạng toạ độ của điểm trên trục.",
+    "cach_sua": "$\\vec{a} \\pm \\vec{b} = (x_1 \\pm x_2; y_1 \\pm y_2)$: cộng, trừ các thành phần cùng tên. Ghi rõ từng phương trình theo hoành độ, tung độ. Điểm thuộc $Ox$ có dạng $\\left(x; 0\\right)$, thuộc $Oy$ có dạng $\\left(0; y\\right)$.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
@@ -693,7 +720,8 @@
     "mo_ta": "Nhầm hoành độ với tung độ, nhầm hệ số của vectơ này với vectơ kia.",
     "cach_sua": "Ghi rõ từng phương trình theo hoành độ, tung độ.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "04": {
     "loai": "KN",
@@ -709,7 +737,8 @@
     "mo_ta": "Điểm thuộc $Oy$ mà lấy tung độ bằng $0$.",
     "cach_sua": "Điểm thuộc $Ox$ có dạng $\\left(x; 0\\right)$, thuộc $Oy$ có dạng $\\left(0; y\\right)$.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    }
   }
  },
@@ -723,8 +752,8 @@
    "01": {
     "loai": "CT",
     "ten": "Sai công thức toạ độ của tích vô hướng",
-    "mo_ta": "Viết sai công thức hoặc nhân chéo toạ độ.",
-    "cach_sua": "$\\vec{a} = (x_1; y_1)$, $\\vec{b} = (x_2; y_2) \\Rightarrow \\vec{a}\\cdot \\vec{b} = x_1x_2 + y_1y_2$.",
+    "mo_ta": "Gồm các lỗi: sai công thức toạ độ của tích vô hướng; cho rằng tích vô hướng là một vectơ; tính tích vô hướng bằng toạ độ điểm thay vì toạ độ vectơ.",
+    "cach_sua": "$\\vec{a} = (x_1; y_1)$, $\\vec{b} = (x_2; y_2) \\Rightarrow \\vec{a}\\cdot \\vec{b} = x_1x_2 + y_1y_2$. a·b là một số thực. Tính toạ độ các vectơ trước ($\\overrightarrow{AB}, \\overrightarrow{AC}$), rồi mới áp dụng $\\vec{a}\\cdot \\vec{b} = x_1x_2 + y_1y_2$.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
@@ -734,7 +763,8 @@
     "mo_ta": "Viết kết quả a·b dưới dạng toạ độ (x; y).",
     "cach_sua": "a·b là một số thực.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "03": {
     "loai": "TT",
@@ -742,7 +772,8 @@
     "mo_ta": "Nhân toạ độ của $A$ và $B$ (hoặc $A$ và $C$) thay cho $\\overrightarrow{AB}\\cdot \\overrightarrow{AC}$.",
     "cach_sua": "Tính toạ độ các vectơ trước ($\\overrightarrow{AB}, \\overrightarrow{AC}$), rồi mới áp dụng $\\vec{a}\\cdot \\vec{b} = x_1x_2 + y_1y_2$.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    }
   }
  },
@@ -755,9 +786,9 @@
   "ma": {
    "01": {
     "loai": "TT",
-    "ten": "Không chuyển điều kiện hình học sang toạ độ",
-    "mo_ta": "Không biết dịch thẳng hàng, vuông góc, hình bình hành, trung điểm sang phương trình toạ độ.",
-    "cach_sua": "Thẳng hàng: $x_1y_2 - x_2y_1 = 0$; vuông góc: $x_1x_2 + y_1y_2 = 0$; hình bình hành: $\\overrightarrow{AB} = \\overrightarrow{DC}$; trung điểm: công thức trung điểm.",
+    "ten": "Chuyển sai điều kiện hình học sang toạ độ",
+    "mo_ta": "Gồm các lỗi: không chuyển điều kiện hình học sang toạ độ; lập sai hệ phương trình tâm đường tròn ngoại tiếp; lấy ngay hoành độ của điểm đã cho hoặc của trung điểm; nhầm khoảng cách theo phương ngang với phương dọc.",
+    "cach_sua": "Thẳng hàng: $x_1y_2 - x_2y_1 = 0$; vuông góc: $x_1x_2 + y_1y_2 = 0$; hình bình hành: $\\overrightarrow{AB} = \\overrightarrow{DC}$; trung điểm: công thức trung điểm. Gọi $I(x; y)$, lập $IA^2 = IB^2$ và $IA^2 = IC^2$ (hai phương trình bậc nhất), giải hệ.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
@@ -767,7 +798,8 @@
     "mo_ta": "Dùng điều kiện sai hoặc thiếu một phương trình khi giải $IA = IB = IC$.",
     "cach_sua": "Gọi $I(x; y)$, lập $IA^2 = IB^2$ và $IA^2 = IC^2$ (hai phương trình bậc nhất), giải hệ.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "03": {
     "loai": "TT",
@@ -783,7 +815,8 @@
     "mo_ta": "Lấy bình phương độ dài làm kết quả.",
     "cach_sua": "$AB = \\sqrt{\\left(x_B - x_A\\right)^2 + \\left(y_B - y_A\\right)^2}$.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "80"
    },
    "05": {
     "loai": "TT",
@@ -791,7 +824,8 @@
     "mo_ta": "Không dùng điểm đối xứng hoặc hình chiếu.",
     "cach_sua": "Hai điểm cùng phía với trục thì lấy đối xứng một điểm rồi nối; tổng vectơ thì đưa về trung điểm.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "06": {
     "loai": "DC",
@@ -799,7 +833,8 @@
     "mo_ta": "Lấy hiệu hoành độ thay cho hiệu tung độ.",
     "cach_sua": "Đường thẳng song song với $Ox$: khoảng cách là hiệu tung độ; song song với $Oy$: hiệu hoành độ.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    }
   }
  },
@@ -812,9 +847,9 @@
   "ma": {
    "01": {
     "loai": "DC",
-    "ten": "Chọn gốc toạ độ và trục không thuận lợi",
-    "mo_ta": "Đặt hệ trục không gắn với hình nên toạ độ các điểm sai hoặc phức tạp.",
-    "cach_sua": "Đặt gốc tại một đỉnh, trục theo hai cạnh vuông góc của hình, rồi ghi toạ độ từng điểm theo số liệu đề.",
+    "ten": "Lập sai mô hình toạ độ của bài toán thực tế",
+    "mo_ta": "Gồm các lỗi: chọn gốc toạ độ và trục không thuận lợi; tính toạ độ điểm theo tỉ lệ khoảng cách sai; đổi chỗ hoành độ và tung độ; quên nhân với thời gian; quên cộng toạ độ điểm xuất phát.",
+    "cach_sua": "Đặt gốc tại một đỉnh, trục theo hai cạnh vuông góc của hình, rồi ghi toạ độ từng điểm theo số liệu đề. Điểm chia $AB$ thành $n$ phần bằng nhau: toạ độ $= A + \\dfrac{k}{n}\\overrightarrow{AB}$; đếm số khoảng (không phải số điểm). Tính riêng hoành độ, tung độ rồi viết đúng thứ tự.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
@@ -824,7 +859,8 @@
     "mo_ta": "Dùng sai tỉ lệ khi điểm chia đoạn thẳng theo số khoảng bằng nhau.",
     "cach_sua": "Điểm chia $AB$ thành $n$ phần bằng nhau: toạ độ $= A + \\dfrac{k}{n}\\overrightarrow{AB}$; đếm số khoảng (không phải số điểm).",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "03": {
     "loai": "TD",
@@ -832,7 +868,8 @@
     "mo_ta": "Viết hoặc tính nhầm toạ độ này với toạ độ kia.",
     "cach_sua": "Tính riêng hoành độ, tung độ rồi viết đúng thứ tự.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "04": {
     "loai": "TT",
@@ -840,7 +877,8 @@
     "mo_ta": "Chỉ cộng một lần vectơ vận tốc.",
     "cach_sua": "Sau $t$ giờ: $x = x_0 + v_1t$, $y = y_0 + v_2t$.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "05": {
     "loai": "TT",
@@ -848,7 +886,8 @@
     "mo_ta": "Lấy độ dịch chuyển làm vị trí.",
     "cach_sua": "Vị trí bằng điểm xuất phát cộng độ dịch chuyển.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    }
   }
  },
@@ -889,7 +928,8 @@
     "mo_ta": "Tính đúng nhưng trả lời độ dài của phần còn lại.",
     "cach_sua": "Đối chiếu lại tên đoạn thẳng đề hỏi.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "84"
    }
   }
  },
@@ -904,8 +944,8 @@
    "01": {
     "loai": "KN",
     "ten": "Xác định sai góc giữa hai vectơ",
-    "mo_ta": "Lấy góc hình học của hình thay vì góc giữa hai vectơ; không đưa hai vectơ về cùng gốc.",
-    "cach_sua": "Dựng hai vectơ chung gốc rồi mới đo góc. Ví dụ góc $(\\overrightarrow{BC}, \\overrightarrow{CG})$ khác góc $\\widehat{BCG}$.",
+    "mo_ta": "Gồm các lỗi: xác định sai góc giữa hai vectơ; nhầm góc giữa hai vectơ cùng hướng, ngược hướng; nhầm góc giữa hai vectơ với góc giữa hai đường thẳng.",
+    "cach_sua": "Dựng hai vectơ chung gốc rồi mới đo góc. Ví dụ góc $(\\overrightarrow{BC}, \\overrightarrow{CG})$ khác góc $\\widehat{BCG}$. Cùng hướng: 0°; ngược hướng: 180°. Góc giữa hai vectơ thuộc [0°; 180°] và có thể là góc tù; góc giữa hai đường thẳng thuộc [0°; 90°].",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
@@ -923,7 +963,8 @@
     "mo_ta": "Cho góc giữa hai vectơ cùng hướng là 180° hoặc ngược hướng là 0°.",
     "cach_sua": "Cùng hướng: 0°; ngược hướng: 180°.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "04": {
     "loai": "KN",
@@ -931,7 +972,8 @@
     "mo_ta": "Luôn lấy góc nhọn khi tính góc giữa hai vectơ.",
     "cach_sua": "Góc giữa hai vectơ thuộc [0°; 180°] và có thể là góc tù; góc giữa hai đường thẳng thuộc [0°; 90°].",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    }
   }
  },
@@ -944,9 +986,9 @@
   "ma": {
    "01": {
     "loai": "CT",
-    "ten": "Sai công thức tích vô hướng / công cơ học (quên cos hoặc sai góc)",
-    "mo_ta": "Bỏ thừa số cosin hoặc dùng sai góc giữa hai vectơ.",
-    "cach_sua": "$\\vec{a}\\cdot \\vec{b} = |\\vec{a}|\\cdot|\\vec{b}|\\cdot\\cos(\\vec{a}, \\vec{b})$. Công $A = F\\cdot d\\cdot\\cos\\alpha$, với $\\alpha$ là góc giữa lực và hướng dịch chuyển.",
+    "ten": "Sai công thức tích vô hướng, bình phương vô hướng",
+    "mo_ta": "Gồm các lỗi: sai công thức tích vô hướng / công cơ học (quên cos hoặc sai góc); nhầm $\\vec{a}\\cdot \\vec{a}$; tính tích vô hướng khi hai vectơ không chung gốc.",
+    "cach_sua": "$\\vec{a}\\cdot \\vec{b} = |\\vec{a}|\\cdot|\\vec{b}|\\cdot\\cos(\\vec{a}, \\vec{b})$. Công $A = F\\cdot d\\cdot\\cos\\alpha$, với $\\alpha$ là góc giữa lực và hướng dịch chuyển. $\\vec{a}\\cdot \\vec{a} = |\\vec{a}|^2$ (số không âm).",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
@@ -956,13 +998,14 @@
     "mo_ta": "Viết $\\vec{a}\\cdot \\vec{a} = |\\vec{a}|$ hoặc $2|\\vec{a}|$.",
     "cach_sua": "$\\vec{a}\\cdot \\vec{a} = |\\vec{a}|^2$ (số không âm).",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "03": {
     "loai": "CT",
-    "ten": "Khai triển sai $|\\vec{a} \\pm \\vec{b}|^2$",
-    "mo_ta": "Bỏ số hạng tích vô hướng hoặc thiếu hệ số 2.",
-    "cach_sua": "$|\\vec{a} \\pm \\vec{b}|^2 = |\\vec{a}|^2 \\pm 2\\vec{a}\\cdot \\vec{b} + |\\vec{b}|^2$.",
+    "ten": "Khai triển sai tích vô hướng, bình phương của tổng, hiệu",
+    "mo_ta": "Gồm các lỗi: khai triển sai $|\\vec{a} \\pm \\vec{b}|^2$; bỏ sót số hạng khi khai triển tích vô hướng.",
+    "cach_sua": "$|\\vec{a} \\pm \\vec{b}|^2 = |\\vec{a}|^2 \\pm 2\\vec{a}\\cdot \\vec{b} + |\\vec{b}|^2$. $\\overrightarrow{AM} \\cdot \\overrightarrow{BC}$: phân tích theo hai vectơ cạnh rồi nhân đủ các số hạng.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
@@ -972,7 +1015,8 @@
     "mo_ta": "Lấy góc giữa hai đường thẳng mang vectơ mà không dời gốc.",
     "cach_sua": "Dời hai vectơ về cùng một điểm đầu rồi xác định góc; hoặc phân tích theo hai vectơ có tích vô hướng đã biết.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "05": {
     "loai": "TT",
@@ -980,7 +1024,8 @@
     "mo_ta": "Chỉ lấy một tích trong tổng.",
     "cach_sua": "$\\overrightarrow{AM} \\cdot \\overrightarrow{BC}$: phân tích theo hai vectơ cạnh rồi nhân đủ các số hạng.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "03"
    }
   }
  },
@@ -1001,9 +1046,9 @@
    },
    "02": {
     "loai": "KN",
-    "ten": "Suy ra $\\vec{b} = \\vec{c}$ từ $\\vec{a}\\cdot \\vec{b} = \\vec{a}\\cdot \\vec{c}$",
-    "mo_ta": "Rút gọn vectơ a ở hai vế của đẳng thức tích vô hướng.",
-    "cach_sua": "$\\vec{a}\\cdot \\vec{b} = \\vec{a}\\cdot \\vec{c} \\Leftrightarrow \\vec{a}\\cdot(\\vec{b} - \\vec{c}) = 0$: chỉ cho biết $\\vec{a} \\perp (\\vec{b} - \\vec{c})$, không suy ra $\\vec{b} = \\vec{c}$.",
+    "ten": "Sai tính chất của tích vô hướng",
+    "mo_ta": "Gồm các lỗi: suy ra $\\vec{b} = \\vec{c}$ từ $\\vec{a}\\cdot \\vec{b} = \\vec{a}\\cdot \\vec{c}$; phân phối sai $\\vec{a}\\cdot(\\vec{b} + \\vec{c})$; quên bình phương trong $\\vec{a} \\cdot \\vec{a}$; cộng, trừ trực tiếp các độ dài.",
+    "cach_sua": "$\\vec{a}\\cdot \\vec{b} = \\vec{a}\\cdot \\vec{c} \\Leftrightarrow \\vec{a}\\cdot(\\vec{b} - \\vec{c}) = 0$: chỉ cho biết $\\vec{a} \\perp (\\vec{b} - \\vec{c})$, không suy ra $\\vec{b} = \\vec{c}$. $\\vec{a}\\cdot(\\vec{b} + \\vec{c}) = \\vec{a}\\cdot \\vec{b} + \\vec{a}\\cdot \\vec{c}$. Tích vô hướng không có tính kết hợp.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
@@ -1013,7 +1058,8 @@
     "mo_ta": "Viết $\\vec{a}\\cdot(\\vec{b} + \\vec{c}) = \\vec{a}\\cdot \\vec{b} + \\vec{c}$, hoặc cho rằng $(\\vec{a}\\cdot \\vec{b})\\vec{c} = \\vec{a}(\\vec{b}\\cdot \\vec{c})$.",
     "cach_sua": "$\\vec{a}\\cdot(\\vec{b} + \\vec{c}) = \\vec{a}\\cdot \\vec{b} + \\vec{a}\\cdot \\vec{c}$. Tích vô hướng không có tính kết hợp.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "02"
    },
    "04": {
     "loai": "CT",
@@ -1021,7 +1067,8 @@
     "mo_ta": "Viết $\\vec{a} \\cdot \\vec{a} = \\left|\\vec{a}\\right|$.",
     "cach_sua": "$\\vec{a} \\cdot \\vec{a} = \\left|\\vec{a}\\right|^2$.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "02"
    },
    "05": {
     "loai": "KN",
@@ -1029,7 +1076,8 @@
     "mo_ta": "Tính $\\left|3\\vec{a} - \\vec{b}\\right|$ bằng tổng hoặc hiệu hai độ dài.",
     "cach_sua": "Bình phương rồi khai triển: $\\left|3\\vec{a} - \\vec{b}\\right|^2 = 9\\vec{a}^2 - 6\\vec{a} \\cdot \\vec{b} + \\vec{b}^2$.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "02"
    },
    "06": {
     "loai": "TT",
@@ -1037,7 +1085,8 @@
     "mo_ta": "Lấy bình phương độ dài làm độ dài.",
     "cach_sua": "Tính $\\left|\\vec{u}\\right|^2$ xong phải lấy căn bậc hai.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "80"
    }
   }
  },
@@ -1050,9 +1099,9 @@
   "ma": {
    "01": {
     "loai": "CT",
-    "ten": "Sai cách tổng hợp lực",
-    "mo_ta": "Cộng độ lớn các lực thay vì cộng vectơ.",
-    "cach_sua": "$\\vec{F} = \\vec{F_1} + \\vec{F_2}$ (vectơ). Nếu $\\vec{F_1} \\perp \\vec{F_2}$ thì $|\\vec{F}| = \\sqrt{F_1^2 + F_2^2}$.",
+    "ten": "Sai cách tổng hợp lực, điều kiện cân bằng",
+    "mo_ta": "Gồm các lỗi: sai cách tổng hợp lực; nhầm điều kiện cân bằng của vật; sai độ lớn hợp lực của hai lực; bỏ sót một lực.",
+    "cach_sua": "$\\vec{F} = \\vec{F_1} + \\vec{F_2}$ (vectơ). Nếu $\\vec{F_1} \\perp \\vec{F_2}$ thì $|\\vec{F}| = \\sqrt{F_1^2 + F_2^2}$. Vật đứng yên (cân bằng) ⇔ tổng các lực tác dụng (tổng vectơ) bằng vectơ-không. $|\\vec{F}|^2 = F_1^2 + F_2^2 + 2F_1F_2\\cos\\alpha$, với $\\alpha$ là góc giữa hai vectơ lực đặt chung gốc.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
@@ -1062,7 +1111,8 @@
     "mo_ta": "Cho rằng vật cân bằng khi tổng độ lớn các lực bằng 0.",
     "cach_sua": "Vật đứng yên (cân bằng) ⇔ tổng các lực tác dụng (tổng vectơ) bằng vectơ-không.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "03": {
     "loai": "CT",
@@ -1070,7 +1120,8 @@
     "mo_ta": "Quên số hạng $2F_1F_2\\cos\\alpha$ hoặc dùng góc bù.",
     "cach_sua": "$|\\vec{F}|^2 = F_1^2 + F_2^2 + 2F_1F_2\\cos\\alpha$, với $\\alpha$ là góc giữa hai vectơ lực đặt chung gốc.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "05": {
     "loai": "TT",
@@ -1078,7 +1129,8 @@
     "mo_ta": "Lấy bình phương độ lớn làm kết quả.",
     "cach_sua": "Tính $F^2$ xong phải lấy căn bậc hai.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "80"
    },
    "06": {
     "loai": "CT",
@@ -1094,7 +1146,8 @@
     "mo_ta": "Chỉ tính công của một trong hai lực.",
     "cach_sua": "Liệt kê đủ các lực rồi cộng công của từng lực.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    }
   }
  },
@@ -1107,9 +1160,9 @@
   "ma": {
    "01": {
     "loai": "TT",
-    "ten": "Không chọn vectơ cơ sở để phân tích",
-    "mo_ta": "Không biểu diễn các vectơ của bài qua hai vectơ không cùng phương (vd $\\overrightarrow{AB}, \\overrightarrow{AC}$).",
-    "cach_sua": "Chọn hai vectơ không cùng phương đã biết độ dài và góc, biểu diễn mọi vectơ qua chúng bằng quy tắc ba điểm.",
+    "ten": "Không phân tích được theo hai vectơ cơ sở để giải toán",
+    "mo_ta": "Gồm các lỗi: không chọn vectơ cơ sở để phân tích; bỏ số hạng tích vô hướng khi tính từ phân tích; chứng minh vuông góc, thẳng hàng bằng vectơ không đưa về điều kiện chuẩn.",
+    "cach_sua": "Chọn hai vectơ không cùng phương đã biết độ dài và góc, biểu diễn mọi vectơ qua chúng bằng quy tắc ba điểm. Khai triển đủ mọi số hạng; tính $\\overrightarrow{AB}\\cdot \\overrightarrow{AC} = |\\overrightarrow{AB}||\\overrightarrow{AC}|\\cos A$ theo góc cho trước.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
@@ -1119,7 +1172,8 @@
     "mo_ta": "Coi $\\overrightarrow{AB} \\perp \\overrightarrow{AC}$ hoặc bỏ $\\overrightarrow{AB}\\cdot \\overrightarrow{AC}$ khi nhân hai vectơ đã phân tích.",
     "cach_sua": "Khai triển đủ mọi số hạng; tính $\\overrightarrow{AB}\\cdot \\overrightarrow{AC} = |\\overrightarrow{AB}||\\overrightarrow{AC}|\\cos A$ theo góc cho trước.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "03": {
     "loai": "TT",
@@ -1127,7 +1181,8 @@
     "mo_ta": "Không biến đổi về $\\vec{a}\\cdot \\vec{b} = 0$ hoặc $\\vec{a} = k\\vec{b}$.",
     "cach_sua": "Vuông góc: chứng minh $\\vec{a}\\cdot \\vec{b} = 0$. Thẳng hàng: chứng minh $\\overrightarrow{AB} = k\\overrightarrow{AC}$.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "04": {
     "loai": "KN",
@@ -1143,7 +1198,8 @@
     "mo_ta": "Lấy $R^2$ làm bán kính.",
     "cach_sua": "$MI^2 = k$ thì $R = \\sqrt{k}$.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "80"
    },
    "06": {
     "loai": "TT",
@@ -1151,7 +1207,8 @@
     "mo_ta": "Phân tích vectơ mà thiếu mẫu số.",
     "cach_sua": "$M$ thuộc $BC$ với $BM : MC = m : n$ thì $\\overrightarrow{AM} = \\dfrac{n\\overrightarrow{AB} + m\\overrightarrow{AC}}{m + n}$.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "80"
    }
   }
  }

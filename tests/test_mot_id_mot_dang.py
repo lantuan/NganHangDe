@@ -235,6 +235,20 @@ CHO_PHEP_NHIEU_HAM = {
     "L10_C3_B6_VD036_MC_Q",   # duong tron qua 3 diem (VDC): _01 dia co, _02 ho nuoc
     "L10_C3_B6_VD036_TL_K",   # duong tron qua 3 diem: _01 dia co, _02 ho nuoc
     "L10_C3_TF_O",            # duong tron qua 3 diem: _01 dia co, _02 ho nuoc
+    "L10_C6_B16_TH097_MC_C",  # 31/12/2026: doi chieu SGK, SBT - cung dang, khac cach cho
+    "L10_C6_B16_TH097_SA_C",  # 31/12/2026: doi chieu SGK, SBT - cung dang, khac cach cho
+    "L10_C6_B16_VD098_MC_D",  # 31/12/2026: doi chieu SGK, SBT - cung dang, khac cach cho
+    "L10_C6_B16_VD098_SA_D",  # 31/12/2026: doi chieu SGK, SBT - cung dang, khac cach cho
+    "L10_C6_B16_VD098_MC_E",  # 31/12/2026: doi chieu SGK, SBT - cung dang, khac cach cho
+    "L10_C6_B16_VD098_SA_E",  # 31/12/2026: doi chieu SGK, SBT - cung dang, khac cach cho
+    "L10_C6_B16_VD098_MC_C",  # 31/12/2026: doi chieu SGK, SBT - cung dang, khac cach cho
+    "L10_C6_B16_VD098_SA_C",  # 31/12/2026: doi chieu SGK, SBT - cung dang, khac cach cho
+    "L10_C6_B17_TH100_MC_B",  # 31/12/2026: doi chieu SGK, SBT - cung dang, khac cach cho
+    "L10_C6_B17_TH100_SA_B",  # 31/12/2026: doi chieu SGK, SBT - cung dang, khac cach cho
+    "L10_C6_B17_TH100_MC_C",  # 31/12/2026: doi chieu SGK, SBT - cung dang, khac cach cho
+    "L10_C6_B17_TH100_SA_C",  # 31/12/2026: doi chieu SGK, SBT - cung dang, khac cach cho
+    "L10_C6_B18_TH105_MC_C",  # 31/12/2026: doi chieu SGK, SBT - cung dang, khac cach cho
+    "L10_C6_B18_TH105_SA_C",  # 31/12/2026: doi chieu SGK, SBT - cung dang, khac cach cho
     "L10_C6_B15_NB086_MC_A",  # 29/12/2026: tinh huong thuc te / cong thuc
     "L10_C6_B15_NB087_MC_A",  # 29/12/2026: hai dieu kien / mot dieu kien
     "L10_C6_B15_NB087_SA_A",  # 29/12/2026: dem so nguyen / tim dau mut m

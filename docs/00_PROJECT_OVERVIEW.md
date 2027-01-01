@@ -1,5 +1,7 @@
 # NGÂN HÀNG ĐỀ AI
 
+> Đọc trước: bảng **QUY TẮC ĐÃ CHỐT** ở đầu `docs/README.md` (cập nhật 31/12/2026).
+
 Version: 2.0
 
 Trạng thái

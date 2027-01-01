@@ -158,9 +158,13 @@ def tao_mau(chuong: str, de: dict | None = None) -> bytes:
         ws.append([f"— {nnn}: {v['ten_don_vi']}"])
         ws.cell(ws.max_row, 1).font = dam
         for nn, m in v["ma"].items():
+            if m.get("gop_vao") or m.get("ngung"):          # mã đã gộp: ghi mã cũ vẫn nhận, nhưng không in ra bảng
+                continue
             ws.append([f"{nnn}.{nn}", m["loai"], m["ten"], m["mo_ta"], m["cach_sua"]])
     ws.append(["— Lỗi chung (mọi chương)"]); ws.cell(ws.max_row, 1).font = dam
     for nn, m in sorted(chung.items()):
+        if chuong not in m["chi_chuong"] if m.get("chi_chuong") else m.get("gop_vao"):
+            continue
         ws.append([nn, m["loai"], m["ten"], m["mo_ta"], m["cach_sua"]])
     ws.append(["98", "", "Đọc đề chưa kĩ", "Không tính vào đơn vị kiến thức, báo là thói quen ẩu.", ""])
     ws.append(["99", "", "Bỏ trống", "Hệ thống tự gán khi học sinh bỏ trống.", ""])

@@ -56,9 +56,9 @@
   "ma": {
    "01": {
     "loai": "CT",
-    "ten": "Quên dấu giá trị tuyệt đối",
-    "mo_ta": "Tính $\\Delta_a$ bằng $\\overline{a} - a$ hoặc $a - \\overline{a}$ nên có thể ra số âm.",
-    "cach_sua": "$\\Delta_a = \\left|\\overline{a} - a\\right|$, luôn không âm.",
+    "ten": "Sai công thức sai số tuyệt đối",
+    "mo_ta": "Gồm các lỗi: quên dấu giá trị tuyệt đối; cộng thay vì lấy hiệu.",
+    "cach_sua": "$\\Delta_a = \\left|\\overline{a} - a\\right|$, luôn không âm. Sai số tuyệt đối đo độ lệch giữa hai số nên phải lấy hiệu.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
@@ -68,13 +68,14 @@
     "mo_ta": "Lấy tổng của số đúng và số gần đúng.",
     "cach_sua": "Sai số tuyệt đối đo độ lệch giữa hai số nên phải lấy hiệu.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "03": {
     "loai": "KN",
     "ten": "Nhầm sai số tuyệt đối với sai số tương đối",
-    "mo_ta": "Đem sai số chia thêm cho số gần đúng.",
-    "cach_sua": "Sai số tuyệt đối là $\\Delta_a$; sai số tương đối là $\\delta_a = \\dfrac{\\Delta_a}{\\left|a\\right|}$.",
+    "mo_ta": "Gồm các lỗi: nhầm sai số tuyệt đối với sai số tương đối; nhớ sai công thức sai số tương đối.",
+    "cach_sua": "Sai số tuyệt đối là $\\Delta_a$; sai số tương đối là $\\delta_a = \\dfrac{\\Delta_a}{\\left|a\\right|}$. $\\delta_a = \\dfrac{\\Delta_a}{\\left|a\\right|}$: lấy sai số tuyệt đối chia cho $\\left|a\\right|$.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
@@ -84,7 +85,8 @@
     "mo_ta": "Lấy ngược tử và mẫu, nhân hoặc trừ thay vì chia.",
     "cach_sua": "$\\delta_a = \\dfrac{\\Delta_a}{\\left|a\\right|}$: lấy sai số tuyệt đối chia cho $\\left|a\\right|$.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "03"
    },
    "05": {
     "loai": "KN",
@@ -105,9 +107,9 @@
   "ma": {
    "01": {
     "loai": "KN",
-    "ten": "Nhầm chiều của bất đẳng thức",
-    "mo_ta": "Viết $\\Delta_a \\ge d$.",
-    "cach_sua": "$d$ là mức sai lệch lớn nhất có thể, nên $\\Delta_a \\le d$.",
+    "ten": "Hiểu sai độ chính xác $d$",
+    "mo_ta": "Gồm các lỗi: nhầm chiều của bất đẳng thức; cho rằng sai số bằng đúng độ chính xác; nhầm độ chính xác với sai số tương đối; viết sai đoạn chứa số đúng.",
+    "cach_sua": "$d$ là mức sai lệch lớn nhất có thể, nên $\\Delta_a \\le d$. Chỉ biết $\\Delta_a$ không vượt quá $d$, không biết đúng bằng bao nhiêu. Độ chính xác $d$ là cận trên của sai số tuyệt đối $\\Delta_a$. $\\overline{a} \\in \\left[a - d; a + d\\right]$, lấy cả hai phía và cả hai đầu mút.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
@@ -117,7 +119,8 @@
     "mo_ta": "Viết $\\Delta_a = d$.",
     "cach_sua": "Chỉ biết $\\Delta_a$ không vượt quá $d$, không biết đúng bằng bao nhiêu.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "03": {
     "loai": "KN",
@@ -125,7 +128,8 @@
     "mo_ta": "Viết $\\delta_a \\le d$.",
     "cach_sua": "Độ chính xác $d$ là cận trên của sai số tuyệt đối $\\Delta_a$.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "04": {
     "loai": "KN",
@@ -133,7 +137,8 @@
     "mo_ta": "Lấy thiếu một phía, bỏ hai đầu mút hoặc viết sai chiều.",
     "cach_sua": "$\\overline{a} \\in \\left[a - d; a + d\\right]$, lấy cả hai phía và cả hai đầu mút.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    }
   }
  },
@@ -146,9 +151,9 @@
   "ma": {
    "01": {
     "loai": "CT",
-    "ten": "Lấy ngược tử và mẫu",
-    "mo_ta": "Tính $\\dfrac{\\left|a\\right|}{\\Delta_a}$.",
-    "cach_sua": "$\\delta_a = \\dfrac{\\Delta_a}{\\left|a\\right|}$.",
+    "ten": "Sai công thức sai số tương đối",
+    "mo_ta": "Gồm các lỗi: lấy ngược tử và mẫu; không lấy thương; chia nhầm mẫu số.",
+    "cach_sua": "$\\delta_a = \\dfrac{\\Delta_a}{\\left|a\\right|}$. Sai số tương đối là tỉ số nên phải chia cho $\\left|a\\right|$. Mẫu số là giá trị tuyệt đối của số gần đúng $a$.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
@@ -158,7 +163,8 @@
     "mo_ta": "Nhân hoặc trừ sai số tuyệt đối với $\\left|a\\right|$.",
     "cach_sua": "Sai số tương đối là tỉ số nên phải chia cho $\\left|a\\right|$.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "03": {
     "loai": "CT",
@@ -166,7 +172,8 @@
     "mo_ta": "Chia cho độ lệch thay vì chia cho $\\left|a\\right|$.",
     "cach_sua": "Mẫu số là giá trị tuyệt đối của số gần đúng $a$.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    }
   }
  },
@@ -179,9 +186,9 @@
   "ma": {
    "01": {
     "loai": "KN",
-    "ten": "Chỉ lấy một phía của số gần đúng",
-    "mo_ta": "Viết $a \\le \\overline{a} \\le a + d$.",
-    "cach_sua": "Số đúng có thể nhỏ hơn hoặc lớn hơn $a$: $a - d \\le \\overline{a} \\le a + d$.",
+    "ten": "Xác định sai đoạn chứa số đúng",
+    "mo_ta": "Gồm các lỗi: chỉ lấy một phía của số gần đúng; lấy sai độ rộng của đoạn; coi số gần đúng là số đúng; lấy nhầm đầu mút.",
+    "cach_sua": "Số đúng có thể nhỏ hơn hoặc lớn hơn $a$: $a - d \\le \\overline{a} \\le a + d$. Hai đầu mút cách $a$ đúng $d$ đơn vị. Từ $a$ và $d$ chỉ suy ra được đoạn chứa số đúng. Đọc kĩ yêu cầu: lớn nhất ứng với $a + d$, nhỏ nhất ứng với $a - d$.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
@@ -191,7 +198,8 @@
     "mo_ta": "Dùng $2d$ hoặc $\\dfrac{d}{2}$ thay cho $d$.",
     "cach_sua": "Hai đầu mút cách $a$ đúng $d$ đơn vị.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "03": {
     "loai": "KN",
@@ -199,7 +207,8 @@
     "mo_ta": "Bỏ qua độ chính xác $d$.",
     "cach_sua": "Từ $a$ và $d$ chỉ suy ra được đoạn chứa số đúng.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "05": {
     "loai": "DC",
@@ -207,7 +216,8 @@
     "mo_ta": "Hỏi giá trị lớn nhất nhưng lấy $a - d$, hoặc ngược lại.",
     "cach_sua": "Đọc kĩ yêu cầu: lớn nhất ứng với $a + d$, nhỏ nhất ứng với $a - d$.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    }
   }
  },
@@ -220,9 +230,9 @@
   "ma": {
    "01": {
     "loai": "TD",
-    "ten": "Nhầm dấu của số mũ",
-    "mo_ta": "Viết $10^{-n}$ thay cho $10^{n}$ hoặc ngược lại.",
-    "cach_sua": "Số lớn hơn $10$ có số mũ dương, số dương nhỏ hơn $1$ có số mũ âm.",
+    "ten": "Viết sai dạng chuẩn của số gần đúng",
+    "mo_ta": "Gồm các lỗi: nhầm dấu của số mũ; phần đầu không thuộc nửa khoảng từ $1$ đến $10$; đếm sai số chữ số khi dời dấu phẩy.",
+    "cach_sua": "Số lớn hơn $10$ có số mũ dương, số dương nhỏ hơn $1$ có số mũ âm. Dạng chuẩn $\\alpha \\cdot 10^n$ cần $1 \\le \\alpha < 10$. Dời dấu phẩy bao nhiêu chữ số thì số mũ bằng bấy nhiêu.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
@@ -232,7 +242,8 @@
     "mo_ta": "Viết $\\alpha \\ge 10$ hoặc $\\alpha < 1$.",
     "cach_sua": "Dạng chuẩn $\\alpha \\cdot 10^n$ cần $1 \\le \\alpha < 10$.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "03": {
     "loai": "TD",
@@ -240,7 +251,8 @@
     "mo_ta": "Số mũ lệch $1$ đơn vị.",
     "cach_sua": "Dời dấu phẩy bao nhiêu chữ số thì số mũ bằng bấy nhiêu.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    }
   }
  },
@@ -253,9 +265,9 @@
   "ma": {
    "01": {
     "loai": "CT",
-    "ten": "Lấy ngược tử và mẫu",
-    "mo_ta": "Tính $\\dfrac{a}{d}$.",
-    "cach_sua": "$\\delta_a \\le \\dfrac{d}{\\left|a\\right|}$.",
+    "ten": "Tính sai sai số tương đối",
+    "mo_ta": "Gồm các lỗi: lấy ngược tử và mẫu; đổi sai ra phần trăm.",
+    "cach_sua": "$\\delta_a \\le \\dfrac{d}{\\left|a\\right|}$. Nhân tỉ số với $100$ rồi viết kí hiệu $\\%$.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
@@ -265,7 +277,8 @@
     "mo_ta": "Quên nhân $100$ hoặc lệch $10$ lần.",
     "cach_sua": "Nhân tỉ số với $100$ rồi viết kí hiệu $\\%$.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    }
   }
  },
@@ -278,9 +291,9 @@
   "ma": {
    "01": {
     "loai": "TT",
-    "ten": "Quy tròn đến hàng nhỏ hơn hàng cần lấy",
-    "mo_ta": "Giữ thừa chữ số không chắc chắn.",
-    "cach_sua": "Độ chính xác đến hàng nào thì quy tròn đến hàng gấp $10$ lần hàng ấy.",
+    "ten": "Sai quy tắc quy tròn theo độ chính xác",
+    "mo_ta": "Gồm các lỗi: quy tròn đến hàng nhỏ hơn hàng cần lấy; quy tròn đến hàng lớn hơn hàng cần lấy; không quy tròn; áp dụng sai quy tắc làm tròn.",
+    "cach_sua": "Độ chính xác đến hàng nào thì quy tròn đến hàng gấp $10$ lần hàng ấy. Xác định đúng hàng quy tròn trước khi làm tròn. Đề cho độ chính xác thì phải viết số quy tròn. Chữ số ngay sau hàng quy tròn từ $5$ trở lên thì tăng $1$, nhỏ hơn $5$ thì giữ nguyên.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
@@ -290,7 +303,8 @@
     "mo_ta": "Bỏ mất chữ số chắc chắn.",
     "cach_sua": "Xác định đúng hàng quy tròn trước khi làm tròn.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "03": {
     "loai": "TT",
@@ -298,7 +312,8 @@
     "mo_ta": "Chép lại số ban đầu.",
     "cach_sua": "Đề cho độ chính xác thì phải viết số quy tròn.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "04": {
     "loai": "CT",
@@ -306,7 +321,8 @@
     "mo_ta": "Luôn làm tròn lên hoặc luôn làm tròn xuống.",
     "cach_sua": "Chữ số ngay sau hàng quy tròn từ $5$ trở lên thì tăng $1$, nhỏ hơn $5$ thì giữ nguyên.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    }
   }
  },
@@ -337,9 +353,9 @@
   "ma": {
    "01": {
     "loai": "TT",
-    "ten": "Lấy sai số chữ số thập phân",
-    "mo_ta": "Làm tròn đến hàng khác với yêu cầu.",
-    "cach_sua": "Đọc kĩ yêu cầu làm tròn đến hàng nào rồi mới ghi kết quả.",
+    "ten": "Lấy sai kết quả làm tròn trên máy tính",
+    "mo_ta": "Gồm các lỗi: lấy sai số chữ số thập phân; làm tròn sai chữ số cuối.",
+    "cach_sua": "Đọc kĩ yêu cầu làm tròn đến hàng nào rồi mới ghi kết quả. Xét chữ số ngay sau hàng làm tròn: từ $5$ trở lên thì tăng $1$.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
@@ -349,7 +365,8 @@
     "mo_ta": "Kết quả lệch $1$ đơn vị ở chữ số cuối.",
     "cach_sua": "Xét chữ số ngay sau hàng làm tròn: từ $5$ trở lên thì tăng $1$.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    }
   }
  },
@@ -362,17 +379,17 @@
   "ma": {
    "01": {
     "loai": "CT",
-    "ten": "Quên chia cho cỡ mẫu",
-    "mo_ta": "Lấy tổng các số liệu làm số trung bình.",
-    "cach_sua": "$\\overline{x} = \\dfrac{x_1 + x_2 + \\cdots + x_n}{n}$.",
+    "ten": "Sai công thức số trung bình",
+    "mo_ta": "Gồm các lỗi: quên chia cho cỡ mẫu; quên nhân với tần số; chia sai cỡ mẫu; đếm nhầm phía.",
+    "cach_sua": "$\\overline{x} = \\dfrac{x_1 + x_2 + \\cdots + x_n}{n}$. Mỗi giá trị phải nhân với tần số của nó, rồi chia cho cỡ mẫu. Cỡ mẫu $n$ bằng tổng các tần số. Đọc kĩ yêu cầu lớn hơn hay nhỏ hơn rồi mới cộng tần số.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
    "02": {
     "loai": "KN",
-    "ten": "Nhầm số trung bình với trung vị",
-    "mo_ta": "Lấy số đứng giữa của mẫu đã sắp xếp.",
-    "cach_sua": "Số trung bình là tổng chia cho cỡ mẫu; trung vị là số đứng giữa.",
+    "ten": "Nhầm số trung bình với số đặc trưng khác",
+    "mo_ta": "Gồm các lỗi: nhầm số trung bình với trung vị; nhầm với khoảng biến thiên.",
+    "cach_sua": "Số trung bình là tổng chia cho cỡ mẫu; trung vị là số đứng giữa. Khoảng biến thiên đo độ phân tán, không phải mức trung bình.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
@@ -382,7 +399,8 @@
     "mo_ta": "Lấy trung bình của các giá trị khác nhau, bỏ qua số lần xuất hiện.",
     "cach_sua": "Mỗi giá trị phải nhân với tần số của nó, rồi chia cho cỡ mẫu.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "04": {
     "loai": "KN",
@@ -390,7 +408,8 @@
     "mo_ta": "Lấy hiệu giá trị lớn nhất và nhỏ nhất.",
     "cach_sua": "Khoảng biến thiên đo độ phân tán, không phải mức trung bình.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "02"
    },
    "05": {
     "loai": "CT",
@@ -398,7 +417,8 @@
     "mo_ta": "Chia cho số giá trị khác nhau thay vì tổng các tần số.",
     "cach_sua": "Cỡ mẫu $n$ bằng tổng các tần số.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "06": {
     "loai": "TT",
@@ -406,7 +426,8 @@
     "mo_ta": "Đếm các số liệu nhỏ hơn thay vì lớn hơn số trung bình.",
     "cach_sua": "Đọc kĩ yêu cầu lớn hơn hay nhỏ hơn rồi mới cộng tần số.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    }
   }
  },
@@ -419,9 +440,9 @@
   "ma": {
    "01": {
     "loai": "KN",
-    "ten": "Nhầm trung vị với số trung bình",
-    "mo_ta": "Lấy tổng chia cho cỡ mẫu.",
-    "cach_sua": "Trung vị là số đứng giữa của mẫu đã sắp xếp.",
+    "ten": "Nhầm trung vị với số đặc trưng khác",
+    "mo_ta": "Gồm các lỗi: nhầm trung vị với số trung bình; lấy giá trị lớn nhất hoặc nhỏ nhất.",
+    "cach_sua": "Trung vị là số đứng giữa của mẫu đã sắp xếp. Trung vị chia mẫu đã sắp xếp thành hai nửa có số số liệu bằng nhau.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
@@ -439,7 +460,8 @@
     "mo_ta": "Không hiểu trung vị là số đứng giữa.",
     "cach_sua": "Trung vị chia mẫu đã sắp xếp thành hai nửa có số số liệu bằng nhau.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    }
   }
  },
@@ -452,9 +474,9 @@
   "ma": {
    "01": {
     "loai": "KN",
-    "ten": "Nhầm $Q_1$ với $Q_3$",
-    "mo_ta": "Đổi chỗ hai tứ phân vị.",
-    "cach_sua": "$Q_1$ là trung vị của nửa bên trái, $Q_3$ là trung vị của nửa bên phải $Q_2$.",
+    "ten": "Xác định sai các tứ phân vị",
+    "mo_ta": "Gồm các lỗi: nhầm $Q_1$ với $Q_3$; lấy giá trị nhỏ nhất, lớn nhất làm $Q_1$, $Q_3$; nhầm $Q_2$ với số trung bình; nhầm $Q_1$, $Q_3$ với trung vị; cho rằng $Q_1$ hoặc $Q_3$ là trung vị của cả mẫu; lấy ngay tứ phân vị làm số liệu cần tìm; dừng ở khoảng tứ phân vị của một mẫu.",
+    "cach_sua": "$Q_1$ là trung vị của nửa bên trái, $Q_3$ là trung vị của nửa bên phải $Q_2$. Tứ phân vị chia mẫu đã sắp xếp thành bốn phần, không phải hai đầu mút. $Q_2$ chính là trung vị của mẫu. Tìm $Q_2$ trước, rồi tìm trung vị của mỗi nửa mẫu. Chỉ $Q_2$ là trung vị của cả mẫu. Viết $Q = \\dfrac{x + b}{2}$ rồi giải ra $x$.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
@@ -464,7 +486,8 @@
     "mo_ta": "Coi hai đầu của mẫu là tứ phân vị.",
     "cach_sua": "Tứ phân vị chia mẫu đã sắp xếp thành bốn phần, không phải hai đầu mút.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "03": {
     "loai": "KN",
@@ -472,7 +495,8 @@
     "mo_ta": "Thay trung vị bằng số trung bình.",
     "cach_sua": "$Q_2$ chính là trung vị của mẫu.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "04": {
     "loai": "KN",
@@ -480,7 +504,8 @@
     "mo_ta": "Lấy $Q_2$ làm $Q_1$ hoặc $Q_3$.",
     "cach_sua": "Tìm $Q_2$ trước, rồi tìm trung vị của mỗi nửa mẫu.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "05": {
     "loai": "KN",
@@ -488,7 +513,8 @@
     "mo_ta": "Không phân biệt ba tứ phân vị.",
     "cach_sua": "Chỉ $Q_2$ là trung vị của cả mẫu.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "06": {
     "loai": "TT",
@@ -496,7 +522,8 @@
     "mo_ta": "Không lập phương trình từ công thức trung bình cộng của hai số đứng giữa.",
     "cach_sua": "Viết $Q = \\dfrac{x + b}{2}$ rồi giải ra $x$.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "10": {
     "loai": "TT",
@@ -504,7 +531,8 @@
     "mo_ta": "Chưa lấy hiệu hai khoảng tứ phân vị như đề hỏi.",
     "cach_sua": "Tính $\\Delta_Q$ của cả hai mẫu rồi lấy hiệu.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    }
   }
  },
@@ -517,9 +545,9 @@
   "ma": {
    "01": {
     "loai": "KN",
-    "ten": "Lấy tần số thay cho giá trị",
-    "mo_ta": "Trả lời số lần xuất hiện thay vì giá trị xuất hiện nhiều nhất.",
-    "cach_sua": "Mốt là giá trị có tần số lớn nhất, không phải tần số ấy.",
+    "ten": "Xác định sai mốt",
+    "mo_ta": "Gồm các lỗi: lấy tần số thay cho giá trị; nhầm mốt với trung vị; lấy giá trị lớn nhất, nhỏ nhất hoặc giá trị khác.",
+    "cach_sua": "Mốt là giá trị có tần số lớn nhất, không phải tần số ấy. Mốt là giá trị xuất hiện nhiều lần nhất. Đếm tần số của từng giá trị rồi chọn giá trị có tần số lớn nhất.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
@@ -529,7 +557,8 @@
     "mo_ta": "Lấy số đứng giữa.",
     "cach_sua": "Mốt là giá trị xuất hiện nhiều lần nhất.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "03": {
     "loai": "KN",
@@ -537,7 +566,8 @@
     "mo_ta": "Hiểu nhầm mốt là giá trị lớn nhất.",
     "cach_sua": "Đếm tần số của từng giá trị rồi chọn giá trị có tần số lớn nhất.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    }
   }
  },
@@ -551,8 +581,8 @@
    "01": {
     "loai": "KN",
     "ten": "Nhầm vai trò của số trung bình, trung vị, mốt",
-    "mo_ta": "Chọn số đặc trưng không hợp với tình huống.",
-    "cach_sua": "Có giá trị bất thường: dùng trung vị. Cần giá trị phổ biến nhất: dùng mốt. Số liệu khá đều: dùng số trung bình.",
+    "mo_ta": "Gồm các lỗi: nhầm vai trò của số trung bình, trung vị, mốt; không nhận ra ảnh hưởng của giá trị bất thường.",
+    "cach_sua": "Có giá trị bất thường: dùng trung vị. Cần giá trị phổ biến nhất: dùng mốt. Số liệu khá đều: dùng số trung bình. Giá trị bất thường kéo số trung bình lệch đi; trung vị không bị ảnh hưởng.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
@@ -562,7 +592,8 @@
     "mo_ta": "Vẫn dùng số trung bình khi mẫu có giá trị rất lớn hoặc rất nhỏ.",
     "cach_sua": "Giá trị bất thường kéo số trung bình lệch đi; trung vị không bị ảnh hưởng.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "03": {
     "loai": "TT",
@@ -583,9 +614,9 @@
   "ma": {
    "01": {
     "loai": "KN",
-    "ten": "Dùng số trung bình khi mẫu có giá trị bất thường",
-    "mo_ta": "Không thấy số trung bình bị giá trị quá lớn kéo lệch.",
-    "cach_sua": "Mẫu có giá trị bất thường thì chọn trung vị làm đại diện.",
+    "ten": "Chọn sai số đại diện cho mẫu",
+    "mo_ta": "Gồm các lỗi: dùng số trung bình khi mẫu có giá trị bất thường; nhầm vai trò của mốt; dùng số đo khác thay cho số đại diện.",
+    "cach_sua": "Mẫu có giá trị bất thường thì chọn trung vị làm đại diện. Mốt chỉ cho biết giá trị xuất hiện nhiều nhất. Số đại diện là số đo xu thế trung tâm: số trung bình, trung vị, mốt.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
@@ -595,7 +626,8 @@
     "mo_ta": "Cho rằng mốt luôn đại diện tốt cho mẫu.",
     "cach_sua": "Mốt chỉ cho biết giá trị xuất hiện nhiều nhất.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "03": {
     "loai": "KN",
@@ -603,13 +635,14 @@
     "mo_ta": "Lấy khoảng biến thiên, giá trị lớn nhất hoặc nhỏ nhất.",
     "cach_sua": "Số đại diện là số đo xu thế trung tâm: số trung bình, trung vị, mốt.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "04": {
     "loai": "KN",
-    "ten": "Cho rằng số đo xu thế trung tâm không đổi khi cộng (trừ) cùng một số",
-    "mo_ta": "Quên rằng mọi giá trị đều dịch chuyển.",
-    "cach_sua": "Cộng $c$ vào mỗi giá trị thì số trung bình, trung vị, mốt, tứ phân vị đều tăng $c$.",
+    "ten": "Sai khi cộng, nhân mọi giá trị với cùng một số",
+    "mo_ta": "Gồm các lỗi: cho rằng số đo xu thế trung tâm không đổi khi cộng (trừ) cùng một số; tính sai khi vừa nhân vừa cộng; cho rằng số đặc trưng không đổi khi nhân (chia) mọi giá trị; nhầm tăng thêm $k$ đơn vị với gấp $k$ lần.",
+    "cach_sua": "Cộng $c$ vào mỗi giá trị thì số trung bình, trung vị, mốt, tứ phân vị đều tăng $c$. Nếu $y = kx + c$ thì $\\overline{y} = k\\overline{x} + c$; trung vị, mốt cũng vậy. Nhân mọi giá trị với $k$ thì số trung bình, trung vị, mốt, tứ phân vị đều nhân với $k$.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
@@ -619,7 +652,8 @@
     "mo_ta": "Bỏ quên phần cộng, hoặc cộng trước rồi mới nhân.",
     "cach_sua": "Nếu $y = kx + c$ thì $\\overline{y} = k\\overline{x} + c$; trung vị, mốt cũng vậy.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "04"
    },
    "06": {
     "loai": "TT",
@@ -635,7 +669,8 @@
     "mo_ta": "Không thấy các giá trị đều gấp lên hoặc giảm đi.",
     "cach_sua": "Nhân mọi giá trị với $k$ thì số trung bình, trung vị, mốt, tứ phân vị đều nhân với $k$.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "04"
    },
    "08": {
     "loai": "KN",
@@ -643,13 +678,14 @@
     "mo_ta": "Nhân với $k$ nhưng kết luận tăng $k$ đơn vị.",
     "cach_sua": "Gấp $k$ lần nghĩa là nhân với $k$; tăng $k$ đơn vị nghĩa là cộng $k$.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "04"
    },
    "09": {
     "loai": "TT",
-    "ten": "Chưa sắp xếp mẫu",
-    "mo_ta": "Tìm trung vị, tứ phân vị ngay trên dãy chưa sắp xếp.",
-    "cach_sua": "Sắp xếp mẫu theo thứ tự không giảm trước.",
+    "ten": "Xác định sai trung vị, tứ phân vị",
+    "mo_ta": "Gồm các lỗi: chưa sắp xếp mẫu; nhầm ba tứ phân vị với nhau.",
+    "cach_sua": "Sắp xếp mẫu theo thứ tự không giảm trước. $Q_1$, $Q_2$, $Q_3$ lần lượt là trung vị của nửa trái, của cả mẫu, của nửa phải.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
@@ -659,7 +695,8 @@
     "mo_ta": "Hỏi $Q_1$ lại trả lời $Q_2$ hoặc $Q_3$.",
     "cach_sua": "$Q_1$, $Q_2$, $Q_3$ lần lượt là trung vị của nửa trái, của cả mẫu, của nửa phải.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "09"
    }
   }
  },
@@ -672,9 +709,9 @@
   "ma": {
    "01": {
     "loai": "TT",
-    "ten": "Không so với hai mốc của giá trị bất thường",
-    "mo_ta": "Kết luận theo cảm tính, chưa tính hai mốc.",
-    "cach_sua": "Giá trị bất thường nhỏ hơn $Q_1 - 1{,}5\\Delta_Q$ hoặc lớn hơn $Q_3 + 1{,}5\\Delta_Q$.",
+    "ten": "Sai quy tắc tìm giá trị bất thường",
+    "mo_ta": "Gồm các lỗi: không so với hai mốc của giá trị bất thường; chỉ xét một phía; coi mọi giá trị ngoài hộp là bất thường.",
+    "cach_sua": "Giá trị bất thường nhỏ hơn $Q_1 - 1{,}5\\Delta_Q$ hoặc lớn hơn $Q_3 + 1{,}5\\Delta_Q$. Kiểm tra cả hai mốc. Phải cách hộp hơn $1{,}5\\Delta_Q$ mới là giá trị bất thường.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
@@ -684,7 +721,8 @@
     "mo_ta": "Bỏ sót phía nhỏ hoặc phía lớn.",
     "cach_sua": "Kiểm tra cả hai mốc.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "03": {
     "loai": "KN",
@@ -692,7 +730,8 @@
     "mo_ta": "Lấy các số nhỏ hơn $Q_1$ hoặc lớn hơn $Q_3$.",
     "cach_sua": "Phải cách hộp hơn $1{,}5\\Delta_Q$ mới là giá trị bất thường.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    }
   }
  },
@@ -705,9 +744,9 @@
   "ma": {
    "01": {
     "loai": "CT",
-    "ten": "Cộng thay vì trừ",
-    "mo_ta": "Lấy tổng giá trị lớn nhất và nhỏ nhất.",
-    "cach_sua": "$R = x_{\\max} - x_{\\min}$.",
+    "ten": "Sai công thức khoảng biến thiên",
+    "mo_ta": "Gồm các lỗi: cộng thay vì trừ; chỉ lấy một đầu của mẫu; lấy hiệu các tần số.",
+    "cach_sua": "$R = x_{\\max} - x_{\\min}$. Khoảng biến thiên là hiệu của hai giá trị này. Khoảng biến thiên tính theo giá trị của số liệu, không theo tần số.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
@@ -717,7 +756,8 @@
     "mo_ta": "Trả lời giá trị lớn nhất hoặc nhỏ nhất.",
     "cach_sua": "Khoảng biến thiên là hiệu của hai giá trị này.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "05": {
     "loai": "KN",
@@ -725,7 +765,8 @@
     "mo_ta": "Dùng tần số lớn nhất trừ tần số nhỏ nhất.",
     "cach_sua": "Khoảng biến thiên tính theo giá trị của số liệu, không theo tần số.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    }
   }
  },
@@ -738,9 +779,9 @@
   "ma": {
    "01": {
     "loai": "CT",
-    "ten": "Cộng thay vì trừ",
-    "mo_ta": "Lấy $Q_3 + Q_1$.",
-    "cach_sua": "$\\Delta_Q = Q_3 - Q_1$.",
+    "ten": "Sai công thức khoảng tứ phân vị",
+    "mo_ta": "Gồm các lỗi: cộng thay vì trừ; nhầm với khoảng biến thiên; lấy một tứ phân vị làm khoảng tứ phân vị; lấy hiệu của hai tứ phân vị liền nhau.",
+    "cach_sua": "$\\Delta_Q = Q_3 - Q_1$. Khoảng tứ phân vị chỉ dùng $Q_1$ và $Q_3$. $\\Delta_Q$ là hiệu $Q_3 - Q_1$. Phải lấy $Q_3 - Q_1$.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
@@ -750,7 +791,8 @@
     "mo_ta": "Lấy giá trị lớn nhất trừ giá trị nhỏ nhất.",
     "cach_sua": "Khoảng tứ phân vị chỉ dùng $Q_1$ và $Q_3$.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "03": {
     "loai": "KN",
@@ -758,7 +800,8 @@
     "mo_ta": "Trả lời $Q_2$ hoặc $Q_3$.",
     "cach_sua": "$\\Delta_Q$ là hiệu $Q_3 - Q_1$.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "04": {
     "loai": "CT",
@@ -766,7 +809,8 @@
     "mo_ta": "Tính $Q_2 - Q_1$ hoặc $Q_3 - Q_2$.",
     "cach_sua": "Phải lấy $Q_3 - Q_1$.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "05": {
     "loai": "TT",
@@ -787,9 +831,9 @@
   "ma": {
    "01": {
     "loai": "CT",
-    "ten": "Chia cho $n - 1$ thay vì $n$",
-    "mo_ta": "Dùng công thức phương sai hiệu chỉnh.",
-    "cach_sua": "$s^2 = \\dfrac{1}{n}\\left[\\left(x_1 - \\overline{x}\\right)^2 + \\cdots + \\left(x_n - \\overline{x}\\right)^2\\right]$.",
+    "ten": "Sai công thức phương sai",
+    "mo_ta": "Gồm các lỗi: chia cho $n - 1$ thay vì $n$; quên chia cho cỡ mẫu; lấy số trung bình làm phương sai; quên nhân với tần số.",
+    "cach_sua": "$s^2 = \\dfrac{1}{n}\\left[\\left(x_1 - \\overline{x}\\right)^2 + \\cdots + \\left(x_n - \\overline{x}\\right)^2\\right]$. Phương sai là trung bình của các bình phương độ lệch, phải chia cho $n$. Sau khi có $\\overline{x}$ phải tính các độ lệch rồi bình phương. Nhân bình phương độ lệch của mỗi giá trị với tần số của nó.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
@@ -799,7 +843,8 @@
     "mo_ta": "Lấy tổng các bình phương độ lệch.",
     "cach_sua": "Phương sai là trung bình của các bình phương độ lệch, phải chia cho $n$.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "03": {
     "loai": "KN",
@@ -815,7 +860,8 @@
     "mo_ta": "Dừng ở bước tính $\\overline{x}$.",
     "cach_sua": "Sau khi có $\\overline{x}$ phải tính các độ lệch rồi bình phương.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "05": {
     "loai": "TT",
@@ -823,7 +869,8 @@
     "mo_ta": "Mỗi giá trị chỉ tính một lần.",
     "cach_sua": "Nhân bình phương độ lệch của mỗi giá trị với tần số của nó.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    }
   }
  },
@@ -844,9 +891,9 @@
    },
    "02": {
     "loai": "CT",
-    "ten": "Quên chia cho cỡ mẫu",
-    "mo_ta": "Dùng tổng bình phương độ lệch.",
-    "cach_sua": "Chia tổng bình phương độ lệch cho $n$ rồi lấy căn.",
+    "ten": "Sai công thức độ lệch chuẩn",
+    "mo_ta": "Gồm các lỗi: quên chia cho cỡ mẫu; lấy số trung bình làm độ lệch chuẩn; quên nhân với tần số; dùng $n - 1$ thay cho $n$.",
+    "cach_sua": "Chia tổng bình phương độ lệch cho $n$ rồi lấy căn. Độ lệch chuẩn đo độ phân tán quanh $\\overline{x}$. Cộng tần số của các giá trị thoả mãn; nhân bình phương độ lệch với tần số. Theo SGK, $s^2 = \\dfrac{T}{n}$ nên $T = n \\cdot s^2$.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
@@ -856,7 +903,8 @@
     "mo_ta": "Dừng ở bước tính $\\overline{x}$.",
     "cach_sua": "Độ lệch chuẩn đo độ phân tán quanh $\\overline{x}$.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "02"
    },
    "05": {
     "loai": "TT",
@@ -864,7 +912,8 @@
     "mo_ta": "Mỗi giá trị chỉ tính một lần.",
     "cach_sua": "Cộng tần số của các giá trị thoả mãn; nhân bình phương độ lệch với tần số.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "02"
    },
    "07": {
     "loai": "CT",
@@ -872,7 +921,8 @@
     "mo_ta": "Lấy tổng bình phương độ lệch bằng $(n - 1)s^2$.",
     "cach_sua": "Theo SGK, $s^2 = \\dfrac{T}{n}$ nên $T = n \\cdot s^2$.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "02"
    }
   }
  },
@@ -886,9 +936,9 @@
   "ma": {
    "01": {
     "loai": "KN",
-    "ten": "Cho rằng độ lệch chuẩn lớn hơn thì ổn định hơn",
-    "mo_ta": "Hiểu ngược ý nghĩa của số đo độ phân tán.",
-    "cach_sua": "Phương sai, độ lệch chuẩn càng nhỏ thì số liệu càng tập trung, càng ổn định.",
+    "ten": "Hiểu sai ý nghĩa của phương sai, độ lệch chuẩn",
+    "mo_ta": "Gồm các lỗi: cho rằng độ lệch chuẩn lớn hơn thì ổn định hơn; so sánh nhầm hai mẫu; kết luận đúng nhưng lí do sai; cho rằng có giá trị bất thường thì kém ổn định; cho rằng cùng số trung bình, cùng khoảng biến thiên thì ổn định như nhau.",
+    "cach_sua": "Phương sai, độ lệch chuẩn càng nhỏ thì số liệu càng tập trung, càng ổn định. Tính lại độ lệch chuẩn, khoảng tứ phân vị của từng mẫu rồi so sánh. Lí do phải khớp với kết luận: ổn định hơn vì độ lệch chuẩn nhỏ hơn. So sánh khoảng tứ phân vị vì nó không bị giá trị bất thường ảnh hưởng.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
@@ -898,7 +948,8 @@
     "mo_ta": "Tính hoặc so sánh sai số đo độ phân tán.",
     "cach_sua": "Tính lại độ lệch chuẩn, khoảng tứ phân vị của từng mẫu rồi so sánh.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "03": {
     "loai": "TB",
@@ -906,13 +957,14 @@
     "mo_ta": "Chọn đúng mẫu nhưng nêu ngược chiều so sánh.",
     "cach_sua": "Lí do phải khớp với kết luận: ổn định hơn vì độ lệch chuẩn nhỏ hơn.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "04": {
     "loai": "KN",
-    "ten": "Cho rằng khoảng tứ phân vị luôn đổi theo giá trị lớn nhất",
-    "mo_ta": "Không thấy $Q_1$, $Q_3$ giữ nguyên.",
-    "cach_sua": "Khoảng tứ phân vị không bị ảnh hưởng bởi giá trị bất thường.",
+    "ten": "Hiểu sai khoảng biến thiên, khoảng tứ phân vị",
+    "mo_ta": "Gồm các lỗi: cho rằng khoảng tứ phân vị luôn đổi theo giá trị lớn nhất; cho rằng khoảng biến thiên không đổi khi giá trị lớn nhất đổi; nhầm ý nghĩa khoảng biến thiên với khoảng tứ phân vị; cho rằng khoảng biến thiên nhỏ hơn khoảng tứ phân vị.",
+    "cach_sua": "Khoảng tứ phân vị không bị ảnh hưởng bởi giá trị bất thường. $R = x_{\\max} - x_{\\min}$ nên đổi giá trị lớn nhất thì $R$ đổi. $\\Delta_Q$ đo nửa giữa của mẫu, $R$ đo toàn bộ mẫu. Khoảng tứ phân vị luôn không vượt quá khoảng biến thiên.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
@@ -922,7 +974,8 @@
     "mo_ta": "Quên $R$ tính từ giá trị lớn nhất.",
     "cach_sua": "$R = x_{\\max} - x_{\\min}$ nên đổi giá trị lớn nhất thì $R$ đổi.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "04"
    },
    "06": {
     "loai": "KN",
@@ -930,7 +983,8 @@
     "mo_ta": "Kết luận ngay khi thấy giá trị bất thường.",
     "cach_sua": "So sánh khoảng tứ phân vị vì nó không bị giá trị bất thường ảnh hưởng.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "07": {
     "loai": "KN",
@@ -938,7 +992,8 @@
     "mo_ta": "Không so sánh khoảng tứ phân vị, độ lệch chuẩn.",
     "cach_sua": "Hai mẫu có thể khác nhau về độ lệch chuẩn dù cùng khoảng biến thiên.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "08": {
     "loai": "KN",
@@ -946,7 +1001,8 @@
     "mo_ta": "Cho rằng khoảng biến thiên đo độ phân tán của nửa giữa mẫu.",
     "cach_sua": "$\\Delta_Q$ đo nửa giữa của mẫu, $R$ đo toàn bộ mẫu.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "04"
    },
    "09": {
     "loai": "KN",
@@ -954,7 +1010,8 @@
     "mo_ta": "Không so được hai số đo.",
     "cach_sua": "Khoảng tứ phân vị luôn không vượt quá khoảng biến thiên.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "04"
    },
    "10": {
     "loai": "KN",
@@ -975,9 +1032,9 @@
   "ma": {
    "03": {
     "loai": "KN",
-    "ten": "Cho rằng số đo độ phân tán đổi khi cộng (trừ) cùng một số",
-    "mo_ta": "Cộng cả hằng số vào khoảng biến thiên, phương sai.",
-    "cach_sua": "Cộng cùng một số thì chênh lệch giữa các giá trị giữ nguyên nên độ phân tán không đổi.",
+    "ten": "Sai khi cộng, nhân mọi giá trị với cùng một số",
+    "mo_ta": "Gồm các lỗi: cho rằng số đo độ phân tán đổi khi cộng (trừ) cùng một số; quên bình phương hệ số khi nhân phương sai; cho rằng độ phân tán không đổi khi nhân (chia) mọi giá trị; nhầm tăng thêm $k$ đơn vị với gấp $k$ lần; nhân độ lệch chuẩn với $k^2$.",
+    "cach_sua": "Cộng cùng một số thì chênh lệch giữa các giá trị giữ nguyên nên độ phân tán không đổi. Nhân mỗi giá trị với $k$ thì phương sai nhân với $k^2$. Nhân với $k > 0$ thì khoảng biến thiên, khoảng tứ phân vị, độ lệch chuẩn đều nhân với $k$. Gấp $k$ lần nghĩa là nhân với $k$.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
@@ -987,13 +1044,14 @@
     "mo_ta": "Nhân mỗi giá trị với $k$ mà cho rằng phương sai gấp $k$ lần.",
     "cach_sua": "Nhân mỗi giá trị với $k$ thì phương sai nhân với $k^2$.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "03"
    },
    "05": {
     "loai": "CT",
-    "ten": "Cộng hai phương sai khi gộp mẫu",
-    "mo_ta": "Lấy tổng thay vì tính lại từ định nghĩa.",
-    "cach_sua": "Hai mẫu cùng cỡ, cùng số trung bình: phương sai mẫu gộp là trung bình cộng của hai phương sai.",
+    "ten": "Tính sai độ phân tán khi gộp hai mẫu",
+    "mo_ta": "Gồm các lỗi: cộng hai phương sai khi gộp mẫu; bỏ qua chênh lệch số trung bình khi gộp mẫu.",
+    "cach_sua": "Hai mẫu cùng cỡ, cùng số trung bình: phương sai mẫu gộp là trung bình cộng của hai phương sai. Số trung bình của hai mẫu khác nhau làm mẫu gộp phân tán hơn.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
@@ -1003,7 +1061,8 @@
     "mo_ta": "Cho rằng phương sai của mẫu gộp không đổi.",
     "cach_sua": "Số trung bình của hai mẫu khác nhau làm mẫu gộp phân tán hơn.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "05"
    },
    "07": {
     "loai": "KN",
@@ -1011,7 +1070,8 @@
     "mo_ta": "Nhầm với trường hợp cộng cùng một số.",
     "cach_sua": "Nhân với $k > 0$ thì khoảng biến thiên, khoảng tứ phân vị, độ lệch chuẩn đều nhân với $k$.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "03"
    },
    "08": {
     "loai": "KN",
@@ -1019,13 +1079,14 @@
     "mo_ta": "Nhân với $k$ nhưng kết luận tăng $k$ đơn vị.",
     "cach_sua": "Gấp $k$ lần nghĩa là nhân với $k$.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "03"
    },
    "09": {
     "loai": "TT",
-    "ten": "Chưa sắp xếp mẫu",
-    "mo_ta": "Tìm tứ phân vị ngay trên dãy chưa sắp xếp.",
-    "cach_sua": "Sắp xếp mẫu theo thứ tự không giảm trước.",
+    "ten": "Xác định sai khoảng tứ phân vị",
+    "mo_ta": "Gồm các lỗi: chưa sắp xếp mẫu; lấy hiệu của hai tứ phân vị liền nhau; nhầm khoảng tứ phân vị với khoảng biến thiên.",
+    "cach_sua": "Sắp xếp mẫu theo thứ tự không giảm trước. $\\Delta_Q = Q_3 - Q_1$. Khoảng tứ phân vị chỉ dùng $Q_1$ và $Q_3$.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
@@ -1035,7 +1096,8 @@
     "mo_ta": "Tính $Q_2 - Q_1$ hoặc $Q_3 - Q_2$.",
     "cach_sua": "$\\Delta_Q = Q_3 - Q_1$.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "09"
    },
    "11": {
     "loai": "KN",
@@ -1043,7 +1105,8 @@
     "mo_ta": "Lấy giá trị lớn nhất trừ giá trị nhỏ nhất.",
     "cach_sua": "Khoảng tứ phân vị chỉ dùng $Q_1$ và $Q_3$.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "09"
    },
    "12": {
     "loai": "CT",
@@ -1051,7 +1114,8 @@
     "mo_ta": "Nhầm độ lệch chuẩn với phương sai.",
     "cach_sua": "Phương sai nhân với $k^2$ thì độ lệch chuẩn nhân với $k$.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "03"
    }
   }
  },
@@ -1064,9 +1128,9 @@
   "ma": {
    "01": {
     "loai": "KN",
-    "ten": "Hiểu ngược ý nghĩa của độ lệch chuẩn, phương sai",
-    "mo_ta": "Cho rằng phương sai lớn hơn là ổn định hơn.",
-    "cach_sua": "Phương sai, độ lệch chuẩn càng nhỏ thì càng ổn định.",
+    "ten": "Nhầm ý nghĩa, vai trò của các số đặc trưng",
+    "mo_ta": "Gồm các lỗi: hiểu ngược ý nghĩa của độ lệch chuẩn, phương sai; dùng số trung bình để so sánh độ đồng đều; nhầm khoảng biến thiên với số trung bình; nhầm mục đích của các số đặc trưng; nhầm phép tính theo công thức với công việc thống kê.",
+    "cach_sua": "Phương sai, độ lệch chuẩn càng nhỏ thì càng ổn định. Muốn so độ đồng đều phải dùng phương sai, độ lệch chuẩn hoặc khoảng tứ phân vị. Khoảng biến thiên chỉ đo chênh lệch giữa giá trị lớn nhất và nhỏ nhất. Mốt: phổ biến nhất. Số trung bình, trung vị: mức chung. Khoảng biến thiên, độ lệch chuẩn: độ phân tán.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
@@ -1076,7 +1140,8 @@
     "mo_ta": "Không dùng số đo độ phân tán.",
     "cach_sua": "Muốn so độ đồng đều phải dùng phương sai, độ lệch chuẩn hoặc khoảng tứ phân vị.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "03": {
     "loai": "KN",
@@ -1084,7 +1149,8 @@
     "mo_ta": "Cho rằng khoảng biến thiên cho biết mức chung.",
     "cach_sua": "Khoảng biến thiên chỉ đo chênh lệch giữa giá trị lớn nhất và nhỏ nhất.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "04": {
     "loai": "KN",
@@ -1100,7 +1166,8 @@
     "mo_ta": "Gán mục đích của số đặc trưng này cho số đặc trưng khác.",
     "cach_sua": "Mốt: phổ biến nhất. Số trung bình, trung vị: mức chung. Khoảng biến thiên, độ lệch chuẩn: độ phân tán.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "06": {
     "loai": "KN",
@@ -1108,7 +1175,8 @@
     "mo_ta": "Không phân biệt việc thu thập, xử lí nhiều số liệu với một phép tính.",
     "cach_sua": "Thống kê cần thu thập nhiều số liệu rồi mô tả, phân tích chúng.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    }
   }
  }

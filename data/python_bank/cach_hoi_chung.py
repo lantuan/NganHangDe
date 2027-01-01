@@ -71,7 +71,7 @@ def _luat_viet():
 
     khong_xet = lambda ds: lambda m, che, ca: [m[0]] + [x for x in ds(m) if not (("Xét" in x or "xét" in x) and re.search(r"[Xx]ét ", ca))]
     return [
-        (S + r"Trong các (%s) (?:sau|dưới đây), \1 nào " % N, nao_sau),
+        (S + r"Trong các (%s) (?:sau đây|sau|dưới đây), \1 nào " % N, nao_sau),
         (S + r"(%s) nào (?:sau|dưới) đây " % N.replace("(?:", "(?:(?i:", 1).replace(")", "))", 1), nao_dau),
         (S + r"Trong các (%s) sau, có bao nhiêu \1 " % N, dem),
         (S + r"Xét tính đúng,? sai của (?:các|mỗi) (%s) sau[.:]" % N, xet),
@@ -109,17 +109,33 @@ def _luat_viet():
 
 def _luat_anh():
     lenh = ["Calculate ", "Find ", "Compute ", "Determine "]
+    NA = "statements|inequalities|systems|values|expressions|formulas|relations|equalities|identities|quantities|situations|vectors|data"
+
+    def nao_anh(m):
+        n = m[1]
+        ra = [m[0], "Which of the following %s " % n, "Which one of the following %s " % n, "Which of the %s below " % n]
+        return ra + (["Among the following %s, which one " % n] if m[2] else [])
+
+    def dem_anh(m):
+        n = m[1] or m[2]
+        return ["How many of the following %s " % n, "Among the following %s, how many " % n, "Of the following %s, how many " % n]
     return [
         (S + r"(?:Calculate|Compute) (?=the |%s)" % P, lambda m: [m[0]] + lenh),
-        (S + r"(?:Find|Determine) (?=the |%s|all )" % P, lambda m: [m[0], "Find ", "Determine "]),
-        (S + r"Given (?=(?:two |three |the |a |an )?(?:triangles?|sets?|angles?|vectors?|points?|quadrilateral|parallelogram|square|rectangle|inequality|system|proposition|statement|sample)\b(?:[^.,?\x00]|%s|, (?=%s))*\.(?:\s|\}|$))" % (P, P),
-         lambda m: ["Given ", "Consider "]),
+        (S + r"(?:Find|Determine) (?=the |%s|all )" % P, lambda m: [m[0], "Find ", "Determine ", "Work out "]),
+        (S + r"Given (?=(?:(?:two|three|four|the|a|an|arbitrary|distinct|non-collinear|equilateral|open) )*(?:sentence|predicate|numbers?|approximation|triangles?|sets?|angles?|vectors?|points?|quadrilateral|parallelogram|square|rectangle|inequality|system|proposition|statement|sample)\b(?:[^.,?\x00]|%s|, (?=%s))*\.(?:\s|\}|$))" % (P, P),
+         lambda m: ["Given ", "Consider ", "Suppose we are given "]),
         (S + r"In the coordinate plane (%s), given " % P, lambda m: [m[0], "In the plane with coordinate system %s, given " % m[1], "In the coordinate plane %s, consider " % m[1]]),
-        (S + r"Which of the following (?=[a-z ]+ is )", lambda m: [m[0], "Which one of the following "]),
+        (S + r"(?:Which of|Among) the following (%s)(?:, which one)? (?=(is |has |can |requires )?)" % NA, nao_anh),
+        (S + r"(?:How many of the following (%s) |Among the following (%s), how many (?:\2 )?)" % (NA, NA), dem_anh),
+        (S + r"Which of the following (?=(?:[a-z ]+ )?is )", lambda m: [m[0], "Which one of the following "]),
         (S + r"Determine whether (?:each of )?the following statements (?:is|are) true or false[.:]",
          lambda m: [m[0], "Is each of the following statements true or false?", "State whether each of the following statements is true or false."]),
         (S + r"How many (?=[a-z ]+ are there)", lambda m: ["How many ", "In total, how many "]),
         (r"as shown in the figure(?=[.,])", lambda m: [m[0], "as in the figure"]),
+        (r"\((?:see figure|as shown in the figure)\)", lambda m: ["(see figure)", "(as shown in the figure)", "(see the figure)"]),
+        (r"\(round(?:ed)?(?: the result)? to the nearest ([a-z ]+)\)",
+         lambda m: ["(rounded to the nearest %s)" % m[1], "(round the result to the nearest %s)" % m[1], "(round your answer to the nearest %s)" % m[1]]),
+        (S + r"State (?=the (?:converse|negation))", lambda m: ["State ", "Write down ", "Give "]),
     ]
 
 
@@ -223,6 +239,7 @@ def doi_ca_chuoi(t, rd, anh=False):
     for cau in re.split(r"(?=\\begin\{(?:ex|bt)\})", t):
         dau = re.match(r"\\begin\{(?:ex|bt)\}[^\n]*\n", cau)
         i = dau.end() if dau else 0
+        i += len(cau[i:]) - len(cau[i:].lstrip())      # đề có dấu cách ở đầu: vẫn phải đổi được câu đầu tiên (01/01/2027)
         e = re.search(r"\\(?:choice|shortans|loigiai|True)", cau)
         co_pa = bool(e) and bool(re.match(r"\\choice(?!TF)", cau[e.start():]))
         dung_sai = bool(e) and cau.startswith("\\choiceTF", e.start())

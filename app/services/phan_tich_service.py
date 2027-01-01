@@ -164,6 +164,19 @@ def la_ma_chung_toan(nn: str | None) -> bool:
     return bool(nn) and nn.isdigit() and 80 <= int(nn) <= 96
 
 
+def ma_sau_gop(don_vi: str, nn: str) -> str:
+    """NN cuối cùng sau khi gộp mã (31/12/2026, cô Lan: "gộp bớt mã lại"). Hàm Python và bài làm cũ vẫn mang mã chi tiết;
+    bảng ghi "gop_vao": "NN" (mã khác cùng đơn vị, hoặc lỗi chung 80-96). Lỗi chung có "chi_chuong" thì chỉ giữ ở các chương đó."""
+    chuong = "_".join(don_vi.split("_")[:2])
+    for _ in range(4):
+        chung = la_ma_chung_toan(nn)
+        m = (_ma_chung_toan() if chung else (_bang_ma_loi_chuong(chuong).get(don_vi) or {}).get("ma") or {}).get(nn) or {}
+        if not m.get("gop_vao") or (chung and chuong in (m.get("chi_chuong") or [])):
+            break
+        nn = m["gop_vao"]
+    return nn
+
+
 def tra_ma_loi(ma_loi_day_du: str) -> dict | None:
     """'L10_C4_B7_TH037.01' -> mục trong bảng mã lỗi (ten, cach_sua, ...) hoặc None (chưa mã hoá/00/99)."""
     t = tach_ma_loi(ma_loi_day_du)
@@ -171,6 +184,7 @@ def tra_ma_loi(ma_loi_day_du: str) -> dict | None:
     if not n:
         return None
     chuong = "_".join(n[0].split("_")[:2])
+    t = (t[0], ma_sau_gop(n[0], t[1]))
     if la_ma_chung_toan(t[1]):                 # .80-.96: bảng lỗi chung của toán
         return _ma_chung_toan().get(t[1])
     if t[1] == MA_DOC_DE:                      # mã chung, không nằm trong bảng của đơn vị nào
@@ -187,8 +201,9 @@ def chuan_ma_loi(ma_loi: str | None) -> str | None:
     n = tach_ma_nang_luc(t[0]) if t else None
     if not n or t[1] in ("00", MA_DOC_DE, MA_HIEM, "99"):
         return ma_loi
-    m = ((_bang_ma_loi_chuong("_".join(n[0].split("_")[:2])).get(n[0]) or {}).get("ma") or {}).get(t[1])
-    return f"{t[0]}.{MA_HIEM}" if (m or {}).get("ngung") else ma_loi
+    nn = ma_sau_gop(n[0], t[1])
+    m = ((_bang_ma_loi_chuong("_".join(n[0].split("_")[:2])).get(n[0]) or {}).get("ma") or {}).get(nn)
+    return f"{t[0]}.{MA_HIEM if (m or {}).get('ngung') else nn}" if nn != t[1] or (m or {}).get("ngung") else ma_loi
 
 
 def _phan_loai(ti_le: float | None, so_su_kien: int) -> str:
@@ -393,7 +408,8 @@ def ma_loi_khong_gap(su_kien: list[dict], nguong: int = 30) -> dict:
         d["so_lan"] += 1
         t = tach_ma_loi(e.get("ma_loi"))
         if t and not e.get("dung"):
-            d["mac"][t[1]] = d["mac"].get(t[1], 0) + 1
+            nn = ma_sau_gop(e["don_vi"], t[1])
+            d["mac"][nn] = d["mac"].get(nn, 0) + 1
     kq = {}
     for dv, d in dem.items():
         chuong = "_".join(dv.split("_")[:2])
@@ -401,7 +417,7 @@ def ma_loi_khong_gap(su_kien: list[dict], nguong: int = 30) -> dict:
         bo = []
         if d["so_lan"] >= nguong:
             bo = sorted(nn for nn, m in bang.items()
-                        if nn not in ("00", "97", "98", "99") and not m.get("ngung") and d["mac"].get(nn, 0) == 0)
+                        if nn not in ("00", "97", "98", "99") and not m.get("ngung") and not m.get("gop_vao") and d["mac"].get(nn, 0) == 0)
         kq[dv] = {"so_lan": d["so_lan"], "mac": d["mac"], "bo": bo}
     return kq
 

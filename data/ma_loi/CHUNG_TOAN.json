@@ -3,10 +3,10 @@
   "mo_ta": "Lỗi chung của toán (khoá .80-.96): không theo lớp, chương; kể cả lỗi kiến thức cấp 2. Mã đầy đủ = <mã năng lực của câu>.<khoá>. CLAUDE THEM 12/12/2026 - cô Lan duyệt lại."
  },
  "80": {
-  "loai": "TT",
-  "ten": "Nhầm dấu khi tính toán",
-  "mo_ta": "Bỏ dấu trừ, cộng thay trừ, trừ cho số âm sai.",
-  "cach_sua": "Viết lại phép tính với dấu ngoặc: $a - (-b) = a + b$. Kiểm tra dấu từng thành phần.",
+  "loai": "TD",
+  "ten": "Sai trong tính toán đại số cơ bản",
+  "mo_ta": "Nhầm dấu, quên nhân hoặc chia, lấy ngược tỉ số, quên bình phương hoặc khai căn, rút gọn hoặc giải phương trình, hệ phương trình sai.",
+  "cach_sua": "Viết đủ từng bước, đặt số âm trong ngoặc; thay kết quả vào đề để thử lại.",
   "loai_chung": true,
   "bai_bo_tro": []
  },
@@ -16,7 +16,11 @@
   "mo_ta": "Bỏ hệ số đứng trước vectơ (hoặc phân phối thiếu).",
   "cach_sua": "$k(x; y) = (kx; ky)$: nhân hệ số cho mọi thành phần trước khi cộng, trừ.",
   "loai_chung": true,
-  "bai_bo_tro": []
+  "bai_bo_tro": [],
+  "chi_chuong": [
+   "L10_C4"
+  ],
+  "gop_vao": "80"
  },
  "82": {
   "loai": "TT",
@@ -24,7 +28,8 @@
   "mo_ta": "Sai khi khai triển, giải hệ phương trình hoặc đưa tam thức về bình phương.",
   "cach_sua": "Giải từng bước, thử lại nghiệm; $ax^2 + bx + c = a\\left(x + \\dfrac{b}{2a}\\right)^2 - \\dfrac{\\Delta}{4a}$.",
   "loai_chung": true,
-  "bai_bo_tro": []
+  "bai_bo_tro": [],
+  "gop_vao": "80"
  },
  "83": {
   "loai": "KN",
@@ -32,29 +37,30 @@
   "mo_ta": "Viết ngược tỉ số độ dài khi một điểm chia đoạn thẳng; nhầm $\\dfrac{SM}{MB}$ với $\\dfrac{SM}{SB}$.",
   "cach_sua": "$MA = \\dfrac15 AB \\Rightarrow MB = \\dfrac45 AB$, $MA : MB = 1 : 4$. Ghi lại đoạn nào so với đoạn nào trước khi thay số; kiểm tra bằng hình vẽ.",
   "loai_chung": true,
-  "bai_bo_tro": []
+  "bai_bo_tro": [],
+  "gop_vao": "80"
  },
  "84": {
   "loai": "DC",
-  "ten": "Mô hình hoá bài toán thực tế sai (đọc đề, chọn hệ, đếm khoảng)",
-  "mo_ta": "Không chuyển được đề thực tế thành bài toán vectơ, toạ độ hoặc hình học không gian.",
-  "cach_sua": "Vẽ hình, đặt hệ trục, ghi giả thiết bằng vectơ; kiểm tra số khoảng chia (4 cột ⇒ 3 khoảng); mặt nước song song đáy bể thì dùng Thalès.",
+  "ten": "Hiểu sai đề, mô hình hoá sai, trả lời nhầm đại lượng",
+  "mo_ta": "Hiểu sai đề hoặc chuyển đề thành phép toán, hình vẽ sai; trả lời không đúng đại lượng được hỏi.",
+  "cach_sua": "Gạch chân số liệu và đại lượng đề hỏi; ghi rõ ẩn, đơn vị trước khi tính; đọc lại câu hỏi trước khi trả lời.",
   "loai_chung": true,
   "bai_bo_tro": []
  },
  "85": {
-  "loai": "TT",
-  "ten": "Không dùng được bất đẳng thức Cauchy để tìm giá trị nhỏ nhất",
-  "mo_ta": "Không đưa được về dạng tổng hai số dương có tích không đổi.",
-  "cach_sua": "$a + b \\ge 2\\sqrt{ab}$ với $a, b > 0$, dấu “$=$” khi $a = b$.",
+  "loai": "DK",
+  "ten": "Sai khi dùng bất đẳng thức, bất phương trình",
+  "mo_ta": "Áp dụng bất đẳng thức khi chưa đủ điều kiện; không xét trường hợp dấu bằng xảy ra; quên đổi chiều khi nhân hoặc chia hai vế với số âm.",
+  "cach_sua": "Kiểm tra điều kiện (các số không âm với bất đẳng thức Cauchy); chỉ ra khi nào dấu bằng xảy ra rồi mới kết luận giá trị lớn nhất, nhỏ nhất; nhân, chia với số âm thì đổi chiều.",
   "loai_chung": true,
   "bai_bo_tro": []
  },
  "86": {
   "loai": "CT",
-  "ten": "Sai tính chất đường trung bình",
-  "mo_ta": "Viết $MN = BC$ hoặc sai tỉ lệ độ dài; không nhận ra đoạn nối hai trung điểm song song với cạnh còn lại.",
-  "cach_sua": "$M, N$ trung điểm $AB, AC \\Rightarrow MN \\parallel BC$ và $MN = \\dfrac12 BC$ (cùng hướng, độ dài bằng một nửa).",
+  "ten": "Sai tính chất các đường trong tam giác (kiến thức cấp 2)",
+  "mo_ta": "Sai tính chất đường trung bình, đường trung tuyến, trọng tâm, đường phân giác, đường cao; tính sai độ dài các đường này, đường chéo.",
+  "cach_sua": "Vẽ hình, ghi tên đường đang dùng và tính chất của nó; ôn lại phần tam giác đồng dạng, định lí Pythagore.",
   "loai_chung": true,
   "bai_bo_tro": []
  },
@@ -64,7 +70,8 @@
   "mo_ta": "Nhầm tỉ lệ 2 : 1, hoặc không suy ra song song từ tỉ lệ trên trung tuyến.",
   "cach_sua": "$G$ trọng tâm tam giác $SAB$, $P$ trung điểm $AB$ thì $\\dfrac{PG}{PS} = \\dfrac13$. Hai tỉ số bằng nhau trên hai cạnh chung đỉnh thì hai đoạn tương ứng song song.",
   "loai_chung": true,
-  "bai_bo_tro": []
+  "bai_bo_tro": [],
+  "gop_vao": "86"
  },
  "88": {
   "loai": "CT",
@@ -72,7 +79,8 @@
   "mo_ta": "Lập sai tỉ số $DB : DC$ hoặc sai hướng của hai vectơ.",
   "cach_sua": "$AD$ là phân giác trong: $\\dfrac{DB}{DC} = \\dfrac{AB}{AC}$; $D$ nằm giữa $B, C$ nên $\\overrightarrow{DB} = -\\dfrac{AB}{AC}\\overrightarrow{DC}$.",
   "loai_chung": true,
-  "bai_bo_tro": []
+  "bai_bo_tro": [],
+  "gop_vao": "86"
  },
  "89": {
   "loai": "KN",
@@ -80,7 +88,12 @@
   "mo_ta": "Nhầm sin với cos, hoặc sai dấu của góc tù.",
   "cach_sua": "$\\cos 30^\\circ = \\dfrac{\\sqrt3}{2}$, $\\cos 60^\\circ = \\dfrac12$, $\\cos 120^\\circ = -\\dfrac12$, $\\cos 150^\\circ = -\\dfrac{\\sqrt3}{2}$.",
   "loai_chung": true,
-  "bai_bo_tro": []
+  "bai_bo_tro": [],
+  "chi_chuong": [
+   "L10_C3",
+   "L10_C4"
+  ],
+  "gop_vao": "80"
  },
  "90": {
   "loai": "TT",
@@ -88,13 +101,14 @@
   "mo_ta": "Nhầm hai đường chéo, góc $60^\\circ$ với $120^\\circ$, hoặc tỉ lệ $\\dfrac23$ trung tuyến.",
   "cach_sua": "Dùng định lí cosin cho đúng góc đối. $CG = \\dfrac23$ trung tuyến; tam giác đều cạnh $a$ có trung tuyến $\\dfrac{a\\sqrt3}{2}$.",
   "loai_chung": true,
-  "bai_bo_tro": []
+  "bai_bo_tro": [],
+  "gop_vao": "86"
  },
  "91": {
   "loai": "DK",
-  "ten": "Để mẫu số bằng 0 (quên điều kiện mẫu khác 0)",
-  "mo_ta": "Tìm tập xác định, giải phương trình hoặc tìm tham số mà không loại giá trị làm mẫu bằng $0$; hoặc loại nhầm giá trị khác.",
-  "cach_sua": "Biểu thức $\\dfrac{A}{B}$ chỉ có nghĩa khi $B \\ne 0$. Viết điều kiện mẫu khác $0$ trước, giải xong thì loại giá trị vi phạm.",
+  "ten": "Quên điều kiện hoặc không đối chiếu điều kiện",
+  "mo_ta": "Để mẫu bằng $0$, để biểu thức dưới căn bậc hai âm, hoặc giải xong không loại giá trị không thoả mãn.",
+  "cach_sua": "Viết điều kiện (mẫu khác $0$, biểu thức dưới căn không âm, điều kiện của ẩn) trước khi giải; giải xong đối chiếu lại.",
   "loai_chung": true,
   "bai_bo_tro": []
  },
@@ -104,7 +118,8 @@
   "mo_ta": "Lấy căn bậc hai của số âm, hoặc viết sai chiều của điều kiện.",
   "cach_sua": "$\\sqrt{A}$ có nghĩa khi $A \\ge 0$; nếu căn nằm ở mẫu $\\dfrac{1}{\\sqrt{A}}$ thì cần $A > 0$.",
   "loai_chung": true,
-  "bai_bo_tro": []
+  "bai_bo_tro": [],
+  "gop_vao": "91"
  },
  "93": {
   "loai": "DK",
@@ -112,7 +127,8 @@
   "mo_ta": "Nhận cả nghiệm không thoả mãn điều kiện của phương trình, của tham số hoặc của bài toán thực tế.",
   "cach_sua": "Giải xong phải thay lại vào điều kiện (mẫu khác $0$, dưới căn không âm, độ dài dương, số người nguyên dương) rồi mới kết luận.",
   "loai_chung": true,
-  "bai_bo_tro": []
+  "bai_bo_tro": [],
+  "gop_vao": "91"
  },
  "94": {
   "loai": "TT",
@@ -120,13 +136,14 @@
   "mo_ta": "Nhân hoặc chia hai vế với số âm nhưng giữ nguyên chiều.",
   "cach_sua": "Nhân (chia) hai vế với số âm thì phải đổi chiều: $-2x > 6 \\Leftrightarrow x < -3$.",
   "loai_chung": true,
-  "bai_bo_tro": []
+  "bai_bo_tro": [],
+  "gop_vao": "85"
  },
  "95": {
   "loai": "TD",
-  "ten": "Quên đổi đơn vị hoặc đổi đơn vị sai",
-  "mo_ta": "Tính với hai đại lượng khác đơn vị (phút với giờ, cm với m).",
-  "cach_sua": "Đưa mọi số liệu về cùng một đơn vị trước khi tính; đọc lại đơn vị đề hỏi.",
+  "ten": "Sai đơn vị hoặc làm tròn sai",
+  "mo_ta": "Quên đổi đơn vị, đổi sai đơn vị; làm tròn sai hoặc làm tròn quá sớm.",
+  "cach_sua": "Đổi về cùng đơn vị trước khi tính; chỉ làm tròn ở kết quả cuối cùng.",
   "loai_chung": true,
   "bai_bo_tro": []
  },
@@ -136,6 +153,7 @@
   "mo_ta": "Làm tròn sai chữ số cuối, sai hàng, hoặc làm tròn ở bước trung gian.",
   "cach_sua": "Giữ số đúng trong máy tính đến bước cuối, làm tròn một lần theo hàng đề yêu cầu.",
   "loai_chung": true,
-  "bai_bo_tro": []
+  "bai_bo_tro": [],
+  "gop_vao": "95"
  }
 }

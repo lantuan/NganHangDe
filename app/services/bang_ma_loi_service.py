@@ -76,9 +76,10 @@ def bang_chuong(chuong: str, ngon_ngu: str = "vi") -> dict:
             continue
         ten = (ma_loi_en.ten_don_vi_en(dv) if ngon_ngu == "en" else None) or v.get("ten_don_vi") or dv
         ma = [_dich(_muc(nn, m), ma_loi_en.khoa_ma_loi(f"{dv}.{nn}"), ngon_ngu)
-              for nn, m in sorted(v["ma"].items()) if not m.get("ngung")]
+              for nn, m in sorted(v["ma"].items()) if not m.get("ngung") and not m.get("gop_vao")]
         don_vi.append({"don_vi": dv, "ten": ten, "ma": ma})
-    chung = [_dich(_muc(nn, m), nn, ngon_ngu) for nn, m in sorted(_doc("CHUNG_TOAN").items()) if nn.isdigit()]
+    chung = [_dich(_muc(nn, m), nn, ngon_ngu) for nn, m in sorted(_doc("CHUNG_TOAN").items())
+             if nn.isdigit() and (chuong in m["chi_chuong"] if m.get("chi_chuong") else not m.get("gop_vao"))]
     he_thong = [_dich(_muc(nn, m), nn, ngon_ngu) for nn, m in MA_HE_THONG.items()]
     return {"chuong": chuong, "don_vi": don_vi, "chung": chung + he_thong}
 
@@ -93,6 +94,8 @@ def tra_mot_ma(ma: str, ngon_ngu: str = "vi") -> dict | None:
     if not m:
         return None
     dv = n[0]
+    t = (t[0], phan_tich_service.ma_sau_gop(dv, t[1]))
+    ma = ".".join(t)
     chuong = "_".join(dv.split("_")[:2])
     ten_dv = (ma_loi_en.ten_don_vi_en(dv) if ngon_ngu == "en" else None) or (_doc(chuong).get(dv) or {}).get("ten_don_vi") or dv
     return {"ma": ma, "don_vi": dv, "ten_don_vi": ten_dv, **_dich(_muc(t[1], m), ma_loi_en.khoa_ma_loi(ma), ngon_ngu)}

@@ -39,9 +39,9 @@
   "ma": {
    "01": {
     "loai": "KN",
-    "ten": "Không nhận ra số hạng bậc cao",
-    "mo_ta": "Coi bất phương trình có $x^2$, $y^2$, $x^3$ là bậc nhất.",
-    "cach_sua": "Trong bất phương trình bậc nhất hai ẩn, $x$ và $y$ chỉ có số mũ $1$.",
+    "ten": "Chưa nắm định nghĩa bất phương trình bậc nhất hai ẩn",
+    "mo_ta": "Gồm các lỗi: không nhận ra số hạng bậc cao; không nhận ra tích của hai ẩn; loại nhầm bất phương trình khuyết một ẩn; kết luận khi chưa thu gọn; chưa nắm định nghĩa bất phương trình bậc nhất hai ẩn.",
+    "cach_sua": "Trong bất phương trình bậc nhất hai ẩn, $x$ và $y$ chỉ có số mũ $1$. Số hạng $xy$ có bậc $2$; hãy khai triển tích trước khi kết luận. Dạng $ax + by \\ge c$ chỉ cần $a$, $b$ không đồng thời bằng $0$, nên được phép khuyết một ẩn. Bỏ ngoặc, chuyển vế, thu gọn về dạng $ax + by \\ge c$ rồi mới kết luận.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
@@ -51,7 +51,8 @@
     "mo_ta": "Coi bất phương trình có số hạng $xy$ hoặc tích hai biểu thức chứa ẩn là bậc nhất.",
     "cach_sua": "Số hạng $xy$ có bậc $2$; hãy khai triển tích trước khi kết luận.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "04": {
     "loai": "KN",
@@ -59,7 +60,8 @@
     "mo_ta": "Cho rằng $ax + c \\ge 0$ không phải là bất phương trình bậc nhất hai ẩn.",
     "cach_sua": "Dạng $ax + by \\ge c$ chỉ cần $a$, $b$ không đồng thời bằng $0$, nên được phép khuyết một ẩn.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "05": {
     "loai": "TD",
@@ -67,7 +69,8 @@
     "mo_ta": "Thấy có dấu ngoặc hoặc ẩn ở cả hai vế thì cho là không đúng dạng.",
     "cach_sua": "Bỏ ngoặc, chuyển vế, thu gọn về dạng $ax + by \\ge c$ rồi mới kết luận.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "06": {
     "loai": "KN",
@@ -75,7 +78,8 @@
     "mo_ta": "Phủ nhận một bất phương trình đã đúng dạng.",
     "cach_sua": "Dạng $ax + by < c$ (hoặc $>, \\le, \\ge$) với $a$, $b$ không đồng thời bằng $0$.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    }
   }
  },
@@ -88,9 +92,9 @@
   "ma": {
    "01": {
     "loai": "TD",
-    "ten": "Sai dấu khi thay số",
-    "mo_ta": "Bỏ dấu âm, hoặc đổi dấu số hạng $by$ khi thay toạ độ.",
-    "cach_sua": "Đặt số âm trong ngoặc khi thay: $a\\cdot\\left(x_0\\right) + b\\cdot\\left(y_0\\right)$.",
+    "ten": "Thay toạ độ vào bất phương trình sai",
+    "mo_ta": "Gồm các lỗi: sai dấu khi thay số; đổi chỗ hoành độ và tung độ; cộng thêm vế phải của bất phương trình.",
+    "cach_sua": "Đặt số âm trong ngoặc khi thay: $a\\cdot\\left(x_0\\right) + b\\cdot\\left(y_0\\right)$. Trong $\\left(x_0; y_0\\right)$, số đứng trước thay cho $x$, số đứng sau thay cho $y$. $F$ chỉ gồm biểu thức đề cho, không lấy thêm hằng số ở bất phương trình.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
@@ -100,7 +104,8 @@
     "mo_ta": "Thay $x$ bằng tung độ, $y$ bằng hoành độ.",
     "cach_sua": "Trong $\\left(x_0; y_0\\right)$, số đứng trước thay cho $x$, số đứng sau thay cho $y$.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "03": {
     "loai": "DC",
@@ -108,7 +113,8 @@
     "mo_ta": "Tính $F\\left(x_0; y_0\\right) + c$.",
     "cach_sua": "$F$ chỉ gồm biểu thức đề cho, không lấy thêm hằng số ở bất phương trình.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    }
   }
  },
@@ -122,17 +128,17 @@
   "ma": {
    "01": {
     "loai": "KN",
-    "ten": "Lấy ngược nửa mặt phẳng",
-    "mo_ta": "Chọn nửa mặt phẳng không thoả mãn bất phương trình.",
-    "cach_sua": "Thay toạ độ một điểm không nằm trên bờ (thường là $O$) để biết nửa mặt phẳng nào thoả mãn.",
+    "ten": "Xác định sai phía của miền nghiệm",
+    "mo_ta": "Gồm các lỗi: lấy ngược nửa mặt phẳng; kiểm tra sai một điểm có thuộc miền nghiệm không.",
+    "cach_sua": "Thay toạ độ một điểm không nằm trên bờ (thường là $O$) để biết nửa mặt phẳng nào thoả mãn. Thay toạ độ vào hai vế, được mệnh đề đúng thì điểm thuộc miền nghiệm.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
    "02": {
     "loai": "KN",
-    "ten": "Nhầm có kể bờ hay không kể bờ",
-    "mo_ta": "Không phân biệt $\\le, \\ge$ (kể bờ, nét liền) với $<, >$ (không kể bờ, nét đứt).",
-    "cach_sua": "Dấu $\\le, \\ge$: điểm trên bờ thuộc miền nghiệm; dấu $<, >$: điểm trên bờ không thuộc.",
+    "ten": "Xác định sai đường thẳng bờ (phương trình bờ, có kể bờ hay không)",
+    "mo_ta": "Gồm các lỗi: nhầm có kể bờ hay không kể bờ; xác định sai đường thẳng bờ.",
+    "cach_sua": "Dấu $\\le, \\ge$: điểm trên bờ thuộc miền nghiệm; dấu $<, >$: điểm trên bờ không thuộc. Tìm hai điểm của bờ $ax + by = c$, thường là giao với hai trục, rồi thử lại.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
@@ -142,7 +148,8 @@
     "mo_ta": "Lấy sai giao điểm với trục, sai dấu hệ số hoặc sai vế phải.",
     "cach_sua": "Tìm hai điểm của bờ $ax + by = c$, thường là giao với hai trục, rồi thử lại.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "02"
    },
    "04": {
     "loai": "TT",
@@ -150,7 +157,8 @@
     "mo_ta": "Thay toạ độ tính sai hoặc đọc sai mệnh đề nhận được.",
     "cach_sua": "Thay toạ độ vào hai vế, được mệnh đề đúng thì điểm thuộc miền nghiệm.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    }
   }
  },
@@ -164,17 +172,17 @@
   "ma": {
    "01": {
     "loai": "DC",
-    "ten": "Hiểu ngược từ chỉ giới hạn",
-    "mo_ta": "Viết $\\ge$ cho “không quá”, “tối đa” hoặc $\\le$ cho “ít nhất”, “tối thiểu”.",
-    "cach_sua": "“Không quá”, “tối đa” là $\\le$; “ít nhất”, “tối thiểu” là $\\ge$.",
+    "ten": "Hiểu sai từ chỉ giới hạn (ít nhất, nhiều nhất, không quá)",
+    "mo_ta": "Gồm các lỗi: hiểu ngược từ chỉ giới hạn; nhầm dấu có bằng với dấu không có bằng.",
+    "cach_sua": "“Không quá”, “tối đa” là $\\le$; “ít nhất”, “tối thiểu” là $\\ge$. “Không quá” vẫn được phép bằng nên dùng $\\le$; “ít hơn” dùng $<$.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
    "02": {
     "loai": "DC",
-    "ten": "Đổi chỗ hệ số của hai ẩn",
-    "mo_ta": "Gắn số liệu của đại lượng này cho đại lượng kia.",
-    "cach_sua": "Ghi rõ $x$, $y$ là gì rồi ghép đúng số liệu của từng đại lượng.",
+    "ten": "Lập sai bất phương trình từ đề bài",
+    "mo_ta": "Gồm các lỗi: đổi chỗ hệ số của hai ẩn; lấy sai vế phải; bỏ quên một điều kiện của đề.",
+    "cach_sua": "Ghi rõ $x$, $y$ là gì rồi ghép đúng số liệu của từng đại lượng. Vế phải là giới hạn của chính điều kiện đang viết, sau khi đã đổi đơn vị và chuyển phần cố định. Đọc lại đề, thay điều kiện của ẩn còn lại vào bất phương trình trước khi giải.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
@@ -184,7 +192,8 @@
     "mo_ta": "Viết $<$ cho “không quá”, hoặc $\\le$ cho “ít hơn”.",
     "cach_sua": "“Không quá” vẫn được phép bằng nên dùng $\\le$; “ít hơn” dùng $<$.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "04": {
     "loai": "DC",
@@ -192,7 +201,8 @@
     "mo_ta": "Lấy số liệu của điều kiện khác, quên trừ phần cố định hoặc quên đổi đơn vị.",
     "cach_sua": "Vế phải là giới hạn của chính điều kiện đang viết, sau khi đã đổi đơn vị và chuyển phần cố định.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "02"
    },
    "05": {
     "loai": "DK",
@@ -200,7 +210,8 @@
     "mo_ta": "Chỉ dùng một ẩn, bỏ phần của ẩn kia.",
     "cach_sua": "Đọc lại đề, thay điều kiện của ẩn còn lại vào bất phương trình trước khi giải.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "02"
    },
    "06": {
     "loai": "TT",
@@ -208,7 +219,8 @@
     "mo_ta": "Kết quả lẻ thì lấy số nguyên lớn hơn.",
     "cach_sua": "Phải thoả mãn $x \\le k$ nên lấy số nguyên lớn nhất không vượt quá $k$.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "95"
    }
   }
  },
@@ -221,9 +233,9 @@
   "ma": {
    "01": {
     "loai": "KN",
-    "ten": "Không nhận ra số hạng bậc hai",
-    "mo_ta": "Coi hệ có $x^2$ hoặc $y^2$ là hệ bậc nhất.",
-    "cach_sua": "Mọi bất phương trình của hệ đều phải là bậc nhất hai ẩn.",
+    "ten": "Chưa nắm định nghĩa hệ bất phương trình bậc nhất hai ẩn",
+    "mo_ta": "Gồm các lỗi: không nhận ra số hạng bậc hai; không nhận ra tích của hai ẩn; không để ý có ẩn thứ ba; không nhận ra ẩn ở mẫu hoặc dưới dấu căn; loại nhầm hệ có bất phương trình khuyết ẩn.",
+    "cach_sua": "Mọi bất phương trình của hệ đều phải là bậc nhất hai ẩn. Số hạng $xy$ có bậc $2$ nên hệ không phải là hệ bậc nhất hai ẩn. Hệ hai ẩn chỉ được chứa $x$ và $y$. Ẩn ở mẫu hoặc dưới dấu căn thì không phải bất phương trình bậc nhất. $x \\ge 0$ chính là $1\\cdot x + 0\\cdot y \\ge 0$, vẫn đúng dạng.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
@@ -233,7 +245,8 @@
     "mo_ta": "Coi hệ có số hạng $xy$ là hệ bậc nhất.",
     "cach_sua": "Số hạng $xy$ có bậc $2$ nên hệ không phải là hệ bậc nhất hai ẩn.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "03": {
     "loai": "KN",
@@ -241,7 +254,8 @@
     "mo_ta": "Chọn hệ có thêm ẩn $z$.",
     "cach_sua": "Hệ hai ẩn chỉ được chứa $x$ và $y$.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "04": {
     "loai": "KN",
@@ -249,7 +263,8 @@
     "mo_ta": "Coi biểu thức có $\\dfrac{1}{x}$ hoặc $\\sqrt{x}$ là bậc nhất.",
     "cach_sua": "Ẩn ở mẫu hoặc dưới dấu căn thì không phải bất phương trình bậc nhất.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "05": {
     "loai": "KN",
@@ -257,13 +272,14 @@
     "mo_ta": "Cho rằng $x \\ge 0$, $y \\ge 0$ không phải bất phương trình bậc nhất hai ẩn.",
     "cach_sua": "$x \\ge 0$ chính là $1\\cdot x + 0\\cdot y \\ge 0$, vẫn đúng dạng.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "06": {
     "loai": "DC",
-    "ten": "Đếm sai số bất phương trình của hệ",
-    "mo_ta": "Quên hoặc đếm lặp các điều kiện $x \\ge 0$, $y \\ge 0$.",
-    "cach_sua": "Đếm lần lượt từng dòng của hệ.",
+    "ten": "Đọc sai hệ (số bất phương trình, các hệ số)",
+    "mo_ta": "Gồm các lỗi: đếm sai số bất phương trình của hệ; đọc sai hệ số.",
+    "cach_sua": "Đếm lần lượt từng dòng của hệ. Trong $ax + by \\le c$: $a$ đứng cùng $x$, $b$ đứng cùng $y$, kể cả dấu.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
@@ -273,7 +289,8 @@
     "mo_ta": "Nêu sai hệ số của $x$ hoặc của $y$.",
     "cach_sua": "Trong $ax + by \\le c$: $a$ đứng cùng $x$, $b$ đứng cùng $y$, kể cả dấu.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "06"
    }
   }
  },
@@ -287,9 +304,9 @@
   "ma": {
    "01": {
     "loai": "KN",
-    "ten": "Lấy ngược phía của một bất phương trình",
-    "mo_ta": "Có một bất phương trình của hệ bị viết ngược chiều.",
-    "cach_sua": "Thử một điểm của phần không bị gạch vào từng bất phương trình.",
+    "ten": "Xác định sai miền nghiệm của hệ",
+    "mo_ta": "Gồm các lỗi: lấy ngược phía của một bất phương trình; nhầm có kể bờ hay không kể bờ; kết luận sai về điểm thuộc miền nghiệm của hệ; nhầm miền bị chặn với miền không bị chặn; hiểu sai số nghiệm của hệ; đếm sai số nghiệm nguyên.",
+    "cach_sua": "Thử một điểm của phần không bị gạch vào từng bất phương trình. Bờ nét liền thuộc miền nghiệm, bờ nét đứt không thuộc. Điểm thuộc miền nghiệm của hệ khi thoả mãn tất cả các bất phương trình. Miền đa giác (khép kín) là miền bị chặn. Miền nghiệm là một phần mặt phẳng thì hệ có vô số nghiệm.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
@@ -299,13 +316,14 @@
     "mo_ta": "Tính cả điểm trên bờ nét đứt hoặc bỏ điểm trên bờ nét liền.",
     "cach_sua": "Bờ nét liền thuộc miền nghiệm, bờ nét đứt không thuộc.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "03": {
     "loai": "TT",
-    "ten": "Xác định sai hình dạng, số đỉnh của miền nghiệm",
-    "mo_ta": "Đếm thừa hoặc thiếu đỉnh.",
-    "cach_sua": "Vẽ hết các bờ, chỉ giữ giao điểm thoả mãn mọi bất phương trình của hệ.",
+    "ten": "Xác định sai hình dạng, đỉnh của miền nghiệm",
+    "mo_ta": "Gồm các lỗi: xác định sai hình dạng, số đỉnh của miền nghiệm; lấy nhầm đỉnh của miền nghiệm.",
+    "cach_sua": "Vẽ hết các bờ, chỉ giữ giao điểm thoả mãn mọi bất phương trình của hệ. Giải hệ hai phương trình bờ rồi thử toạ độ vào các bất phương trình còn lại.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
@@ -315,7 +333,8 @@
     "mo_ta": "Mới kiểm tra một bất phương trình đã kết luận, hoặc thay số sai.",
     "cach_sua": "Điểm thuộc miền nghiệm của hệ khi thoả mãn tất cả các bất phương trình.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "05": {
     "loai": "TT",
@@ -323,13 +342,14 @@
     "mo_ta": "Lấy điểm không phải là giao của hai bờ, hoặc giao điểm nằm ngoài miền.",
     "cach_sua": "Giải hệ hai phương trình bờ rồi thử toạ độ vào các bất phương trình còn lại.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "03"
    },
    "06": {
     "loai": "TT",
     "ten": "Tính sai diện tích miền nghiệm",
-    "mo_ta": "Xác định sai độ dài cạnh hoặc chia hình chưa đúng.",
-    "cach_sua": "Tìm đúng các đỉnh, chia miền nghiệm thành các tam giác rồi cộng diện tích.",
+    "mo_ta": "Gồm các lỗi: tính sai diện tích miền nghiệm; quên nhân $\\dfrac{1}{2}$ khi tính diện tích tam giác.",
+    "cach_sua": "Tìm đúng các đỉnh, chia miền nghiệm thành các tam giác rồi cộng diện tích. $S = \\dfrac{1}{2}\\cdot$ đáy $\\cdot$ chiều cao.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
@@ -339,7 +359,8 @@
     "mo_ta": "Không nhận ra miền nghiệm có kéo dài vô hạn hay không.",
     "cach_sua": "Miền đa giác (khép kín) là miền bị chặn.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "08": {
     "loai": "KN",
@@ -347,7 +368,8 @@
     "mo_ta": "Cho rằng hệ vô nghiệm hoặc chỉ có một nghiệm.",
     "cach_sua": "Miền nghiệm là một phần mặt phẳng thì hệ có vô số nghiệm.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "09": {
     "loai": "CT",
@@ -355,7 +377,8 @@
     "mo_ta": "Lấy tích hai cạnh góc vuông.",
     "cach_sua": "$S = \\dfrac{1}{2}\\cdot$ đáy $\\cdot$ chiều cao.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "06"
    },
    "10": {
     "loai": "TT",
@@ -363,7 +386,8 @@
     "mo_ta": "Bỏ sót hoặc đếm thừa điểm, thường là điểm nằm trên bờ.",
     "cach_sua": "Xét lần lượt từng giá trị nguyên của $x$, đếm các giá trị nguyên của $y$.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    }
   }
  },
@@ -376,9 +400,9 @@
   "ma": {
    "01": {
     "loai": "DC",
-    "ten": "Nhầm giá trị lớn nhất với giá trị nhỏ nhất",
-    "mo_ta": "Đề hỏi lớn nhất nhưng lấy nhỏ nhất, hoặc ngược lại.",
-    "cach_sua": "Gạch chân yêu cầu rồi so sánh các giá trị của $F$ tại các đỉnh.",
+    "ten": "Tìm sai giá trị lớn nhất, nhỏ nhất của $F$ trên miền nghiệm",
+    "mo_ta": "Gồm các lỗi: nhầm giá trị lớn nhất với giá trị nhỏ nhất; không xét đủ các đỉnh; lấy điểm không thuộc miền nghiệm; chọn nhầm đỉnh; cho rằng dồn hết vào một loại là tốt nhất; cho rằng $F$ không có giá trị lớn nhất.",
+    "cach_sua": "Gạch chân yêu cầu rồi so sánh các giá trị của $F$ tại các đỉnh. Tính $F$ tại tất cả các đỉnh rồi mới so sánh. Chỉ được lấy các điểm thoả mãn mọi điều kiện của hệ. Đọc lại xem đỉnh cần tìm nằm trên những đường thẳng nào. So sánh $F$ tại mọi đỉnh, kể cả đỉnh có cả hai loại.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
@@ -388,7 +412,8 @@
     "mo_ta": "Dừng ở một đỉnh chưa cho giá trị tốt nhất.",
     "cach_sua": "Tính $F$ tại tất cả các đỉnh rồi mới so sánh.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "03": {
     "loai": "DK",
@@ -396,7 +421,8 @@
     "mo_ta": "Ghép hoành độ lớn nhất với tung độ lớn nhất.",
     "cach_sua": "Chỉ được lấy các điểm thoả mãn mọi điều kiện của hệ.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "04": {
     "loai": "TD",
@@ -404,13 +430,14 @@
     "mo_ta": "Kết quả bị đổi dấu.",
     "cach_sua": "Đặt số âm trong ngoặc khi thay toạ độ vào $F$.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "80"
    },
    "05": {
     "loai": "DC",
-    "ten": "Viết ngược chiều một bất phương trình của hệ",
-    "mo_ta": "Đổi $\\le$ thành $\\ge$ hoặc ngược lại.",
-    "cach_sua": "“Không quá” là $\\le$; “ít nhất” là $\\ge$; kiểm tra từng dòng của hệ.",
+    "ten": "Lập sai hệ bất phương trình hoặc biểu thức $F$ từ đề bài",
+    "mo_ta": "Gồm các lỗi: viết ngược chiều một bất phương trình của hệ; đổi chỗ hệ số của hai ẩn trong hệ; không kiểm tra đủ các điều kiện của phương án; đổi chỗ hai số lượng khi tính $F$; quên nhân với số lượng.",
+    "cach_sua": "“Không quá” là $\\le$; “ít nhất” là $\\ge$; kiểm tra từng dòng của hệ. Lập bảng: mỗi cột một loại, mỗi dòng một điều kiện. Thay $\\left(x; y\\right)$ vào từng bất phương trình của hệ. Viết $F = px + qy$ trước rồi mới thay số. $F = px + qy$: mỗi đơn giá phải nhân với số lượng tương ứng.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
@@ -420,7 +447,8 @@
     "mo_ta": "Gắn số liệu của loại này cho loại kia.",
     "cach_sua": "Lập bảng: mỗi cột một loại, mỗi dòng một điều kiện.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "05"
    },
    "08": {
     "loai": "DK",
@@ -428,7 +456,8 @@
     "mo_ta": "Phương án còn vi phạm một điều kiện, hoặc loại nhầm phương án hợp lệ.",
     "cach_sua": "Thay $\\left(x; y\\right)$ vào từng bất phương trình của hệ.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "05"
    },
    "09": {
     "loai": "DC",
@@ -436,7 +465,8 @@
     "mo_ta": "Nhân đơn giá của loại này với số lượng của loại kia.",
     "cach_sua": "Viết $F = px + qy$ trước rồi mới thay số.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "05"
    },
    "10": {
     "loai": "CT",
@@ -444,13 +474,14 @@
     "mo_ta": "Lấy đáy nhân chiều cao.",
     "cach_sua": "$S = \\dfrac{1}{2}\\cdot$ đáy $\\cdot$ chiều cao.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "80"
    },
    "11": {
     "loai": "DC",
-    "ten": "Đổi chỗ hoành độ và tung độ của đỉnh",
-    "mo_ta": "Viết $\\left(y; x\\right)$ thay cho $\\left(x; y\\right)$.",
-    "cach_sua": "Hoành độ viết trước, tung độ viết sau.",
+    "ten": "Xác định sai các đỉnh của miền nghiệm",
+    "mo_ta": "Gồm các lỗi: đổi chỗ hoành độ và tung độ của đỉnh; sai dấu toạ độ khi giải hệ tìm đỉnh; đếm sai số đỉnh của miền nghiệm.",
+    "cach_sua": "Hoành độ viết trước, tung độ viết sau. Thử lại toạ độ vừa tìm vào hai phương trình bờ. Đỉnh là giao của hai bờ và phải thoả mãn mọi điều kiện còn lại.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
@@ -460,7 +491,8 @@
     "mo_ta": "Một toạ độ bị đổi dấu.",
     "cach_sua": "Thử lại toạ độ vừa tìm vào hai phương trình bờ.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "11"
    },
    "13": {
     "loai": "TT",
@@ -468,7 +500,8 @@
     "mo_ta": "Lấy chiều cao của tam giác thay cho cạnh đề hỏi.",
     "cach_sua": "Vẽ hình, đánh dấu cạnh nằm trên đường thẳng đề cho.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "80"
    },
    "14": {
     "loai": "DK",
@@ -476,7 +509,8 @@
     "mo_ta": "Giữ cả hai giá trị của $m$.",
     "cach_sua": "Thử lại từng giá trị: miền nghiệm phải là một tam giác.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "91"
    },
    "15": {
     "loai": "DK",
@@ -484,7 +518,8 @@
     "mo_ta": "Chọn giá trị làm cho miền nghiệm không còn là tam giác.",
     "cach_sua": "Thay $m$ vào hệ, xem miền nghiệm có đúng là tam giác không.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "91"
    },
    "16": {
     "loai": "TT",
@@ -492,7 +527,8 @@
     "mo_ta": "Quên bờ $x \\ge 0$, $y \\ge 0$ hoặc tính cả giao điểm nằm ngoài miền.",
     "cach_sua": "Đỉnh là giao của hai bờ và phải thoả mãn mọi điều kiện còn lại.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "11"
    },
    "17": {
     "loai": "DC",
@@ -500,7 +536,8 @@
     "mo_ta": "Lấy một đỉnh khác với đỉnh đề hỏi.",
     "cach_sua": "Đọc lại xem đỉnh cần tìm nằm trên những đường thẳng nào.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "18": {
     "loai": "KN",
@@ -508,7 +545,8 @@
     "mo_ta": "Kết luận phương án chỉ gồm một loại cho giá trị tối ưu.",
     "cach_sua": "So sánh $F$ tại mọi đỉnh, kể cả đỉnh có cả hai loại.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "19": {
     "loai": "CT",
@@ -516,7 +554,8 @@
     "mo_ta": "Cộng hai đơn giá với nhau.",
     "cach_sua": "$F = px + qy$: mỗi đơn giá phải nhân với số lượng tương ứng.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "05"
    },
    "20": {
     "loai": "KN",
@@ -524,7 +563,8 @@
     "mo_ta": "Không biết tính chất của $F$ trên miền đa giác.",
     "cach_sua": "Trên miền đa giác, $F$ luôn đạt giá trị lớn nhất và nhỏ nhất tại đỉnh.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    }
   }
  }

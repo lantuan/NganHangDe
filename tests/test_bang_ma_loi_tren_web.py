@@ -32,10 +32,10 @@ def test_bang_du_ma(web, c):
     goc = json.loads((GOC / "data" / "ma_loi" / (c + ".json")).read_text(encoding="utf-8"))
     d = web.get("/gv/lop/ma-loi/data", params={"chuong": c}).json()
     co = {(x["don_vi"], m["nn"]): m for x in d["don_vi"] for m in x["ma"]}
-    can = {(dv, nn): m for dv, v in goc.items() if not dv.startswith("_") for nn, m in (v.get("ma") or {}).items() if not m.get("ngung")}
+    can = {(dv, nn): m for dv, v in goc.items() if not dv.startswith("_") for nn, m in (v.get("ma") or {}).items() if not m.get("ngung") and not m.get("gop_vao")}
     assert set(co) == set(can)
     assert all(co[k]["ten"] == can[k]["ten"] and co[k]["cach_sua"] == can[k]["cach_sua"] for k in can)
-    assert {"00", "80", "91", "96", "97", "98", "99"} <= {m["nn"] for m in d["chung"]}
+    assert {"00", "80", "91", "95", "97", "98", "99"} <= {m["nn"] for m in d["chung"]}
 
 
 @pytest.mark.parametrize("c", CHUONG)
@@ -45,11 +45,11 @@ def test_tra_tung_ma(c):
         for nn, m in ({} if dv.startswith("_") else v.get("ma") or {}).items():
             for mnl in v["ma_nang_luc"]:
                 k = B.tra_mot_ma(mnl + "." + nn)
-                assert k["don_vi"] == dv and (m.get("ngung") or k["ten"] == m["ten"])
+                assert k["don_vi"] == dv and (m.get("ngung") or m.get("gop_vao") or k["ten"] == m["ten"])
 
 
 def test_ma_chung_va_ma_la(web):
-    assert "mẫu số bằng 0" in B.tra_mot_ma("L10_C6_B15_NB087.91")["ten"]
+    assert "điều kiện" in B.tra_mot_ma("L10_C6_B15_NB087.91")["ten"]
     for nn in ("00", "97", "98", "99"):
         assert B.tra_mot_ma("L10_C4_B7_TH037." + nn)["ten"]
     assert web.get("/gv/lop/ma-loi/mot", params={"ma": "linh tinh"}).status_code == 404

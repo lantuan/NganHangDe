@@ -11610,3 +11610,61 @@ Cô Lan: "để cho bảng rộng sẵn ra luôn, nhìn đỡ trống bên phả
 - `teacher/ra_de.html`: biểu mẫu luôn rộng hết khung, tích hay không tích ma trận theo bài. Lớp, Số mã đề, Loại bài, Chương xếp hai cột.
 - Bảng ma trận theo bài thu ô lại để thấy đủ cột Tổng và Tỉ lệ % điểm trên màn hình của cô, không phải kéo ngang; bỏ nút tăng giảm trong ô, gõ số trực tiếp.
 - Sửa lời giải thích cách tính % điểm khi đề thiếu dạng cho khớp cách trang đang tính (chia đều 10 điểm, câu Đúng/Sai tính bằng 4 câu).
+
+## 31/12/2026 (tiếp) - Lớp 10 chương 6: bổ sung dạng còn thiếu theo SGK, SBT
+
+Cô Lan: "kiểm tra trong sách giáo khoa và sách bài tập để bổ sung thêm các dạng chưa có"; duyệt bảng dạng dòng 1-23, bỏ 24-27: "xuất đề kèm mã lỗi luôn đi".
+
+- `L10_C6.py`: thêm 59 hàm (138 lên 197, chưa tính Đúng/Sai). Chỉ lấy ý tưởng dạng của sách; lời, số liệu, bối cảnh tự viết. Không đổi, không xoá ID cũ.
+- Biến thể thêm vào ID cũ: NB087_A_03 (mẫu bậc hai, căn ở mẫu, tổng hai căn), TH088_A_04 (biểu đồ cột), VD092_A_03, B_05 (thuê theo ngày), VD092_B_06 (tiền điện, tiền nước), TH097_MC_A_04 (dấu của b, của biệt thức), VD098_B_03 (rào kín bốn phía), VD098_C_02 (giá bán, doanh thu), TH100_B_02 (m ở cả b và c), TH101_MC_A_04 và TH105_MC_A_04 (nghiệm chứa căn).
+- ID mới (MC và SA cùng chữ, do Claude đặt, cô kiểm tra lại): NB087_C, NB087_D, TH088_B, TH090_B, VD092_C (VDC), TH094_B, TH097_C, VD098_D, VD098_E (VDC), TH100_C, TH101_B, VD103_D (VDC), VD103_E, TH105_C.
+- Luyện tập thêm (`ngoai_yccd`): TH097_C (xác định parabol), TH100_C (tham số m), TH105_C (bài toán dẫn đến phương trình chứa căn). TH105_C ở mức VD nhưng Bài 18 chỉ có đơn vị mức TH: chọn "Chỉ theo YCCĐ" thì không ra; cho thêm câu ngoài YCCĐ thì có thể vào suất TH, kèm cảnh báo.
+- Mã lỗi: thêm 32 mã vào `data/ma_loi/L10_C6.json` (đơn vị 087, 088, 090, 092, 097, 098, 100, 103, 105), có bản Anh. Bản Anh của chương đủ 2118/2118 đoạn. `CACH_HOI` thêm 15 luật để mỗi hàm mới có ít nhất 3 cách hỏi.
+- Kiểm tra: MỚI `tests/test_l10_c6_sgk_sbt_31_12.py` tính lại đáp án độc lập từ đề đã in, 200 hạt mỗi hàm (SA_C của TH097: 60 hạt). So với trước khi sửa: không có test hỏng mới.
+- PDF mẫu: `docs/phieu_duyet/De_L10_C6_bo_sung_SGK_SBT_kem_ma_loi.pdf`; dựng lại `docs/bang_ma_loi/Bang_ma_loi_Lop10.pdf`.
+
+## 31/12/2026 (tiếp) - Gộp bớt mã lỗi lớp 10
+
+Cô Lan: "lỗi chung quá chi tiết", "gộp bớt mã lại, quá nhiều mã".
+
+- Mã riêng lớp 10: 784 còn 270. Lỗi chung 80-96: 17 còn 6 mã dùng cho mọi chương (80, 84, 85, 86, 91, 95), thêm 81 chỉ ở chương Vectơ, 89 chỉ ở chương Hệ thức lượng và Vectơ.
+- Không xoá, không đổi số mã nào. Mã bị gộp có `"gop_vao": "NN"` trong `data/ma_loi/*.json`; mã chung có `"chi_chuong"` thì chỉ dùng ở chương đó. `phan_tich_service.ma_sau_gop` quy đổi lúc đọc, nên bài học sinh đã làm và hàm Python giữ nguyên mã cũ vẫn ra mã mới. Muốn tách lại mã nào thì xoá `gop_vao` của mã đó.
+- Bảng mã lỗi trên web, phiếu Excel và PDF chỉ hiện mã sau gộp; ghi mã cũ trong Excel vẫn nhận.
+- Lớp 11 chương 4 chưa gộp mã riêng. Test: `tests/test_gop_ma_loi_31_12.py`.
+
+## 31/12/2026 (tiếp) - Trang tiếng Anh còn sót chữ Việt ở menu chat, Cài đặt tài khoản
+
+Cô Lan báo: thanh bên trang chat bản tiếng Anh còn "Khu vực giáo viên".
+
+- Nguyên nhân: chữ mới thêm ngày 16/12 chưa có trong `data/i18n/en_ui.json`; "Cài đặt tài khoản" bị dịch từng phần thành "Install tài khoản".
+- Thêm 36 mục vào `en_ui.json`: menu chat (Teacher area, Account settings), trang `/cai-dat` cùng các thông báo của trang, khối đồng ý chia sẻ, trang chọn vai trò, nút hiện/ẩn mật khẩu. Không sửa template, không sửa code.
+
+### Dịch hết chữ giao diện còn thiếu
+
+Cô Lan: "dịch hết".
+
+- Thêm 243 mục vào `en_ui.json` cho mọi trang trong `app/templates` (Hướng dẫn, Học sinh của lớp, Đánh giá theo bảng, Phân tích, Thống kê, Bài giao, Học lực, Ôn lý thuyết, lời chào chat...). `python3 scripts/i18n_trich_chuoi.py --chua-dich` không còn đoạn nào.
+- Cố ý giữ tiếng Việt (bản dịch bằng chính nó): "PHẦN I", "PHẦN II", "Câu 1.", "ĐÁP ÁN" và đề mẫu ở trang Nạp đề, vì web đọc file Word theo đúng các chữ này; biểu thức dò câu trả lời trong `chat.html`.
+- Nút "Giao" đổi riêng trong `teacher/de_da_tao.html` và `huong_dan.html`, không đưa vào từ điển vì sẽ dịch nhầm "Giao điểm" trong đề toán.
+- Tên lớn ở trang chủ bản tiếng Anh: "AI Exam Bank" (trước là "Question Bank Đề AI"), sửa trong `index.html`. "Practise" đổi thành "Practice" theo tiếng Anh Mỹ.
+
+## 31/12/2026 (tiếp) - Viết lại trang Hướng dẫn cho khớp web hiện tại; bảng quy tắc đã chốt
+
+Cô Lan: "sửa hết hướng dẫn theo đúng những cái mới đã chốt, nhớ ghi vào sổ tay kỹ thuật để tránh làm sai hướng mỗi lần qua cuộc trò chuyện mới".
+
+- `huong_dan.html` và `docs/30_HUONG_DAN_SU_DUNG.md` (nay cùng một nội dung). Sửa chỗ cũ: tiếng Anh Chương 1 đến 9 (trước ghi 1 đến 4); 30 lượt hỏi mỗi ngày (trước ghi 20); hết giờ web tự nộp thì lượt sau có đủ thời gian gốc (trước ghi còn lại + 5 phút); menu giáo viên mới, bỏ phần Thống kê; Đánh giá học lực đã dùng được; số dạng câu 1.304 / 1.395, YCCĐ 387.
+- Thêm mục: 3.4 Đưa đề của thầy/cô lên web, 3.5 Phân tích lớp và học sinh, 4.4 Xem học lực và luyện tập; đồng ý chia sẻ, Cài đặt tài khoản, mật khẩu tạm, khoá bài giao, thang điểm, Vào học ngay. Gia sư AI, Gửi dạng, Chat AI đổi số thành 3.6, 3.7, 3.8; đường dẫn `#...` cũ giữ nguyên.
+- Khuyến nghị tạo đề đổi thành Lớp 10 đủ 9 chương (trước chỉ khuyên Chương 1, 2, 3 và Giữa kỳ 1). Cô Lan xem lại câu này.
+- Bản tiếng Anh đủ. Bổ sung ba chữ ở thanh menu giáo viên mà lần "dịch hết" bỏ sót (Ra đề mới, Đưa đề lên Word/LaTeX, Về trang chủ), do bộ trích chữ không quét được thanh menu.
+- MỚI `tests/test_huong_dan_khop_code.py`: đổi số trong code mà quên sửa hướng dẫn thì báo lỗi.
+- MỚI bảng QUY TẮC ĐÃ CHỐT ở đầu `docs/README.md`.
+- Chưa làm: ảnh 03, 04, 05, 06 chụp ngày 22/11 còn giao diện và menu cũ, cần chụp lại.
+
+## 01/01/2027 - Kiểm tra lại câu dẫn ngẫu nhiên: mọi hàm có từ 3 kiểu trở lên
+
+Cô Lan: "sao đề bài vẫn chỉ có 1 câu dẫn", ví dụ L10_C5_B12_NB065_MC_A_01.
+
+- Trong thân hàm chỉ có câu gốc; các câu dẫn khác nằm ở `mau_cau.py`, được `ap_dung_chung(...)` cuối tệp chương lấy ngẫu nhiên khi sinh đề. Muốn thêm cách nói thì thêm vào dòng của câu đó trong `mau_cau.py`.
+- SỬA LỖI: đề có dấu cách ở đầu (vd L10_C4_B7_NB037_MC_D_01) trước đây không đổi được câu đầu tiên.
+- Thêm câu dẫn viết tay cho các hàm chỉ có 2 kiểu: 92 hàm bản Việt, 190 hàm bản Anh. Không đổi ID, số liệu, phương án, lời giải.
+- Test mới trong `test_cach_hoi_chung.py`: hàm nào dưới 3 kiểu câu dẫn thì báo lỗi.

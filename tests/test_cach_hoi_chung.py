@@ -93,3 +93,33 @@ def test_tat_thi_khong_doi():
     de = "Cho tam giác $ABC$ có $AB = 3$. Tính $BC$."
     assert any(C.doi_cau_dan(de, random.Random(i)) != de for i in range(20))
     assert all("$AB = 3$" in C.doi_cau_dan(de, random.Random(i)) for i in range(50))
+
+
+def test_de_co_dau_cach_o_dau():
+    """01/01/2027: đề mở đầu bằng dấu cách vẫn đổi được câu dẫn đầu tiên."""
+    t = "\\begin{ex}%%[?]\n Khẳng định nào sau đây \\textbf{đúng}?\n\\choice{A}{B}{C}{D}\n\\loigiai{}\\end{ex}"
+    assert len({C.doi_ca_chuoi(t, random.Random(i)) for i in range(30)}) >= 3
+
+
+@pytest.mark.parametrize("tep", [p for p in TEP if p.parts[-3] == "python_bank"], ids=lambda p: p.stem)
+def test_moi_ham_it_nhat_ba_cau_dan(tep):
+    """Cô Lan 01/01/2027: hàm nào cũng phải có nhiều câu dẫn (từ 3 kiểu trở lên), không tính đổi số liệu."""
+    m, it = nap(tep), []
+    for h in [x for x in dir(m) if re.match(tep.stem + r"_.*_\d\d$", x)]:
+        kieu = set()
+        for s in range(60):
+            gieo(s)
+            f = getattr(m, h).__wrapped__
+            try:
+                a = f(1)
+            except TypeError:
+                a = f(1, 1)
+            except ValueError:
+                continue
+            b = tach(C.doi_ca_chuoi(a, random.Random(s)))[0]
+            kieu.add(re.sub(r"\s+", " ", re.sub(r"\d+", "#", re.sub(r"\\begin\{tikzpicture\}.*?\\end\{tikzpicture\}|\$[^$]*\$", "#", b, flags=re.S))))
+            if len(kieu) >= 3:
+                break
+        if len(kieu) < 3:
+            it.append(h)
+    assert not it, it

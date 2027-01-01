@@ -259,7 +259,17 @@
       "toa_do_dinh",
       "truc_doi_xung"
     ],
-    "difficulty_rank": 2
+    "difficulty_rank": 2,
+    "dang_luyen_tap_them": [
+      {
+        "mo_ta": "Xác định parabol biết điểm đi qua, trục đối xứng hoặc đỉnh",
+        "mapping_id": [
+          "L10_C6_B16_TH097_MC_C",
+          "L10_C6_B16_TH097_SA_C"
+        ]
+      }
+    ],
+    "ghi_chu_luyen_tap_them": "Các dạng trong dang_luyen_tap_them là LUYỆN TẬP THÊM, không có trong yêu cầu cần đạt của Bộ. Mapping ghi \"ngoai_yccd\": true; khi vào đề, hệ thống cảnh báo để giáo viên quyết định giữ hay bỏ."
   },
   {
     "id": "L10_C6_B16_VD098",
@@ -329,6 +339,13 @@
         "mapping_id": [
           "L10_C6_B17_TH100_MC_B",
           "L10_C6_B17_TH100_SA_B"
+        ]
+      },
+      {
+        "mo_ta": "Tìm tham số m để phương trình bậc hai có nghiệm, có hai nghiệm phân biệt, trái dấu",
+        "mapping_id": [
+          "L10_C6_B17_TH100_MC_C",
+          "L10_C6_B17_TH100_SA_C"
         ]
       }
     ],
@@ -434,6 +451,16 @@
       "phuong_trinh_chua_can",
       "quy_ve_bac_hai"
     ],
-    "difficulty_rank": 2
+    "difficulty_rank": 2,
+    "dang_luyen_tap_them": [
+      {
+        "mo_ta": "Bài toán thực tế, hình học dẫn đến phương trình căn thức bằng nhị thức bậc nhất (mức VD)",
+        "mapping_id": [
+          "L10_C6_B18_TH105_MC_C",
+          "L10_C6_B18_TH105_SA_C"
+        ]
+      }
+    ],
+    "ghi_chu_luyen_tap_them": "Các dạng trong dang_luyen_tap_them là LUYỆN TẬP THÊM, không có trong yêu cầu cần đạt của Bộ. Mapping ghi \"ngoai_yccd\": true; khi vào đề, hệ thống cảnh báo để giáo viên quyết định giữ hay bỏ."
   }
 ]

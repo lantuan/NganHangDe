@@ -39,9 +39,9 @@
   "ma": {
    "01": {
     "loai": "KN",
-    "ten": "Coi hoạt động đã biết trước kết quả là phép thử ngẫu nhiên",
-    "mo_ta": "Chọn hoạt động luôn cho cùng một kết quả, hoặc hiểu ngược định nghĩa.",
-    "cach_sua": "Phép thử ngẫu nhiên: không đoán trước được kết quả, nhưng biết tập hợp các kết quả có thể xảy ra.",
+    "ten": "Hiểu sai phép thử ngẫu nhiên",
+    "mo_ta": "Gồm các lỗi: coi hoạt động đã biết trước kết quả là phép thử ngẫu nhiên; nhầm biết các kết quả có thể với biết trước kết quả.",
+    "cach_sua": "Phép thử ngẫu nhiên: không đoán trước được kết quả, nhưng biết tập hợp các kết quả có thể xảy ra. Biết gieo xúc xắc có $6$ kết quả nhưng không biết mặt nào sẽ xuất hiện: vẫn là phép thử ngẫu nhiên.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
@@ -51,7 +51,8 @@
     "mo_ta": "Cho rằng đã liệt kê được các kết quả thì không còn là ngẫu nhiên.",
     "cach_sua": "Biết gieo xúc xắc có $6$ kết quả nhưng không biết mặt nào sẽ xuất hiện: vẫn là phép thử ngẫu nhiên.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    }
   }
  },
@@ -64,9 +65,9 @@
   "ma": {
    "01": {
     "loai": "TT",
-    "ten": "Liệt kê thiếu kết quả",
-    "mo_ta": "Không gian mẫu thiếu một hoặc nhiều kết quả có thể xảy ra.",
-    "cach_sua": "$\\Omega$ là tập hợp TẤT CẢ các kết quả; liệt kê theo thứ tự để không sót.",
+    "ten": "Mô tả sai không gian mẫu",
+    "mo_ta": "Gồm các lỗi: liệt kê thiếu kết quả; đưa vào kết quả không thể xảy ra; nhầm không gian mẫu với một biến cố; nhầm dạng của một kết quả.",
+    "cach_sua": "$\\Omega$ là tập hợp TẤT CẢ các kết quả; liệt kê theo thứ tự để không sót. Với mỗi phần tử, hỏi: phép thử có cho được kết quả này không? Biến cố là tập con của $\\Omega$, còn $\\Omega$ gồm mọi kết quả. Thử viết một kết quả đầy đủ của phép thử trước (ví dụ $SN$, hoặc cặp hai bạn).",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
@@ -76,7 +77,8 @@
     "mo_ta": "Không gian mẫu có phần tử không phải kết quả của phép thử.",
     "cach_sua": "Với mỗi phần tử, hỏi: phép thử có cho được kết quả này không?",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "03": {
     "loai": "KN",
@@ -84,13 +86,14 @@
     "mo_ta": "Chỉ lấy một phần các kết quả (ví dụ các mặt chẵn).",
     "cach_sua": "Biến cố là tập con của $\\Omega$, còn $\\Omega$ gồm mọi kết quả.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "04": {
     "loai": "KN",
-    "ten": "Không phân biệt thứ tự các lần thử",
-    "mo_ta": "Coi $SN$ và $NS$ là một kết quả.",
-    "cach_sua": "Lần một và lần hai khác nhau nên $SN \\ne NS$.",
+    "ten": "Nhầm có kể thứ tự với không kể thứ tự",
+    "mo_ta": "Gồm các lỗi: không phân biệt thứ tự các lần thử; kể thứ tự khi chọn cùng lúc.",
+    "cach_sua": "Lần một và lần hai khác nhau nên $SN \\ne NS$. Chọn cùng lúc hai phần tử thì dùng $C_n^2$.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
@@ -100,13 +103,14 @@
     "mo_ta": "Lấy kết quả của từng lần, từng phần tử thay cho kết quả của cả phép thử.",
     "cach_sua": "Thử viết một kết quả đầy đủ của phép thử trước (ví dụ $SN$, hoặc cặp hai bạn).",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "06": {
     "loai": "KN",
-    "ten": "Cộng thay vì nhân khi đếm không gian mẫu",
-    "mo_ta": "Lấy tổng số kết quả của các lần thử.",
-    "cach_sua": "Các lần thử nối tiếp nhau thì nhân số kết quả.",
+    "ten": "Đếm sai số phần tử của không gian mẫu",
+    "mo_ta": "Gồm các lỗi: cộng thay vì nhân khi đếm không gian mẫu; viết sai luỹ thừa; không cho lặp lại kết quả; quên chữ số đầu tiên phải khác $0$.",
+    "cach_sua": "Các lần thử nối tiếp nhau thì nhân số kết quả. Tung $n$ lần, mỗi lần $2$ kết quả: $2^n$. Hai lần quay có thể dừng ở cùng một phần nên lần nào cũng có đủ $a$ kết quả. Chữ số đầu có $9$ cách: $9\\cdot 10^{k-1}$.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
@@ -116,7 +120,8 @@
     "mo_ta": "Lấy $n^2$ thay cho $2^n$.",
     "cach_sua": "Tung $n$ lần, mỗi lần $2$ kết quả: $2^n$.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "06"
    },
    "08": {
     "loai": "DK",
@@ -124,7 +129,8 @@
     "mo_ta": "Lần sau bớt đi một kết quả.",
     "cach_sua": "Hai lần quay có thể dừng ở cùng một phần nên lần nào cũng có đủ $a$ kết quả.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "06"
    },
    "09": {
     "loai": "DK",
@@ -132,7 +138,8 @@
     "mo_ta": "Lấy $10^k$ làm số các số có $k$ chữ số.",
     "cach_sua": "Chữ số đầu có $9$ cách: $9\\cdot 10^{k-1}$.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "06"
    },
    "10": {
     "loai": "KN",
@@ -140,7 +147,8 @@
     "mo_ta": "Đếm mỗi cặp hai lần.",
     "cach_sua": "Chọn cùng lúc hai phần tử thì dùng $C_n^2$.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "04"
    }
   }
  },
@@ -153,9 +161,9 @@
   "ma": {
    "01": {
     "loai": "KN",
-    "ten": "Nhầm biến cố với không gian mẫu",
-    "mo_ta": "Cho rằng $A = \\Omega$.",
-    "cach_sua": "$A = \\Omega$ chỉ khi mọi kết quả đều thuận lợi cho $A$.",
+    "ten": "Xác định sai tập hợp mô tả biến cố",
+    "mo_ta": "Gồm các lỗi: nhầm biến cố với không gian mẫu; bỏ sót các kết quả nằm ngoài cả hai biến cố; xác định sai tập hợp các kết quả thuận lợi.",
+    "cach_sua": "$A = \\Omega$ chỉ khi mọi kết quả đều thuận lợi cho $A$. Tìm một kết quả không thuộc $A$ và không thuộc $B$ (chọn được hai phần tử khác loại). Thử từng phần tử của $\\Omega$ với phát biểu của biến cố.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
@@ -165,7 +173,8 @@
     "mo_ta": "Cho rằng $A \\cup B = \\Omega$.",
     "cach_sua": "Tìm một kết quả không thuộc $A$ và không thuộc $B$ (chọn được hai phần tử khác loại).",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "03": {
     "loai": "KN",
@@ -181,7 +190,8 @@
     "mo_ta": "Chọn biến cố không khớp với tập hợp đã cho.",
     "cach_sua": "Thử từng phần tử của $\\Omega$ với phát biểu của biến cố.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    }
   }
  },
@@ -194,9 +204,9 @@
   "ma": {
    "01": {
     "loai": "KN",
-    "ten": "Nhầm biến cố không thể với biến cố chắc chắn",
-    "mo_ta": "Chọn biến cố luôn xảy ra.",
-    "cach_sua": "Không thể: không bao giờ xảy ra ($\\varnothing$). Chắc chắn: luôn xảy ra ($\\Omega$).",
+    "ten": "Hiểu sai biến cố không thể",
+    "mo_ta": "Gồm các lỗi: nhầm biến cố không thể với biến cố chắc chắn; coi biến cố ít xảy ra là biến cố không thể.",
+    "cach_sua": "Không thể: không bao giờ xảy ra ($\\varnothing$). Chắc chắn: luôn xảy ra ($\\Omega$). Chỉ cần có một kết quả thuận lợi thì không phải biến cố không thể.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
@@ -206,7 +216,8 @@
     "mo_ta": "Chọn biến cố vẫn có kết quả thuận lợi.",
     "cach_sua": "Chỉ cần có một kết quả thuận lợi thì không phải biến cố không thể.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    }
   }
  },
@@ -219,9 +230,9 @@
   "ma": {
    "01": {
     "loai": "KN",
-    "ten": "Nhầm biến cố chắc chắn với biến cố không thể",
-    "mo_ta": "Chọn biến cố không bao giờ xảy ra, hoặc cho rằng biến cố luôn xảy ra là không thể.",
-    "cach_sua": "Chắc chắn: luôn xảy ra ($\\Omega$). Không thể: không bao giờ xảy ra ($\\varnothing$).",
+    "ten": "Hiểu sai biến cố chắc chắn",
+    "mo_ta": "Gồm các lỗi: nhầm biến cố chắc chắn với biến cố không thể; coi biến cố dễ xảy ra là biến cố chắc chắn.",
+    "cach_sua": "Chắc chắn: luôn xảy ra ($\\Omega$). Không thể: không bao giờ xảy ra ($\\varnothing$). Tìm được một kết quả làm biến cố không xảy ra thì không phải biến cố chắc chắn.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
@@ -231,7 +242,8 @@
     "mo_ta": "Chọn biến cố vẫn có trường hợp không xảy ra.",
     "cach_sua": "Tìm được một kết quả làm biến cố không xảy ra thì không phải biến cố chắc chắn.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    }
   }
  },
@@ -244,9 +256,9 @@
   "ma": {
    "01": {
     "loai": "KN",
-    "ten": "Chọn biến cố không cùng xảy ra với $A$ nhưng chưa phải biến cố đối",
-    "mo_ta": "Còn kết quả không thuộc $A$ và cũng không thuộc biến cố đã chọn.",
-    "cach_sua": "$\\overline{A}$ gồm TẤT CẢ các kết quả không thuộc $A$.",
+    "ten": "Hiểu sai biến cố đối",
+    "mo_ta": "Gồm các lỗi: chọn biến cố không cùng xảy ra với $A$ nhưng chưa phải biến cố đối; phủ định sai: hai biến cố vẫn có thể cùng xảy ra.",
+    "cach_sua": "$\\overline{A}$ gồm TẤT CẢ các kết quả không thuộc $A$. Phủ định “ít nhất một” là “không có”; phủ định “lớn hơn” là “nhỏ hơn hoặc bằng”.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
@@ -256,7 +268,8 @@
     "mo_ta": "Phủ định “ít nhất một” thành “ít nhất một ... kia”, hoặc giữ lại dấu bằng.",
     "cach_sua": "Phủ định “ít nhất một” là “không có”; phủ định “lớn hơn” là “nhỏ hơn hoặc bằng”.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    }
   }
  },
@@ -269,9 +282,9 @@
   "ma": {
    "01": {
     "loai": "KN",
-    "ten": "Hiểu xác suất rất bé là không bao giờ xảy ra",
-    "mo_ta": "Bỏ qua khả năng biến cố vẫn có thể xảy ra.",
-    "cach_sua": "Xác suất bé vẫn khác $0$: “gần như không xảy ra” trong một phép thử.",
+    "ten": "Hiểu sai nguyên lí xác suất bé",
+    "mo_ta": "Gồm các lỗi: hiểu xác suất rất bé là không bao giờ xảy ra; hiểu ngược nguyên lí xác suất bé; coi hai khả năng xảy ra, không xảy ra là như nhau.",
+    "cach_sua": "Xác suất bé vẫn khác $0$: “gần như không xảy ra” trong một phép thử. Xác suất càng gần $0$ thì khả năng xảy ra càng thấp. So sánh xác suất đã cho với $\\dfrac12$.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
@@ -281,7 +294,8 @@
     "mo_ta": "Cho rằng biến cố chắc chắn xảy ra.",
     "cach_sua": "Xác suất càng gần $0$ thì khả năng xảy ra càng thấp.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "03": {
     "loai": "KN",
@@ -297,7 +311,8 @@
     "mo_ta": "Cho rằng khả năng là một nửa.",
     "cach_sua": "So sánh xác suất đã cho với $\\dfrac12$.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    }
   }
  },
@@ -310,9 +325,9 @@
   "ma": {
    "01": {
     "loai": "CT",
-    "ten": "Viết ngược tử và mẫu",
-    "mo_ta": "Lấy $\\dfrac{n(\\Omega)}{n(A)}$.",
-    "cach_sua": "$P(A) = \\dfrac{n(A)}{n(\\Omega)}$ luôn không lớn hơn $1$.",
+    "ten": "Sai công thức xác suất cổ điển",
+    "mo_ta": "Gồm các lỗi: viết ngược tử và mẫu; dùng sai phép tính trong định nghĩa; lấy tử số bằng $1$.",
+    "cach_sua": "$P(A) = \\dfrac{n(A)}{n(\\Omega)}$ luôn không lớn hơn $1$. Xác suất là TỈ SỐ của số kết quả thuận lợi và số kết quả có thể xảy ra. Tử số là $n(A)$, số tất cả các kết quả thuận lợi.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
@@ -322,7 +337,8 @@
     "mo_ta": "Lấy tích hoặc hiệu của $n(A)$ và $n(\\Omega)$.",
     "cach_sua": "Xác suất là TỈ SỐ của số kết quả thuận lợi và số kết quả có thể xảy ra.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "03": {
     "loai": "DK",
@@ -346,7 +362,8 @@
     "mo_ta": "Tính xác suất của một kết quả thay cho cả biến cố.",
     "cach_sua": "Tử số là $n(A)$, số tất cả các kết quả thuận lợi.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    }
   }
  },
@@ -359,25 +376,25 @@
   "ma": {
    "01": {
     "loai": "KN",
-    "ten": "Cộng (nhân với số lần) thay vì dùng quy tắc nhân",
-    "mo_ta": "Đếm không gian mẫu hoặc số kết quả thuận lợi bằng tổng, hoặc $k\\cdot n$.",
-    "cach_sua": "Các lần thử nối tiếp nhau thì nhân số kết quả của từng lần.",
+    "ten": "Đếm sai số phần tử của không gian mẫu",
+    "mo_ta": "Gồm các lỗi: cộng (nhân với số lần) thay vì dùng quy tắc nhân; viết sai luỹ thừa; không cho lặp lại kết quả.",
+    "cach_sua": "Các lần thử nối tiếp nhau thì nhân số kết quả của từng lần. Có $n$ vị trí, mỗi vị trí $2$ cách: $2^n$. Các lần quay có thể dừng ở cùng một vị trí.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
    "02": {
     "loai": "KN",
-    "ten": "Coi $(a; b)$ và $(b; a)$ là một kết quả",
-    "mo_ta": "Đếm thiếu các cặp đổi thứ tự.",
-    "cach_sua": "Hai con xúc xắc (hai lần gieo) khác nhau nên $(1; 2) \\ne (2; 1)$.",
+    "ten": "Nhầm có kể thứ tự với không kể thứ tự",
+    "mo_ta": "Gồm các lỗi: coi $(a; b)$ và $(b; a)$ là một kết quả; coi chọn cùng lúc như chọn có thứ tự, có lặp.",
+    "cach_sua": "Hai con xúc xắc (hai lần gieo) khác nhau nên $(1; 2) \\ne (2; 1)$. Chọn cùng lúc hai phần tử khác nhau: $C_n^2$.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
    "03": {
     "loai": "TT",
-    "ten": "Đếm lặp kết quả thuận lợi",
-    "mo_ta": "Đếm mỗi kết quả có hai số bằng nhau hai lần.",
-    "cach_sua": "Liệt kê từng kết quả: $(1; 1), (2; 2), \\ldots, (6; 6)$.",
+    "ten": "Liệt kê sai các kết quả thuận lợi",
+    "mo_ta": "Gồm các lỗi: đếm lặp kết quả thuận lợi; liệt kê sai phần tử của biến cố; liệt kê các kết quả không thuận lợi.",
+    "cach_sua": "Liệt kê từng kết quả: $(1; 1), (2; 2), \\ldots, (6; 6)$. Xét lần lượt từng phần tử của $\\Omega$, giữ lại phần tử làm biến cố xảy ra. Đọc lại phát biểu của biến cố, thử với một phần tử đã chọn.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
@@ -387,7 +404,8 @@
     "mo_ta": "Lấy $n^2$ thay cho $2^n$.",
     "cach_sua": "Có $n$ vị trí, mỗi vị trí $2$ cách: $2^n$.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "05": {
     "loai": "DK",
@@ -395,7 +413,8 @@
     "mo_ta": "Lần sau bớt đi một kết quả.",
     "cach_sua": "Các lần quay có thể dừng ở cùng một vị trí.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "06": {
     "loai": "KN",
@@ -403,7 +422,8 @@
     "mo_ta": "Lấy $n^2$ thay cho $C_n^2$.",
     "cach_sua": "Chọn cùng lúc hai phần tử khác nhau: $C_n^2$.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "02"
    },
    "07": {
     "loai": "TT",
@@ -411,7 +431,8 @@
     "mo_ta": "Chọn tập hợp mô tả một biến cố khác.",
     "cach_sua": "Xét lần lượt từng phần tử của $\\Omega$, giữ lại phần tử làm biến cố xảy ra.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "03"
    },
    "08": {
     "loai": "DC",
@@ -419,7 +440,8 @@
     "mo_ta": "Lấy tập hợp (số phần tử) của biến cố đối.",
     "cach_sua": "Đọc lại phát biểu của biến cố, thử với một phần tử đã chọn.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "03"
    }
   }
  },
@@ -432,17 +454,17 @@
   "ma": {
    "01": {
     "loai": "DK",
-    "ten": "Bỏ qua một điều kiện của biến cố",
-    "mo_ta": "Đếm cả các kết quả chưa thoả đủ điều kiện (ví dụ quên “đứng liền nhau”).",
-    "cach_sua": "Gạch chân từng điều kiện, thử với một kết quả cụ thể.",
+    "ten": "Đếm sai số kết quả thuận lợi",
+    "mo_ta": "Gồm các lỗi: bỏ qua một điều kiện của biến cố; không đếm số kết quả thuận lợi; cộng thay vì nhân khi đếm kết quả thuận lợi; bỏ sót trường hợp thuận lợi; lấy số lượng cần có chia cho số vị trí; nhầm “đúng một” với “ít nhất một”.",
+    "cach_sua": "Gạch chân từng điều kiện, thử với một kết quả cụ thể. Liệt kê các bội của $k$ rồi đếm. Chọn loại này RỒI chọn loại kia thì nhân. Liệt kê các trường hợp (cùng loại thứ nhất, cùng loại thứ hai, ...) rồi cộng. Đếm số kết quả thuận lợi và $n(\\Omega)$ rồi mới lập tỉ số. “Đúng một” chỉ gồm một trường hợp.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
    "02": {
     "loai": "TT",
-    "ten": "Đếm sai không gian mẫu",
-    "mo_ta": "Mẫu số không phải là $n(\\Omega)$ của phép thử.",
-    "cach_sua": "Viết $n(\\Omega)$ trước: hai con xúc xắc là $36$; chọn cùng lúc $2$ trong $n$ là $C_n^2$.",
+    "ten": "Đếm sai số phần tử của không gian mẫu",
+    "mo_ta": "Gồm các lỗi: đếm sai không gian mẫu; chỉ tính cho một lần chọn.",
+    "cach_sua": "Viết $n(\\Omega)$ trước: hai con xúc xắc là $36$; chọn cùng lúc $2$ trong $n$ là $C_n^2$. Đếm số cách chọn cả nhóm: $\\dfrac{C_m^2}{C_n^2}$.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
@@ -456,9 +478,9 @@
    },
    "04": {
     "loai": "KN",
-    "ten": "Coi $(a; b)$ và $(b; a)$ là một kết quả",
-    "mo_ta": "Đếm thiếu một nửa số kết quả thuận lợi hoặc đếm thiếu không gian mẫu.",
-    "cach_sua": "Hai con xúc xắc khác nhau nên tính cả hai thứ tự.",
+    "ten": "Nhầm có thứ tự, có hoàn lại",
+    "mo_ta": "Gồm các lỗi: coi $(a; b)$ và $(b; a)$ là một kết quả; coi như chọn có hoàn lại; dùng chỉnh hợp thay cho tổ hợp; kể thứ tự ở tử nhưng không kể ở mẫu.",
+    "cach_sua": "Hai con xúc xắc khác nhau nên tính cả hai thứ tự. Chọn cùng lúc thì không lặp lại, dùng $C_n^2$. Các chữ số $1$ giống nhau nên chỉ chọn vị trí: $C_n^k$. Tử và mẫu phải đếm theo cùng một cách.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
@@ -468,7 +490,8 @@
     "mo_ta": "Lấy $\\dfrac{1}{k}$ hoặc $\\dfrac{k}{n}$ khi xét số chia hết cho $k$.",
     "cach_sua": "Liệt kê các bội của $k$ rồi đếm.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "06": {
     "loai": "DC",
@@ -484,7 +507,8 @@
     "mo_ta": "Chọn mỗi loại một phần tử nhưng lấy tổng.",
     "cach_sua": "Chọn loại này RỒI chọn loại kia thì nhân.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "08": {
     "loai": "TT",
@@ -492,7 +516,8 @@
     "mo_ta": "Chỉ tính một trong các trường hợp.",
     "cach_sua": "Liệt kê các trường hợp (cùng loại thứ nhất, cùng loại thứ hai, ...) rồi cộng.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "09": {
     "loai": "KN",
@@ -500,7 +525,8 @@
     "mo_ta": "Lấy tỉ số cho một phần tử thay vì cho cả hai phần tử.",
     "cach_sua": "Đếm số cách chọn cả nhóm: $\\dfrac{C_m^2}{C_n^2}$.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "02"
    },
    "10": {
     "loai": "KN",
@@ -508,7 +534,8 @@
     "mo_ta": "Lấy $\\dfrac{m^2}{n^2}$.",
     "cach_sua": "Chọn cùng lúc thì không lặp lại, dùng $C_n^2$.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "04"
    },
    "11": {
     "loai": "KN",
@@ -516,7 +543,8 @@
     "mo_ta": "Lấy $\\dfrac{k}{n}$ mà không đếm kết quả.",
     "cach_sua": "Đếm số kết quả thuận lợi và $n(\\Omega)$ rồi mới lập tỉ số.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "12": {
     "loai": "KN",
@@ -524,7 +552,8 @@
     "mo_ta": "Đếm số cách chọn vị trí có kể thứ tự.",
     "cach_sua": "Các chữ số $1$ giống nhau nên chỉ chọn vị trí: $C_n^k$.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "04"
    },
    "13": {
     "loai": "KN",
@@ -532,7 +561,8 @@
     "mo_ta": "Tử số gấp đôi.",
     "cach_sua": "Tử và mẫu phải đếm theo cùng một cách.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "04"
    },
    "14": {
     "loai": "DK",
@@ -540,7 +570,8 @@
     "mo_ta": "Tính cả các trường hợp có nhiều hơn một.",
     "cach_sua": "“Đúng một” chỉ gồm một trường hợp.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    }
   }
  },
@@ -553,25 +584,25 @@
   "ma": {
    "01": {
     "loai": "TT",
-    "ten": "Dừng ở xác suất của biến cố đối",
-    "mo_ta": "Tính $P(\\overline{A})$ rồi lấy làm đáp số.",
-    "cach_sua": "Nhớ bước cuối: $P(A) = 1 - P(\\overline{A})$.",
+    "ten": "Nhầm xác suất của biến cố với biến cố đối",
+    "mo_ta": "Gồm các lỗi: dừng ở xác suất của biến cố đối; xác định sai biến cố đối.",
+    "cach_sua": "Nhớ bước cuối: $P(A) = 1 - P(\\overline{A})$. Viết thành lời biến cố đối trước khi đếm: đối của “ít nhất hai” là “không quá một”.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
    "02": {
     "loai": "KN",
-    "ten": "Chỉ tính cho một lần thử",
-    "mo_ta": "Lấy xác suất của một lần thay cho nhiều lần.",
-    "cach_sua": "Đếm trên không gian mẫu của cả phép thử.",
+    "ten": "Tính xác suất không dựa trên số kết quả",
+    "mo_ta": "Gồm các lỗi: chỉ tính cho một lần thử; ước lượng bằng tỉ lệ thay vì đếm; coi hai khả năng là như nhau; cộng xác suất của từng lần.",
+    "cach_sua": "Đếm trên không gian mẫu của cả phép thử. Đếm đúng số các bội của $k$ trong tập đã cho. Hai biến cố đối không nhất thiết đồng khả năng, phải đếm. Dùng biến cố đối: $1 - \\dfrac{25}{36}$.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
    "03": {
     "loai": "TT",
-    "ten": "Chỉ đếm một phần các trường hợp thuận lợi",
-    "mo_ta": "“Ít nhất một” nhưng chỉ đếm trường hợp đúng một.",
-    "cach_sua": "“Ít nhất một” gồm nhiều trường hợp, dùng biến cố đối “không có”.",
+    "ten": "Xác định sai biến cố của đề",
+    "mo_ta": "Gồm các lỗi: chỉ đếm một phần các trường hợp thuận lợi; hiểu “ít nhất một” là “tất cả”; đọc sai dấu so sánh.",
+    "cach_sua": "“Ít nhất một” gồm nhiều trường hợp, dùng biến cố đối “không có”. Biến cố đối của “ít nhất một” là “không có”. “Nhỏ hơn $t$” không gồm $t$; “không vượt quá $t$” mới gồm $t$.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
@@ -581,7 +612,8 @@
     "mo_ta": "Tính xác suất để tất cả đều thoả mãn.",
     "cach_sua": "Biến cố đối của “ít nhất một” là “không có”.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "03"
    },
    "05": {
     "loai": "KN",
@@ -589,7 +621,8 @@
     "mo_ta": "Lấy $\\dfrac{k-1}{k}$ cho xác suất không chia hết cho $k$.",
     "cach_sua": "Đếm đúng số các bội của $k$ trong tập đã cho.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "02"
    },
    "06": {
     "loai": "KN",
@@ -597,7 +630,8 @@
     "mo_ta": "Lấy xác suất bằng $\\dfrac12$.",
     "cach_sua": "Hai biến cố đối không nhất thiết đồng khả năng, phải đếm.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "02"
    },
    "07": {
     "loai": "DC",
@@ -605,7 +639,8 @@
     "mo_ta": "Tính cả giá trị bằng $t$ khi đề cho “nhỏ hơn $t$”.",
     "cach_sua": "“Nhỏ hơn $t$” không gồm $t$; “không vượt quá $t$” mới gồm $t$.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "03"
    },
    "08": {
     "loai": "KN",
@@ -613,7 +648,8 @@
     "mo_ta": "Lấy $\\dfrac16 + \\dfrac16$, đếm lặp kết quả cả hai lần đều thoả mãn.",
     "cach_sua": "Dùng biến cố đối: $1 - \\dfrac{25}{36}$.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "02"
    },
    "09": {
     "loai": "KN",
@@ -621,7 +657,8 @@
     "mo_ta": "Loại thiếu hoặc loại nhầm trường hợp.",
     "cach_sua": "Viết thành lời biến cố đối trước khi đếm: đối của “ít nhất hai” là “không quá một”.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    }
   }
  },
@@ -634,9 +671,9 @@
   "ma": {
    "01": {
     "loai": "KN",
-    "ten": "Không nắm $0 \\le P(E) \\le 1$",
-    "mo_ta": "Cho rằng xác suất có thể âm hoặc lớn hơn $1$.",
-    "cach_sua": "Số kết quả thuận lợi không âm và không vượt quá $n(\\Omega)$.",
+    "ten": "Sai tính chất của xác suất",
+    "mo_ta": "Gồm các lỗi: không nắm $0 \\le P(E) \\le 1$; nhầm $P(\\varnothing)$ và $P(\\Omega)$; bỏ quên biến cố chắc chắn hoặc biến cố không thể.",
+    "cach_sua": "Số kết quả thuận lợi không âm và không vượt quá $n(\\Omega)$. Chắc chắn có xác suất $1$, không thể có xác suất $0$. $P(\\Omega) = 1$ và $P(\\varnothing) = 0$ là hai giá trị ở hai đầu.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
@@ -646,7 +683,8 @@
     "mo_ta": "Cho rằng $P(\\Omega) = 0$ hoặc $P(\\varnothing) = 1$.",
     "cach_sua": "Chắc chắn có xác suất $1$, không thể có xác suất $0$.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "03": {
     "loai": "CT",
@@ -662,7 +700,8 @@
     "mo_ta": "Cho rằng mọi xác suất đều nhỏ hơn $1$ hoặc đều lớn hơn $0$.",
     "cach_sua": "$P(\\Omega) = 1$ và $P(\\varnothing) = 0$ là hai giá trị ở hai đầu.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    }
   }
  },
@@ -675,9 +714,9 @@
   "ma": {
    "01": {
     "loai": "TT",
-    "ten": "Đếm sai không gian mẫu của thí nghiệm lặp",
-    "mo_ta": "Lấy số lần nhân số kết quả thay vì luỹ thừa.",
-    "cach_sua": "Mỗi tầng của sơ đồ hình cây nhân thêm: $n(\\Omega) = 2^n$, $6^2$, $4^n$.",
+    "ten": "Đếm sai số phần tử của không gian mẫu",
+    "mo_ta": "Gồm các lỗi: đếm sai không gian mẫu của thí nghiệm lặp; chỉ tính cho một lần thử; lấy số lần xuất hiện chia cho số lần thử; coi như không hoàn lại.",
+    "cach_sua": "Mỗi tầng của sơ đồ hình cây nhân thêm: $n(\\Omega) = 2^n$, $6^2$, $4^n$. Đi hết các tầng của sơ đồ hình cây. Đếm số nhánh thuận lợi trên sơ đồ hình cây. Trả lại rồi mới lấy tiếp nên lần nào cũng như nhau.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
@@ -687,7 +726,8 @@
     "mo_ta": "Lấy xác suất của một lần thay cho cả thí nghiệm.",
     "cach_sua": "Đi hết các tầng của sơ đồ hình cây.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "03": {
     "loai": "KN",
@@ -695,13 +735,14 @@
     "mo_ta": "Lấy $\\dfrac{j}{n}$.",
     "cach_sua": "Đếm số nhánh thuận lợi trên sơ đồ hình cây.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "04": {
     "loai": "TT",
-    "ten": "Quên số cách chọn vị trí (thứ tự) xuất hiện",
-    "mo_ta": "Chỉ đếm một thứ tự.",
-    "cach_sua": "Mặt đó có thể xuất hiện ở lần thứ nhất, thứ hai, ...: nhân thêm số cách chọn vị trí.",
+    "ten": "Đếm sai số kết quả thuận lợi",
+    "mo_ta": "Gồm các lỗi: quên số cách chọn vị trí (thứ tự) xuất hiện; cộng thay vì nhân khi đếm nhánh thuận lợi; đếm cả hai thứ tự khi đề đã cố định thứ tự; bỏ sót trường hợp thuận lợi.",
+    "cach_sua": "Mặt đó có thể xuất hiện ở lần thứ nhất, thứ hai, ...: nhân thêm số cách chọn vị trí. Các lần nối tiếp nhau thì nhân. Đề nói rõ lần thứ nhất, lần thứ hai thì chỉ có một thứ tự. “Cùng một loại” gồm hai trường hợp, phải cộng cả hai.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
@@ -719,7 +760,8 @@
     "mo_ta": "Lần sau bớt đi một phần tử.",
     "cach_sua": "Trả lại rồi mới lấy tiếp nên lần nào cũng như nhau.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "01"
    },
    "07": {
     "loai": "KN",
@@ -727,7 +769,8 @@
     "mo_ta": "Lấy tổng số kết quả thuận lợi của các lần.",
     "cach_sua": "Các lần nối tiếp nhau thì nhân.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "04"
    },
    "08": {
     "loai": "DC",
@@ -743,7 +786,8 @@
     "mo_ta": "Tử số gấp đôi.",
     "cach_sua": "Đề nói rõ lần thứ nhất, lần thứ hai thì chỉ có một thứ tự.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "04"
    },
    "10": {
     "loai": "TT",
@@ -751,7 +795,8 @@
     "mo_ta": "Chỉ đếm một trong các trường hợp.",
     "cach_sua": "“Cùng một loại” gồm hai trường hợp, phải cộng cả hai.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "04"
    }
   }
  },
@@ -772,9 +817,9 @@
    },
    "02": {
     "loai": "KN",
-    "ten": "Chỉ tính cho một phần tử, một vị trí",
-    "mo_ta": "Lấy tỉ số cho một lần chọn.",
-    "cach_sua": "Đếm số cách chọn cả nhóm: $\\dfrac{C_m^r}{C_n^r}$.",
+    "ten": "Tính xác suất không dựa trên số kết quả",
+    "mo_ta": "Gồm các lỗi: chỉ tính cho một phần tử, một vị trí; coi các khả năng là như nhau.",
+    "cach_sua": "Đếm số cách chọn cả nhóm: $\\dfrac{C_m^r}{C_n^r}$. Phải đếm số kết quả thuận lợi và $n(\\Omega)$.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
@@ -784,13 +829,14 @@
     "mo_ta": "Thiếu thừa số $2$.",
     "cach_sua": "Chọn hai ghế xong còn $2$ cách xếp hai bạn vào hai ghế đó.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "04"
    },
    "04": {
     "loai": "TT",
-    "ten": "Bỏ sót trường hợp thuận lợi",
-    "mo_ta": "Chỉ tính một trong các trường hợp.",
-    "cach_sua": "“Ít nhất”, “cùng bảng”, “tổng chẵn” đều gồm nhiều trường hợp, phải cộng.",
+    "ten": "Đếm sai số kết quả thuận lợi",
+    "mo_ta": "Gồm các lỗi: bỏ sót trường hợp thuận lợi; quên đổi chỗ hai người; cộng thay vì nhân khi đếm kết quả thuận lợi; cho lặp lại khi các chữ số phải khác nhau; đếm thiếu số giá trị nguyên; quên loại các điểm có tung độ bằng $0$.",
+    "cach_sua": "“Ít nhất”, “cùng bảng”, “tổng chẵn” đều gồm nhiều trường hợp, phải cộng. Chọn hai ghế xong còn $2$ cách xếp hai bạn vào hai ghế đó. Mỗi nhóm chọn một phần tử thì nhân. Khác nhau thì vị trí sau bớt đi một cách. Từ $a$ đến $b$ có $b - a + 1$ số nguyên. Hai số trái dấu thì cả hai đều khác $0$.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },
@@ -800,7 +846,8 @@
     "mo_ta": "Lấy tổng số phần tử các nhóm.",
     "cach_sua": "Mỗi nhóm chọn một phần tử thì nhân.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "04"
    },
    "06": {
     "loai": "KN",
@@ -808,7 +855,8 @@
     "mo_ta": "Lấy $\\dfrac12$, $\\dfrac13$, $\\dfrac14$ mà không đếm.",
     "cach_sua": "Phải đếm số kết quả thuận lợi và $n(\\Omega)$.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "02"
    },
    "07": {
     "loai": "DK",
@@ -816,7 +864,8 @@
     "mo_ta": "Dùng luỹ thừa thay cho chỉnh hợp.",
     "cach_sua": "Khác nhau thì vị trí sau bớt đi một cách.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "04"
    },
    "08": {
     "loai": "TD",
@@ -824,7 +873,8 @@
     "mo_ta": "Lấy hiệu hai đầu mút, quên cộng $1$.",
     "cach_sua": "Từ $a$ đến $b$ có $b - a + 1$ số nguyên.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "04"
    },
    "09": {
     "loai": "KN",
@@ -832,7 +882,8 @@
     "mo_ta": "Chỉ đếm bốn đỉnh.",
     "cach_sua": "Đếm mọi điểm có toạ độ nguyên nằm trên các cạnh.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "84"
    },
    "10": {
     "loai": "DK",
@@ -840,7 +891,8 @@
     "mo_ta": "Tính cả các điểm nằm trên trục $Ox$.",
     "cach_sua": "Hai số trái dấu thì cả hai đều khác $0$.",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "04"
    },
    "11": {
     "loai": "DK",
@@ -848,7 +900,8 @@
     "mo_ta": "Đếm các điểm có hoành độ và tung độ cùng dương.",
     "cach_sua": "Trái dấu: $x < 0$ và $y > 0$ (hoặc ngược lại).",
     "bai_bo_tro": [],
-    "ngoai_yccd": false
+    "ngoai_yccd": false,
+    "gop_vao": "80"
    }
   }
  }

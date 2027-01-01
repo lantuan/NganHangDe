@@ -5190,6 +5190,1112 @@ def L10_C6_TH101_TH104_TL_A_01(socau, dong=1):
     return _tl6(socau, _de_tl_bpt_can6, dong)
 
 
+# ======================================================================
+# ĐỐI CHIẾU SGK, SBT TOÁN 10 (Kết nối tri thức) - BỔ SUNG DẠNG CÒN THIẾU
+# CLAUDE THEM 31/12/2026 - cô Lan duyệt bảng dạng (dòng 1-23) ngày 31/12/2026; ID mới do Claude đặt, cô kiểm tra lại.
+# Chỉ lấy ý tưởng dạng bài; lời, số liệu, bối cảnh tự viết. Mã lỗi ghi ngay ở từng phương án nhiễu (bảng data/ma_loi/L10_C6.json).
+# ======================================================================
+_XD6 = "\\\\\n"
+
+
+def _tap_so6(ds):
+    return r"\left\{%s\right\}" % r";\ ".join(str(v) for v in ds)
+
+
+def _doan6(a, b, kin=True):
+    """Đoạn [a; b] hoặc khoảng (a; b); None là vô cực."""
+    t = r"\left(-\infty" if a is None else (r"\left[%s" if kin else r"\left(%s") % a
+    p = r"+\infty\right)" if b is None else (r"%s\right]" if kin else r"%s\right)") % b
+    return t + r";\ " + p
+
+
+# ---------------------------------------------------------------------- NB087_C: tập xác định, tập giá trị từ bảng
+def _de_bang_tap6(mc):
+    xs = sorted(random.sample(range(-6, 10), 6))
+    ys = random.sample([v for v in range(-5, 12) if v not in xs], 4)
+    ys = ys + random.sample(ys, 2)
+    random.shuffle(ys)
+    X, Y = sorted(xs), sorted(set(ys))
+    bang = (r"\begin{center}\begin{tabular}{|c|c|c|c|c|c|c|}\hline $x$ & %s \\\hline $y$ & %s \\\hline\end{tabular}\end{center}"
+            % (" & ".join("$%d$" % v for v in xs), " & ".join("$%d$" % v for v in ys)))
+    dan = mot_cach(r"Bảng sau cho biết các giá trị tương ứng của hai đại lượng $x$ và $y$, trong đó $y$ là hàm số của $x$. || "
+                   r"Hàm số $y = f(x)$ được cho bởi bảng giá trị sau.") + bang
+    giai = (r"Tập xác định gồm các giá trị của $x$ trong bảng: $%s$." % _tap_so6(X) + _XD6
+            + r"Tập giá trị gồm các giá trị của $y$ trong bảng, mỗi giá trị chỉ ghi một lần: $%s$." % _tap_so6(Y))
+    if not mc:
+        return dict(dan=dan, mc="", sa=r"Tập giá trị của hàm số có bao nhiêu phần tử?", kq=4,
+                    nh=[(6, 12), (Y[-1] - Y[0] + 1, 10), (8, None), (3, None)], giai=giai + _XD6 + r"Vậy tập giá trị có $4$ phần tử.")
+    hoi_gt = random.choice([True, False])
+    dung, kia = (Y, X) if hoi_gt else (X, Y)
+    b = lambda s: "$%s$" % s
+    nh = [(b(_tap_so6(kia)), 2), (b(_doan6(dung[0], dung[-1])), 10), (b(_tap_so6([dung[0], dung[-1]])), 11)]
+    return dict(dan=dan, mc=(r"Tập giá trị của hàm số là" if hoi_gt else r"Tập xác định của hàm số là"), sa="",
+                kq=b(_tap_so6(dung)), nh=nh, giai=giai, tho=True)
+
+
+def L10_C6_B15_NB087_MC_C_01(socau, dang=1):
+    r"""Tập xác định, tập giá trị của hàm số cho bằng bảng."""
+    return _ra6(socau, lambda: _de_bang_tap6(True), "MC")
+
+
+def L10_C6_B15_NB087_SA_C_01(socau):
+    r"""Trả lời ngắn: số phần tử của tập giá trị khi hàm số cho bằng bảng (cặp với MC_C)."""
+    return _ra6(socau, lambda: _de_bang_tap6(False), "SA")
+
+
+# ---------------------------------------------------------------------- NB087_A_03: mẫu bậc hai, căn ở mẫu, tổng hai căn
+def _de_txd6(mc):
+    kieu = random.choice(["mau2", "canmau", "haican"] if mc else ["mau2", "canmau"])
+    b = lambda s: "$D = %s$" % s
+    R = r"\mathbb{R}"
+    if kieu == "mau2":
+        r1, r2 = sorted(random.sample([v for v in range(-6, 7) if v], 2))
+        if r1 + r2 == 0:
+            return _de_txd6(mc)
+        p = random.choice([r1, random.choice([v for v in range(-5, 6) if v not in (r1, r2, 0)])])
+        ct = r"\dfrac{%s}{%s}" % (_tam_thuc_bac_nhat6(1, -p), _tam_thuc(1, -r1 - r2, r1 * r2))
+        giai = (r"Hàm số xác định khi $%s \ne 0 \Leftrightarrow x \ne %d$ và $x \ne %d$."
+                % (_tam_thuc(1, -r1 - r2, r1 * r2), r1, r2))
+        if p == r1:
+            giai += _XD6 + r"Không rút gọn phân thức trước khi tìm tập xác định, vì như thế sẽ bỏ sót điều kiện $x \ne %d$." % r1
+        kq = R + r" \setminus " + _tap_so6([r1, r2])
+        nh = [(b(R + r" \setminus " + _tap_so6([r2 if p == r1 else r1])), 13), (b(R + r" \setminus " + _tap_so6([-r2, -r1])), 80),
+              (b(R), 91), (b(_doan6(r1, r2, False)), None)]
+        sa = (r"Biết tập xác định của hàm số $y = %s$ là $\mathbb{R} \setminus \left\{m;\ n\right\}$ với $m < n$. Tính $n - m$."
+              % ct, r2 - r1, [(abs(r1 + r2), 80), (r2, 13), (r1 * r2, None)], r"Vậy $n - m = %d - %s = %d$." % (r2, _so6(r1), r2 - r1))
+    elif kieu == "canmau":
+        a, r = random.choice([1, 2, 3, -1, -2]), random.choice([v for v in range(-6, 8) if v])
+        bt = _tam_thuc_bac_nhat6(a, -a * r)
+        ct = r"\dfrac{%d}{\sqrt{%s}}" % (random.randint(1, 6), bt)
+        kq = _doan6(r, None, False) if a > 0 else _doan6(None, r, False)
+        kin = r"\left[%d;\ +\infty\right)" % r if a > 0 else r"\left(-\infty;\ %d\right]" % r
+        giai = (r"Căn thức nằm ở mẫu nên biểu thức dưới căn phải dương: $%s > 0 \Leftrightarrow x %s %d$."
+                % (bt, ">" if a > 0 else "<", r))
+        nh = [(b(kin), 91), (b(R + r" \setminus " + _tap_so6([r])), 7),
+              (b(_doan6(None, r, False) if a > 0 else _doan6(r, None, False)), 92 if a > 0 else 94)]
+        sa = ((r"Tìm số nguyên nhỏ nhất thuộc tập xác định của hàm số $y = %s$." if a > 0 else
+               r"Tìm số nguyên lớn nhất thuộc tập xác định của hàm số $y = %s$.") % ct, r + (1 if a > 0 else -1),
+              [(r, 91), (-r, 80), (r + (2 if a > 0 else -2), None)], r"Vậy số nguyên cần tìm là $%d$." % (r + (1 if a > 0 else -1)))
+    else:
+        p, q = random.randint(-4, 2), random.randint(3, 8)
+        k = random.choice([1, 2])
+        ct = r"\sqrt{%s} + \sqrt{%s}" % (_tam_thuc_bac_nhat6(k, -k * p), "%d - x" % q)
+        kq = _doan6(p, q)
+        giai = (r"Hàm số xác định khi $%s \ge 0$ và $%d - x \ge 0$, tức là $x \ge %d$ và $x \le %d$."
+                % (_tam_thuc_bac_nhat6(k, -k * p), q, p, q))
+        nh = [(b(_doan6(p, q, False)), 1), (b(r"\left(-\infty;\ %d\right] \cup \left[%d;\ +\infty\right)" % (p, q)), 6),
+              (b(r"\left[%d;\ +\infty\right)" % p), 6)]
+    if mc:
+        return dict(dan=mot_cach(r"Tìm tập xác định $D$ của hàm số $y = %s$. || Tập xác định $D$ của hàm số $y = %s$ là") % ct,
+                    mc="", sa="", kq=b(kq), nh=nh, tho=True, giai=giai + _XD6 + r"Vậy %s." % b(kq))
+    return dict(dan=sa[0], mc="", sa="", kq=sa[1], nh=_nhieu6(sa[1], sa[2], lambda u: sa[1] + u), giai=giai + _XD6 + sa[3])
+
+
+def L10_C6_B15_NB087_MC_A_03(socau, dang=1):
+    r"""Tập xác định: mẫu là tam thức bậc hai, căn ở mẫu, tổng hai căn."""
+    return _ra6(socau, lambda: _de_txd6(True), "MC")
+
+
+def L10_C6_B15_NB087_SA_A_03(socau):
+    r"""Trả lời ngắn: tập xác định khi mẫu là tam thức bậc hai hoặc căn ở mẫu (cặp với MC_A_03)."""
+    return _ra6(socau, lambda: _de_txd6(False), "SA")
+
+
+# ---------------------------------------------------------------------- NB087_D: tập giá trị từ công thức
+def _de_tap_gia_tri_ct6(mc):
+    b = lambda s: "$%s$" % s
+    R = r"\mathbb{R}"
+    if mc and random.choice([True, False]):
+        a, k = random.choice([-3, -2, -1, 1, 2, 3]), random.choice([-5, -3, -2, 0, 1, 2, 4])
+        ct = _tam_thuc(a, 0, k)
+        dung = r"\left[%d;\ +\infty\right)" % k if a > 0 else r"\left(-\infty;\ %d\right]" % k
+        nguoc = r"\left(-\infty;\ %d\right]" % k if a > 0 else r"\left[%d;\ +\infty\right)" % k
+        ho = _doan6(k, None, False) if a > 0 else _doan6(None, k, False)
+        dau = r"\ge" if a > 0 else r"\le"
+        giai = (r"Với mọi $x \in \mathbb{R}$ ta có $x^2 \ge 0$ nên $%s %s 0$, suy ra $y %s %d$; dấu bằng xảy ra khi $x = 0$."
+                % (_tam_thuc(a, 0, 0), dau, dau, k) + _XD6 + r"Vậy tập giá trị của hàm số là $%s$." % dung)
+        return dict(dan=mot_cach(r"Tập giá trị của hàm số $y = %s$ là || Tìm tập giá trị của hàm số $y = %s$.") % ct, mc="", sa="",
+                    kq=b(dung), nh=[(b(nguoc), 14), (b(R), 15), (b(ho), 1)], giai=giai, tho=True)
+    a, c = random.choice([-3, -2, -1, 1, 2, 3]), random.choice([v for v in range(-6, 7) if v])
+    u = random.randint(-3, 2)
+    v = u + random.randint(2, 5)
+    fu, fv = a * u + c, a * v + c
+    lo, hi = min(fu, fv), max(fu, fv)
+    ct = _tam_thuc_bac_nhat6(a, c)
+    dan = r"Xét hàm số $y = %s$ với $x \in \left[%d;\ %d\right]$. " % (ct, u, v)
+    giai = (r"Khi $x = %d$ thì $y = %d$; khi $x = %d$ thì $y = %d$." % (u, fu, v, fv) + _XD6
+            + r"Đồ thị là một đoạn thẳng nên $y$ nhận mọi giá trị từ $%d$ đến $%d$: tập giá trị là $\left[%d;\ %d\right]$."
+            % (lo, hi, lo, hi))
+    if mc:
+        if (u, v) == (lo, hi):
+            return _de_tap_gia_tri_ct6(mc)
+        nh = _nhieu6(b(_doan6(lo, hi)), [(b(_doan6(u, v)), 2), (b(R), 15), (b(_doan6(lo, hi, False)), 1)])
+        return dict(dan=dan + r"Tập giá trị của hàm số là", mc="", sa="", kq=b(_doan6(lo, hi)), nh=nh, giai=giai, tho=True)
+    kq = hi - lo + 1
+    return dict(dan=dan + r"Tập giá trị của hàm số có bao nhiêu số nguyên?", mc="", sa="", kq=kq,
+                nh=_nhieu6(kq, [(kq - 1, 5), (v - u + 1, 2)], lambda t: kq + t),
+                giai=giai + _XD6 + r"Trong đoạn này có $%d - %s + 1 = %d$ số nguyên." % (hi, _so6(lo), kq))
+
+
+def L10_C6_B15_NB087_MC_D_01(socau, dang=1):
+    r"""Tập giá trị của hàm số bậc nhất trên một đoạn, của hàm số $y = ax^2 + k$ (cho bằng công thức)."""
+    return _ra6(socau, lambda: _de_tap_gia_tri_ct6(True), "MC")
+
+
+def L10_C6_B15_NB087_SA_D_01(socau):
+    r"""Trả lời ngắn: số số nguyên thuộc tập giá trị, hàm số cho bằng công thức (cặp với MC_D)."""
+    return _ra6(socau, lambda: _de_tap_gia_tri_ct6(False), "SA")
+
+
+# ---------------------------------------------------------------------- TH088_A_04: hàm số cho bằng biểu đồ
+def _hinh_cot6(xs, ys):
+    """Biểu đồ cột có lưới ngang và số trên hai trục."""
+    n, cao = len(xs), max(ys) + 1
+    ra = [r"\begin{tikzpicture}[>=stealth,x=0.75cm,y=0.45cm]"]
+    for v in range(1, cao + 1):
+        ra.append(r"\draw[help lines,line width=0.2pt] (0,%d) -- (%d,%d);\node[left] at (0,%d) {\scriptsize $%d$};"
+                  % (v, n + 1, v, v, v))
+    for i, (x, y) in enumerate(zip(xs, ys)):
+        ra.append(r"\draw[fill=gray!40] (%s,0) rectangle (%s,%d);\node[below] at (%d,0) {\scriptsize $%d$};"
+                  % (_toa6(i + 0.7), _toa6(i + 1.3), y, i + 1, x))
+    ra.append(r"\draw[->] (0,0) -- (%s,0) node[right]{\footnotesize $x$};" % _toa6(n + 1.2))
+    ra.append(r"\draw[->] (0,0) -- (0,%s) node[left]{\footnotesize $y$};" % _toa6(cao + 0.8))
+    ra.append(r"\end{tikzpicture}")
+    return "\n".join(ra)
+
+
+def _de_bieu_do6():
+    dau = random.randint(1, 4)
+    xs = [dau + i for i in range(5)]
+    ys = random.sample(range(1, 10), 5)
+    i, j = random.sample(range(5), 2)
+    fi, fj = ys[i], ys[j]
+    cong = random.choice([True, False])
+    if not cong and fi < fj:
+        i, j, fi, fj = j, i, fj, fi
+    fk = ys[i + 1] if i < 4 else ys[i - 1]                  # đọc nhầm cột bên cạnh
+    dau_, kq = ("+", fi + fj) if cong else ("-", fi - fj)
+    bt = r"f\left(%d\right) %s f\left(%d\right)" % (xs[i], dau_, xs[j])
+    nh = _nhieu6(kq, [(xs[i] + xs[j] if cong else abs(xs[i] - xs[j]), 5), (fk + fj if cong else abs(fk - fj), 11), (fi - fj if cong else fi + fj, None)],
+                 lambda t: kq + t)
+    if len(nh) != 3 or not any(m for _, m in nh):
+        return _de_bieu_do6()
+    return dict(dan=mot_cach(r"Biểu đồ trong hình vẽ cho ta hàm số $y = f(x)$: chiều cao của cột ghi số $x$ là giá trị $f(x)$. || "
+                             r"Hàm số $y = f(x)$ được cho bằng biểu đồ cột như hình vẽ, cột ghi số $x$ có chiều cao bằng $f(x)$."),
+                mc=r" Kết quả của phép tính $%s$ là" % bt, sa=r" Tính $%s$." % bt, kq=kq, nh=nh, hinh=_hinh_cot6(xs, ys),
+                giai=r"Đọc chiều cao các cột: $f\left(%d\right) = %d$, $f\left(%d\right) = %d$." % (xs[i], fi, xs[j], fj) + _XD6
+                     + r"Vậy $%s = %d %s %d = %d$." % (bt, fi, dau_, fj, kq))
+
+
+def L10_C6_B15_TH088_MC_A_04(socau, dang=1):
+    r"""Tính giá trị của hàm số cho bằng biểu đồ."""
+    return _ra6(socau, _de_bieu_do6, "MC")
+
+
+def L10_C6_B15_TH088_SA_A_04(socau):
+    r"""Trả lời ngắn: giá trị của hàm số cho bằng biểu đồ (cặp với MC_A_04)."""
+    return _ra6(socau, _de_bieu_do6, "SA")
+
+
+# ---------------------------------------------------------------------- TH088_B: biết giá trị của hàm số, tìm x
+def _de_tim_x6(mc):
+    if random.choice([True, False]):
+        a, c = random.choice([-4, -3, -2, 2, 3, 4]), random.choice([v for v in range(-7, 8) if v])
+        x = random.choice([v for v in range(-6, 7) if v])
+        k = a * x + c
+        nh = _nhieu6(x, [(a * k + c, 8), (-x, 80), (a * x, 82)], lambda t: x + t)
+        return dict(dan=r"Cho hàm số $f(x) = %s$. " % _tam_thuc_bac_nhat6(a, c),
+                    mc=r"Giá trị của $x$ để $f(x) = %d$ là" % k, sa=r"Tìm $x$ để $f(x) = %d$." % k, kq=x, nh=nh,
+                    giai=r"$f(x) = %d \Leftrightarrow %s = %d \Leftrightarrow %dx = %d \Leftrightarrow x = %d$."
+                         % (k, _tam_thuc_bac_nhat6(a, c), k, a, a * x, x))
+    a, c = random.choice([-3, -2, -1, 1, 2, 3]), random.randint(-6, 6)
+    x = random.randint(2, 6)
+    k = a * x * x + c
+    ct = _tam_thuc(a, 0, c)
+    dan = r"Cho hàm số $f(x) = %s$. " % ct
+    giai = r"$f(x) = %d \Leftrightarrow %s = %d \Leftrightarrow x^2 = %d \Leftrightarrow x = %d$ hoặc $x = -%d$." % (
+        k, ct, k, x * x, x, x)
+    if mc:
+        g = lambda s: "$%s$" % s
+        return dict(dan=dan + r"Tất cả các giá trị của $x$ để $f(x) = %d$ là" % k, mc="", sa="", tho=True, giai=giai,
+                    kq=g(r"x = %d;\ x = -%d" % (x, x)),
+                    nh=[(g("x = %d" % x), 9), (g("x = -%d" % x), 9), (g(r"x = %d;\ x = -%d" % (x * x, x * x)), 10)])
+    return dict(dan=dan + r"Tìm số $x$ dương để $f(x) = %d$." % k, mc="", sa="", kq=x,
+                nh=_nhieu6(x, [(x * x, 10), (-x, None)], lambda t: x + t), giai=giai + _XD6 + r"Vì $x > 0$ nên $x = %d$." % x)
+
+
+def L10_C6_B15_TH088_MC_B_01(socau, dang=1):
+    r"""Biết giá trị của hàm số, tìm $x$."""
+    return _ra6(socau, lambda: _de_tim_x6(True), "MC")
+
+
+def L10_C6_B15_TH088_SA_B_01(socau):
+    r"""Trả lời ngắn: biết giá trị của hàm số, tìm $x$ (cặp với MC_B)."""
+    return _ra6(socau, lambda: _de_tim_x6(False), "SA")
+
+
+# ---------------------------------------------------------------------- TH090_B: đồng biến, nghịch biến từ công thức
+def _de_don_dieu_ct6(mc):
+    if not mc:
+        a, c, d = random.choice([-7, -6, -5, -4, -3, -2, 2, 3, 4, 5, 6, 7]), random.randint(1, 9), random.randint(2, 6)
+        kq = abs(a) * d
+        tg = "tăng" if a > 0 else "giảm"
+        return dict(dan=r"Cho hàm số $y = %s$. Khi $x$ tăng thêm $%d$ đơn vị thì $y$ %s bao nhiêu đơn vị?"
+                        % (_tam_thuc_bac_nhat6(a, c), d, tg), mc="", sa="", kq=kq,
+                    nh=_nhieu6(kq, [(abs(a), 9), (kq + c, 10)], lambda t: kq + t),
+                    giai=r"$\left[%d\left(x + %d\right) + %d\right] - \left(%dx + %d\right) = %d\cdot %d = %d$."
+                         % (a, d, c, a, c, a, d, a * d) + _XD6 + r"Vậy $y$ %s $%d$ đơn vị." % (tg, kq))
+    b = lambda s: "$y = %s$" % s
+    dong = random.choice([True, False])
+    ten = "đồng biến" if dong else "nghịch biến"
+    if random.choice([True, False]):
+        s = 1 if dong else -1
+        a1, a2, a3 = (random.randint(2, 6) for _ in range(3))
+        c1, c2, c3 = (random.choice([v for v in range(-7, 8) if v]) for _ in range(3))
+        kq = b(_tam_thuc_bac_nhat6(s * a1, c1))
+        nh = [(b(_tam_thuc_bac_nhat6(-s * a2, c2)), 7), (b(_tam_thuc(s * a3, 0, 0)), 8), (b(_tam_thuc(-s * a3, 0, c3)), 8)]
+        giai = (r"Hàm số $y = ax + b$ đồng biến trên $\mathbb{R}$ khi $a > 0$, nghịch biến trên $\mathbb{R}$ khi $a < 0$. "
+                r"Hàm số dạng $y = ax^2 + c$ đổi chiều biến thiên tại $x = 0$ nên không đồng biến, không nghịch biến trên cả $\mathbb{R}$."
+                + _XD6 + r"Vậy hàm số %s trên $\mathbb{R}$ là %s." % (ten, kq))
+        return dict(dan=mot_cach(r"Hàm số nào sau đây %s trên $\mathbb{R}$? || Trong các hàm số sau, hàm số nào %s trên $\mathbb{R}$?")
+                        % ten, mc="", sa="", kq=kq, nh=nh, giai=giai, tho=True)
+    a = random.choice([-5, -4, -3, -2, 2, 3, 4, 5])
+    am, duong = r"$\left(-\infty;\ 0\right)$", r"$\left(0;\ +\infty\right)$"
+    kq, sai = (duong, am) if (a > 0) == dong else (am, duong)
+    lech = random.randint(1, 4)
+    giai = (r"Đồ thị hàm số $y = %s$ là parabol đỉnh $O$, bề lõm quay %s nên hàm số %s trên $\left(-\infty;\ 0\right)$ và %s trên "
+            r"$\left(0;\ +\infty\right)$." % (_tam_thuc(a, 0, 0), "lên trên" if a > 0 else "xuống dưới",
+                                               "nghịch biến" if a > 0 else "đồng biến", "đồng biến" if a > 0 else "nghịch biến"))
+    return dict(dan=r"Hàm số $y = %s$ %s trên khoảng nào sau đây?" % (_tam_thuc(a, 0, 0), ten), mc="", sa="", kq=kq,
+                nh=[(sai, 7), (r"$\left(-\infty;\ +\infty\right)$", 8), (r"$\left(-%d;\ %d\right)$" % (lech, lech), 4)],
+                giai=giai, tho=True)
+
+
+def L10_C6_B15_TH090_MC_B_01(socau, dang=1):
+    r"""Tính đồng biến, nghịch biến của hàm số $y = ax + b$, $y = ax^2$ cho bằng công thức."""
+    return _ra6(socau, lambda: _de_don_dieu_ct6(True), "MC")
+
+
+def L10_C6_B15_TH090_SA_B_01(socau):
+    r"""Trả lời ngắn: $y$ tăng (giảm) bao nhiêu khi $x$ tăng, hàm số $y = ax + b$ (cặp với MC_B)."""
+    return _ra6(socau, lambda: _de_don_dieu_ct6(False), "SA")
+
+
+# ---------------------------------------------------------------------- VD092: thuê theo ngày, điện, nước, hai xe
+def _bo_thue6():
+    n0 = random.choice([2, 3])
+    p1 = random.choice([500, 600, 700, 800, 900])
+    p2 = p1 - random.choice([100, 150, 200])
+    vat, don = random.choice([("một chiếc ô tô tự lái", "thuê xe"), ("một phòng khách sạn", "thuê phòng"),
+                              ("một gian hàng hội chợ", "thuê gian hàng")])
+    dan = (mot_cach(r"Giá thuê %s là $%d$ nghìn đồng một ngày cho $%d$ ngày đầu tiên và $%d$ nghìn đồng cho mỗi ngày tiếp theo. || "
+                    r"Khi thuê %s, khách trả $%d$ nghìn đồng một ngày trong $%d$ ngày đầu và trả $%d$ nghìn đồng cho mỗi ngày sau đó.")
+           % (vat, p1, n0, p2))
+    ham = (r"Gọi $x$ là số ngày thuê, $T(x)$ (nghìn đồng) là số tiền phải trả. Ta có $T(x) = \begin{cases} %dx & \text{nếu } 0 < x \le %d "
+           r"\\ %d + %d\left(x - %d\right) & \text{nếu } x > %d \end{cases}$." % (p1, n0, p1 * n0, p2, n0, n0))
+    return n0, p1, p2, don, dan, ham
+
+
+def _de_thue_thuan6():
+    n0, p1, p2, don, dan, ham = _bo_thue6()
+    x = n0 + random.randint(2, 7)
+    kq = p1 * n0 + p2 * (x - n0)
+    nh = _nhieu6(kq, [(p1 * x, 6), (p2 * x, 6), (p1 * n0 + p2 * x, 8), (p2 * (x - n0), 7)])
+    return dict(dan=dan, mc=r" Số tiền phải trả khi %s trong $%d$ ngày là" % (don, x), dv=" nghìn đồng",
+                sa=r" Tính số tiền phải trả khi %s trong $%d$ ngày (đơn vị: nghìn đồng)." % (don, x), kq=kq, nh=nh,
+                giai=ham + _XD6 + r"Vì $%d > %d$ nên $T\left(%d\right) = %d + %d\cdot\left(%d - %d\right) = %d$ (nghìn đồng)."
+                     % (x, n0, x, p1 * n0, p2, x, n0, kq))
+
+
+def L10_C6_B15_VD092_MC_A_03(socau, dang=1):
+    r"""Thuê xe, thuê phòng theo ngày (VD): hàm số bậc nhất trên từng khoảng."""
+    return _ra6(socau, _de_thue_thuan6, "MC")
+
+
+def L10_C6_B15_VD092_SA_A_03(socau):
+    r"""Trả lời ngắn - thuê xe, thuê phòng theo ngày (cặp với MC_A_03)."""
+    return _ra6(socau, _de_thue_thuan6, "SA")
+
+
+def _de_thue_nguoc6():
+    n0, p1, p2, don, dan, ham = _bo_thue6()
+    them = random.randint(3, 9)
+    M = (p1 * n0 + p2 * them) // 100 * 100 + 100
+    d = M - p1 * n0
+    them = d // p2
+    kq = n0 + them
+    nh = _nhieu6(kq, [(them, 4), (M // p1, 6), (kq + 1, 9), (M // p2, 6)], lambda t: kq + 1 + t)
+    return dict(dan=dan + r" Một người có $%d$ nghìn đồng để %s." % (M, don), dv=" ngày",
+                mc=r" Người đó thuê được nhiều nhất bao nhiêu ngày liên tiếp?", sa=r" Người đó thuê được nhiều nhất bao nhiêu ngày liên tiếp?",
+                kq=kq, nh=nh,
+                giai=ham + _XD6 + r"Vì $%d > %d$ nên thuê được hơn $%d$ ngày: $%d + %d\left(x - %d\right) \le %d \Leftrightarrow x - %d "
+                     r"\le \dfrac{%d}{%d}$." % (M, p1 * n0, n0, p1 * n0, p2, n0, M, n0, d, p2) + _XD6
+                     + r"Số nguyên lớn nhất thoả mãn là $x - %d = %d$, tức là $x = %d$." % (n0, them, kq))
+
+
+def L10_C6_B15_VD092_MC_B_05(socau, dang=1):
+    r"""Thuê xe, thuê phòng theo ngày (VDC): biết số tiền, tìm số ngày nhiều nhất."""
+    return _ra6(socau, _de_thue_nguoc6, "MC")
+
+
+def L10_C6_B15_VD092_SA_B_05(socau):
+    r"""Trả lời ngắn - biết số tiền, tìm số ngày thuê nhiều nhất (cặp với MC_B_05)."""
+    return _ra6(socau, _de_thue_nguoc6, "SA")
+
+
+def _de_bac_thang_dien_nuoc6():
+    dien = random.choice([True, False])
+    w = 50 if dien else 10
+    g1 = random.choice([1800, 1900, 2000] if dien else [6000, 7000, 8000])
+    g2 = g1 + random.choice([100, 200] if dien else [1000, 2000])
+    g3 = g2 + random.choice([300, 400, 500] if dien else [2000, 3000])
+    x = 2 * w + random.choice([10, 20, 30, 40, 50, 60, 80] if dien else range(3, 13))
+    m1, m2, m3 = g1 * w // 1000, g2 * w // 1000, g3 * (x - 2 * w)
+    if m3 % 1000:
+        return _de_bac_thang_dien_nuoc6()
+    m3 //= 1000
+    kq = m1 + m2 + m3
+    ten, dvi = ("điện", "kWh") if dien else ("nước", "m$^3$")
+    n = lambda v: r"%d\,%03d" % (v // 1000, v % 1000)
+    dan = (r"Giả sử tiền %s sinh hoạt mỗi tháng được tính theo ba bậc: $%d$ %s đầu tiên giá $%s$ đồng/%s; từ trên $%d$ %s đến $%d$ %s giá "
+           r"$%s$ đồng/%s; phần trên $%d$ %s giá $%s$ đồng/%s. Tháng này gia đình bạn An dùng $%d$ %s."
+           % (ten, w, dvi, n(g1), dvi, w, dvi, 2 * w, dvi, n(g2), dvi, 2 * w, dvi, n(g3), dvi, x, dvi))
+    s = lambda v: _xx6(v / 1000.0, 1)
+    nh = _nhieu6(kq, [(g3 * x // 1000, 6), (m1 + g3 * (x - w) // 1000, 7), (m1 + 2 * m2 + m3, 8), (m1 + m3, 7)])
+    return dict(dan=dan, mc=r" Số tiền gia đình An phải trả là", sa=r" Tính số tiền gia đình An phải trả (đơn vị: nghìn đồng).",
+                kq=kq, nh=nh, dv=" nghìn đồng",
+                giai=r"Tính theo đơn vị nghìn đồng. Bậc một: $%d\cdot %s = %d$. Bậc hai: $%d\cdot %s = %d$. Bậc ba: "
+                     r"$\left(%d - %d\right)\cdot %s = %d$." % (w, s(g1), m1, w, s(g2), m2, x, 2 * w, s(g3), m3) + _XD6
+                     + r"Số tiền phải trả: $%d + %d + %d = %d$ (nghìn đồng)." % (m1, m2, m3, kq))
+
+
+def L10_C6_B15_VD092_MC_B_06(socau, dang=1):
+    r"""Tiền điện, tiền nước tính theo ba bậc (VDC)."""
+    return _ra6(socau, _de_bac_thang_dien_nuoc6, "MC")
+
+
+def L10_C6_B15_VD092_SA_B_06(socau):
+    r"""Trả lời ngắn - tiền điện, tiền nước theo ba bậc (cặp với MC_B_06)."""
+    return _ra6(socau, _de_bac_thang_dien_nuoc6, "SA")
+
+
+def _de_duoi_kip6():
+    while True:
+        cham, v1, xe, v2 = random.choice([("đoàn xe đạp", 12, "xe máy", 36), ("đoàn xe đạp", 15, "xe máy", 40), ("xe tải", 40, "ô tô con", 60),
+                                          ("đoàn xe đạp", 12, "xe máy", 32), ("xe tải", 45, "ô tô con", 70), ("xe tải", 50, "ô tô con", 75)])
+        k, d = random.choice([1, 1.5, 2]), random.choice([0, 0, 4, 6, 10])
+        t = (v2 * k + d) / float(v2 - v1)
+        kq = v1 * t
+        if _dep6(t, 2) and _dep6(kq, 1) and len(_xx6(kq)) <= 4 and t <= 6:
+            break
+    h0 = random.randint(6, 8)
+    gio = lambda g: (r"$%d$ giờ $30$ phút" if g % 1 else r"$%d$ giờ") % int(g)
+    dan = (r"Lúc %s, một %s rời trường và đi với tốc độ không đổi $%d$ km/h. Lúc %s, một %s đi cùng đường, cùng chiều với tốc độ "
+           r"không đổi $%d$ km/h, xuất phát từ " % (gio(h0), cham, v1, gio(h0 + k), xe, v2))
+    dan += (r"một nhà kho nằm phía sau trường $%d$ km." % d) if d else r"trường."
+    nh = _nhieu6(_xx6(kq), [(_xx6(v1 * k), 10), (_xx6(v2 * t), 11), (_xx6(t), 12)], lambda u: _xx6(kq + 2 * u))
+    y2 = r"%d\left(t - %s\right)" % (v2, _xx6(k)) + (" - %d" % d if d else "")
+    return dict(dan=dan, mc=r" Vị trí hai xe gặp nhau cách trường bao nhiêu ki-lô-mét?", sa=r" Vị trí hai xe gặp nhau cách trường bao nhiêu ki-lô-mét?",
+                kq=_xx6(kq), nh=nh, dv=" km",
+                giai=r"Gọi $t$ (giờ) là thời gian tính từ lúc %s. Khoảng cách từ trường đến xe đi trước là $y_1 = %dt$, đến xe đi sau là "
+                     r"$y_2 = %s$ (km, với $t \ge %s$)." % (gio(h0), v1, y2, _xx6(k)) + _XD6
+                     + r"Hai xe gặp nhau khi $%dt = %s \Leftrightarrow t = %s$." % (v1, y2, _xx6(t)) + _XD6
+                     + r"Khi đó hai xe cách trường $%d\cdot %s = %s$ (km)." % (v1, _xx6(t), _xx6(kq)))
+
+
+def L10_C6_B15_VD092_MC_C_01(socau, dang=1):
+    r"""Hai xe đuổi kịp nhau (VDC): lập hai hàm số bậc nhất theo thời gian."""
+    return _ra6(socau, _de_duoi_kip6, "MC")
+
+
+def L10_C6_B15_VD092_SA_C_01(socau):
+    r"""Trả lời ngắn - hai xe đuổi kịp nhau (cặp với MC_C)."""
+    return _ra6(socau, _de_duoi_kip6, "SA")
+
+
+# ---------------------------------------------------------------------- TH094_B: tập giá trị của hàm số bậc hai
+def _de_tgt_bac_hai6(mc):
+    a, b, c, xi, yi = _bac_hai_dinh6(m=4, n=8)
+    ct = _tam_thuc(a, b, c)
+    fd = a * xi * xi - b * xi + c                     # f(-x_I): nhầm dấu hoành độ đỉnh
+    doan = lambda v: r"\left[%d;\ +\infty\right)" % v if a > 0 else r"\left(-\infty;\ %d\right]" % v
+    nguoc = r"\left(-\infty;\ %d\right]" % yi if a > 0 else r"\left[%d;\ +\infty\right)" % yi
+    giai = (_giai_xi6(a, b, xi) + r", $y_I = %s = %d$." % (_thay6(a, b, c, xi), yi) + _XD6
+            + r"Vì $a = %d %s 0$ nên $%d$ là giá trị %s nhất của hàm số. Tập giá trị là $%s$."
+            % (a, ">" if a > 0 else "<", yi, "nhỏ" if a > 0 else "lớn", doan(yi)))
+    if mc:
+        g = lambda s: "$%s$" % s
+        return dict(dan=mot_cach(r"Tập giá trị của hàm số $y = %s$ là || Tìm tập giá trị của hàm số $y = %s$. || Hàm số $y = %s$ có tập giá trị là") % ct, mc="", sa="",
+                    kq=g(doan(yi)), nh=_nhieu6(g(doan(yi)), [(g(nguoc), 3), (g(doan(xi)), 2), (g(doan(fd)), 1), (g(doan(-yi)), 80)]), giai=giai, tho=True)
+    return dict(dan=r"Hàm số $y = %s$ có tập giá trị là $%s$. Tìm $m$." % (ct, r"\left[m;\ +\infty\right)" if a > 0 else r"\left(-\infty;\ m\right]"),
+                mc="", sa="", kq=yi, nh=_nhieu6(yi, [(xi, 2), (fd, 1), (-yi, 80)], lambda t: yi + t),
+                giai=giai + _XD6 + r"Vậy $m = %d$." % yi)
+
+
+def L10_C6_B16_TH094_MC_B_01(socau, dang=1):
+    r"""Tập giá trị của hàm số bậc hai cho bằng công thức."""
+    return _ra6(socau, lambda: _de_tgt_bac_hai6(True), "MC")
+
+
+def L10_C6_B16_TH094_SA_B_01(socau):
+    r"""Trả lời ngắn: đầu mút của tập giá trị hàm số bậc hai (cặp với MC_B)."""
+    return _ra6(socau, lambda: _de_tgt_bac_hai6(False), "SA")
+
+
+# ---------------------------------------------------------------------- TH097_A_04: dấu của b, dấu của biệt thức
+def _hinh_parabol_tron6(a, xi, yi):
+    """Parabol trên hệ trục, không ghi số (để hỏi dấu của các hệ số)."""
+    t = math.sqrt(4.0 / abs(a))
+    y1, y2 = (min(yi, 0) - 0.7, max(yi + 4, 0) + 0.7) if a > 0 else (min(yi - 4, 0) - 0.7, max(yi, 0) + 0.9)
+    x1, x2 = min(xi - t, 0) - 0.7, max(xi + t, 0) + 0.8
+    return (r"\begin{tikzpicture}[>=stealth,x=0.6cm,y=0.5cm,line join=round]"
+            r"\draw[->] (%s,0) -- (%s,0) node[below]{\footnotesize $x$};" % (_toa6(x1), _toa6(x2)) +
+            r"\draw[->] (0,%s) -- (0,%s) node[left]{\footnotesize $y$};" % (_toa6(y1), _toa6(y2)) +
+            r"\node[below %s,inner sep=1.5pt] at (0,0) {\footnotesize $O$};" % ("left" if xi > 0 else "right") +
+            r"\draw[very thick,smooth,samples=80,domain=%s:%s] plot(\x,{(%s)*(\x-(%s))*(\x-(%s))+(%s)});"
+            % (_toa6(xi - t), _toa6(xi + t), _toa6(a), _toa6(xi), _toa6(xi), _toa6(yi)) +
+            r"\draw[dashed] (%s,0) -- (%s,%s);" % (_toa6(xi), _toa6(xi), _toa6(yi)) + r"\end{tikzpicture}")
+
+
+def _de_dau_b_delta6():
+    d = lambda v: ">" if v > 0 else "<"
+    a = random.choice([1, -1])
+    if random.choice([True, False]):
+        xi, yi = random.choice([-2, -1.5, 1.5, 2]), random.choice([-2, -1.5, 1.2, 1.8])
+        sb, sd = -a * xi, -a * yi                     # dấu của b và của biệt thức
+        pa = lambda u, v: r"$b %s 0$ và $\Delta %s 0$" % (d(u), d(v))
+        return dict(dan=mot_cach(r"Parabol trong hình vẽ là đồ thị của hàm số $y = ax^2 + bx + c$ có biệt thức $\Delta = b^2 - 4ac$. || "
+                                 r"Cho hàm số $y = ax^2 + bx + c$ có đồ thị như hình vẽ và $\Delta = b^2 - 4ac$."),
+                    mc=r" Khẳng định nào sau đây đúng?", sa="", kq=pa(sb, sd), tho=True, hinh=_hinh_parabol_tron6(a, xi, yi),
+                    nh=[(pa(-sb, sd), 7), (pa(sb, -sd), 16), (pa(-sb, -sd), None)],
+                    giai=r"Bề lõm quay %s nên $a %s 0$. Đỉnh nằm %s trục tung nên $-\dfrac{b}{2a} %s 0$, suy ra $b %s 0$."
+                         % ("lên trên" if a > 0 else "xuống dưới", d(a), "bên phải" if xi > 0 else "bên trái", d(xi), d(sb)) + _XD6
+                         + r"Parabol %s nên $\Delta %s 0$." % (r"cắt trục hoành tại hai điểm phân biệt" if sd > 0
+                                                                else r"không cắt trục hoành", d(sd)))
+    pa = lambda u, dau: r"$a %s 0$ và $\Delta %s 0$" % (d(u), dau)
+    vt, dau, sai = random.choice([
+        (r"nằm hoàn toàn phía trên trục hoành" if a > 0 else r"nằm hoàn toàn phía dưới trục hoành", "<", ">"),
+        (r"cắt trục hoành tại hai điểm phân biệt và có đỉnh nằm phía dưới trục hoành" if a > 0
+         else r"cắt trục hoành tại hai điểm phân biệt và có đỉnh nằm phía trên trục hoành", ">", "<"),
+        (r"tiếp xúc với trục hoành, các điểm còn lại nằm phía trên trục hoành" if a > 0
+         else r"tiếp xúc với trục hoành, các điểm còn lại nằm phía dưới trục hoành", "=", ">")])
+    return dict(dan=r"Đồ thị của hàm số bậc hai $y = ax^2 + bx + c$ %s. Gọi $\Delta = b^2 - 4ac$. Khẳng định nào sau đây đúng?" % vt,
+                mc="", sa="", kq=pa(a, dau), nh=[(pa(-a, dau), 5), (pa(a, sai), 16), (pa(-a, sai), None)], tho=True,
+                giai=r"Từ vị trí của parabol, bề lõm quay %s nên $a %s 0$." % ("lên trên" if a > 0 else "xuống dưới", d(a)) + _XD6
+                     + r"Số điểm chung với trục hoành là $%d$ nên $\Delta %s 0$." % ({"<": 0, "=": 1, ">": 2}[dau], dau))
+
+
+def L10_C6_B16_TH097_MC_A_04(socau, dang=1):
+    r"""Dấu của $a$, $b$ và biệt thức từ vị trí của parabol."""
+    return _ra6(socau, _de_dau_b_delta6, "MC")
+
+
+# ---------------------------------------------------------------------- TH097_C: xác định parabol (luyện tập thêm)
+def _de_xac_dinh_parabol6(kieu, mc):
+    g = lambda *h: "$y = %s$" % _tam_thuc(*h)
+    while True:
+        a = random.choice([-3, -2, -1, 1, 2, 3])
+        b, c = random.choice([v for v in range(-8, 9) if v]), random.choice([v for v in range(-6, 7) if v])
+        if kieu != 1:
+            if b % (2 * a):
+                continue
+        if abs(b) != abs(a) and a - b != 0:
+            break
+    f = lambda x: a * x * x + b * x + c
+    n = lambda x: r"\left(%d;\ %d\right)" % (x, f(x))
+    if kieu == 1:
+        x1, x2 = random.sample([-3, -2, 1, 2, 3], 2)
+        dan = r"Parabol $y = ax^2 + bx %s %d$ đi qua hai điểm $A%s$ và $B%s$." % ("+" if c > 0 else "-", abs(c), n(x1), n(x2))
+        he = lambda x: "%s = %d" % (_bac_nhat_ab6(x * x, x), f(x) - c)
+        giai = (r"Thay toạ độ của $A$, $B$ vào phương trình parabol, thu gọn được $\begin{cases} %s \\ %s \end{cases}$, "
+                r"suy ra $a = %d$, $b = %d$." % (he(x1), he(x2), a, b))
+        nh = [((b, a, c), 17), ((a, -b, c), 82), ((-a, b, c), 82)]
+    else:
+        xi = -b // (2 * a)
+        if kieu == 2:
+            x1 = random.choice([v for v in (-3, -2, -1, 1, 2, 3) if v not in (xi, 2 * xi)])
+            dan = (r"Parabol $y = ax^2 + bx %s %d$ đi qua điểm $A%s$ và có trục đối xứng là đường thẳng $x = %d$."
+                   % ("+" if c > 0 else "-", abs(c), n(x1), xi))
+            giai = (r"Trục đối xứng $x = -\dfrac{b}{2a} = %d$ nên $b = %da$. Parabol đi qua $A$ nên $%s = %d$." 
+                    % (xi, -2 * xi, _bac_nhat_ab6(x1 * x1, x1), f(x1) - c) + _XD6
+                    + r"Thay $b = %da$ được $%da = %d$, suy ra $a = %d$, $b = %d$." % (-2 * xi, x1 * x1 - 2 * xi * x1, f(x1) - c, a, b))
+            nh = [((a, -b, c), 7), ((b, a, c), 17), ((-a, -b, c), 82)]
+        else:
+            x1 = random.choice([v for v in (xi - 2, xi - 1, xi + 1, xi + 2)])
+            yi = f(xi)
+            dan = r"Parabol $y = ax^2 + bx + c$ có đỉnh $I%s$ và đi qua điểm $A%s$." % (n(xi), n(x1))
+            tru = "x %s %d" % ("-" if xi > 0 else "+", abs(xi))
+            giai = (r"Parabol có đỉnh $I%s$ nên có dạng $y = a\left(%s\right)^2 %s$." % (n(xi), tru, ("+ %d" % yi if yi > 0 else "- %d" % -yi) if yi else "")
+                    + _XD6 + r"Parabol đi qua $A$ nên $%s %s = %d$, suy ra $a = %d$." % (
+                        "a" if abs(x1 - xi) == 1 else "%da" % (x1 - xi) ** 2, ("+ %d" % yi if yi > 0 else "- %d" % -yi) if yi else "", f(x1), a) + _XD6
+                    + r"Khai triển được %s, tức là $a = %d$, $b = %d$, $c = %d$." % (g(a, b, c), a, b, c))
+            nh = [((a, -b, c), 7), ((-a, b, 2 * yi - c), 5), ((a, b, yi), 8)]
+    if mc:
+        ds = _nhieu6((a, b, c), nh)
+        them = [(a, b, c + 1), (a, b + 2 * a, c), (2 * a, b, c)]
+        ds = _nhieu6((a, b, c), ds + [(t, None) for t in them])[:4]
+        return dict(dan=dan + r" Phương trình của parabol là", mc="", sa="", kq=g(a, b, c), nh=[(g(*h), m) for h, m in ds[:3]],
+                    giai=giai, tho=True)
+    kq = a - b
+    return dict(dan=dan + r" Tính $a - b$.", mc="", sa="", kq=kq,
+                nh=_nhieu6(kq, [(h[0] - h[1], m) for h, m in nh], lambda t: kq + t),
+                giai=giai + _XD6 + r"Vậy $a - b = %d - %s = %d$." % (a, _so6(b), kq))
+
+
+def _bac_nhat_ab6(p, q):
+    """pa + qb viết gọn (p > 0, q khác 0)."""
+    dau = "+" if q > 0 else "-"
+    return "%sa %s %sb" % ("" if p == 1 else p, dau, "" if abs(q) == 1 else abs(q))
+
+
+def L10_C6_B16_TH097_MC_C_01(socau, dang=1):
+    r"""Xác định parabol đi qua hai điểm (luyện tập thêm)."""
+    return _ra6(socau, lambda: _de_xac_dinh_parabol6(1, True), "MC")
+
+
+def L10_C6_B16_TH097_SA_C_01(socau):
+    r"""Trả lời ngắn: xác định parabol đi qua hai điểm (cặp với MC_C_01)."""
+    return _ra6(socau, lambda: _de_xac_dinh_parabol6(1, False), "SA")
+
+
+def L10_C6_B16_TH097_MC_C_02(socau, dang=1):
+    r"""Xác định parabol đi qua một điểm và biết trục đối xứng (luyện tập thêm)."""
+    return _ra6(socau, lambda: _de_xac_dinh_parabol6(2, True), "MC")
+
+
+def L10_C6_B16_TH097_SA_C_02(socau):
+    r"""Trả lời ngắn: xác định parabol biết một điểm và trục đối xứng (cặp với MC_C_02)."""
+    return _ra6(socau, lambda: _de_xac_dinh_parabol6(2, False), "SA")
+
+
+def L10_C6_B16_TH097_MC_C_03(socau, dang=1):
+    r"""Xác định parabol biết đỉnh và một điểm (luyện tập thêm)."""
+    return _ra6(socau, lambda: _de_xac_dinh_parabol6(3, True), "MC")
+
+
+def L10_C6_B16_TH097_SA_C_03(socau):
+    r"""Trả lời ngắn: xác định parabol biết đỉnh và một điểm (cặp với MC_C_03)."""
+    return _ra6(socau, lambda: _de_xac_dinh_parabol6(3, False), "SA")
+
+
+# ---------------------------------------------------------------------- VD098_B_03: rào đủ bốn phía
+def _de_rao_bon_phia6():
+    chia = random.choice([True, False])
+    if chia:
+        k = random.randint(2, 12)
+        L = 12 * k                                    # 3x + 2y = L
+        x, y = L // 6, L // 4
+        S = x * y
+        dan = (r"Bác Nam dùng hết $%d$ m lưới để rào kín bốn phía một mảnh vườn hình chữ nhật và rào thêm một hàng lưới ở giữa, song song "
+               r"với một cạnh, để chia mảnh vườn thành hai phần." % L)
+        giai = (r"Gọi $x$ (m) là độ dài hàng lưới ở giữa. Có ba hàng lưới dài $x$ nên cạnh còn lại dài $\dfrac{%d - 3x}{2}$ (m)." % L + _XD6
+                + r"Diện tích: $S = x\cdot\dfrac{%d - 3x}{2} = -\dfrac{3}{2}x^2 + %dx$ $\left(0 < x < %d\right)$." % (L, L // 2, L // 3) + _XD6
+                + r"$S$ lớn nhất khi $x = -\dfrac{b}{2a} = %d$, khi đó cạnh còn lại dài $%d$ m và $S = %d$ (m$^2$)." % (x, y, S))
+        nh = _nhieu6(S, [((L // 4) ** 2, 4), (L * L // 12, 4), (x, 3), (L * L // 8, 4)])
+    else:
+        x = random.randint(4, 25)
+        L, S = 4 * x, x * x
+        dan = r"Bác Nam dùng hết $%d$ m lưới để rào kín bốn phía một mảnh vườn hình chữ nhật." % L
+        giai = (r"Gọi $x$ (m) là độ dài một cạnh $\left(0 < x < %d\right)$. Nửa chu vi bằng $%d$ m nên cạnh còn lại dài $%d - x$ (m)."
+                % (L // 2, L // 2, L // 2) + _XD6 + r"Diện tích: $S = x\left(%d - x\right) = -x^2 + %dx$." % (L // 2, L // 2) + _XD6
+                + r"$S$ lớn nhất khi $x = -\dfrac{b}{2a} = %d$, khi đó $S = %d\cdot %d = %d$ (m$^2$)." % (x, x, x, S))
+        nh = _nhieu6(S, [(4 * x * x, 4), (2 * x * x, 4), (x, 3)])
+    return dict(dan=dan, mc=r" Diện tích lớn nhất của mảnh vườn là", sa=r" Tính diện tích lớn nhất của mảnh vườn (đơn vị: mét vuông).",
+                kq=S, nh=nh, dv=r" m$^2$", giai=giai)
+
+
+def L10_C6_B16_VD098_MC_B_03(socau, dang=1):
+    r"""Rào kín bốn phía mảnh vườn hình chữ nhật, có thể ngăn đôi (VD): diện tích lớn nhất."""
+    return _ra6(socau, _de_rao_bon_phia6, "MC")
+
+
+def L10_C6_B16_VD098_SA_B_03(socau):
+    r"""Trả lời ngắn - rào kín bốn phía mảnh vườn (cặp với MC_B_03)."""
+    return _ra6(socau, _de_rao_bon_phia6, "SA")
+
+
+# ---------------------------------------------------------------------- VD098_C_02: doanh thu theo giá bán
+def _de_doanh_thu_gia6():
+    b, kq = random.choice([2, 3, 4, 5, 6, 8, 10]), random.randint(12, 60)
+    a = 2 * b * kq
+    mon = random.choice(["một mẫu sổ tay", "một loại móc khoá", "một loại bình nước", "một mẫu túi vải"])
+    dan = (r"Một cửa hàng bán %s. Nếu giá bán mỗi sản phẩm là $x$ nghìn đồng thì mỗi tháng bán được $%d - %dx$ sản phẩm $\left(0 < x < %d\right)$."
+           % (mon, a, b, 2 * kq))
+    nh = _nhieu6(kq, [(2 * kq, 10), (b * kq, 11), (a, 6)], lambda t: kq + 5 * t)
+    return dict(dan=dan, mc=r" Để doanh thu mỗi tháng lớn nhất, giá bán mỗi sản phẩm cần đặt là",
+                sa=r" Tính giá bán mỗi sản phẩm để doanh thu mỗi tháng lớn nhất (đơn vị: nghìn đồng).", kq=kq, nh=nh, dv=" nghìn đồng",
+                giai=r"Doanh thu mỗi tháng: $R = x\left(%d - %dx\right) = -%dx^2 + %dx$ (nghìn đồng)." % (a, b, b, a) + _XD6
+                     + r"Vì $-%d < 0$ nên $R$ lớn nhất khi $x = -\dfrac{%d}{2\cdot\left(-%d\right)} = %d$." % (b, a, b, kq))
+
+
+def L10_C6_B16_VD098_MC_C_02(socau, dang=1):
+    r"""Lượng bán phụ thuộc giá (VDC): giá bán để doanh thu lớn nhất."""
+    return _ra6(socau, _de_doanh_thu_gia6, "MC")
+
+
+def L10_C6_B16_VD098_SA_C_02(socau):
+    r"""Trả lời ngắn - giá bán để doanh thu lớn nhất (cặp với MC_C_02)."""
+    return _ra6(socau, _de_doanh_thu_gia6, "SA")
+
+
+# ---------------------------------------------------------------------- VD098_D: chạm đất, tầm xa
+def _de_cham_dat6():
+    t1, s = random.choice([1.5, 2, 2.5, 3, 3.5, 4]), random.choice([0.2, 0.4, 0.6, 1])
+    b, h0 = 5 * (t1 - s), 5 * t1 * s
+    if not (_dep6(b, 1) and _dep6(h0, 1)) or h0 > 12 or b <= 0:
+        return _de_cham_dat6()
+    ct = r"-5t^2 + %st + %s" % (_xx6(b), _xx6(h0))
+    dinh = b / 10.0
+    nh = _nhieu6(_xx6(t1), [(_xx6(dinh), 7), (_xx6(2 * dinh), 8), (_xx6(s), 80), (_xx6(h0), None)], lambda k: _xx6(t1 + k))
+    return dict(dan=r"Từ ban công cách mặt đất $%s$ m, một quả bóng được tung lên. Giả sử sau $t$ giây, độ cao của bóng so với mặt đất là "
+                    r"$h = %s$ (mét)." % (_xx6(h0), ct), dv=" giây",
+                mc=r" Bóng chạm đất sau bao nhiêu giây kể từ lúc tung?", sa=r" Bóng chạm đất sau bao nhiêu giây kể từ lúc tung?",
+                kq=_xx6(t1), nh=nh,
+                giai=r"Bóng chạm đất khi $h = 0$: $%s = 0 \Leftrightarrow t = %s$ hoặc $t = -%s$." % (ct, _xx6(t1), _xx6(s)) + _XD6
+                     + r"Vì $t > 0$ nên bóng chạm đất sau $%s$ giây." % _xx6(t1))
+
+
+def _de_tam_xa6():
+    a = random.choice([0.02, 0.04, 0.05, 0.1])
+    R, s = random.choice(range(6, 41, 2)), random.choice([1, 2, 4, 5])
+    b, h0 = a * (R - s), a * R * s
+    if not (_dep6(b, 2) and _dep6(h0, 1) and 1 <= h0 <= 3 and 0.3 <= b <= 1.6):
+        return _de_tam_xa6()
+    ct = r"-%sx^2 + %sx + %s" % (_xx6(a), _xx6(b), _xx6(h0))
+    vat = random.choice(["quả bóng rổ", "quả bóng ném", "chiếc cầu lông"])
+    nh = _nhieu6(_xx6(R), [(_xx6((R - s) / 2.0), 7), (_xx6(R - s), 8), (_xx6(s), 80), (_xx6(R + s), None)], lambda k: _xx6(R + k))
+    return dict(dan=r"Một %s được ném lên từ độ cao $%s$ m. Giả sử khi cách vị trí ném $x$ mét theo phương ngang, độ cao của nó so với mặt đất "
+                    r"là $y = %s$ (mét)." % (vat, _xx6(h0), ct), dv=" m",
+                mc=r" Điểm chạm đất cách vị trí ném bao nhiêu mét theo phương ngang?",
+                sa=r" Điểm chạm đất cách vị trí ném bao nhiêu mét theo phương ngang?", kq=_xx6(R), nh=nh,
+                giai=r"Tại điểm chạm đất $y = 0$: $%s = 0 \Leftrightarrow x = %d$ hoặc $x = -%d$." % (ct, R, s) + _XD6
+                     + r"Vì $x > 0$ nên khoảng cách cần tìm là $%d$ m." % R)
+
+
+def L10_C6_B16_VD098_MC_D_01(socau, dang=1):
+    r"""Thời điểm chạm đất của quả bóng (VD), công thức độ cao cho sẵn."""
+    return _ra6(socau, _de_cham_dat6, "MC")
+
+
+def L10_C6_B16_VD098_SA_D_01(socau):
+    r"""Trả lời ngắn - thời điểm chạm đất (cặp với MC_D_01)."""
+    return _ra6(socau, _de_cham_dat6, "SA")
+
+
+def L10_C6_B16_VD098_MC_D_02(socau, dang=1):
+    r"""Tầm xa của vật ném (VD), công thức quỹ đạo cho sẵn."""
+    return _ra6(socau, _de_tam_xa6, "MC")
+
+
+def L10_C6_B16_VD098_SA_D_02(socau):
+    r"""Trả lời ngắn - tầm xa của vật ném (cặp với MC_D_02)."""
+    return _ra6(socau, _de_tam_xa6, "SA")
+
+
+# ---------------------------------------------------------------------- VD098_E: lập hàm số bậc hai từ số liệu rồi dự đoán
+def _de_mo_hinh6(biet_dinh):
+    vat, dvi = random.choice([("số lượt mượn sách của một thư viện", "trăm lượt"), ("số khách của một khu du lịch", "nghìn khách"),
+                              ("số sản phẩm bán được của một xưởng gốm", "trăm sản phẩm")])
+    nam, k = random.randint(2015, 2021), random.randint(4, 8)
+    a = random.choice([0.2, 0.3, 0.4, 0.5, 0.6])
+    c = random.randint(20, 60) / 10.0
+    b = 0 if biet_dinh else random.choice([0.2, 0.4, 0.5, 0.8, 1])
+    f = lambda t: a * t * t + b * t + c
+    kq = f(k)
+    x = lambda v: _xx6(v, 1)
+    if len(x(kq)) > 4 or not _dep6(kq, 1):
+        return _de_mo_hinh6(biet_dinh)
+    ct = "y = %st^2" % x(a) + (" + %st" % (x(b) if b != 1 else "") if b else "") + " + " + x(c)
+    dan = (r"Giả sử %s mỗi năm được mô tả bởi hàm số bậc hai $y = at^2 + bt + c$, trong đó $t$ là số năm tính từ năm $%d$ và $y$ tính bằng "
+           r"%s. " % (vat, nam, dvi))
+    if biet_dinh:
+        dan += (r"Năm $%d$ có $y = %s$, năm $%d$ có $y = %s$ và điểm $\left(0;\ %s\right)$ là đỉnh của đồ thị."
+                % (nam, x(c), nam + 1, x(f(1)), x(c)))
+        giai = (r"Đỉnh $\left(0;\ %s\right)$ nên $b = 0$, $c = %s$. Khi $t = 1$: $a + %s = %s$, suy ra $a = %s$."
+                % (x(c), x(c), x(c), x(f(1)), x(a)))
+    else:
+        dan += (r"Các năm $%d$, $%d$, $%d$ lần lượt có $y = %s$, $y = %s$, $y = %s$."
+                % (nam, nam + 1, nam + 2, x(c), x(f(1)), x(f(2))))
+        giai = (r"Khi $t = 0$: $c = %s$. Khi $t = 1$ và $t = 2$: $\begin{cases} a + b = %s \\ 4a + 2b = %s \end{cases}$, suy ra $a = %s$, $b = %s$."
+                % (x(c), x(a + b), x(4 * a + 2 * b), x(a), x(b)))
+    hoi = r" Theo mô hình này, năm $%d$ có $y$ bằng bao nhiêu?" % (nam + k)
+    nh = _nhieu6(x(kq), [(x(c + k * (a + b)), 9), (x(kq - c), 1), (x(a * k + b * k + c + a), None), (x(a * k * k + c), None)],
+                 lambda u: x(kq + u))
+    return dict(dan=dan, mc=hoi, sa=hoi, kq=x(kq), nh=nh,
+                giai=giai + _XD6 + r"Vậy $%s$. Năm $%d$ ứng với $t = %d$: $y = %s\cdot %d^2 %s+ %s = %s$."
+                     % (ct, nam + k, k, x(a), k, r"+ %s\cdot %d " % (x(b), k) if b else "", x(c), x(kq)))
+
+
+def L10_C6_B16_VD098_MC_E_01(socau, dang=1):
+    r"""Lập hàm số bậc hai từ số liệu (biết đỉnh) rồi dự đoán (VDC)."""
+    return _ra6(socau, lambda: _de_mo_hinh6(True), "MC")
+
+
+def L10_C6_B16_VD098_SA_E_01(socau):
+    r"""Trả lời ngắn - lập hàm số bậc hai biết đỉnh rồi dự đoán (cặp với MC_E_01)."""
+    return _ra6(socau, lambda: _de_mo_hinh6(True), "SA")
+
+
+def L10_C6_B16_VD098_MC_E_02(socau, dang=1):
+    r"""Lập hàm số bậc hai từ ba số liệu rồi dự đoán (VDC)."""
+    return _ra6(socau, lambda: _de_mo_hinh6(False), "MC")
+
+
+def L10_C6_B16_VD098_SA_E_02(socau):
+    r"""Trả lời ngắn - lập hàm số bậc hai từ ba số liệu rồi dự đoán (cặp với MC_E_02)."""
+    return _ra6(socau, lambda: _de_mo_hinh6(False), "SA")
+
+
+# ---------------------------------------------------------------------- TH100_B_02, TH100_C: tham số m (luyện tập thêm)
+def _de_m_hai_he_so6(mc):
+    """x^2 + (m + p)x + qm + r: biệt thức là (m - r1)(m - r2)."""
+    while True:
+        r1 = random.randint(-6, 5)
+        r2 = r1 + random.randint(2, 9)
+        q, s = random.choice([1, 2, 3, -1]), r1 + r2
+        if s % 2:
+            continue
+        p = (4 * q - s) // 2
+        if (p * p - r1 * r2) % 4 == 0:
+            r = (p * p - r1 * r2) // 4
+            if p and r and abs(p) <= 9 and abs(r) <= 20:
+                break
+    qm = {1: "m", -1: "-m"}.get(q, "%dm" % q)
+    ct = r"x^2 + \left(m %s %d\right)x %s %s %d" % ("+" if p > 0 else "-", abs(p), "+ " + qm if q > 0 else "- m", "+" if r > 0 else "-", abs(r))
+    chat = random.choice([True, False])
+    hoi = (r"$f(x) > 0$ với mọi $x \in \mathbb{R}$" if chat else r"bất phương trình $f(x) < 0$ vô nghiệm")
+    dl = _tam_thuc(1, -s, r1 * r2).replace("x", "m")
+    giai = ((r"Vì $a = 1 > 0$ nên $f(x) > 0$ với mọi $x \in \mathbb{R}$ khi và chỉ khi $\Delta < 0$." if chat else
+             r"$f(x) < 0$ vô nghiệm khi và chỉ khi $f(x) \ge 0$ với mọi $x \in \mathbb{R}$. Vì $a = 1 > 0$ nên điều kiện là $\Delta \le 0$.")
+            + _XD6 + r"$\Delta = \left(m %s %d\right)^2 - 4\left(%s %s %d\right) = %s$." % ("+" if p > 0 else "-", abs(p), qm,
+                                                                                         "+" if r > 0 else "-", abs(r), dl) + _XD6)
+    ss = "<" if chat else r"\le"
+    giai += r"$%s %s 0 \Leftrightarrow %d %s m %s %d$." % (dl, ss, r1, ss, ss, r2)
+    dan = r"Cho tam thức bậc hai $f(x) = %s$, với $m$ là tham số. " % ct
+    pa = lambda u: r"$%d %s m %s %d$" % (r1, u, u, r2)
+    if mc:
+        ngoai = r"$m < %d$ hoặc $m > %d$" % (r1, r2)
+        return dict(dan=dan + r"Tất cả các giá trị của $m$ để %s là" % hoi, mc="", sa="", tho=True, kq=pa(ss), giai=giai,
+                    nh=[(pa(r"\le" if chat else "<"), 5), (ngoai, 3), (r"$m > %d$" % r1, 5)])
+    kq = r2 - r1 + (-1 if chat else 1)
+    return dict(dan=dan + r"Có bao nhiêu số nguyên $m$ để %s?" % hoi, mc="", sa="", kq=kq,
+                nh=[(kq + 2 if chat else kq - 2, 5), (r2 - r1, 1), (kq + 3, None)],
+                giai=giai + _XD6 + r"Có $%d$ số nguyên $m$ thoả mãn." % kq)
+
+
+def L10_C6_B17_TH100_MC_B_02(socau, dang=1):
+    r"""Tam thức luôn dương (bất phương trình vô nghiệm) khi $m$ có mặt ở cả $b$ và $c$ (luyện tập thêm)."""
+    return _ra6(socau, lambda: _de_m_hai_he_so6(True), "MC")
+
+
+def L10_C6_B17_TH100_SA_B_02(socau):
+    r"""Trả lời ngắn: đếm số nguyên $m$ (cặp với MC_B_02)."""
+    return _ra6(socau, lambda: _de_m_hai_he_so6(False), "SA")
+
+
+def _de_m_co_nghiem6(mc):
+    k, p = random.randint(1, 5), random.choice([-3, -2, -1, 1, 2, 3])
+    lo, hi = -k - p, k - p
+    pb = random.choice([True, False])
+    mp = "m %s %d" % ("+" if p > 0 else "-", abs(p))
+    pt = r"x^2 - 2\left(%s\right)x + %d = 0" % (mp, k * k)
+    d, ss, s2 = (r"có hai nghiệm phân biệt", ">", "<") if pb else (r"có nghiệm", r"\ge", r"\le")
+    giai = (r"Phương trình %s khi và chỉ khi $\Delta' %s 0$." % (d, ss) + _XD6
+            + r"$\Delta' = \left(%s\right)^2 - %d %s 0 \Leftrightarrow m %s %d$ hoặc $m %s %d$." % (mp, k * k, ss, s2, lo, ss, hi))
+    pa = lambda u, v: r"$m %s %d$ hoặc $m %s %d$" % (u, lo, v, hi)
+    dan = r"Cho phương trình $%s$, với $m$ là tham số. " % pt
+    if mc:
+        return dict(dan=dan + r"Tất cả các giá trị của $m$ để phương trình %s là" % d, mc="", sa="", tho=True, kq=pa(s2, ss), giai=giai,
+                    nh=[(pa(r"\le", r"\ge") if pb else pa("<", ">"), 8), (r"$%d %s m %s %d$" % (lo, s2, s2, hi), 3),
+                        (r"$m %s %d$" % (ss, hi), 9)])
+    loai_ = hi - lo + (1 if pb else -1)
+    kq = 21 - loai_
+    return dict(dan=dan + r"Có bao nhiêu số nguyên $m$ thuộc đoạn $\left[-10;\ 10\right]$ để phương trình %s?" % d, mc="", sa="", kq=kq,
+                nh=_nhieu6(kq, [(kq + 2 if pb else kq - 2, 8), (loai_, 3), (10 - hi + (0 if pb else 1), 9)], lambda t: kq + t),
+                giai=giai + _XD6 + r"Đoạn $\left[-10;\ 10\right]$ có $21$ số nguyên, trong đó $%d$ số không thoả mãn, nên có $%d$ số $m$."
+                     % (loai_, kq))
+
+
+def L10_C6_B17_TH100_MC_C_01(socau, dang=1):
+    r"""Tìm $m$ để phương trình bậc hai có nghiệm, có hai nghiệm phân biệt (luyện tập thêm)."""
+    return _ra6(socau, lambda: _de_m_co_nghiem6(True), "MC")
+
+
+def L10_C6_B17_TH100_SA_C_01(socau):
+    r"""Trả lời ngắn: đếm số nguyên $m$ để phương trình có nghiệm (cặp với MC_C_01)."""
+    return _ra6(socau, lambda: _de_m_co_nghiem6(False), "SA")
+
+
+def _de_m_trai_dau6(mc):
+    r1 = random.randint(-7, 4)
+    r2 = r1 + random.randint(2, 9)
+    q = random.choice([-3, -2, -1, 1, 2, 3])
+    if r1 + r2 == 0 or r1 * r2 == 0:
+        return _de_m_trai_dau6(mc)
+    c = _tam_thuc(1, -r1 - r2, r1 * r2).replace("x", "m")
+    dan = r"Cho phương trình $x^2 - 2\left(m %s %d\right)x + %s = 0$, với $m$ là tham số. " % ("+" if q > 0 else "-", abs(q), c)
+    giai = (r"Phương trình bậc hai có hai nghiệm trái dấu khi và chỉ khi $ac < 0$." + _XD6
+            + r"$1\cdot\left(%s\right) < 0 \Leftrightarrow %d < m < %d$." % (c, r1, r2))
+    if mc:
+        return dict(dan=dan + r"Tất cả các giá trị của $m$ để phương trình có hai nghiệm trái dấu là", mc="", sa="", tho=True, giai=giai,
+                    kq=r"$%d < m < %d$" % (r1, r2),
+                    nh=[(r"$m < %d$ hoặc $m > %d$" % (r1, r2), 7), (r"$%d \le m \le %d$" % (r1, r2), 8), (r"$%d < m < %d$" % (-r2, -r1), 80)])
+    kq = r2 - r1 - 1
+    return dict(dan=dan + r"Có bao nhiêu số nguyên $m$ để phương trình có hai nghiệm trái dấu?", mc="", sa="", kq=kq,
+                nh=[(kq + 2, 8), (kq + 1, 1), (kq + 3, None)], giai=giai + _XD6 + r"Có $%d$ số nguyên $m$ thoả mãn." % kq)
+
+
+def L10_C6_B17_TH100_MC_C_02(socau, dang=1):
+    r"""Tìm $m$ để phương trình bậc hai có hai nghiệm trái dấu (luyện tập thêm)."""
+    return _ra6(socau, lambda: _de_m_trai_dau6(True), "MC")
+
+
+def L10_C6_B17_TH100_SA_C_02(socau):
+    r"""Trả lời ngắn: đếm số nguyên $m$ để phương trình có hai nghiệm trái dấu (cặp với MC_C_02)."""
+    return _ra6(socau, lambda: _de_m_trai_dau6(False), "SA")
+
+
+# ---------------------------------------------------------------------- TH101: nghiệm chứa căn; tập xác định của căn tam thức
+def _de_nghiem_can6():
+    h, d, a = random.choice([-4, -3, -2, -1, 1, 2, 3, 4]), random.choice([2, 3, 5, 6, 7, 10]), random.choice([1, -1])
+    c = h * h - d
+    if c == 0:
+        return _de_nghiem_can6()
+    dau = random.choice(["<", ">", r"\le", r"\ge"])
+    nho = r"%d - \sqrt{%d}" % (h, d), r"%d + \sqrt{%d}" % (h, d)
+    doi = r"%d - \sqrt{%d}" % (-h, d), r"%d + \sqrt{%d}" % (-h, d)
+    trong = (a > 0) == (dau in ("<", r"\le"))
+    kin = dau in (r"\le", r"\ge")
+
+    def tap(x, tr, k):
+        if tr:
+            return r"$S = %s$" % _doan6(x[0], x[1], k)
+        return r"$S = \left(-\infty;\ %s%s \cup %s%s;\ +\infty\right)$" % (
+            x[0], r"\right]" if k else r"\right)", r"\left[" if k else r"\left(", x[1])
+    kq = tap(nho, trong, kin)
+    ct = _tam_thuc(a, -2 * a * h, a * c)
+    return dict(dan=mot_cach(r"Tập nghiệm $S$ của bất phương trình $%s %s 0$ là || Tìm tập nghiệm $S$ của bất phương trình $%s %s 0$.") % (ct, dau),
+                mc="", sa="", kq=kq, nh=[(tap(nho, not trong, kin), 1), (tap(nho, trong, not kin), 2), (tap(doi, trong, kin), 80)], tho=True,
+                giai=r"Tam thức $%s$ có $\Delta' = %d > 0$, hai nghiệm $x_1 = %s$, $x_2 = %s$ và $a = %d %s 0$."
+                     % (ct, d, nho[0], nho[1], a, ">" if a > 0 else "<") + _XD6 + r"Lập bảng xét dấu, ta được %s." % kq)
+
+
+def L10_C6_B17_TH101_MC_A_04(socau, dang=1):
+    r"""Bất phương trình bậc hai có hai nghiệm chứa căn thức."""
+    return _ra6(socau, _de_nghiem_can6, "MC")
+
+
+def _de_txd_can_tam_thuc6(mc):
+    a = random.choice([1, -1, 2, -2]) if mc else random.choice([-1, -2])
+    r1 = random.randint(-6, 4)
+    r2 = r1 + random.randint(2, 8)
+    b, c = -a * (r1 + r2), a * r1 * r2
+    ct = _tam_thuc(a, b, c)
+    ngoai = lambda k: r"\left(-\infty;\ %d%s \cup %s%d;\ +\infty\right)" % (r1, r"\right]" if k else r"\right)", r"\left[" if k else r"\left(", r2)
+    trong = lambda k: _doan6(r1, r2, k)
+    dung, kia = (ngoai, trong) if a > 0 else (trong, ngoai)
+    g = lambda s: "$D = %s$" % s
+    giai = (r"Hàm số xác định khi $%s \ge 0$. Tam thức có hai nghiệm $x = %d$, $x = %d$ và $a = %d %s 0$." % (ct, r1, r2, a, ">" if a > 0 else "<")
+            + _XD6 + r"Vậy tập xác định là $D = %s$." % dung(True))
+    if mc:
+        return dict(dan=mot_cach(r"Tập xác định $D$ của hàm số $y = \sqrt{%s}$ là || Tìm tập xác định $D$ của hàm số $y = \sqrt{%s}$.") % ct,
+                    mc="", sa="", kq=g(dung(True)), nh=[(g(kia(True)), 1), (g(dung(False)), 2), (g(r"\mathbb{R}"), 92)], giai=giai, tho=True)
+    kq = r2 - r1 + 1
+    return dict(dan=r"Tập xác định của hàm số $y = \sqrt{%s}$ có bao nhiêu số nguyên?" % ct, mc="", sa="", kq=kq,
+                nh=_nhieu6(kq, [(kq - 1, 5), (kq - 2, 2)], lambda t: kq + t), giai=giai + _XD6 + r"Trong đó có $%d$ số nguyên." % kq)
+
+
+def L10_C6_B17_TH101_MC_B_01(socau, dang=1):
+    r"""Tập xác định của hàm số chứa căn bậc hai của một tam thức bậc hai."""
+    return _ra6(socau, lambda: _de_txd_can_tam_thuc6(True), "MC")
+
+
+def L10_C6_B17_TH101_SA_B_01(socau):
+    r"""Trả lời ngắn: số số nguyên thuộc tập xác định của căn tam thức bậc hai (cặp với MC_B)."""
+    return _ra6(socau, lambda: _de_txd_can_tam_thuc6(False), "SA")
+
+
+# ---------------------------------------------------------------------- VD103_D: hình học; VD103_E: vật bay theo parabol
+def _de_hinh_hoc_bpt6(mc):
+    r1 = random.randint(1, 5)
+    r2 = r1 + random.randint(2, 8)
+    d = r1 + r2
+    dan = r"Cho đoạn thẳng $AB = %d$ cm và điểm $M$ di chuyển trên đoạn $AB$. Đặt $AM = x$ (cm). " % d
+    if random.choice([True, False]):
+        Q = r1 * r1 + r2 * r2
+        dan += (r"Dựng hai hình vuông có cạnh lần lượt là $AM$ và $MB$ như hình vẽ. Biết tổng diện tích hai hình vuông không vượt quá $%d$ cm$^2$." % Q)
+        hinh = (r"\begin{tikzpicture}[scale=0.5]\draw[thick] (0,0) rectangle (2,2) (2,0) rectangle (5,3);"
+                r"\node[below] at (0,0) {$A$};\node[below] at (2,0) {$M$};\node[below] at (5,0) {$B$};\end{tikzpicture}")
+        giai = (r"Tổng diện tích hai hình vuông là $x^2 + \left(%d - x\right)^2$ với $0 \le x \le %d$." % (d, d) + _XD6
+                + r"$x^2 + \left(%d - x\right)^2 \le %d \Leftrightarrow %s \le 0 \Leftrightarrow %d \le x \le %d$."
+                % (d, Q, _tam_thuc(2, -2 * d, 2 * r1 * r2), r1, r2))
+    else:
+        k2 = r1 * r2
+        S = (r"%d\pi" % (k2 // 2)) if k2 % 2 == 0 else r"\dfrac{%d\pi}{2}" % k2
+        dan += (r"Vẽ ba đường tròn đường kính $AB$, $AM$, $MB$ như hình vẽ. Biết diện tích phần tô đậm (nằm trong hình tròn lớn và nằm ngoài "
+                r"hai hình tròn nhỏ) không nhỏ hơn $%s$ cm$^2$." % S)
+        hinh = (r"\begin{tikzpicture}[scale=0.5]\draw[fill=gray!40] (0,0) circle (3);\draw[fill=white] (-1.8,0) circle (1.2) (1.2,0) circle (1.8);"
+                r"\draw (-3,0) -- (3,0);\node[left] at (-3,0) {$A$};\node[above] at (-0.6,0) {$M$};\node[right] at (3,0) {$B$};\end{tikzpicture}")
+        giai = (r"Diện tích phần tô đậm: $\dfrac{\pi}{4}\left[%d^2 - x^2 - \left(%d - x\right)^2\right] = \dfrac{\pi}{2}x\left(%d - x\right)$ "
+                r"với $0 \le x \le %d$." % (d, d, d, d) + _XD6
+                + r"$\dfrac{\pi}{2}x\left(%d - x\right) \ge %s \Leftrightarrow %s \le 0 \Leftrightarrow %d \le x \le %d$."
+                % (d, S, _tam_thuc(1, -d, k2), r1, r2))
+    if mc:
+        return dict(dan=dan + r" Tất cả các giá trị của $x$ là", mc="", sa="", tho=True, hinh=hinh, giai=giai, kq=r"$%d \le x \le %d$" % (r1, r2),
+                    nh=[(r"$0 \le x \le %d$ hoặc $%d \le x \le %d$" % (r1, r2, d), 4), (r"$%d < x < %d$" % (r1, r2), 5),
+                        (r"$0 \le x \le %d$" % r2, 7)])
+    return dict(dan=dan + r" Giá trị lớn nhất của $x$ bằng bao nhiêu?", mc="", sa="", hinh=hinh, kq=r2,
+                nh=_nhieu6(r2, [(r1, 1), (d, None)], lambda t: r2 + t), giai=giai + _XD6 + r"Vậy giá trị lớn nhất của $x$ là $%d$." % r2)
+
+
+def L10_C6_B17_VD103_MC_D_01(socau, dang=1):
+    r"""Bất phương trình bậc hai từ bài toán diện tích có điểm di chuyển (VDC)."""
+    return _ra6(socau, lambda: _de_hinh_hoc_bpt6(True), "MC")
+
+
+def L10_C6_B17_VD103_SA_D_01(socau):
+    r"""Trả lời ngắn - bài toán diện tích có điểm di chuyển (cặp với MC_D)."""
+    return _ra6(socau, lambda: _de_hinh_hoc_bpt6(False), "SA")
+
+
+def _de_quy_dao6(mc):
+    a = random.choice([0.02, 0.04, 0.05, 0.1])
+    r1 = random.randint(2, 10)
+    r2 = r1 + random.randint(4, 24)
+    b, H = a * (r1 + r2), a * r1 * r2
+    if not (_dep6(b, 1) and _dep6(H, 1) and 0.5 <= b <= 1.6 and 2 <= H <= 12):
+        return _de_quy_dao6(mc)
+    ct = r"-%sx^2 + %sx" % (_xx6(a), _xx6(b))
+    vat = random.choice(["Một quả bóng được đá lên từ mặt đất", "Một tia nước được phun lên từ mặt đất"])
+    dan = (vat + r". Giả sử tại điểm cách vị trí xuất phát $x$ mét theo phương ngang, độ cao so với mặt đất là $y = %s$ (mét)." % ct)
+    giai = (r"$y > %s \Leftrightarrow %s > %s \Leftrightarrow %s < 0 \Leftrightarrow %d < x < %d$."
+            % (_xx6(H), ct, _xx6(H), _tam_thuc(1, -r1 - r2, r1 * r2), r1, r2))
+    if mc:
+        return dict(dan=dan + r" Độ cao lớn hơn $%s$ m khi và chỉ khi" % _xx6(H), mc="", sa="", tho=True, kq=r"$%d < x < %d$" % (r1, r2), giai=giai,
+                    nh=[(r"$0 < x < %d$ hoặc $%d < x < %d$" % (r1, r2, r1 + r2), 4), (r"$0 < x < %d$" % (r1 + r2), 6), (r"$x > %d$" % r1, 7)])
+    kq = r2 - r1
+    return dict(dan=dan + r" Phần quỹ đạo có độ cao lớn hơn $%s$ m trải dài bao nhiêu mét theo phương ngang?" % _xx6(H), mc="", sa="", kq=kq,
+                nh=_nhieu6(kq, [(r1 + r2, 6), (r2, 1), (r1, 1)], lambda t: kq + t),
+                giai=giai + _XD6 + r"Khoảng cách theo phương ngang là $%d - %d = %d$ (m)." % (r2, r1, kq))
+
+
+def L10_C6_B17_VD103_MC_E_01(socau, dang=1):
+    r"""Vật bay theo đường parabol (VD): khoảng cách ngang để độ cao vượt mức cho trước."""
+    return _ra6(socau, lambda: _de_quy_dao6(True), "MC")
+
+
+def L10_C6_B17_VD103_SA_E_01(socau):
+    r"""Trả lời ngắn - vật bay theo đường parabol (cặp với MC_E)."""
+    return _ra6(socau, lambda: _de_quy_dao6(False), "SA")
+
+
+# ---------------------------------------------------------------------- TH105_A_04: nghiệm vô tỉ
+def _de_can_vo_ti6():
+    while True:
+        h, d, e = random.randint(-4, 4), random.choice([2, 3, 5, 6, 7]), random.choice([v for v in range(-5, 6) if v])
+        k = random.choice([1, 2, 3])
+        n1, n2 = h - math.sqrt(d), h + math.sqrt(d)
+        p = (1 + k, 2 * e - 2 * k * h, e * e + k * (h * h - d))
+        if h and 0 not in p and max(map(abs, p)) <= 25 and h * h != d and n1 < -e < n2:
+            break
+    x1, x2 = r"%d - \sqrt{%d}" % (h, d), r"%d + \sqrt{%d}" % (h, d)
+    S = lambda *v: r"$S = \left\{%s\right\}$" % r";\ ".join(v)
+    vp = _tam_thuc_bac_nhat6(1, e)
+    pt = r"\sqrt{%s} = %s" % (_tam_thuc(*p), vp)
+    return dict(dan=mot_cach(r"Tập nghiệm $S$ của phương trình $%s$ là || Tìm tập nghiệm $S$ của phương trình $%s$.") % pt, mc="", sa="",
+                kq=S(x2), nh=[(S(x1, x2), 1), (S(x1), 2), (r"$S = \varnothing$", 2)], tho=True,
+                giai=r"Bình phương hai vế: $%s = \left(%s\right)^2 \Leftrightarrow %s = 0 \Leftrightarrow x = %s$ hoặc $x = %s$."
+                     % (_tam_thuc(*p), vp, _tam_thuc(1, -2 * h, h * h - d), x1, x2) + _XD6
+                     + r"Vế phải phải không âm. Với $x = %s$ thì $%s < 0$ (loại); với $x = %s$ thì $%s > 0$ (nhận)." % (x1, vp, x2, vp) + _XD6
+                     + r"Vậy %s." % S(x2))
+
+
+def L10_C6_B18_TH105_MC_A_04(socau, dang=1):
+    r"""Phương trình căn thức bằng nhị thức bậc nhất, nghiệm chứa căn."""
+    return _ra6(socau, _de_can_vo_ti6, "MC")
+
+
+# ---------------------------------------------------------------------- TH105_C: bài toán dẫn đến phương trình chứa căn (luyện tập thêm)
+def _giai_canh6(d, L, tu, mau, x):
+    """sqrt(x^2 + d^2) = (tu/mau)(L - x), 0 < x < L: hai nghiệm của phương trình sau khi bình phương (Fraction)."""
+    from fractions import Fraction
+    A, B, C = mau * mau - tu * tu, 2 * tu * tu * L, mau * mau * d * d - tu * tu * L * L
+    kia = Fraction(-B) / A - Fraction(x)
+    g = math.gcd(math.gcd(int(A), int(B)), int(C))
+    A, B, C = A // g, B // g, C // g
+    if A < 0:
+        A, B, C = -A, -B, -C
+    s = str(kia) if kia.denominator == 1 else r"%s\dfrac{%d}{%d}" % ("-" if kia < 0 else "", abs(kia.numerator), kia.denominator)
+    return _tam_thuc(int(A), int(B), int(C)), s
+
+
+def _de_chung_toi6():
+    """Chèo thuyền vào bờ gặp người đi bộ (chạy xe) dọc bờ, cùng thời gian."""
+    while True:
+        d, x, h = random.choice([(3, 4, 5), (4, 3, 5), (6, 8, 10), (8, 6, 10)])
+        v1, v2 = random.choice([2, 3, 4, 5]), random.choice([6, 7, 8, 9, 10, 12, 14, 15])
+        if v1 != v2 and (h * v2) % v1 == 0 and v1 < v2:
+            y = h * v2 // v1
+            if y <= 30:
+                break
+    L = x + y
+    g = math.gcd(v1, v2)
+    pt, kia = _giai_canh6(d, L, v1 // g, v2 // g, x)
+    dan = (r"Một trạm quan sát ở vị trí $A$ trên hồ cách bờ hồ thẳng $%d$ km, $B$ là điểm trên bờ gần $A$ nhất. Vị trí $C$ trên bờ cách $B$ $%d$ km. "
+           r"Cùng một lúc, bác Tâm chèo thuyền thẳng từ $A$ đến điểm $M$ trên đoạn $BC$ với tốc độ $%d$ km/h, anh Hải đạp xe từ $C$ dọc bờ đến $M$ "
+           r"với tốc độ $%d$ km/h, và hai người đến $M$ cùng lúc." % (d, L, v1, v2))
+    hoi = r" Điểm $M$ cách $B$ bao nhiêu ki-lô-mét?"
+    nh = _nhieu6(str(x), [(str(y), 7), (str(h), 7), (_xx6((L * L - d * d) / (2.0 * L), 1), 8)], lambda t: str(x + t))
+    return dict(dan=dan, mc=hoi, sa=hoi, kq=x, nh=nh, dv=" km",
+                giai=r"Đặt $BM = x$ (km), $0 \le x \le %d$. Tam giác $ABM$ vuông tại $B$ nên $AM = \sqrt{x^2 + %d}$ và $CM = %d - x$." % (L, d * d, L)
+                     + _XD6 + r"Hai người đi hết thời gian như nhau: $\dfrac{\sqrt{x^2 + %d}}{%d} = \dfrac{%d - x}{%d}$." % (d * d, v1, L, v2)
+                     + _XD6 + r"Bình phương hai vế, thu gọn: $%s = 0 \Leftrightarrow x = %d$ (nhận) hoặc $x = %s$ (loại)." % (pt, x, kia)
+                     + _XD6 + r"Vậy $M$ cách $B$ $%d$ km." % x)
+
+
+def _de_diem_tren_canh6():
+    """Hình chữ nhật ABCD, M trên AD, BM = k.MD: tính AM."""
+    while True:
+        a, x, h = random.choice([(3, 4, 5), (4, 3, 5), (6, 8, 10), (8, 6, 10), (12, 5, 13), (5, 12, 13), (12, 9, 15), (9, 12, 15), (8, 15, 17)])
+        k = random.choice([2, 3, 5])
+        if h % k == 0:
+            break
+    y = h // k
+    L = x + y
+    pt, kia = _giai_canh6(a, L, k, 1, x)
+    hinh = (r"\begin{tikzpicture}[scale=0.8]\draw[thick] (0,0) -- (0,2) -- (4,2) -- (4,0) -- cycle;\draw[thick] (0,2) -- (2.6,0);"
+            r"\node[below] at (0,0) {$A$};\node[above] at (0,2) {$B$};\node[above] at (4,2) {$C$};\node[below] at (4,0) {$D$};"
+            r"\node[below] at (2.6,0) {$M$};\end{tikzpicture}")
+    nh = _nhieu6(str(x), [(str(y), 7), (str(h), 7), (_xx6((L * L - a * a) / (2.0 * L), 1), 8)], lambda t: str(x + t))
+    hoi = r" Tính độ dài đoạn $AM$ (đơn vị: xăng-ti-mét)."
+    return dict(dan=r"Cho hình chữ nhật $ABCD$ có $AB = %d$ cm, $AD = %d$ cm. Điểm $M$ nằm trên cạnh $AD$ sao cho $BM = %d MD$." % (a, L, k),
+                mc=r" Độ dài đoạn $AM$ là", sa=hoi, kq=x, nh=nh, dv=" cm", hinh=hinh,
+                giai=r"Đặt $AM = x$ (cm), $0 \le x \le %d$. Tam giác $ABM$ vuông tại $A$ nên $BM = \sqrt{x^2 + %d}$; $MD = %d - x$." % (L, a * a, L)
+                     + _XD6 + r"Ta có $\sqrt{x^2 + %d} = %d\left(%d - x\right)$." % (a * a, k, L)
+                     + _XD6 + r"Bình phương hai vế, thu gọn: $%s = 0 \Leftrightarrow x = %d$ (nhận) hoặc $x = %s$ (loại)." % (pt, x, kia)
+                     + _XD6 + r"Vậy $AM = %d$ cm." % x)
+
+
+def L10_C6_B18_TH105_MC_C_01(socau, dang=1):
+    r"""Bài toán hai người đến cùng lúc, dẫn đến phương trình chứa căn (luyện tập thêm, mức VD)."""
+    return _ra6(socau, _de_chung_toi6, "MC")
+
+
+def L10_C6_B18_TH105_SA_C_01(socau):
+    r"""Trả lời ngắn - bài toán hai người đến cùng lúc (cặp với MC_C_01)."""
+    return _ra6(socau, _de_chung_toi6, "SA")
+
+
+def L10_C6_B18_TH105_MC_C_02(socau, dang=1):
+    r"""Điểm trên cạnh hình chữ nhật, dẫn đến phương trình chứa căn (luyện tập thêm, mức VD)."""
+    return _ra6(socau, _de_diem_tren_canh6, "MC")
+
+
+def L10_C6_B18_TH105_SA_C_02(socau):
+    r"""Trả lời ngắn - điểm trên cạnh hình chữ nhật (cặp với MC_C_02)."""
+    return _ra6(socau, _de_diem_tren_canh6, "SA")
+
+
 # ----------------------------------------------------------------------
 # LÀM SẠCH LATEX (14/12/2026): nhiều hàm cũ in "1x", "x - 0", "x^2 + 0",
 # "+ -3", "0x". Gói mọi hàm L10_C6_* để chuỗi trả về luôn gọn, đúng toán học.
@@ -6919,6 +8025,52 @@ CACH_HOI = [
      r"Tính @1.",
      r"Hỏi @1 bằng bao nhiêu?",
      r"Xác định giá trị của @1."],
+    # ----- 31/12/2026: các dạng bổ sung theo SGK, SBT -----
+    [r"Tập giá trị của hàm số có bao nhiêu phần tử?",
+     r"Có bao nhiêu phần tử trong tập giá trị của hàm số?",
+     r"Số phần tử của tập giá trị của hàm số bằng bao nhiêu?"],
+    [r"Kết quả của phép tính @1 là",
+     r"Khi đó @1 bằng",
+     r"Từ biểu đồ suy ra @1 bằng"],
+    [r"Phương trình của parabol là",
+     r"Parabol đó có phương trình là",
+     r"Khi đó phương trình của parabol là"],
+    [r"Bóng chạm đất sau bao nhiêu giây kể từ lúc tung?",
+     r"Kể từ lúc tung, sau bao nhiêu giây thì bóng chạm đất?",
+     r"Hỏi sau khi được tung bao nhiêu giây thì bóng chạm đất?"],
+    [r"Tất cả các giá trị của @1 để",
+     r"Các giá trị của @1 để",
+     r"Những giá trị của @1 để"],
+    [r"Có bao nhiêu số nguyên @1 thuộc đoạn @2 để",
+     r"Trong đoạn @2 có bao nhiêu số nguyên @1 để",
+     r"Hỏi có bao nhiêu số nguyên @1 trong đoạn @2 để"],
+    [r"Có bao nhiêu số nguyên @1 để",
+     r"Có tất cả bao nhiêu số nguyên @1 để",
+     r"Hỏi có bao nhiêu số nguyên @1 để"],
+    [r"Tập xác định của hàm số @1 có bao nhiêu số nguyên?",
+     r"Có bao nhiêu số nguyên thuộc tập xác định của hàm số @1?",
+     r"Trong tập xác định của hàm số @1 có tất cả bao nhiêu số nguyên?"],
+    [r"Tất cả các giá trị của @1 là",
+     r"Các giá trị của @1 là",
+     r"Khi đó tất cả các giá trị của @1 là"],
+    [r"Giá trị lớn nhất của @1 bằng bao nhiêu?",
+     r"Tìm giá trị lớn nhất của @1.",
+     r"Hỏi @1 lớn nhất bằng bao nhiêu?"],
+    [r"Độ cao lớn hơn @1 m khi và chỉ khi",
+     r"Điều kiện để độ cao lớn hơn @1 m là",
+     r"Độ cao vượt quá @1 m khi và chỉ khi"],
+    [r"Phần quỹ đạo có độ cao lớn hơn @1 m trải dài bao nhiêu mét theo phương ngang?",
+     r"Theo phương ngang, phần quỹ đạo cao hơn @1 m dài bao nhiêu mét?",
+     r"Hỏi phần quỹ đạo có độ cao trên @1 m kéo dài bao nhiêu mét theo phương ngang?"],
+    [r"Điểm @1 cách @2 bao nhiêu ki-lô-mét?",
+     r"Tính khoảng cách từ @1 đến @2 (đơn vị: ki-lô-mét).",
+     r"Hỏi khoảng cách từ @1 đến @2 là bao nhiêu ki-lô-mét?"],
+    [r"Độ dài đoạn @1 là",
+     r"Đoạn @1 có độ dài là",
+     r"Khi đó độ dài đoạn @1 là"],
+    [r"Tính độ dài đoạn @1 (đơn vị: xăng-ti-mét).",
+     r"Đoạn @1 dài bao nhiêu xăng-ti-mét?",
+     r"Độ dài đoạn @1 bằng bao nhiêu xăng-ti-mét?"],
 ]
 
 BOI_CANH = [

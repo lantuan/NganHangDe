@@ -228,7 +228,7 @@
 <div class="max-w-[1200px] mx-auto px-margin-mobile md:px-margin-desktop relative z-10 text-center">
 <span class="inline-block px-4 py-1.5 bg-primary-fixed text-on-primary-fixed rounded-full text-label-md font-bold mb-6">Đề chuẩn chương trình · AI dẫn đường</span>
 <h2 class="font-display-lg tieu-de-vu-tru text-[34px] leading-tight sm:text-display-lg text-on-surface max-w-3xl mx-auto mb-6">
-Ngân Hàng <em>Đề AI</em>
+Ngân Hàng <em>{{ "Bank" if request and (request.query_params.get("lang") or request.cookies.get("lang")) == "en" else "Đề AI" }}</em>
 </h2>
 <p class="font-body-lg text-body-lg text-on-surface-variant mb-10 max-w-2xl mx-auto" style="text-wrap:balance">
                     Luyện đề Toán bám đúng chương trình. Đề và đáp án lấy từ ngân hàng câu hỏi soạn sẵn, AI đồng hành hướng dẫn em từng&nbsp;bước.

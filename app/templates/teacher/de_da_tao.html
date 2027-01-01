@@ -115,7 +115,7 @@ Chưa có đề nào. <a class="text-primary-container font-semibold" href="/gv/
 <p id="giao-loi" class="text-error mb-stack-sm"></p>
 <div class="text-right">
 <button type="button" id="giao-huy" class="px-stack-lg py-stack-sm mr-stack-sm border border-outline-variant rounded-full">Huỷ</button>
-<button type="button" id="giao-ok" class="px-stack-lg py-stack-sm bg-primary-container text-on-primary rounded-full">Giao</button>
+<button type="button" id="giao-ok" class="px-stack-lg py-stack-sm bg-primary-container text-on-primary rounded-full">{{ "Assign" if request and (request.query_params.get("lang") or request.cookies.get("lang")) == "en" else "Giao" }}</button>
 </div></div></div>
 <script src="/static/js/giai_thich.js?v=20261231a"></script>
 <script>
