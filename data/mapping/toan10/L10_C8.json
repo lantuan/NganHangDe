@@ -59,21 +59,22 @@
     "id": "L10_C8_B23_VD130_MC_A",
     "content": "Vận dụng được quy tắc cộng và quy tắc nhân trong một số tình huống thực tiễn.",
     "Loai": "Trắc nghiệm nhiều lựa chọn",
-    "Dang": "Bài toán đếm thực tiễn dùng quy tắc cộng và nhân"
+    "Dang": "Bài toán đếm thực tiễn dùng quy tắc cộng và nhân",
+    "ghi_chu": "_02 mat khau, ma so, so dien thoai, nhan ghe; CLAUDE THEM 01/01/2027 - co Lan duyet bang dang doi chieu SGK, SBT 01/01/2027; ID, ma loi do Claude dat, co Lan kiem tra lai"
   },
   {
     "id": "L10_C8_B23_VD130_MC_B",
     "content": "Vận dụng được quy tắc cộng và quy tắc nhân trong một số tình huống thực tiễn.",
     "Loai": "Trắc nghiệm nhiều lựa chọn",
-    "Dang": "Đếm số có ba chữ số khác nhau thoả mãn điều kiện về chữ số tận cùng (chia hết cho 5, chẵn, lẻ)",
-    "ghi_chu": "CLAUDE THEM 29/09/2026 - dang rut tu tep D12.py (SGK cu) cua co Lan, co Lan duyet lai noi dung yeu cau can dat"
+    "Dang": "Đếm số tự nhiên có các chữ số khác nhau thoả mãn điều kiện về chữ số (chia hết cho 3, 5, 9, chẵn, lẻ, trong một khoảng)",
+    "ghi_chu": "CLAUDE THEM 29/09/2026 - dang rut tu tep D12.py (SGK cu) cua co Lan, co Lan duyet lai noi dung yeu cau can dat; _02 tong chu so chia het cho 3, 9; _03 trong mot khoang, chia het cho 5, chan; CLAUDE THEM 01/01/2027 - co Lan duyet bang dang doi chieu SGK, SBT 01/01/2027; ID, ma loi do Claude dat, co Lan kiem tra lai"
   },
   {
     "id": "L10_C8_B23_VD130_SA_A",
     "content": "Vận dụng được quy tắc cộng và quy tắc nhân trong một số tình huống thực tiễn.",
     "Loai": "Trả lời ngắn",
     "Dang": "Bài toán đếm thực tiễn dùng quy tắc cộng và nhân",
-    "ghi_chu": "CLAUDE THEM 28/09/2026 - co Lan kiem tra lai ID va mo ta"
+    "ghi_chu": "CLAUDE THEM 28/09/2026 - co Lan kiem tra lai ID va mo ta; _02 mat khau, ma so, so dien thoai, nhan ghe; CLAUDE THEM 01/01/2027 - co Lan duyet bang dang doi chieu SGK, SBT 01/01/2027; ID, ma loi do Claude dat, co Lan kiem tra lai"
   },
   {
     "id": "L10_C8_B23_VD130_SA_B",
@@ -87,6 +88,20 @@
     "content": "Vận dụng được quy tắc cộng và quy tắc nhân trong một số tình huống thực tiễn.",
     "Loai": "Tự luận",
     "Dang": "Bài toán đếm có nội dung thực tiễn"
+  },
+  {
+    "id": "L10_C8_B23_VD130_MC_C",
+    "content": "Vận dụng được quy tắc cộng và quy tắc nhân trong một số tình huống thực tiễn.",
+    "Loai": "Trắc nghiệm nhiều lựa chọn",
+    "Dang": "Đếm khi hai phương án có phần chung: cộng rồi bớt phần được đếm hai lần",
+    "ghi_chu": "CLAUDE THEM 01/01/2027 - co Lan duyet bang dang doi chieu SGK, SBT 01/01/2027; ID, ma loi do Claude dat, co Lan kiem tra lai"
+  },
+  {
+    "id": "L10_C8_B23_VD130_SA_C",
+    "content": "Vận dụng được quy tắc cộng và quy tắc nhân trong một số tình huống thực tiễn.",
+    "Loai": "Trả lời ngắn",
+    "Dang": "Đếm khi hai phương án có phần chung: cộng rồi bớt phần được đếm hai lần",
+    "ghi_chu": "CLAUDE THEM 01/01/2027 - co Lan duyet bang dang doi chieu SGK, SBT 01/01/2027; ID, ma loi do Claude dat, co Lan kiem tra lai"
   },
   {
     "id": "L10_C8_B24_NB131_MC_A",
@@ -124,6 +139,22 @@
     "content": "Tính được số các hoán vị, chỉnh hợp, tổ hợp bằng công thức.",
     "Loai": "Trả lời ngắn",
     "Dang": "Giá trị của biểu thức chứa hoán vị, chỉnh hợp, tổ hợp"
+  },
+  {
+    "id": "L10_C8_B24_TH134_MC_C",
+    "content": "Tính được số các hoán vị, chỉnh hợp, tổ hợp bằng công thức.",
+    "Loai": "Trắc nghiệm nhiều lựa chọn",
+    "Dang": "Tìm n từ đẳng thức chứa chỉnh hợp, tổ hợp - luyện tập thêm",
+    "ghi_chu": "LUYEN TAP THEM - khong co trong yeu cau can dat; CLAUDE THEM 01/01/2027 - co Lan duyet bang dang doi chieu SGK, SBT 01/01/2027; ID, ma loi do Claude dat, co Lan kiem tra lai",
+    "ngoai_yccd": true
+  },
+  {
+    "id": "L10_C8_B24_TH134_SA_C",
+    "content": "Tính được số các hoán vị, chỉnh hợp, tổ hợp bằng công thức.",
+    "Loai": "Trả lời ngắn",
+    "Dang": "Tìm n từ đẳng thức chứa chỉnh hợp, tổ hợp - luyện tập thêm",
+    "ghi_chu": "LUYEN TAP THEM - khong co trong yeu cau can dat; CLAUDE THEM 01/01/2027 - co Lan duyet bang dang doi chieu SGK, SBT 01/01/2027; ID, ma loi do Claude dat, co Lan kiem tra lai",
+    "ngoai_yccd": true
   },
   {
     "id": "L10_C8_B24_TH135_MC_A",
@@ -174,7 +205,8 @@
     "id": "L10_C8_B24_VD138_TL_A",
     "content": "Vận dụng được kiến thức về hoán vị, chỉnh hợp, tổ hợp vào giải các bài toán đếm trong các tình huống thực tiễn.",
     "Loai": "Tự luận",
-    "Dang": "Bài toán xếp thứ tự có điều kiện ràng buộc"
+    "Dang": "Bài toán xếp thứ tự có điều kiện ràng buộc",
+    "ghi_chu": "_02 hai nhom: lien nhau, khong canh nhau, hai dau cung nhom; CLAUDE THEM 01/01/2027 - co Lan duyet bang dang doi chieu SGK, SBT 01/01/2027; ID, ma loi do Claude dat, co Lan kiem tra lai"
   },
   {
     "id": "L10_C8_B24_VD138_TL_B",
@@ -184,10 +216,111 @@
     "ghi_chu": "CLAUDE THEM 29/09/2026 - dang rut tu tep D12.py (SGK cu) cua co Lan, co Lan duyet lai noi dung yeu cau can dat"
   },
   {
+    "id": "L10_C8_B24_VD138_MC_C",
+    "content": "Vận dụng được kiến thức về hoán vị, chỉnh hợp, tổ hợp vào giải các bài toán đếm trong các tình huống thực tiễn.",
+    "Loai": "Trắc nghiệm nhiều lựa chọn",
+    "Dang": "Chọn nhóm có đủ đại diện ba loại, có ít nhất hai hoặc nhiều nhất hai phần tử của một loại",
+    "ghi_chu": "CLAUDE THEM 01/01/2027 - co Lan duyet bang dang doi chieu SGK, SBT 01/01/2027; ID, ma loi do Claude dat, co Lan kiem tra lai"
+  },
+  {
+    "id": "L10_C8_B24_VD138_SA_C",
+    "content": "Vận dụng được kiến thức về hoán vị, chỉnh hợp, tổ hợp vào giải các bài toán đếm trong các tình huống thực tiễn.",
+    "Loai": "Trả lời ngắn",
+    "Dang": "Chọn nhóm có đủ đại diện ba loại, có ít nhất hai hoặc nhiều nhất hai phần tử của một loại",
+    "ghi_chu": "CLAUDE THEM 01/01/2027 - co Lan duyet bang dang doi chieu SGK, SBT 01/01/2027; ID, ma loi do Claude dat, co Lan kiem tra lai"
+  },
+  {
+    "id": "L10_C8_B24_VD138_MC_D",
+    "content": "Vận dụng được kiến thức về hoán vị, chỉnh hợp, tổ hợp vào giải các bài toán đếm trong các tình huống thực tiễn.",
+    "Loai": "Trắc nghiệm nhiều lựa chọn",
+    "Dang": "Công việc gồm nhiều công đoạn, mỗi công đoạn dùng tổ hợp, chỉnh hợp hoặc hoán vị",
+    "ghi_chu": "CLAUDE THEM 01/01/2027 - co Lan duyet bang dang doi chieu SGK, SBT 01/01/2027; ID, ma loi do Claude dat, co Lan kiem tra lai"
+  },
+  {
+    "id": "L10_C8_B24_VD138_SA_D",
+    "content": "Vận dụng được kiến thức về hoán vị, chỉnh hợp, tổ hợp vào giải các bài toán đếm trong các tình huống thực tiễn.",
+    "Loai": "Trả lời ngắn",
+    "Dang": "Công việc gồm nhiều công đoạn, mỗi công đoạn dùng tổ hợp, chỉnh hợp hoặc hoán vị",
+    "ghi_chu": "CLAUDE THEM 01/01/2027 - co Lan duyet bang dang doi chieu SGK, SBT 01/01/2027; ID, ma loi do Claude dat, co Lan kiem tra lai"
+  },
+  {
+    "id": "L10_C8_B24_VD138_MC_E",
+    "content": "Vận dụng được kiến thức về hoán vị, chỉnh hợp, tổ hợp vào giải các bài toán đếm trong các tình huống thực tiễn.",
+    "Loai": "Trắc nghiệm nhiều lựa chọn",
+    "Dang": "Xếp thành hàng theo nhóm: xen kẽ, liền nhau, từng cặp cạnh nhau, hai đầu cùng nhóm",
+    "ghi_chu": "CLAUDE THEM 01/01/2027 - co Lan duyet bang dang doi chieu SGK, SBT 01/01/2027; ID, ma loi do Claude dat, co Lan kiem tra lai"
+  },
+  {
+    "id": "L10_C8_B24_VD138_SA_E",
+    "content": "Vận dụng được kiến thức về hoán vị, chỉnh hợp, tổ hợp vào giải các bài toán đếm trong các tình huống thực tiễn.",
+    "Loai": "Trả lời ngắn",
+    "Dang": "Xếp thành hàng theo nhóm: xen kẽ, liền nhau, từng cặp cạnh nhau, hai đầu cùng nhóm",
+    "ghi_chu": "CLAUDE THEM 01/01/2027 - co Lan duyet bang dang doi chieu SGK, SBT 01/01/2027; ID, ma loi do Claude dat, co Lan kiem tra lai"
+  },
+  {
+    "id": "L10_C8_B24_VD138_MC_F",
+    "content": "Vận dụng được kiến thức về hoán vị, chỉnh hợp, tổ hợp vào giải các bài toán đếm trong các tình huống thực tiễn.",
+    "Loai": "Trắc nghiệm nhiều lựa chọn",
+    "Dang": "Xếp vào chỗ, giao việc có điều kiện cho một số phần tử",
+    "ghi_chu": "CLAUDE THEM 01/01/2027 - co Lan duyet bang dang doi chieu SGK, SBT 01/01/2027; ID, ma loi do Claude dat, co Lan kiem tra lai"
+  },
+  {
+    "id": "L10_C8_B24_VD138_SA_F",
+    "content": "Vận dụng được kiến thức về hoán vị, chỉnh hợp, tổ hợp vào giải các bài toán đếm trong các tình huống thực tiễn.",
+    "Loai": "Trả lời ngắn",
+    "Dang": "Xếp vào chỗ, giao việc có điều kiện cho một số phần tử",
+    "ghi_chu": "CLAUDE THEM 01/01/2027 - co Lan duyet bang dang doi chieu SGK, SBT 01/01/2027; ID, ma loi do Claude dat, co Lan kiem tra lai"
+  },
+  {
+    "id": "L10_C8_B24_VD138_MC_G",
+    "content": "Vận dụng được kiến thức về hoán vị, chỉnh hợp, tổ hợp vào giải các bài toán đếm trong các tình huống thực tiễn.",
+    "Loai": "Trắc nghiệm nhiều lựa chọn",
+    "Dang": "Chọn xong chỉ còn một cách xếp (tăng dần, giảm dần, từ thấp đến cao)",
+    "ghi_chu": "CLAUDE THEM 01/01/2027 - co Lan duyet bang dang doi chieu SGK, SBT 01/01/2027; ID, ma loi do Claude dat, co Lan kiem tra lai"
+  },
+  {
+    "id": "L10_C8_B24_VD138_SA_G",
+    "content": "Vận dụng được kiến thức về hoán vị, chỉnh hợp, tổ hợp vào giải các bài toán đếm trong các tình huống thực tiễn.",
+    "Loai": "Trả lời ngắn",
+    "Dang": "Chọn xong chỉ còn một cách xếp (tăng dần, giảm dần, từ thấp đến cao)",
+    "ghi_chu": "CLAUDE THEM 01/01/2027 - co Lan duyet bang dang doi chieu SGK, SBT 01/01/2027; ID, ma loi do Claude dat, co Lan kiem tra lai"
+  },
+  {
+    "id": "L10_C8_B24_VD138_MC_H",
+    "content": "Vận dụng được kiến thức về hoán vị, chỉnh hợp, tổ hợp vào giải các bài toán đếm trong các tình huống thực tiễn.",
+    "Loai": "Trắc nghiệm nhiều lựa chọn",
+    "Dang": "Biết kết quả đếm (số trận đấu, số cái bắt tay, số tam giác), tìm số phần tử",
+    "ghi_chu": "CLAUDE THEM 01/01/2027 - co Lan duyet bang dang doi chieu SGK, SBT 01/01/2027; ID, ma loi do Claude dat, co Lan kiem tra lai"
+  },
+  {
+    "id": "L10_C8_B24_VD138_SA_H",
+    "content": "Vận dụng được kiến thức về hoán vị, chỉnh hợp, tổ hợp vào giải các bài toán đếm trong các tình huống thực tiễn.",
+    "Loai": "Trả lời ngắn",
+    "Dang": "Biết kết quả đếm (số trận đấu, số cái bắt tay, số tam giác), tìm số phần tử",
+    "ghi_chu": "CLAUDE THEM 01/01/2027 - co Lan duyet bang dang doi chieu SGK, SBT 01/01/2027; ID, ma loi do Claude dat, co Lan kiem tra lai"
+  },
+  {
+    "id": "L10_C8_B24_VD138_MC_I",
+    "content": "Vận dụng được kiến thức về hoán vị, chỉnh hợp, tổ hợp vào giải các bài toán đếm trong các tình huống thực tiễn.",
+    "Loai": "Trắc nghiệm nhiều lựa chọn",
+    "Dang": "Sắp thứ tự có phần tử giống nhau - luyện tập thêm",
+    "ghi_chu": "LUYEN TAP THEM - khong co trong yeu cau can dat; CLAUDE THEM 01/01/2027 - co Lan duyet bang dang doi chieu SGK, SBT 01/01/2027; ID, ma loi do Claude dat, co Lan kiem tra lai",
+    "ngoai_yccd": true
+  },
+  {
+    "id": "L10_C8_B24_VD138_SA_I",
+    "content": "Vận dụng được kiến thức về hoán vị, chỉnh hợp, tổ hợp vào giải các bài toán đếm trong các tình huống thực tiễn.",
+    "Loai": "Trả lời ngắn",
+    "Dang": "Sắp thứ tự có phần tử giống nhau - luyện tập thêm",
+    "ghi_chu": "LUYEN TAP THEM - khong co trong yeu cau can dat; CLAUDE THEM 01/01/2027 - co Lan duyet bang dang doi chieu SGK, SBT 01/01/2027; ID, ma loi do Claude dat, co Lan kiem tra lai",
+    "ngoai_yccd": true
+  },
+  {
     "id": "L10_C8_B25_TH139_MC_A",
     "content": "Khai triển được nhị thức Newton (a + b)^n với số mũ n = 4.",
     "Loai": "Trắc nghiệm nhiều lựa chọn",
-    "Dang": "Khai triển nhị thức Newton với n = 4"
+    "Dang": "Khai triển nhị thức Newton với n = 4",
+    "ghi_chu": "_02 hai bien x, y; CLAUDE THEM 01/01/2027 - co Lan duyet bang dang doi chieu SGK, SBT 01/01/2027; ID, ma loi do Claude dat, co Lan kiem tra lai"
   },
   {
     "id": "L10_C8_B25_TH139_MC_B",
@@ -200,38 +333,90 @@
     "id": "L10_C8_B25_TH139_SA_A",
     "content": "Khai triển được nhị thức Newton (a + b)^n với số mũ n = 4.",
     "Loai": "Trả lời ngắn",
-    "Dang": "Hệ số trong khai triển với n = 4"
+    "Dang": "Hệ số trong khai triển với n = 4",
+    "ghi_chu": "_02 hai bien x, y; CLAUDE THEM 01/01/2027 - co Lan duyet bang dang doi chieu SGK, SBT 01/01/2027; ID, ma loi do Claude dat, co Lan kiem tra lai"
   },
   {
     "id": "L10_C8_B25_TH140_MC_A",
     "content": "Khai triển được nhị thức Newton (a + b)^n với số mũ n = 5.",
     "Loai": "Trắc nghiệm nhiều lựa chọn",
-    "Dang": "Khai triển nhị thức Newton với n = 5"
+    "Dang": "Khai triển nhị thức Newton với n = 5",
+    "ghi_chu": "_02 hai bien x, y; CLAUDE THEM 01/01/2027 - co Lan duyet bang dang doi chieu SGK, SBT 01/01/2027; ID, ma loi do Claude dat, co Lan kiem tra lai"
   },
   {
     "id": "L10_C8_B25_TH140_SA_A",
     "content": "Khai triển được nhị thức Newton (a + b)^n với số mũ n = 5.",
     "Loai": "Trả lời ngắn",
-    "Dang": "Hệ số trong khai triển với n = 5"
+    "Dang": "Hệ số trong khai triển với n = 5",
+    "ghi_chu": "_02 hai bien x, y; CLAUDE THEM 01/01/2027 - co Lan duyet bang dang doi chieu SGK, SBT 01/01/2027; ID, ma loi do Claude dat, co Lan kiem tra lai"
   },
   {
     "id": "L10_C8_B25_VD141_MC_A",
     "content": "Tìm được hệ số của x^k trong khai triển nhị thức Newton (a + b)^n.",
     "Loai": "Trắc nghiệm nhiều lựa chọn",
-    "Dang": "Tìm hệ số, tổng các hệ số trong khai triển nhị thức Newton"
+    "Dang": "Tìm hệ số, tổng các hệ số trong khai triển nhị thức Newton",
+    "ghi_chu": "_02 x^p + c/x^q, so hang khong chua x; _03 so hang thu k, so sanh he so, he so lon nhat; CLAUDE THEM 01/01/2027 - co Lan duyet bang dang doi chieu SGK, SBT 01/01/2027; ID, ma loi do Claude dat, co Lan kiem tra lai"
   },
   {
     "id": "L10_C8_B25_VD141_SA_A",
     "content": "Tìm được hệ số của x^k trong khai triển nhị thức Newton (a + b)^n.",
     "Loai": "Trả lời ngắn",
-    "Dang": "Tìm hệ số, tổng các hệ số trong khai triển nhị thức Newton"
+    "Dang": "Tìm hệ số, tổng các hệ số trong khai triển nhị thức Newton",
+    "ghi_chu": "_02 x^p + c/x^q, so hang khong chua x; _03 so hang thu k, so sanh he so, he so lon nhat; CLAUDE THEM 01/01/2027 - co Lan duyet bang dang doi chieu SGK, SBT 01/01/2027; ID, ma loi do Claude dat, co Lan kiem tra lai"
   },
   {
     "id": "L10_C8_B25_VD141_TL_A",
     "content": "Tìm được hệ số của x^k trong khai triển nhị thức Newton (a + b)^n.",
     "Loai": "Tự luận",
-    "Dang": "Khai triển nhị thức Newton và các hệ số",
-    "ghi_chu": "CLAUDE THEM 28/09/2026 - co Lan kiem tra lai ID va mo ta"
+    "Dang": "Khai triển nhị thức Newton, các hệ số và tính gần đúng",
+    "ghi_chu": "CLAUDE THEM 28/09/2026 - co Lan kiem tra lai ID va mo ta; _02 tinh gan dung, sai so tuyet doi, uoc tinh; CLAUDE THEM 01/01/2027 - co Lan duyet bang dang doi chieu SGK, SBT 01/01/2027; ID, ma loi do Claude dat, co Lan kiem tra lai"
+  },
+  {
+    "id": "L10_C8_B25_VD141_MC_B",
+    "content": "Tìm được hệ số của x^k trong khai triển nhị thức Newton (a + b)^n.",
+    "Loai": "Trắc nghiệm nhiều lựa chọn",
+    "Dang": "Tổng, hiệu hai khai triển; luỹ thừa của biểu thức chứa căn bậc hai",
+    "ghi_chu": "CLAUDE THEM 01/01/2027 - co Lan duyet bang dang doi chieu SGK, SBT 01/01/2027; ID, ma loi do Claude dat, co Lan kiem tra lai"
+  },
+  {
+    "id": "L10_C8_B25_VD141_SA_B",
+    "content": "Tìm được hệ số của x^k trong khai triển nhị thức Newton (a + b)^n.",
+    "Loai": "Trả lời ngắn",
+    "Dang": "Tổng, hiệu hai khai triển; luỹ thừa của biểu thức chứa căn bậc hai",
+    "ghi_chu": "CLAUDE THEM 01/01/2027 - co Lan duyet bang dang doi chieu SGK, SBT 01/01/2027; ID, ma loi do Claude dat, co Lan kiem tra lai"
+  },
+  {
+    "id": "L10_C8_B25_VD141_MC_C",
+    "content": "Tìm được hệ số của x^k trong khai triển nhị thức Newton (a + b)^n.",
+    "Loai": "Trắc nghiệm nhiều lựa chọn",
+    "Dang": "Dùng các số hạng đầu của khai triển để tính gần đúng, ước tính",
+    "ghi_chu": "CLAUDE THEM 01/01/2027 - co Lan duyet bang dang doi chieu SGK, SBT 01/01/2027; ID, ma loi do Claude dat, co Lan kiem tra lai"
+  },
+  {
+    "id": "L10_C8_B25_VD141_SA_C",
+    "content": "Tìm được hệ số của x^k trong khai triển nhị thức Newton (a + b)^n.",
+    "Loai": "Trả lời ngắn",
+    "Dang": "Dùng các số hạng đầu của khai triển để tính gần đúng, ước tính",
+    "ghi_chu": "CLAUDE THEM 01/01/2027 - co Lan duyet bang dang doi chieu SGK, SBT 01/01/2027; ID, ma loi do Claude dat, co Lan kiem tra lai"
+  },
+  {
+    "id": "L10_C8_VD130_VD138_TL_A",
+    "content": "Vận dụng được quy tắc cộng và quy tắc nhân trong một số tình huống thực tiễn. | Vận dụng được kiến thức về hoán vị, chỉnh hợp, tổ hợp vào giải các bài toán đếm trong các tình huống thực tiễn.",
+    "Loai": "Tự luận",
+    "Dang": "Đếm bằng quy tắc cộng, quy tắc nhân (a); đếm bằng chỉnh hợp, tổ hợp có điều kiện (b)",
+    "cac_y": [
+      {
+        "y": "a",
+        "curriculum_id": "L10_C8_B23_VD130",
+        "muc_do": "VD"
+      },
+      {
+        "y": "b",
+        "curriculum_id": "L10_C8_B24_VD138",
+        "muc_do": "VD"
+      }
+    ],
+    "ghi_chu": "_01 chon nguoi, do vat; _02 lap so; tu luan hai y hai don vi kien thuc cung chuong; CLAUDE THEM 01/01/2027 - co Lan duyet bang dang doi chieu SGK, SBT 01/01/2027; ID, ma loi do Claude dat, co Lan kiem tra lai"
   },
   {
     "id": "L10_C8_TF_A",
@@ -244,5 +429,12 @@
     "content": "Đại số tổ hợp",
     "Loai": "Đúng sai",
     "Dang": "Nhị thức Newton"
+  },
+  {
+    "id": "L10_C8_TF_C",
+    "content": "Đại số tổ hợp",
+    "Loai": "Đúng sai",
+    "Dang": "Lập số tự nhiên từ các chữ số cho trước",
+    "ghi_chu": "CLAUDE THEM 01/01/2027 - co Lan duyet bang dang doi chieu SGK, SBT 01/01/2027; ID, ma loi do Claude dat, co Lan kiem tra lai"
   }
 ]

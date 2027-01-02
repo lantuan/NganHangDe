@@ -46,7 +46,7 @@ from app.services.grade_photo_service import cham_bai_bang_anh, GradePhotoError
 from app.services.latex_service import save_tex_file
 from app.services.pdf_service import compile_pdf, PdfCompileError, EXPORTS_DIR_EN
 from app.services.exam_assembler_service import (duong_dapan_en, duong_tex_en, bien_dich_pdf_tieng_anh,
-                                                 bien_dich_pdf_de_hoc_sinh)
+                                                 bien_dich_pdf_de_hoc_sinh, bien_dich_pdf_nen)
 from app.services.i18n_service import lay_ngon_ngu, luu_y_pham_vi_tieng_anh, chuong_co_ban_tieng_anh
 
 
@@ -334,7 +334,7 @@ class GenerateExamAutoRequest(BaseModel):
 
 def _bien_dich_nen_de_hoc_sinh(tex_path) -> None:
     import threading
-    threading.Thread(target=bien_dich_pdf_de_hoc_sinh, args=(tex_path,), daemon=True,
+    threading.Thread(target=bien_dich_pdf_nen, args=(tex_path,), daemon=True,
                      name="bien_dich_de_hs").start()
 
 

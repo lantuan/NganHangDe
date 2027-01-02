@@ -26,7 +26,7 @@ Khac bieu mau "Tao de nhanh" cua hoc sinh o 3 diem:
 import uuid
 from urllib.parse import quote
 
-from fastapi import APIRouter, Request, Form
+from fastapi import APIRouter, BackgroundTasks, Request, Form
 from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import RedirectResponse, HTMLResponse, JSONResponse
 from fastapi.templating import Jinja2Templates
@@ -242,12 +242,14 @@ async def ra_de_submit(
 
 
 @router.get("/gv/de-da-tao", response_class=HTMLResponse)
-def de_da_tao(request: Request):
+def de_da_tao(request: Request, viec_nen: BackgroundTasks):
     user = get_current_user(request)
     chan = yeu_cau_giao_vien(request, user)
     if chan is not None:
         return chan
 
+    # De da mat het tep: danh sach khong hien nua, con dong trong Supabase xoa o nen sau khi tra trang.
+    viec_nen.add_task(history_service.don_de_mat_tep, user.id)
     return templates.TemplateResponse(
         request=request,
         name="teacher/de_da_tao.html",

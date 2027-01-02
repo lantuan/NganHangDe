@@ -52,7 +52,7 @@ Tài khoản này chưa kết nối Google Classroom, nên đề và điểm ch�
 <table class="w-full text-left font-body-md text-body-md">
 <thead class="bg-surface-container-low">
 <tr>
-<th class="p-stack-md">Tiêu đề</th><th class="p-stack-md">Lớp</th>
+<th class="p-stack-md">Tiêu đề</th><th class="p-stack-md">Ngày giờ tạo</th><th class="p-stack-md">Lớp</th>
 <th class="p-stack-md">Phạm vi</th><th class="p-stack-md">Tải về</th>
 <th class="p-stack-md"></th>
 </tr>
@@ -61,6 +61,7 @@ Tài khoản này chưa kết nối Google Classroom, nên đề và điểm ch�
 {% for de in de_gan_day %}
 <tr class="border-t border-outline-variant" data-de-id="{{ de.id }}">
 <td class="p-stack-md">{{ (de.blueprint or {}).get("tieu_de") or "Đề không tên" }}</td>
+<td class="p-stack-md whitespace-nowrap">{{ de.tao_luc }}</td>
 <td class="p-stack-md">{{ de.lop }}</td>
 <td class="p-stack-md">{{ de.ki_thi or de.pham_vi_chuong or "—" }}</td>
 <td class="p-stack-md">

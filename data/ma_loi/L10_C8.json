@@ -758,9 +758,9 @@
    },
    "09": {
     "loai": "TD",
-    "ten": "Tìm sai $n$ từ $C_n^a = C_n^b$",
-    "mo_ta": "Lấy $n$ lệch một đơn vị.",
-    "cach_sua": "$a \\ne b$ thì $n = a + b$.",
+    "ten": "Tìm sai $n$ từ đẳng thức chứa $A_n^k$, $C_n^k$",
+    "mo_ta": "Lấy $n$ lệch một đơn vị; lấy số đối của nghiệm âm.",
+    "cach_sua": "$C_n^a = C_n^b$ với $a \\ne b$ thì $n = a + b$; nếu đưa về phương trình bậc hai thì chỉ nhận nghiệm là số tự nhiên và thay lại để thử.",
     "bai_bo_tro": [],
     "ngoai_yccd": false
    },

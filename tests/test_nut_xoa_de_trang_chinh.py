@@ -18,7 +18,7 @@ class _User:
 
 
 DE = [
-    {"id": "de-aaa", "lop": 10, "ki_thi": None, "pham_vi_chuong": "chuong_2",
+    {"id": "de-aaa", "tao_luc": "10:41 01/01/2027", "lop": 10, "ki_thi": None, "pham_vi_chuong": "chuong_2",
      "blueprint": {"tieu_de": "ĐỀ KIỂM TRA MÔN TOÁN"}},
     {"id": "de-bbb", "lop": 10, "ki_thi": "thuong_xuyen", "pham_vi_chuong": None,
      "blueprint": {"tieu_de": "Đề kiểm tra - Toán 10"}},
@@ -32,6 +32,7 @@ def client(monkeypatch):
     monkeypatch.setattr(teacher.profile_service, "lay_ho_so", lambda uid: {"ho_ten": "Lan"})
     monkeypatch.setattr(teacher.history_service, "lay_de_cua_giao_vien",
                         lambda uid, limit=None: DE)
+    monkeypatch.setattr(teacher.history_service, "don_de_mat_tep", lambda uid: 0)
     monkeypatch.setattr(teacher.classroom_service, "lay_refresh_token", lambda uid: "x")
     return TestClient(app)
 
@@ -50,6 +51,7 @@ def test_trang_chinh_co_nut_xoa_tung_de(client):
 
 def test_trang_de_da_tao_van_day_du(client, monkeypatch):
     html = client.get("/gv/de-da-tao").text
+    assert "Ngày giờ tạo" in html and "10:41 01/01/2027" in html
     assert html.count('class="nut-xoa-de') == len(DE)
     assert 'id="nut-xoa-tat-ca"' in html
     assert 'id="hop-xoa"' in html and "/gv/de-da-tao/xoa" in html

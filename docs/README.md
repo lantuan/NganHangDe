@@ -20,7 +20,7 @@ Cuộc trò chuyện mới đọc mục này trước tiên. Khi mục này khá
 | Phạm vi AI | AI không tự nghĩ ra đề, không tự tính đáp án; chỉ giảng theo tài liệu và ngân hàng của cô. Xin học lí thuyết thì hướng về làm đề rồi hỏi câu. | `07_AI_AGENTS.md`, changelog 23 và 30/10/2026 |
 | Tiếng Anh | Tiếng Việt là bản gốc, thuật ngữ Anh theo Mỹ. Ngân hàng tiếng Anh: Lớp 10, Chương 1 đến 9. Đề không có bản Anh thì để nguyên tiếng Việt, không trộn. | `28_DA_NGON_NGU.md` |
 | Menu giáo viên | Trang chính, Ra đề, Lớp, Giáo viên, Hướng dẫn, Cài đặt. Trang Thống kê cũ không còn trong menu. | `teacher/_base_gv.html` |
-| Dọn dữ liệu | Chat 10 ngày; tệp PDF, Word 10 ngày; .tex 1 ngày; hỏi đáp gia sư và lượt làm bài 30 ngày; điểm và bài giao 183 ngày. Không xoá danh sách lớp. | `scripts/cleanup_*.py` |
+| Dọn dữ liệu | Chat 10 ngày; tệp PDF, Word 10 ngày; .tex 1 ngày; hỏi đáp gia sư và lượt làm bài 30 ngày; điểm và bài giao 183 ngày. Đề giáo viên mất hết tệp thì xoá luôn khỏi Đề đã tạo, trừ đề đang giao hoặc đã có bài làm (chỉ ẩn). Không xoá danh sách lớp. | `scripts/cleanup_*.py` |
 | Chấm tự luận bằng ảnh | Chưa dùng được. Không viết trong hướng dẫn như đã có. | `chat/lam_bai.html` |
 
 Cách làm việc:

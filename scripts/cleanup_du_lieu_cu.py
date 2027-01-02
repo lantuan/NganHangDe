@@ -12,8 +12,10 @@ Thoi gian giu:
   luot_lam_bai      30 ngay  (chi can de tinh gio luot dang lam)
   gia_su_hoi_dap    30 ngay  (giao vien khong xem lai thi khong can giu)
   gia_su_luot, phan_tich_luot   3 ngay (chi can dong cua hom nay; sang ngay moi dem lai tu 0)
+  de_da_sinh/file_de cua giao vien: xoa khi moi tep cua de da bi don (co Lan 01/01/2027), tru de dang giao cho lop
+    hoac da co bai lam - xem history_service.don_de_mat_tep.
 KHONG dung vao: profiles, classroom_roster, classroom_oauth_gv, lop_giao_vien (danh sach lop, token giao vien),
-  de_da_sinh/file_de (chi la metadata nho). chat_history va classroom_coursework da co script rieng.
+  de cua hoc sinh. chat_history va classroom_coursework da co script rieng.
 """
 import datetime
 import shutil
@@ -83,7 +85,9 @@ def _don_thu_muc_bai_giao(supabase, moc: str, xoa_that: bool) -> None:
 def main(argv):
     xoa_that = "--xoa" in argv
     from app.core.supabase import supabase_admin as supabase  # noqa: E402  (service_role: khoa anon bi RLS chan)
+    from app.services.history_service import don_de_mat_tep  # noqa: E402
     kq = don_dep(supabase, xoa_that)
+    kq["de_da_sinh (de giao vien da mat tep)"] = don_de_mat_tep(xoa_that=xoa_that)
     nhan = "Da xoa" if xoa_that else "[THU - chua xoa] Se xoa"
     for bang, n in kq.items():
         print(f"[{_gio()}] {nhan} {n} dong o {bang}" if n >= 0 else f"[{_gio()}] {bang}: loi, xem tren")

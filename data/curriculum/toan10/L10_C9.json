@@ -285,6 +285,16 @@
       "dinh_nghia_co_dien",
       "bai_toan_thuc_tien"
     ],
-    "difficulty_rank": 3
+    "difficulty_rank": 3,
+    "dang_luyen_tap_them": [
+      {
+        "mo_ta": "Xếp ngẫu nhiên quanh bàn tròn có ghế đánh số",
+        "mapping_id": [
+          "L10_C9_B27_VD155_MC_H",
+          "L10_C9_B27_VD155_SA_H"
+        ]
+      }
+    ],
+    "ghi_chu_luyen_tap_them": "Các dạng trong dang_luyen_tap_them là LUYỆN TẬP THÊM, không có trong yêu cầu cần đạt của Bộ. Mapping ghi \"ngoai_yccd\": true; khi vào đề, hệ thống cảnh báo để giáo viên quyết định giữ hay bỏ."
   }
 ]

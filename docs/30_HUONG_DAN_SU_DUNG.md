@@ -88,6 +88,7 @@ Dòng nào có dấu **?** thì đưa chuột vào (điện thoại: chạm) đ�
 
 Mỗi đề có các liên kết tải: **PDF đề · PDF lời giải · Word đề · Word lời giải · .tex**. Đề có tích tiếng Anh thì có thêm hàng *Tiếng Anh* cùng 5 loại tệp.
 
+- Cột **Ngày giờ tạo** giúp tìm đúng đề cần lấy lại. Đề không còn tệp nào thì tự xoá khỏi danh sách.
 - Tích **Tải kèm bản tiếng Anh** để nhận một tệp .zip có cả bản Việt và bản Anh.
 - Tệp .tex tải về là bản có lời giải; muốn bản đề thì đổi `[loigiai]` thành `[dethi]` ở dòng `usepackage{ex_test}`.
 

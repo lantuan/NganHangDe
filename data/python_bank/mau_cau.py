@@ -9,6 +9,38 @@ KHÔNG viết số trực tiếp trong mẫu, KHÔNG thêm hay bớt công thứ
 """
 
 VIET = r"""
+Chọn mệnh đề kí hiệu đúng cho mệnh đề: @1. || Mệnh đề @1 được viết bằng kí hiệu như thế nào là đúng? || Chọn cách viết đúng bằng kí hiệu của mệnh đề: @1.
+Chiều cao @1 gần nhất với giá trị nào sau đây || Giá trị nào sau đây gần nhất với chiều cao @1 || Trong các giá trị sau, giá trị nào gần nhất với chiều cao @1
+Khi đó vệ tinh cách trạm ở Huế bao xa || Hỏi khi đó vệ tinh cách trạm ở Huế bao xa || Tại thời điểm đó, vệ tinh cách trạm ở Huế bao xa
+Hướng từ @1 tới @2 (~1) là || Hướng đi từ @1 tới @2 (~1) là || Như vậy, hướng từ @1 tới @2 (~1) là
+Cách viết chuẩn của diện tích (sau khi quy tròn) là || Sau khi quy tròn, cách viết chuẩn của diện tích là || Diện tích (sau khi quy tròn) được viết chuẩn là
+Công thức tính sai số tuyệt đối @1 của số gần đúng @2 so với số đúng @3 là || Sai số tuyệt đối @1 của số gần đúng @2 so với số đúng @3 được tính bằng công thức || Với số đúng @3 và số gần đúng @2, công thức tính sai số tuyệt đối @1 là
+Vectơ đối của vectơ @1 là || Vectơ nào là vectơ đối của vectơ @1? || Cho vectơ @1. Vectơ đối của vectơ đó là
+Tập hợp @1 được viết dưới dạng tính chất đặc trưng là || Viết tập hợp @1 dưới dạng tính chất đặc trưng, ta được || Bằng cách chỉ ra tính chất đặc trưng, tập hợp @1 được viết là
+Trong @1, phần bù của tập hợp @2 là || Phần bù của tập hợp @2 trong @1 là || Cho tập hợp @2. Phần bù của tập hợp đó trong @1 là
+Cặp số @1 là nghiệm của bất phương trình nào sau đây? || Bất phương trình nào sau đây nhận cặp số @1 làm nghiệm? || Trong các bất phương trình sau, cặp số @1 là nghiệm của bất phương trình nào?
+Giá trị lớn nhất của biểu thức @1 trên miền đó bằng || Trên miền đó, biểu thức @1 có giá trị lớn nhất bằng || Trên miền đó, giá trị lớn nhất của biểu thức @1 là
+Dùng sơ đồ hình cây, hãy cho biết có bao nhiêu diễn biến khác nhau của trận đấu || Vẽ sơ đồ hình cây rồi cho biết trận đấu có bao nhiêu diễn biến khác nhau || Dựa vào sơ đồ hình cây, hãy đếm số diễn biến khác nhau của trận đấu
+Dùng sơ đồ hình cây, tính xác suất để ~1 xuất hiện đúng @1 lần. || Vẽ sơ đồ hình cây rồi tính xác suất để ~1 xuất hiện đúng @1 lần. || Dựa vào sơ đồ hình cây, hãy tính xác suất để ~1 xuất hiện đúng @1 lần.
+Một đa giác lồi có @1 đường chéo. || Cho đa giác lồi có @1 đường chéo. || Biết một đa giác lồi có tất cả @1 đường chéo.
+Tập hợp @1 gồm các kết quả thuận lợi cho biến cố nào sau đây? || Biến cố nào sau đây có tập hợp các kết quả thuận lợi là @1? || Tập hợp @1 mô tả biến cố nào sau đây?
+Định nghĩa cổ điển của xác suất áp dụng cho phép thử có hữu hạn kết quả và thoả mãn thêm điều kiện nào sau đây? || Ngoài việc có hữu hạn kết quả, phép thử phải thoả mãn điều kiện nào sau đây để áp dụng được định nghĩa cổ điển của xác suất? || Để dùng định nghĩa cổ điển của xác suất, phép thử có hữu hạn kết quả còn phải thoả mãn điều kiện nào sau đây?
+hoạt động nào \textbf{không phải} là phép thử ngẫu nhiên? || hoạt động nào \textbf{không} là phép thử ngẫu nhiên? || đâu \textbf{không phải} là phép thử ngẫu nhiên?
+# ----- 01/01/2027 (tối), cô Lan: TỪNG TÌNH HUỐNG cũng phải có nhiều câu dẫn -----
+Giá trị nhỏ nhất của biểu thức @1 với @2 thuộc miền nghiệm của hệ bất phương trình @3 là || Xét @2 thuộc miền nghiệm của hệ bất phương trình @3. Giá trị nhỏ nhất của biểu thức @1 là || Với @2 thuộc miền nghiệm của hệ bất phương trình @3, giá trị nhỏ nhất của biểu thức @1 là
+Giá trị lớn nhất của biểu thức @1 với @2 thuộc miền nghiệm của hệ bất phương trình @3 là || Xét @2 thuộc miền nghiệm của hệ bất phương trình @3. Giá trị lớn nhất của biểu thức @1 là || Với @2 thuộc miền nghiệm của hệ bất phương trình @3, giá trị lớn nhất của biểu thức @1 là
+Tổng của giá trị nhỏ nhất và giá trị lớn nhất của biểu thức @1 với @2 thuộc miền nghiệm của hệ bất phương trình @3 là || Xét @2 thuộc miền nghiệm của hệ bất phương trình @3. Tổng của giá trị nhỏ nhất và giá trị lớn nhất của biểu thức @1 là || Với @2 thuộc miền nghiệm của hệ bất phương trình @3, tổng của giá trị nhỏ nhất và giá trị lớn nhất của biểu thức @1 là
+Tích của giá trị nhỏ nhất và giá trị lớn nhất của biểu thức @1 với @2 thuộc miền nghiệm của hệ bất phương trình @3 là || Xét @2 thuộc miền nghiệm của hệ bất phương trình @3. Tích của giá trị nhỏ nhất và giá trị lớn nhất của biểu thức @1 là || Với @2 thuộc miền nghiệm của hệ bất phương trình @3, tích của giá trị nhỏ nhất và giá trị lớn nhất của biểu thức @1 là
+Hãy xác định khoảng chênh lệch giữa hai tứ phân vị của hai mẫu số liệu? || Hai tứ phân vị của hai mẫu số liệu chênh lệch nhau bao nhiêu? || Hãy xác định khoảng chênh lệch giữa hai tứ phân vị của hai mẫu số liệu.
+mệnh đề nào là ~1 của định lí đã cho? || mệnh đề nào là ~1 của định lí trên? || đâu là ~1 của định lí đã cho?
+Vectơ nào biểu diễn vận tốc của ~1 đang di chuyển theo ~2 với tốc độ @1 km/h? || Vận tốc của ~1 đang di chuyển theo ~2 với tốc độ @1 km/h được biểu diễn bởi vectơ nào? || Hãy cho biết vectơ nào biểu diễn vận tốc của ~1 đang di chuyển theo ~2 với tốc độ @1 km/h.
+Số liệu nào trong bảng là \textbf{không hợp lí}? || Trong bảng có một số liệu \textbf{không hợp lí}. Đó là số liệu nào? || Hãy chỉ ra số liệu \textbf{không hợp lí} trong bảng. || Hỏi số liệu nào trong bảng là \textbf{không hợp lí}?
+những số nào bị \textbf{thay đổi} do lỗi này? || lỗi này làm \textbf{thay đổi} những số nào? || những số nào \textbf{thay đổi} khi có lỗi này?
+Theo nguyên lí xác suất bé, kết luận nào sau đây hợp lí? || Dựa vào nguyên lí xác suất bé, kết luận nào sau đây hợp lí? || Kết luận nào sau đây phù hợp với nguyên lí xác suất bé?
+Số phần tử của không gian mẫu @1 bằng bao nhiêu? || Không gian mẫu @1 có bao nhiêu phần tử? || Hỏi không gian mẫu @1 có bao nhiêu phần tử? || Tính số phần tử của không gian mẫu @1.
+của tuyến nào \textbf{biến động nhiều hơn}, vì sao? || của tuyến nào \textbf{biến động nhiều hơn} và vì sao? || của tuyến nào có \textbf{biến động lớn hơn}, vì sao?
+của cửa hàng nào \textbf{biến động nhiều hơn}, vì sao? || của cửa hàng nào \textbf{biến động nhiều hơn} và vì sao? || của cửa hàng nào có \textbf{biến động lớn hơn}, vì sao?
+của máy nào \textbf{ổn định hơn}, vì sao? || của máy nào \textbf{ổn định hơn} và vì sao? || của máy nào \textbf{đồng đều hơn}, vì sao?
 # ----- 01/01/2027, cô Lan: hàm nào cũng phải có nhiều câu dẫn - các hàm trước đó mới có 1, 2 kiểu -----
 Cho số gần đúng @1 có sai số tuyệt đối @2. Công thức nào sau đây là công thức tính \textbf{sai số tương đối} @3? || Số gần đúng @1 có sai số tuyệt đối là @2. \textbf{Sai số tương đối} @3 của số gần đúng đó được tính theo công thức nào sau đây? || Gọi @2 là sai số tuyệt đối của số gần đúng @1. Công thức nào dưới đây dùng để tính \textbf{sai số tương đối} @3? || Biết sai số tuyệt đối của số gần đúng @1 là @2. Khi đó, \textbf{sai số tương đối} @3 bằng biểu thức nào sau đây? || Khi biết số gần đúng @1 và sai số tuyệt đối @2 của nó, ta tính \textbf{sai số tương đối} @3 bằng công thức nào sau đây? || Trong các công thức sau, công thức nào cho biết \textbf{sai số tương đối} @3 của số gần đúng @1 có sai số tuyệt đối @2?
 Với giá trị nào của @1 thì mệnh đề chứa biến @2 là mệnh đề ~1? || Mệnh đề chứa biến @2 là mệnh đề ~1 khi @1 nhận giá trị nào? || Mệnh đề chứa biến @2 trở thành mệnh đề ~1 với giá trị nào của @1? || Để mệnh đề chứa biến @2 là mệnh đề ~1 thì @1 nhận giá trị nào?
@@ -104,8 +136,8 @@ Trong các hoạt động sau, hoạt động nào là một ~1? || Hoạt độ
 Theo ~1, khẳng định nào sau đây đúng? || Theo ~1, khẳng định nào dưới đây đúng? || Dựa vào ~1, phát biểu nào sau đây đúng? || Phát biểu nào sau đây đúng theo ~1?
 Theo định nghĩa cổ điển, xác suất của biến cố @1 được tính bằng || Theo định nghĩa cổ điển của xác suất, xác suất của biến cố @1 bằng || Xác suất của biến cố @1 theo định nghĩa cổ điển là
 Trong hệ trục tọa độ @1 cho || Trong mặt phẳng tọa độ @1, cho || Trên hệ trục tọa độ @1 cho || Xét trong hệ trục tọa độ @1 các điểm
-Tính xác suất để ~1 (~2). || Tìm xác suất để ~1 (~2). || Xác suất để ~1 bằng bao nhiêu (~2)? || Hãy tính xác suất để ~1 (~2).
-Tính xác suất để ~1. || Tìm xác suất để ~1. || Xác suất để ~1 bằng bao nhiêu? || Hãy tính xác suất để ~1. || Hỏi xác suất để ~1 bằng bao nhiêu?
+Tính xác suất để ~1 (~2). || Tìm xác suất để ~1 (~2). || Xác suất để ~1 là bao nhiêu (~2)? || Hãy tính xác suất để ~1 (~2).
+Tính xác suất để ~1. || Tìm xác suất để ~1. || Xác suất để ~1 là bao nhiêu? || Hãy tính xác suất để ~1. || Hỏi xác suất để ~1 là bao nhiêu?
 Tính xác suất của biến cố ~1: @1. || Tìm xác suất của biến cố ~1: @1. || Hãy tính xác suất của biến cố ~1: @1. || Xét biến cố ~1: @1. Tính xác suất của biến cố đó.
 Tính xác suất của biến cố đối ~1 (~2). || Tìm xác suất của biến cố đối ~1 (~2). || Xác suất của biến cố đối ~1 bằng bao nhiêu (~2)?
 Tính xác suất của biến cố ~1. || Tìm xác suất của biến cố ~1. || Xác suất của biến cố ~1 bằng bao nhiêu?
@@ -306,6 +338,12 @@ Với @1. || Cho @1. || Xét @1.
 """
 
 ANH = r"""
+Using a tree diagram, find || Use a tree diagram to find || Draw a tree diagram to find
+Using a tree diagram, count || Use a tree diagram to count || Draw a tree diagram to count
+According to the principle of small probability, which of the following conclusions is reasonable? || By the principle of small probability, which of the following conclusions is reasonable? || Which of the following conclusions agrees with the principle of small probability?
+The set @1 consists of the outcomes favorable to which of the following events? || Which of the following events has @1 as its set of favorable outcomes? || Which of the following events is described by the set @1?
+The classical definition of probability applies to an experiment with finitely many outcomes that also satisfies which of the following conditions? || Besides having finitely many outcomes, which of the following conditions must an experiment satisfy for the classical definition of probability to apply? || To use the classical definition of probability, an experiment with finitely many outcomes must also satisfy which of the following conditions?
+Which of the following events is described by the set @1? || The set @1 describes which of the following events? || The set @1 consists of the outcomes favorable to which of the following events?
 # ----- 01/01/2027 -----
 Given an approximation @1 with absolute error @2. Which of the following is the formula for the \textbf{relative error} @3? || The approximation @1 has absolute error @2. Which formula below gives the \textbf{relative error} @3? || Let @2 be the absolute error of the approximation @1. Which of the following formulas is used to find the \textbf{relative error} @3? || Suppose the absolute error of the approximation @1 is @2. The \textbf{relative error} @3 is given by which of the following? || Given the approximation @1 and its absolute error @2, which of the following gives the \textbf{relative error} @3?
 For which value of @1 is the predicate @2 a ~1? || For what value of @1 is the predicate @2 a ~1? || The predicate @2 is a ~1 for which value of @1? || Which value of @1 makes the predicate @2 a ~1?

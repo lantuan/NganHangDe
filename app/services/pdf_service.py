@@ -26,14 +26,38 @@ try:
     SO_BIEN_DICH_CUNG_LUC = max(1, int(os.environ.get("SO_BIEN_DICH_CUNG_LUC") or (os.cpu_count() or 1)))
 except ValueError:
     SO_BIEN_DICH_CUNG_LUC = max(1, os.cpu_count() or 1)
-_HANG_BIEN_DICH = threading.BoundedSemaphore(SO_BIEN_DICH_CUNG_LUC)
+_HANG_BIEN_DICH = threading.Condition()
+_hang = {"dang": 0, "nen_dang": 0, "cho": 0}
 
 
 @contextmanager
-def luot_bien_dich():
-    """Giu mot cho trong hang bien dich LaTeX trong khoi with."""
+def luot_bien_dich(nen: bool = False):
+    """Giữ một chỗ trong hàng biên dịch LaTeX trong khối with.
+
+    nen=True (01/01/2027, cô Lan: 35 em vào cùng lúc không được đứng): PDF đề của học sinh làm trên web, không ai đang
+    chờ. Việc nền nhường hết cho việc có người chờ (ảnh hình vẽ của đề, PDF bấm tải), và không chiếm hết chỗ: máy có
+    từ 2 chỗ trở lên luôn chừa ít nhất một chỗ.
+    """
+    toi_da_nen = max(1, SO_BIEN_DICH_CUNG_LUC - 1)
     with _HANG_BIEN_DICH:
+        if nen:
+            _HANG_BIEN_DICH.wait_for(lambda: _hang["dang"] < SO_BIEN_DICH_CUNG_LUC and not _hang["cho"]
+                                     and _hang["nen_dang"] < toi_da_nen)
+            _hang["nen_dang"] += 1
+        else:
+            _hang["cho"] += 1
+            try:
+                _HANG_BIEN_DICH.wait_for(lambda: _hang["dang"] < SO_BIEN_DICH_CUNG_LUC)
+            finally:
+                _hang["cho"] -= 1
+        _hang["dang"] += 1
+    try:
         yield
+    finally:
+        with _HANG_BIEN_DICH:
+            _hang["dang"] -= 1
+            _hang["nen_dang"] -= 1 if nen else 0
+            _HANG_BIEN_DICH.notify_all()
 
 
 def _texinputs_env() -> dict:
@@ -50,7 +74,7 @@ def _texinputs_env() -> dict:
     return env
 
 
-def compile_pdf(tex_path: Path, lang: str = "vi") -> Path:
+def compile_pdf(tex_path: Path, lang: str = "vi", nen: bool = False) -> Path:
     """
     Bien dich file .tex thanh .pdf bang pdflatex.
     Chay 2 lan de muc luc/tham chieu (neu co) duoc cap nhat du.
@@ -60,7 +84,7 @@ def compile_pdf(tex_path: Path, lang: str = "vi") -> Path:
     env = _texinputs_env()
 
     result = None
-    with luot_bien_dich():
+    with luot_bien_dich(nen):
         result = _chay_hai_lan(tex_path, exports_dir, env)
 
     pdf_path = exports_dir / f"{tex_path.stem}.pdf"

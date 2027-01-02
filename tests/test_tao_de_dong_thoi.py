@@ -152,3 +152,24 @@ def test_hinh_hai_luc_goc_vuong_ki_hieu_o_vuong():
     vuong = m._b8_hinh_hai_luc(1, 3, 90, -15)
     assert "arc" not in vuong and "90^\\circ" not in vuong and vuong.count("--") == 4   # 2 mũi tên + ô vuông
     assert "arc" in m._b8_hinh_hai_luc(3, 5, 120, 0)
+
+
+def test_viec_nen_nhuong_hinh_ve(monkeypatch):
+    """01/01/2027: PDF chạy nền không chiếm hết chỗ và nhường cho ảnh hình vẽ của em đang chờ đề."""
+    monkeypatch.setattr(P, "SO_BIEN_DICH_CUNG_LUC", 2)
+    thu_tu, khoa = [], threading.Lock()
+
+    def _lam(ten, nen):
+        with P.luot_bien_dich(nen):
+            with khoa:
+                thu_tu.append(ten)
+            time.sleep(0.05)
+    nen = [threading.Thread(target=_lam, args=("nen", True)) for _ in range(6)]
+    [t.start() for t in nen]
+    time.sleep(0.01)
+    hinh = [threading.Thread(target=_lam, args=("hinh", False)) for _ in range(6)]
+    [t.start() for t in hinh]
+    [t.join() for t in nen + hinh]
+    assert thu_tu[0] == "nen" and len(thu_tu) == 12
+    assert thu_tu[1:7].count("hinh") >= 5
+    assert P._hang == {"dang": 0, "nen_dang": 0, "cho": 0}

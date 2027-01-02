@@ -11668,3 +11668,55 @@ Cô Lan: "sao đề bài vẫn chỉ có 1 câu dẫn", ví dụ L10_C5_B12_NB06
 - SỬA LỖI: đề có dấu cách ở đầu (vd L10_C4_B7_NB037_MC_D_01) trước đây không đổi được câu đầu tiên.
 - Thêm câu dẫn viết tay cho các hàm chỉ có 2 kiểu: 92 hàm bản Việt, 190 hàm bản Anh. Không đổi ID, số liệu, phương án, lời giải.
 - Test mới trong `test_cach_hoi_chung.py`: hàm nào dưới 3 kiểu câu dẫn thì báo lỗi.
+
+## 01/01/2027 (tiếp) - Đề đã tạo: tự xoá đề đã mất tệp, thêm ngày giờ tạo
+
+Cô Lan: "khi nào file dữ liệu mất thì xoá luôn hàng đề đã tạo", "cần thêm thông tin thời gian tạo đề, gồm cả giờ".
+
+- Danh sách ở `/gv/de-da-tao` và "Đề tạo gần đây" ở `/gv` không hiện đề đã mất hết tệp; thêm cột **Ngày giờ tạo** (giờ Việt Nam).
+- `history_service.don_de_mat_tep`: xoá `de_da_sinh` + `file_de` của các đề đó. Chạy nền khi giáo viên mở Đề đã tạo, và trong `scripts/cleanup_du_lieu_cu.py --xoa` cho mọi giáo viên.
+- Không xoá: đề tạo chưa quá 24 giờ; đề đang giao cho lớp; đề đã có bài làm trong `exam_history` (trang phân tích cần tên đề, loại đề; chỉ ẩn khỏi danh sách nếu mất tệp); đề có tệp nằm ngoài thư mục dự án của máy đang chạy (mở web thử trên Mac không xoá nhầm đề trên VPS). Không đụng đề học sinh tự tạo.
+- Đề còn ít nhất một tệp (kể cả bản tiếng Anh, đề nạp từ Excel/Word, đề chẩn đoán) vẫn hiện.
+- Test: `tests/test_de_mat_tep.py`.
+
+## 01/01/2027 (tối) - 35 em tạo đề cùng lúc: bớt chờ
+
+Cô Lan hỏi: "một lớp 35hs vào có bị đứng như trước nữa không". Giả lập 35 em tạo đề cùng lúc trên máy thử 2 nhân:
+
+- Đề giữa kì 2: em cuối chờ 140 giây, nay 31 giây. Đề chương 6: trên 120 giây, nay 26 giây. Không em nào lỗi. Giờ thật trên VPS có thể khác (PDF trong phép thử là giả lập 6 giây CPU).
+- Nguyên nhân 1: `cach_hoi.py` (chương 6, 7) dựng lại hàng trăm biểu thức ở MỖI câu, trong lúc giữ khoá sinh câu. Nay nhớ lại (`lru_cache`).
+- Nguyên nhân 2: ảnh hình vẽ (em đang chờ) tranh lượt với PDF chạy nền (chưa ai cần). `pdf_service.luot_bien_dich(nen=True)`: việc nền nhường chỗ và luôn chừa một chỗ; `exam_assembler_service.bien_dich_pdf_nen` dùng cho luồng nền.
+- Không đổi đề, ID, n8n. Test: `test_tao_de_dong_thoi.py::test_viec_nen_nhuong_hinh_ve`.
+
+## 01/01/2027 (đêm) - Lớp 10 chương 8: các dạng bổ sung theo SGK, SBT
+
+Cô Lan duyệt bảng dạng thiếu ("Làm cho tôi"). Thêm 39 hàm vào `L10_C8.py`, 24 ID mới, không đổi ID cũ:
+
+- Bài 23: VD130_MC_C/SA_C (hai phương án có phần chung); VD130_MC_A_02/SA_A_02 (mật khẩu, mã số, số điện thoại); VD130_MC_B_02, _03 (chia hết cho 3, 9; trong một khoảng).
+- Bài 24: VD138_MC/SA C (đủ ba loại, ít nhất hai, nhiều nhất hai), D (nhiều công đoạn), E (xếp theo nhóm), F (chỗ có điều kiện), G (chọn xong chỉ một cách xếp), H (biết kết quả tìm n); VD138_TL_A_02.
+- Bài 25: TH139, TH140 _02 (hai biến x, y); VD141_MC/SA B (tổng, hiệu, căn), C (gần đúng, ước tính), A_02 (không chứa x), A_03 (số hạng thứ k); VD141_TL_A_02.
+- Tự luận hai đơn vị `L10_C8_VD130_VD138_TL_A_01, _02`; Đúng/Sai `L10_C8_TF_C_01`.
+- Luyện tập thêm, ngoài YCCĐ: TH134_MC/SA_C (tìm n từ đẳng thức), VD138_MC/SA_I (phần tử giống nhau).
+- Dạng 8-10 (tam giác từ điểm trên ba cạnh) đã có trong VD138_SA_B_01 nên không viết thêm.
+- Không thêm mã lỗi mới; mã 134.09 mở rộng tên cho mọi đẳng thức chứa A, C. Có bản tiếng Anh.
+- Test: `test_l10_c8_bo_sung_sgk_sbt_01_01.py` đọc đề rồi tự đếm lại bằng liệt kê. Đề mẫu: `docs/phieu_duyet/De_L10_C8_bo_sung_SGK_SBT_kem_ma_loi.pdf`.
+
+## 01/01/2027 (đêm) - Câu dẫn: tính theo từng tình huống, không chỉ theo hàm
+
+Cô Lan hỏi: "Mỗi câu đã có nhiều câu dẫn khác nhau chưa". Test cũ chỉ đếm theo hàm (từ 3 kiểu trở lên), nên một tình huống trong hàm vẫn có thể chỉ có 1 cách viết.
+
+- `cach_hoi_chung.py`: thêm luật dự phòng cho câu hỏi "Hỏi ... bao nhiêu", "Từ các chữ số ..., lập được bao nhiêu", "Số ... là", "hãy ước tính"; bản Anh thêm "Find the number of ...".
+- `mau_cau.py`: thêm mẫu cho các câu hay gặp còn 1 cách viết (chương 1, 2, 4, 5, 9).
+- Test mới: mỗi tình huống của các dạng bổ sung chương 8 có từ 3 cách viết trở lên. Các chương khác còn một phần tình huống 1, 2 cách viết.
+- Cô Lan: "làm dần cho hết, ưu tiên chương của học kỳ 2"; "những câu nào đặc biệt, khó sinh thêm nhiều câu dẫn thì để 1, 2, 3 đều được". Học kì 2 (chương 6, 7, 8, 9) XONG cả bản Việt và bản Anh: `CACH_HOI` của `L10_C6.py` thêm 18 mẫu, `mau_cau.py`, `cach_hoi_chung.py` thêm mẫu cho chương 8, 9. Học kì 1 (chương 1 đến 5): bản Việt xong phần viết được; số còn 1 cách chủ yếu là định nghĩa, kí hiệu, đề dài có hình, tự luận. Còn lại: lớp 11, và bản Anh của chương 1 đến 5.
+
+## 01/01/2027 (khuya) - Lớp 10 chương 9: các dạng bổ sung theo SGK, SBT
+
+Cô Lan duyệt bảng dạng; "làm dần cho hết, ưu tiên chương của học kỳ 2". Thêm 31 hàm vào `L10_C9.py`, 21 ID mới, không đổi ID cũ:
+
+- Bài 26: TH150_MC_A_02/SA_A_02 (phép thử ghép, biến cố có chữ "hoặc"); TH150_MC/SA_B (tập hợp mô tả biến cố đối); NB147_MC_A_02 (chọn cặp biến cố đối khi có từ ba khả năng).
+- Bài 27: TH151 B (lấy từ hai, ba hộp), A_02 (đồng xu và xúc xắc, tích, tổng); TH154 B (mỗi bước một dụng cụ), A_02 (tình huống đời sống); VD155 C (chọn từ ba loại), D (ước tính số lần), E (biết xác suất tìm số phần tử), F (ba xúc xắc, quay ba lần), G (bốc thăm trúng thưởng, có cả tự luận), MC_A_02 (xếp hàng dọc).
+- Tự luận hai đơn vị: `L10_C9_TH150_TH154_TL_A_01, _02`, `L10_C9_TH151_TH152_TL_A_01, _02`.
+- Luyện tập thêm, ngoài YCCĐ: VD155_MC/SA_H (xếp quanh bàn tròn có ghế đánh số).
+- Không thêm mã lỗi mới. Có bản tiếng Anh. Câu dẫn "Xác suất để ... bằng bao nhiêu?" đổi thành "... là bao nhiêu?" để không lặp chữ "bằng".
+- Test: `test_l10_c9_bo_sung_sgk_sbt_02_01.py` đọc đề, tự dựng không gian mẫu và đếm lại. Đề mẫu: `docs/phieu_duyet/De_L10_C9_bo_sung_SGK_SBT_kem_ma_loi.pdf`.

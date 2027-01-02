@@ -17,6 +17,7 @@ BAT = True
 _O = r"(\$[^$]*\$|\d+(?:,\d+)?)"
 
 
+@functools.lru_cache(maxsize=None)          # 01/01/2027: tệp chương được nạp lại ở mỗi câu, không dựng lại hàng trăm biểu thức
 def _bieu_thuc(mau):
     """Mẫu có @1, @2... -> biểu thức chính quy; khoảng trắng nào cũng khớp."""
     kq, co = [], set()

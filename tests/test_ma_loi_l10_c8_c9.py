@@ -26,7 +26,7 @@ for c in ("L10_C8", "L10_C9"):
     M[c] = importlib.util.module_from_spec(sp)
     sp.loader.exec_module(M[c])
 HAM = [t for c in M for t in sorted(dir(M[c])) if re.fullmatch(c + r"_\w+_\d\d", t) and "_TL_" not in t]
-CHUNG = {"00", "80", "98"}
+CHUNG = {"00", "80", "84", "98"}     # 84 hiểu sai đề, trả lời nhầm đại lượng (thêm 01/01/2027, mã lỗi chung đã có)
 
 
 def goi(ten, hat):

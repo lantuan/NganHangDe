@@ -1697,6 +1697,1028 @@ def L10_C9_B27_TH152_SA_A_01(socau):
     return _xs9(socau, _kieu_th152(), 2)
 
 
+# =====================================================================
+# BỔ SUNG 02/01/2027 - các dạng còn thiếu khi đối chiếu SGK, SBT (Kết nối tri thức), cô Lan duyệt bảng dạng 01/01/2027.
+# Chỉ lấy ý tưởng dạng bài; lời, số liệu, bối cảnh viết mới. Mã lỗi dùng lại mã sẵn có của đơn vị.
+# =====================================================================
+import itertools
+
+from cach_hoi import mot_cach as mot_cach9      # chọn ngẫu nhiên một cách viết câu dẫn
+
+
+def _so9(socau, cac_kieu, dang):
+    """Sinh socau câu có đáp số là số nguyên. Mỗi kiểu trả (đề, đáp số, các giá trị nhiễu, lời giải). dang 1: trắc nghiệm; 2: trả lời ngắn."""
+    xoay, da_co, cau, thu = _xoay9(len(cac_kieu)), set(), "", 0
+    while len(da_co) < socau:
+        thu += 1
+        if thu > 400 * socau:
+            raise CauHongError("Chuong 9: khong sinh du %d cau khac nhau" % socau)
+        de, kq, nhieu, giai = cac_kieu[next(xoay)]()
+        gt, ma = _ma9(kq, nhieu + [kq + 1, kq - 1, kq + 2, kq + 3], uu_tien=dang == 2)
+        gt = [x for x in gt if x > 0]
+        if de in da_co or kq <= 0 or (dang == 2 and len(str(kq)) > 4):
+            continue
+        da_co.add(de)
+        cau += MC_SA_answer_text(de, "$%d$" % kq, [_gan9(x, ma) for x in gt[:3]], giai, 0, 0, dang)
+    return cau
+
+
+def _tap9(ds):
+    """Tập hợp các kết quả viết kiểu {1; 2; 3}."""
+    return r"\{%s\}" % "; ".join(str(x) for x in ds)
+
+
+def _nguyen_to9(x):
+    return x > 1 and all(x % k for k in range(2, x))
+
+
+# ---------- TH150_A_02: biến cố của phép thử ghép, biến cố có chữ "hoặc" ----------
+def _n_xu_xuc_xac():
+    mat = random.choice([r"tails", r"heads"])
+    ten, f = random.choice([(r"is divisible by $3$", lambda x: x % 3 == 0), (r"is even", lambda x: x % 2 == 0), (r"is greater than $4$", lambda x: x > 4),
+                            (r"is odd", lambda x: x % 2), (r"is less than $3$", lambda x: x < 3), (r"is $6$", lambda x: x == 6)])
+    hoac = random.random() < 0.7
+    k = len([x for x in range(1, 7) if f(x)])
+    de = (r"Toss a coin and roll a die. Let $A$ be the event: ``The coin shows %s %s the number on the die %s''. Find the number of elements $n(A)$ of the event $A$."
+          % (mat, r"or" if hoac else r"and", ten))
+    if hoac:
+        giai = (r"The coin shows %s: there are $6$ outcomes (one for each of the $6$ faces of the die)." % mat
+                + XD9 + r"The coin shows the other side and the number on the die %s: there are $%d$ outcomes." % (ten, k)
+                + XD9 + r"So $n(A) = 6 + %d = %d$." % (k, 6 + k))
+        return de, 6 + k, [(6 + 2 * k, 3), (k, 3), (6, 3), (12 - 6 - k, 3)], giai
+    return (de, k, [(2 * k, 3), (6 + k, 3), (k + 1, 3)],
+            r"There is $1$ way for the coin to show %s; the number on the die %s in $%d$ ways." % (mat, ten, k) + XD9 + r"So $n(A) = 1\cdot %d = %d$." % (k, k))
+
+
+def _n_the_mau():
+    mau = random.sample([r"blue", r"red", r"yellow", r"white", r"purple"], random.randint(2, 4))
+    n = random.randint(5, 10)
+    m, ten, f = mau[0], *random.choice([(r"with an even number", lambda x: x % 2 == 0), (r"with an odd number", lambda x: x % 2), (r"with a number divisible by $3$", lambda x: x % 3 == 0)])
+    k = len([x for x in range(1, n + 1) if f(x)])
+    de = (r"A box has $%d$ cards in the following colors: %s; for each color there are $%d$ cards numbered from $1$ to $%d$. One card is drawn at random. Let $A$ be the event: ``The card is %s or it is a card %s''. Find the number of elements $n(A)$ of the event $A$."
+          % (n * len(mau), r", ".join(mau), n, n, m, ten))
+    t = n + (len(mau) - 1) * k
+    giai = (r"There are $%d$ cards that are %s." % (n, m) + XD9 + r"In each of the other $%d$ colors, there are $%d$ cards %s, so there are $%d\cdot %d = %d$ such cards." % (len(mau) - 1, k, ten, len(mau) - 1, k, (len(mau) - 1) * k)
+            + XD9 + r"So $n(A) = %d + %d = %d$." % (n, (len(mau) - 1) * k, t))
+    return de, t, [(n + len(mau) * k, 3), (k, 3), (len(mau) * k, 3), (n + k, 3)], giai
+
+
+def _n_hai_xuc_xac_hoac():
+    m = random.randint(1, 6)
+    kieu = random.randint(0, 2)
+    if kieu == 0:
+        ten, f = r"At least one die shows the number $%d$" % m, lambda a, b: m in (a, b)
+        sai = [(12, 3), (10, 3), (6, 2)]
+    elif kieu == 1:
+        s = random.randint(3, 5)
+        ten, f = r"The sum of the numbers on the two dice is $%d$ or $%d$" % (s, s + 5), lambda a, b: a + b in (s, s + 5)
+        sai = [(s - 1, 3), (7 - s + 1, 3), (2, 3)]
+    else:
+        ten, f = r"The two dice show equal numbers or numbers whose sum is $%d$" % (2 * m if 2 <= m <= 5 else 6), lambda a, b: a == b or a + b == (2 * m if 2 <= m <= 5 else 6)
+        sai = [(6, 3), (6 + len([1 for c in _hai_xuc_xac() if sum(c) == (2 * m if 2 <= m <= 5 else 6)]), 3)]
+    cap = [c for c in _hai_xuc_xac() if f(*c)]
+    de = r"Two dice are rolled at the same time. Let $A$ be the event: ``%s''. Find the number of elements $n(A)$ of the event $A$." % ten
+    return de, len(cap), sai, r"The outcomes favorable to $A$ are: %s." % _liet_ke9(cap) + XD9 + r"Hence $n(A) = %d$." % len(cap)
+
+
+def _n_hai_dia():
+    a, b = random.randint(3, 6), random.randint(3, 6)
+    s = random.randint(4, a + b - 1)
+    kieu = random.random() < 0.5
+    cap = [(x, y) for x in range(1, a + 1) for y in range(1, b + 1) if (x + y == s if kieu else x > y)]
+    de = (r"The first disc is divided into $%d$ parts numbered from $1$ to $%d$, and the second disc is divided into $%d$ parts numbered from $1$ to $%d$. The arrow on each disc is spun once. Let $A$ be the event: ``%s''. Find the number of elements $n(A)$ of the event $A$."
+          % (a, a, b, b, r"The sum of the two numbers obtained is $%d$" % s if kieu else r"The number on the first disc is greater than the number on the second disc"))
+    return (de, len(cap), [(a * b - len(cap), 3), (a * b, 1), ((len(cap) + 1) // 2, 2) if kieu else (a * b // 2, 3)],
+            r"Write each outcome as $(x;y)$, where $x$ is the number on the first disc and $y$ is the number on the second disc." + XD9 + r"The outcomes favorable to $A$ are: %s." % _liet_ke9(cap)
+            + XD9 + r"Hence $n(A) = %d$." % len(cap))
+
+
+GHEP9 = [_n_xu_xuc_xac, _n_the_mau, _n_hai_xuc_xac_hoac, _n_hai_dia]
+
+
+def L10_C9_B26_TH150_MC_A_02(socau, dang=1):
+    """Số phần tử của biến cố trong phép thử ghép hai dụng cụ, biến cố có chữ "hoặc"; bốn kiểu bài GHEP9.
+
+    CLAUDE THEM 02/01/2027 - đối chiếu SGK 9.3, 9.17; SBT 9.2, 9.3, co Lan duyet bang dang.
+    """
+    return _so9(socau, GHEP9, dang)
+
+
+def L10_C9_B26_TH150_SA_A_02(socau):
+    """Trả lời ngắn, cùng bốn kiểu bài GHEP9 với TH150_MC_A_02.
+
+    CLAUDE THEM 02/01/2027 - co Lan duyet bang dang.
+    """
+    return _so9(socau, GHEP9, 2)
+
+
+# ---------- TH150_B: tập hợp mô tả biến cố đối ----------
+def _phep_thu_so9():
+    """(lời dẫn, không gian mẫu, [(phát biểu, tập hợp)])"""
+    if random.random() < 0.4:
+        n, mo = 6, r"Roll a die and observe the number shown."
+        ten = r"The number shown"
+    else:
+        n = random.randint(8, 12)
+        mo, ten = random.choice([(r"A box has $%d$ cards numbered from $1$ to $%d$. Draw one card at random and observe the number on the card." % (n, n), r"The number on the card"),
+                                 (r"A disc is divided into $%d$ equal parts numbered from $1$ to $%d$. Spin the arrow once and observe the number of the part where it stops." % (n, n), r"The number obtained")])
+    om = list(range(1, n + 1))
+    k, c = random.randint(3, n - 1), random.randint(3, 4)
+    dk = [(r"is a prime number", _nguyen_to9), (r"is even", lambda x: x % 2 == 0), (r"is divisible by $%d$" % c, lambda x: x % c == 0), (r"is greater than $%d$" % k, lambda x: x > k),
+          (r"is not greater than $%d$" % k, lambda x: x <= k), (r"is a divisor of $%d$" % n, lambda x: n % x == 0), (r"is an odd number greater than $1$", lambda x: x % 2 and x > 1)]
+    t, f = random.choice(dk)
+    return mo, om, r"%s %s" % (ten, t), [x for x in om if f(x)]
+
+
+def L10_C9_B26_TH150_MC_B_01(socau, dang=1):
+    """Tìm tập hợp mô tả biến cố đối của một biến cố.
+
+    CLAUDE THEM 02/01/2027 - đối chiếu SGK Luyện tập 2, 9.1, 9.2, co Lan duyet bang dang.
+    """
+    da_co, cau = set(), ""
+    while len(da_co) < socau:
+        mo, om, ten, A = _phep_thu_so9()
+        doi = [x for x in om if x not in A]
+        de = mo + r" Let $A$ be the event: ``%s''. " % ten + mot_cach9(
+            r"Which of the following sets describes the complementary event $\overline{A}$? || The complementary event $\overline{A}$ of $A$ is described by which of the following sets? || The set of outcomes favorable to the event $\overline{A}$ is")
+        bot = [x for x in doi if x != doi[-1]] if len(doi) > 1 else om
+        them = sorted(doi + [A[0]])
+        if de in da_co or len(A) < 2 or len(doi) < 2 or len({tuple(A), tuple(bot), tuple(them), tuple(doi)}) < 4:
+            continue
+        da_co.add(de)
+        nhieu = [loi(3, r"$\overline{A} = %s$" % _tap9(A)), loi(3, r"$\overline{A} = %s$" % _tap9(bot)), loi(3, r"$\overline{A} = %s$" % _tap9(them))]
+        giai = (r"The sample space is $\Omega = %s$." % _tap9(om) + XD9 + r"The event $A$ is described by the set $%s$." % _tap9(A)
+                + XD9 + r"The complementary event $\overline{A}$ consists of the elements of $\Omega$ that are not in $A$, so $\overline{A} = %s$." % _tap9(doi))
+        cau += MC_SA_answer_text(de, r"$\overline{A} = %s$" % _tap9(doi), nhieu, giai, 0, 0, dang)
+    return cau
+
+
+def L10_C9_B26_TH150_SA_B_01(socau):
+    """Trả lời ngắn: số phần tử của biến cố đối.
+
+    CLAUDE THEM 02/01/2027 - co Lan duyet bang dang.
+    """
+    def kieu():
+        while True:
+            mo, om, ten, A = _phep_thu_so9()
+            d = len(om) - len(A)
+            if len(A) >= 1 and d >= 1 and d != len(A):
+                break
+        de = mo + r" Let $A$ be the event: ``%s''. How many favorable outcomes does the complementary event $\overline{A}$ have?" % ten
+        giai = (r"The sample space has $%d$ elements. The event $A$ is described by the set $%s$, which has $%d$ elements." % (len(om), _tap9(A), len(A))
+                + XD9 + r"So the number of outcomes favorable to $\overline{A}$ is $%d - %d = %d$." % (len(om), len(A), d))
+        return de, d, [(len(A), 3), (len(om), 1)], giai
+    return _so9(socau, [kieu], 2)
+
+
+# ---------- NB147_A_02: cặp biến cố đối khi phép thử có từ ba khả năng ----------
+DOI9 = [
+    (r"Two football teams $X$ and $Y$ play a match; the match can end in a draw.",
+     [(r"Team $X$ wins", r"Team $X$ does not win"), (r"The match ends in a draw", r"One of the teams wins"), (r"Team $Y$ loses", r"Team $Y$ does not lose")],
+     [(r"Team $X$ wins", r"Team $Y$ wins"), (r"Team $X$ wins", r"The match ends in a draw"), (r"Team $Y$ wins", r"Team $Y$ loses"), (r"Team $X$ loses", r"The match ends in a draw")]),
+    (r"A box has blue, red and yellow marbles, with at least one marble of each color. One marble is taken at random.",
+     [(r"A blue marble is taken", r"A red or yellow marble is taken"), (r"A red marble is taken", r"The marble taken is not red"), (r"A yellow marble is taken", r"A blue or red marble is taken")],
+     [(r"A blue marble is taken", r"A red marble is taken"), (r"A red marble is taken", r"A yellow marble is taken"), (r"A blue marble is taken", r"A yellow marble is taken"), (r"A blue or red marble is taken", r"A red or yellow marble is taken")]),
+    (r"Roll a die and observe the number shown.",
+     [(r"The number is greater than $4$", r"The number is not greater than $4$"), (r"The number is even", r"The number is odd"), (r"The number is less than $3$", r"The number is greater than $2$")],
+     [(r"The number is greater than $4$", r"The number is less than $4$"), (r"The number is prime", r"The number is an even number greater than $2$"), (r"The number is prime", r"The number is odd"),
+      (r"The number is $1$", r"The number is $6$")]),
+    (r"Choose two students at random from a group of $5$ boys and $4$ girls.",
+     [(r"Both chosen students are boys", r"At least one girl is chosen"), (r"The two chosen students have the same gender", r"The two chosen students have different genders"), (r"Both chosen students are girls", r"At least one boy is chosen")],
+     [(r"Both chosen students are boys", r"Both chosen students are girls"), (r"Both chosen students are boys", r"Exactly one girl is chosen"),
+      (r"Both chosen students are girls", r"Exactly one girl is chosen"), (r"At least one boy is chosen", r"At least one girl is chosen")]),
+    (r"Toss a coin twice in a row and observe the sides shown.",
+     [(r"Both tosses show heads", r"Tails appears at least once"), (r"Both tosses show the same side", r"The two tosses show different sides"), (r"Both tosses show tails", r"Heads appears at least once")],
+     [(r"Both tosses show heads", r"Both tosses show tails"), (r"Both tosses show heads", r"Exactly one toss shows heads"),
+      (r"Heads appears at least once", r"Tails appears at least once"), (r"The first toss shows heads", r"The second toss shows tails")]),
+]
+
+
+def L10_C9_B26_NB147_MC_A_02(socau, dang=1):
+    """Nhận ra cặp biến cố đối của nhau; các cặp sai là cặp không cùng xảy ra nhưng chưa phải biến cố đối, hoặc có thể cùng xảy ra.
+
+    CLAUDE THEM 02/01/2027 - đối chiếu SGK 9.4, 9.13, co Lan duyet bang dang.
+    """
+    xoay, da_co, cau = _xoay9(len(DOI9)), set(), ""
+    while len(da_co) < socau:
+        mo, dung, sai = DOI9[next(xoay)]
+        d, ss = random.choice(dung), random.sample(sai, 3)
+        if (mo, d, tuple(ss)) in da_co:
+            continue
+        da_co.add((mo, d, tuple(ss)))
+        viet = lambda c: r"``%s'' and ``%s''" % c
+        de = mo + " " + mot_cach9(r"Which of the following pairs of events are complementary to each other? || Among the following pairs of events, which pair consists of two complementary events? || Which two of the following events are complementary events?")
+        giai = (r"Two events are complementary when they cannot both occur and exactly one of them always occurs."
+                + XD9 + r"For the two events ``%s'' and ``%s'', each outcome of the experiment is favorable to exactly one of them, so they are complementary." % d
+                + XD9 + r"In each of the other pairs, some outcome is favorable to neither event, or some outcome is favorable to both events.")
+        cau += MC_SA_answer_text(de, viet(d), [loi(1, viet(x)) for x in ss], giai, 0, 0, dang)
+    return cau
+
+
+# ---------- TH151_B: lấy từ hai, ba hộp khác nhau ----------
+def _b_hai_hop_the():
+    a, b = random.randint(4, 8), random.randint(4, 8)
+    kieu = random.randint(0, 3)
+    s = random.randint(5, a + b - 2)
+    ten, f = [(r"the sum of the numbers on the two cards is $%d$" % s, lambda x, y: x + y == s), (r"the product of the numbers on the two cards is odd", lambda x, y: x * y % 2),
+              (r"the two cards drawn have equal numbers", lambda x, y: x == y), (r"the number on the card from box $I$ is greater than the number on the card from box $II$", lambda x, y: x > y)][kieu]
+    cap = [(x, y) for x in range(1, a + 1) for y in range(1, b + 1) if f(x, y)]
+    t, om = len(cap), a * b
+    de = (r"Box $I$ has $%d$ cards numbered from $1$ to $%d$, and box $II$ has $%d$ cards numbered from $1$ to $%d$. One card is drawn at random from each box. Find the probability that %s." % (a, a, b, b, ten))
+    giai = (r"There are $%d$ ways to draw from box $I$ and $%d$ ways to draw from box $II$, so $n(\Omega) = %d\cdot %d = %d$." % (a, b, a, b, om)
+            + XD9 + r"Write each outcome as $(x;y)$, where $x$ is the number from box $I$ and $y$ is the number from box $II$. The favorable outcomes are: %s; there are $%d$ of them." % (_liet_ke9(cap), t))
+    return de, t, om, [(_Ps9(t, a + b) if t < a + b else _Ps9(1, 2), 2), (1 - _Ps9(t, om), 6), (_Ps9(t, math.comb(a + b, 2)), 2), (_Ps9(1, a + b - 1), 3) if kieu == 0 else _Ps9(1, 2)], giai
+
+
+def _b_hai_hop_bi():
+    a, b, c, d = [random.randint(2, 7) for _ in range(4)]
+    cung = random.random() < 0.5
+    om = (a + b) * (c + d)
+    t = a * c + b * d if cung else a * d + b * c
+    x, y = (a * c, b * d) if cung else (a * d, b * c)
+    mau = random.choice([(r"The first box has $%d$ blue marbles and $%d$ red marbles, and the second box has $%d$ blue marbles and $%d$ red marbles. One marble is taken at random from each box.", r"the two marbles taken", r"color", r"blue marbles", r"red marbles"),
+                         (r"Group 1 has $%d$ boys and $%d$ girls, and group 2 has $%d$ boys and $%d$ girls. One student is chosen at random from each group for classroom duty.", r"the two chosen students", r"gender", r"boys", r"girls"),
+                         (r"The first basket has $%d$ apples and $%d$ oranges, and the second basket has $%d$ apples and $%d$ oranges. One fruit is taken at random from each basket.", r"the two fruits taken", r"kind", r"apples", r"oranges")])
+    de = mau[0] % (a, b, c, d) + r" Find the probability that %s %s %s." % (mau[1], r"have the same" if cung else r"differ in", mau[2])
+    giai = (r"$n(\Omega) = (%d + %d)\cdot (%d + %d) = %d$." % (a, b, c, d, om)
+            + XD9 + (r"Both are %s: $%d\cdot %d = %d$ outcomes; both are %s: $%d\cdot %d = %d$ outcomes." % (mau[3], a, c, x, mau[4], b, d, y) if cung else
+                     r"One of the %s and then one of the %s: $%d\cdot %d = %d$ outcomes; one of the %s and then one of the %s: $%d\cdot %d = %d$ outcomes." % (mau[3], mau[4], a, d, x, mau[4], mau[3], b, c, y))
+            + XD9 + r"The number of favorable outcomes is $%d + %d = %d$." % (x, y, t))
+    return de, t, om, [(1 - _Ps9(t, om), 6), (_Ps9(x, om), 1), (_Ps9(y, om), 1), (_Ps9(t, math.comb(a + b + c + d, 2)), 2)], giai
+
+
+def _b_ba_hop():
+    n = random.randint(3, 5)
+    kieu = random.randint(0, 2)
+    bo = list(itertools.product(range(1, n + 1), repeat=3))
+    if kieu == 0:
+        s = random.randint(4, 7)
+        ten, ds = r"the sum of the numbers on the three cards is $%d$" % s, [x for x in bo if sum(x) == s]
+        ly = r"The favorable outcomes are: %s." % "; ".join("$(%d;%d;%d)$" % x for x in ds)
+    elif kieu == 1:
+        ten, ds = r"the three cards drawn have the same number", [x for x in bo if len(set(x)) == 1]
+        ly = r"The favorable outcomes are: %s." % "; ".join("$(%d;%d;%d)$" % x for x in ds)
+    else:
+        ten, ds = r"the three cards drawn have three different numbers", [x for x in bo if len(set(x)) == 3]
+        ly = r"There are $%d$ ways for the first box, then $%d$ ways for the second box and $%d$ ways for the third box, which gives $%d\cdot %d\cdot %d = %d$ favorable outcomes." % (n, n - 1, n - 2, n, n - 1, n - 2, len(ds))
+    om, t = n ** 3, len(ds)
+    de = r"There are three boxes, each with $%d$ cards numbered from $1$ to $%d$. One card is drawn at random from each box. Find the probability that %s." % (n, n, ten)
+    return de, t, om, [(_Ps9(t, 3 * n) if t < 3 * n else _Ps9(1, 2), 2), (1 - _Ps9(t, om), 6), (_Ps9(1, n), 2) if kieu else (_Ps9(1, 3 * n - 2), 3), _Ps9(1, om)], \
+        r"There are $%d$ ways to draw from each box, so $n(\Omega) = %d^{3} = %d$." % (n, n, om) + XD9 + ly + (r" There are $%d$ outcomes." % t if kieu < 2 else "")
+
+
+HOP9 = [_b_hai_hop_the, _b_hai_hop_bi, _b_ba_hop]
+
+
+def L10_C9_B27_TH151_MC_B_01(socau, dang=1):
+    """Xác suất khi lấy ngẫu nhiên từ mỗi hộp (tổ, giỏ) một phần tử; ba kiểu bài HOP9.
+
+    CLAUDE THEM 02/01/2027 - đối chiếu SGK Ví dụ 5 Bài 27, 9.18; SBT 9.5, 9.6, 9.10, co Lan duyet bang dang.
+    """
+    return _xs9(socau, HOP9, dang)
+
+
+def L10_C9_B27_TH151_SA_B_01(socau):
+    """Trả lời ngắn, cùng ba kiểu bài HOP9 với TH151_MC_B.
+
+    CLAUDE THEM 02/01/2027 - co Lan duyet bang dang.
+    """
+    return _xs9(socau, HOP9, 2)
+
+
+# ---------- TH151_A_02: đồng xu và xúc xắc, hai xúc xắc ----------
+def _a_xu_xuc_xac():
+    mat = random.choice([r"tails", r"heads"])
+    ten, f = random.choice([(r"is even", lambda x: x % 2 == 0), (r"is divisible by $3$", lambda x: x % 3 == 0), (r"is greater than $2$", lambda x: x > 2), (r"is a prime number", _nguyen_to9), (r"is less than $5$", lambda x: x < 5)])
+    k = len([x for x in range(1, 7) if f(x)])
+    hoac = random.random() < 0.5
+    t = 6 + k if hoac else k
+    de = (r"Toss a fair coin and roll a fair die. Find the probability that the coin shows %s %s the number on the die %s." % (mat, r"or" if hoac else r"and", ten))
+    giai = (r"The coin has $2$ outcomes and the die has $6$ outcomes, so $n(\Omega) = 2\cdot 6 = 12$." + XD9
+            + (r"The coin shows %s: there are $6$ outcomes. The coin shows the other side and the number on the die %s: there are $%d$ outcomes. In all, there are $6 + %d = %d$ favorable outcomes." % (mat, ten, k, k, t) if hoac else
+               r"The coin shows %s and the number on the die %s: there are $1\cdot %d = %d$ favorable outcomes." % (mat, ten, k, k)))
+    return de, t, 12, [(_Ps9(t, 8) if t < 8 else _Ps9(6 + 2 * k, 12) if 6 + 2 * k < 12 else _Ps9(k, 12), 2 if t < 8 else 1), (1 - _Ps9(t, 12), 6), (_Ps9(k, 6), 1)], giai
+
+
+def _a_hai_xuc_xac():
+    k = random.randint(3, 6)
+    m = random.choice([4, 6, 12])
+    ten, f = random.choice([
+        (r"the product of the numbers on the two dice is $%d$" % m, lambda a, b: a * b == m),
+        (r"the product of the numbers on the two dice is odd", lambda a, b: a * b % 2),
+        (r"the numbers on both dice are less than $%d$" % k, lambda a, b: a < k and b < k),
+        (r"the sum of the numbers on the two dice is a prime number", lambda a, b: _nguyen_to9(a + b)),
+        (r"the sum of the numbers on the two dice is divisible by $%d$" % min(k, 5), lambda a, b: (a + b) % min(k, 5) == 0),
+        (r"the number on one die is twice the number on the other die", lambda a, b: a == 2 * b or b == 2 * a)])
+    cap = [c for c in _hai_xuc_xac() if f(*c)]
+    t = len(cap)
+    nua = len([c for c in cap if c[0] <= c[1]])
+    return (r"Two fair dice are rolled at the same time. Find the probability that %s." % ten, t, 36,
+            [(_Ps9(nua, 36), 4), (_Ps9(nua, 21), 4), (1 - _Ps9(t, 36), 6), (_Ps9(t, 12), 2) if t < 12 else _Ps9(t - 1, 36)],
+            LY_36 + XD9 + r"The favorable outcomes are: %s; there are $%d$ of them." % (_liet_ke9(cap), t))
+
+
+XUC_XAC9 = [_a_xu_xuc_xac, _a_hai_xuc_xac, _a_hai_xuc_xac]
+
+
+def L10_C9_B27_TH151_MC_A_02(socau, dang=1):
+    """Xác suất khi tung đồng xu và gieo xúc xắc; gieo hai xúc xắc với điều kiện về tích, tổng, từng con.
+
+    CLAUDE THEM 02/01/2027 - đối chiếu SGK 9.5, 9.9, 9.15; SBT 9.4, co Lan duyet bang dang.
+    """
+    return _xs9(socau, XUC_XAC9, dang)
+
+
+def L10_C9_B27_TH151_SA_A_02(socau):
+    """Trả lời ngắn, cùng các kiểu bài với TH151_MC_A_02.
+
+    CLAUDE THEM 02/01/2027 - co Lan duyet bang dang.
+    """
+    return _xs9(socau, XUC_XAC9, 2)
+
+
+# ---------- TH154_A_02: sơ đồ hình cây, tình huống đời sống ----------
+CON9 = [  # (đúng một, đúng j, ít nhất một, nhánh gồm toàn giới còn lại, con đầu lòng)
+    (r"the family has exactly one boy", r"the family has exactly $%d$ boys", r"the family has at least one boy",
+     r"There is only $1$ branch with all girls (no boys), so there are $%d - 1 = %d$ favorable outcomes.", r"the first child of the family is a boy"),
+    (r"the family has exactly one girl", r"the family has exactly $%d$ girls", r"the family has at least one girl",
+     r"There is only $1$ branch with all boys (no girls), so there are $%d - 1 = %d$ favorable outcomes.", r"the first child of the family is a girl"),
+]
+
+
+def _c_con_trai_gai():
+    n = random.choice([3, 4])
+    mot, dung, it, toan, dau = random.choice(CON9)
+    kieu = random.randint(0, 2)
+    j = random.randint(1, n - 1)
+    if kieu == 0:
+        t, hoi, ly = math.comb(n, j), mot if j == 1 else dung % j, r"The number of suitable branches is $C_{%d}^{%d} = %d$." % (n, j, math.comb(n, j))
+    elif kieu == 1:
+        t, hoi, ly = 2 ** n - 1, it, toan % (2 ** n, 2 ** n - 1)
+    else:
+        t, hoi, ly = 2 ** (n - 1), dau, r"At the first level only $1$ branch is chosen, and each later level has $2$ branches, so there are $2^{%d} = %d$ favorable outcomes." % (n - 1, 2 ** (n - 1))
+    de = (r"A family has $%d$ children. Suppose that for each birth, a boy and a girl are equally likely. Find the probability that %s." % (n, hoi))
+    return de, t, 2 ** n, [(_Ps9(j, n), 1) if kieu == 0 else _Ps9(1, n), (_Ps9(1, 2 ** n), 4), (_Ps9(t, 2 * n), 1) if t < 2 * n else _Ps9(1, 2), (1 - _Ps9(t, 2 ** n), 8)], \
+        r"The tree diagram has $%d$ levels, and each branch splits into $2$ branches (boy, girl), so $n(\Omega) = 2^{%d} = %d$." % (n, n, 2 ** n) + XD9 + ly
+
+
+def _c_troi_mua():
+    n = random.choice([3, 4])
+    j = random.randint(1, n - 1)
+    kieu = random.randint(0, 2)
+    if kieu == 0:
+        t, hoi, ly = math.comb(n, j), r"there is exactly one rainy day" if j == 1 else r"there are exactly $%d$ rainy days" % j, r"The number of branches with exactly $%d$ rainy days is $C_{%d}^{%d} = %d$." % (j, n, j, math.comb(n, j))
+    elif kieu == 1:
+        t, hoi, ly = 2 ** n - 1, r"there is at least one day without rain", r"There is only $1$ branch in which every day is rainy, so there are $%d - 1 = %d$ favorable outcomes." % (2 ** n, 2 ** n - 1)
+    else:
+        t, hoi, ly = n + 1, r"there is at most one rainy day", r"There is $1$ branch with no rainy day and $%d$ branches with exactly one rainy day, so there are $1 + %d = %d$ favorable outcomes." % (n, n, n + 1)
+    de = (r"A group of tourists goes on a trip for $%d$ days. Suppose that on each day, rain and no rain are equally likely. Find the probability that during these $%d$ days %s." % (n, n, hoi))
+    return de, t, 2 ** n, [(_Ps9(j, n), 1) if kieu == 0 else _Ps9(1, n), (_Ps9(1, 2 ** n), 4), (_Ps9(n, 2 ** n), 4) if kieu == 2 else _Ps9(1, 2), (1 - _Ps9(t, 2 ** n), 8)], \
+        r"The tree diagram has $%d$ levels, and each branch splits into $2$ branches (rain, no rain), so $n(\Omega) = 2^{%d} = %d$." % (n, n, 2 ** n) + XD9 + ly
+
+
+CHON9 = [(r"There are $%d$ restaurants near the school. Each of the three students Ha, Nam and Vy chooses a restaurant at random for lunch.", r"restaurant", r"go to"),
+         (r"A cinema has $%d$ screening rooms showing $%d$ different movies at the same time. Each of the three students Ha, Nam and Vy chooses a screening room at random.", r"screening room", r"choose"),
+         (r"The school has $%d$ clubs. Each of the three students Ha, Nam and Vy chooses a club at random to join.", r"club", r"choose")]
+
+
+def _c_chon_quan():
+    mau, dv, dt = random.choice(CHON9)
+    n = random.randint(2, 5)
+    kieu = random.randint(0, 2) if n > 2 else random.choice([0, 2])
+    om = n ** 3
+    if kieu == 0:
+        t, hoi, ly = n, r"all three students %s the same %s" % (dt, dv), r"There are $%d$ choices for the common %s, so there are $%d$ favorable outcomes." % (n, dv, n)
+    elif kieu == 1:
+        t, hoi = n * (n - 1) * (n - 2), r"the three students each %s a different %s" % (dt, dv)
+        ly = r"Ha has $%d$ choices, then Nam has $%d$ choices and Vy has $%d$ choices, so there are $%d\cdot %d\cdot %d = %d$ favorable outcomes." % (n, n - 1, n - 2, n, n - 1, n - 2, t)
+    else:
+        t, hoi = n * (n - 1) ** 2, r"neither Nam nor Vy will %s the same %s as Ha" % (dt, dv)
+        ly = r"Ha has $%d$ choices, and each of Nam and Vy has $%d$ choices different from that of Ha, so there are $%d\cdot %d\cdot %d = %d$ favorable outcomes." % (n, n - 1, n, n - 1, n - 1, t)
+    de = mau % ((n,) * mau.count("%d")) + r" Find the probability that %s." % hoi
+    return de, t, om, [(_Ps9(1, n), 1) if kieu != 0 else (_Ps9(1, om), 4), (_Ps9(t, 3 * n), 1) if t < 3 * n else _Ps9(1, 2), (1 - _Ps9(t, om), 8), _Ps9(1, 3)], \
+        r"The tree diagram has $3$ levels for the three students, and each branch splits into $%d$ branches, so $n(\Omega) = %d^{3} = %d$." % (n, n, om) + XD9 + ly
+
+
+DOI_SONG9 = [_c_con_trai_gai, _c_troi_mua, _c_chon_quan]
+
+
+def L10_C9_B27_TH154_MC_A_02(socau, dang=1):
+    """Sơ đồ hình cây trong tình huống đời sống: các con trong gia đình, thời tiết, chọn quán; ba kiểu bài DOI_SONG9.
+
+    CLAUDE THEM 02/01/2027 - đối chiếu SGK Luyện tập 3, 9.6, 9.10, 9.20; SBT 9.11, 9.12, co Lan duyet bang dang.
+    """
+    return _xs9(socau, DOI_SONG9, dang)
+
+
+def L10_C9_B27_TH154_SA_A_02(socau):
+    """Trả lời ngắn, cùng ba kiểu bài DOI_SONG9 với TH154_MC_A_02.
+
+    CLAUDE THEM 02/01/2027 - co Lan duyet bang dang.
+    """
+    return _xs9(socau, DOI_SONG9, 2)
+
+
+# ---------- TH154_B: sơ đồ hình cây, mỗi bước một dụng cụ khác nhau ----------
+def _d_xu_dia_the():
+    """Tung đồng xu, quay đĩa chữ cái, rút thẻ số."""
+    m, n = random.randint(3, 4), random.randint(3, 6)
+    chu = ["A", "B", "C", "D"][:m]
+    mat, c = random.choice([r"tails", r"heads"]), random.choice(chu)
+    le = random.random() < 0.5
+    k = (n + 1) // 2 if le else n // 2
+    so = r"an odd number" if le else r"an even number"
+    om = 2 * m * n
+    kieu = random.randint(0, 2)
+    if kieu == 0:
+        t, hoi, ly = k, r"the coin shows %s, the arrow stops at the letter $%s$ and the card drawn has %s" % (mat, c, so), r"There are $1\cdot 1\cdot %d = %d$ suitable branches." % (k, k)
+    elif kieu == 1:
+        t, hoi, ly = (m - 1) * k, r"the coin shows %s, the arrow does not stop at the letter $%s$ and the card drawn has %s" % (mat, c, so), r"There are $1\cdot %d\cdot %d = %d$ suitable branches." % (m - 1, k, (m - 1) * k)
+    else:
+        t, hoi, ly = 2 * k, r"the arrow stops at the letter $%s$ and the card drawn has %s" % (c, so), r"There are $2\cdot 1\cdot %d = %d$ suitable branches." % (k, 2 * k)
+    de = (r"Mai tosses a fair coin, then spins the arrow on a disc divided into $%d$ equal parts with the letters %s, and then draws one card at random from $%d$ cards numbered from $1$ to $%d$. Find the probability that %s."
+          % (m, ", ".join("$%s$" % x for x in chu), n, n, hoi))
+    giai = r"The tree diagram has three levels, in which each branch splits into $2$; $%d$; $%d$ branches, respectively, so $n(\Omega) = 2\cdot %d\cdot %d = %d$." % (m, n, m, n, om) + XD9 + ly
+    return de, t, om, [(_Ps9(t, 2 + m + n), 1), (_Ps9(1, om), 4), (1 - _Ps9(t, om), 8), (_Ps9(k, n), 1)], giai
+
+
+def _d_hai_dia_mau():
+    """Hai đĩa màu có số phần khác nhau, hỏi cùng màu."""
+    mau = [r"red", r"blue", r"yellow", r"white"]
+    a, b = random.sample([2, 3, 4], 2)
+    A, B = random.sample(mau, a), random.sample(mau, b)
+    chung = [x for x in A if x in B]
+    om, t = a * b, len(chung)
+    khac = random.random() < 0.4
+    if not 0 < t < om:
+        return "", 1, 1, [], ""
+    if khac:
+        t = om - t
+    de = (r"The first disc is divided into $%d$ equal parts painted %s; the second disc is divided into $%d$ equal parts painted %s. The arrow on each disc is spun once. Find the probability that the two arrows stop at parts that %s color."
+          % (a, ", ".join(A), b, ", ".join(B), r"differ in" if khac else r"have the same"))
+    giai = (r"The tree diagram has two levels with $%d$ branches and $%d$ branches, respectively, so $n(\Omega) = %d\cdot %d = %d$." % (a, b, a, b, om)
+            + XD9 + r"The colors on both discs are: %s, which correspond to $%d$ branches with the same color." % (", ".join(chung), len(chung))
+            + (XD9 + r"The number of branches with different colors is $%d - %d = %d$." % (om, len(chung), t) if khac else ""))
+    return de, t, om, [(_Ps9(t, a + b) if t < a + b else _Ps9(1, 2), 1), (1 - _Ps9(t, om), 8), (_Ps9(1, max(a, b)), 1), _Ps9(1, om)], giai
+
+
+def _d_ba_hop_bi():
+    """Ba hộp, mỗi hộp vài viên bi khác màu, mỗi hộp lấy một viên."""
+    hop = [[r"blue", r"red"], [r"blue", r"red", r"yellow"], [r"blue", r"red", r"yellow", r"white"]]
+    random.shuffle(hop)
+    bo = list(itertools.product(*hop))
+    kieu = random.randint(0, 2)
+    m = random.choice([r"blue", r"red"])
+    if kieu == 0:
+        ten, f = r"the three marbles taken have the same color", lambda x: len(set(x)) == 1
+    elif kieu == 1:
+        ten, f = r"exactly one %s marble is taken" % m, lambda x: x.count(m) == 1
+    else:
+        ten, f = r"no %s marble is taken" % m, lambda x: m not in x
+    t = len([x for x in bo if f(x)])
+    de = (r"There are three boxes: " + "; ".join(r"box %s has $%d$ marbles colored %s" % (i, len(h), ", ".join(h)) for i, h in zip(("$I$", "$II$", "$III$"), hop))
+          + r" (one marble of each color). One marble is taken at random from each box. Find the probability that %s." % ten)
+    p = [len(h) for h in hop]
+    if kieu == 0:
+        ly = r"Only blue and red appear in all three boxes, so there are $2$ branches with three marbles of the same color."
+    elif kieu == 1:
+        x = [(p[1] - 1) * (p[2] - 1), (p[0] - 1) * (p[2] - 1), (p[0] - 1) * (p[1] - 1)]
+        ly = r"If the %s marble comes from box $I$, box $II$, box $III$, there are $%d$; $%d$; $%d$ branches, respectively, so there are $%d + %d + %d = %d$ suitable branches." % (m, *x, *x, t)
+    else:
+        ly = r"The numbers of ways to take a marble that is not %s from the three boxes are $%d$; $%d$; $%d$, respectively, so there are $%d\cdot %d\cdot %d = %d$ suitable branches." % (m, *[q - 1 for q in p], *[q - 1 for q in p], t)
+    return de, t, 24, [(_Ps9(t, 9) if t < 9 else _Ps9(1, 3), 1), (1 - _Ps9(t, 24), 8), (_Ps9(1, 24), 4), _Ps9(1, 3)], \
+        r"The tree diagram has three levels, so $n(\Omega) = %d\cdot %d\cdot %d = 24$." % tuple(p) + XD9 + ly
+
+
+NHIEU_BUOC9 = [_d_xu_dia_the, _d_hai_dia_mau, _d_ba_hop_bi]
+
+
+def L10_C9_B27_TH154_MC_B_01(socau, dang=1):
+    """Sơ đồ hình cây, mỗi bước dùng một dụng cụ (hộp, đĩa, đồng xu) khác nhau; ba kiểu bài NHIEU_BUOC9.
+
+    CLAUDE THEM 02/01/2027 - đối chiếu SGK Ví dụ 2, Luyện tập 4 Bài 27; SBT 9.9, co Lan duyet bang dang.
+    """
+    return _xs9(socau, NHIEU_BUOC9, dang)
+
+
+def L10_C9_B27_TH154_SA_B_01(socau):
+    """Trả lời ngắn, cùng ba kiểu bài NHIEU_BUOC9 với TH154_MC_B.
+
+    CLAUDE THEM 02/01/2027 - co Lan duyet bang dang.
+    """
+    return _xs9(socau, NHIEU_BUOC9, 2)
+
+
+# ---------- VD155_C: chọn từ ba loại với số lượng cho trước, ít nhất k ----------
+BA_LOAI9 = [
+    (r"A box has $%d$ red marbles, $%d$ blue marbles and $%d$ yellow marbles, all different from each other. Take $%d$ marbles at random at the same time.", r"red marbles",
+     r" Find the probability of taking $%d$ red, $%d$ blue and $%d$ yellow marbles.", r" Find the probability that at least $2$ red marbles are taken."),
+    (r"A volunteer team has $%d$ students of grade 10, $%d$ students of grade 11 and $%d$ students of grade 12. Choose $%d$ students at random.", r"students of grade 10",
+     r" Find the probability of choosing $%d$ of the grade 10 students, $%d$ of the grade 11 students and $%d$ of the grade 12 students.", r" Find the probability that at least $2$ students of grade 10 are chosen."),
+    (r"A fruit basket has $%d$ apples, $%d$ oranges and $%d$ pears. Take $%d$ fruits at random at the same time.", r"apples",
+     r" Find the probability of taking $%d$ of the apples, $%d$ of the oranges and $%d$ of the pears.", r" Find the probability that at least $2$ apples are taken."),
+]
+
+
+def _v_ba_loai(mau):
+    C = math.comb
+    a, b, c = [random.randint(3, 7) for _ in range(3)]
+    i, j, k = random.choice([(2, 1, 1), (1, 2, 1), (1, 1, 2), (1, 2, 2), (2, 2, 1), (2, 1, 2)])
+    r, n = i + j + k, a + b + c
+    om, x, y, z = C(n, r), C(a, i), C(b, j), C(c, k)
+    t = x * y * z
+    de = mau[0] % (a, b, c, r) + mau[2] % (i, j, k)
+    giai = (r"The sample space has $n(\Omega) = C_{%d}^{%d} = %d$ elements." % (n, r, om)
+            + XD9 + r"The number of favorable outcomes is $C_{%d}^{%d}\cdot C_{%d}^{%d}\cdot C_{%d}^{%d} = %d\cdot %d\cdot %d = %d$." % (a, i, b, j, c, k, x, y, z, t))
+    return de, t, om, [(_Ps9(x + y + z, om), 4), (1 - _Ps9(t, om), 1), (_Ps9(a * b * c, om), 4) if a * b * c < om else _Ps9(1, 3), (_Ps9(r, n), 2)], giai
+
+
+def _v_it_nhat_k(mau):
+    C = math.comb
+    a, b, c = [random.randint(3, 6) for _ in range(3)]
+    r, n = 4, a + b + c
+    con = n - a
+    om = C(n, r)
+    so = [(j, C(a, j) * C(con, r - j)) for j in range(2, r + 1) if j <= a]
+    t = sum(v for _, v in so)
+    de = mau[0] % (a, b, c, r) + mau[3]
+    giai = (r"The sample space has $n(\Omega) = C_{%d}^{%d} = %d$ elements. There are $%d$ %s and $%d$ elements of the other two kinds." % (n, r, om, a, mau[1], con)
+            + "".join(XD9 + r"$\bullet$ Exactly $%d$ %s: $C_{%d}^{%d}\cdot C_{%d}^{%d} = %d$ outcomes." % (j, mau[1], a, j, con, r - j, v) for j, v in so)
+            + XD9 + r"The number of favorable outcomes is $%s = %d$." % (" + ".join("%d" % v for _, v in so), t))
+    return de, t, om, [(_Ps9(so[0][1], om), 4), (1 - _Ps9(t, om), 1), (_Ps9(2, r), 2), (_Ps9(a, n), 2)], giai
+
+
+def _kieu_ba_loai9():
+    return [lambda m=m: _v_ba_loai(m) for m in BA_LOAI9] + [lambda m=m: _v_it_nhat_k(m) for m in BA_LOAI9]
+
+
+def L10_C9_B27_VD155_MC_C_01(socau, dang=1):
+    """Chọn ngẫu nhiên từ ba loại: có số lượng mỗi loại cho trước, hoặc có ít nhất hai phần tử của một loại.
+
+    CLAUDE THEM 02/01/2027 - đối chiếu SGK Luyện tập 1 Bài 27, 9.8; SBT 9.23, 9.28, co Lan duyet bang dang.
+    """
+    return _xs9(socau, _kieu_ba_loai9(), dang)
+
+
+def L10_C9_B27_VD155_SA_C_01(socau):
+    """Trả lời ngắn, cùng các kiểu bài với VD155_MC_C.
+
+    CLAUDE THEM 02/01/2027 - co Lan duyet bang dang.
+    """
+    return _xs9(socau, _kieu_ba_loai9(), 2)
+
+
+# ---------- VD155_D: ước tính số lần xuất hiện n.P(A) ----------
+def _u_xuc_xac():
+    ten, k = random.choice([(r"a number divisible by $3$", 2), (r"the number $6$", 1), (r"an even number", 3), (r"a number greater than $2$", 4), (r"a number less than $3$", 2)])
+    n = random.randint(10, 100) * 6
+    kq = n * k // 6
+    de = r"A fair die is rolled $%d$ times. Estimate the number of times that the die shows %s." % (n, ten)
+    giai = (r"In each roll, the probability that the die shows %s is $%s$." % (ten, _tex9(_Ps9(k, 6))) + XD9 + r"In $%d$ rolls, this happens about $%d\cdot %s = %d$ times." % (n, n, _tex9(_Ps9(k, 6)), kq))
+    return de, kq, [(n - kq, 1), (n // 6, 2) if k != 1 else (n // 2, 2), n // k if k > 1 else n // 3], giai
+
+
+def _u_hai_xuc_xac():
+    s = random.randint(4, 10)
+    k = 6 - abs(s - 7)
+    n = random.randint(3, 30) * 36
+    kq = n * k // 36
+    de = r"Two fair dice are rolled at the same time, and this is repeated $%d$ times. Estimate the number of times that the sum of the numbers on the two dice is $%d$." % (n, s)
+    giai = (r"The probability that the sum is $%d$ in each roll is $%s$." % (s, r"\dfrac{%d}{36}" % k) + XD9 + r"In $%d$ rolls, this happens about $%d\cdot \dfrac{%d}{36} = %d$ times." % (n, n, k, kq))
+    return de, kq, [(n - kq, 1), (n // 6, 2), (n // 36, 4), (n // 12, 2)], giai
+
+
+def _u_hop_bi():
+    a, b = random.randint(2, 8), random.randint(2, 8)
+    n = random.randint(5, 40) * (a + b)
+    kq = n * a // (a + b)
+    de = (r"A box has $%d$ red marbles and $%d$ blue marbles. In each turn, Nam takes one marble at random, records its color and returns it to the box. Nam takes $%d$ turns. Estimate the number of turns in which a red marble is taken." % (a, b, n))
+    giai = (r"In each turn, the probability of taking a red marble is $\dfrac{%d}{%d}$." % (a, a + b) + XD9 + r"In $%d$ turns, a red marble is taken about $%d\cdot \dfrac{%d}{%d} = %d$ times." % (n, n, a, a + b, kq))
+    return de, kq, [(n - kq, 1), (n // 2, 2), n // (a + b)], giai
+
+
+def _u_gian_hang():
+    m, k = random.choice([(8, 1), (10, 1), (10, 2), (12, 3), (20, 3), (5, 1)])
+    n = random.randint(4, 30) * m
+    kq = n * k // m
+    de = (r"At a fair stall, each player spins the arrow once on a disc divided into $%d$ equal parts, $%d$ of which are winning parts. There are $%d$ turns during the day. Estimate the number of winning turns." % (m, k, n))
+    giai = (r"The probability of winning in each turn is $\dfrac{%d}{%d}$." % (k, m) + XD9 + r"In $%d$ turns, the number of winning turns is about $%d\cdot \dfrac{%d}{%d} = %d$." % (n, n, k, m, kq))
+    return de, kq, [(n - kq, 1), (n // 2, 2), (n // m, 4)], giai
+
+
+UOC9 = [_u_xuc_xac, _u_hai_xuc_xac, _u_hop_bi, _u_gian_hang]
+
+
+def L10_C9_B27_VD155_MC_D_01(socau, dang=1):
+    """Ước tính số lần xuất hiện của một biến cố khi lặp lại phép thử nhiều lần; bốn kiểu bài UOC9.
+
+    CLAUDE THEM 02/01/2027 - đối chiếu SGK Vận dụng Bài 27, co Lan duyet bang dang.
+    """
+    return _so9(socau, UOC9, dang)
+
+
+def L10_C9_B27_VD155_SA_D_01(socau):
+    """Trả lời ngắn, cùng bốn kiểu bài UOC9 với VD155_MC_D.
+
+    CLAUDE THEM 02/01/2027 - co Lan duyet bang dang.
+    """
+    return _so9(socau, UOC9, 2)
+
+
+# ---------- VD155_E: biết xác suất, tìm số phần tử ----------
+def _e_mot_vien():
+    while True:
+        a, x = random.randint(3, 12), random.randint(3, 15)
+        p = _Ps9(a, a + x)
+        if p.denominator <= 9 and a != x:
+            break
+    mau = random.choice([r"A box has $%d$ red marbles and some blue marbles. When one marble is taken at random, the probability that it is red is $%s$. How many blue marbles are in the box?",
+                         r"A shelf has $%d$ storybooks and some science books. When one book is taken at random, the probability that it is a storybook is $%s$. How many science books are on the shelf?"])
+    giai = (r"Let $x$ be the required number. We have $\dfrac{%d}{%d + x} = %s$." % (a, a, _tex9(p)) + XD9 + r"Hence $%d + x = %d : %s = %d$, so $x = %d$." % (a, a, _tex9(p), a + x, x))
+    return mau % (a, _tex9(p)), x, [(a + x, 4), x + 1, x - 1], giai
+
+
+def _e_hai_phan_tu():
+    while True:
+        a, b = random.randint(3, 7), random.randint(3, 7)
+        p = _Ps9(a * (a - 1), (a + b) * (a + b - 1))
+        n = a + b
+        if p.denominator <= 60:
+            break
+    mau = random.choice([r"A group has $%d$ boys and some girls. When two students are chosen at random, the probability that both are boys is $%s$. How many students are in the group?",
+                         r"A bag has $%d$ strawberry candies and some mint candies. When two candies are taken at random at the same time, the probability that both are strawberry candies is $%s$. How many candies are in the bag?"])
+    tich = n * (n - 1)
+    giai = (r"Let $n$ be the required number ($n > %d$). We have $\dfrac{C_{%d}^{2}}{C_{n}^{2}} = %s$, that is, $\dfrac{%d\cdot %d}{n(n - 1)} = %s$." % (a, a, _tex9(p), a, a - 1, _tex9(p))
+            + XD9 + r"Hence $n(n - 1) = %d = %d\cdot %d$, so $n = %d$." % (tich, n, n - 1, n))
+    return mau % (a, _tex9(p)), n, [(b, 4), n + 1, n - 1, n + 2], giai
+
+
+def _e_them_bi():
+    while True:
+        a, b, x = random.randint(2, 8), random.randint(3, 10), random.randint(1, 9)
+        p = _Ps9(a + x, a + b + x)
+        if p.denominator <= 6:
+            break
+    de = (r"A box has $%d$ white marbles and $%d$ black marbles. How many white marbles must be added to the box so that when one marble is taken at random, the probability that it is white is $%s$?" % (a, b, _tex9(p)))
+    giai = (r"Let $x$ be the number of white marbles added. We have $\dfrac{%d + x}{%d + x} = %s$." % (a, a + b, _tex9(p))
+            + XD9 + r"The number of black marbles does not change and makes up $%s$ of the marbles afterwards, so afterwards there are $%d : %s = %d$ marbles." % (_tex9(1 - p), b, _tex9(1 - p), a + b + x)
+            + XD9 + r"So the number of white marbles added is $%d - %d = %d$." % (a + b + x, a + b, x))
+    return de, x, [(a + x, 4), x + 1, x - 1, x + 2], giai
+
+
+NGUOC9 = [_e_mot_vien, _e_hai_phan_tu, _e_them_bi]
+
+
+def L10_C9_B27_VD155_MC_E_01(socau, dang=1):
+    """Biết xác suất của một biến cố, tìm số phần tử; ba kiểu bài NGUOC9.
+
+    CLAUDE THEM 02/01/2027 - đối chiếu SBT 9.7, co Lan duyet bang dang.
+    """
+    return _so9(socau, NGUOC9, dang)
+
+
+def L10_C9_B27_VD155_SA_E_01(socau):
+    """Trả lời ngắn, cùng ba kiểu bài NGUOC9 với VD155_MC_E.
+
+    CLAUDE THEM 02/01/2027 - co Lan duyet bang dang.
+    """
+    return _so9(socau, NGUOC9, 2)
+
+
+# ---------- VD155_F: ba con xúc xắc, quay ba lần ----------
+def _f_ba_xuc_xac():
+    bo = list(itertools.product(range(1, 7), repeat=3))
+    kieu = random.randint(0, 3)
+    if kieu == 0:
+        s = random.choice([4, 5, 6, 15, 16, 17])
+        ds = [x for x in bo if sum(x) == s]
+        bon = sorted({tuple(sorted(x)) for x in ds})
+        ten, t = r"the sum of the numbers shown is $%d$" % s, len(ds)
+        ly = (r"The sets of three numbers with sum $%d$ (order not considered) are: %s. Taking the order into account, the number of favorable outcomes is $%s = %d$."
+              % (s, "; ".join(r"$\{%d; %d; %d\}$" % x for x in bon), " + ".join("%d" % len(set(itertools.permutations(x))) for x in bon), t))
+        ly = ly.replace("$%d = %d$" % (t, t), "$%d$" % t)
+        sai = [(_Ps9(len(bon), 216), 4), (_Ps9(1, 16), 2), (_Ps9(t, 18), 2)]
+    elif kieu == 1:
+        ten, t = r"the three dice show three different numbers", 120
+        ly = r"The number of favorable outcomes is $A_{6}^{3} = 6\cdot 5\cdot 4 = 120$."
+        sai = [(_Ps9(20, 216), 4), (_Ps9(96, 216), 1), (_Ps9(1, 2), 2)]
+    elif kieu == 2:
+        ten, t = r"at least two dice show the same number", 96
+        ly = r"The complementary event is that the three dice show three different numbers, which has $A_{6}^{3} = 120$ outcomes. The number of favorable outcomes is $216 - 120 = 96$."
+        sai = [(_Ps9(120, 216), 1), (_Ps9(90, 216), 4), (_Ps9(6, 216), 4)]
+    else:
+        m = random.randint(1, 6)
+        ten, t = r"exactly one die shows the number $%d$" % m, 75
+        ly = r"The die that shows the number $%d$ can be chosen in $3$ ways, and each of the other dice has $5$ outcomes, so there are $3\cdot 5\cdot 5 = 75$ favorable outcomes." % m
+        sai = [(_Ps9(25, 216), 4), (_Ps9(1, 6), 2), (_Ps9(91, 216), 4)]
+    return r"Three fair dice are rolled at the same time. Find the probability that %s." % ten, t, 216, sai, \
+        r"Each die has $6$ outcomes, so $n(\Omega) = 6^{3} = 216$." + XD9 + ly
+
+
+def _f_quay_dia():
+    n = random.choice([5, 6, 7, 8, 10])
+    khac = random.random() < 0.6
+    om = n ** 3
+    a = n * (n - 1) * (n - 2)
+    t = a if khac else om - a
+    de = (r"A disc is divided into $%d$ equal parts. The arrow at the center is spun three times, and each time it is equally likely to stop at any part. Find the probability that %s."
+          % (n, r"the arrow stops at three different parts in the three spins" if khac else r"the arrow stops at the same part in at least two spins"))
+    giai = (r"Each spin has $%d$ outcomes, so $n(\Omega) = %d^{3} = %d$." % (n, n, om) + XD9 + r"There are $%d\cdot %d\cdot %d = %d$ outcomes in which the three spins stop at three different parts." % (n, n - 1, n - 2, a)
+            + ("" if khac else XD9 + r"The number of favorable outcomes is $%d - %d = %d$." % (om, a, t)))
+    return de, t, om, [(1 - _Ps9(t, om), 1), (_Ps9(math.comb(n, 3), om), 4), (_Ps9(3, n), 2), (_Ps9(1, n), 2)], giai
+
+
+BA_LAN9 = [_f_ba_xuc_xac, _f_quay_dia]
+
+
+def L10_C9_B27_VD155_MC_F_01(socau, dang=1):
+    """Gieo ba con xúc xắc; quay mũi tên ba lần.
+
+    CLAUDE THEM 02/01/2027 - đối chiếu SBT 9.19, 9.22, 9.24, co Lan duyet bang dang.
+    """
+    return _xs9(socau, BA_LAN9, dang)
+
+
+def L10_C9_B27_VD155_SA_F_01(socau):
+    """Trả lời ngắn, cùng các kiểu bài với VD155_MC_F.
+
+    CLAUDE THEM 02/01/2027 - co Lan duyet bang dang.
+    """
+    return _xs9(socau, BA_LAN9, 2)
+
+
+# ---------- VD155_A_02: xếp hàng ngẫu nhiên ----------
+def _h_xep_hang():
+    f = math.factorial
+    kieu = random.randint(0, 4)
+    n = random.choice([5, 7]) if kieu == 0 else 5 if kieu == 4 else random.randint(4, 7)
+    x, y = random.choice([(r"Ha", r"Minh"), (r"Lan", r"Tuan"), (r"An", r"Binh")])
+    if kieu == 0:
+        ten, t, ly = r"%s stands in the middle of the line" % x, f(n - 1), r"%s stands in the middle; the other $%d$ people can be arranged in $%d! = %d$ ways." % (x, n - 1, n - 1, f(n - 1))
+        sai = [(1 - _Ps9(1, n), 1), (_Ps9(2, n), 4), (_Ps9(1, 2), 2)]
+    elif kieu == 1:
+        ten, t = r"%s and %s stand at the two ends of the line" % (x, y), 2 * f(n - 2)
+        ly = r"There are $2$ ways to place %s and %s at the two ends and $%d$ other people can be arranged in $%d! = %d$ ways, so there are $2\cdot %d = %d$ favorable outcomes." % (x, y, n - 2, n - 2, f(n - 2), f(n - 2), t)
+        sai = [(_Ps9(f(n - 2), f(n)), 4), (1 - _Ps9(t, f(n)), 1), (_Ps9(2, n), 2)]
+    elif kieu == 2:
+        ten, t = r"%s stands immediately before %s" % (x, y), f(n - 1)
+        ly = r"Consider %s and %s (in this order) as one block; this block and the other $%d$ people can be arranged in $%d! = %d$ ways." % (x, y, n - 2, n - 1, f(n - 1))
+        sai = [(_Ps9(2, n), 4), (_Ps9(1, 2), 2), (1 - _Ps9(1, n), 1)]
+    elif kieu == 3:
+        ten, t = r"%s stands somewhere before %s (not necessarily next to each other)" % (x, y), f(n) // 2
+        ly = r"By swapping %s and %s, each arrangement with %s before %s corresponds to exactly one arrangement with %s before %s. So there are $%d! : 2 = %d$ favorable outcomes." % (x, y, x, y, y, x, n, t)
+        sai = [(_Ps9(1, n), 4), (_Ps9(2, n), 4), (_Ps9(1, n * (n - 1)), 4)]
+    else:
+        ten, t = r"%s stands neither at the front nor at the end of the line" % x, 3 * f(4)
+        ly = r"There are $3$ ways to choose one of the $3$ middle positions for %s and $4! = 24$ ways to arrange the other $4$ people, so there are $3\cdot 24 = 72$ favorable outcomes." % x
+        sai = [(_Ps9(2, 5), 1), (_Ps9(4, 5), 4), (_Ps9(1, 5), 2)]
+    mau = random.choice([r"Arrange $%d$ people, including %s and %s, in a line at random.", r"There are $%d$ people, including %s and %s, standing in a line at random to buy tickets."])
+    return mau % (n, x, y) + r" Find the probability that %s." % ten, t, f(n), sai, r"Each arrangement is a permutation of $%d$ people, so $n(\Omega) = %d! = %d$." % (n, n, f(n)) + XD9 + ly
+
+
+def L10_C9_B27_VD155_MC_A_02(socau, dang=1):
+    """Xếp ngẫu nhiên thành một hàng dọc: đứng chính giữa, hai đầu, ngay trước, phía trước, không ở hai đầu.
+
+    CLAUDE THEM 02/01/2027 - đối chiếu SBT 9.13, co Lan duyet bang dang.
+    """
+    return _xs9(socau, [_h_xep_hang], dang)
+
+
+# ---------- VD155_H: xếp quanh bàn tròn (LUYỆN TẬP THÊM, ngoài YCCĐ) ----------
+def _t_ban_tron():
+    f = math.factorial
+    n = random.randint(5, 8)
+    x, y = random.choice([(r"Ha", r"Minh"), (r"Lan", r"Tuan"), (r"An", r"Binh")])
+    kieu = random.randint(0, 2) if n % 2 == 0 else random.randint(0, 1)
+    om = f(n)
+    if kieu == 0:
+        ten, t = r"%s and %s sit next to each other" % (x, y), n * 2 * f(n - 2)
+        ly = r"%s has $%d$ ways to choose a seat, %s has $2$ ways to choose a seat next to %s, and the other $%d$ people can be seated in $%d! = %d$ ways." % (x, n, y, x, n - 2, n - 2, f(n - 2))
+        sai = [(_Ps9(1, n - 1), 4), (_Ps9(2, n), 2), (1 - _Ps9(2, n - 1), 1), (_Ps9(1, n), 2)]
+        tc = r"%d\cdot 2\cdot %d" % (n, f(n - 2))
+    elif kieu == 1:
+        ten, t = r"%s and %s do not sit next to each other" % (x, y), n * (n - 3) * f(n - 2)
+        ly = r"%s has $%d$ ways to choose a seat, %s has $%d$ ways to choose a seat not next to %s, and the other $%d$ people can be seated in $%d! = %d$ ways." % (x, n, y, n - 3, x, n - 2, n - 2, f(n - 2))
+        sai = [(_Ps9(2, n - 1), 1), (_Ps9(n - 2, n), 2), (_Ps9(n - 2, n - 1), 4), _Ps9(n - 3, n)]
+        tc = r"%d\cdot %d\cdot %d" % (n, n - 3, f(n - 2))
+    else:
+        ten, t = r"%s and %s sit opposite each other" % (x, y), n * f(n - 2)
+        ly = r"%s has $%d$ ways to choose a seat, %s has $1$ way to choose the opposite seat, and the other $%d$ people can be seated in $%d! = %d$ ways." % (x, n, y, n - 2, n - 2, f(n - 2))
+        sai = [(_Ps9(1, n), 2), (_Ps9(2, n - 1), 4), (1 - _Ps9(1, n - 1), 1)]
+        tc = r"%d\cdot %d" % (n, f(n - 2))
+    de = (r"Seat $%d$ people, including %s and %s, at random on $%d$ chairs numbered from $1$ to $%d$ and evenly spaced around a round table, one person per chair. Find the probability that %s." % (n, x, y, n, n, ten))
+    return de, t, om, sai, r"The chairs are numbered, so each arrangement is a permutation and $n(\Omega) = %d! = %d$." % (n, om) + XD9 + ly + XD9 + r"The number of favorable outcomes is $%s = %d$." % (tc, t)
+
+
+def L10_C9_B27_VD155_MC_H_01(socau, dang=1):
+    """LUYỆN TẬP THÊM (vượt YCCĐ): xếp ngẫu nhiên quanh bàn tròn có ghế đánh số.
+
+    CLAUDE THEM 02/01/2027 - đối chiếu SBT 9.27, co Lan duyet bang dang.
+    """
+    return _xs9(socau, [_t_ban_tron], dang)
+
+
+def L10_C9_B27_VD155_SA_H_01(socau):
+    """LUYỆN TẬP THÊM (vượt YCCĐ): trả lời ngắn, cùng kiểu bài với VD155_MC_H.
+
+    CLAUDE THEM 02/01/2027 - co Lan duyet bang dang.
+    """
+    return _xs9(socau, [_t_ban_tron], 2)
+
+
+# ---------- VD155_G: bốc thăm trúng thưởng, trùng k số ----------
+def _so_xo9():
+    """(n số, chọn r số, trùng k số)"""
+    r = random.choice([3, 4, 5])
+    return random.randint(r + 5, 14), r, random.randint(1, r)
+
+
+def _g_trung_k():
+    C = math.comb
+    n, r, k = _so_xo9()
+    om, t = C(n, r), C(r, k) * C(n - r, r - k)
+    de = (r"In a game, each ticket has $%d$ different numbers chosen from the numbers $1; 2; \ldots; %d$ (the order does not matter). The organizers draw $%d$ of these $%d$ numbers at random. Nam buys one ticket. Find the probability that exactly $%d$ of the numbers on his ticket match the numbers drawn."
+          % (r, n, r, n, k))
+    giai = (r"The number of possible draws is $n(\Omega) = C_{%d}^{%d} = %d$." % (n, r, om) + XD9
+            + r"The draw contains $%d$ numbers on the ticket of Nam and $%d$ numbers not on it, so there are $C_{%d}^{%d}\cdot C_{%d}^{%d} = %d\cdot %d = %d$ favorable outcomes."
+            % (k, r - k, r, k, n - r, r - k, C(r, k), C(n - r, r - k), t))
+    return de, t, om, [(_Ps9(k, r), 2), (_Ps9(C(r, k), om), 4), (1 - _Ps9(t, om), 1), (_Ps9(k, n), 2)], giai
+
+
+def L10_C9_B27_VD155_MC_G_01(socau, dang=1):
+    """Bốc thăm trúng thưởng: xác suất để vé trùng đúng k số.
+
+    CLAUDE THEM 02/01/2027 - đối chiếu SGK tình huống mở đầu Bài 26, co Lan duyet bang dang.
+    """
+    return _xs9(socau, [_g_trung_k], dang)
+
+
+def L10_C9_B27_VD155_SA_G_01(socau):
+    """Trả lời ngắn, cùng kiểu bài với VD155_MC_G.
+
+    CLAUDE THEM 02/01/2027 - co Lan duyet bang dang.
+    """
+    return _xs9(socau, [_g_trung_k], 2)
+
+
+def _ps_dap9(t, om):
+    """Phân số chưa rút gọn = phân số tối giản (khi khác nhau)."""
+    p = _Ps9(t, om)
+    return r"\dfrac{%d}{%d}" % (t, om) + ("" if p.denominator == om else " = " + _tex9(p))
+
+
+def L10_C9_B27_VD155_TL_G_01(socau, dong=1):
+    """Tự luận: bốc thăm trúng thưởng; a) trùng cả r số, b) trùng đúng r - 1 số (hoặc không trùng số nào).
+
+    CLAUDE THEM 02/01/2027 - co Lan duyet bang dang.
+    """
+    C, da_co, cau = math.comb, set(), ""
+    while len(da_co) < socau:
+        n, r, _ = _so_xo9()
+        k = random.choice([r - 1, 0])
+        Ten, ten = random.choice([(r"Nam", r"Nam"), (r"Ms. Hoa", r"Ms. Hoa"), (r"Tu", r"Tu")])
+        if (n, r, k) in da_co:
+            continue
+        da_co.add((n, r, k))
+        debai = (r"A number-drawing program has the numbers $1; 2; \ldots; %d$. Each player chooses $%d$ different numbers (the order does not matter), and then the organizers draw $%d$ of these $%d$ numbers at random. %s plays once."
+                 % (n, r, r, n, Ten))
+        om, t = C(n, r), C(r, k) * C(n - r, r - k)
+        y1 = (r"Find the probability that the numbers chosen by %s match all $%d$ numbers drawn." % (ten, r), _tex9(_Ps9(1, om)),
+              r"The number of possible draws is $n(\Omega) = C_{%d}^{%d} = %d$." % (n, r, om) + XD9 + r"There is only $1$ outcome that matches all $%d$ numbers, so the probability is $\dfrac{1}{%d}$." % (r, om))
+        y2 = (r"Find the probability that the numbers chosen by %s match exactly $%d$ of the numbers drawn." % (ten, k) if k else r"Find the probability that the numbers chosen by %s match none of the numbers drawn." % ten,
+              _tex9(_Ps9(t, om)),
+              (r"The draw contains $%d$ chosen numbers and $%d$ numbers that were not chosen, so there are $C_{%d}^{%d}\cdot C_{%d}^{%d} = %d$ favorable outcomes." % (k, r - k, r, k, n - r, r - k, t) if k else
+               r"All $%d$ numbers drawn are among the $%d$ numbers that were not chosen, so there are $C_{%d}^{%d} = %d$ favorable outcomes." % (r, n - r, n - r, r, t))
+              + XD9 + r"The required probability is $%s$." % _ps_dap9(t, om))
+        cau += TL_answer_text(debai, [y1, y2], 0, 0, dong)
+    return cau
+
+
+# ---------- Tự luận hai đơn vị kiến thức ----------
+def L10_C9_TH150_TH154_TL_A_01(socau, dong=1):
+    """Tự luận hai đơn vị: a) mô tả biến cố bằng tập hợp các kết quả; b) xác suất bằng sơ đồ hình cây (tung đồng xu ba lần).
+
+    CLAUDE THEM 02/01/2027 - đối chiếu SGK 9.10, 9.20, co Lan duyet bang dang.
+    """
+    DK = [(r"Heads appears exactly twice", lambda s: s.count("N") == 2), (r"Tails appears exactly twice", lambda s: s.count("S") == 2),
+          (r"All three tosses show the same side", lambda s: len(set(s)) == 1), (r"The first toss shows heads", lambda s: s[0] == "N"),
+          (r"The second toss and the third toss show the same side", lambda s: s[1] == s[2]), (r"Heads appears exactly once", lambda s: s.count("N") == 1),
+          (r"The first toss and the third toss show different sides", lambda s: s[0] != s[2])]
+    DK2 = [(r"heads appears at least twice", lambda s: s.count("N") >= 2), (r"tails appears at least once", lambda s: "S" in s), (r"heads appears at most once", lambda s: s.count("N") <= 1),
+           (r"heads appears in two consecutive tosses", lambda s: "NN" in s), (r"the three tosses do not all show the same side", lambda s: len(set(s)) == 2)]
+    om = ["".join(x) for x in _day_SN(3)]
+    da_co, cau = set(), ""
+    while len(da_co) < min(socau, 30) or cau.count(r"\begin{ex}") < socau:
+        (a, f), (b, g) = random.choice(DK), random.choice(DK2)
+        if (a, b) in da_co and len(da_co) < 30:
+            continue
+        da_co.add((a, b))
+        A, B = [x for x in om if f(x)], [x for x in om if g(x)]
+        debai = mot_cach9(r"A fair coin is tossed three times in a row. Let $S$ denote tails and $N$ denote heads. || Toss a fair coin three times in a row, where $S$ and $N$ denote tails and heads, respectively. || Ha tosses a fair coin three times in a row and writes $S$ for tails and $N$ for heads.")
+        y1 = (r"Let $A$ be the event: ``%s''. Write the set that describes the event $A$." % a, r"A = \{%s\}" % "; ".join(A),
+              r"Write each outcome as a sequence of three letters $S$, $N$ in the order of the tosses." + XD9 + r"The outcomes favorable to $A$ give $A = \{%s\}$." % "; ".join(A))
+        y2 = (r"Using a tree diagram, find the probability that %s." % b, _tex9(_Ps9(len(B), 8)),
+              r"The tree diagram has three levels, and each branch splits into two branches $S$, $N$, so $n(\Omega) = 2^{3} = 8$." + XD9 + r"The suitable branches are $%s$; there are $%d$ of them." % ("$; $".join(B), len(B))
+              + XD9 + r"The required probability is $%s$." % _ps_dap9(len(B), 8))
+        cau += TL_answer_text(debai, [y1, y2], 0, 0, dong)
+    return cau
+
+
+def L10_C9_TH150_TH154_TL_A_02(socau, dong=1):
+    """Tự luận hai đơn vị: a) mô tả không gian mẫu, biến cố; b) xác suất bằng sơ đồ hình cây (hai đĩa, hai hộp thẻ khác nhau).
+
+    CLAUDE THEM 02/01/2027 - đối chiếu SGK 9.9, 9.22, co Lan duyet bang dang.
+    """
+    da_co, cau = set(), ""
+    while len(da_co) < socau:
+        m, n = random.sample([2, 3, 4, 5], 2)
+        if m * n > 15:
+            continue
+        chu = ["a", "b", "c", "d", "e"][:m]
+        c = random.choice(chu)
+        le = random.random() < 0.5
+        so = [x for x in range(1, n + 1) if x % 2 == le]
+        debai = random.choice([r"The first box has $%d$ cards with the letters %s; the second box has $%d$ cards with the numbers %s. One card is drawn at random from each box.",
+                               r"The first disc is divided into $%d$ equal parts with the letters %s; the second disc is divided into $%d$ equal parts with the numbers %s. The arrow on each disc is spun once."]) \
+            % (m, ", ".join("$%s$" % x for x in chu), n, ", ".join("$%d$" % x for x in range(1, n + 1)))
+        if (debai, c, le) in da_co:
+            continue
+        da_co.add((debai, c, le))
+        A = ["%s%d" % (c, x) for x in range(1, n + 1)]
+        t = len(chu[1:]) * len(so)
+        y1 = (r"Let $A$ be the event: ``The letter $%s$ is obtained''. Write the set that describes the event $A$ (in each outcome, write the letter first, then the number)." % c, r"A = \{%s\}" % "; ".join(A),
+              r"The letter obtained is $%s$ and the number obtained is one of $%d$ numbers. So $A = \{%s\}$." % (c, n, "; ".join(A)))
+        y2 = (r"Using a tree diagram, find the probability of getting a letter different from $%s$ and a number that is %s." % (c, r"odd" if le else r"even"), _tex9(_Ps9(t, m * n)),
+              r"The tree diagram has two levels; the first level has $%d$ branches, and each of them splits into $%d$ branches, so $n(\Omega) = %d\cdot %d = %d$." % (m, n, m, n, m * n)
+              + XD9 + r"There are $%d$ letters different from $%s$ and $%d$ numbers that are %s, so there are $%d\cdot %d = %d$ suitable branches." % (m - 1, c, len(so), r"odd" if le else r"even", m - 1, len(so), t)
+              + XD9 + r"The required probability is $%s$." % _ps_dap9(t, m * n))
+        cau += TL_answer_text(debai, [y1, y2], 0, 0, dong)
+    return cau
+
+
+def L10_C9_TH151_TH152_TL_A_01(socau, dong=1):
+    """Tự luận hai đơn vị: a) xác suất theo định nghĩa cổ điển; b) xác suất của biến cố đối (gieo hai con xúc xắc).
+
+    CLAUDE THEM 02/01/2027 - đối chiếu SGK 9.9, 9.15, co Lan duyet bang dang.
+    """
+    da_co, cau = set(), ""
+    while len(da_co) < socau:
+        s, m, k = random.randint(4, 10), random.randint(1, 6), random.randint(3, 5)
+        a, f = random.choice([(r"the sum of the numbers shown is $%d$" % s, lambda x, y: x + y == s), (r"the numbers shown differ by $%d$" % (k - 1), lambda x, y: abs(x - y) == k - 1),
+                              (r"the product of the numbers shown is $12$", lambda x, y: x * y == 12)])
+        b, g, doi = random.choice([
+            ("at least one die shows the face with $%d$ dots" % m, lambda x, y: m in (x, y), r"Neither die shows the number $%d$" % m),
+            (r"the sum of the numbers shown is not less than $%d$" % k, lambda x, y: x + y >= k, r"The sum of the numbers shown is less than $%d$" % k),
+            (r"the product of the numbers shown is even", lambda x, y: x * y % 2 == 0, r"The product of the numbers shown is odd")])
+        if (a, b) in da_co:
+            continue
+        da_co.add((a, b))
+        A, B = [c for c in _hai_xuc_xac() if f(*c)], [c for c in _hai_xuc_xac() if not g(*c)]
+        t = 36 - len(B)
+        debai = mot_cach9(r"Two fair dice are rolled at the same time. || Minh rolls two fair dice at the same time. || Roll two fair dice at the same time.")
+        y1 = (r"Find the probability that %s." % a, _tex9(_Ps9(len(A), 36)),
+              LY_36 + XD9 + r"The favorable outcomes are: %s; there are $%d$ of them." % (_liet_ke9(A), len(A)) + XD9 + r"The required probability is $%s$." % _ps_dap9(len(A), 36))
+        ly = (r"which has $5\cdot 5 = 25$ outcomes" if "at least" in b else r"which has $3\cdot 3 = 9$ outcomes" if "product" in b else r"which consists of the outcomes: %s, that is, $%d$ outcomes" % (_liet_ke9(B), len(B)))
+        y2 = (r"Use the complementary event to find the probability that %s." % b, _tex9(_Ps9(t, 36)),
+              r"The complementary event is: ``%s'', %s." % (doi, ly) + XD9 + r"The probability of the complementary event is $%s$." % _ps_dap9(len(B), 36)
+              + XD9 + r"The required probability is $1 - %s = %s$." % (_tex9(_Ps9(len(B), 36)), _tex9(_Ps9(t, 36))))
+        cau += TL_answer_text(debai, [y1, y2], 0, 0, dong)
+    return cau
+
+
+TL9_CHON = [
+    (r"A group has $%d$ boys and $%d$ girls. Choose $%d$ students at random for classroom duty.", r"boys", r"girls", r"chosen"),
+    (r"A box has $%d$ blue marbles and $%d$ red marbles, all different from each other. Take $%d$ marbles at random at the same time.", r"blue marbles", r"red marbles", r"taken"),
+    (r"A shipment has $%d$ first-class items and $%d$ second-class items. Take $%d$ items at random at the same time for inspection.", r"first-class items", r"second-class items", r"taken"),
+]
+
+
+def L10_C9_TH151_TH152_TL_A_02(socau, dong=1):
+    """Tự luận hai đơn vị: a) xác suất theo định nghĩa cổ điển; b) xác suất của biến cố đối "có ít nhất một" (chọn từ hai loại).
+
+    CLAUDE THEM 02/01/2027 - co Lan duyet bang dang.
+    """
+    C, xoay, da_co, cau = math.comb, _xoay9(len(TL9_CHON)), set(), ""
+    while len(da_co) < socau:
+        mau, x, y, v = TL9_CHON[next(xoay)]
+        a, b, r = random.randint(4, 9), random.randint(3, 7), random.choice([2, 3])
+        debai = mau % (a, b, r)
+        if debai in da_co:
+            continue
+        da_co.add(debai)
+        n = a + b
+        i = random.randint(1, r - 1)
+        om, t1, bu = C(n, r), C(a, i) * C(b, r - i), C(a, r)
+        y1 = (r"Find the probability that $%d$ of the %s and $%d$ of the %s are %s." % (i, x, r - i, y, v), _tex9(_Ps9(t1, om)),
+              r"The sample space has $n(\Omega) = C_{%d}^{%d} = %d$ elements." % (n, r, om) + XD9 + r"The number of favorable outcomes is $C_{%d}^{%d}\cdot C_{%d}^{%d} = %d$." % (a, i, b, r - i, t1)
+              + XD9 + r"The required probability is $%s$." % _ps_dap9(t1, om))
+        y2 = (r"Use the complementary event to find the probability that at least one of the %s is %s." % (y, v), _tex9(_Ps9(om - bu, om)),
+              r"The complementary event is: ``None of the %s is %s'', which has $C_{%d}^{%d} = %d$ favorable outcomes." % (y, v, a, r, bu) + XD9 + r"The probability of the complementary event is $%s$." % _ps_dap9(bu, om)
+              + XD9 + r"The required probability is $1 - %s = %s$." % (_tex9(_Ps9(bu, om)), _tex9(_Ps9(om - bu, om))))
+        cau += TL_answer_text(debai, [y1, y2], 0, 0, dong)
+    return cau
+
+
 # ----- CLAUDE 29/12/2026 (co Lan): doi cau dan ngau nhien ngay trong ID, xem cach_hoi_chung.py -----
 from cach_hoi_chung import ap_dung_chung
 

@@ -249,6 +249,28 @@ CHO_PHEP_NHIEU_HAM = {
     "L10_C6_B17_TH100_SA_C",  # 31/12/2026: doi chieu SGK, SBT - cung dang, khac cach cho
     "L10_C6_B18_TH105_MC_C",  # 31/12/2026: doi chieu SGK, SBT - cung dang, khac cach cho
     "L10_C6_B18_TH105_SA_C",  # 31/12/2026: doi chieu SGK, SBT - cung dang, khac cach cho
+    "L10_C8_B23_VD130_MC_A",  # 01/01/2027: doi chieu SGK, SBT - cung dang, khac cach cho
+    "L10_C8_B23_VD130_SA_A",  # 01/01/2027: doi chieu SGK, SBT - cung dang, khac cach cho
+    "L10_C8_B23_VD130_MC_B",  # 01/01/2027: doi chieu SGK, SBT - cung dang, khac cach cho
+    "L10_C8_B24_VD138_TL_A",  # 01/01/2027: doi chieu SGK, SBT - cung dang, khac cach cho
+    "L10_C8_B25_TH139_MC_A",  # 01/01/2027: doi chieu SGK, SBT - cung dang, khac cach cho
+    "L10_C8_B25_TH139_SA_A",  # 01/01/2027: doi chieu SGK, SBT - cung dang, khac cach cho
+    "L10_C8_B25_TH140_MC_A",  # 01/01/2027: doi chieu SGK, SBT - cung dang, khac cach cho
+    "L10_C8_B25_TH140_SA_A",  # 01/01/2027: doi chieu SGK, SBT - cung dang, khac cach cho
+    "L10_C8_B25_VD141_MC_A",  # 01/01/2027: doi chieu SGK, SBT - cung dang, khac cach cho
+    "L10_C8_B25_VD141_SA_A",  # 01/01/2027: doi chieu SGK, SBT - cung dang, khac cach cho
+    "L10_C8_B25_VD141_TL_A",  # 01/01/2027: doi chieu SGK, SBT - cung dang, khac cach cho
+    "L10_C8_VD130_VD138_TL_A",  # 01/01/2027: doi chieu SGK, SBT - cung dang, khac cach cho
+    "L10_C9_B26_TH150_SA_A",  # 02/01/2027: doi chieu SGK, SBT - cung dang, khac cach cho
+    "L10_C9_B26_TH150_MC_A",  # 02/01/2027: doi chieu SGK, SBT - cung dang, khac cach cho
+    "L10_C9_B26_NB147_MC_A",  # 02/01/2027: doi chieu SGK, SBT - cung dang, khac cach cho
+    "L10_C9_B27_TH151_MC_A",  # 02/01/2027: doi chieu SGK, SBT - cung dang, khac cach cho
+    "L10_C9_B27_TH151_SA_A",  # 02/01/2027: doi chieu SGK, SBT - cung dang, khac cach cho
+    "L10_C9_B27_TH154_MC_A",  # 02/01/2027: doi chieu SGK, SBT - cung dang, khac cach cho
+    "L10_C9_B27_TH154_SA_A",  # 02/01/2027: doi chieu SGK, SBT - cung dang, khac cach cho
+    "L10_C9_B27_VD155_MC_A",  # 02/01/2027: doi chieu SGK, SBT - cung dang, khac cach cho
+    "L10_C9_TH150_TH154_TL_A",  # 02/01/2027: doi chieu SGK, SBT - cung dang, khac cach cho
+    "L10_C9_TH151_TH152_TL_A",  # 02/01/2027: doi chieu SGK, SBT - cung dang, khac cach cho
     "L10_C6_B15_NB086_MC_A",  # 29/12/2026: tinh huong thuc te / cong thuc
     "L10_C6_B15_NB087_MC_A",  # 29/12/2026: hai dieu kien / mot dieu kien
     "L10_C6_B15_NB087_SA_A",  # 29/12/2026: dem so nguyen / tim dau mut m

@@ -593,7 +593,12 @@ def duong_pdf_de(tex_vi) -> Path:
     return EXPORTS_DIR / (Path(tex_vi).stem + ".pdf")
 
 
-def bien_dich_pdf_de_hoc_sinh(tex_vi) -> Path | None:
+def bien_dich_pdf_nen(tex_vi) -> Path | None:
+    """Biên dịch PDF đề học sinh ở luồng nền: nhường chỗ cho ảnh hình vẽ của các em đang chờ đề (01/01/2027)."""
+    return bien_dich_pdf_de_hoc_sinh(tex_vi, nen=True)
+
+
+def bien_dich_pdf_de_hoc_sinh(tex_vi, nen: bool = False) -> Path | None:
     """PDF đề (tiếng Việt) của đề học sinh tạo để làm trên web: đã có thì trả ngay; chưa có thì biên dịch từ .tex
     (luồng nền ngay sau khi tạo, hoặc lúc bấm tải). Khoá theo tệp: bấm tải đúng lúc luồng nền đang biên dịch thì
     chờ rồi lấy kết quả, không biên dịch hai lần. Không có .tex / biên dịch lỗi -> None."""
@@ -610,7 +615,7 @@ def bien_dich_pdf_de_hoc_sinh(tex_vi) -> Path | None:
         if pdf.exists():
             return pdf
         try:
-            return compile_pdf(Path(tex_vi))
+            return compile_pdf(Path(tex_vi), nen=True) if nen else compile_pdf(Path(tex_vi))
         except PdfCompileError as e:
             print("LOI BIEN DICH PDF DE HOC SINH:", e)
             return None

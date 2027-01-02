@@ -3222,9 +3222,9 @@
   "cach_sua": "Use the condition only to find $n$; then substitute the $k$ in the question."
  },
  "L10_C8_B24_134.09": {
-  "ten": "Wrong $n$ from $C_n^a = C_n^b$",
-  "mo_ta": "$n$ is off by one.",
-  "cach_sua": "If $a \\ne b$ then $n = a + b$."
+  "ten": "Wrong $n$ from an equation with $A_n^k$, $C_n^k$",
+  "mo_ta": "$n$ is off by one, or the opposite of the negative root is taken.",
+  "cach_sua": "If $C_n^a = C_n^b$ with $a \\ne b$, then $n = a + b$. For a quadratic equation, accept only the natural root and check by substitution."
  },
  "L10_C8_B24_134.10": {
   "ten": "Computing a combination as $n\\cdot k$",

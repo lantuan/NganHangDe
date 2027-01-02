@@ -1,3 +1,6 @@
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
 from app.core.supabase import supabase_admin as supabase
 
 
@@ -336,42 +339,118 @@ def lay_hoc_sinh_theo_lop(khoi=None, lop=None):
         return []
 
 
+# ---- De da tao ma tep da bi don (co Lan 01/01/2027: tep mat thi xoa luon hang de) ----
+# De moi tao trong 24 gio khong bao gio bi coi la mat tep: dong de_da_sinh duoc ghi TRUOC cac dong file_de, va
+# cleanup_old_files.py chi don tep cu hon 1 ngay.
+GIO_COI_LA_MOI = 24
+_MUI_GIO_VN = timezone(timedelta(hours=7))
+
+
+def _doc_gio_tao(gia_tri):
+    """created_at cua Supabase -> datetime co mui gio; khong ghi mui gio thi la UTC. Khong doc duoc -> None."""
+    try:
+        t = datetime.fromisoformat(str(gia_tri).strip().replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return t if t.tzinfo else t.replace(tzinfo=timezone.utc)
+
+
+def _mat_het_tep(files: dict) -> bool:
+    """True khi MOI tep cua de (ke ca PDF/.tex tieng Anh di kem) khong con tren dia. Tep nam ngoai thu muc du an cua
+    may dang chay (vd mo web thu tren Mac nhung de tao tren VPS) -> khong ket luan duoc -> False, giu nguyen de."""
+    for duong in files.values():
+        p = Path(duong or "")
+        if not p.is_absolute() or _GOC_DU_AN not in p.parents or p.exists():
+            return False
+    if files.get("tex"):
+        ten = Path(files["tex"]).stem.removesuffix("_loigiai")
+        en = [_GOC_DU_AN / "data" / "temp_en" / (Path(files["tex"]).name)]
+        en += [_GOC_DU_AN / "data" / "exports_en" / (ten + duoi) for duoi in (".pdf", "_loigiai.pdf")]
+        if any(p.exists() for p in en):
+            return False
+    return True
+
+
+def _gan_tep(danh_sach: list) -> None:
+    """Gan d["files"] = {loai: duong dan} cho tung de. Loi doc file_de thi nem ra, KHONG coi la de khong co tep."""
+    theo_de: dict = {}
+    for i in range(0, len(danh_sach), 100):
+        ids = [d["id"] for d in danh_sach[i:i + 100]]
+        for f in (supabase.table("file_de").select("de_id, loai_file, duong_dan")
+                  .in_("de_id", ids).execute().data or []):
+            theo_de.setdefault(f["de_id"], {})[f["loai_file"]] = f["duong_dan"]
+    for d in danh_sach:
+        d["files"] = theo_de.get(d["id"], {})
+
+
+def _de_da_mat_tep(de: dict, bay_gio=None) -> bool:
+    tao = _doc_gio_tao(de.get("created_at"))
+    bay_gio = bay_gio or datetime.now(timezone.utc)
+    if tao is None or bay_gio - tao < timedelta(hours=GIO_COI_LA_MOI):
+        return False
+    return _mat_het_tep(de["files"])
+
+
 def lay_de_cua_giao_vien(user_id, limit=50):
     """
-    Danh sach de ma MOT giao vien da tao (khu lam viec giao vien,
-    GET /gv/de-da-tao). Kem duong dan cac file da co de biet con tai
-    duoc PDF / loi giai / .tex hay khong.
+    Danh sach de ma MOT giao vien da tao (GET /gv, /gv/de-da-tao), moi nhat truoc, kem d["files"] va
+    d["tao_luc"] ("10:41 01/01/2027", gio Viet Nam). De khong con tep nao thi khong hien; doc tiep trang sau cho
+    du `limit` de con dung duoc.
     """
+    ket, tu, buoc = [], 0, 100
     try:
-        de_result = (
-            supabase.table("de_da_sinh")
-            .select("*")
-            .eq("user_id", user_id)
-            .order("created_at", desc=True)
-            .limit(limit)
-            .execute()
-        )
-        danh_sach = de_result.data or []
-        if not danh_sach:
-            return []
-
-        ids = [d["id"] for d in danh_sach]
-        files_result = (
-            supabase.table("file_de")
-            .select("de_id, loai_file, duong_dan")
-            .in_("de_id", ids)
-            .execute()
-        )
-        theo_de: dict = {}
-        for f in files_result.data or []:
-            theo_de.setdefault(f["de_id"], {})[f["loai_file"]] = f["duong_dan"]
-
-        for d in danh_sach:
-            d["files"] = theo_de.get(d["id"], {})
-        return danh_sach
+        while len(ket) < limit:
+            trang = (supabase.table("de_da_sinh").select("*").eq("user_id", user_id)
+                     .order("created_at", desc=True).range(tu, tu + buoc - 1).execute()).data or []
+            _gan_tep(trang)
+            ket.extend(d for d in trang if not _de_da_mat_tep(d))
+            if len(trang) < buoc:
+                break
+            tu += buoc
     except Exception as e:
         print("LOI LAY DE CUA GIAO VIEN:", e)
         return []
+    for d in ket:
+        tao = _doc_gio_tao(d.get("created_at"))
+        d["tao_luc"] = tao.astimezone(_MUI_GIO_VN).strftime("%H:%M %d/%m/%Y") if tao else "—"
+    return ket[:limit]
+
+
+def don_de_mat_tep(user_id=None, xoa_that: bool = True) -> int:
+    """
+    Xoa khoi Supabase cac de giao vien da mat het tep (de_da_sinh + file_de). user_id=None -> moi giao vien (cron
+    dem); co user_id -> chi giao vien do (chay nen khi mo trang De da tao).
+    GIU LAI de dang duoc giao cho lop va de da co bai lam trong exam_history: diem, ten de va loai de o trang phan
+    tich doc tu do; khi exam_history/bai_giao het han (183 ngay) thi lan don sau xoa not.
+    Tra so de da xoa (xoa_that=False: so de se xoa). Loi -> -1.
+    """
+    try:
+        ds, tu = [], 0
+        moc = (datetime.now(timezone.utc) - timedelta(hours=GIO_COI_LA_MOI)).isoformat()
+        while True:
+            q = supabase.table("de_da_sinh").select("id, user_id, created_at").lt("created_at", moc)
+            q = q.eq("user_id", user_id) if user_id else q.eq("role", "teacher")
+            trang = q.order("created_at").order("id").range(tu, tu + 999).execute().data or []
+            ds.extend(trang)
+            if len(trang) < 1000:
+                break
+            tu += 1000
+        _gan_tep(ds)
+        theo_gv: dict = {}
+        for d in ds:
+            if not d.get("user_id") or not _de_da_mat_tep(d):
+                continue
+            if any(supabase.table(bang).select("id").eq(cot, d["id"]).limit(1).execute().data
+                   for bang, cot in (("bai_giao", "de_id"), ("exam_history", "de_thi_id"))):
+                continue
+            theo_gv.setdefault(d["user_id"], []).append(d["id"])
+        if not xoa_that:
+            return sum(map(len, theo_gv.values()))
+        return sum(xoa_de_cua_giao_vien(gv, ids[i:i + 100])["da_xoa"]
+                   for gv, ids in theo_gv.items() for i in range(0, len(ids), 100))
+    except Exception as e:
+        print("LOI DON DE MAT TEP:", e)
+        return -1
 
 
 # CLAUDE THEM 09/10/2026 (co Lan duyet): giao vien tu xoa de da tao (cuoi nam hoc).

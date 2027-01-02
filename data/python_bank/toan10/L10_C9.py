@@ -1718,6 +1718,1028 @@ def L10_C9_B27_TH152_SA_A_01(socau):
     return _xs9(socau, _kieu_th152(), 2)
 
 
+# =====================================================================
+# BỔ SUNG 02/01/2027 - các dạng còn thiếu khi đối chiếu SGK, SBT (Kết nối tri thức), cô Lan duyệt bảng dạng 01/01/2027.
+# Chỉ lấy ý tưởng dạng bài; lời, số liệu, bối cảnh viết mới. Mã lỗi dùng lại mã sẵn có của đơn vị.
+# =====================================================================
+import itertools
+
+from cach_hoi import mot_cach as mot_cach9      # chọn ngẫu nhiên một cách viết câu dẫn
+
+
+def _so9(socau, cac_kieu, dang):
+    """Sinh socau câu có đáp số là số nguyên. Mỗi kiểu trả (đề, đáp số, các giá trị nhiễu, lời giải). dang 1: trắc nghiệm; 2: trả lời ngắn."""
+    xoay, da_co, cau, thu = _xoay9(len(cac_kieu)), set(), "", 0
+    while len(da_co) < socau:
+        thu += 1
+        if thu > 400 * socau:
+            raise CauHongError("Chuong 9: khong sinh du %d cau khac nhau" % socau)
+        de, kq, nhieu, giai = cac_kieu[next(xoay)]()
+        gt, ma = _ma9(kq, nhieu + [kq + 1, kq - 1, kq + 2, kq + 3], uu_tien=dang == 2)
+        gt = [x for x in gt if x > 0]
+        if de in da_co or kq <= 0 or (dang == 2 and len(str(kq)) > 4):
+            continue
+        da_co.add(de)
+        cau += MC_SA_answer_text(de, "$%d$" % kq, [_gan9(x, ma) for x in gt[:3]], giai, 0, 0, dang)
+    return cau
+
+
+def _tap9(ds):
+    """Tập hợp các kết quả viết kiểu {1; 2; 3}."""
+    return r"\{%s\}" % "; ".join(str(x) for x in ds)
+
+
+def _nguyen_to9(x):
+    return x > 1 and all(x % k for k in range(2, x))
+
+
+# ---------- TH150_A_02: biến cố của phép thử ghép, biến cố có chữ "hoặc" ----------
+def _n_xu_xuc_xac():
+    mat = random.choice([r"sấp", r"ngửa"])
+    ten, f = random.choice([(r"chia hết cho $3$", lambda x: x % 3 == 0), (r"là số chẵn", lambda x: x % 2 == 0), (r"lớn hơn $4$", lambda x: x > 4),
+                            (r"là số lẻ", lambda x: x % 2), (r"nhỏ hơn $3$", lambda x: x < 3), (r"bằng $6$", lambda x: x == 6)])
+    hoac = random.random() < 0.7
+    k = len([x for x in range(1, 7) if f(x)])
+    de = (r"Tung một đồng xu và gieo một con xúc xắc. Gọi $A$ là biến cố: ``Đồng xu xuất hiện mặt %s %s số chấm trên con xúc xắc %s''. Tính số phần tử $n(A)$ của biến cố $A$."
+          % (mat, r"hoặc" if hoac else r"và", ten))
+    if hoac:
+        giai = (r"Đồng xu xuất hiện mặt %s: có $6$ kết quả (ứng với $6$ mặt của con xúc xắc)." % mat
+                + XD9 + r"Đồng xu xuất hiện mặt còn lại và số chấm %s: có $%d$ kết quả." % (ten, k)
+                + XD9 + r"Vậy $n(A) = 6 + %d = %d$." % (k, 6 + k))
+        return de, 6 + k, [(6 + 2 * k, 3), (k, 3), (6, 3), (12 - 6 - k, 3)], giai
+    return (de, k, [(2 * k, 3), (6 + k, 3), (k + 1, 3)],
+            r"Đồng xu chỉ có $1$ cách xuất hiện mặt %s; số chấm %s có $%d$ cách." % (mat, ten, k) + XD9 + r"Vậy $n(A) = 1\cdot %d = %d$." % (k, k))
+
+
+def _n_the_mau():
+    mau = random.sample([r"xanh dương", r"đỏ", r"vàng", r"trắng", r"tím"], random.randint(2, 4))
+    n = random.randint(5, 10)
+    m, ten, f = mau[0], *random.choice([(r"ghi số chẵn", lambda x: x % 2 == 0), (r"ghi số lẻ", lambda x: x % 2), (r"ghi số chia hết cho $3$", lambda x: x % 3 == 0)])
+    k = len([x for x in range(1, n + 1) if f(x)])
+    de = (r"Một hộp có $%d$ tấm thẻ gồm các màu: %s; mỗi màu có $%d$ thẻ đánh số từ $1$ đến $%d$. Rút ngẫu nhiên một tấm thẻ. Gọi $A$ là biến cố: ``Rút được thẻ màu %s hoặc thẻ %s''. Tính số phần tử $n(A)$ của biến cố $A$."
+          % (n * len(mau), r", ".join(mau), n, n, m, ten))
+    t = n + (len(mau) - 1) * k
+    giai = (r"Có $%d$ thẻ màu %s." % (n, m) + XD9 + r"Trong $%d$ màu còn lại, mỗi màu có $%d$ thẻ %s nên có $%d\cdot %d = %d$ thẻ." % (len(mau) - 1, k, ten, len(mau) - 1, k, (len(mau) - 1) * k)
+            + XD9 + r"Vậy $n(A) = %d + %d = %d$." % (n, (len(mau) - 1) * k, t))
+    return de, t, [(n + len(mau) * k, 3), (k, 3), (len(mau) * k, 3), (n + k, 3)], giai
+
+
+def _n_hai_xuc_xac_hoac():
+    m = random.randint(1, 6)
+    kieu = random.randint(0, 2)
+    if kieu == 0:
+        ten, f = r"Có ít nhất một con xúc xắc xuất hiện mặt $%d$ chấm" % m, lambda a, b: m in (a, b)
+        sai = [(12, 3), (10, 3), (6, 2)]
+    elif kieu == 1:
+        s = random.randint(3, 5)
+        ten, f = r"Tổng số chấm trên hai con xúc xắc bằng $%d$ hoặc bằng $%d$" % (s, s + 5), lambda a, b: a + b in (s, s + 5)
+        sai = [(s - 1, 3), (7 - s + 1, 3), (2, 3)]
+    else:
+        ten, f = r"Số chấm trên hai con xúc xắc bằng nhau hoặc có tổng bằng $%d$" % (2 * m if 2 <= m <= 5 else 6), lambda a, b: a == b or a + b == (2 * m if 2 <= m <= 5 else 6)
+        sai = [(6, 3), (6 + len([1 for c in _hai_xuc_xac() if sum(c) == (2 * m if 2 <= m <= 5 else 6)]), 3)]
+    cap = [c for c in _hai_xuc_xac() if f(*c)]
+    de = r"Gieo đồng thời hai con xúc xắc. Gọi $A$ là biến cố: ``%s''. Tính số phần tử $n(A)$ của biến cố $A$." % ten
+    return de, len(cap), sai, r"Các kết quả thuận lợi cho $A$ là: %s." % _liet_ke9(cap) + XD9 + r"Vậy $n(A) = %d$." % len(cap)
+
+
+def _n_hai_dia():
+    a, b = random.randint(3, 6), random.randint(3, 6)
+    s = random.randint(4, a + b - 1)
+    kieu = random.random() < 0.5
+    cap = [(x, y) for x in range(1, a + 1) for y in range(1, b + 1) if (x + y == s if kieu else x > y)]
+    de = (r"Đĩa thứ nhất được chia thành $%d$ phần đánh số từ $1$ đến $%d$, đĩa thứ hai được chia thành $%d$ phần đánh số từ $1$ đến $%d$. Quay mũi tên trên mỗi đĩa một lần. Gọi $A$ là biến cố: ``%s''. Tính số phần tử $n(A)$ của biến cố $A$."
+          % (a, a, b, b, r"Tổng hai số nhận được bằng $%d$" % s if kieu else r"Số nhận được ở đĩa thứ nhất lớn hơn số nhận được ở đĩa thứ hai"))
+    return (de, len(cap), [(a * b - len(cap), 3), (a * b, 1), ((len(cap) + 1) // 2, 2) if kieu else (a * b // 2, 3)],
+            r"Viết mỗi kết quả dưới dạng $(x;y)$, trong đó $x$ là số ở đĩa thứ nhất, $y$ là số ở đĩa thứ hai." + XD9 + r"Các kết quả thuận lợi cho $A$ là: %s." % _liet_ke9(cap)
+            + XD9 + r"Vậy $n(A) = %d$." % len(cap))
+
+
+GHEP9 = [_n_xu_xuc_xac, _n_the_mau, _n_hai_xuc_xac_hoac, _n_hai_dia]
+
+
+def L10_C9_B26_TH150_MC_A_02(socau, dang=1):
+    """Số phần tử của biến cố trong phép thử ghép hai dụng cụ, biến cố có chữ "hoặc"; bốn kiểu bài GHEP9.
+
+    CLAUDE THEM 02/01/2027 - đối chiếu SGK 9.3, 9.17; SBT 9.2, 9.3, co Lan duyet bang dang.
+    """
+    return _so9(socau, GHEP9, dang)
+
+
+def L10_C9_B26_TH150_SA_A_02(socau):
+    """Trả lời ngắn, cùng bốn kiểu bài GHEP9 với TH150_MC_A_02.
+
+    CLAUDE THEM 02/01/2027 - co Lan duyet bang dang.
+    """
+    return _so9(socau, GHEP9, 2)
+
+
+# ---------- TH150_B: tập hợp mô tả biến cố đối ----------
+def _phep_thu_so9():
+    """(lời dẫn, không gian mẫu, [(phát biểu, tập hợp)])"""
+    if random.random() < 0.4:
+        n, mo = 6, r"Gieo một con xúc xắc và quan sát số chấm xuất hiện."
+        ten = r"Số chấm xuất hiện"
+    else:
+        n = random.randint(8, 12)
+        mo, ten = random.choice([(r"Một hộp có $%d$ tấm thẻ đánh số từ $1$ đến $%d$. Rút ngẫu nhiên một tấm thẻ và quan sát số ghi trên thẻ." % (n, n), r"Số ghi trên thẻ"),
+                                 (r"Một đĩa tròn được chia thành $%d$ phần bằng nhau, đánh số từ $1$ đến $%d$. Quay mũi tên một lần và quan sát số ở phần mà mũi tên dừng lại." % (n, n), r"Số nhận được")])
+    om = list(range(1, n + 1))
+    k, c = random.randint(3, n - 1), random.randint(3, 4)
+    dk = [(r"là số nguyên tố", _nguyen_to9), (r"là số chẵn", lambda x: x % 2 == 0), (r"chia hết cho $%d$" % c, lambda x: x % c == 0), (r"lớn hơn $%d$" % k, lambda x: x > k),
+          (r"không lớn hơn $%d$" % k, lambda x: x <= k), (r"là ước của $%d$" % n, lambda x: n % x == 0), (r"là số lẻ lớn hơn $1$", lambda x: x % 2 and x > 1)]
+    t, f = random.choice(dk)
+    return mo, om, r"%s %s" % (ten, t), [x for x in om if f(x)]
+
+
+def L10_C9_B26_TH150_MC_B_01(socau, dang=1):
+    """Tìm tập hợp mô tả biến cố đối của một biến cố.
+
+    CLAUDE THEM 02/01/2027 - đối chiếu SGK Luyện tập 2, 9.1, 9.2, co Lan duyet bang dang.
+    """
+    da_co, cau = set(), ""
+    while len(da_co) < socau:
+        mo, om, ten, A = _phep_thu_so9()
+        doi = [x for x in om if x not in A]
+        de = mo + r" Gọi $A$ là biến cố: ``%s''. " % ten + mot_cach9(
+            r"Biến cố đối $\overline{A}$ được mô tả bởi tập hợp nào sau đây? || Tập hợp nào sau đây mô tả biến cố đối $\overline{A}$ của $A$? || Tập hợp các kết quả thuận lợi cho biến cố $\overline{A}$ là")
+        bot = [x for x in doi if x != doi[-1]] if len(doi) > 1 else om
+        them = sorted(doi + [A[0]])
+        if de in da_co or len(A) < 2 or len(doi) < 2 or len({tuple(A), tuple(bot), tuple(them), tuple(doi)}) < 4:
+            continue
+        da_co.add(de)
+        nhieu = [loi(3, r"$\overline{A} = %s$" % _tap9(A)), loi(3, r"$\overline{A} = %s$" % _tap9(bot)), loi(3, r"$\overline{A} = %s$" % _tap9(them))]
+        giai = (r"Không gian mẫu là $\Omega = %s$." % _tap9(om) + XD9 + r"Biến cố $A$ được mô tả bởi tập hợp $%s$." % _tap9(A)
+                + XD9 + r"Biến cố đối $\overline{A}$ gồm các phần tử của $\Omega$ không thuộc $A$, vậy $\overline{A} = %s$." % _tap9(doi))
+        cau += MC_SA_answer_text(de, r"$\overline{A} = %s$" % _tap9(doi), nhieu, giai, 0, 0, dang)
+    return cau
+
+
+def L10_C9_B26_TH150_SA_B_01(socau):
+    """Trả lời ngắn: số phần tử của biến cố đối.
+
+    CLAUDE THEM 02/01/2027 - co Lan duyet bang dang.
+    """
+    def kieu():
+        while True:
+            mo, om, ten, A = _phep_thu_so9()
+            d = len(om) - len(A)
+            if len(A) >= 1 and d >= 1 and d != len(A):
+                break
+        de = mo + r" Gọi $A$ là biến cố: ``%s''. Biến cố đối $\overline{A}$ có bao nhiêu kết quả thuận lợi?" % ten
+        giai = (r"Không gian mẫu có $%d$ phần tử. Biến cố $A$ được mô tả bởi tập hợp $%s$, có $%d$ phần tử." % (len(om), _tap9(A), len(A))
+                + XD9 + r"Vậy số kết quả thuận lợi cho $\overline{A}$ là $%d - %d = %d$." % (len(om), len(A), d))
+        return de, d, [(len(A), 3), (len(om), 1)], giai
+    return _so9(socau, [kieu], 2)
+
+
+# ---------- NB147_A_02: cặp biến cố đối khi phép thử có từ ba khả năng ----------
+DOI9 = [
+    (r"Hai đội bóng $X$ và $Y$ thi đấu một trận; trận đấu có thể kết thúc với tỉ số hoà.",
+     [(r"Đội $X$ thắng", r"Đội $X$ không thắng"), (r"Trận đấu có tỉ số hoà", r"Có một đội thắng"), (r"Đội $Y$ thua", r"Đội $Y$ không thua")],
+     [(r"Đội $X$ thắng", r"Đội $Y$ thắng"), (r"Đội $X$ thắng", r"Trận đấu có tỉ số hoà"), (r"Đội $Y$ thắng", r"Đội $Y$ thua"), (r"Đội $X$ thua", r"Trận đấu có tỉ số hoà")]),
+    (r"Một hộp có các viên bi xanh, đỏ, vàng, mỗi màu có ít nhất một viên. Lấy ngẫu nhiên một viên bi.",
+     [(r"Lấy được bi xanh", r"Lấy được bi đỏ hoặc bi vàng"), (r"Lấy được bi đỏ", r"Không lấy được bi đỏ"), (r"Lấy được bi vàng", r"Lấy được bi xanh hoặc bi đỏ")],
+     [(r"Lấy được bi xanh", r"Lấy được bi đỏ"), (r"Lấy được bi đỏ", r"Lấy được bi vàng"), (r"Lấy được bi xanh", r"Lấy được bi vàng"), (r"Lấy được bi xanh hoặc bi đỏ", r"Lấy được bi đỏ hoặc bi vàng")]),
+    (r"Gieo một con xúc xắc và quan sát số chấm xuất hiện.",
+     [(r"Số chấm lớn hơn $4$", r"Số chấm không lớn hơn $4$"), (r"Số chấm là số chẵn", r"Số chấm là số lẻ"), (r"Số chấm nhỏ hơn $3$", r"Số chấm lớn hơn $2$")],
+     [(r"Số chấm lớn hơn $4$", r"Số chấm nhỏ hơn $4$"), (r"Số chấm là số nguyên tố", r"Số chấm là số chẵn lớn hơn $2$"), (r"Số chấm là số nguyên tố", r"Số chấm là số lẻ"),
+      (r"Số chấm bằng $1$", r"Số chấm bằng $6$")]),
+    (r"Chọn ngẫu nhiên hai bạn từ một nhóm có $5$ bạn nam và $4$ bạn nữ.",
+     [(r"Hai bạn được chọn cùng là nam", r"Có ít nhất một bạn nữ được chọn"), (r"Hai bạn được chọn cùng giới tính", r"Hai bạn được chọn khác giới tính"), (r"Hai bạn được chọn cùng là nữ", r"Có ít nhất một bạn nam được chọn")],
+     [(r"Hai bạn được chọn cùng là nam", r"Hai bạn được chọn cùng là nữ"), (r"Hai bạn được chọn cùng là nam", r"Có đúng một bạn nữ được chọn"),
+      (r"Hai bạn được chọn cùng là nữ", r"Có đúng một bạn nữ được chọn"), (r"Có ít nhất một bạn nam được chọn", r"Có ít nhất một bạn nữ được chọn")]),
+    (r"Tung một đồng xu hai lần liên tiếp và quan sát các mặt xuất hiện.",
+     [(r"Cả hai lần xuất hiện mặt ngửa", r"Có ít nhất một lần xuất hiện mặt sấp"), (r"Hai lần xuất hiện cùng một mặt", r"Hai lần xuất hiện hai mặt khác nhau"), (r"Cả hai lần xuất hiện mặt sấp", r"Có ít nhất một lần xuất hiện mặt ngửa")],
+     [(r"Cả hai lần xuất hiện mặt ngửa", r"Cả hai lần xuất hiện mặt sấp"), (r"Cả hai lần xuất hiện mặt ngửa", r"Có đúng một lần xuất hiện mặt ngửa"),
+      (r"Có ít nhất một lần xuất hiện mặt ngửa", r"Có ít nhất một lần xuất hiện mặt sấp"), (r"Lần thứ nhất xuất hiện mặt ngửa", r"Lần thứ hai xuất hiện mặt sấp")]),
+]
+
+
+def L10_C9_B26_NB147_MC_A_02(socau, dang=1):
+    """Nhận ra cặp biến cố đối của nhau; các cặp sai là cặp không cùng xảy ra nhưng chưa phải biến cố đối, hoặc có thể cùng xảy ra.
+
+    CLAUDE THEM 02/01/2027 - đối chiếu SGK 9.4, 9.13, co Lan duyet bang dang.
+    """
+    xoay, da_co, cau = _xoay9(len(DOI9)), set(), ""
+    while len(da_co) < socau:
+        mo, dung, sai = DOI9[next(xoay)]
+        d, ss = random.choice(dung), random.sample(sai, 3)
+        if (mo, d, tuple(ss)) in da_co:
+            continue
+        da_co.add((mo, d, tuple(ss)))
+        viet = lambda c: r"``%s'' và ``%s''" % c
+        de = mo + " " + mot_cach9(r"Cặp biến cố nào sau đây là hai biến cố đối của nhau? || Trong các cặp biến cố sau, cặp nào gồm hai biến cố đối của nhau? || Hai biến cố nào sau đây là hai biến cố đối?")
+        giai = (r"Hai biến cố là đối của nhau khi chúng không thể cùng xảy ra và luôn có đúng một trong hai biến cố xảy ra."
+                + XD9 + r"Với hai biến cố ``%s'' và ``%s'', mỗi kết quả của phép thử thuận lợi cho đúng một biến cố nên đây là hai biến cố đối." % d
+                + XD9 + r"Ở mỗi cặp còn lại, có kết quả không thuận lợi cho biến cố nào, hoặc có kết quả thuận lợi cho cả hai biến cố.")
+        cau += MC_SA_answer_text(de, viet(d), [loi(1, viet(x)) for x in ss], giai, 0, 0, dang)
+    return cau
+
+
+# ---------- TH151_B: lấy từ hai, ba hộp khác nhau ----------
+def _b_hai_hop_the():
+    a, b = random.randint(4, 8), random.randint(4, 8)
+    kieu = random.randint(0, 3)
+    s = random.randint(5, a + b - 2)
+    ten, f = [(r"tổng hai số ghi trên hai thẻ bằng $%d$" % s, lambda x, y: x + y == s), (r"tích hai số ghi trên hai thẻ là số lẻ", lambda x, y: x * y % 2),
+              (r"hai thẻ rút ra ghi hai số bằng nhau", lambda x, y: x == y), (r"số ghi trên thẻ lấy từ hộp $I$ lớn hơn số ghi trên thẻ lấy từ hộp $II$", lambda x, y: x > y)][kieu]
+    cap = [(x, y) for x in range(1, a + 1) for y in range(1, b + 1) if f(x, y)]
+    t, om = len(cap), a * b
+    de = (r"Hộp $I$ có $%d$ thẻ đánh số từ $1$ đến $%d$, hộp $II$ có $%d$ thẻ đánh số từ $1$ đến $%d$. Rút ngẫu nhiên từ mỗi hộp một thẻ. Tính xác suất để %s." % (a, a, b, b, ten))
+    giai = (r"Hộp $I$ có $%d$ cách rút, hộp $II$ có $%d$ cách rút nên $n(\Omega) = %d\cdot %d = %d$." % (a, b, a, b, om)
+            + XD9 + r"Viết mỗi kết quả dưới dạng $(x;y)$, trong đó $x$ là số lấy từ hộp $I$, $y$ là số lấy từ hộp $II$. Các kết quả thuận lợi là: %s, có $%d$ kết quả." % (_liet_ke9(cap), t))
+    return de, t, om, [(_Ps9(t, a + b) if t < a + b else _Ps9(1, 2), 2), (1 - _Ps9(t, om), 6), (_Ps9(t, math.comb(a + b, 2)), 2), (_Ps9(1, a + b - 1), 3) if kieu == 0 else _Ps9(1, 2)], giai
+
+
+def _b_hai_hop_bi():
+    a, b, c, d = [random.randint(2, 7) for _ in range(4)]
+    cung = random.random() < 0.5
+    om = (a + b) * (c + d)
+    t = a * c + b * d if cung else a * d + b * c
+    x, y = (a * c, b * d) if cung else (a * d, b * c)
+    mau = random.choice([(r"Hộp thứ nhất có $%d$ viên bi xanh và $%d$ viên bi đỏ, hộp thứ hai có $%d$ viên bi xanh và $%d$ viên bi đỏ. Lấy ngẫu nhiên từ mỗi hộp một viên bi.", r"hai viên bi lấy ra", r"màu", r"viên bi xanh", r"viên bi đỏ"),
+                         (r"Tổ 1 có $%d$ nam và $%d$ nữ, tổ 2 có $%d$ nam và $%d$ nữ. Chọn ngẫu nhiên mỗi tổ một bạn đi trực nhật.", r"hai bạn được chọn", r"giới tính", r"bạn nam", r"bạn nữ"),
+                         (r"Giỏ thứ nhất có $%d$ quả táo và $%d$ quả cam, giỏ thứ hai có $%d$ quả táo và $%d$ quả cam. Lấy ngẫu nhiên từ mỗi giỏ một quả.", r"hai quả lấy ra", r"loại", r"quả táo", r"quả cam")])
+    de = mau[0] % (a, b, c, d) + r" Tính xác suất để %s %s %s." % (mau[1], r"cùng" if cung else r"khác", mau[2])
+    giai = (r"$n(\Omega) = (%d + %d)\cdot (%d + %d) = %d$." % (a, b, c, d, om)
+            + XD9 + (r"Cả hai đều là %s: $%d\cdot %d = %d$ kết quả; cả hai đều là %s: $%d\cdot %d = %d$ kết quả." % (mau[3], a, c, x, mau[4], b, d, y) if cung else
+                     r"Lần lượt là %s và %s: $%d\cdot %d = %d$ kết quả; lần lượt là %s và %s: $%d\cdot %d = %d$ kết quả." % (mau[3], mau[4], a, d, x, mau[4], mau[3], b, c, y))
+            + XD9 + r"Số kết quả thuận lợi là $%d + %d = %d$." % (x, y, t))
+    return de, t, om, [(1 - _Ps9(t, om), 6), (_Ps9(x, om), 1), (_Ps9(y, om), 1), (_Ps9(t, math.comb(a + b + c + d, 2)), 2)], giai
+
+
+def _b_ba_hop():
+    n = random.randint(3, 5)
+    kieu = random.randint(0, 2)
+    bo = list(itertools.product(range(1, n + 1), repeat=3))
+    if kieu == 0:
+        s = random.randint(4, 7)
+        ten, ds = r"tổng ba số ghi trên ba thẻ bằng $%d$" % s, [x for x in bo if sum(x) == s]
+        ly = r"Các kết quả thuận lợi là: %s." % "; ".join("$(%d;%d;%d)$" % x for x in ds)
+    elif kieu == 1:
+        ten, ds = r"ba thẻ rút ra ghi ba số giống nhau", [x for x in bo if len(set(x)) == 1]
+        ly = r"Các kết quả thuận lợi là: %s." % "; ".join("$(%d;%d;%d)$" % x for x in ds)
+    else:
+        ten, ds = r"ba thẻ rút ra ghi ba số đôi một khác nhau", [x for x in bo if len(set(x)) == 3]
+        ly = r"Hộp thứ nhất có $%d$ cách, hộp thứ hai còn $%d$ cách, hộp thứ ba còn $%d$ cách, được $%d\cdot %d\cdot %d = %d$ kết quả thuận lợi." % (n, n - 1, n - 2, n, n - 1, n - 2, len(ds))
+    om, t = n ** 3, len(ds)
+    de = r"Có ba hộp, mỗi hộp đựng $%d$ thẻ đánh số từ $1$ đến $%d$. Rút ngẫu nhiên từ mỗi hộp một thẻ. Tính xác suất để %s." % (n, n, ten)
+    return de, t, om, [(_Ps9(t, 3 * n) if t < 3 * n else _Ps9(1, 2), 2), (1 - _Ps9(t, om), 6), (_Ps9(1, n), 2) if kieu else (_Ps9(1, 3 * n - 2), 3), _Ps9(1, om)], \
+        r"Mỗi hộp có $%d$ cách rút nên $n(\Omega) = %d^{3} = %d$." % (n, n, om) + XD9 + ly + (r" Có $%d$ kết quả." % t if kieu < 2 else "")
+
+
+HOP9 = [_b_hai_hop_the, _b_hai_hop_bi, _b_ba_hop]
+
+
+def L10_C9_B27_TH151_MC_B_01(socau, dang=1):
+    """Xác suất khi lấy ngẫu nhiên từ mỗi hộp (tổ, giỏ) một phần tử; ba kiểu bài HOP9.
+
+    CLAUDE THEM 02/01/2027 - đối chiếu SGK Ví dụ 5 Bài 27, 9.18; SBT 9.5, 9.6, 9.10, co Lan duyet bang dang.
+    """
+    return _xs9(socau, HOP9, dang)
+
+
+def L10_C9_B27_TH151_SA_B_01(socau):
+    """Trả lời ngắn, cùng ba kiểu bài HOP9 với TH151_MC_B.
+
+    CLAUDE THEM 02/01/2027 - co Lan duyet bang dang.
+    """
+    return _xs9(socau, HOP9, 2)
+
+
+# ---------- TH151_A_02: đồng xu và xúc xắc, hai xúc xắc ----------
+def _a_xu_xuc_xac():
+    mat = random.choice([r"sấp", r"ngửa"])
+    ten, f = random.choice([(r"là số chẵn", lambda x: x % 2 == 0), (r"chia hết cho $3$", lambda x: x % 3 == 0), (r"lớn hơn $2$", lambda x: x > 2), (r"là số nguyên tố", _nguyen_to9), (r"nhỏ hơn $5$", lambda x: x < 5)])
+    k = len([x for x in range(1, 7) if f(x)])
+    hoac = random.random() < 0.5
+    t = 6 + k if hoac else k
+    de = (r"Tung một đồng xu cân đối và gieo một con xúc xắc cân đối. Tính xác suất để đồng xu xuất hiện mặt %s %s số chấm trên con xúc xắc %s." % (mat, r"hoặc" if hoac else r"và", ten))
+    giai = (r"Đồng xu có $2$ kết quả, con xúc xắc có $6$ kết quả nên $n(\Omega) = 2\cdot 6 = 12$." + XD9
+            + (r"Đồng xu xuất hiện mặt %s: có $6$ kết quả. Đồng xu xuất hiện mặt kia và số chấm %s: có $%d$ kết quả. Có tất cả $6 + %d = %d$ kết quả thuận lợi." % (mat, ten, k, k, t) if hoac else
+               r"Đồng xu xuất hiện mặt %s và số chấm %s: có $1\cdot %d = %d$ kết quả thuận lợi." % (mat, ten, k, k)))
+    return de, t, 12, [(_Ps9(t, 8) if t < 8 else _Ps9(6 + 2 * k, 12) if 6 + 2 * k < 12 else _Ps9(k, 12), 2 if t < 8 else 1), (1 - _Ps9(t, 12), 6), (_Ps9(k, 6), 1)], giai
+
+
+def _a_hai_xuc_xac():
+    k = random.randint(3, 6)
+    m = random.choice([4, 6, 12])
+    ten, f = random.choice([
+        (r"tích số chấm xuất hiện trên hai con xúc xắc bằng $%d$" % m, lambda a, b: a * b == m),
+        (r"tích số chấm xuất hiện trên hai con xúc xắc là số lẻ", lambda a, b: a * b % 2),
+        (r"số chấm xuất hiện trên cả hai con xúc xắc đều nhỏ hơn $%d$" % k, lambda a, b: a < k and b < k),
+        (r"tổng số chấm xuất hiện trên hai con xúc xắc là số nguyên tố", lambda a, b: _nguyen_to9(a + b)),
+        (r"tổng số chấm xuất hiện trên hai con xúc xắc chia hết cho $%d$" % min(k, 5), lambda a, b: (a + b) % min(k, 5) == 0),
+        (r"số chấm xuất hiện trên một con xúc xắc gấp đôi số chấm xuất hiện trên con xúc xắc còn lại", lambda a, b: a == 2 * b or b == 2 * a)])
+    cap = [c for c in _hai_xuc_xac() if f(*c)]
+    t = len(cap)
+    nua = len([c for c in cap if c[0] <= c[1]])
+    return (r"Gieo đồng thời hai con xúc xắc cân đối và đồng chất. Tính xác suất để %s." % ten, t, 36,
+            [(_Ps9(nua, 36), 4), (_Ps9(nua, 21), 4), (1 - _Ps9(t, 36), 6), (_Ps9(t, 12), 2) if t < 12 else _Ps9(t - 1, 36)],
+            LY_36 + XD9 + r"Các kết quả thuận lợi là: %s, có $%d$ kết quả." % (_liet_ke9(cap), t))
+
+
+XUC_XAC9 = [_a_xu_xuc_xac, _a_hai_xuc_xac, _a_hai_xuc_xac]
+
+
+def L10_C9_B27_TH151_MC_A_02(socau, dang=1):
+    """Xác suất khi tung đồng xu và gieo xúc xắc; gieo hai xúc xắc với điều kiện về tích, tổng, từng con.
+
+    CLAUDE THEM 02/01/2027 - đối chiếu SGK 9.5, 9.9, 9.15; SBT 9.4, co Lan duyet bang dang.
+    """
+    return _xs9(socau, XUC_XAC9, dang)
+
+
+def L10_C9_B27_TH151_SA_A_02(socau):
+    """Trả lời ngắn, cùng các kiểu bài với TH151_MC_A_02.
+
+    CLAUDE THEM 02/01/2027 - co Lan duyet bang dang.
+    """
+    return _xs9(socau, XUC_XAC9, 2)
+
+
+# ---------- TH154_A_02: sơ đồ hình cây, tình huống đời sống ----------
+CON9 = [  # (đúng một, đúng j, ít nhất một, nhánh gồm toàn giới còn lại, con đầu lòng)
+    (r"gia đình đó có đúng một người con trai", r"gia đình đó có đúng $%d$ người con trai", r"gia đình đó có ít nhất một người con trai",
+     r"Chỉ có $1$ nhánh gồm toàn con gái (không có con trai) nên có $%d - 1 = %d$ kết quả thuận lợi.", r"con đầu lòng của gia đình đó là con trai"),
+    (r"gia đình đó có đúng một người con gái", r"gia đình đó có đúng $%d$ người con gái", r"gia đình đó có ít nhất một người con gái",
+     r"Chỉ có $1$ nhánh gồm toàn con trai (không có con gái) nên có $%d - 1 = %d$ kết quả thuận lợi.", r"con đầu lòng của gia đình đó là con gái"),
+]
+
+
+def _c_con_trai_gai():
+    n = random.choice([3, 4])
+    mot, dung, it, toan, dau = random.choice(CON9)
+    kieu = random.randint(0, 2)
+    j = random.randint(1, n - 1)
+    if kieu == 0:
+        t, hoi, ly = math.comb(n, j), mot if j == 1 else dung % j, r"Số nhánh thoả mãn là $C_{%d}^{%d} = %d$." % (n, j, math.comb(n, j))
+    elif kieu == 1:
+        t, hoi, ly = 2 ** n - 1, it, toan % (2 ** n, 2 ** n - 1)
+    else:
+        t, hoi, ly = 2 ** (n - 1), dau, r"Ở tầng thứ nhất chỉ chọn $1$ nhánh, mỗi tầng sau có $2$ nhánh nên có $2^{%d} = %d$ kết quả thuận lợi." % (n - 1, 2 ** (n - 1))
+    de = (r"Một gia đình có $%d$ người con. Giả sử mỗi lần sinh, khả năng sinh con trai và khả năng sinh con gái là như nhau. Tính xác suất để %s." % (n, hoi))
+    return de, t, 2 ** n, [(_Ps9(j, n), 1) if kieu == 0 else _Ps9(1, n), (_Ps9(1, 2 ** n), 4), (_Ps9(t, 2 * n), 1) if t < 2 * n else _Ps9(1, 2), (1 - _Ps9(t, 2 ** n), 8)], \
+        r"Sơ đồ hình cây có $%d$ tầng, mỗi nhánh toả ra $2$ nhánh (trai, gái) nên $n(\Omega) = 2^{%d} = %d$." % (n, n, 2 ** n) + XD9 + ly
+
+
+def _c_troi_mua():
+    n = random.choice([3, 4])
+    j = random.randint(1, n - 1)
+    kieu = random.randint(0, 2)
+    if kieu == 0:
+        t, hoi, ly = math.comb(n, j), r"có đúng một ngày mưa" if j == 1 else r"có đúng $%d$ ngày mưa" % j, r"Số nhánh có đúng $%d$ ngày mưa là $C_{%d}^{%d} = %d$." % (j, n, j, math.comb(n, j))
+    elif kieu == 1:
+        t, hoi, ly = 2 ** n - 1, r"có ít nhất một ngày không mưa", r"Chỉ có $1$ nhánh mà ngày nào cũng mưa nên có $%d - 1 = %d$ kết quả thuận lợi." % (2 ** n, 2 ** n - 1)
+    else:
+        t, hoi, ly = n + 1, r"có nhiều nhất một ngày mưa", r"Có $1$ nhánh không có ngày mưa nào và $%d$ nhánh có đúng một ngày mưa nên có $1 + %d = %d$ kết quả thuận lợi." % (n, n, n + 1)
+    de = (r"Một đoàn khách đi du lịch trong $%d$ ngày. Giả sử mỗi ngày, khả năng có mưa và khả năng không có mưa là như nhau. Tính xác suất để trong $%d$ ngày đó %s." % (n, n, hoi))
+    return de, t, 2 ** n, [(_Ps9(j, n), 1) if kieu == 0 else _Ps9(1, n), (_Ps9(1, 2 ** n), 4), (_Ps9(n, 2 ** n), 4) if kieu == 2 else _Ps9(1, 2), (1 - _Ps9(t, 2 ** n), 8)], \
+        r"Sơ đồ hình cây có $%d$ tầng, mỗi nhánh toả ra $2$ nhánh (mưa, không mưa) nên $n(\Omega) = 2^{%d} = %d$." % (n, n, 2 ** n) + XD9 + ly
+
+
+CHON9 = [(r"Có $%d$ quán ăn gần trường. Ba bạn Hà, Nam, Vy mỗi bạn chọn ngẫu nhiên một quán để ăn trưa.", r"quán", r"vào"),
+         (r"Một rạp có $%d$ phòng chiếu $%d$ bộ phim khác nhau vào cùng một giờ. Ba bạn Hà, Nam, Vy mỗi bạn chọn ngẫu nhiên một phòng chiếu.", r"phòng chiếu", r"chọn"),
+         (r"Nhà trường mở $%d$ câu lạc bộ. Ba bạn Hà, Nam, Vy mỗi bạn chọn ngẫu nhiên một câu lạc bộ để tham gia.", r"câu lạc bộ", r"chọn")]
+
+
+def _c_chon_quan():
+    mau, dv, dt = random.choice(CHON9)
+    n = random.randint(2, 5)
+    kieu = random.randint(0, 2) if n > 2 else random.choice([0, 2])
+    om = n ** 3
+    if kieu == 0:
+        t, hoi, ly = n, r"cả ba bạn %s cùng một %s" % (dt, dv), r"Ba bạn cùng chọn một trong $%d$ %s nên có $%d$ kết quả thuận lợi." % (n, dv, n)
+    elif kieu == 1:
+        t, hoi = n * (n - 1) * (n - 2), r"ba bạn %s ba %s khác nhau" % (dt, dv)
+        ly = r"Hà có $%d$ cách chọn, Nam còn $%d$ cách, Vy còn $%d$ cách nên có $%d\cdot %d\cdot %d = %d$ kết quả thuận lợi." % (n, n - 1, n - 2, n, n - 1, n - 2, t)
+    else:
+        t, hoi = n * (n - 1) ** 2, r"không bạn nào trong hai bạn Nam, Vy %s cùng %s với Hà" % (dt, dv)
+        ly = r"Hà có $%d$ cách chọn, mỗi bạn Nam, Vy có $%d$ cách chọn khác với Hà nên có $%d\cdot %d\cdot %d = %d$ kết quả thuận lợi." % (n, n - 1, n, n - 1, n - 1, t)
+    de = mau % ((n,) * mau.count("%d")) + r" Tính xác suất để %s." % hoi
+    return de, t, om, [(_Ps9(1, n), 1) if kieu != 0 else (_Ps9(1, om), 4), (_Ps9(t, 3 * n), 1) if t < 3 * n else _Ps9(1, 2), (1 - _Ps9(t, om), 8), _Ps9(1, 3)], \
+        r"Sơ đồ hình cây có $3$ tầng ứng với ba bạn, mỗi nhánh toả ra $%d$ nhánh nên $n(\Omega) = %d^{3} = %d$." % (n, n, om) + XD9 + ly
+
+
+DOI_SONG9 = [_c_con_trai_gai, _c_troi_mua, _c_chon_quan]
+
+
+def L10_C9_B27_TH154_MC_A_02(socau, dang=1):
+    """Sơ đồ hình cây trong tình huống đời sống: các con trong gia đình, thời tiết, chọn quán; ba kiểu bài DOI_SONG9.
+
+    CLAUDE THEM 02/01/2027 - đối chiếu SGK Luyện tập 3, 9.6, 9.10, 9.20; SBT 9.11, 9.12, co Lan duyet bang dang.
+    """
+    return _xs9(socau, DOI_SONG9, dang)
+
+
+def L10_C9_B27_TH154_SA_A_02(socau):
+    """Trả lời ngắn, cùng ba kiểu bài DOI_SONG9 với TH154_MC_A_02.
+
+    CLAUDE THEM 02/01/2027 - co Lan duyet bang dang.
+    """
+    return _xs9(socau, DOI_SONG9, 2)
+
+
+# ---------- TH154_B: sơ đồ hình cây, mỗi bước một dụng cụ khác nhau ----------
+def _d_xu_dia_the():
+    """Tung đồng xu, quay đĩa chữ cái, rút thẻ số."""
+    m, n = random.randint(3, 4), random.randint(3, 6)
+    chu = ["A", "B", "C", "D"][:m]
+    mat, c = random.choice([r"sấp", r"ngửa"]), random.choice(chu)
+    le = random.random() < 0.5
+    k = (n + 1) // 2 if le else n // 2
+    so = r"số lẻ" if le else r"số chẵn"
+    om = 2 * m * n
+    kieu = random.randint(0, 2)
+    if kieu == 0:
+        t, hoi, ly = k, r"đồng xu xuất hiện mặt %s, mũi tên dừng ở chữ $%s$ và thẻ rút được ghi %s" % (mat, c, so), r"Có $1\cdot 1\cdot %d = %d$ nhánh thoả mãn." % (k, k)
+    elif kieu == 1:
+        t, hoi, ly = (m - 1) * k, r"đồng xu xuất hiện mặt %s, mũi tên không dừng ở chữ $%s$ và thẻ rút được ghi %s" % (mat, c, so), r"Có $1\cdot %d\cdot %d = %d$ nhánh thoả mãn." % (m - 1, k, (m - 1) * k)
+    else:
+        t, hoi, ly = 2 * k, r"mũi tên dừng ở chữ $%s$ và thẻ rút được ghi %s" % (c, so), r"Có $2\cdot 1\cdot %d = %d$ nhánh thoả mãn." % (k, 2 * k)
+    de = (r"Bạn Mai lần lượt tung một đồng xu cân đối, quay mũi tên trên một đĩa tròn chia thành $%d$ phần bằng nhau ghi các chữ %s rồi rút ngẫu nhiên một thẻ trong $%d$ thẻ đánh số từ $1$ đến $%d$. Tính xác suất để %s."
+          % (m, ", ".join("$%s$" % x for x in chu), n, n, hoi))
+    giai = r"Sơ đồ hình cây có ba tầng, lần lượt có $2$; $%d$; $%d$ nhánh toả ra từ mỗi nhánh nên $n(\Omega) = 2\cdot %d\cdot %d = %d$." % (m, n, m, n, om) + XD9 + ly
+    return de, t, om, [(_Ps9(t, 2 + m + n), 1), (_Ps9(1, om), 4), (1 - _Ps9(t, om), 8), (_Ps9(k, n), 1)], giai
+
+
+def _d_hai_dia_mau():
+    """Hai đĩa màu có số phần khác nhau, hỏi cùng màu."""
+    mau = [r"đỏ", r"xanh dương", r"vàng", r"trắng"]
+    a, b = random.sample([2, 3, 4], 2)
+    A, B = random.sample(mau, a), random.sample(mau, b)
+    chung = [x for x in A if x in B]
+    om, t = a * b, len(chung)
+    khac = random.random() < 0.4
+    if not 0 < t < om:
+        return "", 1, 1, [], ""
+    if khac:
+        t = om - t
+    de = (r"Đĩa thứ nhất chia thành $%d$ phần bằng nhau sơn các màu %s; đĩa thứ hai chia thành $%d$ phần bằng nhau sơn các màu %s. Quay mũi tên trên mỗi đĩa một lần. Tính xác suất để hai mũi tên dừng ở hai phần %s màu."
+          % (a, ", ".join(A), b, ", ".join(B), r"khác" if khac else r"cùng"))
+    giai = (r"Sơ đồ hình cây có hai tầng, lần lượt có $%d$ nhánh và $%d$ nhánh nên $n(\Omega) = %d\cdot %d = %d$." % (a, b, a, b, om)
+            + XD9 + r"Các màu có ở cả hai đĩa là: %s, ứng với $%d$ nhánh cùng màu." % (", ".join(chung), len(chung))
+            + (XD9 + r"Số nhánh khác màu là $%d - %d = %d$." % (om, len(chung), t) if khac else ""))
+    return de, t, om, [(_Ps9(t, a + b) if t < a + b else _Ps9(1, 2), 1), (1 - _Ps9(t, om), 8), (_Ps9(1, max(a, b)), 1), _Ps9(1, om)], giai
+
+
+def _d_ba_hop_bi():
+    """Ba hộp, mỗi hộp vài viên bi khác màu, mỗi hộp lấy một viên."""
+    hop = [[r"xanh dương", r"đỏ"], [r"xanh dương", r"đỏ", r"vàng"], [r"xanh dương", r"đỏ", r"vàng", r"trắng"]]
+    random.shuffle(hop)
+    bo = list(itertools.product(*hop))
+    kieu = random.randint(0, 2)
+    m = random.choice([r"xanh dương", r"đỏ"])
+    if kieu == 0:
+        ten, f = r"ba viên bi lấy ra cùng màu", lambda x: len(set(x)) == 1
+    elif kieu == 1:
+        ten, f = r"lấy được đúng một viên bi %s" % m, lambda x: x.count(m) == 1
+    else:
+        ten, f = r"không lấy được viên bi %s nào" % m, lambda x: m not in x
+    t = len([x for x in bo if f(x)])
+    de = (r"Có ba hộp: " + "; ".join(r"hộp %s đựng $%d$ viên bi có màu %s" % (i, len(h), ", ".join(h)) for i, h in zip(("$I$", "$II$", "$III$"), hop))
+          + r" (mỗi màu một viên). Lấy ngẫu nhiên từ mỗi hộp một viên bi. Tính xác suất để %s." % ten)
+    p = [len(h) for h in hop]
+    if kieu == 0:
+        ly = r"Chỉ có màu xanh dương và màu đỏ xuất hiện ở cả ba hộp nên có $2$ nhánh gồm ba viên bi cùng màu."
+    elif kieu == 1:
+        x = [(p[1] - 1) * (p[2] - 1), (p[0] - 1) * (p[2] - 1), (p[0] - 1) * (p[1] - 1)]
+        ly = r"Viên bi %s lấy từ hộp $I$, hộp $II$, hộp $III$ lần lượt ứng với $%d$; $%d$; $%d$ nhánh nên có $%d + %d + %d = %d$ nhánh thoả mãn." % (m, *x, *x, t)
+    else:
+        ly = r"Số cách lấy viên bi không phải màu %s ở ba hộp lần lượt là $%d$; $%d$; $%d$ nên có $%d\cdot %d\cdot %d = %d$ nhánh thoả mãn." % (m, *[q - 1 for q in p], *[q - 1 for q in p], t)
+    return de, t, 24, [(_Ps9(t, 9) if t < 9 else _Ps9(1, 3), 1), (1 - _Ps9(t, 24), 8), (_Ps9(1, 24), 4), _Ps9(1, 3)], \
+        r"Sơ đồ hình cây có ba tầng nên $n(\Omega) = %d\cdot %d\cdot %d = 24$." % tuple(p) + XD9 + ly
+
+
+NHIEU_BUOC9 = [_d_xu_dia_the, _d_hai_dia_mau, _d_ba_hop_bi]
+
+
+def L10_C9_B27_TH154_MC_B_01(socau, dang=1):
+    """Sơ đồ hình cây, mỗi bước dùng một dụng cụ (hộp, đĩa, đồng xu) khác nhau; ba kiểu bài NHIEU_BUOC9.
+
+    CLAUDE THEM 02/01/2027 - đối chiếu SGK Ví dụ 2, Luyện tập 4 Bài 27; SBT 9.9, co Lan duyet bang dang.
+    """
+    return _xs9(socau, NHIEU_BUOC9, dang)
+
+
+def L10_C9_B27_TH154_SA_B_01(socau):
+    """Trả lời ngắn, cùng ba kiểu bài NHIEU_BUOC9 với TH154_MC_B.
+
+    CLAUDE THEM 02/01/2027 - co Lan duyet bang dang.
+    """
+    return _xs9(socau, NHIEU_BUOC9, 2)
+
+
+# ---------- VD155_C: chọn từ ba loại với số lượng cho trước, ít nhất k ----------
+BA_LOAI9 = [
+    (r"Một hộp có $%d$ viên bi đỏ, $%d$ viên bi xanh và $%d$ viên bi vàng đôi một khác nhau. Lấy ngẫu nhiên cùng lúc $%d$ viên bi.", r"viên bi đỏ",
+     r" Tính xác suất để lấy được $%d$ viên bi đỏ, $%d$ viên bi xanh và $%d$ viên bi vàng.", r" Tính xác suất để có ít nhất $2$ viên bi đỏ được lấy ra."),
+    (r"Một đội tình nguyện có $%d$ học sinh khối 10, $%d$ học sinh khối 11 và $%d$ học sinh khối 12. Chọn ngẫu nhiên $%d$ học sinh.", r"học sinh khối 10",
+     r" Tính xác suất để chọn được $%d$ học sinh khối 10, $%d$ học sinh khối 11 và $%d$ học sinh khối 12.", r" Tính xác suất để có ít nhất $2$ học sinh khối 10 được chọn."),
+    (r"Một giỏ hoa quả có $%d$ quả táo, $%d$ quả cam và $%d$ quả lê. Lấy ngẫu nhiên cùng lúc $%d$ quả.", r"quả táo",
+     r" Tính xác suất để lấy được $%d$ quả táo, $%d$ quả cam và $%d$ quả lê.", r" Tính xác suất để có ít nhất $2$ quả táo được lấy ra."),
+]
+
+
+def _v_ba_loai(mau):
+    C = math.comb
+    a, b, c = [random.randint(3, 7) for _ in range(3)]
+    i, j, k = random.choice([(2, 1, 1), (1, 2, 1), (1, 1, 2), (1, 2, 2), (2, 2, 1), (2, 1, 2)])
+    r, n = i + j + k, a + b + c
+    om, x, y, z = C(n, r), C(a, i), C(b, j), C(c, k)
+    t = x * y * z
+    de = mau[0] % (a, b, c, r) + mau[2] % (i, j, k)
+    giai = (r"Không gian mẫu có $n(\Omega) = C_{%d}^{%d} = %d$ phần tử." % (n, r, om)
+            + XD9 + r"Số kết quả thuận lợi là $C_{%d}^{%d}\cdot C_{%d}^{%d}\cdot C_{%d}^{%d} = %d\cdot %d\cdot %d = %d$." % (a, i, b, j, c, k, x, y, z, t))
+    return de, t, om, [(_Ps9(x + y + z, om), 4), (1 - _Ps9(t, om), 1), (_Ps9(a * b * c, om), 4) if a * b * c < om else _Ps9(1, 3), (_Ps9(r, n), 2)], giai
+
+
+def _v_it_nhat_k(mau):
+    C = math.comb
+    a, b, c = [random.randint(3, 6) for _ in range(3)]
+    r, n = 4, a + b + c
+    con = n - a
+    om = C(n, r)
+    so = [(j, C(a, j) * C(con, r - j)) for j in range(2, r + 1) if j <= a]
+    t = sum(v for _, v in so)
+    de = mau[0] % (a, b, c, r) + mau[3]
+    giai = (r"Không gian mẫu có $n(\Omega) = C_{%d}^{%d} = %d$ phần tử. Có $%d$ %s và $%d$ phần tử thuộc hai loại còn lại." % (n, r, om, a, mau[1], con)
+            + "".join(XD9 + r"$\bullet$ Có đúng $%d$ %s: $C_{%d}^{%d}\cdot C_{%d}^{%d} = %d$ kết quả." % (j, mau[1], a, j, con, r - j, v) for j, v in so)
+            + XD9 + r"Số kết quả thuận lợi là $%s = %d$." % (" + ".join("%d" % v for _, v in so), t))
+    return de, t, om, [(_Ps9(so[0][1], om), 4), (1 - _Ps9(t, om), 1), (_Ps9(2, r), 2), (_Ps9(a, n), 2)], giai
+
+
+def _kieu_ba_loai9():
+    return [lambda m=m: _v_ba_loai(m) for m in BA_LOAI9] + [lambda m=m: _v_it_nhat_k(m) for m in BA_LOAI9]
+
+
+def L10_C9_B27_VD155_MC_C_01(socau, dang=1):
+    """Chọn ngẫu nhiên từ ba loại: có số lượng mỗi loại cho trước, hoặc có ít nhất hai phần tử của một loại.
+
+    CLAUDE THEM 02/01/2027 - đối chiếu SGK Luyện tập 1 Bài 27, 9.8; SBT 9.23, 9.28, co Lan duyet bang dang.
+    """
+    return _xs9(socau, _kieu_ba_loai9(), dang)
+
+
+def L10_C9_B27_VD155_SA_C_01(socau):
+    """Trả lời ngắn, cùng các kiểu bài với VD155_MC_C.
+
+    CLAUDE THEM 02/01/2027 - co Lan duyet bang dang.
+    """
+    return _xs9(socau, _kieu_ba_loai9(), 2)
+
+
+# ---------- VD155_D: ước tính số lần xuất hiện n.P(A) ----------
+def _u_xuc_xac():
+    ten, k = random.choice([(r"có số chấm chia hết cho $3$", 2), (r"$6$ chấm", 1), (r"có số chấm là số chẵn", 3), (r"có số chấm lớn hơn $2$", 4), (r"có số chấm nhỏ hơn $3$", 2)])
+    n = random.randint(10, 100) * 6
+    kq = n * k // 6
+    de = r"Gieo một con xúc xắc cân đối $%d$ lần. Hãy ước tính số lần xuất hiện mặt %s." % (n, ten)
+    giai = (r"Xác suất xuất hiện mặt %s trong mỗi lần gieo là $%s$." % (ten, _tex9(_Ps9(k, 6))) + XD9 + r"Trong $%d$ lần gieo, số lần xuất hiện khoảng $%d\cdot %s = %d$." % (n, n, _tex9(_Ps9(k, 6)), kq))
+    return de, kq, [(n - kq, 1), (n // 6, 2) if k != 1 else (n // 2, 2), n // k if k > 1 else n // 3], giai
+
+
+def _u_hai_xuc_xac():
+    s = random.randint(4, 10)
+    k = 6 - abs(s - 7)
+    n = random.randint(3, 30) * 36
+    kq = n * k // 36
+    de = r"Gieo đồng thời hai con xúc xắc cân đối $%d$ lần. Hãy ước tính số lần mà tổng số chấm xuất hiện trên hai con xúc xắc bằng $%d$." % (n, s)
+    giai = (r"Xác suất để tổng số chấm bằng $%d$ trong mỗi lần gieo là $%s$." % (s, r"\dfrac{%d}{36}" % k) + XD9 + r"Trong $%d$ lần gieo, số lần đó khoảng $%d\cdot \dfrac{%d}{36} = %d$." % (n, n, k, kq))
+    return de, kq, [(n - kq, 1), (n // 6, 2), (n // 36, 4), (n // 12, 2)], giai
+
+
+def _u_hop_bi():
+    a, b = random.randint(2, 8), random.randint(2, 8)
+    n = random.randint(5, 40) * (a + b)
+    kq = n * a // (a + b)
+    de = (r"Một hộp có $%d$ viên bi đỏ và $%d$ viên bi xanh. Mỗi lượt, bạn Nam lấy ngẫu nhiên một viên bi, ghi lại màu rồi trả viên bi vào hộp. Bạn Nam thực hiện $%d$ lượt. Hãy ước tính số lượt lấy được bi đỏ." % (a, b, n))
+    giai = (r"Xác suất lấy được bi đỏ trong mỗi lượt là $\dfrac{%d}{%d}$." % (a, a + b) + XD9 + r"Trong $%d$ lượt, số lượt lấy được bi đỏ khoảng $%d\cdot \dfrac{%d}{%d} = %d$." % (n, n, a, a + b, kq))
+    return de, kq, [(n - kq, 1), (n // 2, 2), n // (a + b)], giai
+
+
+def _u_gian_hang():
+    m, k = random.choice([(8, 1), (10, 1), (10, 2), (12, 3), (20, 3), (5, 1)])
+    n = random.randint(4, 30) * m
+    kq = n * k // m
+    de = (r"Ở một gian hàng hội chợ, mỗi người chơi quay mũi tên một lần trên một đĩa chia thành $%d$ phần bằng nhau, trong đó có $%d$ phần trúng thưởng. Trong ngày có $%d$ lượt chơi. Hãy ước tính số lượt trúng thưởng." % (m, k, n))
+    giai = (r"Xác suất trúng thưởng của mỗi lượt là $\dfrac{%d}{%d}$." % (k, m) + XD9 + r"Trong $%d$ lượt, số lượt trúng thưởng khoảng $%d\cdot \dfrac{%d}{%d} = %d$." % (n, n, k, m, kq))
+    return de, kq, [(n - kq, 1), (n // 2, 2), (n // m, 4)], giai
+
+
+UOC9 = [_u_xuc_xac, _u_hai_xuc_xac, _u_hop_bi, _u_gian_hang]
+
+
+def L10_C9_B27_VD155_MC_D_01(socau, dang=1):
+    """Ước tính số lần xuất hiện của một biến cố khi lặp lại phép thử nhiều lần; bốn kiểu bài UOC9.
+
+    CLAUDE THEM 02/01/2027 - đối chiếu SGK Vận dụng Bài 27, co Lan duyet bang dang.
+    """
+    return _so9(socau, UOC9, dang)
+
+
+def L10_C9_B27_VD155_SA_D_01(socau):
+    """Trả lời ngắn, cùng bốn kiểu bài UOC9 với VD155_MC_D.
+
+    CLAUDE THEM 02/01/2027 - co Lan duyet bang dang.
+    """
+    return _so9(socau, UOC9, 2)
+
+
+# ---------- VD155_E: biết xác suất, tìm số phần tử ----------
+def _e_mot_vien():
+    while True:
+        a, x = random.randint(3, 12), random.randint(3, 15)
+        p = _Ps9(a, a + x)
+        if p.denominator <= 9 and a != x:
+            break
+    mau = random.choice([r"Một hộp có $%d$ viên bi đỏ và một số viên bi xanh. Lấy ngẫu nhiên một viên bi, xác suất lấy được bi đỏ là $%s$. Hỏi trong hộp có bao nhiêu viên bi xanh?",
+                         r"Trên giá có $%d$ quyển truyện và một số quyển sách khoa học. Lấy ngẫu nhiên một quyển, xác suất lấy được quyển truyện là $%s$. Hỏi trên giá có bao nhiêu quyển sách khoa học?"])
+    giai = (r"Gọi $x$ là số cần tìm, ta có $\dfrac{%d}{%d + x} = %s$." % (a, a, _tex9(p)) + XD9 + r"Suy ra $%d + x = %d : %s = %d$, do đó $x = %d$." % (a, a, _tex9(p), a + x, x))
+    return mau % (a, _tex9(p)), x, [(a + x, 4), x + 1, x - 1], giai
+
+
+def _e_hai_phan_tu():
+    while True:
+        a, b = random.randint(3, 7), random.randint(3, 7)
+        p = _Ps9(a * (a - 1), (a + b) * (a + b - 1))
+        n = a + b
+        if p.denominator <= 60:
+            break
+    mau = random.choice([r"Một nhóm có $%d$ bạn nam và một số bạn nữ. Chọn ngẫu nhiên hai bạn, xác suất để cả hai bạn được chọn đều là nam bằng $%s$. Hỏi nhóm có tất cả bao nhiêu bạn?",
+                         r"Một túi có $%d$ viên kẹo dâu và một số viên kẹo bạc hà. Lấy ngẫu nhiên cùng lúc hai viên kẹo, xác suất để cả hai viên đều là kẹo dâu bằng $%s$. Hỏi trong túi có tất cả bao nhiêu viên kẹo?"])
+    tich = n * (n - 1)
+    giai = (r"Gọi $n$ là số cần tìm ($n > %d$). Ta có $\dfrac{C_{%d}^{2}}{C_{n}^{2}} = %s$, hay $\dfrac{%d\cdot %d}{n(n - 1)} = %s$." % (a, a, _tex9(p), a, a - 1, _tex9(p))
+            + XD9 + r"Suy ra $n(n - 1) = %d = %d\cdot %d$, do đó $n = %d$." % (tich, n, n - 1, n))
+    return mau % (a, _tex9(p)), n, [(b, 4), n + 1, n - 1, n + 2], giai
+
+
+def _e_them_bi():
+    while True:
+        a, b, x = random.randint(2, 8), random.randint(3, 10), random.randint(1, 9)
+        p = _Ps9(a + x, a + b + x)
+        if p.denominator <= 6:
+            break
+    de = (r"Một hộp có $%d$ viên bi trắng và $%d$ viên bi đen. Cần bỏ thêm vào hộp bao nhiêu viên bi trắng để khi lấy ngẫu nhiên một viên bi, xác suất lấy được bi trắng bằng $%s$?" % (a, b, _tex9(p)))
+    giai = (r"Gọi $x$ là số viên bi trắng bỏ thêm, ta có $\dfrac{%d + x}{%d + x} = %s$." % (a, a + b, _tex9(p))
+            + XD9 + r"Số bi đen không đổi và chiếm $%s$ số bi lúc sau nên lúc sau có $%d : %s = %d$ viên bi." % (_tex9(1 - p), b, _tex9(1 - p), a + b + x)
+            + XD9 + r"Vậy số viên bi trắng bỏ thêm là $%d - %d = %d$." % (a + b + x, a + b, x))
+    return de, x, [(a + x, 4), x + 1, x - 1, x + 2], giai
+
+
+NGUOC9 = [_e_mot_vien, _e_hai_phan_tu, _e_them_bi]
+
+
+def L10_C9_B27_VD155_MC_E_01(socau, dang=1):
+    """Biết xác suất của một biến cố, tìm số phần tử; ba kiểu bài NGUOC9.
+
+    CLAUDE THEM 02/01/2027 - đối chiếu SBT 9.7, co Lan duyet bang dang.
+    """
+    return _so9(socau, NGUOC9, dang)
+
+
+def L10_C9_B27_VD155_SA_E_01(socau):
+    """Trả lời ngắn, cùng ba kiểu bài NGUOC9 với VD155_MC_E.
+
+    CLAUDE THEM 02/01/2027 - co Lan duyet bang dang.
+    """
+    return _so9(socau, NGUOC9, 2)
+
+
+# ---------- VD155_F: ba con xúc xắc, quay ba lần ----------
+def _f_ba_xuc_xac():
+    bo = list(itertools.product(range(1, 7), repeat=3))
+    kieu = random.randint(0, 3)
+    if kieu == 0:
+        s = random.choice([4, 5, 6, 15, 16, 17])
+        ds = [x for x in bo if sum(x) == s]
+        bon = sorted({tuple(sorted(x)) for x in ds})
+        ten, t = r"tổng số chấm xuất hiện bằng $%d$" % s, len(ds)
+        ly = (r"Các bộ ba số có tổng bằng $%d$ (không kể thứ tự) là: %s. Kể cả thứ tự, số kết quả thuận lợi là $%s = %d$."
+              % (s, "; ".join(r"$\{%d; %d; %d\}$" % x for x in bon), " + ".join("%d" % len(set(itertools.permutations(x))) for x in bon), t))
+        ly = ly.replace("$%d = %d$" % (t, t), "$%d$" % t)
+        sai = [(_Ps9(len(bon), 216), 4), (_Ps9(1, 16), 2), (_Ps9(t, 18), 2)]
+    elif kieu == 1:
+        ten, t = r"số chấm xuất hiện trên ba con xúc xắc đôi một khác nhau", 120
+        ly = r"Số kết quả thuận lợi là $A_{6}^{3} = 6\cdot 5\cdot 4 = 120$."
+        sai = [(_Ps9(20, 216), 4), (_Ps9(96, 216), 1), (_Ps9(1, 2), 2)]
+    elif kieu == 2:
+        ten, t = r"có ít nhất hai con xúc xắc xuất hiện cùng một số chấm", 96
+        ly = r"Biến cố đối là số chấm trên ba con xúc xắc đôi một khác nhau, có $A_{6}^{3} = 120$ kết quả. Số kết quả thuận lợi là $216 - 120 = 96$."
+        sai = [(_Ps9(120, 216), 1), (_Ps9(90, 216), 4), (_Ps9(6, 216), 4)]
+    else:
+        m = random.randint(1, 6)
+        ten, t = r"có đúng một con xúc xắc xuất hiện mặt $%d$ chấm" % m, 75
+        ly = r"Chọn con xúc xắc xuất hiện mặt $%d$ chấm có $3$ cách, mỗi con còn lại có $5$ kết quả nên có $3\cdot 5\cdot 5 = 75$ kết quả thuận lợi." % m
+        sai = [(_Ps9(25, 216), 4), (_Ps9(1, 6), 2), (_Ps9(91, 216), 4)]
+    return r"Gieo đồng thời ba con xúc xắc cân đối và đồng chất. Tính xác suất để %s." % ten, t, 216, sai, \
+        r"Mỗi con xúc xắc có $6$ kết quả nên $n(\Omega) = 6^{3} = 216$." + XD9 + ly
+
+
+def _f_quay_dia():
+    n = random.choice([5, 6, 7, 8, 10])
+    khac = random.random() < 0.6
+    om = n ** 3
+    a = n * (n - 1) * (n - 2)
+    t = a if khac else om - a
+    de = (r"Một đĩa tròn được chia thành $%d$ phần bằng nhau. Quay mũi tên gắn ở tâm đĩa ba lần, lần nào mũi tên cũng dừng ở một phần bất kì với khả năng như nhau. Tính xác suất để %s."
+          % (n, r"ba lần quay mũi tên dừng ở ba phần khác nhau" if khac else r"có ít nhất hai lần quay mũi tên dừng ở cùng một phần"))
+    giai = (r"Mỗi lần quay có $%d$ kết quả nên $n(\Omega) = %d^{3} = %d$." % (n, n, om) + XD9 + r"Ba lần dừng ở ba phần khác nhau có $%d\cdot %d\cdot %d = %d$ kết quả." % (n, n - 1, n - 2, a)
+            + ("" if khac else XD9 + r"Số kết quả thuận lợi là $%d - %d = %d$." % (om, a, t)))
+    return de, t, om, [(1 - _Ps9(t, om), 1), (_Ps9(math.comb(n, 3), om), 4), (_Ps9(3, n), 2), (_Ps9(1, n), 2)], giai
+
+
+BA_LAN9 = [_f_ba_xuc_xac, _f_quay_dia]
+
+
+def L10_C9_B27_VD155_MC_F_01(socau, dang=1):
+    """Gieo ba con xúc xắc; quay mũi tên ba lần.
+
+    CLAUDE THEM 02/01/2027 - đối chiếu SBT 9.19, 9.22, 9.24, co Lan duyet bang dang.
+    """
+    return _xs9(socau, BA_LAN9, dang)
+
+
+def L10_C9_B27_VD155_SA_F_01(socau):
+    """Trả lời ngắn, cùng các kiểu bài với VD155_MC_F.
+
+    CLAUDE THEM 02/01/2027 - co Lan duyet bang dang.
+    """
+    return _xs9(socau, BA_LAN9, 2)
+
+
+# ---------- VD155_A_02: xếp hàng ngẫu nhiên ----------
+def _h_xep_hang():
+    f = math.factorial
+    kieu = random.randint(0, 4)
+    n = random.choice([5, 7]) if kieu == 0 else 5 if kieu == 4 else random.randint(4, 7)
+    x, y = random.choice([(r"Hà", r"Minh"), (r"Lan", r"Tuấn"), (r"An", r"Bình")])
+    if kieu == 0:
+        ten, t, ly = r"%s đứng ở chính giữa hàng" % x, f(n - 1), r"%s đứng ở chính giữa, xếp $%d$ bạn còn lại có $%d! = %d$ cách." % (x, n - 1, n - 1, f(n - 1))
+        sai = [(1 - _Ps9(1, n), 1), (_Ps9(2, n), 4), (_Ps9(1, 2), 2)]
+    elif kieu == 1:
+        ten, t = r"%s và %s đứng ở hai đầu hàng" % (x, y), 2 * f(n - 2)
+        ly = r"Xếp %s và %s vào hai đầu hàng có $2$ cách, xếp $%d$ bạn còn lại có $%d! = %d$ cách nên có $2\cdot %d = %d$ kết quả thuận lợi." % (x, y, n - 2, n - 2, f(n - 2), f(n - 2), t)
+        sai = [(_Ps9(f(n - 2), f(n)), 4), (1 - _Ps9(t, f(n)), 1), (_Ps9(2, n), 2)]
+    elif kieu == 2:
+        ten, t = r"%s đứng ngay trước %s" % (x, y), f(n - 1)
+        ly = r"Coi %s và %s (theo đúng thứ tự đó) là một khối, xếp khối này cùng $%d$ bạn còn lại có $%d! = %d$ cách." % (x, y, n - 2, n - 1, f(n - 1))
+        sai = [(_Ps9(2, n), 4), (_Ps9(1, 2), 2), (1 - _Ps9(1, n), 1)]
+    elif kieu == 3:
+        ten, t = r"%s đứng ở phía trước %s (không nhất thiết đứng cạnh nhau)" % (x, y), f(n) // 2
+        ly = r"Đổi chỗ %s và %s cho nhau, mỗi cách xếp %s đứng trước %s ứng với đúng một cách xếp %s đứng trước %s. Vậy có $%d! : 2 = %d$ kết quả thuận lợi." % (x, y, x, y, y, x, n, t)
+        sai = [(_Ps9(1, n), 4), (_Ps9(2, n), 4), (_Ps9(1, n * (n - 1)), 4)]
+    else:
+        ten, t = r"%s không đứng ở đầu hàng và không đứng ở cuối hàng" % x, 3 * f(4)
+        ly = r"Chọn một trong $3$ vị trí ở giữa cho %s có $3$ cách, xếp $4$ bạn còn lại có $4! = 24$ cách nên có $3\cdot 24 = 72$ kết quả thuận lợi." % x
+        sai = [(_Ps9(2, 5), 1), (_Ps9(4, 5), 4), (_Ps9(1, 5), 2)]
+    mau = random.choice([r"Xếp ngẫu nhiên $%d$ bạn, trong đó có %s và %s, thành một hàng dọc.", r"Có $%d$ bạn, trong đó có %s và %s, đứng ngẫu nhiên thành một hàng dọc để mua vé."])
+    return mau % (n, x, y) + r" Tính xác suất để %s." % ten, t, f(n), sai, r"Mỗi cách xếp là một hoán vị của $%d$ bạn nên $n(\Omega) = %d! = %d$." % (n, n, f(n)) + XD9 + ly
+
+
+def L10_C9_B27_VD155_MC_A_02(socau, dang=1):
+    """Xếp ngẫu nhiên thành một hàng dọc: đứng chính giữa, hai đầu, ngay trước, phía trước, không ở hai đầu.
+
+    CLAUDE THEM 02/01/2027 - đối chiếu SBT 9.13, co Lan duyet bang dang.
+    """
+    return _xs9(socau, [_h_xep_hang], dang)
+
+
+# ---------- VD155_H: xếp quanh bàn tròn (LUYỆN TẬP THÊM, ngoài YCCĐ) ----------
+def _t_ban_tron():
+    f = math.factorial
+    n = random.randint(5, 8)
+    x, y = random.choice([(r"Hà", r"Minh"), (r"Lan", r"Tuấn"), (r"An", r"Bình")])
+    kieu = random.randint(0, 2) if n % 2 == 0 else random.randint(0, 1)
+    om = f(n)
+    if kieu == 0:
+        ten, t = r"%s và %s ngồi cạnh nhau" % (x, y), n * 2 * f(n - 2)
+        ly = r"%s có $%d$ cách chọn ghế, %s có $2$ cách chọn ghế cạnh %s, xếp $%d$ bạn còn lại có $%d! = %d$ cách." % (x, n, y, x, n - 2, n - 2, f(n - 2))
+        sai = [(_Ps9(1, n - 1), 4), (_Ps9(2, n), 2), (1 - _Ps9(2, n - 1), 1), (_Ps9(1, n), 2)]
+        tc = r"%d\cdot 2\cdot %d" % (n, f(n - 2))
+    elif kieu == 1:
+        ten, t = r"%s và %s không ngồi cạnh nhau" % (x, y), n * (n - 3) * f(n - 2)
+        ly = r"%s có $%d$ cách chọn ghế, %s có $%d$ cách chọn ghế không cạnh %s, xếp $%d$ bạn còn lại có $%d! = %d$ cách." % (x, n, y, n - 3, x, n - 2, n - 2, f(n - 2))
+        sai = [(_Ps9(2, n - 1), 1), (_Ps9(n - 2, n), 2), (_Ps9(n - 2, n - 1), 4), _Ps9(n - 3, n)]
+        tc = r"%d\cdot %d\cdot %d" % (n, n - 3, f(n - 2))
+    else:
+        ten, t = r"%s và %s ngồi đối diện nhau" % (x, y), n * f(n - 2)
+        ly = r"%s có $%d$ cách chọn ghế, %s có $1$ cách chọn ghế đối diện, xếp $%d$ bạn còn lại có $%d! = %d$ cách." % (x, n, y, n - 2, n - 2, f(n - 2))
+        sai = [(_Ps9(1, n), 2), (_Ps9(2, n - 1), 4), (1 - _Ps9(1, n - 1), 1)]
+        tc = r"%d\cdot %d" % (n, f(n - 2))
+    de = (r"Xếp ngẫu nhiên $%d$ bạn, trong đó có %s và %s, vào $%d$ ghế đánh số từ $1$ đến $%d$ đặt cách đều nhau quanh một bàn tròn, mỗi bạn một ghế. Tính xác suất để %s." % (n, x, y, n, n, ten))
+    return de, t, om, sai, r"Các ghế được đánh số nên mỗi cách xếp là một hoán vị, $n(\Omega) = %d! = %d$." % (n, om) + XD9 + ly + XD9 + r"Số kết quả thuận lợi là $%s = %d$." % (tc, t)
+
+
+def L10_C9_B27_VD155_MC_H_01(socau, dang=1):
+    """LUYỆN TẬP THÊM (vượt YCCĐ): xếp ngẫu nhiên quanh bàn tròn có ghế đánh số.
+
+    CLAUDE THEM 02/01/2027 - đối chiếu SBT 9.27, co Lan duyet bang dang.
+    """
+    return _xs9(socau, [_t_ban_tron], dang)
+
+
+def L10_C9_B27_VD155_SA_H_01(socau):
+    """LUYỆN TẬP THÊM (vượt YCCĐ): trả lời ngắn, cùng kiểu bài với VD155_MC_H.
+
+    CLAUDE THEM 02/01/2027 - co Lan duyet bang dang.
+    """
+    return _xs9(socau, [_t_ban_tron], 2)
+
+
+# ---------- VD155_G: bốc thăm trúng thưởng, trùng k số ----------
+def _so_xo9():
+    """(n số, chọn r số, trùng k số)"""
+    r = random.choice([3, 4, 5])
+    return random.randint(r + 5, 14), r, random.randint(1, r)
+
+
+def _g_trung_k():
+    C = math.comb
+    n, r, k = _so_xo9()
+    om, t = C(n, r), C(r, k) * C(n - r, r - k)
+    de = (r"Trong một trò chơi, mỗi vé ghi $%d$ số khác nhau chọn từ các số $1; 2; \ldots; %d$ (không kể thứ tự). Ban tổ chức bốc thăm ngẫu nhiên $%d$ số trong $%d$ số đó. Bạn Nam mua một vé. Tính xác suất để vé của bạn Nam trùng đúng $%d$ số với kết quả bốc thăm."
+          % (r, n, r, n, k))
+    giai = (r"Số kết quả bốc thăm là $n(\Omega) = C_{%d}^{%d} = %d$." % (n, r, om) + XD9
+            + r"Kết quả bốc thăm gồm $%d$ số trên vé của bạn Nam và $%d$ số ngoài vé nên có $C_{%d}^{%d}\cdot C_{%d}^{%d} = %d\cdot %d = %d$ kết quả thuận lợi."
+            % (k, r - k, r, k, n - r, r - k, C(r, k), C(n - r, r - k), t))
+    return de, t, om, [(_Ps9(k, r), 2), (_Ps9(C(r, k), om), 4), (1 - _Ps9(t, om), 1), (_Ps9(k, n), 2)], giai
+
+
+def L10_C9_B27_VD155_MC_G_01(socau, dang=1):
+    """Bốc thăm trúng thưởng: xác suất để vé trùng đúng k số.
+
+    CLAUDE THEM 02/01/2027 - đối chiếu SGK tình huống mở đầu Bài 26, co Lan duyet bang dang.
+    """
+    return _xs9(socau, [_g_trung_k], dang)
+
+
+def L10_C9_B27_VD155_SA_G_01(socau):
+    """Trả lời ngắn, cùng kiểu bài với VD155_MC_G.
+
+    CLAUDE THEM 02/01/2027 - co Lan duyet bang dang.
+    """
+    return _xs9(socau, [_g_trung_k], 2)
+
+
+def _ps_dap9(t, om):
+    """Phân số chưa rút gọn = phân số tối giản (khi khác nhau)."""
+    p = _Ps9(t, om)
+    return r"\dfrac{%d}{%d}" % (t, om) + ("" if p.denominator == om else " = " + _tex9(p))
+
+
+def L10_C9_B27_VD155_TL_G_01(socau, dong=1):
+    """Tự luận: bốc thăm trúng thưởng; a) trùng cả r số, b) trùng đúng r - 1 số (hoặc không trùng số nào).
+
+    CLAUDE THEM 02/01/2027 - co Lan duyet bang dang.
+    """
+    C, da_co, cau = math.comb, set(), ""
+    while len(da_co) < socau:
+        n, r, _ = _so_xo9()
+        k = random.choice([r - 1, 0])
+        Ten, ten = random.choice([(r"Bạn Nam", r"bạn Nam"), (r"Cô Hoa", r"cô Hoa"), (r"Anh Tú", r"anh Tú")])
+        if (n, r, k) in da_co:
+            continue
+        da_co.add((n, r, k))
+        debai = (r"Một chương trình quay số có các số $1; 2; \ldots; %d$. Mỗi người chơi chọn $%d$ số khác nhau (không kể thứ tự), sau đó ban tổ chức bốc thăm ngẫu nhiên $%d$ số trong $%d$ số đó. %s tham gia chơi một lần."
+                 % (n, r, r, n, Ten))
+        om, t = C(n, r), C(r, k) * C(n - r, r - k)
+        y1 = (r"Tính xác suất để %s chọn trùng cả $%d$ số được bốc thăm." % (ten, r), _tex9(_Ps9(1, om)),
+              r"Số kết quả bốc thăm là $n(\Omega) = C_{%d}^{%d} = %d$." % (n, r, om) + XD9 + r"Chỉ có $1$ kết quả trùng cả $%d$ số nên xác suất là $\dfrac{1}{%d}$." % (r, om))
+        y2 = (r"Tính xác suất để %s chọn trùng đúng $%d$ số được bốc thăm." % (ten, k) if k else r"Tính xác suất để %s không chọn trùng số nào." % ten,
+              _tex9(_Ps9(t, om)),
+              (r"Kết quả bốc thăm gồm $%d$ số đã chọn và $%d$ số không được chọn nên có $C_{%d}^{%d}\cdot C_{%d}^{%d} = %d$ kết quả thuận lợi." % (k, r - k, r, k, n - r, r - k, t) if k else
+               r"Cả $%d$ số bốc thăm thuộc $%d$ số không được chọn nên có $C_{%d}^{%d} = %d$ kết quả thuận lợi." % (r, n - r, n - r, r, t))
+              + XD9 + r"Xác suất cần tìm là $%s$." % _ps_dap9(t, om))
+        cau += TL_answer_text(debai, [y1, y2], 0, 0, dong)
+    return cau
+
+
+# ---------- Tự luận hai đơn vị kiến thức ----------
+def L10_C9_TH150_TH154_TL_A_01(socau, dong=1):
+    """Tự luận hai đơn vị: a) mô tả biến cố bằng tập hợp các kết quả; b) xác suất bằng sơ đồ hình cây (tung đồng xu ba lần).
+
+    CLAUDE THEM 02/01/2027 - đối chiếu SGK 9.10, 9.20, co Lan duyet bang dang.
+    """
+    DK = [(r"Mặt ngửa xuất hiện đúng hai lần", lambda s: s.count("N") == 2), (r"Mặt sấp xuất hiện đúng hai lần", lambda s: s.count("S") == 2),
+          (r"Ba lần xuất hiện cùng một mặt", lambda s: len(set(s)) == 1), (r"Lần thứ nhất xuất hiện mặt ngửa", lambda s: s[0] == "N"),
+          (r"Lần thứ hai và lần thứ ba xuất hiện cùng một mặt", lambda s: s[1] == s[2]), (r"Mặt ngửa xuất hiện đúng một lần", lambda s: s.count("N") == 1),
+          (r"Lần thứ nhất và lần thứ ba xuất hiện hai mặt khác nhau", lambda s: s[0] != s[2])]
+    DK2 = [(r"mặt ngửa xuất hiện ít nhất hai lần", lambda s: s.count("N") >= 2), (r"có ít nhất một lần xuất hiện mặt sấp", lambda s: "S" in s), (r"mặt ngửa xuất hiện nhiều nhất một lần", lambda s: s.count("N") <= 1),
+           (r"có hai lần liên tiếp xuất hiện mặt ngửa", lambda s: "NN" in s), (r"ba lần không xuất hiện cùng một mặt", lambda s: len(set(s)) == 2)]
+    om = ["".join(x) for x in _day_SN(3)]
+    da_co, cau = set(), ""
+    while len(da_co) < min(socau, 30) or cau.count(r"\begin{ex}") < socau:
+        (a, f), (b, g) = random.choice(DK), random.choice(DK2)
+        if (a, b) in da_co and len(da_co) < 30:
+            continue
+        da_co.add((a, b))
+        A, B = [x for x in om if f(x)], [x for x in om if g(x)]
+        debai = mot_cach9(r"Tung một đồng xu cân đối ba lần liên tiếp. Kí hiệu $S$ là mặt sấp, $N$ là mặt ngửa. || Một đồng xu cân đối được tung ba lần liên tiếp; kí hiệu $S$, $N$ lần lượt là mặt sấp, mặt ngửa. || Bạn Hà tung một đồng xu cân đối ba lần liên tiếp, dùng kí hiệu $S$ cho mặt sấp và $N$ cho mặt ngửa.")
+        y1 = (r"Gọi $A$ là biến cố: ``%s''. Viết tập hợp mô tả biến cố $A$." % a, r"A = \{%s\}" % "; ".join(A),
+              r"Mỗi kết quả viết thành một dãy ba chữ cái $S$, $N$ theo thứ tự các lần tung." + XD9 + r"Các kết quả thuận lợi cho $A$ cho ta $A = \{%s\}$." % "; ".join(A))
+        y2 = (r"Dùng sơ đồ hình cây, tính xác suất để %s." % b, _tex9(_Ps9(len(B), 8)),
+              r"Sơ đồ hình cây có ba tầng, mỗi nhánh toả ra hai nhánh $S$, $N$ nên $n(\Omega) = 2^{3} = 8$." + XD9 + r"Các nhánh thoả mãn là $%s$, có $%d$ nhánh." % ("$; $".join(B), len(B))
+              + XD9 + r"Xác suất cần tìm là $%s$." % _ps_dap9(len(B), 8))
+        cau += TL_answer_text(debai, [y1, y2], 0, 0, dong)
+    return cau
+
+
+def L10_C9_TH150_TH154_TL_A_02(socau, dong=1):
+    """Tự luận hai đơn vị: a) mô tả không gian mẫu, biến cố; b) xác suất bằng sơ đồ hình cây (hai đĩa, hai hộp thẻ khác nhau).
+
+    CLAUDE THEM 02/01/2027 - đối chiếu SGK 9.9, 9.22, co Lan duyet bang dang.
+    """
+    da_co, cau = set(), ""
+    while len(da_co) < socau:
+        m, n = random.sample([2, 3, 4, 5], 2)
+        if m * n > 15:
+            continue
+        chu = ["a", "b", "c", "d", "e"][:m]
+        c = random.choice(chu)
+        le = random.random() < 0.5
+        so = [x for x in range(1, n + 1) if x % 2 == le]
+        debai = random.choice([r"Hộp thứ nhất có $%d$ thẻ ghi các chữ %s; hộp thứ hai có $%d$ thẻ ghi các số %s. Rút ngẫu nhiên từ mỗi hộp một thẻ.",
+                               r"Đĩa thứ nhất chia thành $%d$ phần bằng nhau ghi các chữ %s; đĩa thứ hai chia thành $%d$ phần bằng nhau ghi các số %s. Quay mũi tên trên mỗi đĩa một lần."]) \
+            % (m, ", ".join("$%s$" % x for x in chu), n, ", ".join("$%d$" % x for x in range(1, n + 1)))
+        if (debai, c, le) in da_co:
+            continue
+        da_co.add((debai, c, le))
+        A = ["%s%d" % (c, x) for x in range(1, n + 1)]
+        t = len(chu[1:]) * len(so)
+        y1 = (r"Gọi $A$ là biến cố: ``Nhận được chữ $%s$''. Viết tập hợp mô tả biến cố $A$ (mỗi kết quả viết chữ trước, số sau)." % c, r"A = \{%s\}" % "; ".join(A),
+              r"Chữ nhận được là $%s$, số nhận được là một trong $%d$ số. Vậy $A = \{%s\}$." % (c, n, "; ".join(A)))
+        y2 = (r"Dùng sơ đồ hình cây, tính xác suất để nhận được một chữ khác $%s$ và một số %s." % (c, r"lẻ" if le else r"chẵn"), _tex9(_Ps9(t, m * n)),
+              r"Sơ đồ hình cây có hai tầng, tầng thứ nhất có $%d$ nhánh, mỗi nhánh toả ra $%d$ nhánh nên $n(\Omega) = %d\cdot %d = %d$." % (m, n, m, n, m * n)
+              + XD9 + r"Có $%d$ chữ khác $%s$ và $%d$ số %s nên có $%d\cdot %d = %d$ nhánh thoả mãn." % (m - 1, c, len(so), r"lẻ" if le else r"chẵn", m - 1, len(so), t)
+              + XD9 + r"Xác suất cần tìm là $%s$." % _ps_dap9(t, m * n))
+        cau += TL_answer_text(debai, [y1, y2], 0, 0, dong)
+    return cau
+
+
+def L10_C9_TH151_TH152_TL_A_01(socau, dong=1):
+    """Tự luận hai đơn vị: a) xác suất theo định nghĩa cổ điển; b) xác suất của biến cố đối (gieo hai con xúc xắc).
+
+    CLAUDE THEM 02/01/2027 - đối chiếu SGK 9.9, 9.15, co Lan duyet bang dang.
+    """
+    da_co, cau = set(), ""
+    while len(da_co) < socau:
+        s, m, k = random.randint(4, 10), random.randint(1, 6), random.randint(3, 5)
+        a, f = random.choice([(r"tổng số chấm xuất hiện bằng $%d$" % s, lambda x, y: x + y == s), (r"số chấm xuất hiện hơn kém nhau $%d$ đơn vị" % (k - 1), lambda x, y: abs(x - y) == k - 1),
+                              (r"tích số chấm xuất hiện bằng $12$", lambda x, y: x * y == 12)])
+        b, g, doi = random.choice([
+            (r"có ít nhất một con xúc xắc xuất hiện mặt $%d$ chấm" % m, lambda x, y: m in (x, y), r"Không con xúc xắc nào xuất hiện mặt $%d$ chấm" % m),
+            (r"tổng số chấm xuất hiện không nhỏ hơn $%d$" % k, lambda x, y: x + y >= k, r"Tổng số chấm xuất hiện nhỏ hơn $%d$" % k),
+            (r"tích số chấm xuất hiện là số chẵn", lambda x, y: x * y % 2 == 0, r"Tích số chấm xuất hiện là số lẻ")])
+        if (a, b) in da_co:
+            continue
+        da_co.add((a, b))
+        A, B = [c for c in _hai_xuc_xac() if f(*c)], [c for c in _hai_xuc_xac() if not g(*c)]
+        t = 36 - len(B)
+        debai = mot_cach9(r"Gieo đồng thời hai con xúc xắc cân đối và đồng chất. || Bạn Minh gieo đồng thời hai con xúc xắc cân đối và đồng chất. || Hai con xúc xắc cân đối và đồng chất được gieo đồng thời.")
+        y1 = (r"Tính xác suất để %s." % a, _tex9(_Ps9(len(A), 36)),
+              LY_36 + XD9 + r"Các kết quả thuận lợi là: %s, có $%d$ kết quả." % (_liet_ke9(A), len(A)) + XD9 + r"Xác suất cần tìm là $%s$." % _ps_dap9(len(A), 36))
+        ly = (r"có $5\cdot 5 = 25$ kết quả" if "ít nhất" in b else r"có $3\cdot 3 = 9$ kết quả" if "tích" in b else r"gồm các kết quả: %s, có $%d$ kết quả" % (_liet_ke9(B), len(B)))
+        y2 = (r"Dùng biến cố đối, tính xác suất để %s." % b, _tex9(_Ps9(t, 36)),
+              r"Biến cố đối là: ``%s'', %s." % (doi, ly) + XD9 + r"Xác suất của biến cố đối là $%s$." % _ps_dap9(len(B), 36)
+              + XD9 + r"Xác suất cần tìm là $1 - %s = %s$." % (_tex9(_Ps9(len(B), 36)), _tex9(_Ps9(t, 36))))
+        cau += TL_answer_text(debai, [y1, y2], 0, 0, dong)
+    return cau
+
+
+TL9_CHON = [
+    (r"Một tổ có $%d$ học sinh nam và $%d$ học sinh nữ. Chọn ngẫu nhiên $%d$ học sinh đi trực nhật.", r"học sinh nam", r"học sinh nữ", r"được chọn"),
+    (r"Một hộp có $%d$ viên bi xanh và $%d$ viên bi đỏ đôi một khác nhau. Lấy ngẫu nhiên cùng lúc $%d$ viên bi.", r"viên bi xanh", r"viên bi đỏ", r"được lấy ra"),
+    (r"Một lô hàng có $%d$ sản phẩm loại I và $%d$ sản phẩm loại II. Lấy ngẫu nhiên cùng lúc $%d$ sản phẩm để kiểm tra.", r"sản phẩm loại I", r"sản phẩm loại II", r"được lấy ra"),
+]
+
+
+def L10_C9_TH151_TH152_TL_A_02(socau, dong=1):
+    """Tự luận hai đơn vị: a) xác suất theo định nghĩa cổ điển; b) xác suất của biến cố đối "có ít nhất một" (chọn từ hai loại).
+
+    CLAUDE THEM 02/01/2027 - co Lan duyet bang dang.
+    """
+    C, xoay, da_co, cau = math.comb, _xoay9(len(TL9_CHON)), set(), ""
+    while len(da_co) < socau:
+        mau, x, y, v = TL9_CHON[next(xoay)]
+        a, b, r = random.randint(4, 9), random.randint(3, 7), random.choice([2, 3])
+        debai = mau % (a, b, r)
+        if debai in da_co:
+            continue
+        da_co.add(debai)
+        n = a + b
+        i = random.randint(1, r - 1)
+        om, t1, bu = C(n, r), C(a, i) * C(b, r - i), C(a, r)
+        y1 = (r"Tính xác suất để có $%d$ %s và $%d$ %s %s." % (i, x, r - i, y, v), _tex9(_Ps9(t1, om)),
+              r"Không gian mẫu có $n(\Omega) = C_{%d}^{%d} = %d$ phần tử." % (n, r, om) + XD9 + r"Số kết quả thuận lợi là $C_{%d}^{%d}\cdot C_{%d}^{%d} = %d$." % (a, i, b, r - i, t1)
+              + XD9 + r"Xác suất cần tìm là $%s$." % _ps_dap9(t1, om))
+        y2 = (r"Dùng biến cố đối, tính xác suất để có ít nhất một %s %s." % (y, v), _tex9(_Ps9(om - bu, om)),
+              r"Biến cố đối là: ``Không có %s nào %s'', có $C_{%d}^{%d} = %d$ kết quả thuận lợi." % (y, v, a, r, bu) + XD9 + r"Xác suất của biến cố đối là $%s$." % _ps_dap9(bu, om)
+              + XD9 + r"Xác suất cần tìm là $1 - %s = %s$." % (_tex9(_Ps9(bu, om)), _tex9(_Ps9(om - bu, om))))
+        cau += TL_answer_text(debai, [y1, y2], 0, 0, dong)
+    return cau
+
+
 # ----- CLAUDE 29/12/2026 (co Lan): doi cau dan ngau nhien ngay trong ID, xem cach_hoi_chung.py -----
 from cach_hoi_chung import ap_dung_chung
 

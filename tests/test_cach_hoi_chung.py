@@ -123,3 +123,19 @@ def test_moi_ham_it_nhat_ba_cau_dan(tep):
         if len(kieu) < 3:
             it.append(h)
     assert not it, it
+
+
+def test_moi_tinh_huong_chuong_8_it_nhat_ba_cau_dan():
+    """Cô Lan 01/01/2027: mỗi TÌNH HUỐNG (không chỉ mỗi hàm) của các dạng bổ sung chương 8 có từ 3 cách viết câu dẫn trở lên."""
+    import test_l10_c8_bo_sung_sgk_sbt_01_01 as T
+    m = nap(next(p for p in TEP if p.stem == "L10_C8" and p.parts[-3] == "python_bank"))
+    che, kieu = (lambda x: re.sub(r"\$[^$]*\$", "#", x)), {}
+    for h in T.SO:
+        for s in range(60):
+            gieo(s)
+            a = getattr(m, "L10_C8_" + h).__wrapped__(1)
+            k = che(tach(a)[0])
+            if k not in kieu:
+                kieu[k] = {che(tach(C.doi_ca_chuoi(a, random.Random(i)))[0]) for i in range(40)}
+    it = [k for k, v in kieu.items() if len(v) < 3]
+    assert not it, it

@@ -4,6 +4,7 @@
 
 <div data-gt class="mb-stack-lg"><h1 class="font-headline-lg text-headline-lg" style="display:inline">Đề đã tạo</h1><button type="button" class="gt-nut" aria-label="Giải thích">?</button><div class="gt-noi" hidden><ul>
 <li>Tệp đề và lời giải được dọn sau 10 ngày, mã nguồn .tex sau 1 ngày. Cần giữ lâu thì tải về máy.</li>
+<li>Đề không còn tệp nào thì tự xoá khỏi danh sách.</li>
 <li>PDF lời giải được biên dịch lúc bấm nếu chưa có sẵn, lần đầu có thể chờ vài giây.</li>
 <li>Tệp .tex tải về là bản có lời giải. Muốn bản đề thì đổi [loigiai] thành [dethi] ở dòng usepackage ex_test.</li>
 </ul></div></div>
@@ -26,6 +27,7 @@
 <thead class="bg-surface-container-low">
 <tr>
 <th class="p-stack-md">Tiêu đề</th>
+<th class="p-stack-md">Ngày giờ tạo</th>
 <th class="p-stack-md">Lớp</th>
 <th class="p-stack-md">Phạm vi</th>
 <th class="p-stack-md">Số mã đề</th>
@@ -49,6 +51,7 @@ Thầy/cô cân nhắc giữ hoặc thay câu này.
 </div>
 {% endif %}
 </td>
+<td class="p-stack-md whitespace-nowrap">{{ de.tao_luc }}</td>
 <td class="p-stack-md">{{ de.lop }}</td>
 <td class="p-stack-md">{{ de.ki_thi or de.pham_vi_chuong or "—" }}</td>
 <td class="p-stack-md">{{ bp.get("socau_ma_de") or 1 }}</td>

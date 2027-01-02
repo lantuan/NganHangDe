@@ -204,7 +204,17 @@
       "to_hop",
       "cong_thuc"
     ],
-    "difficulty_rank": 2
+    "difficulty_rank": 2,
+    "dang_luyen_tap_them": [
+      {
+        "mo_ta": "Tìm n từ đẳng thức chứa chỉnh hợp, tổ hợp",
+        "mapping_id": [
+          "L10_C8_B24_TH134_MC_C",
+          "L10_C8_B24_TH134_SA_C"
+        ]
+      }
+    ],
+    "ghi_chu_luyen_tap_them": "Các dạng trong dang_luyen_tap_them là LUYỆN TẬP THÊM, không có trong yêu cầu cần đạt của Bộ. Mapping ghi \"ngoai_yccd\": true; khi vào đề, hệ thống cảnh báo để giáo viên quyết định giữ hay bỏ."
   },
   {
     "id": "L10_C8_B24_TH135",
@@ -294,7 +304,17 @@
       "to_hop",
       "bai_toan_thuc_tien"
     ],
-    "difficulty_rank": 3
+    "difficulty_rank": 3,
+    "dang_luyen_tap_them": [
+      {
+        "mo_ta": "Sắp thứ tự có phần tử giống nhau (hoán vị lặp), giải bằng cách chọn vị trí",
+        "mapping_id": [
+          "L10_C8_B24_VD138_MC_I",
+          "L10_C8_B24_VD138_SA_I"
+        ]
+      }
+    ],
+    "ghi_chu_luyen_tap_them": "Các dạng trong dang_luyen_tap_them là LUYỆN TẬP THÊM, không có trong yêu cầu cần đạt của Bộ. Mapping ghi \"ngoai_yccd\": true; khi vào đề, hệ thống cảnh báo để giáo viên quyết định giữ hay bỏ."
   },
   {
     "id": "L10_C8_B25_TH139",

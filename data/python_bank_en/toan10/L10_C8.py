@@ -10,8 +10,10 @@
 #
 # RÀNG BUỘC: nhị thức Newton lớp 10 CHỈ tới n = 4 và n = 5 (SGK KNTT).
 # ==========================================================
+import itertools
 import math
 import random
+from fractions import Fraction
 
 from num2words import num2words
 from sympy import Symbol, expand, latex
@@ -19,6 +21,7 @@ from sympy import Symbol, expand, latex
 from math_type import *
 from sa_bon_ki_tu import sa_bon_ki_tu  # trả lời ngắn: đáp số tối đa 4 kí tự (cô Lan 28/10/2026)
 from DefChung import calculate_coefficient, calculate_permutations
+from cach_hoi import mot_cach as mot_cach8      # chọn ngẫu nhiên một cách viết câu dẫn
 
 
 def _hv(n):
@@ -2028,6 +2031,1436 @@ def L10_C8_B25_TH139_MC_B_01(socau, dang=1):
         cauTN += MC_SA_answer_text(debai, dung, list(nhieu), giai, 0, 0,
                                    dang)
     return cauTN
+
+
+# =====================================================================
+# BỔ SUNG 01/01/2027 - các dạng còn thiếu khi đối chiếu SGK, SBT (Kết nối tri thức), cô Lan duyệt bảng dạng 01/01/2027.
+# Chỉ lấy ý tưởng dạng bài; lời, số liệu, bối cảnh viết mới. Mã lỗi dùng lại mã sẵn có của đơn vị.
+# =====================================================================
+_C8 = math.comb
+_A8 = math.perm
+
+
+def _cau8t(socau, cac_kieu, dang):
+    """Như _cau8 nhưng đáp số, phương án nhiễu là chuỗi LaTeX (số thập phân 1{,}08)."""
+    xoay, da_co, cau, thu = _xoay8(len(cac_kieu)), set(), "", 0
+    while len(da_co) < socau:
+        thu += 1
+        if thu > 300 * socau:
+            raise CauHongError("Chuong 8: khong sinh du %d cau khac nhau" % socau)
+        de, kq, nhieu, giai = cac_kieu[next(xoay)]()
+        gia_tri, ma = _ma8(kq, nhieu, uu_tien=dang == 2)
+        if de in da_co or len(gia_tri) < 3 or (dang == 2 and len(kq.replace(DAU8, ",")) > 4):
+            continue
+        da_co.add(de)
+        cau += MC_SA_answer_text(de, "$%s$" % kq, [_gan8(x, ma, "$%s$") for x in gia_tri[:3]], giai, 0, 0, dang)
+    return cau
+
+
+def _tp8(x, so=6):
+    """Số thập phân viết kiểu Việt Nam trong công thức: 1.05 -> 1{,}05."""
+    return ("%.*f" % (so, x)).rstrip("0").rstrip(".").replace(".", DAU8)
+
+
+# ---------- VD130_C: hai phương án có phần chung ----------
+def _kieu_chung_chia_het():
+    p, q = random.choice([(2, 3), (2, 5), (3, 5), (2, 7), (3, 7), (5, 7)])
+    n = random.randint(6, 20) * 10
+    a, b, c = n // p, n // q, n // (p * q)
+    de = r"How many natural numbers from $1$ to $%d$ are divisible by $%d$ or divisible by $%d$?" % (n, p, q)
+    giai = (r"From $1$ to $%d$ there are $%d$ numbers divisible by $%d$ and $%d$ numbers divisible by $%d$." % (n, a, p, b, q)
+            + XD8 + r"The numbers divisible by both $%d$ and $%d$ are the numbers divisible by $%d$; there are $%d$ of them, and they have been counted twice." % (p, q, p * q, c)
+            + XD8 + r"So the number of required numbers is $%d + %d - %d = %d$." % (a, b, c, a + b - c))
+    return de, a + b - c, [(a + b, 5), (a + b - 2 * c, 5), c, (a * b, 1)], giai
+
+
+def _kieu_khong_nguyen_to():
+    p, q = random.choice([(2, 3), (2, 5), (3, 5), (2, 7), (3, 7), (5, 7)])
+    n = random.randint(3, 9) * 10
+    a, b, c = n // p, n // q, n // (p * q)
+    de = (r"Two natural numbers are called coprime if their greatest common divisor is $1$. How many natural numbers from $1$ to $%d$ are \textbf{not} coprime to $%d$?" % (n, p * q))
+    giai = (r"Since $%d = %d\cdot %d$, a number is not coprime to $%d$ when it is divisible by $%d$ or divisible by $%d$." % (p * q, p, q, p * q, p, q)
+            + XD8 + r"From $1$ to $%d$ there are $%d$ numbers divisible by $%d$ and $%d$ numbers divisible by $%d$, of which $%d$ numbers are divisible by both." % (n, a, p, b, q, c)
+            + XD8 + r"So the number of required numbers is $%d + %d - %d = %d$." % (a, b, c, a + b - c))
+    return de, a + b - c, [(a + b, 5), (n - (a + b - c), 84), c, (a + b - 2 * c, 5)], giai
+
+
+CHUNG8_DANG_KI = [
+    (r"In class 10A, $%d$ students sign up for swimming, $%d$ students sign up for martial arts, and $%d$ of them sign up for both. The teacher chooses one student among those who signed up for at least one of the two. How many ways are there to choose?",
+     r"swimming", r"martial arts"),
+    (r"In a club, $%d$ members can play chess, $%d$ members can play Chinese chess, and $%d$ of them can play both games. One member who can play at least one of these games is to be chosen. How many ways are there to choose?",
+     r"chess", r"Chinese chess"),
+    (r"A library has $%d$ books about history, $%d$ books about Hanoi, and $%d$ of them are about the history of Hanoi (belonging to both kinds). Mai borrows one book belonging to at least one of the two kinds. How many ways are there to choose?",
+     r"history books", r"books about Hanoi"),
+]
+
+
+def _kieu_chung_dang_ki(mau):
+    de, x, y = mau
+    a, b = random.sample(range(12, 31), 2)
+    c = random.randint(3, min(a, b) - 4)
+    giai = (r"If we add $%d + %d = %d$, the elements belonging to both groups (%s and %s) are counted twice." % (a, b, a + b, x, y)
+            + XD8 + r"There are $%d$ elements belonging to both groups, so we must subtract $%d$." % (c, c)
+            + XD8 + r"So the number of ways to choose is $%d + %d - %d = %d$." % (a, b, c, a + b - c))
+    return de % (a, b, c), a + b - c, [(a + b, 5), (a + b - 2 * c, 5), (a * b, 1), (a + b + c, 5)], giai
+
+
+def _kieu_chung_the():
+    m, n = random.randint(3, 5), random.randint(7, 12)
+    ch = n // 2
+    kq = n + m * ch - ch
+    de = (r"A set of cards has $%d$ colors, one of which is red; each color has $%d$ cards numbered from $1$ to $%d$. Nam takes all the red cards and all the cards with even numbers. How many cards does Nam take?" % (m, n, n))
+    giai = (r"There are $%d$ red cards. Each color has $%d$ cards with even numbers, so there are $%d\cdot %d = %d$ cards with even numbers." % (n, ch, m, ch, m * ch)
+            + XD8 + r"Among them, $%d$ cards that are red and have even numbers have been counted twice." % ch
+            + XD8 + r"So the number of cards taken is $%d + %d - %d = %d$." % (n, m * ch, ch, kq))
+    return de, kq, [(n + m * ch, 5), (n + ch, 5), (m * n, 4), (kq - ch, 5)], giai
+
+
+def _cac_kieu_vd130_c():
+    return [_kieu_chung_chia_het, _kieu_khong_nguyen_to, _kieu_chung_the] + [lambda m=m: _kieu_chung_dang_ki(m) for m in CHUNG8_DANG_KI]
+
+
+def L10_C8_B23_VD130_MC_C_01(socau, dang=1):
+    """Đếm khi hai phương án có phần chung: cộng rồi bớt phần được đếm hai lần; sáu kiểu bài.
+
+    CLAUDE THEM 01/01/2027 - đối chiếu SGK Bài 23 (Ví dụ 2, Luyện tập 1), co Lan duyet bang dang.
+    """
+    return _cau8(socau, _cac_kieu_vd130_c(), dang)
+
+
+def L10_C8_B23_VD130_SA_C_01(socau):
+    """Trả lời ngắn, cùng các kiểu bài với VD130_MC_C.
+
+    CLAUDE THEM 01/01/2027 - co Lan duyet bang dang.
+    """
+    return _cau8(socau, _cac_kieu_vd130_c(), 2)
+
+
+# ---------- VD130_A_02: mật khẩu, mã số, số điện thoại ----------
+def _kieu_mk_so_sanh():
+    m, d = random.randint(12, 26), random.choice([2, 3])
+    cu, moi = 10 ** d, m * 10 ** (d - 1)
+    de = (r"Under the old rule, a password of a software program has $%d$ characters, each of which is a digit (from $0$ to $9$). Under the new rule, a password still has $%d$ characters, but the first character is one of $%d$ given letters and the other characters are digits. How many more passwords does the new rule allow than the old rule?"
+          % (d, d, m))
+    giai = (r"Old rule: each character can be chosen in $10$ ways, so there are $10^{%d} = %d$ passwords." % (d, cu)
+            + XD8 + r"New rule: the first character can be chosen in $%d$ ways and each of the others in $10$ ways, so there are $%d\cdot 10%s = %d$ passwords." % (m, m, "^{2}" if d == 3 else "", moi)
+            + XD8 + r"The new rule allows $%d - %d = %d$ more passwords." % (moi, cu, moi - cu))
+    return de, moi - cu, [(moi, 84), (moi + cu, 84), (m + 10 * (d - 1), 1), (cu, 84)], giai
+
+
+def _kieu_mk_hai_do_dai():
+    m = random.randint(4, 26)
+    a, b = m * 10, m * 100
+    de = (r"The password of a meeting room door has two or three characters: the first character is one of $%d$ given letters, and each of the other characters is a digit (from $0$ to $9$). How many different passwords can be set?" % m)
+    giai = (r"$\bullet$ Passwords with two characters: $%d\cdot 10 = %d$ ways." % (m, a)
+            + XD8 + r"$\bullet$ Passwords with three characters: $%d\cdot 10\cdot 10 = %d$ ways." % (m, b)
+            + XD8 + r"By the addition rule, the number of passwords is $%d + %d = %d$." % (a, b, a + b))
+    return de, a + b, [(b, 5), (a * b, 1), ((m + 10) + (m + 20), 1), (m * 10 + m * 90, 4)], giai
+
+
+def _kieu_ma_ve():
+    m = random.randint(4, 12)
+    de = (r"The code of each movie ticket consists of two \textbf{different} letters taken from $%d$ given letters, followed by a digit (from $0$ to $9$). At most how many tickets with different codes can be printed?" % m)
+    kq = m * (m - 1) * 10
+    giai = (r"The first letter can be chosen in $%d$ ways, the second letter is different from the first, so it can be chosen in $%d$ ways, and the digit can be chosen in $10$ ways." % (m, m - 1)
+            + XD8 + r"By the multiplication rule, the number of tickets is $%d\cdot %d\cdot 10 = %d$." % (m, m - 1, kq))
+    return de, kq, [(m * m * 10, 4), (m + (m - 1) + 10, 1), m * (m - 1) * 9, (m * (m - 1) * 5, 5)], giai
+
+
+def _kieu_thue_bao():
+    p = random.randint(4, 9)
+    x = random.randint(12, 10 * p - 5)
+    de = (r"Each phone number of a mobile network has $10$ digits; the first three digits form one of the $%d$ prefixes of the network, and the other digits are arbitrary. The network has already issued $%d$ million numbers. How many million more numbers can the network issue?" % (p, x))
+    giai = (r"Each prefix is followed by $7$ arbitrary digits, which gives $10^{7}$ numbers, that is, $10$ million numbers."
+            + XD8 + r"With $%d$ prefixes there are $%d\cdot 10 = %d$ million numbers." % (p, p, 10 * p)
+            + XD8 + r"The network can issue $%d - %d = %d$ million more numbers." % (10 * p, x, 10 * p - x))
+    return de, 10 * p - x, [(10 * p, 84), 10 * p + x, (100 * p - x, 1), x], giai
+
+
+def _kieu_nhan_ghe():
+    m, n = random.randint(5, 20), random.randint(6, 20)
+    s = random.randint(10, m * n // 2)
+    de = (r"The seats in a theater are labeled with a letter (taken from $%d$ given letters) followed by an integer from $1$ to $%d$. So far $%d$ seats have been labeled. At most how many more seats can be given different labels?" % (m, n, s))
+    giai = (r"The letter can be chosen in $%d$ ways and the number in $%d$ ways, so there are $%d\cdot %d = %d$ different labels." % (m, n, m, n, m * n)
+            + XD8 + r"The number of seats that can still be labeled is $%d - %d = %d$." % (m * n, s, m * n - s))
+    return de, m * n - s, [(m * n, 84), (m + n, 1), m * n + s, (m * (n - 1), 4)], giai
+
+
+MK8_KIEU = [_kieu_mk_so_sanh, _kieu_mk_hai_do_dai, _kieu_ma_ve, _kieu_thue_bao, _kieu_nhan_ghe]
+
+
+def L10_C8_B23_VD130_MC_A_02(socau, dang=1):
+    """Đếm mật khẩu, mã số, số điện thoại, nhãn ghế; so sánh hai quy định; năm kiểu bài MK8_KIEU.
+
+    CLAUDE THEM 01/01/2027 - đối chiếu SGK 8.5, Ví dụ 5 Bài 23; SBT 8.4, co Lan duyet bang dang.
+    """
+    return _cau8(socau, MK8_KIEU, dang)
+
+
+def L10_C8_B23_VD130_SA_A_02(socau):
+    """Trả lời ngắn, cùng năm kiểu bài MK8_KIEU với VD130_MC_A_02.
+
+    CLAUDE THEM 01/01/2027 - co Lan duyet bang dang.
+    """
+    return _cau8(socau, MK8_KIEU, 2)
+
+
+# ---------- VD130_MC_B_02, _03: lập số có điều kiện ----------
+def L10_C8_B23_VD130_MC_B_02(socau, dang=1):
+    """Từ các chữ số khác 0 cho trước, đếm số có ba chữ số khác nhau chia hết cho 3 (hoặc cho 9), hoặc không chia hết cho 3.
+
+    CLAUDE THEM 01/01/2027 - đối chiếu SGK 8.23, co Lan duyet bang dang.
+    """
+    def chia_het(m, phu):
+        while True:
+            tap = sorted(random.sample(range(1, 10), random.choice([5, 6])))
+            bo = [t for t in itertools.combinations(tap, 3) if sum(t) % m == 0]
+            if 2 <= len(bo) <= 8:
+                break
+        k, tat = len(bo), _A8(len(tap), 3)
+        kq = tat - 6 * k if phu else 6 * k
+        cs = "; ".join("$%d$" % x for x in tap)
+        de = (r"From the digits %s, how many natural numbers can be formed that have three different digits and are %s $%d$?"
+              % (cs, r"\textbf{not} divisible by" if phu else r"divisible by", m))
+        giai = (r"A number is divisible by $%d$ when the sum of its digits is divisible by $%d$." % (m, m)
+                + XD8 + r"The sets of three digits whose sum is divisible by $%d$ are: %s; there are $%d$ sets." % (m, "; ".join(r"$\{%d; %d; %d\}$" % t for t in bo), k)
+                + XD8 + r"Each set gives $3! = 6$ numbers, so there are $%d\cdot 6 = %d$ numbers divisible by $%d$." % (k, 6 * k, m))
+        if phu:
+            giai += XD8 + r"There are $A_{%d}^{3} = %d$ numbers with three different digits in all, so the number of required numbers is $%d - %d = %d$." % (len(tap), tat, tat, 6 * k, kq)
+        return de, kq, [(tat, 4), (k, 5), (6 * k, 84) if phu else (tat - 6 * k, 84), (3 * k, 5), 6 * (k + 1)], giai
+    return _cau8(socau, [lambda: chia_het(3, False), lambda: chia_het(3, True), lambda: chia_het(9, False)], dang)
+
+
+def L10_C8_B23_VD130_MC_B_03(socau, dang=1):
+    """Số có các chữ số khác nhau nằm trong một khoảng, hoặc có bốn chữ số khác nhau chia hết cho 5, là số chẵn.
+
+    CLAUDE THEM 01/01/2027 - đối chiếu SGK 8.11, SBT 8.20, co Lan duyet bang dang.
+    """
+    def trong_khoang_chia5():
+        n = random.randint(6, 9)
+        h = random.choice([x for x in range(1, n + 1) if x != 5])
+        kq = _A8(n - 2, 2)
+        de = (r"From the digits $1$; $2$; $\ldots$; $%d$, how many natural numbers can be formed that are greater than $%d$, less than $%d$, divisible by $5$ and have all digits different?" % (n, 1000 * h, 1000 * (h + 1)))
+        giai = (r"The number has four digits and its thousands digit is $%d$. A number divisible by $5$ without the digit $0$ must have units digit $5$." % h
+                + XD8 + r"The other two digits are taken from the $%d$ digits different from $%d$ and $5$, and the order matters: $%d\cdot %d = %d$ ways." % (n - 2, h, n - 2, n - 3, kq))
+        return de, kq, [(_C8(n - 2, 2), 5), (_A8(n, 2), 4), ((n - 2) ** 2, 4), (n * n, 4)], giai
+
+    def trong_khoang_chan():
+        n = random.randint(5, 9)
+        h = random.randint(1, n)
+        ch = [x for x in range(2, n + 1, 2) if x != h]
+        kq = len(ch) * (n - 2)
+        de = (r"From the digits $1$; $2$; $\ldots$; $%d$, how many even natural numbers can be formed that are greater than $%d$, less than $%d$ and have all digits different?" % (n, 100 * h, 100 * (h + 1)))
+        giai = (r"The number has three digits and its hundreds digit is $%d$." % h
+                + XD8 + r"The units digit is an even digit different from $%d$: $%d$ ways to choose." % (h, len(ch))
+                + XD8 + r"The tens digit is different from the two chosen digits: $%d$ ways to choose." % (n - 2)
+                + XD8 + r"So there are $%d\cdot %d = %d$ numbers." % (len(ch), n - 2, kq))
+        return de, kq, [((n // 2) * n, 4), (len(ch) + n - 2, 1), (_A8(n - 1, 2), 4), (len(ch) * (n - 1), 4)], giai
+
+    def bon_chu_so():
+        loai = random.choice([0, 1])
+        d = random.choice([3, 4])
+        c0 = _A8(9, d - 1)
+        if loai == 0:                                     # chia hết cho 5: tận cùng 0 hoặc 5
+            c1, ten, cuoi, k = 8 * _A8(8, d - 2), r"is divisible by $5$", r"$5$", 1
+        else:                                             # số chẵn: tận cùng 0 hoặc 2; 4; 6; 8
+            c1, ten, cuoi, k = 4 * 8 * _A8(8, d - 2), r"is even", r"$2$, $4$, $6$ or $8$", 4
+        de = r"How many natural numbers are there such that the number has $%d$ different digits and %s?" % (d, ten)
+        sau = r"\cdot 8" if d == 3 else r"\cdot 8\cdot 7"
+        giai = (r"$\bullet$ The last digit is $0$: the other digits are different from each other and from $0$, which gives $A_{9}^{%d} = %d$ numbers." % (d - 1, c0)
+                + XD8 + r"$\bullet$ The last digit is %s: the first digit is different from $0$ and from the last digit, so there are $8$ ways; then choose the digits in between. There are $%s8%s = %d$ numbers."
+                % (cuoi, r"4\cdot " if k == 4 else "", sau, c1)
+                + XD8 + r"So there are $%d + %d = %d$ numbers." % (c0, c1, c0 + c1))
+        return de, c0 + c1, [((k + 1) * c0, 4), (c1, 5), (c0, 5), (9 * 10 ** (d - 2) * (k + 1), 4)], giai
+    return _cau8(socau, [trong_khoang_chia5, trong_khoang_chan, bon_chu_so], dang)
+
+
+# ---------- VD138_C: chọn nhóm có đủ đại diện ba loại, có ít nhất hai, nhiều nhất hai ----------
+NHOM8_BA = [
+    (r"The school performing arts team has $%d$ students of grade 10, $%d$ students of grade 11 and $%d$ students of grade 12. Choose $4$ students to perform so that \textbf{every grade has at least one chosen student}. How many ways are there to choose?",
+     r"grade 10", r"grade 11", r"grade 12"),
+    (r"A box contains $%d$ red marbles, $%d$ blue marbles and $%d$ yellow marbles, all different from each other. Take $4$ marbles at the same time so that \textbf{all three colors appear}. How many ways are there to take them?",
+     r"the red color", r"the blue color", r"the yellow color"),
+    (r"Classes 10A, 10B and 10C have $%d$, $%d$ and $%d$ students, respectively, who sign up for the school duty team. The school chooses $4$ students so that \textbf{every class has at least one chosen student}. How many ways are there to choose?",
+     r"class 10A", r"class 10B", r"class 10C"),
+]
+
+
+def _kieu_du_ba(mau):
+    a, b, c = [random.randint(3, 7) for _ in range(3)]
+    x, y, z = _C8(a, 2) * b * c, a * _C8(b, 2) * c, a * b * _C8(c, 2)
+    kq, n = x + y + z, a + b + c
+    giai = (r"When $4$ elements are chosen from three groups and every group is represented, one group gives $2$ elements and each of the other two groups gives $1$ element."
+            + XD8 + r"$\bullet$ Two elements from %s: $C_{%d}^{2}\cdot %d\cdot %d = %d$ ways." % (mau[1], a, b, c, x)
+            + XD8 + r"$\bullet$ Two elements from %s: $%d\cdot C_{%d}^{2}\cdot %d = %d$ ways." % (mau[2], a, b, c, y)
+            + XD8 + r"$\bullet$ Two elements from %s: $%d\cdot %d\cdot C_{%d}^{2} = %d$ ways." % (mau[3], a, b, c, z)
+            + XD8 + r"So the number of ways to choose is $%d + %d + %d = %d$." % (x, y, z, kq))
+    return mau[0] % (a, b, c), kq, [(a * b * c * (n - 3), 9), (_C8(n, 4), 8), (x, 9), (_C8(n, 4) - _C8(a, 4) - _C8(b, 4) - _C8(c, 4), 8)], giai
+
+
+NHOM8_HAI = [
+    (r"A volunteer team has $%d$ men and $%d$ women. A group of $%d$ people is to be chosen with", r"nam", r"women"),
+    (r"A bookcase has $%d$ storybooks and $%d$ science books, all different from each other. Lan chooses $%d$ books to take away with", r"storybooks", r"science books"),
+    (r"A subject department has $%d$ math teachers and $%d$ computer science teachers. An exam-writing committee of $%d$ teachers is to be formed with", r"math teachers", r"computer science teachers"),
+]
+
+
+def _kieu_it_nhieu_hai(mau, it):
+    a, b, s = random.randint(4, 8), random.randint(4, 7), random.choice([4, 5])
+    ds = [j for j in range(s + 1) if (j >= 2 if it else j <= 2) and s - j <= a and j <= b]
+    so = [_C8(b, j) * _C8(a, s - j) for j in ds]
+    kq, n = sum(so), a + b
+    de = mau[0] % (a, b, s) + " " + (r"\textbf{at least $2$ %s}. How many ways are there to choose?" if it else r"\textbf{at most $2$ %s}. How many ways are there to choose?") % mau[2]
+    dong = []
+    for j, v in zip(ds, so):
+        dong.append(r"$\bullet$ $%d$ %s and $%d$ %s: $C_{%d}^{%d}\cdot C_{%d}^{%d} = %d$ ways." % (j, mau[2], s - j, mau[1], b, j, a, s - j, v))
+    giai = XD8.join(dong) + XD8 + r"So the number of ways to choose is $%s = %d$." % (" + ".join("%d" % v for v in so), kq)
+    dung2 = _C8(b, 2) * _C8(a, s - 2)
+    if it:
+        nhieu = [(dung2, 8), (_C8(b, 2) * _C8(n - 2, s - 2), 9), (_C8(n, s) - _C8(a, s), 8), (_C8(n, s), 8)]
+    else:
+        nhieu = [(dung2, 8), (kq - so[0], 9), (_C8(n, s) - kq, 84), (_C8(n, s), 8)]
+    return de, kq, nhieu, giai
+
+
+def _cac_kieu_vd138_c():
+    return [lambda m=m: _kieu_du_ba(m) for m in NHOM8_BA] + [lambda m=m, i=i: _kieu_it_nhieu_hai(m, i) for m in NHOM8_HAI for i in (True, False)]
+
+
+def L10_C8_B24_VD138_MC_C_01(socau, dang=1):
+    """Chọn nhóm có đủ đại diện ba loại, có ít nhất hai hoặc nhiều nhất hai người của một loại; sáu bối cảnh.
+
+    CLAUDE THEM 01/01/2027 - đối chiếu SGK Bài 23 (Vận dụng), SBT 8.24, co Lan duyet bang dang.
+    """
+    return _cau8(socau, _cac_kieu_vd138_c(), dang)
+
+
+def L10_C8_B24_VD138_SA_C_01(socau):
+    """Trả lời ngắn, cùng các kiểu bài với VD138_MC_C.
+
+    CLAUDE THEM 01/01/2027 - co Lan duyet bang dang.
+    """
+    return _cau8(socau, _cac_kieu_vd138_c(), 2)
+
+
+# ---------- VD138_D: công việc gồm nhiều công đoạn, mỗi công đoạn dùng tổ hợp hoặc chỉnh hợp ----------
+def _kieu_doi_hinh():
+    a, b, c = random.randint(4, 8), random.randint(4, 8), random.randint(3, 5)
+    x, y, z = random.choice([(2, 3, 1), (3, 2, 1), (2, 2, 2), (3, 4, 3), (4, 3, 3)])
+    p, q, r = _C8(a, x), _C8(b, y), _C8(c, z)
+    de = (r"A soccer team has $%d$ defenders, $%d$ midfielders and $%d$ forwards. The coach has already chosen the goalkeeper and needs $%d$ defenders, $%d$ midfielders and $%d$ forwards for the starting lineup. How many ways are there to choose?" % (a, b, c, x, y, z))
+    giai = (r"Choose the defenders: $C_{%d}^{%d} = %d$ ways. Choose the midfielders: $C_{%d}^{%d} = %d$ ways. Choose the forwards: $C_{%d}^{%d} = %d$ ways." % (a, x, p, b, y, q, c, z, r)
+            + XD8 + r"By the multiplication rule, the number of ways to choose is $%d\cdot %d\cdot %d = %d$." % (p, q, r, p * q * r))
+    return de, p * q * r, [(p + q + r, 7), (_A8(a, x) * _A8(b, y) * _A8(c, z), 1), (_C8(a + b + c, x + y + z), 8)], giai
+
+
+BAN8 = [(r"A club has $%d$ members. The club needs to elect a board consisting of $1$ president, $1$ vice president and $%d$ committee members. How many ways are there to elect the board?"),
+        (r"In class 10A, $%d$ students are nominated for the class committee, which consists of $1$ monitor, $1$ secretary and $%d$ vice monitors with the same role. How many ways are there to choose the class committee?")]
+
+
+def _kieu_ban_quan_li(mau):
+    n, k = random.randint(6, 12), random.choice([2, 3])
+    x, y = _A8(n, 2), _C8(n - 2, k)
+    giai = (r"The first two positions are different, so the order matters: $A_{%d}^{2} = %d$ ways." % (n, x)
+            + XD8 + r"Choose the other $%d$ people, who have the same role, from $%d$ people: $C_{%d}^{%d} = %d$ ways." % (k, n - 2, n - 2, k, y)
+            + XD8 + r"By the multiplication rule, the number of ways is $%d\cdot %d = %d$." % (x, y, x * y))
+    return mau % (n, k), x * y, [(_C8(n, k + 2), 1), (x * _C8(n, k), 8), (x + y, 7), (_A8(n, k + 2), 1)], giai
+
+
+def _kieu_trang_phuc():
+    p = random.choice([2, 3])
+    h, w = random.randint(p + 1, 7), random.randint(p + 1, 6)
+    x, y = _A8(h, p), _A8(w, p)
+    de = (r"A drama team has $%d$ different comedians, $%d$ different hats and $%d$ different wigs. Each comedian chooses one hat and one wig. How many ways are there to choose?" % (p, h, w))
+    giai = (r"Give hats to the $%d$ comedians: $A_{%d}^{%d} = %d$ ways." % (p, h, p, x)
+            + XD8 + r"Give wigs to the $%d$ comedians: $A_{%d}^{%d} = %d$ ways." % (p, w, p, y)
+            + XD8 + r"By the multiplication rule, the number of ways is $%d\cdot %d = %d$." % (x, y, x * y))
+    return de, x * y, [(_C8(h, p) * _C8(w, p), 1), (x + y, 7), ((h * w) ** p, 8), h * w * p], giai
+
+
+def _kieu_chon_roi_phan_cong():
+    a, b = random.randint(3, 6), random.randint(3, 6)
+    i, j = random.choice([(2, 1), (1, 2), (2, 2)])
+    s = i + j
+    x, y, g = _C8(a, i), _C8(b, j), _hv(s)
+    de = (r"A group has $%d$ boys and $%d$ girls. The teacher chooses $%d$ boys and $%d$ girls and then assigns these $%d$ students to $%d$ different tasks, one task per student. How many ways are there to do this?" % (a, b, i, j, s, s))
+    giai = (r"Choose the boys: $C_{%d}^{%d} = %d$ ways. Choose the girls: $C_{%d}^{%d} = %d$ ways." % (a, i, x, b, j, y)
+            + XD8 + r"Assign $%d$ students to $%d$ different tasks: $%d! = %d$ ways." % (s, s, s, g)
+            + XD8 + r"By the multiplication rule, the number of ways is $%d\cdot %d\cdot %d = %d$." % (x, y, g, x * y * g))
+    return de, x * y * g, [(x * y, 7), (_A8(a, i) * _A8(b, j), 7), (x * y + g, 7), (_A8(a + b, s), 8)], giai
+
+
+def _cac_kieu_vd138_d():
+    return [_kieu_doi_hinh, _kieu_trang_phuc, _kieu_chon_roi_phan_cong] + [lambda m=m: _kieu_ban_quan_li(m) for m in BAN8]
+
+
+def L10_C8_B24_VD138_MC_D_01(socau, dang=1):
+    """Công việc gồm nhiều công đoạn, mỗi công đoạn dùng tổ hợp, chỉnh hợp hoặc hoán vị; năm kiểu bài.
+
+    CLAUDE THEM 01/01/2027 - đối chiếu SGK Bài 24 (Ví dụ 5, Vận dụng), SBT 8.10, co Lan duyet bang dang.
+    """
+    return _cau8(socau, _cac_kieu_vd138_d(), dang)
+
+
+def L10_C8_B24_VD138_SA_D_01(socau):
+    """Trả lời ngắn, cùng các kiểu bài với VD138_MC_D.
+
+    CLAUDE THEM 01/01/2027 - co Lan duyet bang dang.
+    """
+    return _cau8(socau, _cac_kieu_vd138_d(), 2)
+
+
+# ---------- VD138_E: xếp thành hàng theo nhóm ----------
+def _kieu_xen_ke():
+    k = random.choice([2, 3, 4])
+    bang = random.choice([True, False])
+    m = k if bang else k + 1
+    nam, nu = (m, k) if random.random() < 0.5 else (k, m)
+    kq = 2 * _hv(k) ** 2 if bang else _hv(m) * _hv(k)
+    de = (r"For a photo, $%d$ boys and $%d$ girls stand in a row so that the boys and girls \textbf{alternate} (no two people standing next to each other are of the same gender). How many arrangements are there?" % (nam, nu))
+    if bang:
+        giai = (r"The number of boys equals the number of girls, so the first person on the left can be a boy or a girl: $2$ ways to choose the positions of the two groups."
+                + XD8 + r"Arrange the boys in the positions for boys: $%d!$ ways; arrange the girls in the positions for girls: $%d!$ ways." % (k, k)
+                + XD8 + r"So the number of arrangements is $2\cdot %d!\cdot %d! = %d$." % (k, k, kq))
+    else:
+        giai = (r"The larger group has $%d$ people and the other group has $%d$ people, so both ends of the row must be taken by the larger group; the positions of each group are determined." % (m, k)
+                + XD8 + r"Arrange the group of $%d$ people: $%d!$ ways; arrange the group of $%d$ people: $%d!$ ways." % (m, m, k, k)
+                + XD8 + r"So the number of arrangements is $%d!\cdot %d! = %d$." % (m, k, kq))
+    return de, kq, [(_hv(k) ** 2, 9) if bang else (2 * kq, 9), (_hv(k + m), 8), (_hv(k) + _hv(m), 7), 2 * _hv(m)], giai
+
+
+def _kieu_nhom_lien():
+    a, b = random.randint(2, 4), random.randint(2, 4)
+    ca_hai = random.choice([True, False])
+    mau = random.choice([
+        (r"A group of $%d$ boys and $%d$ girls sit on $%d$ adjacent seats in a movie theater so that ", r"the girls sit next to each other", r"all the boys sit together and all the girls sit together"),
+        (r"Arrange $%d$ different math books and $%d$ different literature books in a row of $%d$ books on a shelf so that ", r"the literature books are next to each other", r"the books of the same subject are next to each other")])
+    kq = 2 * _hv(a) * _hv(b) if ca_hai else _hv(a + 1) * _hv(b)
+    de = mau[0] % (a, b, a + b) + r"\textbf{%s}. How many arrangements are there?" % mau[2 if ca_hai else 1]
+    if ca_hai:
+        giai = (r"Consider each group as a block; the two blocks can be arranged in $2$ ways."
+                + XD8 + r"There are $%d!$ arrangements within the first block and $%d!$ arrangements within the second block." % (a, b)
+                + XD8 + r"So the number of arrangements is $2\cdot %d!\cdot %d! = %d$." % (a, b, kq))
+        nhieu = [(_hv(a) * _hv(b), 5), (_hv(a) + _hv(b), 7), (_hv(a + b), 8), (2, 5)]
+    else:
+        giai = (r"Consider the $%d$ elements that must be together as one block. Arrange this block with the other $%d$ elements: $%d! = %d$ ways." % (b, a, a + 1, _hv(a + 1))
+                + XD8 + r"Arrange the elements within the block: $%d! = %d$ ways." % (b, _hv(b))
+                + XD8 + r"So the number of arrangements is $%d\cdot %d = %d$." % (_hv(a + 1), _hv(b), kq))
+        nhieu = [(_hv(a) * _hv(b), 5), (_hv(a + 1), 5), (_hv(a + b), 8), (2 * _hv(a + 1), 5)]
+    return de, kq, nhieu, giai
+
+
+def _kieu_cap():
+    p = random.choice([3, 4])
+    de = random.choice([
+        r"There are $%d$ pairs of siblings going to the movies with $%d$ tickets for adjacent seats in a row. How many ways are there to seat them so that the two siblings of each pair always \textbf{sit next to each other}?",
+        r"There are $%d$ singing duos with $%d$ different people standing in a row to greet the audience. How many arrangements are there such that the two people of each duo always \textbf{stand next to each other}?"]) % (p, 2 * p)
+    kq = _hv(p) * 2 ** p
+    giai = (r"Consider each pair as a block. Arrange the $%d$ blocks: $%d! = %d$ ways." % (p, p, _hv(p))
+            + XD8 + r"Within each block, the two people can switch places in $2$ ways; there are $%d$ blocks, so there are $2^{%d} = %d$ ways." % (p, p, 2 ** p)
+            + XD8 + r"So the number of arrangements is $%d\cdot %d = %d$." % (_hv(p), 2 ** p, kq))
+    return de, kq, [(_hv(p), 5), (2 * _hv(p), 5), (_hv(2 * p), 8), (_hv(p) * 2 * p, 7)], giai
+
+
+def _kieu_ngay_truoc():
+    n = random.randint(4, 7)
+    de = random.choice([
+        r"In a presentation session, there are representatives of $%d$ groups, and each group presents once. Group A must present \textbf{immediately before} group B. How many ways are there to order the presentations?",
+        r"Mr. Hung has $%d$ different tasks to do during the day, one at a time, and watering the plants must be done \textbf{immediately after} adding fertilizer. How many ways are there to order the tasks?"]) % n
+    kq = _hv(n - 1)
+    giai = (r"The two elements must be next to each other in exactly one order, so consider them as one block; there is only $1$ arrangement within the block."
+            + XD8 + r"Arrange this block with the other $%d$ elements: $%d! = %d$ ways." % (n - 2, n - 1, kq))
+    return de, kq, [(2 * kq, 8), (_hv(n), 8), (_hv(n - 2), 5), (_hv(n) // 2, 8)], giai
+
+
+def _kieu_hai_dau_nam():
+    a, b = random.randint(3, 5), random.randint(2, 3)
+    n = a + b
+    de = (r"Arrange $%d$ boys and $%d$ girls in a row so that the two people at the two ends are \textbf{both boys}. How many arrangements are there?" % (a, b))
+    x, y = _A8(a, 2), _hv(n - 2)
+    giai = (r"Choose two boys and place them at the two ends: $A_{%d}^{2} = %d$ ways." % (a, x)
+            + XD8 + r"Arrange the other $%d$ people in the middle positions: $%d! = %d$ ways." % (n - 2, n - 2, y)
+            + XD8 + r"So the number of arrangements is $%d\cdot %d = %d$." % (x, y, x * y))
+    return de, x * y, [(_C8(a, 2) * y, 1), (_hv(n), 8), (x + y, 7), (2 * y, 8)], giai
+
+
+XEP8_KIEU = [_kieu_xen_ke, _kieu_nhom_lien, _kieu_cap, _kieu_ngay_truoc, _kieu_hai_dau_nam]
+
+
+def L10_C8_B24_VD138_MC_E_01(socau, dang=1):
+    """Xếp thành hàng theo nhóm: xen kẽ, cả nhóm liền nhau, từng cặp cạnh nhau, ngay trước, hai đầu cùng nhóm.
+
+    CLAUDE THEM 01/01/2027 - đối chiếu SBT 8.12, 8.23, 8.25, 8.28, 8.31, co Lan duyet bang dang.
+    """
+    return _cau8(socau, XEP8_KIEU, dang)
+
+
+def L10_C8_B24_VD138_SA_E_01(socau):
+    """Trả lời ngắn, cùng năm kiểu bài XEP8_KIEU với VD138_MC_E.
+
+    CLAUDE THEM 01/01/2027 - co Lan duyet bang dang.
+    """
+    return _cau8(socau, XEP8_KIEU, 2)
+
+
+TL8_XEP = [
+    (r"For a photo, $%d$ boys and $%d$ girls stand in a row.", r"boys", r"girls", r"stand"),
+    (r"Arrange $%d$ different math books and $%d$ different physics books in a row on a shelf.", r"math books", r"physics books", r"are placed"),
+    (r"A circus sets the order of $%d$ animal acts and $%d$ acrobatic acts, all different from each other.", r"animal acts", r"acrobatic acts", r"are performed"),
+]
+
+
+def L10_C8_B24_VD138_TL_A_02(socau, dong=1):
+    """Tự luận: xếp thứ tự hai nhóm; hai trong bốn câu hỏi (cả nhóm liền nhau, xen kẽ, hai đầu cùng nhóm, không có hai phần tử liền nhau).
+
+    CLAUDE THEM 01/01/2027 - đối chiếu SBT 8.28, 8.31, co Lan duyet bang dang.
+    """
+    xoay, da_co, cauTN = _xoay8(len(TL8_XEP)), set(), ""
+    while len(da_co) < socau:
+        mau, x, y, v = TL8_XEP[next(xoay)]
+        b = random.choice([2, 3])
+        a = random.choice([b + 1, b + 2])
+        debai = mau % (a, b)
+        if debai in da_co and len(da_co) < 15:
+            continue
+        da_co.add(debai if debai not in da_co else debai + str(len(da_co)))
+        n = a + b
+        lien = _hv(a + 1) * _hv(b)
+        y_lien = (r"How many arrangements are there such that all the %s %s next to each other?" % (y, v), "%d" % lien,
+                  r"Consider the $%d$ %s as one block. Arrange this block with the $%d$ %s: $%d! = %d$ ways." % (b, y, a, x, a + 1, _hv(a + 1))
+                  + XD8 + r"Arrange the elements within the block: $%d! = %d$ ways." % (b, _hv(b))
+                  + XD8 + r"So the number of arrangements is $%d\cdot %d = %d$." % (_hv(a + 1), _hv(b), lien))
+        dau = _A8(a, 2) * _hv(n - 2)
+        y_dau = (r"How many arrangements are there such that the first and the last positions are both taken by %s?" % x, "%d" % dau,
+                 r"Choose two of the %s for the first and the last positions: $A_{%d}^{2} = %d$ ways." % (x, a, _A8(a, 2))
+                 + XD8 + r"Arrange the other $%d$ elements in the middle: $%d! = %d$ ways." % (n - 2, n - 2, _hv(n - 2))
+                 + XD8 + r"So the number of arrangements is $%d\cdot %d = %d$." % (_A8(a, 2), _hv(n - 2), dau))
+        tach = _hv(a) * _A8(a + 1, b)
+        y_tach = (r"How many arrangements are there such that no two %s %s next to each other?" % (y, v), "%d" % tach,
+                  r"Arrange the $%d$ %s first: $%d! = %d$ ways. This creates $%d$ gaps (including the two ends)." % (a, x, a, _hv(a), a + 1)
+                  + XD8 + r"Place the $%d$ %s in $%d$ of the $%d$ gaps, at most one in each gap: $A_{%d}^{%d} = %d$ ways." % (b, y, b, a + 1, a + 1, b, _A8(a + 1, b))
+                  + XD8 + r"So the number of arrangements is $%d\cdot %d = %d$." % (_hv(a), _A8(a + 1, b), tach))
+        y_tat = ("How many ways are there to arrange them?", "%d" % _hv(n),
+                 r"Each arrangement is a permutation of $%d$ elements, so the number of arrangements is $%d! = %d$." % (n, n, _hv(n)))
+        cauTN += TL_answer_text(debai, random.choice([[y_tat, y_lien], [y_tat, y_dau], [y_lien, y_tach], [y_dau, y_tach], [y_lien, y_dau]]), 0, 0, dong)
+    return cauTN
+
+
+# ---------- VD138_F: xếp vào chỗ có điều kiện ----------
+def _kieu_ghe_cua_so():
+    w, t = random.randint(3, 5), random.randint(3, 5)
+    k, m = random.randint(1, min(w, 3)), random.randint(1, 2)
+    n = w + t
+    de = (r"A coach has $%d$ empty seats left, of which $%d$ are window seats. A group of $%d$ passengers gets on, of whom $%d$ get carsick and want to \textbf{sit by the window}; the others can take any seats. How many ways are there to seat the group?" % (n, w, k + m, k))
+    x, y = _A8(w, k), _A8(n - k, m)
+    giai = (r"Seat the $%d$ carsick passengers on the $%d$ window seats: $A_{%d}^{%d} = %d$ ways." % (k, w, w, k, x)
+            + XD8 + r"There are $%d$ empty seats left; seat the other $%d$ passengers: $A_{%d}^{%d} = %d$ ways." % (n - k, m, n - k, m, y)
+            + XD8 + r"By the multiplication rule, the number of arrangements is $%d\cdot %d = %d$." % (x, y, x * y))
+    return de, x * y, [(_A8(n, k + m), 8), (_C8(w, k) * _C8(n - k, m), 1), (x * _A8(t, m) if t >= m else 0, 8), (x + y, 7)], giai
+
+
+def _kieu_o_do_xe():
+    n = random.randint(5, 7)
+    s = random.randint(1, 3)
+    l = random.randint(2, min(3, n - s))
+    de = (r"A parking lot has $%d$ spaces, of which $%d$ are narrow. Park $%d$ different cars in these $%d$ spaces, one car per space, given that $%d$ large cars \textbf{do not fit in the narrow spaces}. How many arrangements are there?" % (n, s, n, n, l))
+    x, y = _A8(n - s, l), _hv(n - l)
+    giai = (r"Park the $%d$ large cars in the $%d$ spaces that are not narrow: $A_{%d}^{%d} = %d$ ways." % (l, n - s, n - s, l, x)
+            + XD8 + r"Park the other $%d$ cars in the remaining $%d$ spaces: $%d! = %d$ ways." % (n - l, n - l, n - l, y)
+            + XD8 + r"By the multiplication rule, the number of arrangements is $%d\cdot %d = %d$." % (x, y, x * y))
+    return de, x * y, [(_hv(n), 8), (_C8(n - s, l) * y, 1), (x + y, 7), (_hv(l) * y, 8)], giai
+
+
+def _kieu_viec_can_nghe():
+    n, v = random.randint(5, 7), 2
+    f = random.randint(3, n - 1)
+    de = (r"A store has $%d$ employees, of whom $%d$ speak English. The store assigns the $%d$ employees to $%d$ different jobs, one job per person, and $%d$ of the jobs \textbf{must be given to people who speak English}. How many assignments are there?" % (n, f, n, n, v))
+    x, y = _A8(f, v), _hv(n - v)
+    giai = (r"Choose people who speak English for these $%d$ jobs, where the order matters: $A_{%d}^{%d} = %d$ ways." % (v, f, v, x)
+            + XD8 + r"Assign the other $%d$ jobs to the remaining $%d$ people: $%d! = %d$ ways." % (n - v, n - v, n - v, y)
+            + XD8 + r"By the multiplication rule, the number of assignments is $%d\cdot %d = %d$." % (x, y, x * y))
+    return de, x * y, [(_hv(n), 8), (_C8(f, v) * y, 1), (x + y, 7), (v * y, 8)], giai
+
+
+def _kieu_khong_dung_dau():
+    n = random.randint(5, 7)
+    k = random.randint(1, 2)
+    ten = r"An" if k == 1 else r"An and Binh"
+    de = (r"Arrange $%d$ students, including %s, in a line so that %s \textbf{%s}. How many arrangements are there?" % (n, ten, ten, r"are both not at the front of the line" if k == 2 else r"is not at the front of the line"))
+    x, y = n - k, _hv(n - 1)
+    giai = (r"Front of the line: choose one of the other $%d$ students, which gives $%d$ ways." % (x, x)
+            + XD8 + r"Arrange the remaining $%d$ students in the $%d$ positions behind: $%d! = %d$ ways." % (n - 1, n - 1, n - 1, y)
+            + XD8 + r"By the multiplication rule, the number of arrangements is $%d\cdot %d = %d$." % (x, y, x * y))
+    return de, x * y, [(_hv(n), 8), (k * y, 84), (y, 8), (x + y, 7)], giai
+
+
+CHO8_KIEU = [_kieu_ghe_cua_so, _kieu_o_do_xe, _kieu_viec_can_nghe, _kieu_khong_dung_dau]
+
+
+def L10_C8_B24_VD138_MC_F_01(socau, dang=1):
+    """Xếp vào chỗ, giao việc có điều kiện cho một số phần tử (xếp các phần tử có điều kiện trước); bốn kiểu bài CHO8_KIEU.
+
+    CLAUDE THEM 01/01/2027 - đối chiếu SBT 8.9, 8.30, co Lan duyet bang dang.
+    """
+    return _cau8(socau, CHO8_KIEU, dang)
+
+
+def L10_C8_B24_VD138_SA_F_01(socau):
+    """Trả lời ngắn, cùng bốn kiểu bài CHO8_KIEU với VD138_MC_F.
+
+    CLAUDE THEM 01/01/2027 - co Lan duyet bang dang.
+    """
+    return _cau8(socau, CHO8_KIEU, 2)
+
+
+# ---------- VD138_G: chọn xong chỉ còn một cách xếp ----------
+def _kieu_son_nha():
+    m, t = random.randint(7, 12), random.randint(3, 5)
+    de = (r"Mr. Nam paints a building with $%d$ floors, one color per floor. The store has $%d$ shades of green. He wants the colors of the floors to \textbf{get lighter from bottom to top}. How many ways are there to choose the colors for the building?" % (t, m))
+    kq = _C8(m, t)
+    giai = (r"For each choice of $%d$ different shades, there is exactly $1$ arrangement that gets lighter from bottom to top." % t
+            + XD8 + r"So the number of ways is the number of ways to choose $%d$ of the $%d$ shades: $C_{%d}^{%d} = %d$." % (t, m, m, t, kq))
+    return de, kq, [(_A8(m, t), 1), (m ** t, 8), (m * t, 7), (_hv(t), 84)], giai
+
+
+def _kieu_chu_so_tang():
+    k, tang = random.randint(2, 6), random.choice([True, False])
+    n = 9 if tang else 10
+    kq = _C8(n, k)
+    de = (r"How many natural numbers with $%d$ digits have digits in \textbf{%s} order from left to right?" % (k, r"increasing" if tang else r"decreasing"))
+    if tang:
+        ly = r"The first digit is not $0$ and the digits are increasing, so the digit $0$ does not appear; the digits are taken from the $9$ digits $1$; $2$; $\ldots$; $9$."
+    else:
+        ly = r"The digits are taken from the $10$ digits $0$; $1$; $\ldots$; $9$; since the digits are decreasing, the first digit is never $0$."
+    giai = (ly + XD8 + r"For each choice of $%d$ different digits, there is exactly $1$ suitable arrangement." % k
+            + XD8 + r"So there are $C_{%d}^{%d} = %d$ numbers." % (n, k, kq))
+    return de, kq, [(_A8(n, k), 1), (_C8(19 - n, k), 8), (9 * _A8(9, k - 1), 8)], giai
+
+
+def _kieu_xep_chieu_cao():
+    n, k = random.randint(7, 14), random.randint(3, 5)
+    de = (r"A team has $%d$ students with different heights. Choose $%d$ students and arrange them in a line \textbf{from shortest to tallest}. How many different lines can be formed?" % (n, k))
+    kq = _C8(n, k)
+    giai = (r"Once $%d$ students are chosen, there is only $1$ arrangement from shortest to tallest." % k
+            + XD8 + r"So the number of lines is the number of ways to choose $%d$ of the $%d$ students: $C_{%d}^{%d} = %d$." % (k, n, n, k, kq))
+    return de, kq, [(_A8(n, k), 1), (n * k, 7), (_hv(k), 84), (_C8(n, k) * k, 8)], giai
+
+
+def _kieu_phat_the():
+    n, k = random.randint(8, 15), random.randint(2, 4)
+    de = (r"A box has $%d$ cards numbered from $1$ to $%d$. Take $%d$ cards at the same time and place them in a row so that the numbers are in \textbf{decreasing} order from left to right. How many different rows can be obtained?" % (n, n, k))
+    kq = _C8(n, k)
+    giai = (r"For each choice of $%d$ cards, there is exactly $1$ way to place them in decreasing order." % k
+            + XD8 + r"So the number of rows is $C_{%d}^{%d} = %d$." % (n, k, kq))
+    return de, kq, [(_A8(n, k), 1), (n * k, 7), (n ** k, 8), (_hv(k), 84)], giai
+
+
+MOT_CACH8 = [_kieu_son_nha, _kieu_chu_so_tang, _kieu_xep_chieu_cao, _kieu_phat_the]
+
+
+def L10_C8_B24_VD138_MC_G_01(socau, dang=1):
+    """Chọn xong chỉ có một cách xếp (màu nhạt dần, chữ số tăng dần, từ thấp đến cao) nên dùng tổ hợp; bốn kiểu bài MOT_CACH8.
+
+    CLAUDE THEM 01/01/2027 - đối chiếu SBT 8.8, co Lan duyet bang dang.
+    """
+    return _cau8(socau, MOT_CACH8, dang)
+
+
+def L10_C8_B24_VD138_SA_G_01(socau):
+    """Trả lời ngắn, cùng bốn kiểu bài MOT_CACH8 với VD138_MC_G.
+
+    CLAUDE THEM 01/01/2027 - co Lan duyet bang dang.
+    """
+    return _cau8(socau, MOT_CACH8, 2)
+
+
+# ---------- VD138_H: biết kết quả đếm, tìm số phần tử ----------
+NGUOC8 = [
+    (r"At a meeting, any two people shake hands exactly once. There are $%d$ handshakes in all. How many people are at the meeting?", 1, r"handshake"),
+    (r"In a single round-robin chess tournament, any two players play exactly one game against each other. There are $%d$ games in all. How many players take part?", 1, r"game"),
+    (r"After graduation, each member of a group of friends sends a postcard to each of the other members. The group has sent $%d$ postcards in all. How many friends are in the group?", 2, r"postcards"),
+    (r"In a double round-robin soccer tournament with two rounds, any two teams play exactly one match against each other in each round. There are $%d$ matches in all. How many teams take part?", 2, r"matches"),
+]
+
+
+def _kieu_nguoc_cap(mau):
+    de, lan, dv = mau
+    n = random.randint(6, 20)
+    so = n * (n - 1) * lan // 2
+    tich = n * (n - 1)
+    giai = (r"Let $n$ be the required number ($n \ge 2$)."
+            + XD8 + (r"Each %s corresponds to a choice of $2$ elements where the order does not matter, so $C_n^2 = \dfrac{n(n-1)}{2} = %d$." % (dv, so) if lan == 1
+                     else r"The number of %s is the number of ways to choose $2$ elements where the order matters, so $A_n^2 = n(n-1) = %d$." % (dv, so))
+            + XD8 + r"Hence $n(n-1) = %d = %d\cdot %d$, so $n = %d$." % (tich, n, n - 1, n))
+    return de % so, n, [n - 1, n + 1, (so // 2, 84), n + 2], giai
+
+
+def _kieu_song_ca():
+    n, p = random.randint(4, 9), random.choice([2, 3, 4])
+    T = _C8(n, 2) * p
+    de = (r"At a party, any two people sing a duet together exactly once; each duet lasts $%d$ minutes and the duets follow one another without a break. The duets last $%d$ minutes in all. How many people are at the party?" % (p, T))
+    giai = (r"The number of duets is $%d : %d = %d$." % (T, p, T // p)
+            + XD8 + r"Let $n$ be the number of people ($n \ge 2$). Then $C_n^2 = \dfrac{n(n-1)}{2} = %d$, that is, $n(n-1) = %d = %d\cdot %d$." % (T // p, 2 * (T // p), n, n - 1)
+            + XD8 + r"So there are $%d$ people." % n)
+    return de, n, [(T // p, 84), n - 1, n + 1, n + 2], giai
+
+
+def _kieu_diem_tren_duong_tron():
+    if random.random() < 0.5:
+        t = random.randint(1, 4)
+        n = 3 * t + 2
+        ten, a, b = (r"the number of line segments whose endpoints are two of these points", 3, 2)
+        ty = r"\dfrac{n-2}{3}"
+        de_lon = r"the number of triangles whose vertices are three of these points"
+    else:
+        t = random.randint(1, 3)
+        n = 4 * t + 3
+        ten, a, b = (r"the number of triangles whose vertices are three of these points", 4, 3)
+        ty = r"\dfrac{n-3}{4}"
+        de_lon = r"the number of quadrilaterals whose vertices are four of these points"
+    so_sanh = r"equal to" if t == 1 else r"$%d$ times" % t
+    de = (r"Take $n$ distinct points on a circle ($n \ge 4$). Given that %s is %s %s. Find $n$." % (de_lon, so_sanh, ten))
+    giai = (r"No three points on a circle are collinear, so each choice of points gives exactly one figure."
+            + XD8 + r"According to the problem, $C_n^{%d} = %sC_n^{%d}$." % (a, "" if t == 1 else r"%d\cdot " % t, b)
+            + XD8 + r"Since $C_n^{%d} = C_n^{%d}\cdot %s$, we have $%s = %d$, so $n = %d$." % (a, b, ty, ty, t, n))
+    return de, n, [n - 1, n + 1, n + 2, n - 2], giai
+
+
+def _cac_kieu_vd138_h():
+    return [lambda m=m: _kieu_nguoc_cap(m) for m in NGUOC8] + [_kieu_song_ca, _kieu_diem_tren_duong_tron]
+
+
+def L10_C8_B24_VD138_MC_H_01(socau, dang=1):
+    """Biết số cái bắt tay, số trận đấu, số tam giác, ... tìm số người, số đội, số điểm; sáu kiểu bài.
+
+    CLAUDE THEM 01/01/2027 - đối chiếu SBT 8.21, 8.32, co Lan duyet bang dang.
+    """
+    return _cau8(socau, _cac_kieu_vd138_h(), dang)
+
+
+def L10_C8_B24_VD138_SA_H_01(socau):
+    """Trả lời ngắn, cùng các kiểu bài với VD138_MC_H.
+
+    CLAUDE THEM 01/01/2027 - co Lan duyet bang dang.
+    """
+    return _cau8(socau, _cac_kieu_vd138_h(), 2)
+
+
+# ---------- VD138_I: sắp thứ tự có phần tử giống nhau (LUYỆN TẬP THÊM, ngoài YCCĐ) ----------
+CHU8_LAP = ["THANH", "NHANH", "NGANG", "HANH", "TOANHOC", "KHOAHOC", "NGHIENG", "THANHCONG", "LOPHOC", "CHUCHOA", "TRANGTRI"]
+
+
+def _dem_chu8(tu):
+    return [(c, tu.count(c)) for c in dict.fromkeys(tu)]
+
+
+def _kieu_chu_cai():
+    tu = random.choice(CHU8_LAP)
+    n, lap = len(tu), [(c, k) for c, k in _dem_chu8(tu) if k > 1]
+    mau = 1
+    for _, k in lap:
+        mau *= _hv(k)
+    kq = _hv(n) // mau
+    de = (r"Mai has $%d$ cards, each with one letter, which form the string %s. Mai arranges these $%d$ cards in a row in different orders (the resulting string may have no meaning). How many different strings can be obtained, including the string %s?" % (n, tu, n, tu))
+    con, buoc, tich = n, [], []
+    for c, k in lap:
+        buoc.append(r"Choose $%d$ positions for the $%d$ letters %s among $%d$ positions: $C_{%d}^{%d} = %d$ ways." % (k, k, c, con, con, k, _C8(con, k)))
+        tich.append("%d" % _C8(con, k))
+        con -= k
+    if con:
+        buoc.append(r"Arrange the remaining $%d$ letters (all different) in the remaining $%d$ positions: $%d! = %d$ ways." % (con, con, con, _hv(con)) if con > 1
+                    else r"The remaining letter takes the remaining position: $1$ way.")
+        tich.append("%d" % _hv(con))
+    giai = XD8.join(buoc) + XD8 + r"By the multiplication rule, the number of strings is $%s = %d$." % (r"\cdot ".join(tich), kq)
+    return de, kq, [(_hv(n), 9), (_hv(n) // 2 if mau != 2 else _hv(n - 1), 9), (_hv(len(_dem_chu8(tu))), 8), kq // 2], giai
+
+
+def _kieu_chu_so_lap():
+    m, r = random.randint(2, 4), random.randint(2, 3)
+    n = m + r
+    cs = random.sample(range(1, 10), m + 1)
+    lap, khac = cs[0], sorted(cs[1:])
+    kq = _C8(n, r) * _hv(m)
+    de = (r"How many natural numbers with $%d$ digits are there such that the digit $%d$ appears exactly $%d$ times and each of the digits %s appears exactly once?"
+          % (n, lap, r, "; ".join("$%d$" % x for x in khac)))
+    giai = (r"Choose $%d$ of the $%d$ positions for the digit $%d$: $C_{%d}^{%d} = %d$ ways." % (r, n, lap, n, r, _C8(n, r))
+            + XD8 + r"Arrange the other $%d$ digits in the remaining $%d$ positions: $%d! = %d$ ways." % (m, m, m, _hv(m))
+            + XD8 + r"By the multiplication rule, there are $%d\cdot %d = %d$ numbers." % (_C8(n, r), _hv(m), kq))
+    return de, kq, [(_hv(n), 9), (_A8(n, r) * _hv(m), 1), (_C8(n, r) + _hv(m), 7), (_hv(m + 1), 8)], giai
+
+
+def _kieu_bi_giong():
+    a, b = random.randint(2, 6), random.randint(2, 5)
+    n = a + b
+    kq = _C8(n, a)
+    de = (r"There are $%d$ identical red marbles and $%d$ identical blue marbles. Arrange all these marbles in a row. How many different arrangements are there?" % (a, b))
+    giai = (r"Marbles of the same color are identical, so an arrangement is determined by the $%d$ positions of the red marbles." % a
+            + XD8 + r"The number of ways to choose $%d$ of the $%d$ positions is $C_{%d}^{%d} = %d$." % (a, n, n, a, kq))
+    return de, kq, [(_hv(n), 9), (_A8(n, a), 1), (_hv(a) * _hv(b), 9), (a * b, 7)], giai
+
+
+LAP8_KIEU = [_kieu_chu_cai, _kieu_chu_so_lap, _kieu_bi_giong]
+
+
+def L10_C8_B24_VD138_MC_I_01(socau, dang=1):
+    """LUYỆN TẬP THÊM (vượt YCCĐ): sắp thứ tự có phần tử giống nhau, giải bằng cách chọn vị trí; ba kiểu bài LAP8_KIEU.
+
+    CLAUDE THEM 01/01/2027 - đối chiếu SBT 8.35, co Lan duyet bang dang.
+    """
+    return _cau8(socau, LAP8_KIEU, dang)
+
+
+def L10_C8_B24_VD138_SA_I_01(socau):
+    """LUYỆN TẬP THÊM (vượt YCCĐ): trả lời ngắn, cùng ba kiểu bài LAP8_KIEU với VD138_MC_I.
+
+    CLAUDE THEM 01/01/2027 - co Lan duyet bang dang.
+    """
+    return _cau8(socau, LAP8_KIEU, 2)
+
+
+# ---------- TH134_C: tìm n từ đẳng thức có chỉnh hợp, tổ hợp (LUYỆN TẬP THÊM, ngoài YCCĐ) ----------
+def _kieu_tim_n(loai):
+    n = random.randint(4, 15)
+    if loai == 0:                                         # A_n^2 = k
+        N = n * (n - 1)
+        vt, pt = r"A_n^2 = %d" % N, r"n(n-1) = %d" % N
+    elif loai == 1:                                       # C_n^2 = k
+        N = _C8(n, 2)
+        vt, pt = r"C_n^2 = %d" % N, r"\dfrac{n(n-1)}{2} = %d" % N
+    elif loai == 2:                                       # A_n^2 + m C_n^2 = N
+        m = random.choice([2, 4, 6])
+        N = n * (n - 1) * (1 + m // 2)
+        vt, pt = r"A_n^2 + %dC_n^2 = %d" % (m, N), r"n(n-1) + %s = %d" % (r"n(n-1)" if m == 2 else r"%dn(n-1)" % (m // 2), N)
+    elif loai == 3:                                       # C_n^1 + C_n^2 = N
+        N = n + _C8(n, 2)
+        vt, pt = r"C_n^1 + C_n^2 = %d" % N, r"n + \dfrac{n(n-1)}{2} = %d" % N
+    else:                                                 # A_n^2 - C_n^1 = N
+        N = n * (n - 1) - n
+        vt, pt = r"A_n^2 - C_n^1 = %d" % N, r"n(n-1) - n = %d" % N
+    b, c = {0: (-1, -n * (n - 1)), 1: (-1, -n * (n - 1)), 2: (-1, -n * (n - 1)), 3: (1, -n * (n + 1)), 4: (-2, -n * (n - 2))}[loai]
+    kia = -b - n
+    bac1 = {-1: "- n", 1: "+ n", -2: "- 2n"}[b]
+    de = random.choice([r"Find the natural number $n$ such that $%s$.", r"Given that $n$ is a natural number such that $%s$. What is the value of $n$?"]) % vt
+    giai = (r"Condition: $n \ge 2$, $n \in \mathbb{N}$."
+            + XD8 + r"We have $%s$, that is, $n^2 %s - %d = 0$." % (pt, bac1, -c)
+            + XD8 + r"The equation has two roots $n = %d$ and $n = %d$; only $n = %d$ satisfies the condition." % (n, kia, n))
+    return de, n, [(-kia, 9) if -kia != n else n + 3, (n + 1, 9), (n - 1, 9), n + 2], giai
+
+
+def L10_C8_B24_TH134_MC_C_01(socau, dang=1):
+    """LUYỆN TẬP THÊM (vượt YCCĐ): tìm n từ đẳng thức chứa chỉnh hợp, tổ hợp; năm dạng đẳng thức đưa về phương trình bậc hai.
+
+    CLAUDE THEM 01/01/2027 - đối chiếu SBT, bài tập ôn tập cuối năm 10, co Lan duyet bang dang.
+    """
+    return _cau8(socau, [lambda k=k: _kieu_tim_n(k) for k in range(5)], dang)
+
+
+def L10_C8_B24_TH134_SA_C_01(socau):
+    """LUYỆN TẬP THÊM (vượt YCCĐ): trả lời ngắn, cùng năm dạng đẳng thức với TH134_MC_C.
+
+    CLAUDE THEM 01/01/2027 - co Lan duyet bang dang.
+    """
+    return _cau8(socau, [lambda k=k: _kieu_tim_n(k) for k in range(5)], 2)
+
+
+# ---------- TH139_A_02, TH140_A_02: khai triển nhị thức có hai biến ----------
+def _hang8(c, i, j):
+    """Đơn thức c.x^i.y^j (không dấu ngoài)."""
+    bien = ("" if i == 0 else _luy8(i)) + ("" if j == 0 else _luy8(j, "y"))
+    return ("" if c == 1 and bien else "-" if c == -1 and bien else "%d" % c) + bien
+
+
+def _da_thuc2(hs):
+    """Đa thức hai biến: tổng hs[k].x^(n-k).y^k."""
+    n = len(hs) - 1
+    s = ""
+    for k, c in enumerate(hs):
+        h = _hang8(abs(c), n - k, k)
+        s += (("-" if c < 0 else "") if not s else " - " if c < 0 else " + ") + h
+    return "$" + s + "$"
+
+
+def _lt8(c, x, e):
+    """(c.x)^e viết gọn: x^3, (2x)^3, 2x khi e = 1, rỗng khi e = 0."""
+    if e == 0:
+        return ""
+    goc = _hang8(c, 1, 0) if x == "x" else _hang8(c, 0, 1)
+    if e == 1 and c > 0:
+        return goc if c == 1 else r"\cdot %s" % goc
+    return (goc if c == 1 else r"\left(%s\right)" % goc) + ("" if e == 1 else "^{%d}" % e)
+
+
+def _nhi_thuc2(a, b):
+    return r"%sx %s %sy" % ("" if a == 1 else a, "+" if b > 0 else "-", "" if abs(b) == 1 else abs(b))
+
+
+def _bo_ab8(socau):
+    """Các cặp hệ số (a, b) khác nhau, không lấy a = 1, |b| = 1."""
+    tat = [(a, b) for a in (1, 2, 3) for b in (1, 2, 3, -1, -2, -3) if not (a == 1 and abs(b) == 1) and abs(a) != abs(b)]
+    i = _xoay8(len(tat))
+    return [tat[next(i)] for _ in range(socau)]
+
+
+def _khai_trien2(socau, dang, n):
+    cau = ""
+    for a, b in _bo_ab8(socau):
+        C = [_C8(n, k) for k in range(n + 1)]
+        hs = [C[k] * a ** (n - k) * b ** k for k in range(n + 1)]
+        quen = [C[k] * (a if k < n else 1) * (b if k > 0 else 1) for k in range(n + 1)]
+        dung = _da_thuc2(hs)
+        nhieu = [loi(1, _da_thuc2(quen)), loi(2, _da_thuc2([a ** (n - k) * b ** k for k in range(n + 1)])),
+                 loi(3, _da_thuc2([abs(v) if b < 0 else v * (-1) ** k for k, v in enumerate(hs)]))]
+        ax, by = _hang8(a, 1, 0), _hang8(b, 0, 1)
+        dong = [r"$C_{%d}^{%d}%s%s = %s$" % (n, k, _lt8(a, "x", n - k), _lt8(b, "y", k), _hang8(hs[k], n - k, k)) for k in range(n + 1)]
+        giai = (r"Apply the expansion formula for $\left(u + v\right)^{%d}$ with $u = %s$, $v = %s$. The terms are, in order:" % (n, ax, by)
+                + XD8 + (";" + XD8).join(dong) + "." + XD8 + r"Adding them gives %s." % dung)
+        cau += MC_SA_answer_text(r"Which of the following is the binomial expansion of $\left(%s\right)^{%d}$?" % (_nhi_thuc2(a, b), n), dung, nhieu, giai, 0, 0, dang)
+    return cau
+
+
+def _he_so2(n):
+    a, b = _bo_ab8(1)[0]
+    k = random.randint(1, n - 1)
+    c, kq = _C8(n, k), _C8(n, k) * a ** (n - k) * b ** k
+    de = r"Find the coefficient of $%s$ in the expansion of $\left(%s\right)^{%d}$." % (_hang8(1, n - k, k), _nhi_thuc2(a, b), n)
+    giai = (r"The term containing $%s$ is $C_{%d}^{%d}%s%s$." % (_hang8(1, n - k, k), n, k, _lt8(a, "x", n - k), _lt8(b, "y", k))
+            + XD8 + r"The required coefficient is $%d\cdot %d\cdot %s = %d$." % (c, a ** (n - k), _ng8(b ** k), kq))
+    return de, kq, [(-kq, 3), (a ** (n - k) * b ** k, 2), (c * a * b, 1), (c * a ** k * b ** (n - k), 6)], giai
+
+
+def L10_C8_B25_TH139_MC_A_02(socau, dang=1):
+    """Khai triển nhị thức (ax + by)^4 có hai biến.
+
+    CLAUDE THEM 01/01/2027 - đối chiếu SGK 8.12, SBT 8.13, co Lan duyet bang dang.
+    """
+    return _khai_trien2(socau, dang, 4)
+
+
+def L10_C8_B25_TH140_MC_A_02(socau, dang=1):
+    """Khai triển nhị thức (ax + by)^5 có hai biến.
+
+    CLAUDE THEM 01/01/2027 - đối chiếu SGK 8.12, co Lan duyet bang dang.
+    """
+    return _khai_trien2(socau, dang, 5)
+
+
+def L10_C8_B25_TH139_SA_A_02(socau):
+    """Trả lời ngắn: hệ số của một đơn thức trong khai triển (ax + by)^4.
+
+    CLAUDE THEM 01/01/2027 - co Lan duyet bang dang.
+    """
+    return _cau8(socau, [lambda: _he_so2(4)], 2)
+
+
+def L10_C8_B25_TH140_SA_A_02(socau):
+    """Trả lời ngắn: hệ số của một đơn thức trong khai triển (ax + by)^5.
+
+    CLAUDE THEM 01/01/2027 - co Lan duyet bang dang.
+    """
+    return _cau8(socau, [lambda: _he_so2(5)], 2)
+
+
+# ---------- VD141_B: tổng, hiệu hai khai triển; biểu thức chứa căn bậc hai ----------
+def _kieu_tong_hieu():
+    n, a, dau = random.choice([4, 5]), random.randint(1, 5), random.choice([1, -1])
+    con = [k for k in range(n + 1) if (k % 2 == 0) == (dau == 1)]          # các k (số mũ của a) không bị triệt tiêu
+    k = random.choice([x for x in con if 0 < x])
+    m = n - k                                                                # số mũ của x
+    c = _C8(n, k) * a ** k
+    d = "+" if dau == 1 else "-"
+    P = r"\left(x + %d\right)^{%d} %s \left(x - %d\right)^{%d}" % (a, n, d, a, n)
+    ten = r"the coefficient of $%s$" % _luy8(m) if m else r"the term that does not contain $x$"
+    de = r"Simplify the expression $P = %s$ into a polynomial. Find %s in this polynomial." % (P, ten)
+    sau = r"coefficient of $%s$" % _luy8(m) if m else r"constant term"
+    giai = (r"In the expansion of $\left(x + %d\right)^{%d}$, the %s is $C_{%d}^{%d}\cdot %d^{%d} = %d$." % (a, n, sau, n, k, a, k, c)
+            + XD8 + r"In the expansion of $\left(x - %d\right)^{%d}$, the %s is $C_{%d}^{%d}\cdot \left(-%d\right)^{%d} = %d$." % (a, n, sau, n, k, a, k, c * (-1) ** k)
+            + XD8 + r"So the required result is $%d %s %s = %d$." % (c, d, _ng8(c * (-1) ** k), 2 * c))
+    return de, 2 * c, [(c, 84), (0, 80), (2 * a ** k, 1), (2 * _C8(n, k) * a, 8), (-2 * c, 80)], giai
+
+
+def _can8(n, p, q):
+    """(p + căn q)^n = u + v.căn q."""
+    u = sum(_C8(n, k) * p ** (n - k) * q ** (k // 2) for k in range(0, n + 1, 2))
+    v = sum(_C8(n, k) * p ** (n - k) * q ** (k // 2) for k in range(1, n + 1, 2))
+    return u, v
+
+
+def _dong_can8(n, p, q):
+    """Khai triển (p + căn q)^n viết từng số hạng."""
+    ra = []
+    for k in range(n + 1):
+        c, m = _C8(n, k) * p ** (n - k), q ** (k // 2)
+        so = "%d" % (c * m) if 1 in (c, m) else r"%d\cdot %d" % (c, m)
+        ra.append(so if k % 2 == 0 else ("" if so == "1" else so) + r"\sqrt{%d}" % q)
+    return " + ".join(ra)
+
+
+def _kieu_can_a_b():
+    n, p, q = random.choice([4, 5]), random.randint(1, 3), random.choice([2, 3, 5])
+    u, v = _can8(n, p, q)
+    hoi = random.choice(["a", "b", "a + b", "a - b"])
+    kq = {"a": u, "b": v, "a + b": u + v, "a - b": u - v}[hoi]
+    de = (r"Given that $\left(%d + \sqrt{%d}\right)^{%d} = a + b\sqrt{%d}$, where $a$, $b$ are integers. Find $%s$." % (p, q, n, q, hoi))
+    giai = (r"By the binomial theorem:"
+            + XD8 + r"$\left(%d + \sqrt{%d}\right)^{%d} = %s$." % (p, q, n, _dong_can8(n, p, q))
+            + XD8 + r"Grouping the terms without the radical and the terms with $\sqrt{%d}$, we get $%d + %d\sqrt{%d}$, so $a = %d$, $b = %d$." % (q, u, v, q, u, v)
+            + (XD8 + r"So $%s = %d$." % (hoi, kq) if len(hoi) > 1 else ""))
+    nh = {"a": [(v, 84), (p ** n, 8)], "b": [(u, 84), _C8(n, 1) * p ** (n - 1)], "a + b": [(u - v, 80), (u, 84), (v, 84)], "a - b": [(u + v, 80), (v - u, 80)]}[hoi]
+    return de, kq, nh + [(p ** n + q * q, 8), kq + 2, kq - 2], giai
+
+
+def _kieu_can_tong_hieu():
+    n, p, q = random.choice([4, 5]), random.randint(1, 4), random.choice([2, 3, 5, 7])
+    u, v = _can8(n, p, q)
+    tong = random.choice([True, False])
+    if tong:
+        de = r"What is the value of the expression $\left(%d + \sqrt{%d}\right)^{%d} + \left(%d - \sqrt{%d}\right)^{%d}$?" % (p, q, n, p, q, n)
+        kq = 2 * u
+        cuoi = r"When we add, the terms with $\sqrt{%d}$ cancel out, and the result is $2\cdot %d = %d$." % (q, u, kq)
+        nhieu = [(u, 84), (2 * p ** n, 8), (0, 80), (2 * v, 84)]
+    else:
+        de = r"Given that $\left(%d + \sqrt{%d}\right)^{%d} - \left(%d - \sqrt{%d}\right)^{%d} = m\sqrt{%d}$, where $m$ is an integer. Find $m$." % (p, q, n, p, q, n, q)
+        kq = 2 * v
+        cuoi = r"When we subtract, the terms without the radical cancel out, and the difference is $2\cdot %d\sqrt{%d} = %d\sqrt{%d}$. So $m = %d$." % (v, q, kq, q, kq)
+        nhieu = [(v, 84), 2 * n * p ** (n - 1), (2 * u, 84), 2 * v + 2 * q]
+    giai = (r"$\left(%d + \sqrt{%d}\right)^{%d} = %s = %d + %d\sqrt{%d}$." % (p, q, n, _dong_can8(n, p, q), u, v, q)
+            + XD8 + r"Replacing $\sqrt{%d}$ with $-\sqrt{%d}$, the terms with odd powers of $\sqrt{%d}$ change sign: $\left(%d - \sqrt{%d}\right)^{%d} = %d - %d\sqrt{%d}$." % (q, q, q, p, q, n, u, v, q)
+            + XD8 + cuoi)
+    return de, kq, nhieu, giai
+
+
+TONG8_KIEU = [_kieu_tong_hieu, _kieu_can_a_b, _kieu_can_tong_hieu]
+
+
+def L10_C8_B25_VD141_MC_B_01(socau, dang=1):
+    """Tổng, hiệu hai khai triển (x + a)^n và (x - a)^n; biểu thức (p + căn q)^n viết dạng a + b.căn q; ba kiểu bài TONG8_KIEU.
+
+    CLAUDE THEM 01/01/2027 - đối chiếu SGK 8.12, 8.14; SBT 8.27, 8.36, co Lan duyet bang dang.
+    """
+    return _cau8(socau, TONG8_KIEU, dang)
+
+
+def L10_C8_B25_VD141_SA_B_01(socau):
+    """Trả lời ngắn, cùng ba kiểu bài TONG8_KIEU với VD141_MC_B.
+
+    CLAUDE THEM 01/01/2027 - co Lan duyet bang dang.
+    """
+    return _cau8(socau, TONG8_KIEU, 2)
+
+
+# ---------- VD141_C: tính gần đúng bằng các số hạng đầu của khai triển ----------
+def _kieu_gan_dung():
+    n, d, so = random.choice([4, 5]), random.choice([1, 2, 3, 4, 5, -1, -2, -3]), random.choice([2, 3])
+    x = Fraction(d, 100)
+    gt = 1 + n * x + (_C8(n, 2) * x * x if so == 3 else 0)
+    nh = "%s %s" % ("1", ("+ " if d > 0 else "- ") + _tp8(abs(d) / 100))
+    de = (r"Using the first %s of the expansion of $\left(%s\right)^{%d}$, the approximate value obtained for $%s^{%d}$ is" % (r"two terms" if so == 2 else r"three terms", nh, n, _tp8(1 + d / 100), n))
+    ba = r"; $C_{%d}^{2}\cdot %s^{2} = %s$" % (n, _ngt8(x), _tp8(float(_C8(n, 2) * x * x))) if so == 3 else ""
+    giai = (r"The first terms of the expansion are $1$; $C_{%d}^{1}\cdot %s = %s$" % (n, _ngt8(x), _tp8(float(n * x))) + ba + "."
+            + XD8 + r"So $%s^{%d} \approx %s$." % (_tp8(1 + d / 100), n, r"1 %s %s%s = %s" % ("+" if d > 0 else "-", _tp8(abs(float(n * x))), r" + %s" % _tp8(float(_C8(n, 2) * x * x)) if so == 3 else "", _tp8(float(gt)))))
+    sai = [(_tp8(float(1 + x)), 1), (_tp8(float(1 - n * x)), 80), (_tp8(float(1 + n * x + (n * x * x if so == 3 else 0))) if so == 3 else _tp8(float(1 + n * x + x * x)), 1 if so == 3 else 8),
+           (_tp8(float(1 + n * x)), 8) if so == 3 else _tp8(float(1 + (n + 1) * x))]
+    return de, _tp8(float(gt)), sai, giai
+
+
+def _ngt8(x):
+    s = _tp8(float(x))
+    return s if x >= 0 else r"\left(%s\right)" % s
+
+
+def _kieu_sai_so():
+    n, d = random.choice([4, 5]), random.choice([5, 6, 7, 8, 9, 10, 15])
+    x = d / 100
+    gan, dung = 1 + n * x, (1 + x) ** n
+    kq = round(dung - gan + 1e-12, 2)
+    de = (r"Nam uses the first two terms of the expansion of $\left(1 + %s\right)^{%d}$ to approximate $%s^{%d}$. Use a calculator to find the absolute error of this approximation (round to the nearest hundredth)." % (_tp8(x), n, _tp8(1 + x), n))
+    giai = (r"The approximate value is $1 + %d\cdot %s = %s$." % (n, _tp8(x), _tp8(gan))
+            + XD8 + r"Using a calculator, $%s^{%d} \approx %s$." % (_tp8(1 + x), n, _tp8(dung, 4))
+            + XD8 + r"The absolute error is $\left|%s - %s\right| \approx %s$." % (_tp8(dung, 4), _tp8(gan), _tp8(kq, 2)))
+    return de, _tp8(kq, 2), [(_tp8(dung, 2), 84), (_tp8(gan, 2), 84), (_tp8(n * x, 2), 84), _tp8(kq + 0.01, 2), _tp8(kq + 0.02, 2)], giai
+
+
+TANG8 = [
+    (r"The population of a province is now $%d$ thousand people. Suppose that each year the population increases by $%s\%%$ compared with the previous year. Using the first two terms of the expansion of $\left(1 + %s\right)^{%d}$, estimate the population of the province after $%d$ years (in thousands of people).", r"thousand people", 1, 5),
+    (r"Mr. Hoa deposits $%d$ million dong in a bank at an interest rate of $%s\%%$ per year, and the interest of each year is added to the principal. Using the first two terms of the expansion of $\left(1 + %s\right)^{%d}$, estimate the amount Mr. Hoa has after $%d$ years (in millions of dong).", r"million dong", 8, 14),
+    (r"A planted forest now has $%d$ thousand trees. Suppose that each year the number of trees increases by $%s\%%$ compared with the previous year. Using the first two terms of the expansion of $\left(1 + %s\right)^{%d}$, estimate the number of trees in the forest after $%d$ years (in thousands of trees).", r"thousand trees", 4, 12),
+]
+
+
+def _so_tang8(tu, den):
+    """(số ban đầu, phần trăm tăng, số năm) để kết quả ước tính là số nguyên; mức tăng từ tu/2 đến den/2 (%)."""
+    while True:
+        P, r2, n = random.randint(2, 18) * 50, random.randint(tu, den), random.choice([4, 5])      # r = r2 / 2 (%)
+        if P * n * r2 % 200 == 0:
+            return P, r2, n
+
+
+def _kieu_tang_truong(mau):
+    de, dv, tu, den = mau
+    P, r2, n = _so_tang8(tu, den)
+    r, tang = r2 / 2, P * n * r2 // 200
+    x = _tp8(r / 100)
+    mot = P * (200 + r2) / 200
+    giai = (r"Each year the quantity is multiplied by $1 + %s$, so after $%d$ years it is $%d\cdot \left(1 + %s\right)^{%d}$ (%s)." % (x, n, P, x, n, dv)
+            + XD8 + r"Using the first two terms: $\left(1 + %s\right)^{%d} \approx 1 + %d\cdot %s = %s$." % (x, n, n, x, _tp8(1 + n * r / 100))
+            + XD8 + r"The estimate is $%d\cdot %s = %d$ (%s)." % (P, _tp8(1 + n * r / 100), P + tang, dv))
+    return (de % (P, _tp8(r), x, n, n), "%d" % (P + tang),
+            [(_tp8(mot), 1), ("%d" % tang, 84), ("%d" % (P - tang), 80), "%d" % (P + 2 * tang), "%d" % (P + tang + 5)], giai)
+
+
+def _cac_kieu_vd141_c():
+    return [_kieu_gan_dung, _kieu_sai_so] + [lambda m=m: _kieu_tang_truong(m) for m in TANG8]
+
+
+def L10_C8_B25_VD141_MC_C_01(socau, dang=1):
+    """Dùng các số hạng đầu của khai triển để tính gần đúng, tìm sai số tuyệt đối, ước tính dân số, tiền gửi; năm kiểu bài.
+
+    CLAUDE THEM 01/01/2027 - đối chiếu SGK Bài 25 (Vận dụng), 8.15, 8.16; SBT 8.15, co Lan duyet bang dang.
+    """
+    return _cau8t(socau, _cac_kieu_vd141_c(), dang)
+
+
+def L10_C8_B25_VD141_SA_C_01(socau):
+    """Trả lời ngắn, cùng các kiểu bài với VD141_MC_C.
+
+    CLAUDE THEM 01/01/2027 - co Lan duyet bang dang.
+    """
+    return _cau8t(socau, _cac_kieu_vd141_c(), 2)
+
+
+def L10_C8_B25_VD141_TL_A_02(socau, dong=1):
+    """Tự luận: tính gần đúng bằng hai số hạng đầu rồi tìm sai số tuyệt đối; hoặc lập công thức sau n năm rồi ước tính.
+
+    CLAUDE THEM 01/01/2027 - đối chiếu SGK 8.15, 8.16, co Lan duyet bang dang.
+    """
+    xoay, da_co, cauTN = _xoay8(4), set(), ""
+    while len(da_co) < socau:
+        k = next(xoay)
+        if k == 3:
+            n, d = random.choice([4, 5]), random.randint(2, 9)
+            x = d / 100
+            gan, dung = 1 + n * x, (1 + x) ** n
+            debai = r"Consider the binomial expansion of $\left(1 + %s\right)^{%d}$." % (_tp8(x), n)
+            y1 = (r"Use the first two terms of the expansion to find an approximate value of $%s^{%d}$." % (_tp8(1 + x), n), _tp8(gan),
+                  r"The first two terms are $C_{%d}^{0} = 1$ and $C_{%d}^{1}\cdot %s = %s$." % (n, n, _tp8(x), _tp8(n * x))
+                  + XD8 + r"So $%s^{%d} \approx 1 + %s = %s$." % (_tp8(1 + x), n, _tp8(n * x), _tp8(gan)))
+            y2 = (r"Use a calculator to compute $%s^{%d}$, then find the absolute error of the approximate value in part a) (round to the nearest thousandth)." % (_tp8(1 + x), n),
+                  _tp8(dung - gan, 3),
+                  r"We have $%s^{%d} \approx %s$." % (_tp8(1 + x), n, _tp8(dung, 5))
+                  + XD8 + r"The absolute error is $\left|%s - %s\right| \approx %s$." % (_tp8(dung, 5), _tp8(gan), _tp8(dung - gan, 3)))
+        else:
+            dan, dv, dl, tu, den = [
+                (r"The population of a city is now $%d$ thousand people. Suppose that each year the population increases by $%s\%%$ compared with the previous year.", r"thousand people", r"the population of the city", 1, 5),
+                (r"Ms. Hoa has a savings deposit of $%d$ million dong at an interest rate of $%s\%%$ per year, and the interest of each year is added to the principal.", r"million dong", r"the amount Ms. Hoa has", 8, 14),
+                (r"A farm now has $%d$ thousand fish. Suppose that each year the number of fish increases by $%s\%%$ compared with the previous year.", r"thousand fish", r"the number of fish on the farm", 4, 12)][k]
+            P, r2, n = _so_tang8(tu, den)
+            r, kq = r2 / 2, P + P * n * r2 // 200
+            x = _tp8(r / 100)
+            debai = dan % (P, _tp8(r))
+            y1 = (r"Write an expression for %s after $%d$ years (unit: %s)." % (dl, n, dv), r"%d\cdot \left(1 + %s\right)^{%d}" % (P, x, n),
+                  r"After $1$ year, the quantity is $%d + %d\cdot %s = %d\cdot \left(1 + %s\right)$." % (P, P, x, P, x)
+                  + XD8 + r"Each year the quantity is multiplied by $1 + %s$, so after $%d$ years it is $%d\cdot \left(1 + %s\right)^{%d}$." % (x, n, P, x, n))
+            y2 = (r"Using the first two terms of the expansion of $\left(1 + %s\right)^{%d}$, estimate %s after $%d$ years (unit: %s)." % (x, n, dl, n, dv), "%d" % kq,
+                  r"$\left(1 + %s\right)^{%d} \approx 1 + %d\cdot %s = %s$." % (x, n, n, x, _tp8(1 + n * r / 100))
+                  + XD8 + r"The estimated quantity is $%d\cdot %s = %d$ (%s)." % (P, _tp8(1 + n * r / 100), kq, dv))
+        if debai in da_co:
+            continue
+        da_co.add(debai)
+        cauTN += TL_answer_text(debai, [y1, y2], 0, 0, dong)
+    return cauTN
+
+
+# ---------- VD141_A_02, _03 ----------
+def _mu8(c, k):
+    """Nhân tử c^k trong công thức hệ số; bỏ hẳn khi c = 1."""
+    return "" if c == 1 else r"\cdot %s" % _ng8(c) + ("" if k == 1 else "^{%s}" % k)
+
+
+def _kieu_khong_chua_x():
+    # (x^p + c/x^q)^n: số hạng thứ k có số mũ p(n-k) - qk = 0
+    p, q, n, k = random.choice([(1, 1, 4, 2), (2, 2, 4, 2), (3, 1, 4, 3), (1, 3, 4, 1), (4, 1, 5, 4), (1, 4, 5, 1), (2, 3, 5, 2), (3, 2, 5, 3)])
+    c = random.choice([1, 2, 3, 4, -1, -2, -3])
+    kq = _C8(n, k) * c ** k
+    nh = r"\left(%s %s \dfrac{%d}{%s}\right)^{%d}" % (_luy8(p), "+" if c > 0 else "-", abs(c), _luy8(q), n)
+    de = r"Find the term that does not contain $x$ in the expansion of $%s$ ($x \neq 0$)." % nh
+    giai = (r"The terms of the expansion have the form $C_{%d}^{k}\left(%s\right)^{%d-k}\left(\dfrac{%d}{%s}\right)^{k}$; the exponent of $x$ is $%s(%d-k) - %sk$." % (n, _luy8(p), n, c, _luy8(q), "" if p == 1 else p, n, "" if q == 1 else q)
+            + XD8 + r"For the term that does not contain $x$, $%s(%d-k) - %sk = 0$, that is, $k = %d$." % ("" if p == 1 else p, n, "" if q == 1 else q, k)
+            + XD8 + r"The required term is $C_{%d}^{%d}%s = %d$." % (n, k, _mu8(c, k), kq))
+    return de, kq, [(_C8(n, k), 1), (c ** k, 1), (-kq, 80), (_C8(n, k) * c, 8), (c ** n, 8)], giai
+
+
+def _kieu_he_so_phan_thuc():
+    n = random.choice([4, 5])
+    c, k = random.choice([1, 2, 3, -1, -2, -3]), random.randint(1, (n - 1) // 2)
+    m = n - 2 * k
+    kq = _C8(n, k) * c ** k
+    de = r"Find the coefficient of $%s$ in the expansion of $\left(x %s \dfrac{%d}{x}\right)^{%d}$ ($x \neq 0$)." % (_luy8(m), "+" if c > 0 else "-", abs(c), n)
+    giai = (r"The terms of the expansion have the form $C_{%d}^{k}\,x^{%d-k}\left(\dfrac{%d}{x}\right)^{k} = C_{%d}^{k}%s\cdot x^{%d-2k}$." % (n, n, c, n, _mu8(c, "k"), n)
+            + XD8 + r"For the term containing $%s$, $%d - 2k = %d$, that is, $k = %d$." % (_luy8(m), n, m, k)
+            + XD8 + r"The required coefficient is $C_{%d}^{%d}%s = %d$." % (n, k, _mu8(c, k), kq))
+    return de, kq, [(_C8(n, k), 1), (-kq, 80), (_C8(n, m) * c ** m, 8), (c ** k, 1)], giai
+
+
+def _kieu_tim_t():
+    p, q, n, k = random.choice([(3, 1, 4, 3), (1, 3, 4, 1), (4, 1, 5, 4), (2, 3, 5, 2), (3, 2, 5, 3), (1, 1, 4, 2)])
+    t = random.randint(2, 5)
+    c = _C8(n, k)
+    de = (r"Let $t$ be a positive real number. Given that the term that does not contain $x$ in the expansion of $\left(%s + \dfrac{t}{%s}\right)^{%d}$ ($x \neq 0$) is $%d$. Find $t$." % (_luy8(p), _luy8(q), n, c * t ** k))
+    giai = (r"In term number $k + 1$ of the expansion, the exponent of $x$ is $%s(%d-k) - %sk$, which is $0$ when $k = %d$." % ("" if p == 1 else p, n, "" if q == 1 else q, k)
+            + XD8 + r"The term that does not contain $x$ is $C_{%d}^{%d}%s = %d%s$." % (n, k, _luy8(k, "t"), c, _luy8(k, "t"))
+            + XD8 + r"We have $%d%s = %d$, so $%s = %d$" % (c, _luy8(k, "t"), c * t ** k, _luy8(k, "t"), t ** k) + (r". Since $t > 0$, $t = %d$." % t if k > 1 else "."))
+    return de, t, [(t ** k, 8), (c, 1), t + 1, t - 1, t + 2], giai
+
+
+PHAN8_KIEU = [_kieu_khong_chua_x, _kieu_he_so_phan_thuc, _kieu_tim_t]
+
+
+def L10_C8_B25_VD141_MC_A_02(socau, dang=1):
+    """Số hạng không chứa x, hệ số của x^m trong khai triển (x^p + c/x^q)^n; tìm tham số; ba kiểu bài PHAN8_KIEU.
+
+    CLAUDE THEM 01/01/2027 - đối chiếu SBT 8.16, 8.17, 8.37, co Lan duyet bang dang.
+    """
+    return _cau8(socau, PHAN8_KIEU, dang)
+
+
+def L10_C8_B25_VD141_SA_A_02(socau):
+    """Trả lời ngắn, cùng ba kiểu bài PHAN8_KIEU với VD141_MC_A_02.
+
+    CLAUDE THEM 01/01/2027 - co Lan duyet bang dang.
+    """
+    return _cau8(socau, PHAN8_KIEU, 2)
+
+
+THU8 = {2: r"second", 3: r"third", 4: r"fourth"}
+
+
+def _bo_cd8():
+    while True:
+        c, d, n = random.choice([1, 2, 3, 4, 5, -1, -2, -3]), random.choice([1, 2, 3, 4, 5]), random.choice([4, 5])
+        if abs(c) != d:
+            return c, d, n
+
+
+def _kieu_so_hang_thu():
+    c, d, n = _bo_cd8()                                        # (dx + c)^n
+    t, tang = random.choice([2, 3, 4]), random.choice([True, False])
+    h = _hs8(c, d, n)
+    k = t - 1 if tang else n - t + 1                            # số mũ của x
+    kq = h[k]
+    nh = r"\left(%sx %s %d\right)^{%d}" % ("" if d == 1 else d, "+" if c > 0 else "-", abs(c), n)
+    de = (r"Arrange the terms of the expansion of $%s$ in \textbf{%s} powers of $x$. The coefficient of the %s term is" % (nh, r"increasing" if tang else r"decreasing", THU8[t]))
+    giai = (r"In %s powers of $x$, the %s term is the term containing $%s$." % (r"increasing" if tang else r"decreasing", THU8[t], _luy8(k))
+            + XD8 + r"The coefficient of this term is $C_{%d}^{%d}\cdot %d^{%d}\cdot %s^{%d} = %d$." % (n, k, d, k, _ng8(c), n - k, kq))
+    return de, kq, [(h[n - k], 8), (h[min(k + 1, n)], 8), (_C8(n, k), 1), (-kq, 80), h[max(k - 1, 0)]], giai
+
+
+def _kieu_so_sanh_he_so():
+    c, d, n = _bo_cd8()
+    c = abs(c)
+    h = _hs8(c, d, n)
+    while True:
+        i, j = random.sample(range(1, n + 1), 2)
+        if h[i] != h[j]:
+            break
+    if h[i] < h[j]:
+        i, j = j, i
+    de = (r"In the binomial expansion of $\left(%sx + %d\right)^{%d}$, by how much is the coefficient of $%s$ greater than the coefficient of $%s$?" % ("" if d == 1 else d, c, n, _luy8(i), _luy8(j)))
+    giai = (r"The coefficient of $%s$ is $C_{%d}^{%d}\cdot %d^{%d}\cdot %d^{%d} = %d$." % (_luy8(i), n, i, d, i, c, n - i, h[i])
+            + XD8 + r"The coefficient of $%s$ is $C_{%d}^{%d}\cdot %d^{%d}\cdot %d^{%d} = %d$." % (_luy8(j), n, j, d, j, c, n - j, h[j])
+            + XD8 + r"The difference of the two coefficients is $%d - %d = %d$." % (h[i], h[j], h[i] - h[j]))
+    return de, h[i] - h[j], [(h[i] + h[j], 80), (h[i], 84), (h[j], 84), (abs(_C8(n, i) - _C8(n, j)), 1)], giai
+
+
+def _kieu_he_so_lon_nhat():
+    c, d, n = _bo_cd8()
+    c = abs(c)
+    h = _hs8(c, d, n)
+    kq = max(h)
+    de = r"In the binomial expansion of $\left(%sx + %d\right)^{%d}$, what is the greatest coefficient?" % ("" if d == 1 else d, c, n)
+    giai = (r"The coefficients of the expansion, in increasing powers of $x$, are $%s$, respectively." % "$; $".join("%d" % v for v in h)
+            + XD8 + r"The greatest coefficient is $%d$." % kq)
+    con = sorted(set(h) - {kq}, reverse=True)
+    return de, kq, [(con[0], 8), (max(_C8(n, t) for t in range(n + 1)), 1), (max(c, d) ** n, 1), con[1]], giai
+
+
+THU8_KIEU = [_kieu_so_hang_thu, _kieu_so_sanh_he_so, _kieu_he_so_lon_nhat]
+
+
+def L10_C8_B25_VD141_MC_A_03(socau, dang=1):
+    """Hệ số của số hạng thứ k, so sánh hai hệ số, hệ số lớn nhất trong khai triển; ba kiểu bài THU8_KIEU.
+
+    CLAUDE THEM 01/01/2027 - đối chiếu SGK 8.26, SBT 8.14, co Lan duyet bang dang.
+    """
+    return _cau8(socau, THU8_KIEU, dang)
+
+
+def L10_C8_B25_VD141_SA_A_03(socau):
+    """Trả lời ngắn, cùng ba kiểu bài THU8_KIEU với VD141_MC_A_03.
+
+    CLAUDE THEM 01/01/2027 - co Lan duyet bang dang.
+    """
+    return _cau8(socau, THU8_KIEU, 2)
+
+
+# ---------- Tự luận hai đơn vị kiến thức: VD130 và VD138 ----------
+TL8_LOP = [
+    (r"The school team for an academic competition has $%d$ boys and $%d$ girls.", r"boys", r"girls", r"students", r"of the same gender"),
+    (r"A store has $%d$ pots of orchids and $%d$ pots of daisies, all different from each other.", r"pots of orchids", r"pots of daisies", r"pots of flowers", r"of the same kind of flower"),
+    (r"A question bank has $%d$ algebra questions and $%d$ geometry questions, all different from each other.", r"algebra questions", r"geometry questions", r"questions", r"on the same topic"),
+]
+
+
+def L10_C8_VD130_VD138_TL_A_01(socau, dong=1):
+    """Tự luận hai đơn vị: a) quy tắc cộng, quy tắc nhân (chọn hai phần tử cùng loại, khác loại); b) tổ hợp có điều kiện.
+
+    CLAUDE THEM 01/01/2027 - co Lan duyet bang dang.
+    """
+    xoay, da_co, cauTN = _xoay8(len(TL8_LOP)), set(), ""
+    while len(da_co) < socau:
+        mau, x, y, ten, cung = TL8_LOP[next(xoay)]
+        a, b = random.sample(range(5, 11), 2)
+        debai = mau % (a, b)
+        if debai in da_co:
+            continue
+        da_co.add(debai)
+        if random.random() < 0.5:
+            v = a * b
+            y1 = (r"Use the multiplication rule to find the number of ways to choose $2$ %s consisting of $1$ of the %s and $1$ of the %s." % (ten, x, y), "%d" % v,
+                  r"Choosing $1$ of the %s: $%d$ ways; choosing $1$ of the %s: $%d$ ways." % (x, a, y, b) + XD8 + r"By the multiplication rule, the number of ways to choose is $%d\cdot %d = %d$." % (a, b, v))
+        else:
+            p, q = a * (a - 1), b * (b - 1)
+            v = p + q
+            y1 = (r"Choose $2$ %s %s, one after the other (the order matters). Use the addition rule and the multiplication rule to find the number of ways." % (ten, cung), "%d" % v,
+                  r"$\bullet$ Both are %s: $%d\cdot %d = %d$ ways." % (x, a, a - 1, p)
+                  + XD8 + r"$\bullet$ Both are %s: $%d\cdot %d = %d$ ways." % (y, b, b - 1, q)
+                  + XD8 + r"By the addition rule, the number of ways to choose is $%d + %d = %d$." % (p, q, v))
+        if random.random() < 0.5:
+            s2, s3 = _C8(b, 2) * _C8(a, 1), _C8(b, 3)
+            w = s2 + s3
+            y2 = (r"Choose $3$ %s at the same time. How many choices have at least $2$ %s?" % (ten, y), "%d" % w,
+                  r"$\bullet$ $2$ of the %s and $1$ of the %s: $C_{%d}^{2}\cdot %d = %d$ ways." % (y, x, b, a, s2)
+                  + XD8 + r"$\bullet$ $3$ %s: $C_{%d}^{3} = %d$ ways." % (y, b, s3)
+                  + XD8 + r"Hence the number of ways to choose is $%d + %d = %d$." % (s2, s3, w))
+        else:
+            t, u, z = _C8(a + b, 4), _C8(a, 4), _C8(b, 4)
+            w = t - u - z
+            y2 = (r"Choose $4$ %s at the same time. How many choices include both kinds?" % ten, "%d" % w,
+                  r"Choose any $4$ %s: $C_{%d}^{4} = %d$ ways." % (ten, a + b, t)
+                  + XD8 + r"Only %s: $C_{%d}^{4} = %d$ ways; only %s: $C_{%d}^{4} = %d$ ways." % (x, a, u, y, b, z)
+                  + XD8 + r"So the number of ways to choose is $%d - %d - %d = %d$." % (t, u, z, w))
+        cauTN += TL_answer_text(debai, [y1, y2], 0, 0, dong)
+    return cauTN
+
+
+def L10_C8_VD130_VD138_TL_A_02(socau, dong=1):
+    """Tự luận hai đơn vị: a) lập số có điều kiện bằng quy tắc nhân, quy tắc cộng; b) lập số dùng chỉnh hợp, tổ hợp.
+
+    CLAUDE THEM 01/01/2027 - co Lan duyet bang dang.
+    """
+    da_co, cauTN = set(), ""
+    while len(da_co) < socau:
+        tap = [0] + sorted(random.sample(range(1, 10), random.randint(4, 6)))
+        ch, le = [x for x in tap if x % 2 == 0 and x], [x for x in tap if x % 2]
+        debai = r"Let $X = \{%s\}$ be a set." % "; ".join("%d" % x for x in tap)
+        if debai in da_co or not ch or not le:
+            continue
+        da_co.add(debai)
+        m = len(tap)                                            # kể cả chữ số 0
+        if random.random() < 0.5:
+            p, q = (m - 1) * (m - 2), len(ch) * (m - 2) ** 2
+            v = p + q
+            y1 = (r"From the digits in $X$, how many even natural numbers with three different digits can be formed?", "%d" % v,
+                  r"$\bullet$ The units digit is $0$: $%d$ ways for the hundreds digit and $%d$ ways for the tens digit, which gives $%d\cdot %d = %d$ numbers." % (m - 1, m - 2, m - 1, m - 2, p)
+                  + XD8 + r"$\bullet$ The units digit is even and not $0$: $%d$ ways; the hundreds digit is not $0$ and different from the units digit: $%d$ ways; the tens digit: $%d$ ways, which gives $%d\cdot %d\cdot %d = %d$ numbers."
+                  % (len(ch), m - 2, m - 2, len(ch), m - 2, m - 2, q)
+                  + XD8 + r"By the addition rule, there are $%d + %d = %d$ numbers." % (p, q, v))
+        else:
+            v = len(le) * (m - 2) ** 2
+            y1 = (r"From the digits in $X$, how many odd natural numbers with three different digits can be formed?", "%d" % v,
+                  r"The units digit is odd: $%d$ ways." % len(le)
+                  + XD8 + r"The hundreds digit is not $0$ and different from the units digit: $%d$ ways. The tens digit is different from the two chosen digits: $%d$ ways." % (m - 2, m - 2)
+                  + XD8 + r"By the multiplication rule, there are $%d\cdot %d\cdot %d = %d$ numbers." % (len(le), m - 2, m - 2, v))
+        if random.random() < 0.5:
+            w = _C8(m - 1, 3)
+            y2 = (r"From the digits in $X$, how many three-digit natural numbers can be formed with digits in increasing order from left to right?", "%d" % w,
+                  r"The first digit is not $0$ and the digits are increasing, so the digit $0$ does not appear."
+                  + XD8 + r"Each choice of $3$ of the $%d$ digits different from $0$ gives exactly one suitable number." % (m - 1)
+                  + XD8 + r"So there are $C_{%d}^{3} = %d$ numbers." % (m - 1, w))
+        else:
+            t, u = _A8(m, 4), _A8(m - 1, 3)
+            w = t - u
+            y2 = (r"From the digits in $X$, how many natural numbers with four different digits can be formed?", "%d" % w,
+                  r"The number of ways to arrange $4$ of the $%d$ digits in a sequence is $A_{%d}^{4} = %d$." % (m, m, t)
+                  + XD8 + r"Sequences starting with $0$: arrange $3$ of the $%d$ digits different from $0$ in the last three positions, which gives $A_{%d}^{3} = %d$ sequences." % (m - 1, m - 1, u)
+                  + XD8 + r"So there are $%d - %d = %d$ numbers." % (t, u, w))
+        cauTN += TL_answer_text(debai, [y1, y2], 0, 0, dong)
+    return cauTN
+
+
+# ---------- Câu Đúng/Sai: lập số tự nhiên từ các chữ số 1; 2; ...; n ----------
+def L10_C8_TF_C_01(socau, socot=1):
+    """Đúng/Sai - lập số tự nhiên từ các chữ số 1; 2; ...; n. Mỗi ý ít nhất 4 phát biểu đúng, 4 phát biểu sai, mức độ tăng dần.
+
+    CLAUDE THEM 01/01/2027 - co Lan duyet bang dang.
+    """
+    C, A = _C8, _A8
+    da_co, cauTF = set(), ""
+    while len(da_co) < socau:
+        n = random.randint(5, 9)
+        debai = mot_cach8(r"Let $X = \{1; 2; \ldots; %d\}$ be a set. Consider the natural numbers formed from the digits in $X$. || From the digits $1$; $2$; $\ldots$; $%d$, natural numbers are formed. || Ha forms natural numbers whose digits are all taken from the set $X = \{1; 2; \ldots; %d\}$.") % n
+        if debai in da_co and len(da_co) < 15:
+            continue
+        ch, le = n // 2, n - n // 2
+        ba = A(n, 3)
+        c3 = 6 * sum(1 for t in itertools.combinations(range(1, n + 1), 3) if sum(t) % 3 == 0)
+        bo3, tat3 = c3 // 6, n ** 3
+        k = random.choice([x for x in range(1, n + 1) if x != 5])
+        try:
+            ds_abcd = [
+                _y8([
+                    (r"The number of numbers with $%d$ different digits is $%%s$" % n, "%d!" % n, [("%d^{2}" % n, 2), (r"%d^{%d}" % (n, n), 2)],
+                     r"Each number is an arrangement of all $%d$ digits, so there are $%d!$ numbers." % (n, n), "L10_C8_B24_NB131"),
+                    (r"The number of numbers with three different digits is $%s$", "A_{%d}^{3}" % n, [("C_{%d}^{3}" % n, 1), ("3!", 2)],
+                     r"Each number is a choice of $3$ of the $%d$ digits where the order matters, so there are $A_{%d}^{3}$ numbers." % (n, n), "L10_C8_B24_NB132"),
+                    (r"The number of numbers with two different digits is $%s$", "A_{%d}^{2}" % n, [("C_{%d}^{2}" % n, 1), ("2!", 2)],
+                     r"Each number is a choice of $2$ of the $%d$ digits where the order matters, so there are $A_{%d}^{2}$ numbers." % (n, n), "L10_C8_B24_NB132"),
+                    (r"The number of subsets with $3$ digits of the set of given digits is $%s$", "C_{%d}^{3}" % n, [("A_{%d}^{3}" % n, 1), ("3!", 2)],
+                     r"The order does not matter in a subset, so the number of subsets with $3$ elements is $C_{%d}^{3}$." % n, "L10_C8_B24_NB133"),
+                    (r"The number of three-digit numbers (digits may be repeated) is $%s$", "%d^{3}" % n, [(r"3\cdot %d" % n, 1), (r"3^{%d}" % n, 1)],
+                     r"Each digit can be chosen in $%d$ ways, so by the multiplication rule there are $%d^{3}$ numbers." % (n, n), "L10_C8_B23_NB126"),
+                ]),
+                _y8([
+                    (r"There are $%s$ numbers with three different digits", ba, [(C(n, 3), 1), (tat3, 3)], r"The number of such numbers is $A_{%d}^{3} = %d\cdot %d\cdot %d = %d$." % (n, n, n - 1, n - 2, ba), "L10_C8_B24_TH138"),
+                    (r"There are $%s$ numbers with two different digits", A(n, 2), [(C(n, 2), 1), (n * n, 3)], r"The number of such numbers is $A_{%d}^{2} = %d\cdot %d = %d$." % (n, n, n - 1, A(n, 2)), "L10_C8_B24_TH138"),
+                    (r"There are $%s$ three-digit numbers (digits may be repeated)", tat3, [(ba, 8), (3 * n, 4)], r"By the multiplication rule, there are $%d^{3} = %d$ numbers." % (n, tat3), "L10_C8_B24_TH138"),
+                    (r"There are $%s$ ways to choose $3$ different digits (order does not matter) from the given digits", C(n, 3), [(ba, 2), (3 * n, 4)], r"The number of ways to choose is $C_{%d}^{3} = %d$." % (n, C(n, 3)), "L10_C8_B24_TH138"),
+                ]),
+                _y8([
+                    (r"There are $%s$ even numbers with three different digits", ch * A(n - 1, 2), [(ch * n * n, 3), (ba, 8), (ch + A(n - 1, 2), 7)],
+                     r"Even units digit: $%d$ ways; the other two digits: $A_{%d}^{2} = %d$ ways. There are $%d\cdot %d = %d$ numbers." % (ch, n - 1, A(n - 1, 2), ch, A(n - 1, 2), ch * A(n - 1, 2)), "L10_C8_B24_VD138"),
+                    (r"There are $%s$ odd numbers with three different digits", le * A(n - 1, 2), [(le * n * n, 3), (ba, 8), (le + A(n - 1, 2), 7)],
+                     r"Odd units digit: $%d$ ways; the other two digits: $A_{%d}^{2} = %d$ ways. There are $%d\cdot %d = %d$ numbers." % (le, n - 1, A(n - 1, 2), le, A(n - 1, 2), le * A(n - 1, 2)), "L10_C8_B24_VD138"),
+                    (r"There are $%s$ numbers divisible by $5$ with three different digits", A(n - 1, 2), [(C(n - 1, 2), 1), (n * n, 3), (2 * A(n - 1, 2), 9)],
+                     r"The units digit must be $5$; the other two digits: $A_{%d}^{2} = %d$ ways." % (n - 1, A(n - 1, 2)), "L10_C8_B24_VD138"),
+                    (r"There are $%%s$ numbers with three different digits that contain the digit $%d$" % k, 3 * A(n - 1, 2), [(A(n - 1, 2), 9), (3 * C(n - 1, 2), 1), (ba, 8)],
+                     r"The digit $%d$ can take any of $3$ positions; the other two positions: $A_{%d}^{2} = %d$ ways. There are $3\cdot %d = %d$ numbers." % (k, n - 1, A(n - 1, 2), A(n - 1, 2), 3 * A(n - 1, 2)), "L10_C8_B24_VD138"),
+                ]),
+                _y8([
+                    (r"There are $%s$ three-digit numbers with at least two equal digits", tat3 - ba, [(ba, 11), (3 * n * (n - 1), 9), (tat3, 8)],
+                     r"From all $%d^{3} = %d$ three-digit numbers, subtract the $A_{%d}^{3} = %d$ numbers with different digits; $%d$ numbers remain." % (n, tat3, n, ba, tat3 - ba), "L10_C8_B24_VDC138"),
+                    (r"There are $%s$ numbers divisible by $3$ with three different digits", c3, [(bo3, 21), (ba, 8), (ba - c3, 11)],
+                     r"There are $%d$ sets of three different digits whose sum is divisible by $3$; each set gives $3! = 6$ numbers, so there are $%d\cdot 6 = %d$ numbers." % (bo3, bo3, c3), "L10_C8_B24_VDC138"),
+                    (r"There are $%s$ three-digit numbers with digits in increasing order from left to right", C(n, 3), [(ba, 2), (tat3, 3), (6 * C(n, 3) // 2, 9)],
+                     r"Each choice of $3$ digits has exactly one increasing arrangement, so there are $C_{%d}^{3} = %d$ numbers." % (n, C(n, 3)), "L10_C8_B24_VDC138"),
+                    (r"There are $%%s$ numbers with $%d$ different digits in which the digits $1$ and $2$ are next to each other" % n, 2 * _hv(n - 1), [(_hv(n - 1), 5), (_hv(n), 8), (2 * _hv(n - 2), 24)],
+                     r"Consider the digits $1$ and $2$ as one block; $%d$ objects can be arranged in $%d!$ ways, and there are $2$ arrangements within the block, so there are $2\cdot %d! = %d$ numbers." % (n - 1, n - 1, n - 1, 2 * _hv(n - 1)), "L10_C8_B24_VDC138"),
+                ]),
+            ]
+        except _Lai8:
+            continue
+        da_co.add(debai if debai not in da_co else debai + str(len(da_co)))
+        cauTF += TF_baitoan_du(debai, ds_abcd, 0, 0, socot)
+    return cauTF
 
 
 # ----------------------------------------------------------------------

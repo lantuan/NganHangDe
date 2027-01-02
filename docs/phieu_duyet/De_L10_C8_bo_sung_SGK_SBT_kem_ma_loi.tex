@@ -1,0 +1,702 @@
+\documentclass[12pt,a4paper,oneside]{book}
+\usepackage{amsmath, amssymb, fancyhdr, wasysym}
+\usepackage{tkz-euclide,tikz-3dplot, tikz,tkz-tab}
+\usepackage[many]{tcolorbox}
+\usepackage{pgf}
+\usetikzlibrary{shapes.geometric,arrows,snakes,calc,intersections,angles}
+\usepackage[tikz]{bclogo}
+\usepackage{pgfplots}
+\usepgfplotslibrary{fillbetween}
+\usetikzlibrary{patterns}
+\pgfplotsset{compat=1.9}
+\usepackage[top=1cm, bottom=1.5cm, left=1cm, right=1cm]{geometry}
+\usepackage[hidelinks,unicode]{hyperref}
+% Dau phay thap phan kieu Viet Nam: $0,7$ in ra "0,7" chu khong
+% phai "0, 7". Goi icomma thuoc bo 'was' cua TeX Live.
+% Boc trong IfFileExists de neu may nao thieu goi thi van dich duoc.
+\IfFileExists{icomma.sty}{\usepackage{icomma}}{}
+\usepackage{esvect}
+\def\vec{\vv}
+\def\overrightarrow{\vv}
+
+\usepackage{esvect,pgfplots,mathrsfs,tkz-euclide}
+
+%Lenh cua goi mathrsfs
+\DeclareSymbolFont{rsfs}{U}{rsfs}{m}{n}
+\DeclareSymbolFontAlphabet{\mathscr}{rsfs}
+%Lenh cung
+\DeclareSymbolFont{largesymbols}{OMX}{yhex}{m}{n}
+\DeclareMathAccent{\wideparen}{\mathord}{largesymbols}{"F3}
+%Lenh song song
+\DeclareSymbolFont{symbolsC}{U}{txsyc}{m}{n}
+\DeclareMathSymbol{\varparallel}{\mathrel}{symbolsC}{9}
+\DeclareMathSymbol{\parallel}{\mathrel}{symbolsC}{9}
+%He hoac, he va
+\newcommand{\hoac}[1]{
+\left[\begin{aligned}#1\end{aligned}\right.}
+\newcommand{\heva}[1]{
+\left\{\begin{aligned}#1\end{aligned}\right.}
+%Gian dong
+\renewcommand{\baselinestretch}{1.4}
+%Goi ex_test - option truyen dong theo yeu cau (dethi | loigiai)
+\usepackage[loigiai]{ex_test}
+
+% Cau TU LUAN khong duoc co o dien dap an.
+% ex_test dinh nghia \SA[n]{dapan} = \shortans[n]{dapan}, tuc la ve ra
+% day o vuong "KQ: []{}[][]" - thu do chi danh cho cau TRA LOI NGAN.
+% Nhung TL_answer_const / TL_answer_text trong data/python_bank/math_type.py
+% lai gan \SA[4]{...} vao sau moi y cua cau tu luan, nen cau tu luan cung
+% moc ra cai o ay (co Lan bao 29/09/2026). Hoc sinh lam tu luan tren giay,
+% khong dien vao o; hon nua dap an tu luan hay la chu ("Dung", "Sai", mot
+% tap hop) ma o vuong thi chi vua may chu so - nhin rat sai.
+% KHONG sua math_type.py (quy tac cua co Lan). Chi can o DAY bao LaTeX
+% nuot lenh \SA di la xong, ca de lan ban co loi giai:
+%   - \shortans van nguyen ven -> PHAN III (tra loi ngan) van co o nhu cu.
+%   - Chuoi "\SA[4]{...}" van con trong tep .tex nen web va bo cham bai
+%     (app/services/answer_parser_service.py) van doc duoc dap an.
+% Dap an tu luan van hien day du trong phan \loigiai.
+\renewcommand{\SA}[2][]{}
+
+% Cac y cua cau TU LUAN phai la a), b), c)... (co Lan chot 29/09/2026).
+% TL_answer_const / TL_answer_text (math_type.py - KHONG sua) viet
+% \begin{listEX}[dong]; trong ex_test.sty so 1 o day lai nghia la "danh so
+% 1, 2, 3" (dong=1 -> "1", "2") con so khac la so COT voi nhan a). Hai y
+% nghia chong nhau nen tu luan 1 cot bi danh so 1, 2. Dinh nghia lai: doi
+% so dau = so cot, nhan luon la a), b) in dam. listEX chi co math_type
+% dung (cau tu luan + loi giai cua no) nen khong anh huong cau khac.
+\RenewDocumentEnvironment{listEX}{ O{1} O{} }{\GiamKhoangTrangThua\begin{taskEX}[counter-format=tsk[a]), label-bold](#1)}{\end{taskEX}}
+
+\newcommand{\hetde}{\centerline{\rule[0.5ex]{2cm}{1pt} HẾT \rule[0.5ex]{2cm}{1pt}}}
+
+%Tieu de - ban rut gon cho web tu dong sinh de
+%#1: tong so trang | #2: tieu de rieng | #3: lop
+\newcommand{\tieude}[3]{
+\noindent
+%Trai
+\begin{minipage}[b]{8.5cm}
+\centerline{\textbf{\fontsize{11}{0}\selectfont TRƯỜNG THPT CHUYÊN HÙNG VƯƠNG}}
+\centerline{(\textit{Đề thi có #1\ trang})}
+\end{minipage}\hspace{1.5cm}
+%Phai
+\begin{minipage}[b]{9cm}
+\centerline{\textbf{\fontsize{11}{0}\selectfont #2}}
+\centerline{\textbf{\fontsize{11}{0}\selectfont NĂM HỌC __NAM_HOC__}}
+\centerline{\textbf{\fontsize{11}{0}\selectfont MÔN TOÁN, LỚP #3}}
+\end{minipage}\\
+\vspace{0.4cm}
+}
+
+%Lenh dung cho trac nghiem cham tay
+\newcommand*\circletext[1]{\tikz[baseline=(char.base)]{
+\node[shape=circle,draw,inner sep=0.5pt] (char) {\fontsize{10}{0}\selectfont\textcolor{gray!40}#1};}}
+\newcommand*\fillcircletext[1]{\tikz[baseline=(char.base)]{
+\node[shape=circle,draw,fill=black,inner sep=0.6pt] (char) {\fontsize{10}{0}\selectfont#1};}}
+%chan trang - #1: tong trang, #2: chuoi ma de da ghep san (rong neu hoc sinh)
+\newcommand{\chantrang}[2]{\rfoot{Trang \thepage/#1#2}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+
+% SUA 2026-09-15: phan tieu de / ho ten - ma de / chan trang / het de
+% da chuyen HET sang Python (exam_assembler_service.py) de mot tep .tex
+% chua duoc NHIEU MA DE, moi ma de mot khoi day du va tu sang trang.
+% O day chi con cho dat noi dung.
+\rfoot{Trang \thepage}
+\begin{document}
+
+\begin{center}\textbf{\Large LỚP 10, CHƯƠNG 8: CÁC DẠNG BỔ SUNG THEO SGK, SBT}\\ Đề kèm đáp án, lời giải và mã lỗi (bản dành cho giáo viên)\end{center}
+\noindent Số màu đỏ sau phương án là mã lỗi: học sinh chọn phương án đó thì hệ thống ghi nhận lỗi này. Mã đầy đủ gồm mã đơn vị và hai số cuối. Phương án không có số là nhiễu chưa gắn được với một lỗi cụ thể.\par
+\section*{Bài 23. Quy tắc đếm}
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C8\_B23\_VD130\_MC\_A\_02}\ Bài toán đếm thực tiễn dùng quy tắc cộng và nhân}\par\begin{ex}%
+Mã số của mỗi vé xem phim gồm hai chữ cái \textbf{khác nhau} lấy từ $11$ chữ cái cho trước, tiếp theo là một chữ số (từ $0$ đến $9$). Hỏi có thể in được nhiều nhất bao nhiêu vé có mã số khác nhau?
+\choice{$31$\ {\color{red}\scriptsize\bfseries [01]}}
+{$1210$\ {\color{red}\scriptsize\bfseries [04]}}
+{$990$}
+{\True $1100$}
+
+
+\loigiai{
+Chữ cái thứ nhất có $11$ cách chọn, chữ cái thứ hai khác chữ cái thứ nhất nên có $10$ cách chọn, chữ số có $10$ cách chọn.\\
+Theo quy tắc nhân, số vé là $11\cdot 10\cdot 10 = 1100$.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C8\_B23\_130}): \textbf{01} Phối hợp sai quy tắc cộng và quy tắc nhân; \textbf{04} Bỏ qua hoặc xét sai điều kiện của đề.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C8\_B23\_VD130\_SA\_A\_02}\ Bài toán đếm thực tiễn dùng quy tắc cộng và nhân}\par\begin{ex}%
+Các ghế trong một nhà hát được dán nhãn gồm một chữ cái (lấy từ $13$ chữ cái cho trước) đứng trước một số nguyên từ $1$ đến $13$. Người ta đã dán nhãn $26$ ghế. Hỏi còn có thể dán nhãn khác nhau cho nhiều nhất bao nhiêu ghế nữa?
+
+\shortans{ $143$}
+
+
+
+\loigiai{
+Chữ cái có $13$ cách chọn, số có $13$ cách chọn nên có $13\cdot 13 = 169$ nhãn khác nhau.\\
+Số ghế còn có thể dán nhãn là $169 - 26 = 143$.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C8\_B23\_130}): trả lời $156$: \textbf{04} Bỏ qua hoặc xét sai điều kiện của đề; trả lời $169$: \textbf{84} Hiểu sai đề, mô hình hoá sai, trả lời nhầm đại lượng; trả lời $26$: \textbf{01} Phối hợp sai quy tắc cộng và quy tắc nhân.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C8\_B23\_VD130\_MC\_B\_02}\ Đếm số tự nhiên có các chữ số khác nhau thoả mãn điều kiện về chữ số (chia hết cho 3, 5, 9, chẵn, lẻ, trong một khoảng)}\par\begin{ex}%
+Từ các chữ số $2$; $3$; $4$; $5$; $7$; $9$, lập được bao nhiêu số tự nhiên có ba chữ số đôi một khác nhau và \textbf{không} chia hết cho $3$?
+\choice{$48$\ {\color{red}\scriptsize\bfseries [84]}}
+{$8$\ {\color{red}\scriptsize\bfseries [05]}}
+{\True $72$}
+{$120$\ {\color{red}\scriptsize\bfseries [04]}}
+
+
+\loigiai{
+Một số chia hết cho $3$ khi tổng các chữ số chia hết cho $3$.\\
+Các bộ ba chữ số có tổng chia hết cho $3$ là: $\{2; 3; 4\}$; $\{2; 3; 7\}$; $\{2; 4; 9\}$; $\{2; 7; 9\}$; $\{3; 4; 5\}$; $\{3; 5; 7\}$; $\{4; 5; 9\}$; $\{5; 7; 9\}$, có $8$ bộ.\\
+Mỗi bộ cho $3! = 6$ số nên có $8\cdot 6 = 48$ số chia hết cho $3$.\\
+Có tất cả $A_{6}^{3} = 120$ số có ba chữ số đôi một khác nhau, vậy số các số cần tìm là $120 - 48 = 72$.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C8\_B23\_130}): \textbf{04} Bỏ qua hoặc xét sai điều kiện của đề; \textbf{05} Đếm lặp hoặc đếm sót trường hợp; \textbf{84} Hiểu sai đề, mô hình hoá sai, trả lời nhầm đại lượng.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C8\_B23\_VD130\_MC\_B\_03}\ Đếm số tự nhiên có các chữ số khác nhau thoả mãn điều kiện về chữ số (chia hết cho 3, 5, 9, chẵn, lẻ, trong một khoảng)}\par\begin{ex}%
+Có bao nhiêu số tự nhiên có $4$ chữ số đôi một khác nhau và chia hết cho $5$?
+\choice{$504$\ {\color{red}\scriptsize\bfseries [05]}}
+{$448$\ {\color{red}\scriptsize\bfseries [05]}}
+{$1008$\ {\color{red}\scriptsize\bfseries [04]}}
+{\True $952$}
+
+
+\loigiai{
+$\bullet$ Chữ số tận cùng là $0$: các chữ số còn lại khác nhau và khác $0$, có $A_{9}^{3} = 504$ số.\\
+$\bullet$ Chữ số tận cùng là $5$: chữ số đầu tiên khác $0$ và khác chữ số tận cùng nên có $8$ cách, rồi chọn các chữ số ở giữa; có $8\cdot 8\cdot 7 = 448$ số.\\
+Vậy có $504 + 448 = 952$ số.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C8\_B23\_130}): \textbf{04} Bỏ qua hoặc xét sai điều kiện của đề; \textbf{05} Đếm lặp hoặc đếm sót trường hợp.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C8\_B23\_VD130\_MC\_C\_01}\ Đếm khi hai phương án có phần chung: cộng rồi bớt phần được đếm hai lần}\par\begin{ex}%
+Một thư viện có $15$ quyển sách viết về lịch sử, $13$ quyển sách viết về Hà Nội, trong đó $7$ quyển viết về lịch sử Hà Nội (thuộc cả hai loại). Bạn Mai mượn một quyển thuộc ít nhất một trong hai loại. Có tất cả bao nhiêu cách chọn?
+\choice{$14$\ {\color{red}\scriptsize\bfseries [05]}}
+{$28$\ {\color{red}\scriptsize\bfseries [05]}}
+{$195$\ {\color{red}\scriptsize\bfseries [01]}}
+{\True $21$}
+
+
+\loigiai{
+Nếu cộng $15 + 13 = 28$ thì các phần tử thuộc cả hai nhóm (sách lịch sử và sách về Hà Nội) được đếm hai lần.\\
+Có $7$ phần tử thuộc cả hai nhóm nên phải bớt đi $7$.\\
+Vậy số cách chọn là $15 + 13 - 7 = 21$.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C8\_B23\_130}): \textbf{01} Phối hợp sai quy tắc cộng và quy tắc nhân; \textbf{05} Đếm lặp hoặc đếm sót trường hợp.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C8\_B23\_VD130\_SA\_C\_01}\ Đếm khi hai phương án có phần chung: cộng rồi bớt phần được đếm hai lần}\par\begin{ex}%
+Lớp 10A có $14$ bạn đăng kí học bơi, $26$ bạn đăng kí học võ, trong đó $7$ bạn đăng kí cả hai môn. Thầy giáo chọn một bạn trong số các bạn đã đăng kí ít nhất một môn. Số cách chọn là bao nhiêu?
+
+\shortans{ $33$}
+
+
+
+\loigiai{
+Nếu cộng $14 + 26 = 40$ thì các phần tử thuộc cả hai nhóm (học bơi và học võ) được đếm hai lần.\\
+Có $7$ phần tử thuộc cả hai nhóm nên phải bớt đi $7$.\\
+Vậy số cách chọn là $14 + 26 - 7 = 33$.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C8\_B23\_130}): trả lời $40$: \textbf{05} Đếm lặp hoặc đếm sót trường hợp; trả lời $26$: \textbf{05} Đếm lặp hoặc đếm sót trường hợp; trả lời $364$: \textbf{01} Phối hợp sai quy tắc cộng và quy tắc nhân.}\par
+\clearpage\section*{Bài 24. Hoán vị, chỉnh hợp và tổ hợp}
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C8\_B24\_TH134\_MC\_C\_01}\ Tìm n từ đẳng thức chứa chỉnh hợp, tổ hợp - luyện tập thêm\ \textbf{(ngoài YCCĐ)}}\par\begin{ex}%
+Hãy tìm số tự nhiên $n$ thoả mãn $A_n^2 - C_n^1 = 143$.
+\choice{$11$\ {\color{red}\scriptsize\bfseries [09]}}
+{$12$\ {\color{red}\scriptsize\bfseries [09]}}
+{\True $13$}
+{$14$\ {\color{red}\scriptsize\bfseries [09]}}
+
+
+\loigiai{
+Điều kiện: $n \ge 2$, $n \in \mathbb{N}$.\\
+Ta có $n(n-1) - n = 143$, hay $n^2 - 2n - 143 = 0$.\\
+Phương trình có hai nghiệm $n = 13$ và $n = -11$; chỉ $n = 13$ thoả mãn điều kiện.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C8\_B24\_134}): \textbf{09} Tìm sai $n$ từ đẳng thức chứa $A_n^k$, $C_n^k$.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C8\_B24\_TH134\_SA\_C\_01}\ Tìm n từ đẳng thức chứa chỉnh hợp, tổ hợp - luyện tập thêm\ \textbf{(ngoài YCCĐ)}}\par\begin{ex}%
+Tìm số tự nhiên $n$ thoả mãn $A_n^2 - C_n^1 = 120$.
+
+\shortans{ $12$}
+
+
+
+\loigiai{
+Điều kiện: $n \ge 2$, $n \in \mathbb{N}$.\\
+Ta có $n(n-1) - n = 120$, hay $n^2 - 2n - 120 = 0$.\\
+Phương trình có hai nghiệm $n = 12$ và $n = -10$; chỉ $n = 12$ thoả mãn điều kiện.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C8\_B24\_134}): trả lời $10$: \textbf{09} Tìm sai $n$ từ đẳng thức chứa $A_n^k$, $C_n^k$; trả lời $11$: \textbf{09} Tìm sai $n$ từ đẳng thức chứa $A_n^k$, $C_n^k$; trả lời $13$: \textbf{09} Tìm sai $n$ từ đẳng thức chứa $A_n^k$, $C_n^k$.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C8\_B24\_VD138\_TL\_A\_02}\ Bài toán xếp thứ tự có điều kiện ràng buộc}\par\begin{ex}%
+Một rạp xiếc xếp thứ tự biểu diễn cho $4$ tiết mục thú và $3$ tiết mục nhào lộn, các tiết mục đôi một khác nhau. 
+\begin{listEX}[1]
+\item Hỏi có bao nhiêu cách xếp sao cho các tiết mục nhào lộn diễn liền nhau? \SA[4]{$720$}
+\item Tính số cách xếp sao cho không có hai tiết mục nhào lộn nào diễn cạnh nhau. \SA[4]{$1440$}
+\end{listEX}
+
+ \loigiai{
+\begin{listEX}[1]
+\item Coi $3$ tiết mục nhào lộn là một khối. Xếp khối đó cùng $4$ tiết mục thú: $5! = 120$ cách.\\
+Xếp thứ tự trong khối: $3! = 6$ cách.\\
+Vậy số cách xếp là $120\cdot 6 = 720$.
+\item Xếp $4$ tiết mục thú trước: $4! = 24$ cách. Khi đó có $5$ khoảng trống (kể cả hai đầu).\\
+Xếp $3$ tiết mục nhào lộn vào $3$ trong $5$ khoảng trống, mỗi khoảng nhiều nhất một: $A_{5}^{3} = 60$ cách.\\
+Vậy số cách xếp là $24\cdot 60 = 1440$.
+\end{listEX}
+
+}
+\end{ex}
+
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C8\_B24\_VD138\_MC\_C\_01}\ Chọn nhóm có đủ đại diện ba loại, có ít nhất hai hoặc nhiều nhất hai phần tử của một loại}\par\begin{ex}%
+Một đội tình nguyện có $7$ nam và $4$ nữ. Cần chọn một nhóm $4$ người trong đó có \textbf{nhiều nhất $2$ nữ}. Hỏi có tất cả mấy cách chọn?
+\choice{$126$\ {\color{red}\scriptsize\bfseries [08]}}
+{$29$\ {\color{red}\scriptsize\bfseries [84]}}
+{$266$\ {\color{red}\scriptsize\bfseries [09]}}
+{\True $301$}
+
+
+\loigiai{
+$\bullet$ Có $0$ nữ và $4$ nam: $C_{4}^{0}\cdot C_{7}^{4} = 35$ cách.\\
+$\bullet$ Có $1$ nữ và $3$ nam: $C_{4}^{1}\cdot C_{7}^{3} = 140$ cách.\\
+$\bullet$ Có $2$ nữ và $2$ nam: $C_{4}^{2}\cdot C_{7}^{2} = 126$ cách.\\
+Vậy số cách chọn là $35 + 140 + 126 = 301$.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C8\_B24\_138}): \textbf{08} Bỏ qua hoặc xét sai điều kiện của đề; \textbf{09} Đếm lặp hoặc đếm sót trường hợp; \textbf{84} Hiểu sai đề, mô hình hoá sai, trả lời nhầm đại lượng.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C8\_B24\_VD138\_SA\_C\_01}\ Chọn nhóm có đủ đại diện ba loại, có ít nhất hai hoặc nhiều nhất hai phần tử của một loại}\par\begin{ex}%
+Một đội tình nguyện có $4$ nam và $7$ nữ. Cần chọn một nhóm $4$ người trong đó có \textbf{nhiều nhất $2$ nữ}. Hỏi có tất cả mấy cách chọn?
+
+\shortans{ $155$}
+
+
+
+\loigiai{
+$\bullet$ Có $0$ nữ và $4$ nam: $C_{7}^{0}\cdot C_{4}^{4} = 1$ cách.\\
+$\bullet$ Có $1$ nữ và $3$ nam: $C_{7}^{1}\cdot C_{4}^{3} = 28$ cách.\\
+$\bullet$ Có $2$ nữ và $2$ nam: $C_{7}^{2}\cdot C_{4}^{2} = 126$ cách.\\
+Vậy số cách chọn là $1 + 28 + 126 = 155$.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C8\_B24\_138}): trả lời $154$: \textbf{09} Đếm lặp hoặc đếm sót trường hợp; trả lời $126$: \textbf{08} Bỏ qua hoặc xét sai điều kiện của đề; trả lời $175$: \textbf{84} Hiểu sai đề, mô hình hoá sai, trả lời nhầm đại lượng.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C8\_B24\_VD138\_MC\_D\_01}\ Công việc gồm nhiều công đoạn, mỗi công đoạn dùng tổ hợp, chỉnh hợp hoặc hoán vị}\par\begin{ex}%
+Một đội bóng đá có $6$ hậu vệ, $5$ tiền vệ và $4$ tiền đạo. Huấn luyện viên đã chọn xong thủ môn và cần chọn thêm $2$ hậu vệ, $3$ tiền vệ, $1$ tiền đạo cho đội hình ra sân. Hỏi có tất cả mấy cách chọn?
+\choice{$7200$\ {\color{red}\scriptsize\bfseries [01]}}
+{$5005$\ {\color{red}\scriptsize\bfseries [08]}}
+{\True $600$}
+{$29$\ {\color{red}\scriptsize\bfseries [07]}}
+
+
+\loigiai{
+Chọn hậu vệ: $C_{6}^{2} = 15$ cách. Chọn tiền vệ: $C_{5}^{3} = 10$ cách. Chọn tiền đạo: $C_{4}^{1} = 4$ cách.\\
+Theo quy tắc nhân, số cách chọn là $15\cdot 10\cdot 4 = 600$.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C8\_B24\_138}): \textbf{01} Nhầm chỉnh hợp với tổ hợp; \textbf{07} Phối hợp sai quy tắc cộng và quy tắc nhân; \textbf{08} Bỏ qua hoặc xét sai điều kiện của đề.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C8\_B24\_VD138\_SA\_D\_01}\ Công việc gồm nhiều công đoạn, mỗi công đoạn dùng tổ hợp, chỉnh hợp hoặc hoán vị}\par\begin{ex}%
+Một đội bóng đá có $7$ hậu vệ, $6$ tiền vệ và $5$ tiền đạo. Huấn luyện viên đã chọn xong thủ môn và cần chọn thêm $4$ hậu vệ, $3$ tiền vệ, $3$ tiền đạo cho đội hình ra sân. Số cách chọn là bao nhiêu?
+
+\shortans{ $7000$}
+
+
+
+\loigiai{
+Chọn hậu vệ: $C_{7}^{4} = 35$ cách. Chọn tiền vệ: $C_{6}^{3} = 20$ cách. Chọn tiền đạo: $C_{5}^{3} = 10$ cách.\\
+Theo quy tắc nhân, số cách chọn là $35\cdot 20\cdot 10 = 7000$.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C8\_B24\_138}): trả lời $6048000$: \textbf{01} Nhầm chỉnh hợp với tổ hợp; trả lời $43758$: \textbf{08} Bỏ qua hoặc xét sai điều kiện của đề; trả lời $65$: \textbf{07} Phối hợp sai quy tắc cộng và quy tắc nhân.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C8\_B24\_VD138\_MC\_E\_01}\ Xếp thành hàng theo nhóm: xen kẽ, liền nhau, từng cặp cạnh nhau, hai đầu cùng nhóm}\par\begin{ex}%
+Có $3$ bạn nam và $3$ bạn nữ đứng thành một hàng ngang để chụp ảnh sao cho nam và nữ đứng \textbf{xen kẽ nhau} (hai bạn đứng cạnh nhau luôn khác giới tính). Tính số cách xếp.
+\choice{\True $72$}
+{$12$\ {\color{red}\scriptsize\bfseries [07]}}
+{$720$\ {\color{red}\scriptsize\bfseries [08]}}
+{$36$\ {\color{red}\scriptsize\bfseries [09]}}
+
+
+\loigiai{
+Số nam bằng số nữ nên bạn đứng đầu hàng bên trái có thể là nam hoặc nữ: $2$ cách chọn vị trí cho hai nhóm.\\
+Xếp các bạn nam vào các vị trí của nam: $3!$ cách; xếp các bạn nữ vào các vị trí của nữ: $3!$ cách.\\
+Vậy số cách xếp là $2\cdot 3!\cdot 3! = 72$.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C8\_B24\_138}): \textbf{07} Phối hợp sai quy tắc cộng và quy tắc nhân; \textbf{08} Bỏ qua hoặc xét sai điều kiện của đề; \textbf{09} Đếm lặp hoặc đếm sót trường hợp.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C8\_B24\_VD138\_SA\_E\_01}\ Xếp thành hàng theo nhóm: xen kẽ, liền nhau, từng cặp cạnh nhau, hai đầu cùng nhóm}\par\begin{ex}%
+Một nhóm gồm $4$ bạn nam và $3$ bạn nữ ngồi vào $7$ ghế liền nhau trong rạp chiếu phim sao cho \textbf{các bạn nam ngồi liền nhau và các bạn nữ cũng ngồi liền nhau}. Hỏi có bao nhiêu cách xếp?
+
+\shortans{ $288$}
+
+
+
+\loigiai{
+Coi mỗi nhóm là một khối, xếp thứ tự hai khối có $2$ cách.\\
+Trong khối thứ nhất có $4!$ cách xếp, trong khối thứ hai có $3!$ cách xếp.\\
+Vậy số cách xếp là $2\cdot 4!\cdot 3! = 288$.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C8\_B24\_138}): trả lời $30$: \textbf{07} Phối hợp sai quy tắc cộng và quy tắc nhân; trả lời $144$: \textbf{05} Xếp sai các phần tử đứng cạnh nhau; trả lời $5040$: \textbf{08} Bỏ qua hoặc xét sai điều kiện của đề.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C8\_B24\_VD138\_MC\_F\_01}\ Xếp vào chỗ, giao việc có điều kiện cho một số phần tử}\par\begin{ex}%
+Một cửa hàng có $7$ nhân viên, trong đó có $6$ người biết tiếng Anh. Cửa hàng phân công $7$ nhân viên làm $7$ việc khác nhau, mỗi người một việc, trong đó có $2$ việc \textbf{phải giao cho người biết tiếng Anh}. Hỏi có bao nhiêu cách phân công?
+\choice{$5040$\ {\color{red}\scriptsize\bfseries [08]}}
+{$150$\ {\color{red}\scriptsize\bfseries [07]}}
+{$1800$\ {\color{red}\scriptsize\bfseries [01]}}
+{\True $3600$}
+
+
+\loigiai{
+Chọn người biết tiếng Anh cho $2$ việc đó, có kể thứ tự: $A_{6}^{2} = 30$ cách.\\
+Phân $5$ việc còn lại cho $5$ người còn lại: $5! = 120$ cách.\\
+Theo quy tắc nhân, số cách phân công là $30\cdot 120 = 3600$.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C8\_B24\_138}): \textbf{01} Nhầm chỉnh hợp với tổ hợp; \textbf{07} Phối hợp sai quy tắc cộng và quy tắc nhân; \textbf{08} Bỏ qua hoặc xét sai điều kiện của đề.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C8\_B24\_VD138\_SA\_F\_01}\ Xếp vào chỗ, giao việc có điều kiện cho một số phần tử}\par\begin{ex}%
+Một bãi xe có $5$ ô đỗ, trong đó có $1$ ô hẹp. Cần xếp $5$ ô tô khác nhau vào $5$ ô đó, mỗi ô một xe, biết rằng có $3$ xe lớn \textbf{không đỗ được vào ô hẹp}. Hỏi có bao nhiêu cách xếp?
+
+\shortans{ $48$}
+
+
+
+\loigiai{
+Xếp $3$ xe lớn vào $4$ ô không hẹp: $A_{4}^{3} = 24$ cách.\\
+Xếp $2$ xe còn lại vào $2$ ô còn lại: $2! = 2$ cách.\\
+Theo quy tắc nhân, số cách xếp là $24\cdot 2 = 48$.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C8\_B24\_138}): trả lời $8$: \textbf{01} Nhầm chỉnh hợp với tổ hợp; trả lời $120$: \textbf{08} Bỏ qua hoặc xét sai điều kiện của đề; trả lời $26$: \textbf{07} Phối hợp sai quy tắc cộng và quy tắc nhân.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C8\_B24\_VD138\_MC\_G\_01}\ Chọn xong chỉ còn một cách xếp (tăng dần, giảm dần, từ thấp đến cao)}\par\begin{ex}%
+Một hộp có $11$ thẻ đánh số từ $1$ đến $11$. Lấy cùng lúc $4$ thẻ rồi đặt thành một hàng ngang sao cho số trên thẻ \textbf{giảm dần} từ trái sang phải. Hỏi có thể nhận được bao nhiêu hàng khác nhau?
+\choice{$14641$\ {\color{red}\scriptsize\bfseries [08]}}
+{\True $330$}
+{$44$\ {\color{red}\scriptsize\bfseries [07]}}
+{$7920$\ {\color{red}\scriptsize\bfseries [01]}}
+
+
+\loigiai{
+Mỗi cách lấy $4$ thẻ chỉ có đúng $1$ cách đặt để các số giảm dần.\\
+Vậy số hàng nhận được là $C_{11}^{4} = 330$.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C8\_B24\_138}): \textbf{01} Nhầm chỉnh hợp với tổ hợp; \textbf{07} Phối hợp sai quy tắc cộng và quy tắc nhân; \textbf{08} Bỏ qua hoặc xét sai điều kiện của đề.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C8\_B24\_VD138\_SA\_G\_01}\ Chọn xong chỉ còn một cách xếp (tăng dần, giảm dần, từ thấp đến cao)}\par\begin{ex}%
+Một đội có $12$ bạn với chiều cao đôi một khác nhau. Chọn ra $4$ bạn rồi xếp thành một hàng dọc theo thứ tự \textbf{từ thấp đến cao}. Hỏi có bao nhiêu hàng khác nhau có thể tạo thành?
+
+\shortans{ $495$}
+
+
+
+\loigiai{
+Khi đã chọn $4$ bạn thì chỉ có $1$ cách xếp từ thấp đến cao.\\
+Vậy số hàng là số cách chọn $4$ trong $12$ bạn: $C_{12}^{4} = 495$.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C8\_B24\_138}): trả lời $11880$: \textbf{01} Nhầm chỉnh hợp với tổ hợp; trả lời $24$: \textbf{84} Hiểu sai đề, mô hình hoá sai, trả lời nhầm đại lượng; trả lời $48$: \textbf{07} Phối hợp sai quy tắc cộng và quy tắc nhân.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C8\_B24\_VD138\_MC\_H\_01}\ Biết kết quả đếm (số trận đấu, số cái bắt tay, số tam giác), tìm số phần tử}\par\begin{ex}%
+Một giải bóng đá thi đấu vòng tròn hai lượt: lượt đi và lượt về, hai đội bất kì gặp nhau đúng một trận ở mỗi lượt. Cả giải có $132$ trận đấu. Hỏi có bao nhiêu đội tham gia?
+\choice{$11$}
+{\True $12$}
+{$66$\ {\color{red}\scriptsize\bfseries [84]}}
+{$13$}
+
+
+\loigiai{
+Gọi số cần tìm là $n$ ($n \ge 2$).\\
+Số trận đấu là số cách chọn $2$ phần tử có kể thứ tự, nên $A_n^2 = n(n-1) = 132$.\\
+Suy ra $n(n-1) = 132 = 12\cdot 11$, do đó $n = 12$.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C8\_B24\_138}): \textbf{84} Hiểu sai đề, mô hình hoá sai, trả lời nhầm đại lượng.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C8\_B24\_VD138\_SA\_H\_01}\ Biết kết quả đếm (số trận đấu, số cái bắt tay, số tam giác), tìm số phần tử}\par\begin{ex}%
+Trong một buổi liên hoan, hai người bất kì hát song ca với nhau đúng một lần, mỗi lần $3$ phút, các tiết mục nối tiếp nhau liên tục. Phần hát song ca kéo dài $108$ phút. Hỏi buổi liên hoan có bao nhiêu người?
+
+\shortans{ $9$}
+
+\loigiai{
+Số tiết mục song ca là $108 : 3 = 36$.\\
+Gọi số người là $n$ ($n \ge 2$), ta có $C_n^2 = \dfrac{n(n-1)}{2} = 36$, hay $n(n-1) = 72 = 9\cdot 8$.\\
+Vậy có $9$ người.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C8\_B24\_138}): trả lời $36$: \textbf{84} Hiểu sai đề, mô hình hoá sai, trả lời nhầm đại lượng.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C8\_B24\_VD138\_MC\_I\_01}\ Sắp thứ tự có phần tử giống nhau - luyện tập thêm\ \textbf{(ngoài YCCĐ)}}\par\begin{ex}%
+Có $4$ viên bi đỏ giống hệt nhau và $2$ viên bi xanh giống hệt nhau. Xếp tất cả các viên bi đó thành một hàng ngang. Hỏi có bao nhiêu cách xếp khác nhau?
+\choice{$48$\ {\color{red}\scriptsize\bfseries [09]}}
+{$360$\ {\color{red}\scriptsize\bfseries [01]}}
+{\True $15$}
+{$720$\ {\color{red}\scriptsize\bfseries [09]}}
+
+
+\loigiai{
+Các viên bi cùng màu giống hệt nhau nên một cách xếp được xác định khi biết $4$ vị trí của các viên bi đỏ.\\
+Số cách chọn $4$ trong $6$ vị trí là $C_{6}^{4} = 15$.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C8\_B24\_138}): \textbf{01} Nhầm chỉnh hợp với tổ hợp; \textbf{09} Đếm lặp hoặc đếm sót trường hợp.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C8\_B24\_VD138\_SA\_I\_01}\ Sắp thứ tự có phần tử giống nhau - luyện tập thêm\ \textbf{(ngoài YCCĐ)}}\par\begin{ex}%
+Có $3$ viên bi đỏ giống hệt nhau và $5$ viên bi xanh giống hệt nhau. Xếp tất cả các viên bi đó thành một hàng ngang. Hỏi có bao nhiêu cách xếp khác nhau?
+
+\shortans{ $56$}
+
+
+
+\loigiai{
+Các viên bi cùng màu giống hệt nhau nên một cách xếp được xác định khi biết $3$ vị trí của các viên bi đỏ.\\
+Số cách chọn $3$ trong $8$ vị trí là $C_{8}^{3} = 56$.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C8\_B24\_138}): trả lời $720$: \textbf{09} Đếm lặp hoặc đếm sót trường hợp; trả lời $336$: \textbf{01} Nhầm chỉnh hợp với tổ hợp; trả lời $40320$: \textbf{09} Đếm lặp hoặc đếm sót trường hợp.}\par
+\clearpage\section*{Bài 25. Nhị thức Newton}
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C8\_B25\_TH139\_MC\_A\_02}\ Khai triển nhị thức Newton với n = 4}\par\begin{ex}%
+Khai triển $\left(3x - y\right)^{4}$, ta được kết quả nào dưới đây?
+\choice{$81x^{4} - 27x^{3}y + 9x^{2}y^{2} - 3xy^{3} + y^{4}$\ {\color{red}\scriptsize\bfseries [02]}}
+{\True $81x^{4} - 108x^{3}y + 54x^{2}y^{2} - 12xy^{3} + y^{4}$}
+{$3x^{4} - 12x^{3}y - 18x^{2}y^{2} - 12xy^{3} - y^{4}$\ {\color{red}\scriptsize\bfseries [01]}}
+{$81x^{4} + 108x^{3}y + 54x^{2}y^{2} + 12xy^{3} + y^{4}$\ {\color{red}\scriptsize\bfseries [03]}}
+
+
+\loigiai{
+Áp dụng công thức khai triển $\left(u + v\right)^{4}$ với $u = 3x$, $v = -y$. Các số hạng lần lượt là:\\
+$C_{4}^{0}\left(3x\right)^{4} = 81x^{4}$;\\
+$C_{4}^{1}\left(3x\right)^{3}\left(-y\right) = -108x^{3}y$;\\
+$C_{4}^{2}\left(3x\right)^{2}\left(-y\right)^{2} = 54x^{2}y^{2}$;\\
+$C_{4}^{3}\cdot 3x\left(-y\right)^{3} = -12xy^{3}$;\\
+$C_{4}^{4}\left(-y\right)^{4} = y^{4}$.\\
+Cộng lại được $81x^{4} - 108x^{3}y + 54x^{2}y^{2} - 12xy^{3} + y^{4}$.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C8\_B25\_139}): \textbf{01} Quên hoặc tính sai luỹ thừa của hệ số; \textbf{02} Sai hệ số tổ hợp $C_n^k$; \textbf{03} Sai dấu của số hạng.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C8\_B25\_TH139\_SA\_A\_02}\ Hệ số trong khai triển với n = 4}\par\begin{ex}%
+Tìm hệ số của $x^{2}y^{2}$ trong khai triển $\left(2x - 3y\right)^{4}$.
+
+\shortans{ $216$}
+
+
+
+\loigiai{
+Số hạng chứa $x^{2}y^{2}$ là $C_{4}^{2}\left(2x\right)^{2}\left(-3y\right)^{2}$.\\
+Hệ số cần tìm là $6\cdot 4\cdot 9 = 216$.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C8\_B25\_139}): trả lời $-216$: \textbf{03} Sai dấu của số hạng; trả lời $-36$: \textbf{01} Quên hoặc tính sai luỹ thừa của hệ số; trả lời $36$: \textbf{02} Sai hệ số tổ hợp $C_n^k$.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C8\_B25\_TH140\_MC\_A\_02}\ Khai triển nhị thức Newton với n = 5}\par\begin{ex}%
+Khai triển nhị thức Newton của $\left(2x - y\right)^{5}$ là biểu thức nào sau đây?
+\choice{$2x^{5} - 10x^{4}y - 20x^{3}y^{2} - 20x^{2}y^{3} - 10xy^{4} - y^{5}$\ {\color{red}\scriptsize\bfseries [01]}}
+{\True $32x^{5} - 80x^{4}y + 80x^{3}y^{2} - 40x^{2}y^{3} + 10xy^{4} - y^{5}$}
+{$32x^{5} - 16x^{4}y + 8x^{3}y^{2} - 4x^{2}y^{3} + 2xy^{4} - y^{5}$\ {\color{red}\scriptsize\bfseries [02]}}
+{$32x^{5} + 80x^{4}y + 80x^{3}y^{2} + 40x^{2}y^{3} + 10xy^{4} + y^{5}$\ {\color{red}\scriptsize\bfseries [03]}}
+
+
+\loigiai{
+Áp dụng công thức khai triển $\left(u + v\right)^{5}$ với $u = 2x$, $v = -y$. Các số hạng lần lượt là:\\
+$C_{5}^{0}\left(2x\right)^{5} = 32x^{5}$;\\
+$C_{5}^{1}\left(2x\right)^{4}\left(-y\right) = -80x^{4}y$;\\
+$C_{5}^{2}\left(2x\right)^{3}\left(-y\right)^{2} = 80x^{3}y^{2}$;\\
+$C_{5}^{3}\left(2x\right)^{2}\left(-y\right)^{3} = -40x^{2}y^{3}$;\\
+$C_{5}^{4}\cdot 2x\left(-y\right)^{4} = 10xy^{4}$;\\
+$C_{5}^{5}\left(-y\right)^{5} = -y^{5}$.\\
+Cộng lại được $32x^{5} - 80x^{4}y + 80x^{3}y^{2} - 40x^{2}y^{3} + 10xy^{4} - y^{5}$.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C8\_B25\_140}): \textbf{01} Quên hoặc tính sai luỹ thừa của hệ số; \textbf{02} Sai hệ số tổ hợp $C_n^k$; \textbf{03} Sai dấu của số hạng.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C8\_B25\_TH140\_SA\_A\_02}\ Hệ số trong khai triển với n = 5}\par\begin{ex}%
+Trong khai triển $\left(x + 2y\right)^{5}$, hệ số của $x^{2}y^{3}$ bằng bao nhiêu?
+
+\shortans{ $80$}
+
+
+
+\loigiai{
+Số hạng chứa $x^{2}y^{3}$ là $C_{5}^{3}x^{2}\left(2y\right)^{3}$.\\
+Hệ số cần tìm là $10\cdot 1\cdot 8 = 80$.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C8\_B25\_140}): trả lời $8$: \textbf{02} Sai hệ số tổ hợp $C_n^k$; trả lời $-80$: \textbf{03} Sai dấu của số hạng; trả lời $20$: \textbf{01} Quên hoặc tính sai luỹ thừa của hệ số.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C8\_B25\_VD141\_MC\_A\_02}\ Tìm hệ số, tổng các hệ số trong khai triển nhị thức Newton}\par\begin{ex}%
+Hãy tìm hệ số của $x^{2}$ trong khai triển của $\left(x - \dfrac{2}{x}\right)^{4}$ ($x \neq 0$).
+\choice{$8$\ {\color{red}\scriptsize\bfseries [80]}}
+{$24$\ {\color{red}\scriptsize\bfseries [08]}}
+{\True $-8$}
+{$4$\ {\color{red}\scriptsize\bfseries [01]}}
+
+
+\loigiai{
+Các số hạng của khai triển có dạng $C_{4}^{k}\,x^{4-k}\left(\dfrac{-2}{x}\right)^{k} = C_{4}^{k}\cdot \left(-2\right)^{k}\cdot x^{4-2k}$.\\
+Số hạng chứa $x^{2}$ ứng với $4 - 2k = 2$, tức là $k = 1$.\\
+Hệ số cần tìm là $C_{4}^{1}\cdot \left(-2\right) = -8$.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C8\_B25\_141}): \textbf{01} Sai công thức hệ số của $x^k$; \textbf{08} Sai luỹ thừa, số mũ khi khai triển; \textbf{80} Sai trong tính toán đại số cơ bản.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C8\_B25\_VD141\_SA\_A\_02}\ Tìm hệ số, tổng các hệ số trong khai triển nhị thức Newton}\par\begin{ex}%
+Hãy tìm hệ số của $x^{3}$ trong khai triển của $\left(x - \dfrac{3}{x}\right)^{5}$ ($x \neq 0$).
+
+\shortans{ $-15$}
+
+
+
+\loigiai{
+Các số hạng của khai triển có dạng $C_{5}^{k}\,x^{5-k}\left(\dfrac{-3}{x}\right)^{k} = C_{5}^{k}\cdot \left(-3\right)^{k}\cdot x^{5-2k}$.\\
+Số hạng chứa $x^{3}$ ứng với $5 - 2k = 3$, tức là $k = 1$.\\
+Hệ số cần tìm là $C_{5}^{1}\cdot \left(-3\right) = -15$.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C8\_B25\_141}): trả lời $15$: \textbf{80} Sai trong tính toán đại số cơ bản; trả lời $-270$: \textbf{08} Sai luỹ thừa, số mũ khi khai triển; trả lời $5$: \textbf{01} Sai công thức hệ số của $x^k$.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C8\_B25\_VD141\_TL\_A\_02}\ Khai triển nhị thức Newton, các hệ số và tính gần đúng}\par\begin{ex}%
+Cho khai triển nhị thức Newton của $\left(1 + 0{,}06\right)^{4}$. 
+\begin{listEX}[1]
+\item Dùng hai số hạng đầu tiên của khai triển để tính giá trị gần đúng của $1{,}06^{4}$. \SA[4]{$1{,}24$}
+\item Dùng máy tính cầm tay tính $1{,}06^{4}$ rồi tìm sai số tuyệt đối của giá trị gần đúng ở câu a) (làm tròn đến hàng phần nghìn). \SA[4]{$0{,}022$}
+\end{listEX}
+
+ \loigiai{
+\begin{listEX}[1]
+\item Hai số hạng đầu tiên là $C_{4}^{0} = 1$ và $C_{4}^{1}\cdot 0{,}06 = 0{,}24$.\\
+Vậy $1{,}06^{4} \approx 1 + 0{,}24 = 1{,}24$.
+\item Ta có $1{,}06^{4} \approx 1{,}26248$.\\
+Sai số tuyệt đối là $\left|1{,}26248 - 1{,}24\right| \approx 0{,}022$.
+\end{listEX}
+
+}
+\end{ex}
+
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C8\_B25\_VD141\_MC\_A\_03}\ Tìm hệ số, tổng các hệ số trong khai triển nhị thức Newton}\par\begin{ex}%
+Sắp xếp các số hạng trong khai triển của $\left(3x + 2\right)^{5}$ theo luỹ thừa \textbf{tăng dần} của $x$. Hệ số của số hạng thứ ba là
+\choice{\True $720$}
+{$-720$\ {\color{red}\scriptsize\bfseries [80]}}
+{$1080$\ {\color{red}\scriptsize\bfseries [08]}}
+{$10$\ {\color{red}\scriptsize\bfseries [01]}}
+
+
+\loigiai{
+Theo luỹ thừa tăng dần của $x$, số hạng thứ ba là số hạng chứa $x^{2}$.\\
+Hệ số của số hạng đó là $C_{5}^{2}\cdot 3^{2}\cdot 2^{3} = 720$.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C8\_B25\_141}): \textbf{01} Sai công thức hệ số của $x^k$; \textbf{08} Sai luỹ thừa, số mũ khi khai triển; \textbf{80} Sai trong tính toán đại số cơ bản.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C8\_B25\_VD141\_SA\_A\_03}\ Tìm hệ số, tổng các hệ số trong khai triển nhị thức Newton}\par\begin{ex}%
+Sắp xếp các số hạng trong khai triển của $\left(5x - 1\right)^{5}$ theo luỹ thừa \textbf{tăng dần} của $x$. Hệ số của số hạng thứ ba là
+
+\shortans{ $-250$}
+
+
+
+\loigiai{
+Theo luỹ thừa tăng dần của $x$, số hạng thứ ba là số hạng chứa $x^{2}$.\\
+Hệ số của số hạng đó là $C_{5}^{2}\cdot 5^{2}\cdot \left(-1\right)^{3} = -250$.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C8\_B25\_141}): trả lời $250$: \textbf{80} Sai trong tính toán đại số cơ bản; trả lời $10$: \textbf{01} Sai công thức hệ số của $x^k$; trả lời $1250$: \textbf{08} Sai luỹ thừa, số mũ khi khai triển.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C8\_B25\_VD141\_MC\_B\_01}\ Tổng, hiệu hai khai triển; luỹ thừa của biểu thức chứa căn bậc hai}\par\begin{ex}%
+Thu gọn biểu thức $P = \left(x + 1\right)^{4} - \left(x - 1\right)^{4}$ thành đa thức. Xác định hệ số của $x$ trong đa thức đó.
+\choice{\True $8$}
+{$-8$\ {\color{red}\scriptsize\bfseries [80]}}
+{$2$\ {\color{red}\scriptsize\bfseries [01]}}
+{$4$\ {\color{red}\scriptsize\bfseries [84]}}
+
+
+\loigiai{
+Trong khai triển $\left(x + 1\right)^{4}$, hệ số của $x$ là $C_{4}^{3}\cdot 1^{3} = 4$.\\
+Trong khai triển $\left(x - 1\right)^{4}$, hệ số của $x$ là $C_{4}^{3}\cdot \left(-1\right)^{3} = -4$.\\
+Vậy kết quả cần tìm là $4 - \left(-4\right) = 8$.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C8\_B25\_141}): \textbf{01} Sai công thức hệ số của $x^k$; \textbf{80} Sai trong tính toán đại số cơ bản; \textbf{84} Hiểu sai đề, mô hình hoá sai, trả lời nhầm đại lượng.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C8\_B25\_VD141\_SA\_B\_01}\ Tổng, hiệu hai khai triển; luỹ thừa của biểu thức chứa căn bậc hai}\par\begin{ex}%
+Thu gọn biểu thức $P = \left(x + 3\right)^{4} + \left(x - 3\right)^{4}$ thành đa thức. Hãy tìm hệ số của $x^{2}$ trong đa thức đó.
+
+\shortans{ $108$}
+
+
+
+\loigiai{
+Trong khai triển $\left(x + 3\right)^{4}$, hệ số của $x^{2}$ là $C_{4}^{2}\cdot 3^{2} = 54$.\\
+Trong khai triển $\left(x - 3\right)^{4}$, hệ số của $x^{2}$ là $C_{4}^{2}\cdot \left(-3\right)^{2} = 54$.\\
+Vậy kết quả cần tìm là $54 + 54 = 108$.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C8\_B25\_141}): trả lời $18$: \textbf{01} Sai công thức hệ số của $x^k$; trả lời $36$: \textbf{08} Sai luỹ thừa, số mũ khi khai triển; trả lời $54$: \textbf{84} Hiểu sai đề, mô hình hoá sai, trả lời nhầm đại lượng.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C8\_B25\_VD141\_MC\_C\_01}\ Dùng các số hạng đầu của khai triển để tính gần đúng, ước tính}\par\begin{ex}%
+Bác Hoà gửi ngân hàng $250$ triệu đồng với lãi suất $5\%$ một năm, tiền lãi của mỗi năm được nhập vào vốn. Dùng hai số hạng đầu tiên trong khai triển của $\left(1 + 0{,}05\right)^{4}$, hãy ước tính số tiền bác Hoà có được sau $4$ năm (đơn vị: triệu đồng).
+\choice{$200$\ {\color{red}\scriptsize\bfseries [80]}}
+{$50$\ {\color{red}\scriptsize\bfseries [84]}}
+{$262{,}5$\ {\color{red}\scriptsize\bfseries [01]}}
+{\True $300$}
+
+
+\loigiai{
+Sau mỗi năm, số lượng được nhân với $1 + 0{,}05$ nên sau $4$ năm là $250\cdot \left(1 + 0{,}05\right)^{4}$ (triệu đồng).\\
+Dùng hai số hạng đầu tiên: $\left(1 + 0{,}05\right)^{4} \approx 1 + 4\cdot 0{,}05 = 1{,}2$.\\
+Ước tính được $250\cdot 1{,}2 = 300$ (triệu đồng).
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C8\_B25\_141}): \textbf{01} Sai công thức hệ số của $x^k$; \textbf{80} Sai trong tính toán đại số cơ bản; \textbf{84} Hiểu sai đề, mô hình hoá sai, trả lời nhầm đại lượng.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C8\_B25\_VD141\_SA\_C\_01}\ Dùng các số hạng đầu của khai triển để tính gần đúng, ước tính}\par\begin{ex}%
+Bác Hoà gửi ngân hàng $800$ triệu đồng với lãi suất $7\%$ một năm, tiền lãi của mỗi năm được nhập vào vốn. Dùng hai số hạng đầu tiên trong khai triển của $\left(1 + 0{,}07\right)^{5}$, hãy ước tính số tiền bác Hoà có được sau $5$ năm (đơn vị: triệu đồng).
+
+\shortans{ $1080$}
+
+
+
+\loigiai{
+Sau mỗi năm, số lượng được nhân với $1 + 0{,}07$ nên sau $5$ năm là $800\cdot \left(1 + 0{,}07\right)^{5}$ (triệu đồng).\\
+Dùng hai số hạng đầu tiên: $\left(1 + 0{,}07\right)^{5} \approx 1 + 5\cdot 0{,}07 = 1{,}35$.\\
+Ước tính được $800\cdot 1{,}35 = 1080$ (triệu đồng).
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C8\_B25\_141}): trả lời $520$: \textbf{80} Sai trong tính toán đại số cơ bản; trả lời $856$: \textbf{01} Sai công thức hệ số của $x^k$; trả lời $280$: \textbf{84} Hiểu sai đề, mô hình hoá sai, trả lời nhầm đại lượng.}\par
+\clearpage\section*{Tự luận hai đơn vị kiến thức (Bài 23 và Bài 24)}
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C8\_VD130\_VD138\_TL\_A\_01}\ Đếm bằng quy tắc cộng, quy tắc nhân (a); đếm bằng chỉnh hợp, tổ hợp có điều kiện (b)}\par\begin{ex}%
+Một cửa hàng có $6$ chậu hoa lan và $7$ chậu hoa cúc, các chậu đôi một khác nhau. 
+\begin{listEX}[1]
+\item Dùng quy tắc nhân, tính số cách chọn $2$ chậu hoa gồm $1$ chậu hoa lan và $1$ chậu hoa cúc. \SA[4]{$42$}
+\item Chọn cùng lúc $3$ chậu hoa. Hỏi có bao nhiêu cách chọn được ít nhất $2$ chậu hoa cúc? \SA[4]{$161$}
+\end{listEX}
+
+ \loigiai{
+\begin{listEX}[1]
+\item Chọn $1$ chậu hoa lan có $6$ cách, chọn $1$ chậu hoa cúc có $7$ cách.\\
+Theo quy tắc nhân, số cách chọn là $6\cdot 7 = 42$.
+\item $\bullet$ Có $2$ chậu hoa cúc và $1$ chậu hoa lan: $C_{7}^{2}\cdot 6 = 126$ cách.\\
+$\bullet$ Có $3$ chậu hoa cúc: $C_{7}^{3} = 35$ cách.\\
+Vậy số cách chọn là $126 + 35 = 161$.
+\end{listEX}
+
+}
+\end{ex}
+
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C8\_VD130\_VD138\_TL\_A\_02}\ Đếm bằng quy tắc cộng, quy tắc nhân (a); đếm bằng chỉnh hợp, tổ hợp có điều kiện (b)}\par\begin{ex}%
+Cho tập hợp $X = \{0; 1; 2; 3; 5; 9\}$. 
+\begin{listEX}[1]
+\item Từ các chữ số thuộc $X$, lập được bao nhiêu số tự nhiên chẵn có ba chữ số đôi một khác nhau? \SA[4]{$36$}
+\item Từ các chữ số thuộc $X$, lập được bao nhiêu số tự nhiên có ba chữ số mà các chữ số tăng dần từ trái sang phải? \SA[4]{$10$}
+\end{listEX}
+
+ \loigiai{
+\begin{listEX}[1]
+\item $\bullet$ Chữ số hàng đơn vị là $0$: hàng trăm có $5$ cách, hàng chục có $4$ cách, được $5\cdot 4 = 20$ số.\\
+$\bullet$ Chữ số hàng đơn vị chẵn và khác $0$: có $1$ cách; hàng trăm khác $0$ và khác chữ số hàng đơn vị: $4$ cách; hàng chục: $4$ cách, được $1\cdot 4\cdot 4 = 16$ số.\\
+Theo quy tắc cộng, có $20 + 16 = 36$ số.
+\item Chữ số đầu tiên khác $0$ và các chữ số tăng dần nên không có chữ số $0$.\\
+Mỗi cách chọn $3$ trong $5$ chữ số khác $0$ chỉ cho đúng một số thoả mãn.\\
+Vậy có $C_{5}^{3} = 10$ số.
+\end{listEX}
+
+}
+\end{ex}
+
+\clearpage\section*{Câu Đúng/Sai}
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C8\_TF\_C\_01}\ Lập số tự nhiên từ các chữ số cho trước}\par\begin{ex}%
+Từ các chữ số $1$; $2$; $\ldots$; $7$, người ta lập các số tự nhiên.
+\choiceTFt{Số các số có ba chữ số (các chữ số có thể giống nhau) là $3\cdot 7$}
+{Có $35$ số có ba chữ số đôi một khác nhau}
+{Có $33$ số chẵn có ba chữ số đôi một khác nhau}
+{\True Có $78$ số có ba chữ số đôi một khác nhau và chia hết cho $3$}
+
+\loigiai{
+\begin{itemchoice}
+\itemch Sai. Mỗi chữ số có $7$ cách chọn nên theo quy tắc nhân có $7^{3}$ số.
+\itemch Sai. Số các số là $A_{7}^{3} = 7\cdot 6\cdot 5 = 210$.
+\itemch Sai. Chữ số hàng đơn vị chẵn: $3$ cách; hai chữ số còn lại: $A_{6}^{2} = 30$ cách. Có $3\cdot 30 = 90$ số.
+\itemch Đúng. Có $13$ bộ ba chữ số khác nhau có tổng chia hết cho $3$, mỗi bộ cho $3! = 6$ số nên có $13\cdot 6 = 78$ số.
+\end{itemchoice}
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi ở các ý sai: \textbf{B23\_NB126.01} Chọn sai quy tắc cộng, quy tắc nhân; \textbf{B24\_TH138.01} Nhầm chỉnh hợp với tổ hợp; \textbf{B24\_VD138.07} Phối hợp sai quy tắc cộng và quy tắc nhân.}\par
+
+\end{document}

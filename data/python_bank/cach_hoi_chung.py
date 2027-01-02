@@ -18,7 +18,7 @@ BAT = True
 P = r"\x00\d+\x01"                                     # một công thức, hình, bảng, câu trích (đã che đi)
 S = r"(?:^|(?<=[.?!:] )|(?<=[.?!:]\n)|(?<=\\\\)|(?<=\\\\\n)|(?<=\\\\ )|(?<=\\item )|(?<=\{ )|(?<=\{\n)|(?<=\n\n))"      # đầu câu
 _CHE = re.compile(r"\\begin\{(tikzpicture|tabular|tabularx|array)\}.*?\\end\{\1\}|``.*?''|\\SA\[\d+\]\{(?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*\}"
-                  r"|\$[^$]*\$|(?<!\\)%[^\n]*", re.S)
+                  r"|\$\$.*?\$\$|\$[^$]*\$|(?<!\\)%[^\n]*", re.S)
 
 
 def _hoa(s):
@@ -104,6 +104,23 @@ def _luat_viet():
         (S + r"Tính (?=(?:tổng|xác suất|thể tích|vận tốc|gia tốc|đạo hàm|số|hệ số|li độ|độ cao|độ lệch chuẩn|góc|nồng độ|công|thời gian|tỉ số|phương sai|khối lượng)\b)",
          lambda m: ["Tính ", "Hãy tính ", "Tìm "]),
         (r" là bao nhiêu\?", lambda m: [" là bao nhiêu?", " bằng bao nhiêu?"]),
+        # 01/01/2027 (cô Lan): TỪNG TÌNH HUỐNG phải có nhiều câu dẫn - luật dự phòng cho câu hỏi chưa khớp luật nào ở trên
+        (S + r"(Biểu thức|Biến cố|Kết luận|Cặp số|Cặp lực|Số đặc trưng|Hoạt động|Cách viết) nào (?:sau|dưới) đây ", nao_dau),
+        (S + r"Hỏi (?=[^\W\d_]|\x00)([^?\x02]*\b(?:bao nhiêu|mấy|nào|gì|bao xa)\b[^?\x02]*)\?", lambda m: [m[0], "%s?" % _hoa(m[1]), "Hãy cho biết %s." % m[1]]),
+        (S + r"Từ các chữ số ([^?\x02]*?),? (?:có thể )?lập được bao nhiêu ([^?\x02]*)\?",
+         lambda m: [m[0], "Từ các chữ số %s, có thể lập được bao nhiêu %s?" % (m[1], m[2]), "Hỏi từ các chữ số %s, lập được bao nhiêu %s?" % (m[1], m[2]),
+                    "Với các chữ số %s, lập được tất cả bao nhiêu %s?" % (m[1], m[2])]),
+        (S + r"((?:Có thể|Cần|Trong|Quán|Cửa hàng|Quầy|Bảng|Sơ đồ|Góc|Tốc độ|Diện tích|Khoảng|Giá trị|Chiều cao|Bình phương|Vật|Bạn|Mỗi|Một|Độ dài|Nhà mạng|Biến cố|Số đo|Tam giác|Nếu|Từ)(?= )"
+         r"[^?.\x02]*\bbao nhiêu\b[^?\x02]*)\?", lambda m: [m[0], "Hỏi %s?" % _thuong(m[1]), "Hãy cho biết %s." % _thuong(m[1])]),
+        (r"(?<=\. )((?:Số|Hệ số|Xác suất|Chiều cao|Khoảng cách|Diện tích|Độ dài|Biến cố đối|Không gian mẫu) [^?.:\x02]*) (bằng|là)(?=\s*(?:\}|\Z))",
+         lambda m: [m[0], "Khi đó, %s %s" % (_thuong(m[1]), m[2]), "Như vậy, %s %s" % (_thuong(m[1]), m[2])]),
+        (S + r"Hãy ước tính ", lambda m: ["Hãy ước tính ", "Em hãy ước tính ", "Ước tính "]),
+        (r"\bhãy ước tính ", lambda m: ["hãy ước tính ", "em hãy ước tính ", "hãy tính gần đúng "]),
+        (r"\bhãy tìm sai số ", lambda m: ["hãy tìm sai số ", "em hãy tính sai số ", "hãy xác định sai số "]),
+        (S + r"Dùng (hai|ba) số hạng đầu tiên trong khai triển của (%s), ta được" % P,
+         lambda m: [m[0], "Lấy %s số hạng đầu tiên trong khai triển của %s, ta được" % (m[1], m[2]), "Khi dùng %s số hạng đầu tiên trong khai triển của %s, ta được" % (m[1], m[2])]),
+        (r"(?<![^\s{}\x01])(?<![a-zđà-ỹ,;] )(Tính|Tìm) (?=[a-zđ\x00\\])", lambda m: [m[0], "Hãy %s " % _thuong(m[1]), "Em hãy %s " % _thuong(m[1])]),
+        (S + r"Hãy (tính|tìm) ", lambda m: [m[0], "%s " % _hoa(m[1]), "Em hãy %s " % m[1]]),
     ]
 
 
@@ -130,12 +147,23 @@ def _luat_anh():
         (S + r"Which of the following (?=(?:[a-z ]+ )?is )", lambda m: [m[0], "Which one of the following "]),
         (S + r"Determine whether (?:each of )?the following statements (?:is|are) true or false[.:]",
          lambda m: [m[0], "Is each of the following statements true or false?", "State whether each of the following statements is true or false."]),
+        (S + r"How many ([a-z -]+?) are there([^?\x02]*)\?", lambda m: [m[0], "In total, how many %s are there%s?" % (m[1], m[2]), "Find the number of %s%s." % (m[1], m[2])]),
         (S + r"How many (?=[a-z ]+ are there)", lambda m: ["How many ", "In total, how many "]),
         (r"as shown in the figure(?=[.,])", lambda m: [m[0], "as in the figure"]),
         (r"\((?:see figure|as shown in the figure)\)", lambda m: ["(see figure)", "(as shown in the figure)", "(see the figure)"]),
         (r"\(round(?:ed)?(?: the result)? to the nearest ([a-z ]+)\)",
          lambda m: ["(rounded to the nearest %s)" % m[1], "(round the result to the nearest %s)" % m[1], "(round your answer to the nearest %s)" % m[1]]),
         (S + r"State (?=the (?:converse|negation))", lambda m: ["State ", "Write down ", "Give "]),
+        # 01/01/2027: luật dự phòng cho câu hỏi tiếng Anh chưa khớp luật nào ở trên
+        (S + r"Estimate the ", lambda m: ["Estimate the ", "Give an estimate for the ", "Find an estimate for the "]),
+        (S + r"In how many ways can ([^?\x02]*)\?", lambda m: [m[0], "In how many different ways can %s?" % m[1], "In total, in how many ways can %s?" % m[1]]),
+        (S + r"From the digits ([^?\x02]*?), how many ((?:[a-z-]+ )*natural numbers) can be formed([^?\x02]*)\?",
+         lambda m: [m[0], "How many %s can be formed from the digits %s%s?" % (m[2], m[1], m[3]), "Find how many %s can be formed from the digits %s%s." % (m[2], m[1], m[3])]),
+        (S + r"How many (?!more\b|of\b|million\b|times\b)((?:(?!\b(?:does|do|did|can|must|should)\b)[^?\x02])*)\?",
+         lambda m: [m[0], "In total, how many %s?" % m[1], "Find how many %s." % m[1]] if re.search(r"\b(?:have|has|are|is|contain|take|include|belong)\b", m[1]) else [m[0]]),
+        (S + r"How many (?=(?:different )?[a-z]+(?: [a-z]+)? (?:does|can|do) )(?!more\b|of\b|million\b|kilom|met|cent|deg|hour|min|sec|day|year)", lambda m: ["How many ", "In total, how many "]),
+        (S + r"Using the first (two|three) terms of the expansion of (%s)," % P,
+         lambda m: [m[0], "If we use the first %s terms of the expansion of %s," % (m[1], m[2]), "From the first %s terms of the expansion of %s," % (m[1], m[2])]),
     ]
 
 

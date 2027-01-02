@@ -1,0 +1,588 @@
+\documentclass[12pt,a4paper,oneside]{book}
+\usepackage{amsmath, amssymb, fancyhdr, wasysym}
+\usepackage{tkz-euclide,tikz-3dplot, tikz,tkz-tab}
+\usepackage[many]{tcolorbox}
+\usepackage{pgf}
+\usetikzlibrary{shapes.geometric,arrows,snakes,calc,intersections,angles}
+\usepackage[tikz]{bclogo}
+\usepackage{pgfplots}
+\usepgfplotslibrary{fillbetween}
+\usetikzlibrary{patterns}
+\pgfplotsset{compat=1.9}
+\usepackage[top=1cm, bottom=1.5cm, left=1cm, right=1cm]{geometry}
+\usepackage[hidelinks,unicode]{hyperref}
+% Dau phay thap phan kieu Viet Nam: $0,7$ in ra "0,7" chu khong
+% phai "0, 7". Goi icomma thuoc bo 'was' cua TeX Live.
+% Boc trong IfFileExists de neu may nao thieu goi thi van dich duoc.
+\IfFileExists{icomma.sty}{\usepackage{icomma}}{}
+\usepackage{esvect}
+\def\vec{\vv}
+\def\overrightarrow{\vv}
+
+\usepackage{esvect,pgfplots,mathrsfs,tkz-euclide}
+
+%Lenh cua goi mathrsfs
+\DeclareSymbolFont{rsfs}{U}{rsfs}{m}{n}
+\DeclareSymbolFontAlphabet{\mathscr}{rsfs}
+%Lenh cung
+\DeclareSymbolFont{largesymbols}{OMX}{yhex}{m}{n}
+\DeclareMathAccent{\wideparen}{\mathord}{largesymbols}{"F3}
+%Lenh song song
+\DeclareSymbolFont{symbolsC}{U}{txsyc}{m}{n}
+\DeclareMathSymbol{\varparallel}{\mathrel}{symbolsC}{9}
+\DeclareMathSymbol{\parallel}{\mathrel}{symbolsC}{9}
+%He hoac, he va
+\newcommand{\hoac}[1]{
+\left[\begin{aligned}#1\end{aligned}\right.}
+\newcommand{\heva}[1]{
+\left\{\begin{aligned}#1\end{aligned}\right.}
+%Gian dong
+\renewcommand{\baselinestretch}{1.4}
+%Goi ex_test - option truyen dong theo yeu cau (dethi | loigiai)
+\usepackage[loigiai]{ex_test}
+
+% Cau TU LUAN khong duoc co o dien dap an.
+% ex_test dinh nghia \SA[n]{dapan} = \shortans[n]{dapan}, tuc la ve ra
+% day o vuong "KQ: []{}[][]" - thu do chi danh cho cau TRA LOI NGAN.
+% Nhung TL_answer_const / TL_answer_text trong data/python_bank/math_type.py
+% lai gan \SA[4]{...} vao sau moi y cua cau tu luan, nen cau tu luan cung
+% moc ra cai o ay (co Lan bao 29/09/2026). Hoc sinh lam tu luan tren giay,
+% khong dien vao o; hon nua dap an tu luan hay la chu ("Dung", "Sai", mot
+% tap hop) ma o vuong thi chi vua may chu so - nhin rat sai.
+% KHONG sua math_type.py (quy tac cua co Lan). Chi can o DAY bao LaTeX
+% nuot lenh \SA di la xong, ca de lan ban co loi giai:
+%   - \shortans van nguyen ven -> PHAN III (tra loi ngan) van co o nhu cu.
+%   - Chuoi "\SA[4]{...}" van con trong tep .tex nen web va bo cham bai
+%     (app/services/answer_parser_service.py) van doc duoc dap an.
+% Dap an tu luan van hien day du trong phan \loigiai.
+\renewcommand{\SA}[2][]{}
+
+% Cac y cua cau TU LUAN phai la a), b), c)... (co Lan chot 29/09/2026).
+% TL_answer_const / TL_answer_text (math_type.py - KHONG sua) viet
+% \begin{listEX}[dong]; trong ex_test.sty so 1 o day lai nghia la "danh so
+% 1, 2, 3" (dong=1 -> "1", "2") con so khac la so COT voi nhan a). Hai y
+% nghia chong nhau nen tu luan 1 cot bi danh so 1, 2. Dinh nghia lai: doi
+% so dau = so cot, nhan luon la a), b) in dam. listEX chi co math_type
+% dung (cau tu luan + loi giai cua no) nen khong anh huong cau khac.
+\RenewDocumentEnvironment{listEX}{ O{1} O{} }{\GiamKhoangTrangThua\begin{taskEX}[counter-format=tsk[a]), label-bold](#1)}{\end{taskEX}}
+
+\newcommand{\hetde}{\centerline{\rule[0.5ex]{2cm}{1pt} HẾT \rule[0.5ex]{2cm}{1pt}}}
+
+%Tieu de - ban rut gon cho web tu dong sinh de
+%#1: tong so trang | #2: tieu de rieng | #3: lop
+\newcommand{\tieude}[3]{
+\noindent
+%Trai
+\begin{minipage}[b]{8.5cm}
+\centerline{\textbf{\fontsize{11}{0}\selectfont TRƯỜNG THPT CHUYÊN HÙNG VƯƠNG}}
+\centerline{(\textit{Đề thi có #1\ trang})}
+\end{minipage}\hspace{1.5cm}
+%Phai
+\begin{minipage}[b]{9cm}
+\centerline{\textbf{\fontsize{11}{0}\selectfont #2}}
+\centerline{\textbf{\fontsize{11}{0}\selectfont NĂM HỌC __NAM_HOC__}}
+\centerline{\textbf{\fontsize{11}{0}\selectfont MÔN TOÁN, LỚP #3}}
+\end{minipage}\\
+\vspace{0.4cm}
+}
+
+%Lenh dung cho trac nghiem cham tay
+\newcommand*\circletext[1]{\tikz[baseline=(char.base)]{
+\node[shape=circle,draw,inner sep=0.5pt] (char) {\fontsize{10}{0}\selectfont\textcolor{gray!40}#1};}}
+\newcommand*\fillcircletext[1]{\tikz[baseline=(char.base)]{
+\node[shape=circle,draw,fill=black,inner sep=0.6pt] (char) {\fontsize{10}{0}\selectfont#1};}}
+%chan trang - #1: tong trang, #2: chuoi ma de da ghep san (rong neu hoc sinh)
+\newcommand{\chantrang}[2]{\rfoot{Trang \thepage/#1#2}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+
+% SUA 2026-09-15: phan tieu de / ho ten - ma de / chan trang / het de
+% da chuyen HET sang Python (exam_assembler_service.py) de mot tep .tex
+% chua duoc NHIEU MA DE, moi ma de mot khoi day du va tu sang trang.
+% O day chi con cho dat noi dung.
+\rfoot{Trang \thepage}
+\begin{document}
+
+\begin{center}\textbf{\Large LỚP 10, CHƯƠNG 9: CÁC DẠNG BỔ SUNG THEO SGK, SBT}\\ Đề kèm đáp án, lời giải và mã lỗi (bản dành cho giáo viên)\end{center}
+\noindent Số màu đỏ sau phương án là mã lỗi: học sinh chọn phương án đó thì hệ thống ghi nhận lỗi này. Mã đầy đủ gồm mã đơn vị và hai số cuối. Phương án không có số là nhiễu chưa gắn được với một lỗi cụ thể.\par
+\section*{Bài 26. Biến cố và định nghĩa cổ điển của xác suất}
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C9\_B26\_NB147\_MC\_A\_02}\ Xác định biến cố đối của một biến cố}\par\begin{ex}%
+Tung một đồng xu hai lần liên tiếp và quan sát các mặt xuất hiện. Cặp biến cố nào sau đây là hai biến cố đối của nhau?
+\choice{``Lần thứ nhất xuất hiện mặt ngửa'' và ``Lần thứ hai xuất hiện mặt sấp''\ {\color{red}\scriptsize\bfseries [01]}}
+{\True ``Hai lần xuất hiện cùng một mặt'' và ``Hai lần xuất hiện hai mặt khác nhau''}
+{``Cả hai lần xuất hiện mặt ngửa'' và ``Cả hai lần xuất hiện mặt sấp''\ {\color{red}\scriptsize\bfseries [01]}}
+{``Có ít nhất một lần xuất hiện mặt ngửa'' và ``Có ít nhất một lần xuất hiện mặt sấp''\ {\color{red}\scriptsize\bfseries [01]}}
+
+
+\loigiai{
+Hai biến cố là đối của nhau khi chúng không thể cùng xảy ra và luôn có đúng một trong hai biến cố xảy ra.\\
+Với hai biến cố ``Hai lần xuất hiện cùng một mặt'' và ``Hai lần xuất hiện hai mặt khác nhau'', mỗi kết quả của phép thử thuận lợi cho đúng một biến cố nên đây là hai biến cố đối.\\
+Ở mỗi cặp còn lại, có kết quả không thuận lợi cho biến cố nào, hoặc có kết quả thuận lợi cho cả hai biến cố.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C9\_B26\_147}): \textbf{01} Hiểu sai biến cố đối.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C9\_B26\_TH150\_MC\_A\_02}\ Mô tả không gian mẫu và biến cố trong thí nghiệm đơn giản}\par\begin{ex}%
+Đĩa thứ nhất được chia thành $5$ phần đánh số từ $1$ đến $5$, đĩa thứ hai được chia thành $3$ phần đánh số từ $1$ đến $3$. Quay mũi tên trên mỗi đĩa một lần. Gọi $A$ là biến cố: ``Tổng hai số nhận được bằng $7$''. Tính số phần tử $n(A)$ của biến cố $A$.
+\choice{\True $2$}
+{$13$\ {\color{red}\scriptsize\bfseries [03]}}
+{$1$\ {\color{red}\scriptsize\bfseries [02]}}
+{$15$\ {\color{red}\scriptsize\bfseries [01]}}
+
+
+\loigiai{
+Viết mỗi kết quả dưới dạng $(x;y)$, trong đó $x$ là số ở đĩa thứ nhất, $y$ là số ở đĩa thứ hai.\\
+Các kết quả thuận lợi cho $A$ là: $(4;3)$; $(5;2)$.\\
+Vậy $n(A) = 2$.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C9\_B26\_150}): \textbf{01} Đếm sai số phần tử của không gian mẫu; \textbf{02} Nhầm có kể thứ tự với không kể thứ tự; \textbf{03} Liệt kê sai các kết quả thuận lợi.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C9\_B26\_TH150\_SA\_A\_02}\ Số phần tử của biến cố}\par\begin{ex}%
+Đĩa thứ nhất được chia thành $4$ phần đánh số từ $1$ đến $4$, đĩa thứ hai được chia thành $4$ phần đánh số từ $1$ đến $4$. Quay mũi tên trên mỗi đĩa một lần. Gọi $A$ là biến cố: ``Tổng hai số nhận được bằng $7$''. Hãy tính số phần tử $n(A)$ của biến cố $A$.
+
+\shortans{ $2$}
+
+
+
+\loigiai{
+Viết mỗi kết quả dưới dạng $(x;y)$, trong đó $x$ là số ở đĩa thứ nhất, $y$ là số ở đĩa thứ hai.\\
+Các kết quả thuận lợi cho $A$ là: $(3;4)$; $(4;3)$.\\
+Vậy $n(A) = 2$.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C9\_B26\_150}): trả lời $1$: \textbf{02} Nhầm có kể thứ tự với không kể thứ tự; trả lời $14$: \textbf{03} Liệt kê sai các kết quả thuận lợi; trả lời $16$: \textbf{01} Đếm sai số phần tử của không gian mẫu.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C9\_B26\_TH150\_MC\_B\_01}\ Tập hợp mô tả biến cố đối}\par\begin{ex}%
+Một hộp có $9$ tấm thẻ đánh số từ $1$ đến $9$. Rút ngẫu nhiên một tấm thẻ và quan sát số ghi trên thẻ. Gọi $A$ là biến cố: ``Số ghi trên thẻ là số chẵn''. Tập hợp các kết quả thuận lợi cho biến cố $\overline{A}$ là
+\choice{$\overline{A} = \{1; 2; 3; 5; 7; 9\}$\ {\color{red}\scriptsize\bfseries [03]}}
+{$\overline{A} = \{1; 3; 5; 7\}$\ {\color{red}\scriptsize\bfseries [03]}}
+{$\overline{A} = \{2; 4; 6; 8\}$\ {\color{red}\scriptsize\bfseries [03]}}
+{\True $\overline{A} = \{1; 3; 5; 7; 9\}$}
+
+
+\loigiai{
+Không gian mẫu là $\Omega = \{1; 2; 3; 4; 5; 6; 7; 8; 9\}$.\\
+Biến cố $A$ được mô tả bởi tập hợp $\{2; 4; 6; 8\}$.\\
+Biến cố đối $\overline{A}$ gồm các phần tử của $\Omega$ không thuộc $A$, vậy $\overline{A} = \{1; 3; 5; 7; 9\}$.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C9\_B26\_150}): \textbf{03} Liệt kê sai các kết quả thuận lợi.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C9\_B26\_TH150\_SA\_B\_01}\ Tập hợp mô tả biến cố đối}\par\begin{ex}%
+Một đĩa tròn được chia thành $8$ phần bằng nhau, đánh số từ $1$ đến $8$. Quay mũi tên một lần và quan sát số ở phần mà mũi tên dừng lại. Gọi $A$ là biến cố: ``Số nhận được là số lẻ lớn hơn $1$''. Hãy cho biết biến cố đối $\overline{A}$ có bao nhiêu kết quả thuận lợi.
+
+\shortans{ $5$}
+
+
+\loigiai{
+Không gian mẫu có $8$ phần tử. Biến cố $A$ được mô tả bởi tập hợp $\{3; 5; 7\}$, có $3$ phần tử.\\
+Vậy số kết quả thuận lợi cho $\overline{A}$ là $8 - 3 = 5$.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C9\_B26\_150}): trả lời $8$: \textbf{01} Đếm sai số phần tử của không gian mẫu; trả lời $3$: \textbf{03} Liệt kê sai các kết quả thuận lợi.}\par
+\clearpage\section*{Bài 27. Thực hành tính xác suất theo định nghĩa cổ điển}
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C9\_B27\_TH151\_MC\_A\_02}\ Tính xác suất của biến cố bằng định nghĩa cổ điển}\par\begin{ex}%
+Tung một đồng xu cân đối và gieo một con xúc xắc cân đối. Tìm xác suất để đồng xu xuất hiện mặt ngửa và số chấm trên con xúc xắc là số chẵn.
+\choice{$\dfrac{3}{8}$\ {\color{red}\scriptsize\bfseries [02]}}
+{\True $\dfrac{1}{4}$}
+{$\dfrac{1}{2}$\ {\color{red}\scriptsize\bfseries [01]}}
+{$\dfrac{3}{4}$\ {\color{red}\scriptsize\bfseries [06]}}
+
+
+\loigiai{
+Đồng xu có $2$ kết quả, con xúc xắc có $6$ kết quả nên $n(\Omega) = 2\cdot 6 = 12$.\\
+Đồng xu xuất hiện mặt ngửa và số chấm là số chẵn: có $1\cdot 3 = 3$ kết quả thuận lợi.\\
+Vậy xác suất cần tìm là $\dfrac{3}{12} = \dfrac{1}{4}$.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C9\_B27\_151}): \textbf{01} Đếm sai số kết quả thuận lợi; \textbf{02} Đếm sai số phần tử của không gian mẫu; \textbf{06} Tính xác suất của biến cố đối.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C9\_B27\_TH151\_SA\_A\_02}\ Tính xác suất của biến cố bằng định nghĩa cổ điển}\par\begin{ex}%
+Tung một đồng xu cân đối và gieo một con xúc xắc cân đối. Hỏi xác suất để đồng xu xuất hiện mặt ngửa và số chấm trên con xúc xắc chia hết cho $3$ là bao nhiêu? Viết kết quả dưới dạng số thập phân, làm tròn đến hàng phần trăm.
+
+\shortans{ $0,17$}
+
+
+
+\loigiai{
+Đồng xu có $2$ kết quả, con xúc xắc có $6$ kết quả nên $n(\Omega) = 2\cdot 6 = 12$.\\
+Đồng xu xuất hiện mặt ngửa và số chấm chia hết cho $3$: có $1\cdot 2 = 2$ kết quả thuận lợi.\\
+Vậy xác suất cần tìm là $\dfrac{2}{12} \approx 0,17$.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C9\_B27\_151}): trả lời $0,25$: \textbf{02} Đếm sai số phần tử của không gian mẫu; trả lời $0,83$: \textbf{06} Tính xác suất của biến cố đối; trả lời $0,33$: \textbf{01} Đếm sai số kết quả thuận lợi.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C9\_B27\_TH151\_MC\_B\_01}\ Xác suất khi lấy ngẫu nhiên từ mỗi hộp một phần tử}\par\begin{ex}%
+Tổ 1 có $2$ nam và $7$ nữ, tổ 2 có $7$ nam và $2$ nữ. Chọn ngẫu nhiên mỗi tổ một bạn đi trực nhật. Tìm xác suất để hai bạn được chọn cùng giới tính.
+\choice{$\dfrac{28}{153}$\ {\color{red}\scriptsize\bfseries [02]}}
+{$\dfrac{53}{81}$\ {\color{red}\scriptsize\bfseries [06]}}
+{\True $\dfrac{28}{81}$}
+{$\dfrac{14}{81}$\ {\color{red}\scriptsize\bfseries [01]}}
+
+
+\loigiai{
+$n(\Omega) = (2 + 7)\cdot (7 + 2) = 81$.\\
+Cả hai đều là bạn nam: $2\cdot 7 = 14$ kết quả; cả hai đều là bạn nữ: $7\cdot 2 = 14$ kết quả.\\
+Số kết quả thuận lợi là $14 + 14 = 28$.\\
+Vậy xác suất cần tìm là $\dfrac{28}{81}$.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C9\_B27\_151}): \textbf{01} Đếm sai số kết quả thuận lợi; \textbf{02} Đếm sai số phần tử của không gian mẫu; \textbf{06} Tính xác suất của biến cố đối.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C9\_B27\_TH151\_SA\_B\_01}\ Xác suất khi lấy ngẫu nhiên từ mỗi hộp một phần tử}\par\begin{ex}%
+Có ba hộp, mỗi hộp đựng $3$ thẻ đánh số từ $1$ đến $3$. Rút ngẫu nhiên từ mỗi hộp một thẻ. Hãy tính xác suất để tổng ba số ghi trên ba thẻ bằng $4$. Viết kết quả dưới dạng số thập phân, làm tròn đến hàng phần trăm.
+
+\shortans{ $0,11$}
+
+
+
+\loigiai{
+Mỗi hộp có $3$ cách rút nên $n(\Omega) = 3^{3} = 27$.\\
+Các kết quả thuận lợi là: $(1;1;2)$; $(1;2;1)$; $(2;1;1)$. Có $3$ kết quả.\\
+Vậy xác suất cần tìm là $\dfrac{3}{27} \approx 0,11$.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C9\_B27\_151}): trả lời $0,89$: \textbf{06} Tính xác suất của biến cố đối; trả lời $0,14$: \textbf{03} Coi các tổng, các trường hợp là đồng khả năng; trả lời $0,33$: \textbf{02} Đếm sai số phần tử của không gian mẫu.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C9\_B27\_TH154\_MC\_A\_02}\ Dùng sơ đồ hình cây tính xác suất thí nghiệm lặp}\par\begin{ex}%
+Nhà trường mở $3$ câu lạc bộ. Ba bạn Hà, Nam, Vy mỗi bạn chọn ngẫu nhiên một câu lạc bộ để tham gia. Tính xác suất để cả ba bạn chọn cùng một câu lạc bộ.
+\choice{$\dfrac{1}{3}$\ {\color{red}\scriptsize\bfseries [01]}}
+{$\dfrac{1}{27}$\ {\color{red}\scriptsize\bfseries [04]}}
+{$\dfrac{8}{9}$\ {\color{red}\scriptsize\bfseries [08]}}
+{\True $\dfrac{1}{9}$}
+
+
+\loigiai{
+Sơ đồ hình cây có $3$ tầng ứng với ba bạn, mỗi nhánh toả ra $3$ nhánh nên $n(\Omega) = 3^{3} = 27$.\\
+Ba bạn cùng chọn một trong $3$ câu lạc bộ nên có $3$ kết quả thuận lợi.\\
+Vậy xác suất cần tìm là $\dfrac{3}{27} = \dfrac{1}{9}$.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C9\_B27\_154}): \textbf{01} Đếm sai số phần tử của không gian mẫu; \textbf{04} Đếm sai số kết quả thuận lợi; \textbf{08} Tính xác suất của biến cố đối.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C9\_B27\_TH154\_SA\_A\_02}\ Dùng sơ đồ hình cây tính xác suất thí nghiệm lặp}\par\begin{ex}%
+Nhà trường mở $2$ câu lạc bộ. Ba bạn Hà, Nam, Vy mỗi bạn chọn ngẫu nhiên một câu lạc bộ để tham gia. Xác suất để cả ba bạn chọn cùng một câu lạc bộ là bao nhiêu? Viết kết quả dưới dạng số thập phân.
+
+\shortans{ $0,25$}
+
+
+
+\loigiai{
+Sơ đồ hình cây có $3$ tầng ứng với ba bạn, mỗi nhánh toả ra $2$ nhánh nên $n(\Omega) = 2^{3} = 8$.\\
+Ba bạn cùng chọn một trong $2$ câu lạc bộ nên có $2$ kết quả thuận lợi.\\
+Vậy xác suất cần tìm là $\dfrac{2}{8} = 0,25$.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C9\_B27\_154}): trả lời $0,75$: \textbf{08} Tính xác suất của biến cố đối; trả lời $0,13$: \textbf{04} Đếm sai số kết quả thuận lợi; trả lời $0,33$: \textbf{01} Đếm sai số phần tử của không gian mẫu.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C9\_B27\_TH154\_MC\_B\_01}\ Sơ đồ hình cây, mỗi bước một dụng cụ khác nhau}\par\begin{ex}%
+Bạn Mai lần lượt tung một đồng xu cân đối, quay mũi tên trên một đĩa tròn chia thành $3$ phần bằng nhau ghi các chữ $A$, $B$, $C$ rồi rút ngẫu nhiên một thẻ trong $5$ thẻ đánh số từ $1$ đến $5$. Hỏi xác suất để đồng xu xuất hiện mặt sấp, mũi tên dừng ở chữ $B$ và thẻ rút được ghi số lẻ là bao nhiêu?
+\choice{$\dfrac{9}{10}$\ {\color{red}\scriptsize\bfseries [08]}}
+{$\dfrac{1}{30}$\ {\color{red}\scriptsize\bfseries [04]}}
+{$\dfrac{3}{10}$\ {\color{red}\scriptsize\bfseries [01]}}
+{\True $\dfrac{1}{10}$}
+
+
+\loigiai{
+Sơ đồ hình cây có ba tầng, lần lượt có $2$; $3$; $5$ nhánh toả ra từ mỗi nhánh nên $n(\Omega) = 2\cdot 3\cdot 5 = 30$.\\
+Có $1\cdot 1\cdot 3 = 3$ nhánh thoả mãn.\\
+Vậy xác suất cần tìm là $\dfrac{3}{30} = \dfrac{1}{10}$.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C9\_B27\_154}): \textbf{01} Đếm sai số phần tử của không gian mẫu; \textbf{04} Đếm sai số kết quả thuận lợi; \textbf{08} Tính xác suất của biến cố đối.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C9\_B27\_TH154\_SA\_B\_01}\ Sơ đồ hình cây, mỗi bước một dụng cụ khác nhau}\par\begin{ex}%
+Bạn Mai lần lượt tung một đồng xu cân đối, quay mũi tên trên một đĩa tròn chia thành $4$ phần bằng nhau ghi các chữ $A$, $B$, $C$, $D$ rồi rút ngẫu nhiên một thẻ trong $3$ thẻ đánh số từ $1$ đến $3$. Hãy tính xác suất để đồng xu xuất hiện mặt ngửa, mũi tên không dừng ở chữ $C$ và thẻ rút được ghi số chẵn. Viết kết quả dưới dạng số thập phân, làm tròn đến hàng phần trăm.
+
+\shortans{ $0,13$}
+
+
+
+\loigiai{
+Sơ đồ hình cây có ba tầng, lần lượt có $2$; $4$; $3$ nhánh toả ra từ mỗi nhánh nên $n(\Omega) = 2\cdot 4\cdot 3 = 24$.\\
+Có $1\cdot 3\cdot 1 = 3$ nhánh thoả mãn.\\
+Vậy xác suất cần tìm là $\dfrac{3}{24} \approx 0,13$.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C9\_B27\_154}): trả lời $0,04$: \textbf{04} Đếm sai số kết quả thuận lợi; trả lời $0,33$: \textbf{01} Đếm sai số phần tử của không gian mẫu; trả lời $0,88$: \textbf{08} Tính xác suất của biến cố đối.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C9\_B27\_VD155\_MC\_A\_02}\ Bài toán xác suất thực tiễn dùng tổ hợp}\par\begin{ex}%
+Có $7$ bạn, trong đó có Lan và Tuấn, đứng ngẫu nhiên thành một hàng dọc để mua vé. Hãy tính xác suất để Lan đứng ở chính giữa hàng.
+\choice{$\dfrac{1}{2}$\ {\color{red}\scriptsize\bfseries [02]}}
+{$\dfrac{2}{7}$\ {\color{red}\scriptsize\bfseries [04]}}
+{\True $\dfrac{1}{7}$}
+{$\dfrac{6}{7}$\ {\color{red}\scriptsize\bfseries [01]}}
+
+
+\loigiai{
+Mỗi cách xếp là một hoán vị của $7$ bạn nên $n(\Omega) = 7! = 5040$.\\
+Lan đứng ở chính giữa, xếp $6$ bạn còn lại có $6! = 720$ cách.\\
+Vậy xác suất cần tìm là $\dfrac{720}{5040} = \dfrac{1}{7}$.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C9\_B27\_155}): \textbf{01} Tính xác suất của biến cố đối; \textbf{02} Tính xác suất không dựa trên số kết quả; \textbf{04} Đếm sai số kết quả thuận lợi.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C9\_B27\_VD155\_MC\_C\_01}\ Chọn ngẫu nhiên từ ba loại: số lượng mỗi loại cho trước, ít nhất hai phần tử của một loại}\par\begin{ex}%
+Một giỏ hoa quả có $3$ quả táo, $5$ quả cam và $3$ quả lê. Lấy ngẫu nhiên cùng lúc $4$ quả. Tìm xác suất để có ít nhất $2$ quả táo được lấy ra.
+\choice{$\dfrac{14}{55}$\ {\color{red}\scriptsize\bfseries [04]}}
+{$\dfrac{1}{2}$\ {\color{red}\scriptsize\bfseries [02]}}
+{$\dfrac{119}{165}$\ {\color{red}\scriptsize\bfseries [01]}}
+{\True $\dfrac{46}{165}$}
+
+
+\loigiai{
+Không gian mẫu có $n(\Omega) = C_{11}^{4} = 330$ phần tử. Có $3$ quả táo và $8$ phần tử thuộc hai loại còn lại.\\
+$\bullet$ Có đúng $2$ quả táo: $C_{3}^{2}\cdot C_{8}^{2} = 84$ kết quả.\\
+$\bullet$ Có đúng $3$ quả táo: $C_{3}^{3}\cdot C_{8}^{1} = 8$ kết quả.\\
+Số kết quả thuận lợi là $84 + 8 = 92$.\\
+Vậy xác suất cần tìm là $\dfrac{92}{330} = \dfrac{46}{165}$.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C9\_B27\_155}): \textbf{01} Tính xác suất của biến cố đối; \textbf{02} Tính xác suất không dựa trên số kết quả; \textbf{04} Đếm sai số kết quả thuận lợi.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C9\_B27\_VD155\_SA\_C\_01}\ Chọn ngẫu nhiên từ ba loại: số lượng mỗi loại cho trước, ít nhất hai phần tử của một loại}\par\begin{ex}%
+Một giỏ hoa quả có $6$ quả táo, $6$ quả cam và $4$ quả lê. Lấy ngẫu nhiên cùng lúc $4$ quả. Tìm xác suất để có ít nhất $2$ quả táo được lấy ra. Viết kết quả dưới dạng số thập phân, làm tròn đến hàng phần trăm.
+
+\shortans{ $0,49$}
+
+
+
+\loigiai{
+Không gian mẫu có $n(\Omega) = C_{16}^{4} = 1820$ phần tử. Có $6$ quả táo và $10$ phần tử thuộc hai loại còn lại.\\
+$\bullet$ Có đúng $2$ quả táo: $C_{6}^{2}\cdot C_{10}^{2} = 675$ kết quả.\\
+$\bullet$ Có đúng $3$ quả táo: $C_{6}^{3}\cdot C_{10}^{1} = 200$ kết quả.\\
+$\bullet$ Có đúng $4$ quả táo: $C_{6}^{4}\cdot C_{10}^{0} = 15$ kết quả.\\
+Số kết quả thuận lợi là $675 + 200 + 15 = 890$.\\
+Vậy xác suất cần tìm là $\dfrac{890}{1820} \approx 0,49$.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C9\_B27\_155}): trả lời $0,51$: \textbf{01} Tính xác suất của biến cố đối; trả lời $0,37$: \textbf{04} Đếm sai số kết quả thuận lợi; trả lời $0,5$: \textbf{02} Tính xác suất không dựa trên số kết quả.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C9\_B27\_VD155\_MC\_D\_01}\ Ước tính số lần xuất hiện của biến cố khi lặp lại phép thử}\par\begin{ex}%
+Gieo đồng thời hai con xúc xắc cân đối $288$ lần. Em hãy ước tính số lần mà tổng số chấm xuất hiện trên hai con xúc xắc bằng $5$.
+\choice{$48$\ {\color{red}\scriptsize\bfseries [02]}}
+{\True $32$}
+{$8$\ {\color{red}\scriptsize\bfseries [04]}}
+{$256$\ {\color{red}\scriptsize\bfseries [01]}}
+
+
+\loigiai{
+Xác suất để tổng số chấm bằng $5$ trong mỗi lần gieo là $\dfrac{4}{36}$.\\
+Trong $288$ lần gieo, số lần đó khoảng $288\cdot \dfrac{4}{36} = 32$.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C9\_B27\_155}): \textbf{01} Tính xác suất của biến cố đối; \textbf{02} Tính xác suất không dựa trên số kết quả; \textbf{04} Đếm sai số kết quả thuận lợi.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C9\_B27\_VD155\_SA\_D\_01}\ Ước tính số lần xuất hiện của biến cố khi lặp lại phép thử}\par\begin{ex}%
+Gieo đồng thời hai con xúc xắc cân đối $1080$ lần. Hãy ước tính số lần mà tổng số chấm xuất hiện trên hai con xúc xắc bằng $8$.
+
+\shortans{ $150$}
+
+
+
+\loigiai{
+Xác suất để tổng số chấm bằng $8$ trong mỗi lần gieo là $\dfrac{5}{36}$.\\
+Trong $1080$ lần gieo, số lần đó khoảng $1080\cdot \dfrac{5}{36} = 150$.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C9\_B27\_155}): trả lời $30$: \textbf{04} Đếm sai số kết quả thuận lợi; trả lời $930$: \textbf{01} Tính xác suất của biến cố đối; trả lời $180$: \textbf{02} Tính xác suất không dựa trên số kết quả.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C9\_B27\_VD155\_MC\_E\_01}\ Biết xác suất của biến cố, tìm số phần tử}\par\begin{ex}%
+Một hộp có $6$ viên bi đỏ và một số viên bi xanh. Lấy ngẫu nhiên một viên bi, xác suất lấy được bi đỏ là $\dfrac{1}{3}$. Trong hộp có bao nhiêu viên bi xanh?
+\choice{$13$}
+{\True $12$}
+{$18$\ {\color{red}\scriptsize\bfseries [04]}}
+{$11$}
+
+
+\loigiai{
+Gọi $x$ là số cần tìm, ta có $\dfrac{6}{6 + x} = \dfrac{1}{3}$.\\
+Suy ra $6 + x = 6 : \dfrac{1}{3} = 18$, do đó $x = 12$.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C9\_B27\_155}): \textbf{04} Đếm sai số kết quả thuận lợi.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C9\_B27\_VD155\_SA\_E\_01}\ Biết xác suất của biến cố, tìm số phần tử}\par\begin{ex}%
+Một nhóm có $3$ bạn nam và một số bạn nữ. Chọn ngẫu nhiên hai bạn, xác suất để cả hai bạn được chọn đều là nam bằng $\dfrac{1}{5}$. Hãy cho biết nhóm có tất cả bao nhiêu bạn.
+
+\shortans{ $6$}
+
+\loigiai{
+Gọi $n$ là số cần tìm ($n > 3$). Ta có $\dfrac{C_{3}^{2}}{C_{n}^{2}} = \dfrac{1}{5}$, hay $\dfrac{3\cdot 2}{n(n - 1)} = \dfrac{1}{5}$.\\
+Suy ra $n(n - 1) = 30 = 6\cdot 5$, do đó $n = 6$.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C9\_B27\_155}): trả lời $3$: \textbf{04} Đếm sai số kết quả thuận lợi.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C9\_B27\_VD155\_MC\_F\_01}\ Gieo ba con xúc xắc, quay mũi tên ba lần}\par\begin{ex}%
+Một đĩa tròn được chia thành $7$ phần bằng nhau. Quay mũi tên gắn ở tâm đĩa ba lần, lần nào mũi tên cũng dừng ở một phần bất kì với khả năng như nhau. Hãy tính xác suất để có ít nhất hai lần quay mũi tên dừng ở cùng một phần.
+\choice{$\dfrac{5}{49}$\ {\color{red}\scriptsize\bfseries [04]}}
+{$\dfrac{30}{49}$\ {\color{red}\scriptsize\bfseries [01]}}
+{\True $\dfrac{19}{49}$}
+{$\dfrac{3}{7}$\ {\color{red}\scriptsize\bfseries [02]}}
+
+
+\loigiai{
+Mỗi lần quay có $7$ kết quả nên $n(\Omega) = 7^{3} = 343$.\\
+Ba lần dừng ở ba phần khác nhau có $7\cdot 6\cdot 5 = 210$ kết quả.\\
+Số kết quả thuận lợi là $343 - 210 = 133$.\\
+Vậy xác suất cần tìm là $\dfrac{133}{343} = \dfrac{19}{49}$.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C9\_B27\_155}): \textbf{01} Tính xác suất của biến cố đối; \textbf{02} Tính xác suất không dựa trên số kết quả; \textbf{04} Đếm sai số kết quả thuận lợi.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C9\_B27\_VD155\_SA\_F\_01}\ Gieo ba con xúc xắc, quay mũi tên ba lần}\par\begin{ex}%
+Một đĩa tròn được chia thành $6$ phần bằng nhau. Quay mũi tên gắn ở tâm đĩa ba lần, lần nào mũi tên cũng dừng ở một phần bất kì với khả năng như nhau. Hãy tính xác suất để ba lần quay mũi tên dừng ở ba phần khác nhau. Viết kết quả dưới dạng số thập phân, làm tròn đến hàng phần trăm.
+
+\shortans{ $0,56$}
+
+
+
+\loigiai{
+Mỗi lần quay có $6$ kết quả nên $n(\Omega) = 6^{3} = 216$.\\
+Ba lần dừng ở ba phần khác nhau có $6\cdot 5\cdot 4 = 120$ kết quả.\\
+Vậy xác suất cần tìm là $\dfrac{120}{216} \approx 0,56$.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C9\_B27\_155}): trả lời $0,5$: \textbf{02} Tính xác suất không dựa trên số kết quả; trả lời $0,09$: \textbf{04} Đếm sai số kết quả thuận lợi; trả lời $0,44$: \textbf{01} Tính xác suất của biến cố đối.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C9\_B27\_VD155\_MC\_G\_01}\ Bốc thăm trúng thưởng: trùng đúng k số}\par\begin{ex}%
+Trong một trò chơi, mỗi vé ghi $5$ số khác nhau chọn từ các số $1; 2; \ldots; 10$ (không kể thứ tự). Ban tổ chức bốc thăm ngẫu nhiên $5$ số trong $10$ số đó. Bạn Nam mua một vé. Hãy tính xác suất để vé của bạn Nam trùng đúng $3$ số với kết quả bốc thăm.
+\choice{$\dfrac{3}{5}$\ {\color{red}\scriptsize\bfseries [02]}}
+{$\dfrac{5}{126}$\ {\color{red}\scriptsize\bfseries [04]}}
+{\True $\dfrac{25}{63}$}
+{$\dfrac{38}{63}$\ {\color{red}\scriptsize\bfseries [01]}}
+
+
+\loigiai{
+Số kết quả bốc thăm là $n(\Omega) = C_{10}^{5} = 252$.\\
+Kết quả bốc thăm gồm $3$ số trên vé của bạn Nam và $2$ số ngoài vé nên có $C_{5}^{3}\cdot C_{5}^{2} = 10\cdot 10 = 100$ kết quả thuận lợi.\\
+Vậy xác suất cần tìm là $\dfrac{100}{252} = \dfrac{25}{63}$.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C9\_B27\_155}): \textbf{01} Tính xác suất của biến cố đối; \textbf{02} Tính xác suất không dựa trên số kết quả; \textbf{04} Đếm sai số kết quả thuận lợi.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C9\_B27\_VD155\_SA\_G\_01}\ Bốc thăm trúng thưởng: trùng đúng k số}\par\begin{ex}%
+Trong một trò chơi, mỗi vé ghi $3$ số khác nhau chọn từ các số $1; 2; \ldots; 8$ (không kể thứ tự). Ban tổ chức bốc thăm ngẫu nhiên $3$ số trong $8$ số đó. Bạn Nam mua một vé. Tính xác suất để vé của bạn Nam trùng đúng $2$ số với kết quả bốc thăm. Viết kết quả dưới dạng số thập phân, làm tròn đến hàng phần trăm.
+
+\shortans{ $0,27$}
+
+
+
+\loigiai{
+Số kết quả bốc thăm là $n(\Omega) = C_{8}^{3} = 56$.\\
+Kết quả bốc thăm gồm $2$ số trên vé của bạn Nam và $1$ số ngoài vé nên có $C_{3}^{2}\cdot C_{5}^{1} = 3\cdot 5 = 15$ kết quả thuận lợi.\\
+Vậy xác suất cần tìm là $\dfrac{15}{56} \approx 0,27$.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C9\_B27\_155}): trả lời $0,05$: \textbf{04} Đếm sai số kết quả thuận lợi; trả lời $0,67$: \textbf{02} Tính xác suất không dựa trên số kết quả; trả lời $0,73$: \textbf{01} Tính xác suất của biến cố đối.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C9\_B27\_VD155\_TL\_G\_01}\ Bốc thăm trúng thưởng: trùng đúng k số}\par\begin{ex}%
+Một chương trình quay số có các số $1; 2; \ldots; 12$. Mỗi người chơi chọn $4$ số khác nhau (không kể thứ tự), sau đó ban tổ chức bốc thăm ngẫu nhiên $4$ số trong $12$ số đó. Cô Hoa tham gia chơi một lần. 
+\begin{listEX}[1]
+\item Tính xác suất để cô Hoa chọn trùng cả $4$ số được bốc thăm. \SA[4]{$\dfrac{1}{495}$}
+\item Tính xác suất để cô Hoa chọn trùng đúng $3$ số được bốc thăm. \SA[4]{$\dfrac{32}{495}$}
+\end{listEX}
+
+ \loigiai{
+\begin{listEX}[1]
+\item Số kết quả bốc thăm là $n(\Omega) = C_{12}^{4} = 495$.\\
+Chỉ có $1$ kết quả trùng cả $4$ số nên xác suất là $\dfrac{1}{495}$.
+\item Kết quả bốc thăm gồm $3$ số đã chọn và $1$ số không được chọn nên có $C_{4}^{3}\cdot C_{8}^{1} = 32$ kết quả thuận lợi.\\
+Xác suất cần tìm là $\dfrac{32}{495}$.
+\end{listEX}
+
+}
+\end{ex}
+
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C9\_B27\_VD155\_MC\_H\_01}\ Xếp ngẫu nhiên quanh bàn tròn có ghế đánh số - luyện tập thêm\ \textbf{(ngoài YCCĐ)}}\par\begin{ex}%
+Xếp ngẫu nhiên $8$ bạn, trong đó có Hà và Minh, vào $8$ ghế đánh số từ $1$ đến $8$ đặt cách đều nhau quanh một bàn tròn, mỗi bạn một ghế. Hỏi xác suất để Hà và Minh ngồi cạnh nhau là bao nhiêu?
+\choice{$\dfrac{1}{4}$\ {\color{red}\scriptsize\bfseries [02]}}
+{$\dfrac{1}{7}$\ {\color{red}\scriptsize\bfseries [04]}}
+{$\dfrac{5}{7}$\ {\color{red}\scriptsize\bfseries [01]}}
+{\True $\dfrac{2}{7}$}
+
+
+\loigiai{
+Các ghế được đánh số nên mỗi cách xếp là một hoán vị, $n(\Omega) = 8! = 40320$.\\
+Hà có $8$ cách chọn ghế, Minh có $2$ cách chọn ghế cạnh Hà, xếp $6$ bạn còn lại có $6! = 720$ cách.\\
+Số kết quả thuận lợi là $8\cdot 2\cdot 720 = 11520$.\\
+Vậy xác suất cần tìm là $\dfrac{11520}{40320} = \dfrac{2}{7}$.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C9\_B27\_155}): \textbf{01} Tính xác suất của biến cố đối; \textbf{02} Tính xác suất không dựa trên số kết quả; \textbf{04} Đếm sai số kết quả thuận lợi.}\par
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C9\_B27\_VD155\_SA\_H\_01}\ Xếp ngẫu nhiên quanh bàn tròn có ghế đánh số - luyện tập thêm\ \textbf{(ngoài YCCĐ)}}\par\begin{ex}%
+Xếp ngẫu nhiên $6$ bạn, trong đó có Hà và Minh, vào $6$ ghế đánh số từ $1$ đến $6$ đặt cách đều nhau quanh một bàn tròn, mỗi bạn một ghế. Hỏi xác suất để Hà và Minh ngồi cạnh nhau là bao nhiêu? Viết kết quả dưới dạng số thập phân.
+
+\shortans{ $0,4$}
+
+
+
+\loigiai{
+Các ghế được đánh số nên mỗi cách xếp là một hoán vị, $n(\Omega) = 6! = 720$.\\
+Hà có $6$ cách chọn ghế, Minh có $2$ cách chọn ghế cạnh Hà, xếp $4$ bạn còn lại có $4! = 24$ cách.\\
+Số kết quả thuận lợi là $6\cdot 2\cdot 24 = 288$.\\
+Vậy xác suất cần tìm là $\dfrac{288}{720} = 0,4$.
+}
+\end{ex}
+\par\noindent{\small\color{red}Mã lỗi (đơn vị \texttt{L10\_C9\_B27\_155}): trả lời $0,33$: \textbf{02} Tính xác suất không dựa trên số kết quả; trả lời $0,6$: \textbf{01} Tính xác suất của biến cố đối; trả lời $0,2$: \textbf{04} Đếm sai số kết quả thuận lợi.}\par
+\clearpage\section*{Tự luận hai đơn vị kiến thức}
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C9\_TH150\_TH154\_TL\_A\_01}\ Mô tả biến cố bằng tập hợp (a); tính xác suất bằng sơ đồ hình cây (b)}\par\begin{ex}%
+Bạn Hà tung một đồng xu cân đối ba lần liên tiếp, dùng kí hiệu $S$ cho mặt sấp và $N$ cho mặt ngửa. 
+\begin{listEX}[1]
+\item Gọi $A$ là biến cố: ``Mặt sấp xuất hiện đúng hai lần''. Hãy viết tập hợp mô tả biến cố $A$. \SA[4]{$A = \{SSN; SNS; NSS\}$}
+\item Dùng sơ đồ hình cây, tính xác suất để mặt ngửa xuất hiện nhiều nhất một lần. \SA[4]{$\dfrac{1}{2}$}
+\end{listEX}
+
+ \loigiai{
+\begin{listEX}[1]
+\item Mỗi kết quả viết thành một dãy ba chữ cái $S$, $N$ theo thứ tự các lần tung.\\
+Các kết quả thuận lợi cho $A$ cho ta $A = \{SSN; SNS; NSS\}$.
+\item Sơ đồ hình cây có ba tầng, mỗi nhánh toả ra hai nhánh $S$, $N$ nên $n(\Omega) = 2^{3} = 8$.\\
+Các nhánh thoả mãn là $SSS$; $SSN$; $SNS$; $NSS$, có $4$ nhánh.\\
+Xác suất cần tìm là $\dfrac{4}{8} = \dfrac{1}{2}$.
+\end{listEX}
+
+}
+\end{ex}
+
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C9\_TH150\_TH154\_TL\_A\_02}\ Mô tả biến cố bằng tập hợp (a); tính xác suất bằng sơ đồ hình cây (b)}\par\begin{ex}%
+Đĩa thứ nhất chia thành $5$ phần bằng nhau ghi các chữ $a$, $b$, $c$, $d$, $e$; đĩa thứ hai chia thành $3$ phần bằng nhau ghi các số $1$, $2$, $3$. Quay mũi tên trên mỗi đĩa một lần. 
+\begin{listEX}[1]
+\item Gọi $A$ là biến cố: ``Nhận được chữ $e$''. Viết tập hợp mô tả biến cố $A$ (mỗi kết quả viết chữ trước, số sau). \SA[4]{$A = \{e1; e2; e3\}$}
+\item Dùng sơ đồ hình cây, tính xác suất để nhận được một chữ khác $e$ và một số lẻ. \SA[4]{$\dfrac{8}{15}$}
+\end{listEX}
+
+ \loigiai{
+\begin{listEX}[1]
+\item Chữ nhận được là $e$, số nhận được là một trong $3$ số. Vậy $A = \{e1; e2; e3\}$.
+\item Sơ đồ hình cây có hai tầng, tầng thứ nhất có $5$ nhánh, mỗi nhánh toả ra $3$ nhánh nên $n(\Omega) = 5\cdot 3 = 15$.\\
+Có $4$ chữ khác $e$ và $2$ số lẻ nên có $4\cdot 2 = 8$ nhánh thoả mãn.\\
+Xác suất cần tìm là $\dfrac{8}{15}$.
+\end{listEX}
+
+}
+\end{ex}
+
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C9\_TH151\_TH152\_TL\_A\_01}\ Xác suất theo định nghĩa cổ điển (a); xác suất của biến cố đối (b)}\par\begin{ex}%
+Hai con xúc xắc cân đối và đồng chất được gieo đồng thời. 
+\begin{listEX}[1]
+\item Xác suất để tích số chấm xuất hiện bằng $12$ là bao nhiêu? \SA[4]{$\dfrac{1}{9}$}
+\item Dùng biến cố đối, tính xác suất để tích số chấm xuất hiện là số chẵn. \SA[4]{$\dfrac{3}{4}$}
+\end{listEX}
+
+ \loigiai{
+\begin{listEX}[1]
+\item Mỗi con xúc xắc có $6$ kết quả nên $n(\Omega) = 6\cdot 6 = 36$.\\
+Các kết quả thuận lợi là: $(2;6)$; $(3;4)$; $(4;3)$; $(6;2)$, có $4$ kết quả.\\
+Xác suất cần tìm là $\dfrac{4}{36} = \dfrac{1}{9}$.
+\item Biến cố đối là: ``Tích số chấm xuất hiện là số lẻ'', có $3\cdot 3 = 9$ kết quả.\\
+Xác suất của biến cố đối là $\dfrac{9}{36} = \dfrac{1}{4}$.\\
+Xác suất cần tìm là $1 - \dfrac{1}{4} = \dfrac{3}{4}$.
+\end{listEX}
+
+}
+\end{ex}
+
+\par\filbreak\par\medskip\noindent{\small\texttt{L10\_C9\_TH151\_TH152\_TL\_A\_02}\ Xác suất theo định nghĩa cổ điển (a); xác suất của biến cố đối (b)}\par\begin{ex}%
+Trong một tổ có $4$ bạn nam và $4$ bạn nữ. Chọn ngẫu nhiên $2$ học sinh đi trực nhật. 
+\begin{listEX}[1]
+\item Xác suất để có $1$ học sinh nam và $1$ học sinh nữ được chọn là bao nhiêu? \SA[4]{$\dfrac{4}{7}$}
+\item Dùng biến cố đối, tính xác suất để có ít nhất một học sinh nữ được chọn. \SA[4]{$\dfrac{11}{14}$}
+\end{listEX}
+
+ \loigiai{
+\begin{listEX}[1]
+\item Không gian mẫu có $n(\Omega) = C_{8}^{2} = 28$ phần tử.\\
+Số kết quả thuận lợi là $C_{4}^{1}\cdot C_{4}^{1} = 16$.\\
+Xác suất cần tìm là $\dfrac{16}{28} = \dfrac{4}{7}$.
+\item Biến cố đối là: ``Không có học sinh nữ nào được chọn'', có $C_{4}^{2} = 6$ kết quả thuận lợi.\\
+Xác suất của biến cố đối là $\dfrac{6}{28} = \dfrac{3}{14}$.\\
+Xác suất cần tìm là $1 - \dfrac{3}{14} = \dfrac{11}{14}$.
+\end{listEX}
+
+}
+\end{ex}
+
+
+\end{document}

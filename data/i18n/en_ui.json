@@ -1885,5 +1885,8 @@
  "Ra đề mới": "New exam",
  "Đưa đề lên Word/LaTeX": "Upload Word/LaTeX exam",
  "Về trang chủ Ngân Hàng Đề AI": "Back to the AI Exam Bank home page",
- "Vào": "Go to"
+ "Vào": "Go to",
+ "Ngày giờ tạo": "Created",
+ "Đề không còn tệp nào thì tự xoá khỏi danh sách.": "Exams with no files left are removed from the list automatically.",
+ "giúp tìm đúng đề cần lấy lại. Đề không còn tệp nào thì tự xoá khỏi danh sách.": "helps you find the right exam to download again. Exams with no files left are removed from the list automatically."
 }

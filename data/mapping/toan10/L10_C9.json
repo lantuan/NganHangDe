@@ -39,7 +39,8 @@
     "id": "L10_C9_B26_NB147_MC_A",
     "content": "Nhận biết được một số khái niệm về xác suất: biến cố đối.",
     "Loai": "Trắc nghiệm nhiều lựa chọn",
-    "Dang": "Xác định biến cố đối của một biến cố"
+    "Dang": "Xác định biến cố đối của một biến cố",
+    "ghi_chu": "_02 chon cap bien co doi khi co tu ba kha nang; CLAUDE THEM 02/01/2027 - co Lan duyet bang dang doi chieu SGK, SBT 01/01/2027; ID, ma loi do Claude dat, co Lan kiem tra lai"
   },
   {
     "id": "L10_C9_B26_NB148_MC_A",
@@ -57,13 +58,29 @@
     "id": "L10_C9_B26_TH150_MC_A",
     "content": "Mô tả được không gian mẫu, tập hợp mô tả biến cố trong các thí nghiệm đơn giản.",
     "Loai": "Trắc nghiệm nhiều lựa chọn",
-    "Dang": "Mô tả không gian mẫu và biến cố trong thí nghiệm đơn giản"
+    "Dang": "Mô tả không gian mẫu và biến cố trong thí nghiệm đơn giản",
+    "ghi_chu": "_02 so phan tu cua bien co trong phep thu ghep, bien co co chu hoac; CLAUDE THEM 02/01/2027 - co Lan duyet bang dang doi chieu SGK, SBT 01/01/2027; ID, ma loi do Claude dat, co Lan kiem tra lai"
   },
   {
     "id": "L10_C9_B26_TH150_SA_A",
     "content": "Mô tả được không gian mẫu, tập hợp mô tả biến cố trong các thí nghiệm đơn giản.",
     "Loai": "Trả lời ngắn",
-    "Dang": "Số phần tử của biến cố"
+    "Dang": "Số phần tử của biến cố",
+    "ghi_chu": "_02 phep thu ghep hai dung cu, bien co co chu hoac; CLAUDE THEM 02/01/2027 - co Lan duyet bang dang doi chieu SGK, SBT 01/01/2027; ID, ma loi do Claude dat, co Lan kiem tra lai"
+  },
+  {
+    "id": "L10_C9_B26_TH150_MC_B",
+    "content": "Mô tả được không gian mẫu, tập hợp mô tả biến cố trong các thí nghiệm đơn giản.",
+    "Loai": "Trắc nghiệm nhiều lựa chọn",
+    "Dang": "Tập hợp mô tả biến cố đối",
+    "ghi_chu": "CLAUDE THEM 02/01/2027 - co Lan duyet bang dang doi chieu SGK, SBT 01/01/2027; ID, ma loi do Claude dat, co Lan kiem tra lai"
+  },
+  {
+    "id": "L10_C9_B26_TH150_SA_B",
+    "content": "Mô tả được không gian mẫu, tập hợp mô tả biến cố trong các thí nghiệm đơn giản.",
+    "Loai": "Trả lời ngắn",
+    "Dang": "Tập hợp mô tả biến cố đối",
+    "ghi_chu": "CLAUDE THEM 02/01/2027 - co Lan duyet bang dang doi chieu SGK, SBT 01/01/2027; ID, ma loi do Claude dat, co Lan kiem tra lai"
   },
   {
     "id": "L10_C9_B27_NB153_MC_A",
@@ -75,13 +92,29 @@
     "id": "L10_C9_B27_TH151_MC_A",
     "content": "Tính được xác suất của biến cố trong các thí nghiệm đơn giản bằng định nghĩa cổ điển.",
     "Loai": "Trắc nghiệm nhiều lựa chọn",
-    "Dang": "Tính xác suất của biến cố bằng định nghĩa cổ điển"
+    "Dang": "Tính xác suất của biến cố bằng định nghĩa cổ điển",
+    "ghi_chu": "_02 dong xu va xuc xac; hai xuc xac: tich, tong, tung con; CLAUDE THEM 02/01/2027 - co Lan duyet bang dang doi chieu SGK, SBT 01/01/2027; ID, ma loi do Claude dat, co Lan kiem tra lai"
   },
   {
     "id": "L10_C9_B27_TH151_SA_A",
     "content": "Tính được xác suất của biến cố trong các thí nghiệm đơn giản bằng định nghĩa cổ điển.",
     "Loai": "Trả lời ngắn",
-    "Dang": "Tính xác suất của biến cố bằng định nghĩa cổ điển"
+    "Dang": "Tính xác suất của biến cố bằng định nghĩa cổ điển",
+    "ghi_chu": "_02 dong xu va xuc xac; hai xuc xac: tich, tong, tung con; CLAUDE THEM 02/01/2027 - co Lan duyet bang dang doi chieu SGK, SBT 01/01/2027; ID, ma loi do Claude dat, co Lan kiem tra lai"
+  },
+  {
+    "id": "L10_C9_B27_TH151_MC_B",
+    "content": "Tính được xác suất của biến cố trong các thí nghiệm đơn giản bằng định nghĩa cổ điển.",
+    "Loai": "Trắc nghiệm nhiều lựa chọn",
+    "Dang": "Xác suất khi lấy ngẫu nhiên từ mỗi hộp một phần tử",
+    "ghi_chu": "CLAUDE THEM 02/01/2027 - co Lan duyet bang dang doi chieu SGK, SBT 01/01/2027; ID, ma loi do Claude dat, co Lan kiem tra lai"
+  },
+  {
+    "id": "L10_C9_B27_TH151_SA_B",
+    "content": "Tính được xác suất của biến cố trong các thí nghiệm đơn giản bằng định nghĩa cổ điển.",
+    "Loai": "Trả lời ngắn",
+    "Dang": "Xác suất khi lấy ngẫu nhiên từ mỗi hộp một phần tử",
+    "ghi_chu": "CLAUDE THEM 02/01/2027 - co Lan duyet bang dang doi chieu SGK, SBT 01/01/2027; ID, ma loi do Claude dat, co Lan kiem tra lai"
   },
   {
     "id": "L10_C9_B27_TH152_MC_A",
@@ -99,13 +132,29 @@
     "id": "L10_C9_B27_TH154_MC_A",
     "content": "Tính được xác suất trong một số thí nghiệm lặp bằng cách sử dụng sơ đồ hình cây.",
     "Loai": "Trắc nghiệm nhiều lựa chọn",
-    "Dang": "Dùng sơ đồ hình cây tính xác suất thí nghiệm lặp"
+    "Dang": "Dùng sơ đồ hình cây tính xác suất thí nghiệm lặp",
+    "ghi_chu": "_02 tinh huong doi song; CLAUDE THEM 02/01/2027 - co Lan duyet bang dang doi chieu SGK, SBT 01/01/2027; ID, ma loi do Claude dat, co Lan kiem tra lai"
   },
   {
     "id": "L10_C9_B27_TH154_SA_A",
     "content": "Tính được xác suất trong một số thí nghiệm lặp bằng cách sử dụng sơ đồ hình cây.",
     "Loai": "Trả lời ngắn",
-    "Dang": "Dùng sơ đồ hình cây tính xác suất thí nghiệm lặp"
+    "Dang": "Dùng sơ đồ hình cây tính xác suất thí nghiệm lặp",
+    "ghi_chu": "_02 tinh huong doi song; CLAUDE THEM 02/01/2027 - co Lan duyet bang dang doi chieu SGK, SBT 01/01/2027; ID, ma loi do Claude dat, co Lan kiem tra lai"
+  },
+  {
+    "id": "L10_C9_B27_TH154_MC_B",
+    "content": "Tính được xác suất trong một số thí nghiệm lặp bằng cách sử dụng sơ đồ hình cây.",
+    "Loai": "Trắc nghiệm nhiều lựa chọn",
+    "Dang": "Sơ đồ hình cây, mỗi bước một dụng cụ khác nhau",
+    "ghi_chu": "CLAUDE THEM 02/01/2027 - co Lan duyet bang dang doi chieu SGK, SBT 01/01/2027; ID, ma loi do Claude dat, co Lan kiem tra lai"
+  },
+  {
+    "id": "L10_C9_B27_TH154_SA_B",
+    "content": "Tính được xác suất trong một số thí nghiệm lặp bằng cách sử dụng sơ đồ hình cây.",
+    "Loai": "Trả lời ngắn",
+    "Dang": "Sơ đồ hình cây, mỗi bước một dụng cụ khác nhau",
+    "ghi_chu": "CLAUDE THEM 02/01/2027 - co Lan duyet bang dang doi chieu SGK, SBT 01/01/2027; ID, ma loi do Claude dat, co Lan kiem tra lai"
   },
   {
     "id": "L10_C9_B27_VD155_MC_A",
@@ -113,13 +162,51 @@
     "Loai": "Trắc nghiệm nhiều lựa chọn",
     "Dang": "Bài toán xác suất thực tiễn dùng tổ hợp",
     "muc_do_dang": "VDC",
-    "ghi_chu": "01/10/2026 danh VDC theo bang duyet VD-VDC (co Lan: cu danh, co coi lai sau)"
+    "ghi_chu": "01/10/2026 danh VDC theo bang duyet VD-VDC (co Lan: cu danh, co coi lai sau); _02 xep hang doc; CLAUDE THEM 02/01/2027 - co Lan duyet bang dang doi chieu SGK, SBT 01/01/2027; ID, ma loi do Claude dat, co Lan kiem tra lai"
   },
   {
     "id": "L10_C9_B27_VD155_TL_A",
     "content": "Vận dụng được định nghĩa cổ điển của xác suất vào giải quyết một số bài toán thực tiễn đơn giản.",
     "Loai": "Tự luận",
     "Dang": "Bài toán xác suất có nội dung thực tiễn"
+  },
+  {
+    "id": "L10_C9_TH150_TH154_TL_A",
+    "content": "Mô tả được không gian mẫu, tập hợp mô tả biến cố trong các thí nghiệm đơn giản. | Tính được xác suất trong một số thí nghiệm lặp bằng cách sử dụng sơ đồ hình cây.",
+    "Loai": "Tự luận",
+    "Dang": "Mô tả biến cố bằng tập hợp (a); tính xác suất bằng sơ đồ hình cây (b)",
+    "cac_y": [
+      {
+        "y": "a",
+        "curriculum_id": "L10_C9_B26_TH150",
+        "muc_do": "TH"
+      },
+      {
+        "y": "b",
+        "curriculum_id": "L10_C9_B27_TH154",
+        "muc_do": "TH"
+      }
+    ],
+    "ghi_chu": "_01 tung dong xu ba lan; _02 hai hop the, hai dia; tu luan hai y hai don vi kien thuc cung chuong; CLAUDE THEM 02/01/2027 - co Lan duyet bang dang doi chieu SGK, SBT 01/01/2027; ID, ma loi do Claude dat, co Lan kiem tra lai"
+  },
+  {
+    "id": "L10_C9_TH151_TH152_TL_A",
+    "content": "Tính được xác suất của biến cố trong các thí nghiệm đơn giản bằng định nghĩa cổ điển. | Tính được xác suất của biến cố đối.",
+    "Loai": "Tự luận",
+    "Dang": "Xác suất theo định nghĩa cổ điển (a); xác suất của biến cố đối (b)",
+    "cac_y": [
+      {
+        "y": "a",
+        "curriculum_id": "L10_C9_B27_TH151",
+        "muc_do": "TH"
+      },
+      {
+        "y": "b",
+        "curriculum_id": "L10_C9_B27_TH152",
+        "muc_do": "TH"
+      }
+    ],
+    "ghi_chu": "_01 hai xuc xac; _02 chon tu hai loai; tu luan hai y hai don vi kien thuc cung chuong; CLAUDE THEM 02/01/2027 - co Lan duyet bang dang doi chieu SGK, SBT 01/01/2027; ID, ma loi do Claude dat, co Lan kiem tra lai"
   },
   {
     "id": "L10_C9_TF_A",
@@ -147,6 +234,99 @@
     "Loai": "Trả lời ngắn",
     "Dang": "Chọn ngẫu nhiên điểm có toạ độ nguyên, tính xác suất",
     "ghi_chu": "CLAUDE THEM 28/09/2026 - co Lan kiem tra lai ID va mo ta"
+  },
+  {
+    "id": "L10_C9_B27_VD155_MC_C",
+    "content": "Vận dụng được định nghĩa cổ điển của xác suất vào giải quyết một số bài toán thực tiễn đơn giản.",
+    "Loai": "Trắc nghiệm nhiều lựa chọn",
+    "Dang": "Chọn ngẫu nhiên từ ba loại: số lượng mỗi loại cho trước, ít nhất hai phần tử của một loại",
+    "ghi_chu": "CLAUDE THEM 02/01/2027 - co Lan duyet bang dang doi chieu SGK, SBT 01/01/2027; ID, ma loi do Claude dat, co Lan kiem tra lai"
+  },
+  {
+    "id": "L10_C9_B27_VD155_SA_C",
+    "content": "Vận dụng được định nghĩa cổ điển của xác suất vào giải quyết một số bài toán thực tiễn đơn giản.",
+    "Loai": "Trả lời ngắn",
+    "Dang": "Chọn ngẫu nhiên từ ba loại: số lượng mỗi loại cho trước, ít nhất hai phần tử của một loại",
+    "ghi_chu": "CLAUDE THEM 02/01/2027 - co Lan duyet bang dang doi chieu SGK, SBT 01/01/2027; ID, ma loi do Claude dat, co Lan kiem tra lai"
+  },
+  {
+    "id": "L10_C9_B27_VD155_MC_D",
+    "content": "Vận dụng được định nghĩa cổ điển của xác suất vào giải quyết một số bài toán thực tiễn đơn giản.",
+    "Loai": "Trắc nghiệm nhiều lựa chọn",
+    "Dang": "Ước tính số lần xuất hiện của biến cố khi lặp lại phép thử",
+    "ghi_chu": "CLAUDE THEM 02/01/2027 - co Lan duyet bang dang doi chieu SGK, SBT 01/01/2027; ID, ma loi do Claude dat, co Lan kiem tra lai"
+  },
+  {
+    "id": "L10_C9_B27_VD155_SA_D",
+    "content": "Vận dụng được định nghĩa cổ điển của xác suất vào giải quyết một số bài toán thực tiễn đơn giản.",
+    "Loai": "Trả lời ngắn",
+    "Dang": "Ước tính số lần xuất hiện của biến cố khi lặp lại phép thử",
+    "ghi_chu": "CLAUDE THEM 02/01/2027 - co Lan duyet bang dang doi chieu SGK, SBT 01/01/2027; ID, ma loi do Claude dat, co Lan kiem tra lai"
+  },
+  {
+    "id": "L10_C9_B27_VD155_MC_E",
+    "content": "Vận dụng được định nghĩa cổ điển của xác suất vào giải quyết một số bài toán thực tiễn đơn giản.",
+    "Loai": "Trắc nghiệm nhiều lựa chọn",
+    "Dang": "Biết xác suất của biến cố, tìm số phần tử",
+    "ghi_chu": "CLAUDE THEM 02/01/2027 - co Lan duyet bang dang doi chieu SGK, SBT 01/01/2027; ID, ma loi do Claude dat, co Lan kiem tra lai"
+  },
+  {
+    "id": "L10_C9_B27_VD155_SA_E",
+    "content": "Vận dụng được định nghĩa cổ điển của xác suất vào giải quyết một số bài toán thực tiễn đơn giản.",
+    "Loai": "Trả lời ngắn",
+    "Dang": "Biết xác suất của biến cố, tìm số phần tử",
+    "ghi_chu": "CLAUDE THEM 02/01/2027 - co Lan duyet bang dang doi chieu SGK, SBT 01/01/2027; ID, ma loi do Claude dat, co Lan kiem tra lai"
+  },
+  {
+    "id": "L10_C9_B27_VD155_MC_F",
+    "content": "Vận dụng được định nghĩa cổ điển của xác suất vào giải quyết một số bài toán thực tiễn đơn giản.",
+    "Loai": "Trắc nghiệm nhiều lựa chọn",
+    "Dang": "Gieo ba con xúc xắc, quay mũi tên ba lần",
+    "ghi_chu": "CLAUDE THEM 02/01/2027 - co Lan duyet bang dang doi chieu SGK, SBT 01/01/2027; ID, ma loi do Claude dat, co Lan kiem tra lai"
+  },
+  {
+    "id": "L10_C9_B27_VD155_SA_F",
+    "content": "Vận dụng được định nghĩa cổ điển của xác suất vào giải quyết một số bài toán thực tiễn đơn giản.",
+    "Loai": "Trả lời ngắn",
+    "Dang": "Gieo ba con xúc xắc, quay mũi tên ba lần",
+    "ghi_chu": "CLAUDE THEM 02/01/2027 - co Lan duyet bang dang doi chieu SGK, SBT 01/01/2027; ID, ma loi do Claude dat, co Lan kiem tra lai"
+  },
+  {
+    "id": "L10_C9_B27_VD155_MC_G",
+    "content": "Vận dụng được định nghĩa cổ điển của xác suất vào giải quyết một số bài toán thực tiễn đơn giản.",
+    "Loai": "Trắc nghiệm nhiều lựa chọn",
+    "Dang": "Bốc thăm trúng thưởng: trùng đúng k số",
+    "ghi_chu": "CLAUDE THEM 02/01/2027 - co Lan duyet bang dang doi chieu SGK, SBT 01/01/2027; ID, ma loi do Claude dat, co Lan kiem tra lai"
+  },
+  {
+    "id": "L10_C9_B27_VD155_SA_G",
+    "content": "Vận dụng được định nghĩa cổ điển của xác suất vào giải quyết một số bài toán thực tiễn đơn giản.",
+    "Loai": "Trả lời ngắn",
+    "Dang": "Bốc thăm trúng thưởng: trùng đúng k số",
+    "ghi_chu": "CLAUDE THEM 02/01/2027 - co Lan duyet bang dang doi chieu SGK, SBT 01/01/2027; ID, ma loi do Claude dat, co Lan kiem tra lai"
+  },
+  {
+    "id": "L10_C9_B27_VD155_TL_G",
+    "content": "Vận dụng được định nghĩa cổ điển của xác suất vào giải quyết một số bài toán thực tiễn đơn giản.",
+    "Loai": "Tự luận",
+    "Dang": "Bốc thăm trúng thưởng: trùng đúng k số",
+    "ghi_chu": "CLAUDE THEM 02/01/2027 - co Lan duyet bang dang doi chieu SGK, SBT 01/01/2027; ID, ma loi do Claude dat, co Lan kiem tra lai"
+  },
+  {
+    "id": "L10_C9_B27_VD155_MC_H",
+    "content": "Vận dụng được định nghĩa cổ điển của xác suất vào giải quyết một số bài toán thực tiễn đơn giản.",
+    "Loai": "Trắc nghiệm nhiều lựa chọn",
+    "Dang": "Xếp ngẫu nhiên quanh bàn tròn có ghế đánh số - luyện tập thêm",
+    "ghi_chu": "LUYEN TAP THEM - khong co trong yeu cau can dat; CLAUDE THEM 02/01/2027 - co Lan duyet bang dang doi chieu SGK, SBT 01/01/2027; ID, ma loi do Claude dat, co Lan kiem tra lai",
+    "ngoai_yccd": true
+  },
+  {
+    "id": "L10_C9_B27_VD155_SA_H",
+    "content": "Vận dụng được định nghĩa cổ điển của xác suất vào giải quyết một số bài toán thực tiễn đơn giản.",
+    "Loai": "Trả lời ngắn",
+    "Dang": "Xếp ngẫu nhiên quanh bàn tròn có ghế đánh số - luyện tập thêm",
+    "ghi_chu": "LUYEN TAP THEM - khong co trong yeu cau can dat; CLAUDE THEM 02/01/2027 - co Lan duyet bang dang doi chieu SGK, SBT 01/01/2027; ID, ma loi do Claude dat, co Lan kiem tra lai",
+    "ngoai_yccd": true
   },
   {
     "id": "L10_C9_TF_C",
